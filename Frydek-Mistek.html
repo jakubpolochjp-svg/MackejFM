@@ -14950,7 +14950,8 @@ const UI_PLACES=new Set();
 function polishMenuCamera(){
   // Explicit QA-only camera; normal gameplay and menu are unchanged.
   if(/(?:[#&])squarebench=1(?:&|$)/.test(location.hash)){
-    camera.position.set(1140,53,1025);camera.lookAt(1140,46,1115);
+    // Look west across the open square, clear of the north frontage.
+    camera.position.set(1165,49,1080);camera.lookAt(1075,49,1080);
     if(Math.abs(camera.fov-65)>.01){camera.fov=65;camera.updateProjectionMatrix();}
     return;
   }

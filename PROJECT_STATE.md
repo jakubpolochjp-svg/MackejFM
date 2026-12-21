@@ -72,3 +72,9 @@
 - Volitelný #squaregfx5=1: zapečená mikrostruktura a hranový kontrast čtyř stávajících dlažebních vzorů náměstí. Rozměry 192×192, atlas, UV a geometrie nezměněny. Výchozí režim nedotčen. Vzhled procedurální, nikoli fotograficky ověřený.
 - Dva integrační Node testy PASS; GFX4 test blokován chybějícím @napi-rs/canvas. Chromium vykreslil skutečné vzory před/po, ale navigace na lokální server byla odmítnuta ERR_BLOCKED_BY_ADMINISTRATOR. Blender/bpy chybí. FPS a scéna neověřeny; rozpracovaný checkpoint.
 - Další: render scény, ověřit vzhled dlažby v měřítku a střechu zámku podle podkladů. 70 modelů beze změny.
+
+## Zámecké náměstí – GFX5 TEST
+- Obnova z 22 částí, ověřený SHA-256 ZIP, oba původní tagy a 139 objektů LFS. Vývoj v čerstvém místním klonu. Vzdálený import čeká na ověření nulového rozpočtu Git LFS.
+- Volba #squaregfx2=1&squaregfx5=1 přidává do atlasu náměstí deterministické tónování v měřítku 1 a 4 m. Výchozí režim zachován. Porovnání exportů v Blenderu ukázalo změnu pouze jedné textury. Pohled na dvůr zámku nedokládá chybějící tvar střechy. Geometrie zůstává původní.
+- dev/test.sh prošel včetně 13 Node testů, mostů, SHA 70 modelů a LOD (70 použito, 0 přestavěno). bash dev/render-offline.sh vytvoří dvojici offline pohledů s aproximací terénu.
+- Diagnostická kamera byla za fasádou. Nově míří přes náměstí k zámku. Po dev/setup.sh spustit .venv/bin/python dev/check-square.py pro snímky a JSON v outputs/. Chromium 156 SwiftShader, kamera menu, pilot=0, 816×459, kvalita 0, po 15 s. GFX5 vypnuto 0,96 FPS (15 intervalů), zapnuto 1,04 FPS (16 intervalů). Oba režimy 389 volání a 1 646 229 trojúhelníků. Příliš málo vzorků pro závěr o výkonu. Ověřit jízdu a FPS na cílovém GPU před vydáním.
