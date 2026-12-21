@@ -1,0 +1,3910 @@
+{
+  "schema": 1,
+  "lokalita": "Riviéra, Místek, Frýdek-Místek, Česko",
+  "zsj": 34878,
+  "katastr": 634824,
+  "counts": {
+    "models": 43,
+    "ruian_building_parts": 88,
+    "address_records": 136
+  },
+  "format": "GLB 2.0, metres, embedded materials",
+  "model_axes": "+X east, +Y up, +Z south",
+  "wgs84_order": "[longitude, latitude]",
+  "placement": "Georeference pivot_lng_lat; keep scale 1, yaw 0 for X east/Z south; set Y to local game ground. terrain_Bpv_m is a real-world datum reference, not game Y.",
+  "fallback_replacement": "Match existing footprints against official component polygons and IDs; do not remove neighboring unrelated structures.",
+  "sources": {
+    "RÚIAN půdorysy": "https://ags.cuzk.cz/arcgis/rest/services/RUIAN/MapServer/3",
+    "RÚIAN adresy": "https://ags.cuzk.cz/arcgis/rest/services/RUIAN/MapServer/1",
+    "ČÚZK ortofoto": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer",
+    "Digitální model reliéfu": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer",
+    "Digitální model povrchu": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmp/ImageServer"
+  },
+  "modely": [
+    {
+      "file": "modely/1-maje-1796-1798.glb",
+      "street": "1. máje",
+      "ruian_building_ids": [
+        20347774
+      ],
+      "house_numbers": [
+        1796,
+        1797,
+        1798
+      ],
+      "pivot_lng_lat": [
+        18.354303881633303,
+        49.6699909282416
+      ],
+      "terrain_Bpv_m": 290.7,
+      "roof_surface_height_above_ground_m": 14.04,
+      "building_levels_modeled": 3,
+      "addresses": [
+        {
+          "cislo_popisne": 1796,
+          "ruian_adresa": 20584164,
+          "ruian_objekt": 20347774,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.354474630823514,
+            49.670118769587965
+          ]
+        },
+        {
+          "cislo_popisne": 1797,
+          "ruian_adresa": 20584172,
+          "ruian_objekt": 20347774,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.3543064923848,
+            49.66999897473212
+          ]
+        },
+        {
+          "cislo_popisne": 1798,
+          "ruian_adresa": 20584181,
+          "ruian_objekt": 20347774,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.354128554130643,
+            49.66987863991223
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1609.2267,
+        "z": 2815.0279,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Tři registrovaná obytná podlaží; výška střechy dle DMP OK. Pozorovaná světlá béžová fasáda, tmavší balkony k parkovišti a zvýšený sokl; dílčí členění a protější strana aproximované.",
+      "facade_references": [
+        {
+          "address": 1797,
+          "url": "https://mapy.com/cs/zakladni?q=1.%20m%C3%A1je%201797%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923553&ds=2&x=18.3543096&y=49.6700015&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 2914,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -22.80715,
+            -0.18,
+            -24.03529
+          ],
+          [
+            22.78581,
+            14.35,
+            24.05458
+          ]
+        ],
+        "sha256": "dc2db23754a892922a471826d540d7967481ba929ab9f0f57b20dc3fe93f8d32"
+      }
+    },
+    {
+      "file": "modely/1-maje-1830.glb",
+      "street": "1. máje",
+      "ruian_building_ids": [
+        20348118
+      ],
+      "house_numbers": [
+        1830
+      ],
+      "pivot_lng_lat": [
+        18.353717123012554,
+        49.66997450625889
+      ],
+      "terrain_Bpv_m": 290.87,
+      "roof_surface_height_above_ground_m": 19.49,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1830,
+          "ruian_adresa": 20584504,
+          "ruian_objekt": 20348118,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.353724454677895,
+            49.669992999234466
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1566.892,
+        "z": 2816.8545,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Samostatný šestipodlažní panelový dům. Lososová fasáda s vodorovnými světlými poli lodžií podle průhledu mezi stromy, střecha a půdorys ověřeny na ortofotu. Zakryté detaily jsou odhad.",
+      "facade_references": [
+        {
+          "address": 1830,
+          "url": "https://mapy.com/cs/zakladni?q=1.%20m%C3%A1je%201830%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923586&ds=2&x=18.3537276&y=49.6699955&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 2210,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -10.77067,
+            -0.18,
+            -10.58394
+          ],
+          [
+            10.7732,
+            20.62,
+            10.58431
+          ]
+        ],
+        "sha256": "cf13d2ec1076c117e0ea1138db15a3f5b44722680529be201c6a2ad71bc96eaf"
+      }
+    },
+    {
+      "file": "modely/1-maje-1831-1838.glb",
+      "street": "1. máje",
+      "ruian_building_ids": [
+        20348134,
+        20348151,
+        20348177
+      ],
+      "house_numbers": [
+        1831,
+        1832,
+        1833,
+        1834,
+        1835,
+        1836,
+        1837,
+        1838
+      ],
+      "pivot_lng_lat": [
+        18.35343635309911,
+        49.66944347751908
+      ],
+      "terrain_Bpv_m": 291.34,
+      "roof_surface_height_above_ground_m": 25.48,
+      "building_levels_modeled": 8,
+      "addresses": [
+        {
+          "cislo_popisne": 1831,
+          "ruian_adresa": 20584512,
+          "ruian_objekt": 20348134,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.35257451917438,
+            49.66953588367995
+          ]
+        },
+        {
+          "cislo_popisne": 1832,
+          "ruian_adresa": 20584521,
+          "ruian_objekt": 20348134,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.352833655691263,
+            49.66950729648464
+          ]
+        },
+        {
+          "cislo_popisne": 1833,
+          "ruian_adresa": 20584539,
+          "ruian_objekt": 20348134,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.35306068112628,
+            49.66948930209293
+          ]
+        },
+        {
+          "cislo_popisne": 1834,
+          "ruian_adresa": 20584547,
+          "ruian_objekt": 20348151,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.353318008400983,
+            49.66946178724097
+          ]
+        },
+        {
+          "cislo_popisne": 1835,
+          "ruian_adresa": 20584555,
+          "ruian_objekt": 20348151,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.353567324261395,
+            49.66943599621859
+          ]
+        },
+        {
+          "cislo_popisne": 1836,
+          "ruian_adresa": 20584563,
+          "ruian_objekt": 20348177,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.353818577398023,
+            49.66940814576632
+          ]
+        },
+        {
+          "cislo_popisne": 1837,
+          "ruian_adresa": 20584571,
+          "ruian_objekt": 20348177,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.35407248389378,
+            49.66937701203951
+          ]
+        },
+        {
+          "cislo_popisne": 1838,
+          "ruian_adresa": 20584580,
+          "ruian_objekt": 20348177,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.354313345289153,
+            49.66935526555775
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1546.6344,
+        "z": 2875.9187,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Souvislý osmipodlažní blok č. 1831–1838 s osmi vchody. Ortofoto ukazuje světlou střešní část uprostřed a tmavší krajní části. Šedý sokl a kombinace béžových a terakotových polí podle uličních snímků; zakryté části jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1838,
+          "url": "https://mapy.com/cs/zakladni?q=1.%20m%C3%A1je%201838%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923594&ds=2&x=18.3543165&y=49.6693577&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1837,
+          "url": "https://mapy.com/cs/zakladni?q=1.%20m%C3%A1je%201837%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923593&ds=2&x=18.3540756&y=49.6693795&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1834,
+          "url": "https://mapy.com/cs/zakladni?q=1.%20m%C3%A1je%201834%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923590&ds=2&x=18.3533211&y=49.6694643&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1831,
+          "url": "https://mapy.com/cs/zakladni?q=1.%20m%C3%A1je%201831%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923587&ds=2&x=18.3525776&y=49.6695384&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 20683,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -72.52316,
+            -0.18,
+            -17.29135
+          ],
+          [
+            72.62234,
+            26.61,
+            17.30836
+          ]
+        ],
+        "sha256": "3c8b3aa362a3ff2faff1b63ef591c9cf951adc96d6801489a997a34b42c6ed79"
+      }
+    },
+    {
+      "file": "modely/1-maje-1839.glb",
+      "street": "1. máje",
+      "ruian_building_ids": [
+        20348207
+      ],
+      "house_numbers": [
+        1839
+      ],
+      "pivot_lng_lat": [
+        18.351966505137884,
+        49.66963328433019
+      ],
+      "terrain_Bpv_m": 290.86,
+      "roof_surface_height_above_ground_m": 39.7,
+      "building_levels_modeled": 13,
+      "addresses": [
+        {
+          "cislo_popisne": 1839,
+          "ruian_adresa": 20584598,
+          "ruian_objekt": 20348207,
+          "ulice": "1. máje",
+          "adresni_bod_lng_lat": [
+            18.35196606104086,
+            49.669656485447575
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1440.5848,
+        "z": 2854.8073,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Oficiálně 14 podlaží včetně možné podzemní úrovně, na modelu 13 nad terénem dle výšky. Ortofoto a náhled z pěší cesty potvrzují studenou světlou fasádu a tmavý sokl; zakrytá pole jsou aproximovaná.",
+      "facade_references": [
+        {
+          "address": 1839,
+          "url": "https://mapy.com/cs/zakladni?q=1.%20m%C3%A1je%201839%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923595&ds=2&x=18.3519692&y=49.6696590&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6758,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -10.52814,
+            -0.18,
+            -11.66655
+          ],
+          [
+            10.63463,
+            40.75,
+            12.02876
+          ]
+        ],
+        "sha256": "564458f146fe06a0d65f3f8f3d186d9730fb41b4491cdac60f59051ff5e417f2"
+      }
+    },
+    {
+      "file": "modely/28-rijna-1759-1761.glb",
+      "street": "28. října",
+      "ruian_building_ids": [
+        20347405,
+        20347413,
+        20347421
+      ],
+      "house_numbers": [
+        1759,
+        1760,
+        1761
+      ],
+      "pivot_lng_lat": [
+        18.347110795411734,
+        49.6725441823858
+      ],
+      "terrain_Bpv_m": 289.65,
+      "roof_surface_height_above_ground_m": 19.18,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1759,
+          "ruian_adresa": 20583796,
+          "ruian_objekt": 20347405,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.346912105854805,
+            49.672664019919694
+          ]
+        },
+        {
+          "cislo_popisne": 1760,
+          "ruian_adresa": 20583800,
+          "ruian_objekt": 20347413,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.347109462911316,
+            49.672562648441186
+          ]
+        },
+        {
+          "cislo_popisne": 1761,
+          "ruian_adresa": 20583818,
+          "ruian_objekt": 20347421,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.347344442037347,
+            49.67244683774382
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1090.245,
+        "z": 2531.0396,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Tři vchody pod souvislou plochou střechou. Okrový štít 1759, fasáda s okrovými a modrými úseky, při 1761 světlá okrová a tmavší sokl. Výška z DMP OK; počet viditelných úrovní a zakryté části modelované z dostupných náhledů.",
+      "facade_references": [
+        {
+          "address": 1761,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201761%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923518&ds=2&x=18.3473475&y=49.6724493&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1759,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201759%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923516&ds=2&x=18.3469152&y=49.6726665&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6202,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -24.75679,
+            -0.54,
+            -21.91497
+          ],
+          [
+            24.76694,
+            19.49,
+            21.91701
+          ]
+        ],
+        "sha256": "edfe08ad89b87fe26c0f236045a0a100759f4dd47ed4ae05688fbf1613f254dd"
+      }
+    },
+    {
+      "file": "modely/28-rijna-1774-1777.glb",
+      "street": "28. října",
+      "ruian_building_ids": [
+        20347553
+      ],
+      "house_numbers": [
+        1774,
+        1775,
+        1776,
+        1777
+      ],
+      "pivot_lng_lat": [
+        18.351599810470212,
+        49.67120094976881
+      ],
+      "terrain_Bpv_m": 290.02,
+      "roof_surface_height_above_ground_m": 14.42,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1774,
+          "ruian_adresa": 20583940,
+          "ruian_objekt": 20347553,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.351199135772678,
+            49.67123203563944
+          ]
+        },
+        {
+          "cislo_popisne": 1775,
+          "ruian_adresa": 20583958,
+          "ruian_objekt": 20347553,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.35146855073714,
+            49.67121529641188
+          ]
+        },
+        {
+          "cislo_popisne": 1776,
+          "ruian_adresa": 20583966,
+          "ruian_objekt": 20347553,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.35173517101067,
+            49.671202914304374
+          ]
+        },
+        {
+          "cislo_popisne": 1777,
+          "ruian_adresa": 20583974,
+          "ruian_objekt": 20347553,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.352011437141957,
+            49.67119331879224
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1414.1277,
+        "z": 2680.442,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Dlouhý nízký blok 1774–1777. Uliční strana je převážně rovná broskvová fasáda s vchody, bez výrazných vyložených balkonů. Střecha i půdorys dle ČÚZK, protější fasáda orientační.",
+      "facade_references": [
+        {
+          "address": 1777,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201777%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923533&ds=2&x=18.3520145&y=49.6711958&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1774,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201774%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=11458528&ds=2&x=18.3512022&y=49.6712345&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 5190,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -40.23734,
+            -0.54,
+            -9.10032
+          ],
+          [
+            40.70998,
+            14.73,
+            9.49714
+          ]
+        ],
+        "sha256": "93f80744a092b64d5845b6bb7b24e57b1ea96d8da41f775ca0d338a46cb51682"
+      }
+    },
+    {
+      "file": "modely/28-rijna-1792-1795.glb",
+      "street": "28. října",
+      "ruian_building_ids": [
+        20347740,
+        20347758
+      ],
+      "house_numbers": [
+        1792,
+        1793,
+        1794,
+        1795
+      ],
+      "pivot_lng_lat": [
+        18.353821661252024,
+        49.67058272505193
+      ],
+      "terrain_Bpv_m": 290.21,
+      "roof_surface_height_above_ground_m": 13.96,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1792,
+          "ruian_adresa": 20584121,
+          "ruian_objekt": 20347740,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.353581970699928,
+            49.6707722592097
+          ]
+        },
+        {
+          "cislo_popisne": 1793,
+          "ruian_adresa": 20584130,
+          "ruian_objekt": 20347740,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.353727146155414,
+            49.67065510051555
+          ]
+        },
+        {
+          "cislo_popisne": 1794,
+          "ruian_adresa": 20584148,
+          "ruian_objekt": 20347758,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.353901194475267,
+            49.67053935125855
+          ]
+        },
+        {
+          "cislo_popisne": 1795,
+          "ruian_adresa": 20584156,
+          "ruian_objekt": 20347758,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.35406317412114,
+            49.6704084998149
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1574.4344,
+        "z": 2749.2047,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Nízký souvislý dům se čtyřmi vchody, šedorůžové a meruňkové fasádní části. Výška ověřena s DMP OK. V uličních náhledech částečně zakrytý vegetací a autem; přesný rozsah balkonů a barev orientační.",
+      "facade_references": [
+        {
+          "address": 1795,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201795%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923551&ds=2&x=18.3540663&y=49.6704110&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1792,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201792%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923548&ds=2&x=18.3535850&y=49.6707747&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6893,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -28.43596,
+            -0.54,
+            -31.17381
+          ],
+          [
+            28.5593,
+            14.27,
+            31.09228
+          ]
+        ],
+        "sha256": "1eeb9c1a2594a2c9ef15ae320f88415c02d475d6c31ba4837abff3f29739c7c5"
+      }
+    },
+    {
+      "file": "modely/28-rijna-1841-1844.glb",
+      "street": "28. října",
+      "ruian_building_ids": [
+        20348223,
+        20348231,
+        20348240,
+        20348258
+      ],
+      "house_numbers": [
+        1841,
+        1842,
+        1843,
+        1844
+      ],
+      "pivot_lng_lat": [
+        18.354901508358786,
+        49.66910175899572
+      ],
+      "terrain_Bpv_m": 291.48,
+      "roof_surface_height_above_ground_m": 13.79,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1841,
+          "ruian_adresa": 20584610,
+          "ruian_objekt": 20348223,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.35492217864909,
+            49.66935720977797
+          ]
+        },
+        {
+          "cislo_popisne": 1842,
+          "ruian_adresa": 20584628,
+          "ruian_objekt": 20348231,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.35491151267294,
+            49.669193119503724
+          ]
+        },
+        {
+          "cislo_popisne": 1843,
+          "ruian_adresa": 20584636,
+          "ruian_objekt": 20348240,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.354888200358978,
+            49.6690353710655
+          ]
+        },
+        {
+          "cislo_popisne": 1844,
+          "ruian_adresa": 20584644,
+          "ruian_objekt": 20348258,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.354868700372073,
+            49.66887079431817
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1652.3455,
+        "z": 2913.9267,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Čtyři stavební části 1841–1844 pod souvislou plochou střechou, včetně panelové obytné části 1843 vedené pod odlišným kódem využití. Čtyři vchody k ulici; barvy od tlumené meruňky přes světlou a růžovou po šedofialovou. Výška z DMP OK, detaily dvora orientační.",
+      "facade_references": [
+        {
+          "address": 1844,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201844%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923600&ds=2&x=18.3548718&y=49.6688733&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1843,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201843%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923599&ds=2&x=18.3548913&y=49.6690378&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1842,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201842%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923598&ds=2&x=18.3549146&y=49.6691956&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1841,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201841%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923597&ds=2&x=18.3549253&y=49.6693597&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6952,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -9.03136,
+            -0.54,
+            -36.14587
+          ],
+          [
+            9.1857,
+            14.1,
+            37.22248
+          ]
+        ],
+        "sha256": "3578f0975979d68c2b81fa957fb2925e6d1a076f754160092118a9eb6545a76e"
+      }
+    },
+    {
+      "file": "modely/28-rijna-1859-1862.glb",
+      "street": "28. října",
+      "ruian_building_ids": [
+        20348401,
+        20348410,
+        20348428,
+        20348436
+      ],
+      "house_numbers": [
+        1859,
+        1860,
+        1861,
+        1862
+      ],
+      "pivot_lng_lat": [
+        18.354367877390384,
+        49.66766531212896
+      ],
+      "terrain_Bpv_m": 292.75,
+      "roof_surface_height_above_ground_m": 13.69,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1859,
+          "ruian_adresa": 20584792,
+          "ruian_objekt": 20348401,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.354552476143905,
+            49.66789293587288
+          ]
+        },
+        {
+          "cislo_popisne": 1860,
+          "ruian_adresa": 20584806,
+          "ruian_objekt": 20348410,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.354431362701035,
+            49.66775804446814
+          ]
+        },
+        {
+          "cislo_popisne": 1861,
+          "ruian_adresa": 20584814,
+          "ruian_objekt": 20348428,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.354297914987697,
+            49.667614352617335
+          ]
+        },
+        {
+          "cislo_popisne": 1862,
+          "ruian_adresa": 20584822,
+          "ruian_objekt": 20348436,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.35417156948573,
+            49.66747908248193
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1613.844,
+        "z": 3073.697,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Čtyřvchodový nízký blok, jižní fasáda v teplých meruňkových a světle broskvových tónech, balkony u ulice, světlý severní štít s okny. Zadní fasáda a části zastíněné vegetací jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1862,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201862%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923618&ds=2&x=18.3541747&y=49.6674815&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1860,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201860%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923616&ds=2&x=18.3544345&y=49.6677605&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1859,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201859%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923615&ds=2&x=18.3545556&y=49.6678954&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6220,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -23.7693,
+            -0.54,
+            -34.1312
+          ],
+          [
+            23.91853,
+            14.0,
+            34.18388
+          ]
+        ],
+        "sha256": "9692198bd15f9052b6d14489234adba9ae077e0dd820a06c3485fea558cb08de"
+      }
+    },
+    {
+      "file": "modely/28-rijna-1875-1878.glb",
+      "street": "28. října",
+      "ruian_building_ids": [
+        20348568,
+        20348576,
+        20348584,
+        20348592
+      ],
+      "house_numbers": [
+        1875,
+        1876,
+        1877,
+        1878
+      ],
+      "pivot_lng_lat": [
+        18.352996013561658,
+        49.66647558629987
+      ],
+      "terrain_Bpv_m": 295.5,
+      "roof_surface_height_above_ground_m": 13.73,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1875,
+          "ruian_adresa": 20584954,
+          "ruian_objekt": 20348568,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.353269453547657,
+            49.6666506810265
+          ]
+        },
+        {
+          "cislo_popisne": 1876,
+          "ruian_adresa": 20584962,
+          "ruian_objekt": 20348576,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.353080955913097,
+            49.666541041208546
+          ]
+        },
+        {
+          "cislo_popisne": 1877,
+          "ruian_adresa": 20584971,
+          "ruian_objekt": 20348584,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.352893929571994,
+            49.666437166805
+          ]
+        },
+        {
+          "cislo_popisne": 1878,
+          "ruian_adresa": 20584989,
+          "ruian_objekt": 20348592,
+          "ulice": "28. října",
+          "adresni_bod_lng_lat": [
+            18.352704557560163,
+            49.666333162839905
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1514.8639,
+        "z": 3206.0255,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Čtyři vchody, střídání světlé šedofialové, mátové a broskvové fasády. Na uliční straně předsazené balkony a sokl v teplé hnědé, zadní členění aproximované. Jednotná výška střechy podle ČÚZK, ověřený spojený půdorys.",
+      "facade_references": [
+        {
+          "address": 1878,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201878%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923634&ds=2&x=18.3527078&y=49.6663356&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1877,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201877%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923633&ds=2&x=18.3528971&y=49.6664396&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1875,
+          "url": "https://mapy.com/cs/zakladni?q=28.%20%C5%99%C3%ADjna%201875%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923631&ds=2&x=18.3532726&y=49.6666531&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6201,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -31.27429,
+            -0.54,
+            -28.31552
+          ],
+          [
+            31.25913,
+            14.04,
+            28.29207
+          ]
+        ],
+        "sha256": "fcd950c15632a349fbe0fbdcbabae4c7ead98ab2eeb7d4e6c5fc5a521362cca5"
+      }
+    },
+    {
+      "file": "modely/beethovenova-1847-1854.glb",
+      "street": "Beethovenova",
+      "ruian_building_ids": [
+        20348304,
+        20348312,
+        20348339
+      ],
+      "house_numbers": [
+        1847,
+        1848,
+        1849,
+        1850,
+        1851,
+        1852,
+        1853,
+        1854
+      ],
+      "pivot_lng_lat": [
+        18.35325092145597,
+        49.66837802041311
+      ],
+      "terrain_Bpv_m": 291.85,
+      "roof_surface_height_above_ground_m": 25.36,
+      "building_levels_modeled": 8,
+      "addresses": [
+        {
+          "cislo_popisne": 1847,
+          "ruian_adresa": 20584679,
+          "ruian_objekt": 20348304,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.352537134331417,
+            49.668697989794616
+          ]
+        },
+        {
+          "cislo_popisne": 1848,
+          "ruian_adresa": 20584687,
+          "ruian_objekt": 20348304,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.3527362136008,
+            49.668610871802876
+          ]
+        },
+        {
+          "cislo_popisne": 1849,
+          "ruian_adresa": 20584695,
+          "ruian_objekt": 20348304,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.352917756882402,
+            49.66852495321144
+          ]
+        },
+        {
+          "cislo_popisne": 1850,
+          "ruian_adresa": 20584709,
+          "ruian_objekt": 20348312,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.35313795127735,
+            49.6684400804652
+          ]
+        },
+        {
+          "cislo_popisne": 1851,
+          "ruian_adresa": 20584717,
+          "ruian_objekt": 20348312,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.353352188892256,
+            49.66833908837422
+          ]
+        },
+        {
+          "cislo_popisne": 1852,
+          "ruian_adresa": 20584725,
+          "ruian_objekt": 20348339,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.35355421171902,
+            49.66824644655328
+          ]
+        },
+        {
+          "cislo_popisne": 1853,
+          "ruian_adresa": 20584733,
+          "ruian_objekt": 20348339,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.353773487810205,
+            49.66815475464092
+          ]
+        },
+        {
+          "cislo_popisne": 1854,
+          "ruian_adresa": 20584741,
+          "ruian_objekt": 20348339,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.353974822996953,
+            49.66808012101882
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1533.2555,
+        "z": 2994.4253,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Jeden stavebně souvislý osmivchodový blok 1847–1854. Barevné části od 1847: tlumená cihlová se světlými pásy, u 1850–1851 krémová a okrová, u 1852–1854 světle šedá s tmavými svislými pásy a barevnými rámy. Tři odlišné střešní povrchy z ortofota. Fasády z veřejných náhledů, neviditelné detaily aproximované.",
+      "facade_references": [
+        {
+          "address": 1854,
+          "url": "https://mapy.com/cs/zakladni?q=Beethovenova%201854%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923610&ds=2&x=18.3539780&y=49.6680826&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1850,
+          "url": "https://mapy.com/cs/zakladni?q=Beethovenova%201850%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923606&ds=2&x=18.3531411&y=49.6684425&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1847,
+          "url": "https://mapy.com/cs/zakladni?q=Beethovenova%201847%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923603&ds=2&x=18.3525403&y=49.6687004&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 20875,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -63.72372,
+            -0.18,
+            -44.8903
+          ],
+          [
+            63.75665,
+            26.49,
+            44.8634
+          ]
+        ],
+        "sha256": "6a02d73e4c9ece0439f0984023e034faa49a617f2bcbf3d5d752b131944f32c8"
+      }
+    },
+    {
+      "file": "modely/beethovenova-1855-1857.glb",
+      "street": "Beethovenova",
+      "ruian_building_ids": [
+        20348363
+      ],
+      "house_numbers": [
+        1855,
+        1856,
+        1857
+      ],
+      "pivot_lng_lat": [
+        18.35457765840109,
+        49.66846196390688
+      ],
+      "terrain_Bpv_m": 291.68,
+      "roof_surface_height_above_ground_m": 13.59,
+      "building_levels_modeled": 3,
+      "addresses": [
+        {
+          "cislo_popisne": 1855,
+          "ruian_adresa": 20584750,
+          "ruian_objekt": 20348363,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.354842938511112,
+            49.66845845259367
+          ]
+        },
+        {
+          "cislo_popisne": 1856,
+          "ruian_adresa": 20584768,
+          "ruian_objekt": 20348363,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.354569344349528,
+            49.66846368934753
+          ]
+        },
+        {
+          "cislo_popisne": 1857,
+          "ruian_adresa": 20584776,
+          "ruian_objekt": 20348363,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.354326468800515,
+            49.66849768718102
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1628.9797,
+        "z": 2985.0886,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Tři obytné úrovně, zvýšený sokl a tmavá plochá střecha. Na straně parkoviště krémové vodorovné pásy, lososová pole a vysunuté balkony se žlutými výplněmi. Opačná fasáda a dílčí členění jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1856,
+          "url": "https://mapy.com/cs/zakladni?q=Beethovenova%201856%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923612&ds=2&x=18.3545725&y=49.6684661&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1855,
+          "url": "https://mapy.com/cs/zakladni?q=Beethovenova%201855%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923611&ds=2&x=18.3548461&y=49.6684609&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 3020,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -27.26199,
+            -0.18,
+            -6.20448
+          ],
+          [
+            27.29873,
+            13.9,
+            7.07176
+          ]
+        ],
+        "sha256": "8efe77412295fb1e25a0836117e068b63488c9f0e056bd938b3508d8a7f2ed5d"
+      }
+    },
+    {
+      "file": "modely/beethovenova-1858.glb",
+      "street": "Beethovenova",
+      "ruian_building_ids": [
+        20348398
+      ],
+      "house_numbers": [
+        1858
+      ],
+      "pivot_lng_lat": [
+        18.35414862625471,
+        49.6687252205365
+      ],
+      "terrain_Bpv_m": 291.3,
+      "roof_surface_height_above_ground_m": 19.52,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1858,
+          "ruian_adresa": 20584784,
+          "ruian_objekt": 20348398,
+          "ulice": "Beethovenova",
+          "adresni_bod_lng_lat": [
+            18.354141053471505,
+            49.66874617586268
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1598.025,
+        "z": 2955.8076,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Samostatný šestipodlažní dům. Světlá plochá střecha a půdorys ověřeny na ortofotu, výška z DMP OK. Přes stromy částečně patrné světlé a tlumené lososové členění; přesný rytmus a protější strana aproximované.",
+      "facade_references": [
+        {
+          "address": 1858,
+          "url": "https://mapy.com/cs/zakladni?q=Beethovenova%201858%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923614&ds=2&x=18.3541442&y=49.6687486&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 2182,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -6.0243,
+            -0.18,
+            -9.3276
+          ],
+          [
+            6.62034,
+            20.65,
+            9.32432
+          ]
+        ],
+        "sha256": "bfa1a720f5519e265801b1aca1830f79ba96d72aeb9ec46b4661f069a5940861"
+      }
+    },
+    {
+      "file": "modely/beskydska-1711-1713.glb",
+      "street": "Beskydská",
+      "ruian_building_ids": [
+        20346921,
+        20346930,
+        20346948
+      ],
+      "house_numbers": [
+        1711,
+        1712,
+        1713
+      ],
+      "pivot_lng_lat": [
+        18.347516598390698,
+        49.66837085179181
+      ],
+      "terrain_Bpv_m": 294.97,
+      "roof_surface_height_above_ground_m": 16.34,
+      "building_levels_modeled": 5,
+      "addresses": [
+        {
+          "cislo_popisne": 1711,
+          "ruian_adresa": 20583311,
+          "ruian_objekt": 20346921,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.347439945867794,
+            49.66822309733012
+          ]
+        },
+        {
+          "cislo_popisne": 1712,
+          "ruian_adresa": 20583320,
+          "ruian_objekt": 20346930,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.347511648610826,
+            49.668397592917465
+          ]
+        },
+        {
+          "cislo_popisne": 1713,
+          "ruian_adresa": 20583338,
+          "ruian_objekt": 20346948,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.34758884596013,
+            49.66856941359279
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1119.5237,
+        "z": 2995.2226,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Pět podlaží podle RÚIAN. Ověřená studená světlá fasáda, tmavý sokl, úzké schodišťové řady a drobné střešní nástavby při východní fasádě. Opačná strana a rozměry nástaveb zjednodušené. Hřeben kolem 312,35 m Bpv podle DMP OK.",
+      "facade_references": [
+        {
+          "address": 1711,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201711%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923469&ds=2&x=18.3474431&y=49.6682255&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1712,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201712%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923470&ds=2&x=18.3475148&y=49.6684000&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1713,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201713%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923471&ds=2&x=18.3475920&y=49.6685719&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 3622,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -13.89405,
+            -0.18,
+            -31.21245
+          ],
+          [
+            13.88673,
+            17.38,
+            31.20401
+          ]
+        ],
+        "sha256": "da07f457313846bdbc99be3418573d82d8f3d433096e0f5ea365aa77104be002"
+      }
+    },
+    {
+      "file": "modely/beskydska-1714-1716.glb",
+      "street": "Beskydská",
+      "ruian_building_ids": [
+        20346956,
+        20346964,
+        20346972
+      ],
+      "house_numbers": [
+        1714,
+        1715,
+        1716
+      ],
+      "pivot_lng_lat": [
+        18.34687405805313,
+        49.66848306245314
+      ],
+      "terrain_Bpv_m": 294.92,
+      "roof_surface_height_above_ground_m": 16.47,
+      "building_levels_modeled": 5,
+      "addresses": [
+        {
+          "cislo_popisne": 1714,
+          "ruian_adresa": 20583346,
+          "ruian_objekt": 20346956,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.346801868291198,
+            49.66833418885177
+          ]
+        },
+        {
+          "cislo_popisne": 1715,
+          "ruian_adresa": 20583354,
+          "ruian_objekt": 20346964,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.346871007630853,
+            49.668507009629835
+          ]
+        },
+        {
+          "cislo_popisne": 1716,
+          "ruian_adresa": 20583362,
+          "ruian_objekt": 20346972,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.346939540413526,
+            49.66868340625752
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1073.1644,
+        "z": 2982.7419,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Pět podlaží podle RÚIAN. Šedobéžový severní štít s tmavým soklem a jednotlivými okny. Tvar valby ověřen na ortofotu, výška hřebene kolem 312,4 m Bpv z DMP OK. Podélné zakryté fasády jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1714,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201714%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923472&ds=2&x=18.3468050&y=49.6683366&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1715,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201715%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923473&ds=2&x=18.3468742&y=49.6685095&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1716,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201716%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923474&ds=2&x=18.3469427&y=49.6686859&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 4264,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -13.58202,
+            -0.18,
+            -31.2019
+          ],
+          [
+            13.68018,
+            17.51,
+            31.22762
+          ]
+        ],
+        "sha256": "57cbb40657a8be1126a770b5f2fb9dede4af9a43e9fc9cad285e16a570605f97"
+      }
+    },
+    {
+      "file": "modely/beskydska-1717-1719.glb",
+      "street": "Beskydská",
+      "ruian_building_ids": [
+        20346981,
+        20346999,
+        20347006
+      ],
+      "house_numbers": [
+        1717,
+        1718,
+        1719
+      ],
+      "pivot_lng_lat": [
+        18.346231195301705,
+        49.668596545995435
+      ],
+      "terrain_Bpv_m": 294.51,
+      "roof_surface_height_above_ground_m": 16.17,
+      "building_levels_modeled": 5,
+      "addresses": [
+        {
+          "cislo_popisne": 1717,
+          "ruian_adresa": 20583371,
+          "ruian_objekt": 20346981,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.346227356992525,
+            49.66842802815739
+          ]
+        },
+        {
+          "cislo_popisne": 1718,
+          "ruian_adresa": 20583389,
+          "ruian_objekt": 20346999,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.346221369940213,
+            49.66861078356896
+          ]
+        },
+        {
+          "cislo_popisne": 1719,
+          "ruian_adresa": 20583397,
+          "ruian_objekt": 20347006,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.346352902992347,
+            49.66874346183397
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1026.7818,
+        "z": 2970.1196,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Pět podlaží dle RÚIAN. ČÚZK: tmavá nízká valbová střecha s hřebenem cca 311,7 m Bpv. Štíty šedé s tmavým soklem a střední řadou oken; podélné fasády a detaily vchodů za stromy jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1717,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201717%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923475&ds=2&x=18.3462317&y=49.6684344&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1718,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201718%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923476&ds=2&x=18.3462245&y=49.6686132&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1719,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201719%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923477&ds=2&x=18.3463511&y=49.6687911&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 4364,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -13.68911,
+            -0.18,
+            -31.39172
+          ],
+          [
+            13.68514,
+            17.21,
+            31.40636
+          ]
+        ],
+        "sha256": "e56f83ae5fe9a3f34a44ee2df3caa297da863d515c6b4591a26ff8047e196387"
+      }
+    },
+    {
+      "file": "modely/beskydska-1720-1722.glb",
+      "street": "Beskydská",
+      "ruian_building_ids": [
+        20347014,
+        20347022,
+        20347031
+      ],
+      "house_numbers": [
+        1720,
+        1721,
+        1722
+      ],
+      "pivot_lng_lat": [
+        18.345585284944917,
+        49.668710342721035
+      ],
+      "terrain_Bpv_m": 294.4,
+      "roof_surface_height_above_ground_m": 13.26,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1720,
+          "ruian_adresa": 20583401,
+          "ruian_objekt": 20347014,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.345509528548593,
+            49.66855673272896
+          ]
+        },
+        {
+          "cislo_popisne": 1721,
+          "ruian_adresa": 20583419,
+          "ruian_objekt": 20347022,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.34558146854297,
+            49.668730430812154
+          ]
+        },
+        {
+          "cislo_popisne": 1722,
+          "ruian_adresa": 20583427,
+          "ruian_objekt": 20347031,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.345655699670395,
+            49.668903623510055
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 980.1793,
+        "z": 2957.4624,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Čtyři podlaží dle RÚIAN, plochá střecha se světlým, šedým a červenohnědým úsekem dle ortofota ČÚZK. Doložena oranžová fasáda a světlé štíty s úzkými okny; zakryté detaily a protější fasáda jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1720,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201720%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923478&ds=2&x=18.3455127&y=49.6685592&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1721,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201721%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923479&ds=2&x=18.3455846&y=49.6687329&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1722,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201722%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=9244319&ds=2&x=18.3456588&y=49.6689061&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 3276,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -13.7927,
+            -0.18,
+            -31.38976
+          ],
+          [
+            13.70544,
+            13.59,
+            31.26693
+          ]
+        ],
+        "sha256": "b965fea3faaaecd8d46e2fc17c5107c3a57d22eab25d80a7fb0b9c5dbd7b7272"
+      }
+    },
+    {
+      "file": "modely/beskydska-1723-1725.glb",
+      "street": "Beskydská",
+      "ruian_building_ids": [
+        20347049,
+        20347057,
+        20347065
+      ],
+      "house_numbers": [
+        1723,
+        1724,
+        1725
+      ],
+      "pivot_lng_lat": [
+        18.34493862840386,
+        49.66882386460252
+      ],
+      "terrain_Bpv_m": 294.21,
+      "roof_surface_height_above_ground_m": 13.01,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1723,
+          "ruian_adresa": 20583435,
+          "ruian_objekt": 20347049,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.344937427243714,
+            49.66865548131679
+          ]
+        },
+        {
+          "cislo_popisne": 1724,
+          "ruian_adresa": 20583443,
+          "ruian_objekt": 20347057,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.34494322410716,
+            49.66883951844304
+          ]
+        },
+        {
+          "cislo_popisne": 1725,
+          "ruian_adresa": 20583451,
+          "ruian_objekt": 20347065,
+          "ulice": "Beskydská",
+          "adresni_bod_lng_lat": [
+            18.345060930277253,
+            49.66897053341767
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 933.523,
+        "z": 2944.8358,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Půdorys a výšky ČÚZK, čtyři podlaží. Ze dvora je doložená krémově-broskvová fasáda a na jižním štítu světle růžové pásy a úzká okna. Kryté detaily a odvrácená strana jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1723,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201723%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923480&ds=2&x=18.3449406&y=49.6686579&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1724,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201724%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923481&ds=2&x=18.3449464&y=49.6688420&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1725,
+          "url": "https://mapy.com/cs/zakladni?q=Beskydsk%C3%A1%201725%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923482&ds=2&x=18.3450631&y=49.6690202&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 4692,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -13.87539,
+            -0.18,
+            -31.33423
+          ],
+          [
+            13.74699,
+            13.34,
+            31.42639
+          ]
+        ],
+        "sha256": "8e2dd3c92ccdf7659b4a67a9ea995ff9d0dae0f78d7d3eb3cc1aa818633ae535"
+      }
+    },
+    {
+      "file": "modely/bezrucova-390-393.glb",
+      "street": "Bezručova",
+      "ruian_building_ids": [
+        20335989
+      ],
+      "house_numbers": [
+        390,
+        391,
+        392,
+        393
+      ],
+      "pivot_lng_lat": [
+        18.343793719238807,
+        49.670171710275945
+      ],
+      "terrain_Bpv_m": 292.75,
+      "roof_surface_height_above_ground_m": 14.38,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 390,
+          "ruian_adresa": 20572336,
+          "ruian_objekt": 20335989,
+          "ulice": "Bezručova",
+          "adresni_bod_lng_lat": [
+            18.344046514446912,
+            49.670362940280974
+          ]
+        },
+        {
+          "cislo_popisne": 391,
+          "ruian_adresa": 20572344,
+          "ruian_objekt": 20335989,
+          "ulice": "Bezručova",
+          "adresni_bod_lng_lat": [
+            18.343858934523254,
+            49.670243139536616
+          ]
+        },
+        {
+          "cislo_popisne": 392,
+          "ruian_adresa": 20572352,
+          "ruian_objekt": 20335989,
+          "ulice": "Bezručova",
+          "adresni_bod_lng_lat": [
+            18.34371237496659,
+            49.67012117957887
+          ]
+        },
+        {
+          "cislo_popisne": 393,
+          "ruian_adresa": 20572361,
+          "ruian_objekt": 20335989,
+          "ulice": "Bezručova",
+          "adresni_bod_lng_lat": [
+            18.34357425079879,
+            49.66999851163742
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 850.9177,
+        "z": 2794.9203,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Půdorys a výšky ČÚZK, čtyři podlaží. Doložená garážová fasáda s balkony do jihovýchodní zeleně a členitá plochá střecha. Odvrácená fasáda a dílčí členění jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 393,
+          "url": "https://mapy.com/cs/zakladni?q=Bezru%C4%8Dova%20393%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10922388&ds=2&x=18.3435774&y=49.6700010&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 392,
+          "url": "https://mapy.com/cs/zakladni?q=Bezru%C4%8Dova%20392%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10922387&ds=2&x=18.3437155&y=49.6701236&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 390,
+          "url": "https://mapy.com/cs/zakladni?q=Bezru%C4%8Dova%20390%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10922385&ds=2&x=18.3440496&y=49.6703654&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 393,
+          "url": "https://www.helixreality.cz/reality/tisk/1-1-s-balkonem-na-riviere-mistek-1262/#page=1",
+          "fact": "Balkon do zeleně na jihovýchod, čtyři podlaží, bez výtahu."
+        }
+      ],
+      "quality_check": {
+        "triangles": 12040,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -27.24333,
+            -0.18,
+            -31.43044
+          ],
+          [
+            28.49342,
+            14.71,
+            32.26842
+          ]
+        ],
+        "sha256": "554cb0e66d358fafd3c23444071bfdc49f0fdfc6449f32f0a24164cea5ebe8a7"
+      }
+    },
+    {
+      "file": "modely/bezrucova-1778.glb",
+      "street": "Bezručova",
+      "ruian_building_ids": [
+        20347596
+      ],
+      "house_numbers": [
+        1778
+      ],
+      "pivot_lng_lat": [
+        18.344835548906275,
+        49.67104462212606
+      ],
+      "terrain_Bpv_m": 293.19,
+      "roof_surface_height_above_ground_m": 25.0,
+      "building_levels_modeled": 8,
+      "addresses": [
+        {
+          "cislo_popisne": 1778,
+          "ruian_adresa": 20583982,
+          "ruian_objekt": 20347596,
+          "ulice": "Bezručova",
+          "adresni_bod_lng_lat": [
+            18.344829192601637,
+            49.671067615330344
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 926.0858,
+        "z": 2697.8297,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Samostatná věž Bezručova 1778. Okrový štít s nepravidelně velkými okny, tmavý sokl a světlý pás pod střechou; části skryté stromy, přesné členění a vstup jsou orientační. Půdorys a výška ověřeny u ČÚZK.",
+      "facade_references": [
+        {
+          "address": 1778,
+          "url": "https://mapy.com/cs/zakladni?q=Bezru%C4%8Dova%201778%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923534&ds=2&x=18.3448323&y=49.6710701&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 2854,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -11.40772,
+            -0.18,
+            -11.81565
+          ],
+          [
+            11.44342,
+            26.13,
+            11.84757
+          ]
+        ],
+        "sha256": "eea9c858ac4e0e7d736b16c0099173e787f9d86bee65c32810e6daea972f7ae5"
+      }
+    },
+    {
+      "file": "modely/frydlantska-1738-1740.glb",
+      "street": "Frýdlantská",
+      "ruian_building_ids": [
+        20347197
+      ],
+      "house_numbers": [
+        1738,
+        1739,
+        1740
+      ],
+      "pivot_lng_lat": [
+        18.34553825946882,
+        49.6705204848148
+      ],
+      "terrain_Bpv_m": 293.68,
+      "roof_surface_height_above_ground_m": 19.22,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1738,
+          "ruian_adresa": 20583583,
+          "ruian_objekt": 20347197,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.34575477589952,
+            49.67042276851638
+          ]
+        },
+        {
+          "cislo_popisne": 1739,
+          "ruian_adresa": 20583591,
+          "ruian_objekt": 20347197,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.345546414125426,
+            49.67053814860861
+          ]
+        },
+        {
+          "cislo_popisne": 1740,
+          "ruian_adresa": 20583605,
+          "ruian_objekt": 20347197,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.345427123782358,
+            49.67067089245689
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 976.7864,
+        "z": 2756.1275,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Doložen blok G-57 se 3 vchody, 6 NP, suterénem, plochou střechou a strojovnami. Šedo-béžové a broskvové pruhy a zapuštěné lodžie pozorované; úplné rozložení zadních zábradlí a přesné zasklení aproximované.",
+      "facade_references": [
+        {
+          "address": 1738,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201738%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923495&ds=2&x=18.3457256&y=49.6703911&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1739,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201739%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923496&ds=2&x=18.3455495&y=49.6705406&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1740,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201740%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923497&ds=2&x=18.3453768&y=49.6706621&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "url": "https://d18-a.sdn.cz/d_18/c_attachment_qH_A/nQO0xPd86TCl5yxLorIWSwuo/ba49.pdf#page=2",
+          "date": "2025-04-08",
+          "supports": "Šest NP, jedno PP, tři vchody, systém G-57, výtahové strojovny."
+        },
+        {
+          "url": "https://www.sreality.cz/detail/prodej/byt/3%2B1/frydek-mistek-mistek-frydlantska/382144588",
+          "supports": "Doložena alespoň jedna zasklená lodžie."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6916,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -21.88438,
+            -0.18,
+            -24.6532
+          ],
+          [
+            21.81228,
+            20.27,
+            24.68297
+          ]
+        ],
+        "sha256": "3dea2bc842740eb24f8f013e7e87e9dd7a6fb85c8effd2a2ea99b0ad9d5a4b3a"
+      }
+    },
+    {
+      "file": "modely/frydlantska-1741-1746.glb",
+      "street": "Frýdlantská",
+      "ruian_building_ids": [
+        20347227,
+        20347235,
+        20347243,
+        20347251,
+        20347260,
+        20347278
+      ],
+      "house_numbers": [
+        1741,
+        1742,
+        1743,
+        1744,
+        1745,
+        1746
+      ],
+      "pivot_lng_lat": [
+        18.34669145582645,
+        49.669614850324656
+      ],
+      "terrain_Bpv_m": 294.22,
+      "roof_surface_height_above_ground_m": 19.44,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1741,
+          "ruian_adresa": 20583613,
+          "ruian_objekt": 20347227,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.346285142799452,
+            49.66994940711639
+          ]
+        },
+        {
+          "cislo_popisne": 1742,
+          "ruian_adresa": 20583621,
+          "ruian_objekt": 20347235,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.346447491889947,
+            49.66982544330056
+          ]
+        },
+        {
+          "cislo_popisne": 1743,
+          "ruian_adresa": 20583630,
+          "ruian_objekt": 20347243,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.34660142000144,
+            49.66970101501506
+          ]
+        },
+        {
+          "cislo_popisne": 1744,
+          "ruian_adresa": 20583648,
+          "ruian_objekt": 20347251,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.346762537511182,
+            49.66956732787287
+          ]
+        },
+        {
+          "cislo_popisne": 1745,
+          "ruian_adresa": 20583656,
+          "ruian_objekt": 20347260,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.346918717851185,
+            49.669447986306416
+          ]
+        },
+        {
+          "cislo_popisne": 1746,
+          "ruian_adresa": 20583664,
+          "ruian_objekt": 20347278,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.347078222549115,
+            49.6693191727791
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1059.9896,
+        "z": 2856.8576,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Souvislá plochá střecha: středy střech šesti částí na DMP OK 313,54 až 313,76 m Bpv, bez skoku na 1746. Barevné přechody uliční fasády podle snímků vchodů 1741, 1744 a 1746; zakryté části jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1746,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201746%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923503&ds=2&x=18.3470813&y=49.6693216&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1744,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201744%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923501&ds=2&x=18.3467657&y=49.6695698&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1741,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201741%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923498&ds=2&x=18.3462883&y=49.6699519&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 13878,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -39.16666,
+            -0.18,
+            -45.66209
+          ],
+          [
+            39.08659,
+            20.49,
+            45.69874
+          ]
+        ],
+        "sha256": "ec1a7b253dd19ea365ccda07669d3912fd4bbd19ca241680d669836fd201af79"
+      }
+    },
+    {
+      "file": "modely/frydlantska-1747.glb",
+      "street": "Frýdlantská",
+      "ruian_building_ids": [
+        20347286
+      ],
+      "house_numbers": [
+        1747
+      ],
+      "pivot_lng_lat": [
+        18.34764572064819,
+        49.66885963724705
+      ],
+      "terrain_Bpv_m": 294.73,
+      "roof_surface_height_above_ground_m": 24.43,
+      "building_levels_modeled": 8,
+      "addresses": [
+        {
+          "cislo_popisne": 1747,
+          "ruian_adresa": 20583672,
+          "ruian_objekt": 20347286,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.34764473046403,
+            49.668884975409775
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1128.8399,
+        "z": 2940.857,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Samostatný osmipodlažní dům. Malé páry otvorů mezi okenními sloupci na oranžovém uličním štítu a tmavý sokl podle snímku. Balustrády odvrácené strany zjednodušené.",
+      "facade_references": [
+        {
+          "address": 1747,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201747%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923504&ds=2&x=18.3476479&y=49.6688874&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 2834,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -11.84253,
+            -0.18,
+            -11.71481
+          ],
+          [
+            11.76329,
+            25.48,
+            11.62317
+          ]
+        ],
+        "sha256": "28fcbdfe7aa3686390eef5ea715527980a7c6c792aa88e160ea1c6ebac0f49c8"
+      }
+    },
+    {
+      "file": "modely/frydlantska-1748-1750.glb",
+      "street": "Frýdlantská",
+      "ruian_building_ids": [
+        20347294,
+        20347308,
+        20347316
+      ],
+      "house_numbers": [
+        1748,
+        1749,
+        1750
+      ],
+      "pivot_lng_lat": [
+        18.3473149037245,
+        49.66988415629556
+      ],
+      "terrain_Bpv_m": 293.93,
+      "roof_surface_height_above_ground_m": 18.79,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1748,
+          "ruian_adresa": 20583681,
+          "ruian_objekt": 20347294,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.34715895217512,
+            49.67002808204642
+          ]
+        },
+        {
+          "cislo_popisne": 1749,
+          "ruian_adresa": 20583699,
+          "ruian_objekt": 20347308,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.347309679761214,
+            49.66989941592509
+          ]
+        },
+        {
+          "cislo_popisne": 1750,
+          "ruian_adresa": 20583702,
+          "ruian_objekt": 20347316,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.347469786105442,
+            49.66977875610779
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1104.9714,
+        "z": 2826.9038,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Šest podlaží, béžové stěny a oranžové svislé pásy kolem zapuštěných lodžií k ulici; plochá světlá střecha s tmavými strojovnami. Detaily směrem do vnitrobloku zjednodušené.",
+      "facade_references": [
+        {
+          "address": 1750,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201750%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923507&ds=2&x=18.3474729&y=49.6697812&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1749,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201749%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923506&ds=2&x=18.3473128&y=49.6699019&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1748,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201748%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923505&ds=2&x=18.3471621&y=49.6700305&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 5960,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -21.88616,
+            -0.18,
+            -24.76226
+          ],
+          [
+            21.86056,
+            19.84,
+            24.774
+          ]
+        ],
+        "sha256": "b542fe2619cf159a102dfe91fb770616583d2518e05045d281a2054848aa540f"
+      }
+    },
+    {
+      "file": "modely/frydlantska-1787-1789.glb",
+      "street": "Frýdlantská",
+      "ruian_building_ids": [
+        20347685
+      ],
+      "house_numbers": [
+        1787,
+        1788,
+        1789
+      ],
+      "pivot_lng_lat": [
+        18.347022020992338,
+        49.67035532279956
+      ],
+      "terrain_Bpv_m": 293.22,
+      "roof_surface_height_above_ground_m": 24.91,
+      "building_levels_modeled": 8,
+      "addresses": [
+        {
+          "cislo_popisne": 1787,
+          "ruian_adresa": 20584075,
+          "ruian_objekt": 20347685,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.346875929605023,
+            49.6702369816772
+          ]
+        },
+        {
+          "cislo_popisne": 1788,
+          "ruian_adresa": 20584083,
+          "ruian_objekt": 20347685,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.347044190443693,
+            49.670374841767995
+          ]
+        },
+        {
+          "cislo_popisne": 1789,
+          "ruian_adresa": 20584091,
+          "ruian_objekt": 20347685,
+          "ulice": "Frýdlantská",
+          "adresni_bod_lng_lat": [
+            18.347191345235842,
+            49.670492318132275
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1083.8399,
+        "z": 2774.4978,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Osm podlaží, světle zelený jihozápadní štít a nízká světlá plochá střecha. Spodní fasádu zčásti kryjí stromy; detaily vchodů a balkónů jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1787,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201787%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923543&ds=2&x=18.3468790&y=49.6702395&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1788,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201788%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923544&ds=2&x=18.3470473&y=49.6703773&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1789,
+          "url": "https://mapy.com/cs/zakladni?q=Fr%C3%BDdlantsk%C3%A1%201789%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923545&ds=2&x=18.3471944&y=49.6704948&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 7514,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -21.80476,
+            -0.18,
+            -24.86602
+          ],
+          [
+            21.76286,
+            25.26,
+            24.86351
+          ]
+        ],
+        "sha256": "c5565685f094bfffd6543fccc4441517c4adf2946fcb6f41b7b5fd0ea7eb9190"
+      }
+    },
+    {
+      "file": "modely/gagarinova-1762-1764.glb",
+      "street": "Gagarinova",
+      "ruian_building_ids": [
+        20347430
+      ],
+      "house_numbers": [
+        1762,
+        1763,
+        1764
+      ],
+      "pivot_lng_lat": [
+        18.346735681623333,
+        49.67224906482144
+      ],
+      "terrain_Bpv_m": 290.25,
+      "roof_surface_height_above_ground_m": 19.27,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1762,
+          "ruian_adresa": 20583826,
+          "ruian_objekt": 20347430,
+          "ulice": "Gagarinova",
+          "adresni_bod_lng_lat": [
+            18.34654693861398,
+            49.67235847758985
+          ]
+        },
+        {
+          "cislo_popisne": 1763,
+          "ruian_adresa": 20583834,
+          "ruian_objekt": 20347430,
+          "ulice": "Gagarinova",
+          "adresni_bod_lng_lat": [
+            18.34674895512366,
+            49.6722523105035
+          ]
+        },
+        {
+          "cislo_popisne": 1764,
+          "ruian_adresa": 20583842,
+          "ruian_objekt": 20347430,
+          "ulice": "Gagarinova",
+          "adresni_bod_lng_lat": [
+            18.346917585746585,
+            49.67215901076413
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1063.1805,
+        "z": 2563.8643,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Samostatný třívchodový blok 1762–1764, světlý pískový štít, hnědý sokl a průběžná světlá střecha. Náhledy skrz stromy; skryté členění a lodžie jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1764,
+          "url": "https://mapy.com/cs/zakladni?q=Gagarinova%201764%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923521&ds=2&x=18.3469206&y=49.6721615&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1762,
+          "url": "https://mapy.com/cs/zakladni?q=Gagarinova%201762%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923519&ds=2&x=18.3465500&y=49.6723610&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6110,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -24.68786,
+            -0.18,
+            -21.95784
+          ],
+          [
+            24.70008,
+            20.4,
+            21.95069
+          ]
+        ],
+        "sha256": "eb0a8a78cb5f1652fd396d51854e7f8945b8b5ca41b73e8dc43b563171844875"
+      }
+    },
+    {
+      "file": "modely/gagarinova-1765-1767.glb",
+      "street": "Gagarinova",
+      "ruian_building_ids": [
+        20347472
+      ],
+      "house_numbers": [
+        1765,
+        1766,
+        1767
+      ],
+      "pivot_lng_lat": [
+        18.346273970768564,
+        49.67188708092874
+      ],
+      "terrain_Bpv_m": 290.62,
+      "roof_surface_height_above_ground_m": 19.33,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1765,
+          "ruian_adresa": 20583851,
+          "ruian_objekt": 20347472,
+          "ulice": "Gagarinova",
+          "adresni_bod_lng_lat": [
+            18.346084680196014,
+            49.671999124845414
+          ]
+        },
+        {
+          "cislo_popisne": 1766,
+          "ruian_adresa": 20583869,
+          "ruian_objekt": 20347472,
+          "ulice": "Gagarinova",
+          "adresni_bod_lng_lat": [
+            18.34627692948268,
+            49.67188790834485
+          ]
+        },
+        {
+          "cislo_popisne": 1767,
+          "ruian_adresa": 20583877,
+          "ruian_objekt": 20347472,
+          "ulice": "Gagarinova",
+          "adresni_bod_lng_lat": [
+            18.34646521154021,
+            49.671808054825775
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1029.868,
+        "z": 2604.1264,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Samostatný třívchodový blok 1765–1767. K fasádě s vchody směřují tři chodníky, světlé broskvové a pískové pásy a tmavý sokl. Protější fasáda a detaily lodžií jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1767,
+          "url": "https://mapy.com/cs/zakladni?q=Gagarinova%201767%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923524&ds=2&x=18.3464683&y=49.6718105&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1765,
+          "url": "https://mapy.com/cs/zakladni?q=Gagarinova%201765%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923522&ds=2&x=18.3460877&y=49.6720016&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6014,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -24.89846,
+            -0.18,
+            -21.71201
+          ],
+          [
+            24.87897,
+            20.46,
+            21.7777
+          ]
+        ],
+        "sha256": "3805971aea928b1fc46fffe993ade4c98585348de77d3d6d0983d932c55fb539"
+      }
+    },
+    {
+      "file": "modely/josefa-lady-1726-1728.glb",
+      "street": "Josefa Lady",
+      "ruian_building_ids": [
+        20347073,
+        20347081,
+        20347090
+      ],
+      "house_numbers": [
+        1726,
+        1727,
+        1728
+      ],
+      "pivot_lng_lat": [
+        18.344166491,
+        49.669267552
+      ],
+      "terrain_Bpv_m": 293.68,
+      "roof_surface_height_above_ground_m": 19.01,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1726,
+          "ruian_adresa": 20583460,
+          "ruian_objekt": 20347073,
+          "ulice": "Josefa Lady",
+          "adresni_bod_lng_lat": [
+            18.344389477337643,
+            49.669245081695195
+          ]
+        },
+        {
+          "cislo_popisne": 1727,
+          "ruian_adresa": 20583478,
+          "ruian_objekt": 20347081,
+          "ulice": "Josefa Lady",
+          "adresni_bod_lng_lat": [
+            18.344152166963156,
+            49.66928956249077
+          ]
+        },
+        {
+          "cislo_popisne": 1728,
+          "ruian_adresa": 20583486,
+          "ruian_objekt": 20347090,
+          "ulice": "Josefa Lady",
+          "adresni_bod_lng_lat": [
+            18.343909240167662,
+            49.669330213890305
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 877.8132,
+        "z": 2895.4862,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Umístění z RÚIAN. Rozměry orientační pro hru, fasáda je herní rekonstrukce, nikoli fotogrammetrie. Některé boky/zadní fasády, polohy vstupních dveří a detaily balkonů jsou aproximací.",
+      "facade_references": [
+        {
+          "url": "https://d18-a.sdn.cz/d_18/c_attachment_gY_F/3g4B.pdf#page=1",
+          "description": "fasáda_severního_bloku"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Josefa_Lady_(Frýdek-Místek)",
+          "description": "foto_omítek_a_členění_ulice"
+        }
+      ],
+      "quality_check": {
+        "triangles": 7552,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -27.78395,
+            -0.16,
+            -12.78463
+          ],
+          [
+            27.85269,
+            20.25,
+            12.78066
+          ]
+        ],
+        "sha256": "bed5564dfc61623e6cce71bb59b42c97887ebed263c9df391b84951d11929266"
+      },
+      "existing_outer_OSM_way_id_in_pilot": 49199186
+    },
+    {
+      "file": "modely/josefa-lady-1729-1731.glb",
+      "street": "Josefa Lady",
+      "ruian_building_ids": [
+        20347103
+      ],
+      "house_numbers": [
+        1729,
+        1730,
+        1731
+      ],
+      "pivot_lng_lat": [
+        18.344308632,
+        49.669667828
+      ],
+      "terrain_Bpv_m": 293.83,
+      "roof_surface_height_above_ground_m": 18.96,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1729,
+          "ruian_adresa": 20583494,
+          "ruian_objekt": 20347103,
+          "ulice": "Josefa Lady",
+          "adresni_bod_lng_lat": [
+            18.34406239074739,
+            49.66974796522031
+          ]
+        },
+        {
+          "cislo_popisne": 1730,
+          "ruian_adresa": 20583508,
+          "ruian_objekt": 20347103,
+          "ulice": "Josefa Lady",
+          "adresni_bod_lng_lat": [
+            18.3443121088456,
+            49.669688377778826
+          ]
+        },
+        {
+          "cislo_popisne": 1731,
+          "ruian_adresa": 20583516,
+          "ruian_objekt": 20347103,
+          "ulice": "Josefa Lady",
+          "adresni_bod_lng_lat": [
+            18.34454338452789,
+            49.66963796919901
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 888.0687,
+        "z": 2850.9651,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Umístění z RÚIAN. Rozměry orientační pro hru, fasáda je herní rekonstrukce, nikoli fotogrammetrie. Některé boky/zadní fasády, polohy vstupních dveří a detaily balkonů jsou aproximací.",
+      "facade_references": [
+        {
+          "url": "https://d18-a.sdn.cz/d_18/c_attachment_gY_F/3g4B.pdf#page=1",
+          "description": "fasáda_severního_bloku"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Josefa_Lady_(Frýdek-Místek)",
+          "description": "foto_omítek_a_členění_ulice"
+        }
+      ],
+      "quality_check": {
+        "triangles": 6160,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -27.41253,
+            -0.16,
+            -15.74598
+          ],
+          [
+            27.46972,
+            20.2,
+            15.75587
+          ]
+        ],
+        "sha256": "8f8ce903e51bd8439b624a47e0578e5d49ac4c386f7c31d0276f45a5aee96a5b"
+      },
+      "existing_outer_OSM_way_id_in_pilot": 48849251
+    },
+    {
+      "file": "modely/josefa-myslivecka-1879.glb",
+      "street": "Josefa Myslivečka",
+      "ruian_building_ids": [
+        20348606
+      ],
+      "house_numbers": [
+        1879
+      ],
+      "pivot_lng_lat": [
+        18.352109527823696,
+        49.6665844584063
+      ],
+      "terrain_Bpv_m": 295.95,
+      "roof_surface_height_above_ground_m": 19.69,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1879,
+          "ruian_adresa": 20584997,
+          "ruian_objekt": 20348606,
+          "ulice": "Josefa Myslivečka",
+          "adresni_bod_lng_lat": [
+            18.352098320137994,
+            49.66660186896533
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1450.9039,
+        "z": 3193.9161,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Samostatný šestipodlažní dům 1879. Půdorys, orientace, světlá plochá střecha a výška dle ČÚZK. Náhled u adresy ukazuje sousední 1882, nikoli tento dům; fasádní detaily a poloha vstupu jsou proto aproximované.",
+      "facade_references": [],
+      "quality_check": {
+        "triangles": 2146,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -10.60988,
+            -0.18,
+            -10.6891
+          ],
+          [
+            10.61456,
+            20.82,
+            10.7102
+          ]
+        ],
+        "sha256": "87481f9565461f8c2260923904b059128cd7da390d5ad97578ec3b1f93673fff"
+      }
+    },
+    {
+      "file": "modely/josefa-myslivecka-1880-1882.glb",
+      "street": "Josefa Myslivečka",
+      "ruian_building_ids": [
+        20348614,
+        20348622,
+        20348631
+      ],
+      "house_numbers": [
+        1880,
+        1881,
+        1882
+      ],
+      "pivot_lng_lat": [
+        18.352113417823507,
+        49.66620457913305
+      ],
+      "terrain_Bpv_m": 296.35,
+      "roof_surface_height_above_ground_m": 13.57,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1880,
+          "ruian_adresa": 20585004,
+          "ruian_objekt": 20348614,
+          "ulice": "Josefa Myslivečka",
+          "adresni_bod_lng_lat": [
+            18.352280259146507,
+            49.666116327900085
+          ]
+        },
+        {
+          "cislo_popisne": 1881,
+          "ruian_adresa": 20585012,
+          "ruian_objekt": 20348622,
+          "ulice": "Josefa Myslivečka",
+          "adresni_bod_lng_lat": [
+            18.3521084111839,
+            49.66622596936453
+          ]
+        },
+        {
+          "cislo_popisne": 1882,
+          "ruian_adresa": 20585021,
+          "ruian_objekt": 20348631,
+          "ulice": "Josefa Myslivečka",
+          "adresni_bod_lng_lat": [
+            18.35193166487735,
+            49.66632947555354
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1451.1845,
+        "z": 3236.1686,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Čtyři obytné úrovně v řadě tří vchodů. Jihozápadní strana s korálovým středem, hnědožlutým severozápadem, krémovým a okrovým jihovýchodem a odlišnými širšími prosklenými balkony. Na severovýchodní straně jsou z ortofota vidět přístupy ke všem třem vchodům; jejich sokl a přesný detail této fasády jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1880,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Myslive%C4%8Dka%201880%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923636&ds=2&x=18.3522835&y=49.6661187&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1881,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Myslive%C4%8Dka%201881%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923637&ds=2&x=18.3521116&y=49.6662284&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1882,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Myslive%C4%8Dka%201882%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923638&ds=2&x=18.3519349&y=49.6663319&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 5517,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -23.54887,
+            -0.18,
+            -23.23556
+          ],
+          [
+            23.46608,
+            13.88,
+            23.26077
+          ]
+        ],
+        "sha256": "e4af0d241661ba81bcd45903942a7cd10b6eb6d35eade4d46e57af1de075e9bb"
+      }
+    },
+    {
+      "file": "modely/josefa-suka-1751-1753.glb",
+      "street": "Josefa Suka",
+      "ruian_building_ids": [
+        20347324
+      ],
+      "house_numbers": [
+        1751,
+        1752,
+        1753
+      ],
+      "pivot_lng_lat": [
+        18.348016119160597,
+        49.669750534527246
+      ],
+      "terrain_Bpv_m": 293.43,
+      "roof_surface_height_above_ground_m": 13.8,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1751,
+          "ruian_adresa": 20583711,
+          "ruian_objekt": 20347324,
+          "ulice": "Josefa Suka",
+          "adresni_bod_lng_lat": [
+            18.347807515053386,
+            49.66966066879449
+          ]
+        },
+        {
+          "cislo_popisne": 1752,
+          "ruian_adresa": 20583729,
+          "ruian_objekt": 20347324,
+          "ulice": "Josefa Suka",
+          "adresni_bod_lng_lat": [
+            18.348007641642404,
+            49.669776011074866
+          ]
+        },
+        {
+          "cislo_popisne": 1753,
+          "ruian_adresa": 20583737,
+          "ruian_objekt": 20347324,
+          "ulice": "Josefa Suka",
+          "adresni_bod_lng_lat": [
+            18.348245777847083,
+            49.66987819848768
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1155.5642,
+        "z": 2841.766,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Čtyři podlaží, lososová fasáda s vystupujícími balkony a šedý sokl podle snímků domu. Střecha z ortofota a DMP OK. Zakryté části jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1751,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Suka%201751%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923508&ds=2&x=18.3478106&y=49.6696631&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1752,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Suka%201752%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923509&ds=2&x=18.3480108&y=49.6697785&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1753,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Suka%201753%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923510&ds=2&x=18.3482489&y=49.6698807&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 3952,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -27.57077,
+            -0.18,
+            -24.18121
+          ],
+          [
+            27.56439,
+            14.17,
+            24.20764
+          ]
+        ],
+        "sha256": "e54d19ee83af057778f3fe9f46e45e5012c61b7b5ee767b4b812bc46d47bb787"
+      }
+    },
+    {
+      "file": "modely/josefa-suka-1754-1756.glb",
+      "street": "Josefa Suka",
+      "ruian_building_ids": [
+        20347375
+      ],
+      "house_numbers": [
+        1754,
+        1755,
+        1756
+      ],
+      "pivot_lng_lat": [
+        18.3484548192667,
+        49.669407010036565
+      ],
+      "terrain_Bpv_m": 293.39,
+      "roof_surface_height_above_ground_m": 14.62,
+      "building_levels_modeled": 5,
+      "addresses": [
+        {
+          "cislo_popisne": 1754,
+          "ruian_adresa": 20583745,
+          "ruian_objekt": 20347375,
+          "ulice": "Josefa Suka",
+          "adresni_bod_lng_lat": [
+            18.348232104853423,
+            49.669310142935394
+          ]
+        },
+        {
+          "cislo_popisne": 1755,
+          "ruian_adresa": 20583753,
+          "ruian_objekt": 20347375,
+          "ulice": "Josefa Suka",
+          "adresni_bod_lng_lat": [
+            18.34844601252216,
+            49.669421100785826
+          ]
+        },
+        {
+          "cislo_popisne": 1756,
+          "ruian_adresa": 20583761,
+          "ruian_objekt": 20347375,
+          "ulice": "Josefa Suka",
+          "adresni_bod_lng_lat": [
+            18.3486647313239,
+            49.669540985831105
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1187.2164,
+        "z": 2879.9749,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Na ortofotu doložená plochá zelená střecha, průhledy mezi stromy umožňují rozlišit teplou oranžovou fasádu. Detail lodžií a rozmístění některých oken je odhad. Pět úrovní podle RÚIAN včetně vstupního podlaží.",
+      "facade_references": [
+        {
+          "address": 1755,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Suka%201755%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923512&ds=2&x=18.3484491&y=49.6694236&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1756,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Suka%201756%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923513&ds=2&x=18.3486679&y=49.6695434&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 5102,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -27.45959,
+            -0.18,
+            -24.20199
+          ],
+          [
+            27.59923,
+            14.99,
+            24.20316
+          ]
+        ],
+        "sha256": "7a5b9634cff3c087f742142723f653b80a5d5237384fab2abfa00835dd938388"
+      }
+    },
+    {
+      "file": "modely/josefa-suka-1840.glb",
+      "street": "Josefa Suka",
+      "ruian_building_ids": [
+        20348215
+      ],
+      "house_numbers": [
+        1840
+      ],
+      "pivot_lng_lat": [
+        18.35063348361012,
+        49.66977329309239
+      ],
+      "terrain_Bpv_m": 290.96,
+      "roof_surface_height_above_ground_m": 39.77,
+      "building_levels_modeled": 13,
+      "addresses": [
+        {
+          "cislo_popisne": 1840,
+          "ruian_adresa": 20584601,
+          "ruian_objekt": 20348215,
+          "ulice": "Josefa Suka",
+          "adresni_bod_lng_lat": [
+            18.350631128872717,
+            49.66979859750103
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1344.4072,
+        "z": 2839.2346,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Oficiálně 14 podlaží včetně možné podzemní úrovně, na modelu 13 nad terénem dle výšky. Ortofoto ukazuje světlou lososovou fasádu a tmavší svislý pás. Zastíněné fasády a lodžie aproximované. Sousední nízká obchodní stavba není součástí tohoto GLB.",
+      "facade_references": [
+        {
+          "address": 1840,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Suka%201840%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923596&ds=2&x=18.3506342&y=49.6698011&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6814,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -10.72801,
+            -0.18,
+            -11.80669
+          ],
+          [
+            10.83529,
+            40.82,
+            12.10113
+          ]
+        ],
+        "sha256": "6d89b0b0aabc8d6862365235d24e06c6a34226ccc8bead272f6afb6dfd434f2b"
+      }
+    },
+    {
+      "file": "modely/josefa-suka-1845.glb",
+      "street": "Josefa Suka",
+      "ruian_building_ids": [
+        20348266
+      ],
+      "house_numbers": [
+        1845
+      ],
+      "pivot_lng_lat": [
+        18.349312283703703,
+        49.6699783013117
+      ],
+      "terrain_Bpv_m": 291.18,
+      "roof_surface_height_above_ground_m": 39.76,
+      "building_levels_modeled": 12,
+      "addresses": [
+        {
+          "cislo_popisne": 1845,
+          "ruian_adresa": 20584652,
+          "ruian_objekt": 20348266,
+          "ulice": "Josefa Suka",
+          "adresni_bod_lng_lat": [
+            18.349314488429172,
+            49.66999954283398
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1249.0825,
+        "z": 2816.4324,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Žlutá fasáda, jižní červenohnědé balkonové pásy a tmavší sokl podle snímku. Dvanáct nadzemních pater odvozeno z výšky a typově shodné sousední budovy; zakryté detaily jsou aproximované.",
+      "facade_references": [
+        {
+          "address": 1845,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Suka%201845%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923601&ds=2&x=18.3493176&y=49.6700020&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6254,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -10.6509,
+            -0.18,
+            -11.77697
+          ],
+          [
+            10.76904,
+            40.81,
+            12.38145
+          ]
+        ],
+        "sha256": "bf58846b83ed15812f780532aeeb8537e01252fbe8cf2cada7ed262174ee515f"
+      }
+    },
+    {
+      "file": "modely/josefa-suka-1846.glb",
+      "street": "Josefa Suka",
+      "ruian_building_ids": [
+        20348274
+      ],
+      "house_numbers": [
+        1846
+      ],
+      "pivot_lng_lat": [
+        18.348014909246437,
+        49.6702605657991
+      ],
+      "terrain_Bpv_m": 292.57,
+      "roof_surface_height_above_ground_m": 39.4,
+      "building_levels_modeled": 12,
+      "addresses": [
+        {
+          "cislo_popisne": 1846,
+          "ruian_adresa": 20584661,
+          "ruian_objekt": 20348274,
+          "ulice": "Josefa Suka",
+          "adresni_bod_lng_lat": [
+            18.348013236826116,
+            49.67028253293118
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1155.4769,
+        "z": 2785.0372,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Podle inzerce 12 nadzemních podlaží a široký balkon orientovaný k Beskydám. Půdorys a výška podle ČÚZK, poloha balkonů z ortofota a fotografie z bytu. Barevnost a zakryté podrobnosti fasád aproximované.",
+      "facade_references": [
+        {
+          "address": 1846,
+          "url": "https://mapy.com/cs/zakladni?q=Josefa%20Suka%201846%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923602&ds=2&x=18.3480163&y=49.6702850&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "url": "https://www.realitysvami.cz/prodej-bytu-3-kk-frydek-mistek-okres-frydek-mistek-prodej-bytu-3-kk-60-m2-frydek-mistek-716",
+          "supports": "12 nadzemních podlaží a dva balkony, jeden přes dvě místnosti s výhledem k Beskydám."
+        }
+      ],
+      "quality_check": {
+        "triangles": 6254,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -10.83414,
+            -0.18,
+            -11.8789
+          ],
+          [
+            10.91857,
+            40.45,
+            12.47481
+          ]
+        ],
+        "sha256": "9690a4265ac48d4bca8bf3eb2daa10b63c61a8a4ffc753270a25af0b67722523"
+      }
+    },
+    {
+      "file": "modely/mozartova-1779-1786.glb",
+      "street": "Mozartova",
+      "ruian_building_ids": [
+        20347600,
+        20347634,
+        20347669
+      ],
+      "house_numbers": [
+        1779,
+        1780,
+        1781,
+        1782,
+        1783,
+        1784,
+        1785,
+        1786
+      ],
+      "pivot_lng_lat": [
+        18.352182657367138,
+        49.67034164037847
+      ],
+      "terrain_Bpv_m": 290.23,
+      "roof_surface_height_above_ground_m": 25.46,
+      "building_levels_modeled": 8,
+      "addresses": [
+        {
+          "cislo_popisne": 1779,
+          "ruian_adresa": 20583991,
+          "ruian_objekt": 20347600,
+          "ulice": "Mozartova",
+          "adresni_bod_lng_lat": [
+            18.351387989306062,
+            49.67011343536888
+          ]
+        },
+        {
+          "cislo_popisne": 1780,
+          "ruian_adresa": 20584008,
+          "ruian_objekt": 20347600,
+          "ulice": "Mozartova",
+          "adresni_bod_lng_lat": [
+            18.351618295817133,
+            49.67017349606936
+          ]
+        },
+        {
+          "cislo_popisne": 1781,
+          "ruian_adresa": 20584016,
+          "ruian_objekt": 20347600,
+          "ulice": "Mozartova",
+          "adresni_bod_lng_lat": [
+            18.35184078599472,
+            49.670245487710865
+          ]
+        },
+        {
+          "cislo_popisne": 1782,
+          "ruian_adresa": 20584024,
+          "ruian_objekt": 20347634,
+          "ulice": "Mozartova",
+          "adresni_bod_lng_lat": [
+            18.352060983232004,
+            49.67030950224891
+          ]
+        },
+        {
+          "cislo_popisne": 1783,
+          "ruian_adresa": 20584032,
+          "ruian_objekt": 20347634,
+          "ulice": "Mozartova",
+          "adresni_bod_lng_lat": [
+            18.35229026046743,
+            49.67037744538674
+          ]
+        },
+        {
+          "cislo_popisne": 1784,
+          "ruian_adresa": 20584041,
+          "ruian_objekt": 20347669,
+          "ulice": "Mozartova",
+          "adresni_bod_lng_lat": [
+            18.352524003449943,
+            49.67043994930355
+          ]
+        },
+        {
+          "cislo_popisne": 1785,
+          "ruian_adresa": 20584059,
+          "ruian_objekt": 20347669,
+          "ulice": "Mozartova",
+          "adresni_bod_lng_lat": [
+            18.35274806751781,
+            49.67050417543877
+          ]
+        },
+        {
+          "cislo_popisne": 1786,
+          "ruian_adresa": 20584067,
+          "ruian_objekt": 20347669,
+          "ulice": "Mozartova",
+          "adresni_bod_lng_lat": [
+            18.35298170839211,
+            49.67058129058744
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1456.1802,
+        "z": 2776.0196,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Jednotný blok osmi vchodů 1779–1786. U vstupů střídání teplých hnědých, pískových a šedobéžových vodorovných pásů; na jižní fasádě lodžie. Východní část střechy tmavší. Výška střechy téměř stejná u všech tří částí i přes odlišný počet podlaží v RÚIAN.",
+      "facade_references": [
+        {
+          "address": 1779,
+          "url": "https://mapy.com/cs/zakladni?q=Mozartova%201779%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923535&ds=2&x=18.3513911&y=49.6701159&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1782,
+          "url": "https://mapy.com/cs/zakladni?q=Mozartova%201782%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923538&ds=2&x=18.3520641&y=49.6703120&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1786,
+          "url": "https://mapy.com/cs/zakladni?q=Mozartova%201786%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923542&ds=2&x=18.3529848&y=49.6705838&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 20809,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -68.47479,
+            -0.18,
+            -35.42846
+          ],
+          [
+            68.57659,
+            26.59,
+            35.35933
+          ]
+        ],
+        "sha256": "80959f877fd3e8d8a55b97abe577fecb7aff82f1e58ca3c6efc56385f4988b67"
+      }
+    },
+    {
+      "file": "modely/mozartova-1799.glb",
+      "street": "Mozartova",
+      "ruian_building_ids": [
+        20347804
+      ],
+      "house_numbers": [
+        1799
+      ],
+      "pivot_lng_lat": [
+        18.352167474097634,
+        49.67090225813268
+      ],
+      "terrain_Bpv_m": 290.09,
+      "roof_surface_height_above_ground_m": 19.5,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1799,
+          "ruian_adresa": 20584199,
+          "ruian_objekt": 20347804,
+          "ulice": "Mozartova",
+          "adresni_bod_lng_lat": [
+            18.352160758545324,
+            49.67092542925727
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1455.0847,
+        "z": 2713.6643,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Samostatný šestipodlažní dům 1799. Okrová fasáda s rovnou čelní stěnou k parkovišti a tmavší střešní krytina. Protější strana a detaily lodžií jsou orientační.",
+      "facade_references": [
+        {
+          "address": 1799,
+          "url": "https://mapy.com/cs/zakladni?q=Mozartova%201799%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923555&ds=2&x=18.3521638&y=49.6709279&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 2042,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -6.56964,
+            -0.18,
+            -9.62641
+          ],
+          [
+            6.87712,
+            20.63,
+            9.64771
+          ]
+        ],
+        "sha256": "5ac966f06a0adb5171ff4e3152a074af156d183b1fed295fddd1faa70e697dfb"
+      }
+    },
+    {
+      "file": "modely/vaclava-talicha-1863.glb",
+      "street": "Václava Talicha",
+      "ruian_building_ids": [
+        20348444
+      ],
+      "house_numbers": [
+        1863
+      ],
+      "pivot_lng_lat": [
+        18.35345943899647,
+        49.66757400819536
+      ],
+      "terrain_Bpv_m": 293.14,
+      "roof_surface_height_above_ground_m": 19.18,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1863,
+          "ruian_adresa": 20584831,
+          "ruian_objekt": 20348444,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.353449171699765,
+            49.667594137323704
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1548.3001,
+        "z": 3083.8524,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Samostatný šestipodlažní dům. Světlá plochá střecha a půdorys ověřeny na ortofotu, výška z DMP OK. Dům převážně zakrytý stromy, vzhled fasád aproximovaný podle neúplných záběrů.",
+      "facade_references": [
+        {
+          "address": 1863,
+          "url": "https://mapy.com/cs/zakladni?q=V%C3%A1clava%20Talicha%201863%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923619&ds=2&x=18.3534523&y=49.6675966&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 2182,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -9.42753,
+            -0.18,
+            -10.92501
+          ],
+          [
+            9.40031,
+            20.31,
+            10.88303
+          ]
+        ],
+        "sha256": "e5e0498067f6af79ca4a7367d9763f73f6cad50e5237cb8625aa8a49d9be5abc"
+      }
+    },
+    {
+      "file": "modely/vaclava-talicha-1864-1866.glb",
+      "street": "Václava Talicha",
+      "ruian_building_ids": [
+        20348452,
+        20348461,
+        20348479
+      ],
+      "house_numbers": [
+        1864,
+        1865,
+        1866
+      ],
+      "pivot_lng_lat": [
+        18.353642297035368,
+        49.66721569520747
+      ],
+      "terrain_Bpv_m": 293.36,
+      "roof_surface_height_above_ground_m": 13.52,
+      "building_levels_modeled": 4,
+      "addresses": [
+        {
+          "cislo_popisne": 1864,
+          "ruian_adresa": 20584849,
+          "ruian_objekt": 20348452,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.35386218002094,
+            49.667167972062565
+          ]
+        },
+        {
+          "cislo_popisne": 1865,
+          "ruian_adresa": 20584857,
+          "ruian_objekt": 20348461,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.35363399207342,
+            49.66723535140037
+          ]
+        },
+        {
+          "cislo_popisne": 1866,
+          "ruian_adresa": 20584865,
+          "ruian_objekt": 20348479,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.353409990314372,
+            49.667307923748524
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1561.4933,
+        "z": 3123.7061,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Čtyři obytné úrovně v řadě tří vchodů. Meruňková a broskvová fasáda s bledší částí na východě, červenohnědé balkony k parkovišti. Půdorys a tři střešní díly odpovídají ortofotu; protější fasáda je aproximovaná.",
+      "facade_references": [
+        {
+          "address": 1864,
+          "url": "https://mapy.com/cs/zakladni?q=V%C3%A1clava%20Talicha%201864%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923620&ds=2&x=18.3538654&y=49.6671704&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1865,
+          "url": "https://mapy.com/cs/zakladni?q=V%C3%A1clava%20Talicha%201865%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923621&ds=2&x=18.3536372&y=49.6672378&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 3964,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -27.01715,
+            -0.18,
+            -17.44807
+          ],
+          [
+            27.06794,
+            13.83,
+            17.37733
+          ]
+        ],
+        "sha256": "9633cd92f9fc4be1698aed7c73260f04c033f56be90ee67e37ba589519540662"
+      }
+    },
+    {
+      "file": "modely/vaclava-talicha-1867-1874.glb",
+      "street": "Václava Talicha",
+      "ruian_building_ids": [
+        20348487,
+        20348509,
+        20348533
+      ],
+      "house_numbers": [
+        1867,
+        1868,
+        1869,
+        1870,
+        1871,
+        1872,
+        1873,
+        1874
+      ],
+      "pivot_lng_lat": [
+        18.35224292102733,
+        49.66744009512205
+      ],
+      "terrain_Bpv_m": 294.22,
+      "roof_surface_height_above_ground_m": 25.14,
+      "building_levels_modeled": 8,
+      "addresses": [
+        {
+          "cislo_popisne": 1867,
+          "ruian_adresa": 20584873,
+          "ruian_objekt": 20348487,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.351758518778045,
+            49.667855445594896
+          ]
+        },
+        {
+          "cislo_popisne": 1868,
+          "ruian_adresa": 20584881,
+          "ruian_objekt": 20348487,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.351923298797143,
+            49.66772123230855
+          ]
+        },
+        {
+          "cislo_popisne": 1869,
+          "ruian_adresa": 20584890,
+          "ruian_objekt": 20348509,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.352061770546996,
+            49.667595765934614
+          ]
+        },
+        {
+          "cislo_popisne": 1870,
+          "ruian_adresa": 20584903,
+          "ruian_objekt": 20348509,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.35221454624093,
+            49.66747785495176
+          ]
+        },
+        {
+          "cislo_popisne": 1871,
+          "ruian_adresa": 20584911,
+          "ruian_objekt": 20348509,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.352366368337243,
+            49.667339588677336
+          ]
+        },
+        {
+          "cislo_popisne": 1872,
+          "ruian_adresa": 20584920,
+          "ruian_objekt": 20348533,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.352522848957634,
+            49.66720609055649
+          ]
+        },
+        {
+          "cislo_popisne": 1873,
+          "ruian_adresa": 20584938,
+          "ruian_objekt": 20348533,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.35268657959704,
+            49.667080932205984
+          ]
+        },
+        {
+          "cislo_popisne": 1874,
+          "ruian_adresa": 20584946,
+          "ruian_objekt": 20348533,
+          "ulice": "Václava Talicha",
+          "adresni_bod_lng_lat": [
+            18.352819267204872,
+            49.6669528906539
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 1460.5282,
+        "z": 3098.747,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Souvislý osmivchodový bytový blok 1867–1874, nikoli nízká stavba; jediná úroveň v RÚIAN je v rozporu s ortofotem a výškou střechy. Uliční fasáda od šedorůžového štítu a světlého středu po teplý meruňkový segment a světlejší konec. Zakryté detaily aproximované.",
+      "facade_references": [
+        {
+          "address": 1873,
+          "url": "https://mapy.com/cs/zakladni?q=V%C3%A1clava%20Talicha%201873%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923629&ds=2&x=18.3526898&y=49.6670834&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1870,
+          "url": "https://mapy.com/cs/zakladni?q=V%C3%A1clava%20Talicha%201870%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923626&ds=2&x=18.3522177&y=49.6674803&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        },
+        {
+          "address": 1867,
+          "url": "https://mapy.com/cs/zakladni?q=V%C3%A1clava%20Talicha%201867%2C%20Fr%C3%BDdek-M%C3%ADstek&source=addr&id=10923623&ds=2&x=18.3517617&y=49.6678579&z=17",
+          "date": "Datum náhledu Mapy.com neuvádí."
+        }
+      ],
+      "quality_check": {
+        "triangles": 20584,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -45.18959,
+            -0.18,
+            -56.109
+          ],
+          [
+            52.58687,
+            26.27,
+            65.61627
+          ]
+        ],
+        "sha256": "496bae527bee7b281bf6c27501ec62075c75c986fd450a3498f048eb3448d15c"
+      }
+    },
+    {
+      "file": "modely/zdenka-stepanka-1732-1734.glb",
+      "street": "Zdeňka Štěpánka",
+      "ruian_building_ids": [
+        20347154
+      ],
+      "house_numbers": [
+        1732,
+        1733,
+        1734
+      ],
+      "pivot_lng_lat": [
+        18.3445091227667,
+        49.670058561405995
+      ],
+      "terrain_Bpv_m": 293.2,
+      "roof_surface_height_above_ground_m": 17.82,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1732,
+          "ruian_adresa": 20583524,
+          "ruian_objekt": 20347154,
+          "ulice": "Zdeňka Štěpánka",
+          "adresni_bod_lng_lat": [
+            18.344734854941418,
+            49.669990337247576
+          ]
+        },
+        {
+          "cislo_popisne": 1733,
+          "ruian_adresa": 20583532,
+          "ruian_objekt": 20347154,
+          "ulice": "Zdeňka Štěpánka",
+          "adresni_bod_lng_lat": [
+            18.344522196117296,
+            49.670062075798526
+          ]
+        },
+        {
+          "cislo_popisne": 1734,
+          "ruian_adresa": 20583541,
+          "ruian_objekt": 20347154,
+          "ulice": "Zdeňka Štěpánka",
+          "adresni_bod_lng_lat": [
+            18.344313675034737,
+            49.67013512502225
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 902.5341,
+        "z": 2807.5054,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Od parkoviště je doložený oranžový odstín a menší pravidelná okna, šikmý pohled ukazuje plný štít. Stromy zakrývají část uliční fasády. Odvrácená fasáda, počet a poloha lodžií a přesné vstupy nejsou fotograficky potvrzené; jde o přiznanou aproximaci.",
+      "facade_references": [
+        {
+          "address": 1734,
+          "url": "https://mapy.com/cs/zakladni?source=addr&id=10923491&ds=2&x=18.3443168&y=49.6701376&z=17",
+          "source_type": "veřejný statický náhled na kartě adresy Mapy.com; datum záběru nezobrazeno"
+        },
+        {
+          "address": 1733,
+          "url": "https://mapy.com/cs/zakladni?source=addr&id=10923490&ds=2&x=18.3445253&y=49.6700645&z=17",
+          "source_type": "veřejný statický náhled na kartě adresy Mapy.com; datum záběru nezobrazeno"
+        },
+        {
+          "address": 1732,
+          "url": "https://mapy.com/cs/zakladni?source=addr&id=10923489&ds=2&x=18.3447380&y=49.6699928&z=17",
+          "source_type": "veřejný statický náhled na kartě adresy Mapy.com; datum záběru nezobrazeno"
+        }
+      ],
+      "quality_check": {
+        "triangles": 6180,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -26.49823,
+            -0.18,
+            -18.64609
+          ],
+          [
+            26.56817,
+            18.82,
+            18.60595
+          ]
+        ],
+        "sha256": "c4039a6a25643e75efbb542263393060ce8ce6c44655bff04f8bc4db469d075e"
+      }
+    },
+    {
+      "file": "modely/zdenka-stepanka-1735-1737.glb",
+      "street": "Zdeňka Štěpánka",
+      "ruian_building_ids": [
+        20347162,
+        20347171,
+        20347189
+      ],
+      "house_numbers": [
+        1735,
+        1736,
+        1737
+      ],
+      "pivot_lng_lat": [
+        18.344788907088752,
+        49.67042446558978
+      ],
+      "terrain_Bpv_m": 293.31,
+      "roof_surface_height_above_ground_m": 19.04,
+      "building_levels_modeled": 6,
+      "addresses": [
+        {
+          "cislo_popisne": 1735,
+          "ruian_adresa": 20583559,
+          "ruian_objekt": 20347162,
+          "ulice": "Zdeňka Štěpánka",
+          "adresni_bod_lng_lat": [
+            18.344984228723987,
+            49.67035284606982
+          ]
+        },
+        {
+          "cislo_popisne": 1736,
+          "ruian_adresa": 20583567,
+          "ruian_objekt": 20347171,
+          "ulice": "Zdeňka Štěpánka",
+          "adresni_bod_lng_lat": [
+            18.344781700200304,
+            49.670449146173766
+          ]
+        },
+        {
+          "cislo_popisne": 1737,
+          "ruian_adresa": 20583575,
+          "ruian_objekt": 20347189,
+          "ulice": "Zdeňka Štěpánka",
+          "adresni_bod_lng_lat": [
+            18.34459077964938,
+            49.67054067208961
+          ]
+        }
+      ],
+      "legacy_game_transform_hint": {
+        "x": 922.7206,
+        "z": 2766.8073,
+        "scale": 1,
+        "yaw_deg": 0
+      },
+      "reference_notes": "Ze silnice je doložené meruňkové pole se světle šedomodrými svislými pásy, zapuštěnými lodžiemi a nízkými stříškami vchodů. Drobné detaily a odvrácená fasáda jsou modelová aproximace. Absolutní výška doložena jen na úseku 1735; na 1736–1737 navázána podle stejné střešní roviny.",
+      "facade_references": [
+        {
+          "address": 1737,
+          "url": "https://mapy.com/cs/zakladni?source=addr&id=10923494&ds=2&x=18.3445939&y=49.6705431&z=17",
+          "source_type": "veřejný statický náhled na kartě adresy Mapy.com; datum záběru nezobrazeno"
+        },
+        {
+          "address": 1736,
+          "url": "https://mapy.com/cs/zakladni?source=addr&id=10923493&ds=2&x=18.3447848&y=49.6704516&z=17",
+          "source_type": "veřejný statický náhled na kartě adresy Mapy.com; datum záběru nezobrazeno"
+        },
+        {
+          "address": 1735,
+          "url": "https://mapy.com/cs/zakladni?source=addr&id=10923492&ds=2&x=18.3449873&y=49.6703553&z=17",
+          "source_type": "veřejný statický náhled na kartě adresy Mapy.com; datum záběru nezobrazeno"
+        }
+      ],
+      "quality_check": {
+        "triangles": 6984,
+        "bounds_m_GLTF_X_E_Y_up_Z_S": [
+          [
+            -25.30204,
+            -0.18,
+            -21.07422
+          ],
+          [
+            25.28854,
+            20.04,
+            21.07602
+          ]
+        ],
+        "sha256": "95710acee2c05ce117cfa6fc76c524c0ed5df8101d2c1396c2d58a4f609746a5"
+      }
+    }
+  ]
+}

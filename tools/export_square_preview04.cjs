@@ -1,0 +1,93 @@
+// Offline extraction of game mesh functions, NOT a game/browser screenshot.
+// Usage: node tools/export_square_preview.cjs /path/to/preview-directory
+const fs=require('fs'),path=require('path'),vm=require('vm'),{createCanvas,loadImage}=require('@napi-rs/canvas');
+const root=path.join(__dirname,'..'),out=process.argv[2];fs.mkdirSync(out,{recursive:true});
+const h=fs.readFileSync(path.join(root,'Frydek-Mistek.html'),'utf8'),slice=(a,b)=>{let x=h.indexOf(a),y=h.indexOf(b,x+1);if(x<0||y<0)throw Error(a+' '+b);return h.slice(x,y);};
+const fun=name=>{let i=h.indexOf('\nfunction '+name+'(');if(i<0)throw Error(name);let e=h.indexOf('\n}',i);return h.slice(i,e+2);};
+const src=fs.readFileSync(path.join(root,'fm-data/world.js'),'utf8');
+const read=n=>JSON.parse(fs.readFileSync(path.join(root,'fm-data/square-block-0'+n+'.js'),'utf8').split(/=(.*)/s)[1].replace(/;\s*$/,''));
+const first=[...read(1),...read(2),...read(3)],models=[...first,...read(4)];
+const lod=JSON.parse(fs.readFileSync(path.join(root,'fm-data/square-block-lod.js'),'utf8').replace(/^[^=]+=/,'').replace(/;\s*$/,''));
+const world=JSON.parse(JSON.parse(src.split('JSON.parse(')[1].slice(0,src.split('JSON.parse(')[1].lastIndexOf(')'))));
+const ctx={console,atob,document:{createElement:()=>createCanvas(1,1)},renderer:{capabilities:{getMaxAnisotropy:()=>1}},world,models,loadImage,Buffer,setTimeout,clearTimeout};
+ctx.window=ctx;vm.createContext(ctx);
+const code='{'+slice('const t="160"','\n{\nconst $ =')+'\nwindow.THREE=THREE;}';vm.runInContext(code,ctx);
+const setup=`
+const data=world,{width:W,depth:D,cols,rows,buildings}=data;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const scene=new THREE.Scene(),OUTER_CULL=[],terrainGrid=480,local=(x,z)=>[x+data.origin[0],z+data.origin[1]],start=local(358,146.3);
+const ground=(x,z)=>sample(terrain,x,z);
+const outerData=()=>null, localPublicTieGround=(x,z,h)=>h, zamFineCell=()=>false;
+let STAR_TIE_STATE=null,BRUZ_TIE_STATE=null;
+const arrEligible=()=>false, layers=[];
+const outerChunkBatch=(p,uv,material)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();scene.add(new THREE.Mesh(g,material));};
+const landmarkById=new Map(),modernKinds=new Set(),CHURCH_KINDS=new Set(),landmarkWalls=new Map(),PEK_191={},NOVODVORSKA_160={},SL101={},ANT84={},BATCH_BUILDING_FOOTPRINTS={},ROW201=[],PUS_FACES18={},TGMF={},SH={groups:[]},RAD225_ID='none',PIV_MALT_ID='none';
+const antoninFaceAt=()=>null,outerFreeAt=()=>false;
+const insideBuilding=(x,z)=>buildings.some(b=>solid(x,z,b[2]));
+const buckets=new Map(),indexBuilding=()=>{},sqEastAnyEdge=()=>false,ANTONIN_FACES={},sqEastEdge=()=>false,outerOpenAt=()=>false,polMergeStatic=()=>{},sq20CustomFront=()=>false;
+`;
+vm.runInContext(setup+'\n'+[
+slice('function raster(encoded)','const PUS18='),
+fun('sample'),fun('contains'),fun('solid'),fun('pointSegment'),fun('rng'),fun('texture'),
+fun('groundMesh'),fun('groundMeshRaw'),fun('localMaterial'),
+fun('polPlaster'),fun('polGlass'),fun('polWindow'),fun('wallTexture'),fun('groundTexture'),
+slice('function batch(material)','function wallTextureOld'),
+slice('const archWalls=','function facadeRelief'),
+slice('function facadeRelief','const buckets ='),
+slice('const groundWalls=','function polFacade'),fun('polFacade'),fun('polRoofExtras'),
+fun('wallBase'),slice('const SQF={','const PUS_FACES18='),fun('sqCollect'),fun('sqTex'),
+fun('shMat'),fun('shBox'),fun('shFrontTex'),fun('shFront'),fun('sq20CoreAt'),fun('sq20CoreWall'),fun('shSquare').replace('seed++;','seed++; if(FM_SQUARE_RINGS.has(ring)||!targets.some(b=>b[2][0]===ring))continue;'),slice('const ZAM_RELIEF={','const RAD195='),
+slice('let FM_SQUARE_BLOCK=new Map();','function roofBox'),fun('roofBox')
+].join('\n'),ctx);
+// Actual old roof/wall path and generic square facade overlay; unrelated city props excluded.
+vm.runInContext(`
+const allLayers=[...tileRoofs,castleCopper,roofMembrane,roofMetal,roofLead,roofBrick,...archWalls,...bareWalls,...plasterWalls.values(),...Object.values(wallAccents),...groundWalls,...polAcc.rail,polAcc.slab,...polAcc.door];
+const targets=buildings.filter(b=>models.some(m=>m.id===b[0])||['BU.29274910','BU.29274919'].includes(b[0]));
+function previewFacades(){
+ const center=[1135,1075],R=150,g=new THREE.Group(),done=new Set(),replaced=new Set(),rad195OK=false;
+ scene.add(g);
+ `+h.slice(h.indexOf('  for(const e of (sqCollect.list||[])){',h.indexOf('function sqFacadesInit()')),h.indexOf('  // The two actual back elevations')).replace('rad195OK&&e.id===RAD195.id','false')+`
+}
+function makeBefore(map){
+ FM_SQUARE_BLOCK=map;FM_SQUARE_RINGS.clear();sqCollect.list=[];
+ for(const b of targets)roofModel(b);
+ for(const l of allLayers)l.render();
+ previewFacades();
+ shSquare([1135,1075],62,()=>buildings.filter(b=>b[2][0].some(p=>Math.hypot(p[0]-1135,p[1]-1075)<85)).map(b=>b[2][0]),{arcade:false});
+}
+function terrainPreview(){
+ const g=new THREE.BufferGeometry(),p=[],uv=[],S=2;
+ for(let x=1050;x<1250;x+=S)for(let z=1000;z<1200;z+=S){
+  const q=[[x,z],[x+S,z],[x+S,z+S],[x,z+S]];
+  for(const i of [0,2,1,0,3,2]){const [a,b]=q[i];p.push(a,groundMesh(a,b)-.02,b);uv.push(a/2.4,b/2.4);}
+ }
+ g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+ scene.add(new THREE.Mesh(g,localMaterial('#827f78','sett')));
+}
+window.makeBefore=makeBefore;window.terrainPreview=terrainPreview;window.scene=scene;window.groundMesh=groundMesh;window.targets=targets;`,ctx);
+const rt=fs.readFileSync(path.join(root,'fm-data/square-block-runtime.js'),'utf8');vm.runInContext(rt,ctx);
+let textureCounter=0,texMap=new Map();
+async function exportScene(name){
+ ctx.scene.updateMatrixWorld(true);const result=[];
+ ctx.scene.traverse(o=>{
+  if(!o.isMesh)return;const g=o.geometry,ps=g.attributes.position,uv=g.attributes.uv,col=g.attributes.color;
+  const mats=Array.isArray(o.material)?o.material:[o.material],groups=Array.isArray(o.material)?g.groups:[{start:0,count:g.index?g.index.count:ps.count,materialIndex:0}],v=new ctx.THREE.Vector3();
+  const verts=[];for(let i=0;i<ps.count;i++){v.fromBufferAttribute(ps,i).applyMatrix4(o.matrixWorld);verts.push(v.x,v.y,v.z);}
+  const matInfo=mats.map(m=>{
+   let tex=null;if(m.map){const img=m.map.image;if(!texMap.has(img)){const f='tex-'+(++textureCounter)+'.png';let c=img;if(!img.toBuffer){c=createCanvas(img.width,img.height);c.getContext('2d').drawImage(img,0,0);}fs.writeFileSync(path.join(out,f),c.toBuffer('image/png'));texMap.set(img,f);}tex=texMap.get(img);}
+   return {color:m.color.toArray(),texture:tex,flipY:m.map?.flipY??true,vertexColors:m.vertexColors};
+  });
+  result.push({name:o.name,verts,uv:uv?Array.from(uv.array):null,color:col?Array.from(col.array):null,index:g.index?Array.from(g.index.array):null,groups,materials:matInfo});
+ });
+ const n=result.reduce((a,m)=>a+(m.index?.length??m.verts.length/3)/3,0);
+ fs.writeFileSync(path.join(out,name+'.json'),JSON.stringify(result));console.log(name,n,'triangles',result.length,'meshes');
+}
+(async()=>{
+ const prepared=await ctx.FMSquareBlock.prepare(ctx.THREE,models,ctx.groundMesh,true,loadImage,lod);
+ if(prepared.size!==8)throw Error('prepare failed');
+ ctx.makeBefore(new Map(first.map(m=>[m.id,prepared.get(m.id)])));await exportScene('before');ctx.scene.clear();
+ ctx.makeBefore(prepared);await exportScene('after');ctx.scene.clear();
+ for(const mesh of prepared.values())ctx.FMSquareBlock.selectLOD(mesh,161*161);
+ ctx.makeBefore(prepared);await exportScene('far');ctx.scene.clear();ctx.terrainPreview();await exportScene('terrain');
+ console.log('anchors',models.map(m=>[m.id,ctx.groundMesh(m.x,m.z)]));
+})().catch(e=>{console.error(e);process.exit(1);});

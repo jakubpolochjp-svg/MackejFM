@@ -1,0 +1,70 @@
+MAČKEJ F-M  |  Zámecká  |  18. 12. 2026
+
+Rozbal celý ZIP do nové složky. Otevři Frydek-Mistek.html nebo ve Windows
+spusť SPUSTIT_HRU.cmd. Složka fm-data musí zůstat vedle HTML.
+
+Čtyři samostatné modely Zámecké nahrazují původní domy čp. 54, 55, 56 a 65.
+U čp. 56 se používá dodané průčelí bez původního herního nápisu.
+Čp. 65 má samostatný obrys terasy. Výška domů vychází z terénu u vstupů
+a uličních fasád. Půdorysy jsou zarovnané na okolní zástavbu.
+
+Zachované barvy materiálů doplňují procedurální povrchy. Neověřené dvorní
+strany zůstaly neutrální. Tvar střech je odvozený z výškových vzorků.
+V podsložce Zamecka-18-12 najdeš zdrojové modely a přehled pokrytí.
+Kontrola proběhla samostatným vykreslením herních modelů nad terénem.
+Spuštění celé hry v prohlížeči nebylo ověřeno.
+
+Starší aktualizace
+
+MAČKEJ F-M | Aktualizace podle balíku ze 14. 12. ve 22.47
+
+Rozbal celý ZIP a otevři Frydek-Mistek.html. Složka fm-data musí zůstat vedle hry.
+
+Kostel sv. Jana a Pavla nahrazuje starší herní stavbu. U č. 1294 je nová samostatná garáž.
+Boží muka u Čelakovského a Družstevní jsou převzatá po ruční kontrole ze studie.
+Vrchol a odvrácená strana zůstávají přibližné. Krajnice je výškově přizpůsobena vozovce.
+
+Domy 1295, 1265, 1206 a 1205 si zachovávají podrobnější geometrii. Upravili jsme
+vykreslování povrchů podle materiálů a panoramat. Doplňkové textury počítá hra.
+Studie dvorních střech, sestavy domů 1207–1209 a byty se samostatně nevkládají.
+Starší kontrolní soupisy zachycují stav jednotlivých předchozích verzí.
+
+MAČKEJ F-M | 14. 12. 2026
+Rozbal celý ZIP a spusť Frydek-Mistek.html.
+61 nových modelů a 3 aktualizace. Obrázkové textury pro Bahno-Příkopy 1288 a Komenského 446 jsou součástí fm-data.
+
+Archiv starších změn
+MAČKEJ F-M | Silniční mosty a první obchody | 8. 12. 2026
+
+Rozbal celý ZIP. Ve Windows spusť SPUSTIT_HRU.cmd nebo otevři
+Frydek-Mistek.html v Chromu či Edge. Složka fm-data musí zůstat vedle HTML.
+
+V této verzi:
+• Opravená napojení a výškové profily silničních mostů ve Frýdku a Místku.
+  Samostatné lávky nejsou součástí tohoto průchodu.
+• Nový model Kauflandu na Revoluční a Hrušky na Růžovém pahorku.
+  U Hrušky jsou boky bez čitelného obrazového podkladu zjednodušené.
+• Na začátku hra ukazuje postup načítání.
+
+Nejde o konečný soupis ani hotové modely všech obchodů.
+
+
+OPRAVA SILNICNICH MOSTU – kontrolni revize 8. 12. 2026
+--------------------------------------------------
+- Opraveny jsou vygenerovane kolizni plochy silnicnich mostu v rozsirene
+  mape: kazdy dil ma plosnou kolizi shodnou s vozovkou, ne primou kolizi
+  mezi vzdalenymi konci zatacive silnice.
+- Opraveno navazani vyskovych profilu mostu, vykresleneho povrchu
+  a navigacniho indexu vozidel po jednotlivych dilech.
+- Osetreno pocitani profilu nekterych silnicnich mostu pres potok.
+- Samostatne pesi lavky nebyly v teto oprave meneny.
+- Soupis oznacenych useku: SOUPIS_OSM_USEKU_MOSTU.csv.
+- Popis a omezeni overeni: KONTROLA_SILNICNICH_MOSTU.txt.
+- Zdrojovym zakladem zustava opravny build v6.18-249; neobsahuje
+  vsechny pozdejsi zmeny v250 az v294.
+
+UPOZORNENI: Automaticke kontroly prosly. Spusteni v grafickem prohlizeci
+nebylo v testovacim prostredi dostupne, proto nelze potvrdit projeti
+vsech mostu autem. Po rozbaleni spust SPUSTIT_HRU.cmd.
+
+BLOK 04 CHECKPOINT: 1255/1256 integrovany, render a FPS neovereny. #squareblock=3 vrati blok 03.

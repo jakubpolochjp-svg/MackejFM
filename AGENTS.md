@@ -1,0 +1,6 @@
+# MAČKEJ F-M — vývoj
+- Nejprve čti PROJECT_STATE.md a poslední commit. Pracuj v development nebo nové větvi z development; main je zatím integrační TEST, ne ověřený stabilní release.
+- Aktuální cíl: dokonči celou vizuální sekci Zámeckého náměstí, ne pouze jednotlivé textury. Priorita: skutečná geometrie dodaná uživatelem, světlo, materiály, dlažba, vegetace. Nevymýšlej chybějící domy ani nedoložené architektonické detaily.
+- Pokračuj, dokud není sekce hotová nebo se nevyčerpá dostupná kapacita. Nezastavuj po dílčí úpravě. Dílčí změny commituj, nové značky až pro významný blok. Render a skutečný diff mají přednost před administrativou.
+- Zachovej mapové ID, kolize, dopravu, fyziku, ovládání, fallback a LOD. Importuj jen nové/změněné GLB podle registru. Před změnou ověř SHA, po změně spusť dev/test.sh. Při grafice vytvoř stejný pohled před/po, odliš offline render od gameplay. FPS neprohlašuj za změřené bez měření na srovnatelném zařízení.
+- Chybějící nástroj řeš autonomně v bezplatném prostředí. Neúspěšnou instalaci neřeš obcházením pravidel a nevykazuj neprovedený test jako PASS. Dočasné logy/rendery ukládej do outputs/ mimo Git. Zprávu uživateli piš pouze při významném výsledku nebo překážce vyžadující jeho zásah. Nezveřejňuj repozitář a nezapínej placené služby. 

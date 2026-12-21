@@ -1,0 +1,76 @@
+MAČKEJ F-M – KONTROLA A OPRAVA SILNIČNÍCH MOSTŮ
+Datum: 8. 12. 2026
+Podklad: uživatelem nahraný ZIP MACKEJ-FM-2026-12-08-Mosty-a-prvni-obchody.zip
+
+1) CO JSME SKUTEČNĚ KONTROLOVALI
+---------------------------------
+- Načteny původní soubory fm-data/world.js a fm-data/outer.js a soubor Frydek-Mistek.html.
+- V datech 28 úseků s mostním příznakem pro motorovou dopravu v původní
+  mapě a 119 v rozšířené mapě, celkem 147 OSM way ID.
+- Z těchto 147 je 13 kategorie track (účelové/polní/lesní cesty),
+  takže bez této kategorie je 134 běžných silničních úseků.
+- Každé ID je v soupisu CSV. ID mapového úseku není samostatná mostní stavba.
+- Rozšířená mapa zahrnuje i okolí města. Soubor neobsahuje použitelný
+  polygon hranice města, takže tento počet NENÍ počtem mostů ve správním
+  území Frýdku-Místku a kompletní územní pokrytí nelze garantovat.
+- Ve staré mapě má 20 z 28 motorových mostních úseků přímo zaměřený
+  výškový profil (world.decks). Další používají generický profil.
+- Pěší lávky nejsou předmětem opravy; v CSV jsou jen automobilové
+  a účelové komunikace s mostním příznakem.
+
+2) NALEZENÉ CHYBY A OPRAVY V Frydek-Mistek.html
+-----------------------------------------------
+A. Fantomová kolize: nový generátor registroval jednu přímou kolizní
+   desku mezi koncovými body i u klikaté silnice. To znamenalo kolizi
+   mimo vozovku nebo nepodporované části mostovky. Nyní se podklad
+   vytváří po skutečných dílech vykreslené asfaltové geometrie
+   jako čtyřvrcholová plocha; původní přímá kolize je odstraněna.
+
+B. Navigační výšky: silniční index přiřazoval všem dílům dlouhého mostu
+   výšku mezi KONCI CELÉHO mostu, nikoli výšku každého konkrétního dílu.
+   Opraveno na lokální pár sousedních bodů včetně zhuštěného profilu
+   a oddělených výškových křížení.
+
+C. Hrana mostu: u obecných mostů bez speciálního zaměřeného profilu
+   se do výškového profilu přičítalo 0,6 m i na samotných koncích.
+   Opraveno na nájezd plynule navázaný od okolního terénu na mostovku.
+   Původní speciální výškové profily vybraných mostů zůstaly zachovány.
+
+D. Výběr jízdní plochy: vozidla mohou nyní použít nejbližší výškově
+   související mostní díl namísto podkladového terénu. Při výběru se
+   ověřuje blízkost jízdního pásu a předchozí výška, aby auto na
+   mimoúrovňovém křížení nepřeskočilo na nesprávnou výškovou úroveň.
+
+E. Potoky: u přechodů se sinusovým nadvýšením se ošetřila možnost
+   chybějícího indexu bodu, která dříve mohla vést k NaN ve výšce.
+
+3) KONTROLNÍ TESTY
+------------------
+- Parsování zdrojových mapových dat: OK.
+- Platnost 147 unikátních OSM ID, alespoň 2 body a nenulové délky: OK.
+- Syntaktická kontrola hlavního JavaScript modulu (node --check): OK.
+- Kontrola přítomnosti oprav a odstranění fantomové kolize: OK.
+- Kontrola polygonových kolizí na 226 původních segmentech rozšířené
+  mostní vrstvy (uvnitř plochy ano, mimo plochu ne): OK.
+- Dalších 1 475 simulovaných dílů s interpolovanými směrovými normálami
+  po zhuštění max. na 4 m (kolize pod osou vozovky): OK.
+- Archiv ZIP se po vytvoření znovu prověřuje na chyby CRC.
+
+TESTOVACÍ OMEZENÍ
+-----------------
+- Grafické spuštění přes lokální prohlížeč bylo v prostředí zablokováno
+  (net::ERR_BLOCKED_BY_ADMINISTRATOR). Neproběhlo tedy reálné projetí
+  všech mostů s vozidlem ani vizuální 3D průchod. Tyto výsledky jsou
+  statické a geometrické testy; nejsou důkazem herní funkčnosti 100 % mostů.
+- Zdrojová větev z dodaného ZIPu je opravný build nad v6.18-249,
+  dle původního README neobsahuje navazující změny v250 až v294.
+  Oprava nenahrazuje novější projektovou větev.
+
+4) REPRODUKCE
+-------------
+Ve Windows: SPUSTIT_HRU.cmd (složku fm-data nechat vedle HTML).
+Pro statickou kontrolu s nainstalovaným Node.js:
+  node tools/overit_mosty.mjs
+
+CSV s ID je přiloženo jen pro kontrolu příslušných mapových úseků;
+nejde o seznam všech jednotlivých mostních objektů na území města.

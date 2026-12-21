@@ -1,0 +1,32 @@
+ANENSKÁ, MÍSTEK | 3D MODELY PRO MAČKEJ F-M
+
+Rozsah
+21 fyzických panelových a vysokých obytných bloků v ZSJ Anenská (034851), včetně
+dvojice bývalých hotelových domů. 34 stavebních objektů RÚIAN, 62 adresních míst.
+Více domovních čísel může patřit do jednoho GLB. Nízké zděné okolní domy, školy,
+obchody a jiné nepanelové objekty nejsou součástí tohoto balíku. Každý GLB prošel
+samostatným importem v Blenderu, kontrolou půdorysu a výšky a kontrolou dvou
+renderovaných pohledů. Do hry nebylo nic zapojeno ani v ní testováno.
+
+Nasazení pro Codex
+1. Otevři umisteni.json. Pro každý model použij pivotWgs84 [délka, šířka] a stejný
+   převod WGS84 → svět hry jako pro existující mapu, ne vlastní převod na stupně.
+2. Modely jsou v metrech a už otočené: glTF +X je východ, +Y je nahoru a +Z je jih.
+   Pro stejnou soustavu ve hře použij měřítko 1 a yaw 0; pokud se herní soustava liší,
+   aplikuj jen její konverzi. Natočení podle půdorysu nepřidávej podruhé.
+3. Nula v modelu odpovídá anchorBpv_m. Pokud má hra Bpv, převeď výšku stejným
+   způsobem jako terén. Pokud ne, usaď pivot na herní terén po kontrole okrajů
+   půdorysu. Neusaď nejnižší vrchol na povrch: sokl zasahuje pod pivot záměrně.
+4. Existující placeholdery páruj přes ruianCasti a půdorysy, nikoli jen nejbližší
+   střed. U více vchodů se nahradí každý odpovídající placeholder jen jednou.
+   U Malého Koloredova 811 použij pro kontrolu obě věže v jednom GLB a přiloženou
+   zastavěnou parcelu; samotný půdorys RÚIAN zahrnuje jen část. Zachovej sousední stavby.
+5. Ověř zasazení při stejném měřítku a orientaci z více stran a až pak zapoj kolize.
+   ZIP neobsahuje kolize, interiéry, silnice ani úpravy hry.
+
+Podklady a věrnost
+Polohopis a výšky podle ČÚZK (RÚIAN, DMR 5G, DMP). Adresní body slouží mj. jako
+pomůcka pro umístění vchodů, nejsou geodetickým zaměřením dveří. Stav střech,
+fasády, odstíny a lodžie mají různou úroveň doložení, rozepsanou u každého modelu
+v umisteni.json. Neověřené detaily jsou orientační. Paskov 1757 vychází z doloženého
+exteriéru před dokončením přestavby Nová Lípa, nikoli z developerské vizualizace.

@@ -1,0 +1,122 @@
+{
+  "imported": [
+    {
+      "id": "BU.29274923",
+      "modelId": "BP-20194536",
+      "name": "Zámecké nám. 1262, Frýdek-Místek",
+      "area": 265.4749500010839,
+      "overlap": 0.9661,
+      "triangles": 16516,
+      "vertices": 28547
+    },
+    {
+      "id": "BU.29274924",
+      "modelId": "BP-20194544",
+      "name": "Zámecké nám. 1263, Frýdek-Místek",
+      "area": 334.35000000009313,
+      "overlap": 0.9625,
+      "triangles": 18066,
+      "vertices": 29485
+    },
+    {
+      "id": "BU.29274268",
+      "modelId": "BP-20185651",
+      "name": "Zámecké nám. 42, Frýdek-Místek",
+      "area": 232.31079999933718,
+      "overlap": 0.9463,
+      "triangles": 10206,
+      "vertices": 18738
+    },
+    {
+      "id": "BU.29274269",
+      "modelId": "BP-20185669",
+      "name": "Zámecké nám. 43 – Penzion Pod Kašnou, Frýdek-Místek",
+      "area": 241.60604999899806,
+      "overlap": 0.9446,
+      "triangles": 9848,
+      "vertices": 19111
+    },
+    {
+      "id": "BU.31857265",
+      "modelId": "BP-20185677",
+      "name": "Zámecké nám. 44 – Petroš interier, Frýdek-Místek",
+      "area": 224.03335000152583,
+      "overlap": 0.9446,
+      "triangles": 16165,
+      "vertices": 31952
+    },
+    {
+      "id": "BU.29274271",
+      "modelId": "BP-20185685",
+      "name": "Zámecké nám. 45 – SkyGarage.cz, Frýdek-Místek",
+      "area": 240.6155000004219,
+      "overlap": 0.9466,
+      "triangles": 8542,
+      "vertices": 16055
+    },
+    {
+      "id": "BU.29274272",
+      "modelId": "BP-20185693",
+      "name": "Zámecké nám. 46, Frýdek-Místek",
+      "area": 253.17315000016242,
+      "overlap": 0.9484,
+      "triangles": 4860,
+      "vertices": 8814
+    },
+    {
+      "id": "BU.29274274",
+      "modelId": "BP-20185715",
+      "name": "Zámecké nám. 48 – Zámecká optika, Frýdek-Místek",
+      "area": 242.61810000054538,
+      "overlap": 0.949,
+      "triangles": 7175,
+      "vertices": 14557
+    },
+    {
+      "id": "BU.31869301",
+      "modelId": "BP-20185723",
+      "name": "Zámecké nám. 49, Frýdek-Místek",
+      "area": 185.57294999976875,
+      "overlap": 0.9398,
+      "triangles": 6882,
+      "vertices": 12363
+    },
+    {
+      "id": "BU.31922325",
+      "modelId": "BP-20185740",
+      "name": "Zámecké nám. 51, Frýdek-Místek",
+      "area": 278.385600002056,
+      "overlap": 0.9504,
+      "triangles": 14403,
+      "vertices": 26389
+    },
+    {
+      "id": "BU.31920546",
+      "modelId": "BP-20185618",
+      "name": "Zámecké nám. 38, Frýdek-Místek",
+      "area": 239.26575000025332,
+      "overlap": 0.9468,
+      "triangles": 4857,
+      "vertices": 9007
+    },
+    {
+      "id": "BU.29274267",
+      "modelId": "BP-20185642",
+      "name": "Zámecké nám. 41, Frýdek-Místek",
+      "area": 277.8188000032678,
+      "overlap": 0.9515,
+      "triangles": 11272,
+      "vertices": 21990
+    }
+  ],
+  "skipped": [
+    [
+      "1264",
+      "Packer limit 65535 distinct vertices"
+    ],
+    [
+      "47",
+      "Non-opaque GLB material; original retained"
+    ]
+  ]
+}

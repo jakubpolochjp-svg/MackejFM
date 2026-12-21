@@ -1,0 +1,69 @@
+# MAČKEJ F-M — 20. 12. 2026
+## Zámecké náměstí, blok 03 — TESTOVACÍ
+- Základ: RENDER-PILOT-01 (libfile_bfeea23dac5081918565d39d3b62c24a), předchozí kandidát blok 02 (libfile_1e1c8971da7c819189ff65d8b1fe886c; SHA-256 87580af71938b5f2fd600531f7b4bd091cd738e4888338616151bb868bf8c65f). Obě verze nedotčeny.
+- Nově č.p. 1253 a 1254, 490,6185 m²; celkem šest individuálních domů, 1415,6396 m², 6/57 modelů manifestu (nikoli celé město). Vizuální náhrada, původní kolizní a herní data zachována.
+- Všechny modely: 118140 trojúhelníků zblízka, 72268 daleko (-38,83 %); 16 materiálových skupin v obou režimech. Další indexy 433608 B; hranice >160 / <=135 m. Stejná rozlišení, žádné nové dynamické stíny.
+- Spáry 1251/1253 a 1253/1254: 15/15 geometrických vzorků, překrytí cca 1 mm. Na starý půdorys 1255 zbývá odchylka 0,129–0,134 m. Modely nezávisle fotogrammetricky neověřeny.
+- Spuštění podle CTI_NEJDRIV.txt. #squareblock=0 staré modely, =1 pouze blok 01, =2 bloky 01+02, bez parametru bloky 01–03. #squarelod=0 vypne LOD, #pilot=0 původní adaptivní rozlišení; kombinace &.
+- Dílčí testy PASS; plný WebGL a FPS NEOVĚŘENY (Chromium binárka chybí), nutný praktický průchod a benchmark před potvrzením stability. Samostatný render z herní geometrie, není gameplay.
+- Další: č.p. 1255 + další přiléhající model podle manifestu; nejprve ověřit identitu, umístění a spáry. Použít stávající import, LOD a testy; při nedostupném WebGL zachovat režim TEST. Následně změřit FPS na stejném zařízení a nastavení (blok 02 #squareblock=2&pilot=0 vs. blok 03 #pilot=0).
+
+## 20. 12. 2026 — ZAMECKE-BLOK-04-CHECKPOINT
+- Import 1255 (BP-20194463 / BU.29274917) a 1256 (BP-20194471 / BU.29274918), 404,07285 m²; SHA-256 zdrojových GLB ověřeno importérem. Překryv půdorysů 94,52 % a 93,84 %. Celkem 8 domů, 1819,71245 m².
+- LOD všech osmi: 156782 → 91974 trojúhelníků, 20 skupin v obou režimech. Původní kolizní index zachován; #squareblock=3 obnoví blok 03.
+- Lokální vodorovné řezy spojů 1254/1255 a 1255/1256: 15/15 vzorků, překrytí 1,5 a 1,2 mm. Výškové kotvy terénu a vizuální návaznost zatím neověřeny.
+- Šest Node testů a kontrola mostů prošly. Chromium WebGL2 context vrací null; Blender a @napi-rs/canvas nejsou dostupné. Render před/po, reálné FPS a praktický průchod neprovedeny. Nejde o dokončenou etapu ani stabilní verzi.
+- Další běh: nejprve dokončit render a ověřit výškové napojení 1254–1256; potom 1257. Nepřepisovat blok 03 ani tento checkpoint.
+
+## Blok 05 — TEST, 20. 12. 2026
+- Navazuje na blok 04 CHECKPOINT (přiložený ZIP SHA-256 9622b43898497e04c4566d0ffa37d37a0f2dec6a01b7a3cb1947fbcd51162b84). Původní verze zachovány.
+- Č.p. 1257 a 1258, nových 490.8384 m², celkem 2310.5509 m², 10/57 modelů manifestu. IoU půdorysů 0,9453 a 0,9511.
+- 187999 → 115245 trojúhelníků při LOD, 24 materiálových skupin, dodatečné indexy 691470 B; žádné nové snížení rozlišení. #squareblock=4 pro blok 04, bez parametru blok 05. Volitelné #squarehq=1 zapíná anisotropní filtr textur až 4x podle schopností GPU (výchozí 1x).
+- Skutečné herní výškové kotvy č.p. 1254/1255/1256 = 41,2648 / 41,4237 / 41,6316 m. Řezy ve světových výškách testovány. Zdrojové GLB nejsou nezávisle fotogrammetricky ověřené.
+- Nezměřené FPS: chromium wrapper selhal, binární soubor chybí. Přidán opt-in diagnostický pohled #squarebench=1&pilot=0, v konzoli await FM_SQUARE_BENCH(15), tři vteřiny zahřátí, 15 s reálných RAF intervalů; pro srovnání připojit &squareblock=4, stejný počítač, stejná kvalita a rozlišení. P1 = převrácená hodnota p99 frame time; nejde o GPU profil ani plnou dynamickou regresi. Porovnat i skutečnou jízdu. 
+- Další krok č.p. 1259 a 1260, poté 1262/1263; ověřovat spáry a skutečné FPS.
+- Lokální vizuální zlepšení: zapečený mikrodetail žulové dlažby ve stávající 128×128 textuře a atlasu. Bez dodatečných GPU draw calls a bez nových assetů. Měření WebGL stále chybí.
+
+## Blok 06 — CHECKPOINT, 20. 12. 2026
+- Základ BLOK-05-TEST, zachován beze změny v Library. Import dodaných GLB 1259 v4 a 1260 v3, SHA-256 dle manifestu ověřeny. Manifest BU identifikátory nejsou ve world.js; přiřazeno podle č.p., polohy a překryvu půdorysů k BU.31947297 a BU.29274922 (IoU 0,9542 a 0,9573). Nová plocha 564,7045 m²; celkem 12 domů, 2875,2554 m².
+- LOD 234104 -> 144708 trojúhelníků, 29 skupin, 868248 B indexů. #squareblock=5 vrací blok 05. Osm Node testů a kontrola mostů prošly; kolizní index nezměněn. 
+- Chromium 144 s explicitním SwiftShader: WebGL2 context null. Blender/bpy/pyrender nedostupné. Render, spáry ve světových výškách, reálné FPS a praktický průchod neověřeny. Nejde o dokončenou etapu. Modely mají nejisté detaily střech a zadních fasád dle manifestu.
+- Další: dokončit render a spáry 1258/1259/1260, poté další dodané modely; nevytvářet chybějící domy. 
+
+## Blok 06 — GFX PILOT, 20.12.2026
+- Vratný grafický pilot pouze na stávajících 1250/1251/1253. Aktivace #squaregfx=1; výchozí režim beze změny. Tři budovy mají offline BVH ray-traced vertex AO (24 paprsků, dosah 1,35 m, omezený odstín 0,48–1,0) uložený jako 112440 B u8 před base64. Za běhu se pouze při přípravě násobí stávající barvy; LOD sdílí stejné atributy.
+- Sdílená 256×256 procedurální textura mikrostruktury světle neutrální omítky na původní neotexturované skupině. Původní UV všech texturovaných skupin, geometrie, kolize a skupiny zachovány. Jeden další texture sample na pilotní skupině, jedna sdílená textura; žádné nové draw calls, světla nebo stínové mapy. Jednotkové testy prošly, WebGL/FPS neověřeny. Grafická věrnost nové mikrostruktury není nezávisle ověřena fotografií.
+- Opraven stav MAP_PROGRESS z bloku 06 (12 domů/2875,2554 m², 70 zdrojových modelů) a doplněny geometrické metriky. Render bloku 06 celého stále čeká; pilotní před/po je omezený na část řady a není screenshot.
+- Další: sjednotit importér podle schváleného plánu; dokončit švy 1258/1259/1260; po změření WebGL zvážit sílu AO a cenu texturování. Znovu negenerovat nezměněné AO bez změny zdrojového meshe.
+
+## Blok 06 — GFX2 pilot (sklo a osvětlení), 20.12.2026
+- Navazuje kumulativně na BLOK-06-CHECKPOINT a GFX PILOT; obě verze nedotčeny. Nadále 12 integrovaných domů, 2875,2554 m². Žádné nové domy.
+- Pouze 1250/1251/1253: přesná identifikace zasklení ze zdrojových GLB, 67 souvislých ploch, 358 vrcholů, 188 trojúhelníků. Statický vertikální barevný gradient napodobuje odraz oblohy ve stávajícím RGB; žádný skutečný odraz ani průhledný interiér. Žádná nová geometrie, materiálová skupina ani textura.
+- #squaregfx2=1 zapíná GFX1 i GFX2; lokální profil stávajícího slunce, hemisféry a výplně plynule podle pozice kamery 75–130 m od středu náměstí, v noci mizí. Ovlivňuje existující globální světla, nikoli výhradně tři budovy. #squareshadow=1 navíc povolí cast/receive pouze pilotním meshům s využitím stávajícího shadow cache, bez nové mapy. Potenciální vyšší cena shadow pass; vypnuto ve výchozím stavu. Původní režim nezměněn.
+- 10 Node testů a kontrola mostů PASS. FPS/WebGL NEOVĚŘENY: /usr/lib/chromium/chromium chybí. Testovací pilot, nikoli stabilní release. Před/po a úhel jsou offline rendery skutečné herní geometrie a materiálů; Blender osvětlení aproximuje profil a oba rendery mají vlastní stíny. Není gameplay.
+- Další: sjednotit stávající importéry, dokončit švy 1258/1259/1260, pokračovat dodanými a ověřenými GLB v pořadí náměstí. Otestovat GFX1/GFX2/GFX2+shadow ve stejném WebGL nastavení, porovnat p1/mean, poté rozšířit pilot bez změny kolizí. Chybějící GLB nevytvářet.
+
+## GFX2-QA1 — navazující oprava
+- Kritická zjištěná chyba: původní square-block-06.js zapisoval squareBlock05, proto při skutečném načtení přepsal blok 05. Opraven prefix na squareBlock06; stejně opraven legacy generátor. Žádné změny geometrie. Nový VM test provede skutečné JS přiřazení a vyhodnotí HTML výběr všech stupňů; 12 unikátních ID v plném režimu, 2/4/6/8/10/12 přesné počty. Starší geometrické testy pouze načítaly JSON a chybu maskovaly. Ověření WebGL a FPS stále chybí; plný režim nyní obsahuje dva domy navíc oproti chybnému skutečnému načtení, tedy FPS nelze předpokládat.
+- Přidán univerzální packer a hashový registr explicitně schválených 12 identit. Repack všech 12 byte-ekvivalentní svým původním payloadům. Default jen kontroluje hash a konzistenci – nepřegeneruje modely. Další krok: bezpečná zapisovací větev pro nově schválené ID, inkrementální LOD a spáry 1258/1259/1260.
+
+## 21.12.2026 — QA2-LOD (rozpracovaný technický checkpoint)
+- Inkrementální LOD: registr schválených ID, hash zdrojového payloadu, hash algoritmu a hash výsledného LOD. Výchozí režim pouze kontroluje; zápis explicitně --write, jednotlivé soubory atomicky. První běh 12 přepočtů, výstup byte-identický (SHA256 36bfb34649767126881572008cb1b3c05b551d5393ef3b53a22bb83fe9826bc8); druhý běh 12 cache hitů, 0 přepočtů.
+- Packer --repack 12/12 PASS, 9/11 Node testů PASS, 2 nelze spustit kvůli chybějícímu @napi-rs/canvas; statická kontrola mostů PASS. FPS a švy 1258/1259/1260 neověřeny. Žádné nové modely ani vizuální změny, render není nový.
+- Další krok: bezpečná zapisovací větev importéru pro explicitně schválená nová ID, kontrola švů, následně 1262/1263.
+
+## 21.12.2026 — BLOK-07-TEST
+- Import 12 dodaných domů 1262, 1263, 38, 41–46, 48, 49, 51 (celkem 24, 5890.480 m² půdorysů). Překryvy 93,98–96,61 %, přesná shoda SHA a mapové č.p. GLB pracovní, ne fotogrammetricky potvrzené. 1264 zámek limit 16bit indexu; 47 průhledný materiál; oba původní modely zachovány.
+- Inkrementální LOD 12 cache hitů + 12 nových, 362896 → 231071 trojúhelníků. #squareblock=6 obnoví předchozí modely. FPS a praktické hraní neověřeny; švy a kotvy celého bloku vyžadují kontrolu.
+- Offline render Blender export skutečných 24 integrovaných meshů (ne screenshot WebGL; bez zbývajících původních staveb a okolního mobiliáře).
+
+## 21.12.2026 — ALL70-GFX3-TEST
+- 46 zbývajících modelů z dodaného balíku 70 zpracováno; registr 70/70, 4 nové bloky 08–11 (náměstí, Zámecká/Hluboká/Na Půstkách, Radniční, Hasičská). Žádný nový model neodložen. IoU půdorysů nových 0.8821 až 0.9618. Čtyři normalizované starší manifesty mají plochu odvozenou v herních souřadnicích, ne ověřenou katastrální výměru. Původní world.js a kolizní logika beze změny.
+- Rozšířen packer o 32bit indexy a další materiálové sloty BLEND/MASK; kompatibilita 16bit zachována, nepodporované 32bit GPU vrátí původní model. Zámek legacy věže, arkády a portál potlačeny jen pokud je nový mesh připraven; původní fallback zachován. Inkrementální LOD 24 cache hitů + 46 nových, 1088200 → 809460 trojúhelníků.
+- #squaregfx2=1 nyní rozšířen na 26 dodaných modelů náměstí: zapečené AO (16 paprsků na nových; staré 3 zachovány 24), sdílená mikrotextura a gradient skla 25 modelů, 504 komponent; jemný detail do stávající atlasové dlažby. Nejde o skutečná dynamická odrazy. Stíny explicitně volitelné. Výchozí grafický pilot vypnut do skutečného FPS testu. Full gameplay/WebGL/FPS neověřeny; švy, kotvy, 32bit GPU a průhlednost na zařízení nutno ověřit.
+
+## 21.12.2026 — ALL70-GFX4-TEST
+- Střechy č.p. 1264: všechny tři texturované skupiny původního GLB v6 jsou v blízkém i vzdáleném LOD byte-shodné (10 286 + 5 267 + 9 186 trojúhelníků). Nic z nich import/LOD neodstranil. Vlastní zdrojová studie obsahuje neověřené detaily západní a jihozápadní obálky a střech; bez nového ověřeného GLB nebo fotografie nelze doplnit chybějící architektonický tvar. Otevřený dvůr ponechán; neuzavírán domyšlenou střechou.
+- GFX2 rozšířen: u tří původních textur krytiny zámku jemná zapečená periodická barevná variace, původní rozměry/UV/alpha zachovány. V existujících dávkách vegetace v okolí náměstí sdílená procedurální 256 px textura listů, stejná geometrie, barvy instancí, matice, thinning i počet dávek. V offline testu 7 dávek s mapou; nový texture sample, skutečná cena FPS neznámá. Bez GFX2 beze změny. Žádné nové modely; 70/70.
+- Nový offline export skutečných instancí legacy vegetace v okolí (87 kmenů, 183 korun), širší okolí zámku. Offline terén je aproximace, nezahrnuje všechny vrstvy okolního města a světlo není WebGL. WebGL, FPS ani průchod neověřeny.
+- Další: upřesnit podezřelý střešní spoj a neověřené části dle dodaného aktualizovaného modelu nebo podkladů; materiálová a terénní kvalita ostatních budov, za běhu ověřit FPS.
