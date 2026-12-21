@@ -1,12 +1,11 @@
-# MAČKEJ F-M — BOOTSTRAP, hra ještě není nahrána
+# MAČKEJ F-M — kompletní migrační data NAHRÁNA
 
-Ověřený kompletní balík: MACKEJ-FM-GITHUB-MIGRACE.zip (ChatGPT Library ID libfile_54333552760081918ff7663eecd63aea, 127326597 B). Git bundle obsahuje GFX4-TEST (main) a GFX5-WIP (development) a 139 LFS souborů. Offline obnova ověřena (277 shodných původních souborů, 12 Node testů, registr 70/70 a LOD PASS, WebGL/FPS neověřeny). Původní archivy zachovat.
+V soukromé větvi `migration-transfer` je kompletní původní 127326597 B migrační ZIP, rozdělený do 22 běžných Git blobů. Všechny SHA Git blobů ověřeny proti lokálním částím; originální SHA256 ZIP: c3767d37cfe4a8a55b9e2e45bdd319c16c7e7c760931b639131cb2d49ab05a85. Obsahuje obě Git větve, tagy GFX4-TEST a GFX5-WIP a všechny 139 LFS soubory. Původní Library archiv zachován.
 
-## Převzetí Codex Cloud
-1. Ověřit soukromí cíle a nulový Git LFS rozpočet / nepřidanou platební metodu. Žádné placené služby bez souhlasu.
-2. Získat ověřený balík z Library nebo přílohy uživatele, rozbalit do dočasného adresáře a spustit restore.sh do nové složky. Ověřit git lfs fsck a git status.
-3. Main už obsahuje původní README a tento bootstrap. Nepoužít force push ani původní push-private.sh bez přizpůsobení neprázdnému cíli. Zachovat historii: odeslat development a GFX4-TEST na novou větev import/gfx4-test, vytvořit main merge commit s oběma rodiči používající přesně GFX4-TEST tree, zachovat tagy GFX4-TEST/GFX5-WIP. Ověřit vzdálené větve, čerstvý clone s LFS a konzistenci. LFS pointery samy nestačí.
-4. Připravit Linux, Git LFS, Node 24, Python 3.12 a Blender 4.3+, spustit dev/setup.sh a integrační testy. Publikovat jen konfiguraci soukromého vývojového prostředí, nikoli veřejný web.
-5. Pracovat na development podle AGENTS.md z importu. Dokončit vizuální sekci Zámeckého náměstí; nevymýšlet nedodané domy, zachovat mapu, fyziku a dopravu, skutečný render. Žádné zprávy o pouhých drobnostech.
+## Codex Cloud (main)
+1. Bez dalšího stahování uživatelem spusť `bash import-migration.sh --from-repo`. Skript sám načte migration-transfer, spojí 22 částí, ověří SHA a obnoví skutečný Git repozitář offline; vypíše jeho cestu.
+2. Ověř **private** repo, dostupnost Git/LFS a nulový rozpočet Git LFS (bez placených služeb). Pokud potvrzeno, spusť `CONFIRM_ZERO_BUDGET=1 IMPORT_EXECUTE=1 bash import-migration.sh --from-repo`. Nezapínej placené služby. Skript zachová oba původní commity a existující main bez force push.
+3. Po úspěchu fresh clone development, git lfs fsck a dev/setup.sh; validuj import a testy. Main GFX4-TEST a development GFX5-WIP nejsou stabilní release. Pokud LFS push nelze bezpečně provést, pracuj v lokální obnovené kopii a zachovej checkpoint.
+4. Vývoj: AGENTS.md v plném checkoutu; dokončit celý grafický celek Zámeckého náměstí, ne hlásit každou drobnou úpravu. Zachovat kolize, dopravu, fyziku, ovládání; skutečné rendery a FPS měřit pouze reálně.
 
-Tento soubor není hra. Aktuální plná kopie je bezpečně uchována v Library.
+Není potřeba ručně nahrávat ZIP ani jeho části. Větev migration-transfer je přepravní úložiště, nikoli spustitelná hra; vlastní normalizovaný import na main/development zatím čeká na Codex Cloud.
