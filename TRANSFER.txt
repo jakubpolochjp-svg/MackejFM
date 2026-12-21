@@ -1,1 +1,3 @@
 Verified complete MAČKEJ F-M migration archive: concatenate MACKEJ-FM.part00 through part21 in order; SHA256 c3767d37cfe4a8a55b9e2e45bdd319c16c7e7c760931b639131cb2d49ab05a85; 127326597 bytes. Use main/import-migration.sh --from-repo. This branch is private transfer storage, not a playable checkout.
+
+Development increment from GFX5-WIP to 9410978e37f2b4208426e3e1b1b85a18ae95c534, SHA256 a39965aa8a8216d79abafa571bc768427f4bd7ce452aac2e4e887b8ca3a696a8. Restore with main/import-migration.sh --from-repo.
