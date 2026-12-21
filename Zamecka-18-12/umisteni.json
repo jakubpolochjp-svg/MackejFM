@@ -1,0 +1,394 @@
+{
+  "version": "2026-12-18",
+  "modelCount": 4,
+  "crs": "WGS84 [lon,lat]",
+  "status": "user-requested working models; manual QA required",
+  "models": [
+    {
+      "modelId": "BP-20185774",
+      "version": "2026-12-18-user-request",
+      "address": "Zámecká 54, Frýdek-Místek",
+      "ruianSO": "20185774",
+      "ruianAM": "20421435",
+      "inspireBU": "BU.2438114",
+      "iskn": "671721802",
+      "file": "modely/BP-20185774.glb",
+      "lon": 18.346674154671355,
+      "lat": 49.68609266449733,
+      "pivotWgs84": [
+        18.346674154671355,
+        49.68609266449733
+      ],
+      "groundBpv": 319.9674987792969,
+      "yawDeg": 0,
+      "scale": 1,
+      "units": "m",
+      "axes": "GLB X east, Y up, Z south",
+      "footprintWgs84": [
+        [
+          18.346587505817386,
+          49.68600067765352
+        ],
+        [
+          18.34672268002188,
+          49.68597844084392
+        ],
+        [
+          18.346760964786345,
+          49.68618953203183
+        ],
+        [
+          18.346623190558933,
+          49.68620188037989
+        ],
+        [
+          18.346587505817386,
+          49.68600067765352
+        ]
+      ],
+      "sha256": "2b59d13c30863e93e9e39de9041fc2ae2484ace9907d22f9706b152d7625bb27",
+      "triangles": 8492,
+      "materials": 15,
+      "status": "pracovní herní exteriér, ne 1:1",
+      "excludeFromAutoImport": true,
+      "manualImportCandidate": true,
+      "coverage": {
+        "ulicni_pruceli": "dvě panoramata září 2025, detaily a rozměry pracovně",
+        "strecha": "760 vzorků DMP 0,5 m, interpolovaná hrana, krytina přibližná",
+        "ostatni": "neutrální stěny bez otvorů po hranici půdorysu a odvozené výšce; zadní vzhled nedoložen"
+      },
+      "sources": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=I7GKoO5ajz9-yf41UhTIMA",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=gZ5xbZNvCi85_i1qyH8YAg",
+        "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmp/ImageServer",
+        "https://services.cuzk.cz/wfs/inspire-bu-wfs.asp"
+      ]
+    },
+    {
+      "modelId": "BP-20185782",
+      "version": "2026-12-18-user-request",
+      "address": "Zámecká 55, Frýdek-Místek",
+      "ruianSO": "20185782",
+      "ruianAM": "20421443",
+      "inspireBU": "BU.2438112",
+      "iskn": "671722802",
+      "file": "modely/BP-20185782.glb",
+      "lon": 18.34654681632575,
+      "lat": 49.68611587741028,
+      "pivotWgs84": [
+        18.34654681632575,
+        49.68611587741028
+      ],
+      "groundBpv": 319.5799865722656,
+      "yawDeg": 0,
+      "scale": 1,
+      "units": "m",
+      "axes": "GLB X east, Y up, Z south",
+      "footprintWgs84": [
+        [
+          18.346552961300944,
+          49.686203965123234
+        ],
+        [
+          18.346490740773636,
+          49.68620649123225
+        ],
+        [
+          18.34648786279776,
+          49.686174299650745
+        ],
+        [
+          18.346485515714026,
+          49.68615079976343
+        ],
+        [
+          18.346478529527555,
+          49.68615104634942
+        ],
+        [
+          18.346473224046985,
+          49.686090658293054
+        ],
+        [
+          18.346487484295572,
+          49.68609009075512
+        ],
+        [
+          18.34648333073399,
+          49.686043211007735
+        ],
+        [
+          18.346587505817386,
+          49.68600067765352
+        ],
+        [
+          18.346623190558933,
+          49.68620188037989
+        ],
+        [
+          18.346621222225846,
+          49.686202042596975
+        ],
+        [
+          18.346552961300944,
+          49.686203965123234
+        ]
+      ],
+      "sha256": "3daf751b1024e291e8eae577445cf40978696ea0002d24f2b9333e0566ff7660",
+      "triangles": 11456,
+      "materials": 14,
+      "status": "pracovní herní exteriér, ne 1:1",
+      "excludeFromAutoImport": true,
+      "manualImportCandidate": true,
+      "coverage": {
+        "verified": "přední a krátká západní fasáda dle září 2025",
+        "roof": "583 nativních vzorků DMP, interpolace",
+        "unverified": "zadní fasáda a vzhled po objednané opravě 2026"
+      },
+      "sources": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=61_4jEV5gojyJYru_d3_Cg",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=A6bTtIXzHuPF6CXGgRHnsQ",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=03DW6htAXt177yN3Ybtxdg",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=YY7YT5kg08IA2f1-A5y2cQ",
+        "https://smlouvy.gov.cz/smlouva/36494089",
+        "https://services.cuzk.cz/wfs/inspire-bu-wfs.asp",
+        "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmp/ImageServer"
+      ]
+    },
+    {
+      "modelId": "BP-20185791",
+      "version": "2026-12-18-user-request",
+      "address": "Zámecká 56, Frýdek-Místek",
+      "ruianSO": "20185791",
+      "ruianAM": "20421451",
+      "inspireBU": "BU.2438110",
+      "iskn": "671723802",
+      "file": "modely/BP-20185791.glb",
+      "lon": 18.346355045412082,
+      "lat": 49.68630358546171,
+      "pivotWgs84": [
+        18.346355045412082,
+        49.68630358546171
+      ],
+      "groundBpv": 316.5269775390625,
+      "yawDeg": 0,
+      "scale": 1,
+      "units": "m",
+      "axes": "GLB X east, Y up, Z south",
+      "footprintWgs84": [
+        [
+          18.346299589463168,
+          49.686223928076565
+        ],
+        [
+          18.3463208219173,
+          49.6862009157184
+        ],
+        [
+          18.346396015062723,
+          49.68624377038686
+        ],
+        [
+          18.34645416593303,
+          49.68626276634137
+        ],
+        [
+          18.34642093011253,
+          49.686313721221595
+        ],
+        [
+          18.346477838995316,
+          49.68632308393429
+        ],
+        [
+          18.34647060416154,
+          49.68637727656056
+        ],
+        [
+          18.346428548766536,
+          49.686378748454594
+        ],
+        [
+          18.346387337952894,
+          49.68637377005814
+        ],
+        [
+          18.346346867162396,
+          49.68636738869527
+        ],
+        [
+          18.34630671042149,
+          49.68635967112173
+        ],
+        [
+          18.34626729370998,
+          49.686350550582965
+        ],
+        [
+          18.346254389751206,
+          49.68634713233711
+        ],
+        [
+          18.346228755112833,
+          49.68634003469047
+        ],
+        [
+          18.34623587544993,
+          49.686322831574294
+        ],
+        [
+          18.346239786686755,
+          49.68631420424932
+        ],
+        [
+          18.346248540537847,
+          49.68629727163574
+        ],
+        [
+          18.346263367999683,
+          49.68627219181606
+        ],
+        [
+          18.34628047245333,
+          49.686247778899556
+        ],
+        [
+          18.346299589463168,
+          49.686223928076565
+        ]
+      ],
+      "sha256": "23647517cc0f9a04501153efe06e7295b2af56f4b9676f42871f6ae923275ce1",
+      "triangles": 14538,
+      "materials": 18,
+      "status": "pracovní herní exteriér, ne 1:1",
+      "excludeFromAutoImport": true,
+      "manualImportCandidate": true,
+      "coverage": {
+        "verified": "západní, severní a jižní uliční části podle září 2025",
+        "unverified": "východní zadní průčelí, vegetací a zástavbou zakrytá část severního přízemí, přesný tvar vikýřů a napojení střech",
+        "roof": "709 nativních vzorků DMP, interpolace"
+      },
+      "sources": [
+        "https://services.cuzk.cz/wfs/inspire-bu-wfs.asp",
+        "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmp/ImageServer",
+        "https://wrapup.cz/nase-prodejna/",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=7l0Rr4IJXuik8vyctXlriQ",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=YY7YT5kg08IA2f1-A5y2cQ",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=03DW6htAXt177yN3Ybtxdg",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=61_4jEV5gojyJYru_d3_Cg",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=ocC_JqHIrBpxYimkqyO7zQ",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=xc1mUZSwqiAyogxd3kJUCA"
+      ]
+    },
+    {
+      "modelId": "BP-20185871",
+      "version": "2026-12-18-user-request",
+      "address": "Zámecká 65, Frýdek-Místek",
+      "ruianSO": "20185871",
+      "ruianAM": "20421532",
+      "inspireBU": "BU.2431445",
+      "iskn": "672490802",
+      "file": "modely/BP-20185871.glb",
+      "lon": 18.34626986438556,
+      "lat": 49.6868348647711,
+      "pivotWgs84": [
+        18.34626986438556,
+        49.6868348647711
+      ],
+      "groundBpv": 311.60650634765625,
+      "yawDeg": 0,
+      "scale": 1,
+      "units": "m",
+      "axes": "GLB X east, Y up, Z south",
+      "footprintWgs84": [
+        [
+          18.346134429341465,
+          49.68674918883129
+        ],
+        [
+          18.346189756888293,
+          49.68672814597288
+        ],
+        [
+          18.346258475230954,
+          49.686769470766464
+        ],
+        [
+          18.346355578797738,
+          49.68686911698546
+        ],
+        [
+          18.34640231201855,
+          49.68689352927858
+        ],
+        [
+          18.346362550596528,
+          49.68694439519477
+        ],
+        [
+          18.346278278083375,
+          49.686900769451015
+        ],
+        [
+          18.346182649289066,
+          49.6868004825803
+        ],
+        [
+          18.346134429341465,
+          49.68674918883129
+        ]
+      ],
+      "sha256": "1c07bf65a64c23578669bbca43fcbb9112f228885d6e9a4a2fd283ef8ff89950",
+      "triangles": 10214,
+      "materials": 23,
+      "status": "pracovní herní exteriér, ne 1:1",
+      "excludeFromAutoImport": true,
+      "manualImportCandidate": true,
+      "coverage": {
+        "verified": "západní a SV fasáda, JZ vysoké dveře a terasa z panoramat 09/2025",
+        "roof": "490 vzorků DMP 0.5 m, interpolovaná hrana, červená krytina z panoramatu/ortofota",
+        "unverified": "dvorní fasády a styčná stěna, drobné detaily a přesná geometrie terasy mimo registrovaný polygon"
+      },
+      "sources": [
+        "https://services.cuzk.cz/wfs/inspire-bu-wfs.asp",
+        "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmp/ImageServer",
+        "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=Xj38Q3XsFDO1zgF9q8tL7g",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=uXayMFvuK8kWxeishHPa8A",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=r_-rl54BzSC1gva2cFUlDA",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=YWjsAxzVhQXqnSi6vYQamg",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=f91yife2cFH9oj21U77nWg"
+      ],
+      "ancillaryTerrace": {
+        "footprintWgs84": [
+          [
+            18.346134429342868,
+            49.68674918883112
+          ],
+          [
+            18.346189756888496,
+            49.686728145973724
+          ],
+          [
+            18.34617994516171,
+            49.686717286918764
+          ],
+          [
+            18.34614680001207,
+            49.68670904913715
+          ],
+          [
+            18.346106395872464,
+            49.68671816294429
+          ],
+          [
+            18.346134429342868,
+            49.68674918883112
+          ]
+        ],
+        "status": "přibližný přístavek mimo evidovaný půdorys, z ortofota/DMP/panoramatu",
+        "deckBpv": 315.84
+      }
+    }
+  ]
+}

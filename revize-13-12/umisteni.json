@@ -1,0 +1,3964 @@
+{
+  "schema": "mackej-fm-wip-2026-12-13",
+  "aktualita": "2026-12-13",
+  "pivotCRS": "EPSG:4326 [lon,lat]",
+  "vyska": "m Bpv (absolutní kotva), +Y glTF relativně ke kotvě",
+  "osyGLB": "+X východ, +Y nahoru, -Z sever; metry",
+  "pocetModelu": 95,
+  "pocetRuianObjektu": 121,
+  "modely": [
+    {
+      "modelId": "BP-100356401",
+      "model": "modely/BP-100356401.glb",
+      "ruian_stavebni_objekty": [
+        100356401
+      ],
+      "adresy": [
+        {
+          "ruianAm": 80419488,
+          "ruianSo": 100356401,
+          "adresa": "Bahno-Příkopy 2493, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.35292185628125,
+            49.65185499486368
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352960066337562,
+        49.651823145723995
+      ],
+      "anchorBpv_m": 322.184,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 398,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "AgrGgCRAC9wm8PGtodXcxw (49.6519654, 18.3529222, 232°) potvrzuje tmavou valbu, anténu a východní část, ale ne všechny otvory přes živý plot, zásobu dřeva a jehličnan; východní otvory jsou NEOVĚŘENÉ. Dolní hranice vysokých otvorů a pohledově skryté fasády neověřené.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "52403d48fefee9428f958056d34aa8a852acc70179ea9d0794bfae3c84daae96",
+      "aktualizujePuvodniID": [
+        "BP-100356401"
+      ]
+    },
+    {
+      "modelId": "BP-118119583",
+      "model": "modely/BP-118119583.glb",
+      "ruian_stavebni_objekty": [
+        118119583
+      ],
+      "adresy": [
+        {
+          "ruianAm": 84559314,
+          "ruianSo": 118119583,
+          "adresa": "Bahno-Příkopy 2551, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352402491910222,
+            49.652253635598306
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35228789644174,
+        49.65221607829482
+      ],
+      "anchorBpv_m": 321.996,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1048,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Spodky za živým plotem, rámy a detail kolektorů přibližné; stav odvrácených stran neověřen.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "b2d8cbc1b005631c3bd0598e52b2ca33df66f36499ab2700211e94735fb019ae",
+      "aktualizujePuvodniID": [
+        "BP-118119583"
+      ]
+    },
+    {
+      "modelId": "BP-20342047",
+      "model": "modely/BP-20342047.glb",
+      "ruian_stavebni_objekty": [
+        20342047
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578415,
+          "ruianSo": 20342047,
+          "adresa": "Čelakovského 1205, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.353151613458852,
+            49.65692663239223
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.353158860499065,
+        49.6569042757783
+      ],
+      "anchorBpv_m": 305.249,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 3281,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View October 2025: street exterior, roof from CUZK. Unseen elevations undocumented. 1205 porch is limited to photographed enclosure; 1206 outlying garage is excluded.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "ee81632122f6235aebae2d4c7edadee971099e8de54498075b77c26c00776771",
+      "aktualizujePuvodniID": [
+        "BP-20342047"
+      ]
+    },
+    {
+      "modelId": "BP-20342055",
+      "model": "modely/BP-20342055.glb",
+      "ruian_stavebni_objekty": [
+        20342055
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578423,
+          "ruianSo": 20342055,
+          "adresa": "Bahno-Příkopy 1206, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.35338570333508,
+            49.65665637448923
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.353363209724307,
+        49.656632772769896
+      ],
+      "anchorBpv_m": 305.509,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 9540,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-10 tAj6-D4Qd7bA6y9HBrjeBw / zgkfGOvYNizH28C8vglOyw / vrnkhq5mMrTXDLm5zYYsjQ",
+      "pokryti": "SW street front and entry, two visible timber gables, stepped terrace and street roof. NE rear and foliage-concealed ground parts remain unverified. Separate garage and adjacent roof excluded.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=tAj6-D4Qd7bA6y9HBrjeBw&heading=55",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=vrnkhq5mMrTXDLm5zYYsjQ&heading=104",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=zgkfGOvYNizH28C8vglOyw&heading=50"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "2b3d06e90344601ca2362689f8ba6232e66b69b499f06f89c82fa984d87887c8",
+      "aktualizujePuvodniID": [
+        "BP-20342055"
+      ]
+    },
+    {
+      "modelId": "BP-20342063",
+      "model": "modely/BP-20342063.glb",
+      "ruian_stavebni_objekty": [
+        20342063,
+        20342071
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578431,
+          "ruianSo": 20342063,
+          "adresa": "Čelakovského 1207, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.353293839300004,
+            49.6571783705997
+          ]
+        },
+        {
+          "ruianAm": 20578440,
+          "ruianSo": 20342071,
+          "adresa": "Čelakovského 1208, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.353334671948346,
+            49.65725623625115
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.353321368324497,
+        49.65719662186193
+      ],
+      "anchorBpv_m": 304.878,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 7897,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View October 2025: road facades of 1207 and 1208 with distinct dormers, south gable of 1207. 1208 far gable and rear walls not verified. Rear roof silhouettes CUZK. Detached garage excluded.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "32ff26c8ef9d28d911a4a3e4a69b97e05ef151efd53d362b92a48084042c7a20",
+      "aktualizujePuvodniID": [
+        "BP-20342063"
+      ]
+    },
+    {
+      "modelId": "BP-20342080",
+      "model": "modely/BP-20342080.glb",
+      "ruian_stavebni_objekty": [
+        20342080
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578458,
+          "ruianSo": 20342080,
+          "adresa": "Čelakovského 1209, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.353547079720276,
+            49.65753891057573
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35361185082567,
+        49.65750473811494
+      ],
+      "anchorBpv_m": 304.344,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 8173,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View October 2025: main street gable, side elevations with some openings and two sheltered spans. Roof heights and footprint from CUZK. Inner garden and southeast extension walls not verified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "cb0411623607aa637cdaff4060fb2983f0e1285843eb7aab528e9c4a54e99630",
+      "aktualizujePuvodniID": [
+        "BP-20342080"
+      ]
+    },
+    {
+      "modelId": "BP-20342098",
+      "model": "modely/BP-20342098.glb",
+      "ruian_stavebni_objekty": [
+        20342098,
+        20342101
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578466,
+          "ruianSo": 20342098,
+          "adresa": "Čelakovského 1210, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.353772326696227,
+            49.658043455052905
+          ]
+        },
+        {
+          "ruianAm": 20578474,
+          "ruianSo": 20342101,
+          "adresa": "Čelakovského 1211, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.353812274979063,
+            49.6581312876782
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.353802849191727,
+        49.65806948393794
+      ],
+      "anchorBpv_m": 303.55,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1344,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Zadní a severní strany, přesné výšky detailů a zakryté části ulic nejsou ověřené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=aEsNao2lIJoE7uCPIMLMPw&heading=80.75",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=cPxxvQMz0Bt2_EZOOSbxFw&heading=52"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "8a173b64db29487e26505d0feec010905527cc4cc4bac81ec5fad0b9171a3418",
+      "aktualizujePuvodniID": [
+        "BP-20342098"
+      ]
+    },
+    {
+      "modelId": "BP-20342136",
+      "model": "modely/BP-20342136.glb",
+      "ruian_stavebni_objekty": [
+        20342136
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578504,
+          "ruianSo": 20342136,
+          "adresa": "Čelakovského 1214, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.354458197036738,
+            49.659322401994984
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.354474663917383,
+        49.659304189029896
+      ],
+      "anchorBpv_m": 302.381,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 2101,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Východ a sever neověřeny; zástěny, oplocení a silnice mimo rozsah.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=GC--Fhauo46ju8l4_gnE3A&heading=142.34",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=O_ahSY3vOxuvEgh0SRHSKw&heading=73"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "16c74c01f7bc779fbd9606312871098be7234c61b7ae1ecb81655cb52766a120",
+      "aktualizujePuvodniID": [
+        "BP-20342136"
+      ]
+    },
+    {
+      "modelId": "BP-20342144",
+      "model": "modely/BP-20342144.glb",
+      "ruian_stavebni_objekty": [
+        20342144
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578512,
+          "ruianSo": 20342144,
+          "adresa": "Čelakovského 1215, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.35456004129486,
+            49.65943972091832
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.354565016124045,
+        49.65942140689759
+      ],
+      "anchorBpv_m": 302.21,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1312,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Sever se z další stanice s2mMAvCXFhFMn7C4nq5cnA schovává v jehličnanech; východ, zadní přístavek a vstup neověřeny.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=GC--Fhauo46ju8l4_gnE3A&heading=76",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=LFwhoh_Xu2wF1fd9Ju0DqA&heading=76"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "77a2c8c4de50e7854052a023af39f091b95c34ccbb745f743245106ebf8fa5c2",
+      "aktualizujePuvodniID": [
+        "BP-20342144"
+      ]
+    },
+    {
+      "modelId": "BP-20342152",
+      "model": "modely/BP-20342152.glb",
+      "ruian_stavebni_objekty": [
+        20342152
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578521,
+          "ruianSo": 20342152,
+          "adresa": "Čelakovského 1216, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.354700378724115,
+            49.65968368245226
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.354706480024674,
+        49.6596627238775
+      ],
+      "anchorBpv_m": 302.207,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1647,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Severní a východní strana a další prvky za zelení neověřené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=0Da82EVr4zNJv9s8N4pZUg&heading=107.44",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=s2mMAvCXFhFMn7C4nq5cnA&heading=76"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "bf6131a6cc736ede4ea2119a2b2d6d8823aabb7a1be4d1a54fcf44177cee9f90",
+      "aktualizujePuvodniID": [
+        "BP-20342152"
+      ]
+    },
+    {
+      "modelId": "BP-20342179",
+      "model": "modely/BP-20342179.glb",
+      "ruian_stavebni_objekty": [
+        20342179
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578547,
+          "ruianSo": 20342179,
+          "adresa": "Čelakovského 1218, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.355021145176337,
+            49.66018076068545
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35502760378189,
+        49.66016805484249
+      ],
+      "anchorBpv_m": 301.702,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1453,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Severní a východní fasáda, hlavní vstup a plocha jižní strany za živým plotem nedoloženy; na těchto stranách nejsou smyšlené otvory.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=YT3el7XHzarvRsy5Snnj2A&heading=76",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=tGx7w5LlA2ghK8GFVjnXWw&heading=102"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "61f8abaa3a2746885077910dab1909a26047ed76f53195ac142b40e943a5c47d",
+      "aktualizujePuvodniID": [
+        "BP-20342179"
+      ]
+    },
+    {
+      "modelId": "BP-20342187",
+      "model": "modely/BP-20342187.glb",
+      "ruian_stavebni_objekty": [
+        20342187
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578555,
+          "ruianSo": 20342187,
+          "adresa": "Čelakovského 1219, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.355143386196286,
+            49.66034305578673
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35514817992786,
+        49.66033590402197
+      ],
+      "anchorBpv_m": 301.141,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 971,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Severní a východní fasáda, hlavní vstup a sokl za plotem zůstávají nedoložené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=KABxOk7eQoivUVy8DZSI5w&heading=102",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=tGx7w5LlA2ghK8GFVjnXWw&heading=50"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "975dbda2ff4e70f4c397b4ddba243c16879bf7f666552227768fda4db00bfef3",
+      "aktualizujePuvodniID": [
+        "BP-20342187"
+      ]
+    },
+    {
+      "modelId": "BP-20342195",
+      "model": "modely/BP-20342195.glb",
+      "ruian_stavebni_objekty": [
+        20342195
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578563,
+          "ruianSo": 20342195,
+          "adresa": "Čelakovského 1220, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.355304976972324,
+            49.66054568657606
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35530153293731,
+        49.66053365981047
+      ],
+      "anchorBpv_m": 300.712,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 2593,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Severní a východní fasáda, jižní konec za zelení a detaily bočního přístupu nedoložené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=--jPWiui_JqBTuloV5KvkA&heading=57",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=jCn3OHDvhZj6QMAdMaXPJA&heading=116"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "26e7e344631c494ded7d71023a1fa9620d10241f6450d794080eb4b66c9c3fd8",
+      "aktualizujePuvodniID": [
+        "BP-20342195"
+      ]
+    },
+    {
+      "modelId": "BP-20342209",
+      "model": "modely/BP-20342209.glb",
+      "ruian_stavebni_objekty": [
+        20342209,
+        20342217
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20578571,
+          "ruianSo": 20342209,
+          "adresa": "Čelakovského 1221, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.355416528711864,
+            49.6607153331662
+          ]
+        },
+        {
+          "ruianAm": 20578580,
+          "ruianSo": 20342217,
+          "adresa": "Čelakovského 1222, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.355468661932722,
+            49.66078867659497
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.355436063580687,
+        49.660719466558845
+      ],
+      "anchorBpv_m": 300.9,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 4024,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Nedoložené: dvůr, zadní sklony a detaily střech, boční průčelí mimo výslovně pozorovanou přístavbu, přízemí 1221 pod štítem, přesná kontura odloupání.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=YeYOmfYXpRZ5gEEqbYrWJw&heading=127.66&pitch=7.14",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=YeYOmfYXpRZ5gEEqbYrWJw&heading=64&pitch=7",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=jCn3OHDvhZj6QMAdMaXPJA&heading=64&pitch=7"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "5a4ad9470df23b24852e90f024e8edfbd637c7037f27f198c8b586022ffa3120",
+      "aktualizujePuvodniID": [
+        "BP-20342209"
+      ]
+    },
+    {
+      "modelId": "BP-20342641",
+      "model": "modely/BP-20342641.glb",
+      "ruian_stavebni_objekty": [
+        20342641
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579012,
+          "ruianSo": 20342641,
+          "adresa": "Bahno-Příkopy 1265, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.353517820776386,
+            49.65648886963302
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.353517985203386,
+        49.656468151268115
+      ],
+      "anchorBpv_m": 305.28,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 13952,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-10 NBXSHddnp3mpqrx9gQoMGg / tAj6-D4Qd7bA6y9HBrjeBw",
+      "pokryti": "Street facade, visible two NW gable windows, and street roof. Entrance, rear/SE and separate solar roof beyond this footprint are unverified/excluded.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=NBXSHddnp3mpqrx9gQoMGg&heading=58",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=tAj6-D4Qd7bA6y9HBrjeBw&heading=78"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "aad5ad9ee3f4183d4c1a11b279e69a2ad6ea2c2ad60b4693ccad696abb45d3af",
+      "aktualizujePuvodniID": [
+        "BP-20342641"
+      ]
+    },
+    {
+      "modelId": "BP-20342721",
+      "model": "modely/BP-20342721.glb",
+      "ruian_stavebni_objekty": [
+        20342721
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579098,
+          "ruianSo": 20342721,
+          "adresa": "Bahno-Příkopy 1273, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.356131548648328,
+            49.65439034134605
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35611068601078,
+        49.654366851707096
+      ],
+      "anchorBpv_m": 306.652,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 4088,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Bez vymyšlených otvorů na dvorní JZ straně, neověřený vstup a zbytek zakrytých ploch.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=5NgH1FkNn_arYHBuQJFebw&heading=166.2&pitch=7",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=OsNKMNSASk9ip3zBgIJWzQ&heading=278&pitch=7",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=xUC-TpdxNp_ADJywx0l0Zw&heading=228&pitch=7"
+      ],
+      "dataSnimku": [
+        "2025-09 + 2025-10"
+      ],
+      "sha256": "f842b95e1652a129d0c033de5b7526101aa43fc34d3e50a485839b8f74f0a642",
+      "aktualizujePuvodniID": [
+        "BP-20342721"
+      ]
+    },
+    {
+      "modelId": "BP-20342756",
+      "model": "modely/BP-20342756.glb",
+      "ruian_stavebni_objekty": [
+        20342756
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579128,
+          "ruianSo": 20342756,
+          "adresa": "Bahno-Příkopy 1276, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.353227207995694,
+            49.654614126916705
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.353225992396947,
+        49.65460029806947
+      ],
+      "anchorBpv_m": 306.605,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1265,
+      "stav": "pracovní historický model",
+      "zdrojovyPopis": "",
+      "pokryti": "Jižní, západní a zakryté části severní fasády jsou nedoložené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=-c4xufBHHTJZ8HDhc2SE2g&heading=145&pitch=-6",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=eNniDK7txXBHGkJoIwUD4Q&heading=222.11&pitch=6"
+      ],
+      "dataSnimku": [
+        "2023-06"
+      ],
+      "sha256": "973b6525aca3b26864f7ca8e1ced7aa7f46ce589296fbcb31a9c313919283ea1",
+      "aktualizujePuvodniID": [
+        "BP-20342756"
+      ]
+    },
+    {
+      "modelId": "BP-20342764",
+      "model": "modely/BP-20342764.glb",
+      "ruian_stavebni_objekty": [
+        20342764
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579136,
+          "ruianSo": 20342764,
+          "adresa": "Bahno-Příkopy 1277, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351777082232513,
+            49.65482721343498
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.351774875075773,
+        49.65481762518603
+      ],
+      "anchorBpv_m": 310.736,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1763,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "East and partial north gable; Street View Oct 2025. West and south elevations unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "7b6136cb491a20dc41b0ee1c803eb7d28fe64c21a691fd530c1624a5168ef403",
+      "aktualizujePuvodniID": [
+        "BP-20342764"
+      ]
+    },
+    {
+      "modelId": "BP-20342772",
+      "model": "modely/BP-20342772.glb",
+      "ruian_stavebni_objekty": [
+        20342772
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579144,
+          "ruianSo": 20342772,
+          "adresa": "Bahno-Příkopy 1278, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352185178147412,
+            49.655122570189896
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352187140563316,
+        49.65510914980475
+      ],
+      "anchorBpv_m": 311.272,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 8331,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "South and visible east: Google Street View October 2025. West and north elevations unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "7e64a3c2d65255a277af550450ca6d0f36ca50eb0ec0d1cbae748cc76bfde761",
+      "aktualizujePuvodniID": [
+        "BP-20342772"
+      ]
+    },
+    {
+      "modelId": "BP-20342837",
+      "model": "modely/BP-20342837.glb",
+      "ruian_stavebni_objekty": [
+        20342837
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579209,
+          "ruianSo": 20342837,
+          "adresa": "Bahno-Příkopy 1284, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352760143759152,
+            49.655518346304405
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35276090961517,
+        49.65550392331677
+      ],
+      "anchorBpv_m": 310.196,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 3468,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street elevation and visible parts of SW and NE from Oct 2025 panoramas. Detached garage and lower details behind hedge not included; SE unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "c43e83c1b1d03d5184e48de5b7f826408e7d5888c45028035d9622fe970db7aa",
+      "aktualizujePuvodniID": [
+        "BP-20342837"
+      ]
+    },
+    {
+      "modelId": "BP-20342845",
+      "model": "modely/BP-20342845.glb",
+      "ruian_stavebni_objekty": [
+        20342845
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579217,
+          "ruianSo": 20342845,
+          "adresa": "Bahno-Příkopy 1285, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.35295866522946,
+            49.656082599962446
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352962848288247,
+        49.656071899159556
+      ],
+      "anchorBpv_m": 308.838,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 6201,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Southwest gable, balcony, southeast garage and visible windows from October 2025 Street View. Northeast gable supported by municipal March 2025 bridge photograph; obscured sides and exact opening type unverified.",
+      "zdroje": [
+        "https://www.zakazkyfm.cz/document_audit_46257/8-hpm-pdf"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "6c697e0d95cb74aeafec9a922fa205042cd872a82e067837020ef376e522af85",
+      "aktualizujePuvodniID": [
+        "BP-20342845"
+      ]
+    },
+    {
+      "modelId": "BP-20342853",
+      "model": "modely/BP-20342853.glb",
+      "ruian_stavebni_objekty": [
+        20342853
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579225,
+          "ruianSo": 20342853,
+          "adresa": "Bahno-Příkopy 1286, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.35273080587316,
+            49.65584058020667
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352758200401382,
+        49.6558563996252
+      ],
+      "anchorBpv_m": 310.47,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 4800,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street elevation and southwest gable from Oct 2025; glazing outside core RUIAN outline delineated as a measured auxiliary volume; northwest, northeast, shaded entrance and any obscured openings unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "4ebe2c0e455107600313b24c84c71d17e84347a1609a4200209a3cd2fb87e95d",
+      "aktualizujePuvodniID": [
+        "BP-20342853"
+      ]
+    },
+    {
+      "modelId": "BP-20342861",
+      "model": "modely/BP-20342861.glb",
+      "ruian_stavebni_objekty": [
+        20342861
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579233,
+          "ruianSo": 20342861,
+          "adresa": "Bahno-Příkopy 1287, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352105768945293,
+            49.655446105624605
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352084294402253,
+        49.65541556954695
+      ],
+      "anchorBpv_m": 308.535,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 7251,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "East frontage and NE gable from Oct 2025. Attached NE lean-to outside RUIAN plan approximated by ortho and DMP OK. Rear and obscured SW walls unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "07c5fb69f44cd5414e0f50261b041cf88277c7da88ae20508b6f1f96664a4408",
+      "aktualizujePuvodniID": [
+        "BP-20342861"
+      ]
+    },
+    {
+      "modelId": "BP-20342870",
+      "model": "modely/BP-20342870.glb",
+      "ruian_stavebni_objekty": [
+        20342870
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579241,
+          "ruianSo": 20342870,
+          "adresa": "Bahno-Příkopy 1288, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351763907822345,
+            49.65572738635794
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35174012922667,
+        49.65574408380171
+      ],
+      "anchorBpv_m": 311.4,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1013,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Vstup, zakrytá zadní polovina delší strany, JV, VSV a opačný sklon střechy nemají přímý doklad.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=8xUfKw9_A4TRRGbvNnjBDQ&heading=132.16&pitch=6",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=_FPpMis0LUohxu-quR5gbQ&heading=65.5&pitch=6"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "76ec8a6680fb5db0ee6e523463c4123fd7a01d69281ecae98d3ddfee9313a780",
+      "aktualizujePuvodniID": [
+        "BP-20342870"
+      ]
+    },
+    {
+      "modelId": "BP-20342888",
+      "model": "modely/BP-20342888.glb",
+      "ruian_stavebni_objekty": [
+        20342888
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579250,
+          "ruianSo": 20342888,
+          "adresa": "Bahno-Příkopy 1289, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351611308678166,
+            49.65709432737685
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.351628642906718,
+        49.657085540581114
+      ],
+      "anchorBpv_m": 309.273,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 4258,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "NE facade Oct 2025 with partial occlusion, window pair and garage detail cross-checked from March 2012. Side and rear openings unverified. Geometry uses RUIAN and CUZK DMP/ortho.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "b047a8de623dd0166ca8d67952cf6eb28a79be7b57c0f843043a4c837ee28c6e",
+      "aktualizujePuvodniID": [
+        "BP-20342888"
+      ]
+    },
+    {
+      "modelId": "BP-20342934",
+      "model": "modely/BP-20342934.glb",
+      "ruian_stavebni_objekty": [
+        20342934
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579306,
+          "ruianSo": 20342934,
+          "adresa": "Bahno-Příkopy 1294, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351507573138488,
+            49.657158452145595
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.351531122068476,
+        49.657154441688334
+      ],
+      "anchorBpv_m": 308.92,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 4211,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "October 2025 stone street gable verified, separate labeled road garage not merged. Far walls and openings intentionally unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "74864c009619086df13a69d4a07e4a388d3176c4ea23e700c5457bbabb2f5462",
+      "aktualizujePuvodniID": [
+        "BP-20342934"
+      ]
+    },
+    {
+      "modelId": "BP-20342942",
+      "model": "modely/BP-20342942.glb",
+      "ruian_stavebni_objekty": [
+        20342942
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579314,
+          "ruianSo": 20342942,
+          "adresa": "Bahno-Příkopy 1295, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351295682570054,
+            49.65723439273699
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.351282439998094,
+        49.65723094471447
+      ],
+      "anchorBpv_m": 309.303,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 4875,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "NE gable and part of SE eaves wall documented in October 2025 Street View. RUIAN and INSPIRE BU.456219 agree with roof samples. Backyard and NW openings undocumented; separate neighboring structures excluded.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "8dfb2c96c8fc582b35ce44b463b219136e71f05648616a74ceda9d895f492dc8",
+      "aktualizujePuvodniID": [
+        "BP-20342942"
+      ]
+    },
+    {
+      "modelId": "BP-20344279",
+      "model": "modely/BP-20344279.glb",
+      "ruian_stavebni_objekty": [
+        20344279
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20580657,
+          "ruianSo": 20344279,
+          "adresa": "Bahno-Příkopy 1441, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.35643378478635,
+            49.65557695656816
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.356422244296642,
+        49.655554352173105
+      ],
+      "anchorBpv_m": 304.717,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1950,
+      "stav": "pracovní historický model",
+      "zdrojovyPopis": "Street View BHKBctiYCZTCpVf-QR2wQw, 2023-06",
+      "pokryti": "Pouze historicky doložené severozápadní průčelí a viditelný přístavek. Současný stav a ostatní strany neověřeny.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=BHKBctiYCZTCpVf-QR2wQw&heading=138.23"
+      ],
+      "dataSnimku": [
+        "2023-06"
+      ],
+      "sha256": "4e0e6911e5697efcace213b0a2504600e943537490c34f3e7652abe4861ee4c4",
+      "aktualizujePuvodniID": [
+        "BP-20344279"
+      ]
+    },
+    {
+      "modelId": "BP-20344406",
+      "model": "modely/BP-20344406.glb",
+      "ruian_stavebni_objekty": [
+        20344406
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20580797,
+          "ruianSo": 20344406,
+          "adresa": "Bahno-Příkopy 1454, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351455880719517,
+            49.65564038982619
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.351432320563678,
+        49.65563310888615
+      ],
+      "anchorBpv_m": 312.938,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 8620,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View _FPpMis0LUohxu-quR5gbQ and g5kWZhDiKU0G54pKNodp8g, 2025-10",
+      "pokryti": "Severozápadní štít a viditelné podélné stěny ověřeny v 10/2025. Zakrytý jihovýchodní štít a detaily za rohem neověřeny. Samostatná sousední garáž není součástí polygonu.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=_FPpMis0LUohxu-quR5gbQ&heading=173",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=g5kWZhDiKU0G54pKNodp8g&heading=105"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "7ae059b9a52a2df3e4af69c89f37d845912ff90233691f19370a1e3ecd7178fe",
+      "aktualizujePuvodniID": [
+        "BP-20344406"
+      ]
+    },
+    {
+      "modelId": "BP-20351011",
+      "model": "modely/BP-20351011.glb",
+      "ruian_stavebni_objekty": [
+        20351011
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20587406,
+          "ruianSo": 20351011,
+          "adresa": "Bahno-Příkopy 2134, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352348693624602,
+            49.65679865688267
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352346360383986,
+        49.656794459720146
+      ],
+      "anchorBpv_m": 306.58,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 8632,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "October 2025 verified southeast front with balcony and high glazed opening; one southwest side window and partial northeast access. Hidden elevations are unverified. CUZK measured roof envelope.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "c3f17f80f88dbaa13d41027b7e60cd6f7a22cd680be647034c30b5dc69d56e8c",
+      "aktualizujePuvodniID": [
+        "BP-20351011"
+      ]
+    },
+    {
+      "modelId": "BP-27558452",
+      "model": "modely/BP-27558452.glb",
+      "ruian_stavebni_objekty": [
+        27558452
+      ],
+      "adresy": [
+        {
+          "ruianAm": 28094549,
+          "ruianSo": 27558452,
+          "adresa": "Bahno-Příkopy 2347, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352736544690398,
+            49.65505775413165
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352745057159417,
+        49.655039160321095
+      ],
+      "anchorBpv_m": 307.525,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 2830,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "October 2025: visible NW eave and partial NE gable; other lower walls obscured. Roof from photo, orthophoto and DMP OK; opposite dormer opening not verified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "4dd59a8fff6da79ef8bdab1ce8ca41ed938ddea85d3112b4de4a3e813b43962e",
+      "aktualizujePuvodniID": [
+        "BP-27558452"
+      ]
+    },
+    {
+      "modelId": "BP-30693225",
+      "model": "modely/BP-30693225.glb",
+      "ruian_stavebni_objekty": [
+        30693225
+      ],
+      "adresy": [
+        {
+          "ruianAm": 31162142,
+          "ruianSo": 30693225,
+          "adresa": "Bahno-Příkopy 2350, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351259063587676,
+            49.65207313586884
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.351260465695294,
+        49.65205349005781
+      ],
+      "anchorBpv_m": 320.818,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 4838,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "West: October 2025 Street View number 2350; garage, entry, shutter, glazing, chimney, panels. Other facades not verified; garden amenities excluded.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "230fbc8fbb0c70c80821b287c721870229f4c1e8a3b57b221b26de7cbf6cad76",
+      "aktualizujePuvodniID": [
+        "BP-30693225"
+      ]
+    },
+    {
+      "modelId": "BP-30693331",
+      "model": "modely/BP-30693331.glb",
+      "ruian_stavebni_objekty": [
+        30693331
+      ],
+      "adresy": [
+        {
+          "ruianAm": 31162258,
+          "ruianSo": 30693331,
+          "adresa": "Bahno-Příkopy 2372, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352817344446116,
+            49.65405690704887
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352814212811168,
+        49.654036250788195
+      ],
+      "anchorBpv_m": 317.66,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 9276,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "October 2025 Google Street View: north visible, west partly visible. Other facade sides not verified. CZUK orthophoto and DMP OK roof profiles.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "35945bb6d5d550e1642e9a9b6cee13334959d529903572fc27b00b753ee53851",
+      "aktualizujePuvodniID": [
+        "BP-30693331"
+      ]
+    },
+    {
+      "modelId": "BP-50806963",
+      "model": "modely/BP-50806963.glb",
+      "ruian_stavebni_objekty": [
+        50806963
+      ],
+      "adresy": [
+        {
+          "ruianAm": 40502856,
+          "ruianSo": 50806963,
+          "adresa": "Bahno-Příkopy 2423, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.35191049251605,
+            49.6516700474522
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.351957100039616,
+        49.65164921928229
+      ],
+      "anchorBpv_m": 322.507,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 6910,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "N and small visible NW return, Google Street View Oct 2025. Roof CUZK orthophoto/DMP. Rear and most side facades unverified. Separate garage excluded.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "a051bf910631909508677cc0f3aac0704d37d3866759b1dcbdc988c20163945f",
+      "aktualizujePuvodniID": [
+        "BP-50806963"
+      ]
+    },
+    {
+      "modelId": "BP-50863851",
+      "model": "modely/BP-50863851.glb",
+      "ruian_stavebni_objekty": [
+        50863851
+      ],
+      "adresy": [
+        {
+          "ruianAm": 40558959,
+          "ruianSo": 50863851,
+          "adresa": "Bahno-Příkopy 2387, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351957114274,
+            49.65243816512122
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35180182029333,
+        49.652412114048026
+      ],
+      "anchorBpv_m": 321.085,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1642,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "October 2025 Google Street View: north-northwest street wall in horizontal timber with 3 visible horizontal openings (eastern opening partly screened); west corner partially obscured. Rear, other ends and attached/neighboring carport boundaries not verified. RUIAN and DMP OK.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "9375e215e94e5caaf1f7925b95fa562a3b9d626dcfc2c4263add0d3259f5f96b",
+      "aktualizujePuvodniID": [
+        "BP-50863851"
+      ]
+    },
+    {
+      "modelId": "BP-52122671",
+      "model": "modely/BP-52122671.glb",
+      "ruian_stavebni_objekty": [
+        52122671
+      ],
+      "adresy": [
+        {
+          "ruianAm": 41753071,
+          "ruianSo": 52122671,
+          "adresa": "Bahno-Příkopy 2444, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351788791228564,
+            49.65269129044805
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.3517526538011,
+        49.652735118328025
+      ],
+      "anchorBpv_m": 320.929,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 719,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "October 2025 Google Street View: observed glazed SW corner, timber south wall and two visible narrow upright windows, ground level partly hidden. East, north and rest of west not verified. RUIAN, fitted CUZK DMP OK roof plane and orthophoto solar layout. Detached carport excluded.",
+      "zdroje": [
+        "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=18.35118,49.65241,18.35225,49.65305&bboxSR=4326&imageSR=4326&size=700,660&adjustAspectRatio=false&format=jpg&f=image"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "8bfe3727af64d2774e907f9fc49857109b0a64926726a9e6514268424c4db610",
+      "aktualizujePuvodniID": [
+        "BP-52122671"
+      ]
+    },
+    {
+      "modelId": "BP-71350667",
+      "model": "modely/BP-71350667.glb",
+      "ruian_stavebni_objekty": [
+        71350667
+      ],
+      "adresy": [
+        {
+          "ruianAm": 71048626,
+          "ruianSo": 71350667,
+          "adresa": "Bahno-Příkopy 2403, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.35600140909056,
+            49.65462473043413
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35601119981479,
+        49.654647705734206
+      ],
+      "anchorBpv_m": 306.42,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 3418,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Pohledové detaily ověřeny jen v rozsahu zaznamenaných zdrojů; ostatní pohledy nejsou potvrzené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=-LTLOf4agVAR6oAbYae8Zw&heading=88&pitch=6",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=5NgH1FkNn_arYHBuQJFebw&heading=355.03&pitch=6"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "d9f6514af522362b883650a78dc8019d1d1be271c8f53438893cf3eef8a19a60",
+      "aktualizujePuvodniID": [
+        "BP-71350667"
+      ]
+    },
+    {
+      "modelId": "BP-77739418",
+      "model": "modely/BP-77739418.glb",
+      "ruian_stavebni_objekty": [
+        77739418
+      ],
+      "adresy": [
+        {
+          "ruianAm": 72356146,
+          "ruianSo": 77739418,
+          "adresa": "Bahno-Příkopy 2415, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352193973880794,
+            49.65276640640445
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35218292034314,
+        49.65280309478445
+      ],
+      "anchorBpv_m": 320.859,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 664,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "October 2025 Google Street View: south wall and southwest porch verified in two views. East behind carport and north not verified; independent carport excluded. Dimensions from RUIAN and DMP OK; opening measurements and PV modules estimated.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "3de7eefc112d68e45ee72f38e5f197c0dd87965886af57b1417bd0cb90fb8761",
+      "aktualizujePuvodniID": [
+        "BP-77739418"
+      ]
+    },
+    {
+      "modelId": "BP-80047769",
+      "model": "modely/BP-80047769.glb",
+      "ruian_stavebni_objekty": [
+        80047769
+      ],
+      "adresy": [
+        {
+          "ruianAm": 73922480,
+          "ruianSo": 80047769,
+          "adresa": "Bahno-Příkopy 2427, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.35142746475816,
+            49.65165678142505
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.351439358375867,
+        49.651622580102796
+      ],
+      "anchorBpv_m": 322.193,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 2032,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "N facade by Google Street View October 2025. Roof CUZK orthophoto and DMP OK. Other facades and annex details not verified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "15c16d0e0a9ad31e9e52e77352f06247f03394680515ce96e15210b4b633f78e",
+      "aktualizujePuvodniID": [
+        "BP-80047769"
+      ]
+    },
+    {
+      "modelId": "BP-84131187",
+      "model": "modely/BP-84131187.glb",
+      "ruian_stavebni_objekty": [
+        84131187
+      ],
+      "adresy": [
+        {
+          "ruianAm": 75366738,
+          "ruianSo": 84131187,
+          "adresa": "Bahno-Příkopy 2439, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352273353798786,
+            49.651780729720656
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352309026761034,
+        49.65174571897397
+      ],
+      "anchorBpv_m": 322.43,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 808,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Odvrácené stěny, skutečné materiály západního a jižního boku a odvrácené části střechy nedoloženy. Další ze stejné ulice ověřit model hned východně od 2439 nebo neověřenou část 2423; vyhodnotit další panostanice od lesa.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=rkGsyxV10wZa-sIci1Tduw&heading=206"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "cec52083cc69f22d5d34f211d67fd5b80239b0653e9e5cfa456663982753b372",
+      "aktualizujePuvodniID": [
+        "BP-84131187"
+      ]
+    },
+    {
+      "modelId": "BP-88801454",
+      "model": "modely/BP-88801454.glb",
+      "ruian_stavebni_objekty": [
+        88801454
+      ],
+      "adresy": [
+        {
+          "ruianAm": 75914247,
+          "ruianSo": 88801454,
+          "adresa": "Bahno-Příkopy 2456, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351957952024776,
+            49.652152168380994
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.351893323638894,
+        49.652131120769454
+      ],
+      "anchorBpv_m": 321.904,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1340,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Spodky za živým plotem, rámy a detail kolektorů přibližné; stav odvrácených stran neověřen.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "fd7b7abd98b5bb57129efdd5819e2309edf3bafe8efcf03df676b2cb477839d8",
+      "aktualizujePuvodniID": [
+        "BP-88801454"
+      ]
+    },
+    {
+      "modelId": "BP-89347021",
+      "model": "modely/BP-89347021.glb",
+      "ruian_stavebni_objekty": [
+        89347021
+      ],
+      "adresy": [
+        {
+          "ruianAm": 76105296,
+          "ruianSo": 89347021,
+          "adresa": "Bahno-Příkopy 2457, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352603492167407,
+            49.65179621510621
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352668888873332,
+        49.651759145127365
+      ],
+      "anchorBpv_m": 322.42,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 9671,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "AgrGgCRAC9wm8PGtodXcxw (49.6519654, 18.3529222, 232°) potvrzuje tmavou valbu, anténu a východní část, ale ne všechny otvory přes živý plot, zásobu dřeva a jehličnan; východní otvory jsou NEOVĚŘENÉ. Dolní hranice vysokých otvorů a pohledově skryté fasády neověřené.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "cf21000cd2884ff54b9bf995560cc05c27df874f0d4bc5fe001bfddcf335803a",
+      "aktualizujePuvodniID": [
+        "BP-89347021"
+      ]
+    },
+    {
+      "modelId": "BP-89347285",
+      "model": "modely/BP-89347285.glb",
+      "ruian_stavebni_objekty": [
+        89347285
+      ],
+      "adresy": [
+        {
+          "ruianAm": 76105148,
+          "ruianSo": 89347285,
+          "adresa": "Bahno-Příkopy 2458, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352974183877347,
+            49.65521323704773
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.353024741583607,
+        49.655203301499945
+      ],
+      "anchorBpv_m": 306.393,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 5073,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Visible NW facade and SW garage side: Google Street View Oct 2025. Rear and north not verified; not a survey.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "5835da42b47df04ed11b943651454edb24985ca11c395caf44c5df235e9ed8b0",
+      "aktualizujePuvodniID": [
+        "BP-89347285"
+      ]
+    },
+    {
+      "modelId": "BP-90444841",
+      "model": "modely/BP-90444841.glb",
+      "ruian_stavebni_objekty": [
+        90444841
+      ],
+      "adresy": [
+        {
+          "ruianAm": 77514491,
+          "ruianSo": 90444841,
+          "adresa": "Bahno-Příkopy 2459, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.351079992531957,
+            49.65152727345874
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35112510910227,
+        49.651543501072915
+      ],
+      "anchorBpv_m": 321.757,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 2800,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "N and much of E: Google Street View October 2025. Roof CUZK orthophoto and DMP OK. Rear, canopy-obscured west and entry doors unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "c0a89aaa8434f13b5af01261a30fbbf688010e4a7baa80b6f258f21f96669640",
+      "aktualizujePuvodniID": [
+        "BP-90444841"
+      ]
+    },
+    {
+      "modelId": "BP-93975007",
+      "model": "modely/BP-93975007.glb",
+      "ruian_stavebni_objekty": [
+        93975007
+      ],
+      "adresy": [
+        {
+          "ruianAm": 78339430,
+          "ruianSo": 93975007,
+          "adresa": "Bahno-Příkopy 2472, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.353436166002695,
+            49.65581203720741
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.35344667160902,
+        49.65576789916203
+      ],
+      "anchorBpv_m": 306.05,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 922,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Vizuálně doložené části SV/JV (2025-10). JZ a SZ fasáda a střešní krytina neověřeny.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=9xsDdfTrjP8ZPUnF4hhLqQ&heading=249",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=TGA861Q7ZS8N8LIhyvFkRg&heading=195",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=Y8W8DJ_oIyFBIZNDzOmn3A&heading=216"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "1218b6e84c80f1dc3239f4d877aa685a8da5eee02d448dd4e8a428cdbea2fe8e",
+      "aktualizujePuvodniID": [
+        "BP-93975007"
+      ]
+    },
+    {
+      "modelId": "BP-98942778",
+      "model": "modely/BP-98942778.glb",
+      "ruian_stavebni_objekty": [
+        98942778,
+        98943341
+      ],
+      "adresy": [
+        {
+          "ruianAm": 80032516,
+          "ruianSo": 98942778,
+          "adresa": "Bahno-Příkopy 2490, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352437626344578,
+            49.65254621636776
+          ]
+        },
+        {
+          "ruianAm": 80032397,
+          "ruianSo": 98943341,
+          "adresa": "Bahno-Příkopy 2491, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.352279060107215,
+            49.65252060472342
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.352373802154926,
+        49.65249281274835
+      ],
+      "anchorBpv_m": 321.386,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 2500,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "North: Google Street View Oct 2025. All other facade sides NOT yet verified in this pilot.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "7c23988c1c967bbac7cbe35a7972b5153adf69c88b2d8f338521006f7888c646",
+      "aktualizujePuvodniID": [
+        "BP-98942778"
+      ]
+    },
+    {
+      "modelId": "BZ-20333641",
+      "model": "modely/BZ-20333641.glb",
+      "ruian_stavebni_objekty": [
+        20333641
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20570007,
+          "ruianSo": 20333641,
+          "adresa": "Janáčkova 157, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34121992814938,
+            49.672844476117746
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341225785703763,
+        49.67282241373871
+      ],
+      "anchorBpv_m": 291.34,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 3534,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "NW top, upper SE and upper NE visible (09-10/2025); upper and lower occlusions, SW, entrance and roof equipment unverified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=RhM74C2c2xCTKk8eMD6Jzg&heading=273&pitch=20",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=g3Ox14ybNGFylQRF5eVGAw&heading=195&pitch=18",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=oVPUgFWoWJBhNzl6kIr0Uw&heading=76&pitch=39",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=rDcfTO64751qR2K1P4N-FA&heading=76&pitch=39"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "da0b81fcfa9ed0c6287ad52339cd22cf0d8674590a829a27d81bf9bd75ca36e1",
+      "aktualizujePuvodniID": [
+        "BZ-20333641"
+      ]
+    },
+    {
+      "modelId": "BZ-20333650",
+      "model": "modely/BZ-20333650.glb",
+      "ruian_stavebni_objekty": [
+        20333650
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20570015,
+          "ruianSo": 20333650,
+          "adresa": "Frýdlantská 158, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341740313734913,
+            49.67330866076145
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341746923039032,
+        49.67328391002194
+      ],
+      "anchorBpv_m": 291.273,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 4489,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Northwest and part NE: Google Street View September 2025. Other faces and details not yet verified in pilot.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2024–2025"
+      ],
+      "sha256": "f51e46dc776b04440a64bf6d917840cb94fb5ddf517f078cab898b1246a90aa5",
+      "aktualizujePuvodniID": [
+        "BZ-20333650"
+      ]
+    },
+    {
+      "modelId": "BZ-20333668",
+      "model": "modely/BZ-20333668.glb",
+      "ruian_stavebni_objekty": [
+        20333668
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20570023,
+          "ruianSo": 20333668,
+          "adresa": "Komenského 159, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34219177635377,
+            49.67307838443566
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34219689061586,
+        49.6730551720752
+      ],
+      "anchorBpv_m": 290.905,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 8898,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "SW September 2025; SE and upper NE October 2025. NW, obscured base and roof equipment unverified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=RhM74C2c2xCTKk8eMD6Jzg&heading=354&pitch=36",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=mTyjsacakYQGgDsMXgI0Qw&heading=225&pitch=29"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "008f2566f667da7756a6143f7d6add6bc8a571a6079546e4d841d231100d0df0",
+      "aktualizujePuvodniID": [
+        "BZ-20333668"
+      ]
+    },
+    {
+      "modelId": "BZ-20333692",
+      "model": "modely/BZ-20333692.glb",
+      "ruian_stavebni_objekty": [
+        20333692,
+        20333706,
+        20333714,
+        20333722,
+        20333731,
+        20333749
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20570058,
+          "ruianSo": 20333692,
+          "adresa": "Bezručova 162, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34529950710479,
+            49.67229772866645
+          ]
+        },
+        {
+          "ruianAm": 20570066,
+          "ruianSo": 20333706,
+          "adresa": "Bezručova 163, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.345454995752178,
+            49.67242802867747
+          ]
+        },
+        {
+          "ruianAm": 20570074,
+          "ruianSo": 20333714,
+          "adresa": "Bezručova 164, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34562761609106,
+            49.67255385900323
+          ]
+        },
+        {
+          "ruianAm": 20570082,
+          "ruianSo": 20333722,
+          "adresa": "Bezručova 165, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.345788019903896,
+            49.67266999199893
+          ]
+        },
+        {
+          "ruianAm": 20570091,
+          "ruianSo": 20333731,
+          "adresa": "Bezručova 166, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.345940271978883,
+            49.67280272954024
+          ]
+        },
+        {
+          "ruianAm": 20570104,
+          "ruianSo": 20333749,
+          "adresa": "Bezručova 167, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.346110678835224,
+            49.67292212055002
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34570323987977,
+        49.672597925742956
+      ],
+      "anchorBpv_m": 289.294,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 18456,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Zadní fasáda, celé krátké koncové stěny a aktuální detaily pod stromy jsou stále neověřené. Bez vymyšlených otvorů na nedoložené zadní straně.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=d03imEpiOKx8f39M6bEoKg&heading=277.92&pitch=12",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=d03imEpiOKx8f39M6bEoKg&heading=309.9&pitch=12",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=w412S0rio9euAXj9jEuCbQ&heading=277.92&pitch=12",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=w412S0rio9euAXj9jEuCbQ&heading=309.9&pitch=12"
+      ],
+      "dataSnimku": [
+        "2025-09 + 2019-04"
+      ],
+      "sha256": "1fdd67bf6add10e4af8280e07ac5bdb617ff38fa054c3fcbe5357d5678af703f",
+      "aktualizujePuvodniID": [
+        "BZ-20333692"
+      ]
+    },
+    {
+      "modelId": "BZ-20333757",
+      "model": "modely/BZ-20333757.glb",
+      "ruian_stavebni_objekty": [
+        20333757
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20570112,
+          "ruianSo": 20333757,
+          "adresa": "Palackého 168, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.345582812755183,
+            49.673218941733154
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.345590772683682,
+        49.67320598067672
+      ],
+      "anchorBpv_m": 289.06,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 842,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Horní patra, skryté části této stěny i ostatní strany neověřené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ug_Yl7QrZrtEJkn7Baz_Ow&heading=140&pitch=26"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "37df724638d8d027513375fcc16180adabaf2ff641a40a4ebea166a130bf660f",
+      "aktualizujePuvodniID": [
+        "BZ-20333757"
+      ]
+    },
+    {
+      "modelId": "BZ-20333765",
+      "model": "modely/BZ-20333765.glb",
+      "ruian_stavebni_objekty": [
+        20333765
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20570121,
+          "ruianSo": 20333765,
+          "adresa": "Palackého 169, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.345474845234136,
+            49.67346374949909
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.345476508213054,
+        49.673447930506654
+      ],
+      "anchorBpv_m": 289.056,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 5378,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 Ug_Yl7QrZrtEJkn7Baz_Ow, vsbD3S3vhro1p8fkD2XAXg",
+      "pokryti": "Partial northwestern entrance face and part of northeastern end. Blank areas may have openings obscured by trees and are not asserted to be blank. SE and SW elevations are unverified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ug_Yl7QrZrtEJkn7Baz_Ow&heading=93&pitch=20",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=vsbD3S3vhro1p8fkD2XAXg&heading=164.41&pitch=29.36"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "fb854da3bf83c2c53866a062ea7ee24bc621899f532b5d0a1e72267c078dde46",
+      "aktualizujePuvodniID": [
+        "BZ-20333765"
+      ]
+    },
+    {
+      "modelId": "BZ-20333781",
+      "model": "modely/BZ-20333781.glb",
+      "ruian_stavebni_objekty": [
+        20333781
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20570147,
+          "ruianSo": 20333781,
+          "adresa": "Bezručova 171, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.344023424304538,
+            49.671023446693795
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.344022912803577,
+        49.67099941641255
+      ],
+      "anchorBpv_m": 292.966,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 8069,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "SW 2019 balcony geometry (2025 trees; palette corroborated, boundaries historical); partly visible entrance E 2025. Other elevations not verified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=_SaRWf9ZPnozZp5xATMmTg&heading=40&pitch=35",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=xL8rvkDLDJPEc9Ym9vm-pQ&heading=248&pitch=21"
+      ],
+      "dataSnimku": [
+        "2019-04 + 2025-09"
+      ],
+      "sha256": "7dc8cd7981f4e7ae7b5768dd25292f8a63382073f9ef70c68f8b71ae54ceac9c",
+      "aktualizujePuvodniID": [
+        "BZ-20333781"
+      ]
+    },
+    {
+      "modelId": "BZ-20334231",
+      "model": "modely/BZ-20334231.glb",
+      "ruian_stavebni_objekty": [
+        20334231
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20570597,
+          "ruianSo": 20334231,
+          "adresa": "Jungmannova 216, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.340542533723966,
+            49.67075272083546
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.340535948985647,
+        49.67071844816128
+      ],
+      "anchorBpv_m": 292.08,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1975,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Zadní a jihovýchodní strana a část krytiny nedoložené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=ce6wwgWiNljN7YkzyrhmbQ&heading=211"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "d4f8b58d3fe59221de8d0a62fb04057d4636b04fe4c527d11e48e9ef5f227906",
+      "aktualizujePuvodniID": [
+        "BZ-20334231"
+      ]
+    },
+    {
+      "modelId": "BZ-20335288",
+      "model": "modely/BZ-20335288.glb",
+      "ruian_stavebni_objekty": [
+        20335288
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571640,
+          "ruianSo": 20335288,
+          "adresa": "Beskydská 321, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.33893577781311,
+            49.669619027992724
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.338945942191096,
+        49.66959599834813
+      ],
+      "anchorBpv_m": 292.74,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 2155,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Západ, sever a vstup neověřeny; nízká zídka podél chodníku není v modelu domu.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=dXlr_SoOmUMb_-slw2MYJw&heading=321",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=x7T9uKBRNLnSF89bUbd7tg&heading=321"
+      ],
+      "dataSnimku": [
+        "2025-09/10"
+      ],
+      "sha256": "dd9652510692a4285d59df310730664e92fa7f397bd61550895bf4f04a8ccf5a",
+      "aktualizujePuvodniID": [
+        "BZ-20335288"
+      ]
+    },
+    {
+      "modelId": "BZ-20335415",
+      "model": "modely/BZ-20335415.glb",
+      "ruian_stavebni_objekty": [
+        20335415
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571771,
+          "ruianSo": 20335415,
+          "adresa": "J. Jabůrkové 334, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.33970815813747,
+            49.669864780138965
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.339712362279684,
+        49.66984593505707
+      ],
+      "anchorBpv_m": 292.694,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1018,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Přesná podoba vstupu i vyšší řady oken zůstává nedoložená, žádná okna ve skryté části nedoplňovat vzorem. Východ, sever a části západní stěny za stromy neověřeny; mělká střešní plocha je výšková aproximace podle DMP a viditelných hran, ne zaměření krytiny.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=2_8DBEP8AFei7L5tantqiw&heading=119",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=eZrv3P6lf2bqD4DizTffFA&heading=22"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "c6ebde57cef4c16d2dd4dacdc1c411b15ce6c1de959515eb2ed2ede868663a38",
+      "aktualizujePuvodniID": [
+        "BZ-20335415"
+      ]
+    },
+    {
+      "modelId": "BZ-20335423",
+      "model": "modely/BZ-20335423.glb",
+      "ruian_stavebni_objekty": [
+        20335423
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571780,
+          "ruianSo": 20335423,
+          "adresa": "Beskydská 335, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.33941764068132,
+            49.66958525878261
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.339419200305763,
+        49.6695603753186
+      ],
+      "anchorBpv_m": 292.844,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1043,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Zbylý západ, vstup, sever i východ nejsou ověřené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=E5nwMqMk_H6pgjt4N4knLg&heading=321",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=E5nwMqMk_H6pgjt4N4knLg&heading=7",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=jWdllg-It_Ca3AHez8-smQ&heading=321"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "1511e64721c453f0fed6d104db1fc11fd9f26a990e99905aad79c5af133767a0",
+      "aktualizujePuvodniID": [
+        "BZ-20335423"
+      ]
+    },
+    {
+      "modelId": "BZ-20335431",
+      "model": "modely/BZ-20335431.glb",
+      "ruian_stavebni_objekty": [
+        20335431
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571798,
+          "ruianSo": 20335431,
+          "adresa": "Beskydská 336, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.339743522729574,
+            49.669525914411274
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.339739265979173,
+        49.66950344538015
+      ],
+      "anchorBpv_m": 292.94,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 927,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Zbylý západ, vstup, sever i východ nejsou ověřené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=E5nwMqMk_H6pgjt4N4knLg&heading=321",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=E5nwMqMk_H6pgjt4N4knLg&heading=7",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=jWdllg-It_Ca3AHez8-smQ&heading=321"
+      ],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "616368af363bb7405a4eb4888ec2ee605117605bf7119aa8c1d760b818267351",
+      "aktualizujePuvodniID": [
+        "BZ-20335431"
+      ]
+    },
+    {
+      "modelId": "BZ-20335440",
+      "model": "modely/BZ-20335440.glb",
+      "ruian_stavebni_objekty": [
+        20335440
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571801,
+          "ruianSo": 20335440,
+          "adresa": "Beskydská 337, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34011930090467,
+            49.66946138229873
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34012463789171,
+        49.669435907063246
+      ],
+      "anchorBpv_m": 293.1,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 850,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Šikmý pohled ukazuje dvě řady oken ve viditelné části východního líce; zakryté části nedoložené. Severní líce neověřené.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "5789a71adedb82781f34d826c3a6d8b7ee56ff86ca62b667b4a9e5571eeaea4e",
+      "aktualizujePuvodniID": [
+        "BZ-20335440"
+      ]
+    },
+    {
+      "modelId": "BZ-20335458",
+      "model": "modely/BZ-20335458.glb",
+      "ruian_stavebni_objekty": [
+        20335458
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571810,
+          "ruianSo": 20335458,
+          "adresa": "Beskydská 338, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.340442814529386,
+            49.66940524405279
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.340444201552295,
+        49.669378983274505
+      ],
+      "anchorBpv_m": 293.065,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1644,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Šikmý pohled ukazuje dvě řady oken ve viditelné části východního líce; zakryté části nedoložené. Severní líce neověřené.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-10"
+      ],
+      "sha256": "db1a9b6792b342551fc2008f91d4608617e5b608b69bdd9ce56f0d4be0ae67ac",
+      "aktualizujePuvodniID": [
+        "BZ-20335458"
+      ]
+    },
+    {
+      "modelId": "BZ-20335466",
+      "model": "modely/BZ-20335466.glb",
+      "ruian_stavebni_objekty": [
+        20335466
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571828,
+          "ruianSo": 20335466,
+          "adresa": "Havlíčkova 339, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34101949099069,
+            49.66948823125113
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341022016564146,
+        49.66947284728806
+      ],
+      "anchorBpv_m": 292.751,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1101,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Levý okraj spodních vrat částečně zakrytý autem.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09 + 2025-10"
+      ],
+      "sha256": "879309a750501ba573390b6d6c6e29d13df1a6c06e4d51d83319049dbe8f67bd",
+      "aktualizujePuvodniID": [
+        "BZ-20335466"
+      ]
+    },
+    {
+      "modelId": "BZ-20335474",
+      "model": "modely/BZ-20335474.glb",
+      "ruian_stavebni_objekty": [
+        20335474
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571836,
+          "ruianSo": 20335474,
+          "adresa": "Havlíčkova 340, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341287506887088,
+            49.66937389469697
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341287461337892,
+        49.669358148257196
+      ],
+      "anchorBpv_m": 292.924,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 624,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Rozestupy z půdorysů, výškový profil z DMP OK; zadní dvory, odvrácené šikminy a většina krajních boků nedoložené.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "ff3c814e75557a42045c9cb2d3c2bfcfab3d2c1b6dc3f15db145a4bcdc5df655",
+      "aktualizujePuvodniID": [
+        "BZ-20335474"
+      ]
+    },
+    {
+      "modelId": "BZ-20335482",
+      "model": "modely/BZ-20335482.glb",
+      "ruian_stavebni_objekty": [
+        20335482,
+        20335491
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571844,
+          "ruianSo": 20335482,
+          "adresa": "Havlíčkova 341, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341452664393046,
+            49.66930712055232
+          ]
+        },
+        {
+          "ruianAm": 20571852,
+          "ruianSo": 20335491,
+          "adresa": "Havlíčkova 342, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.3415586080055,
+            49.66925828407568
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34150305730171,
+        49.669257041084244
+      ],
+      "anchorBpv_m": 292.985,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 3478,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Rozestupy z půdorysů, výškový profil z DMP OK; zadní dvory, odvrácené šikminy a většina krajních boků nedoložené.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "eb1b58d935c49f6cf9af4f77ac4dd71655d82f3d5813f0c12e8cbce24dd9a74a",
+      "aktualizujePuvodniID": [
+        "BZ-20335482"
+      ]
+    },
+    {
+      "modelId": "BZ-20335504",
+      "model": "modely/BZ-20335504.glb",
+      "ruian_stavebni_objekty": [
+        20335504,
+        20335512
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571861,
+          "ruianSo": 20335504,
+          "adresa": "Havlíčkova 343, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341721791926766,
+            49.66917579006928
+          ]
+        },
+        {
+          "ruianAm": 20571879,
+          "ruianSo": 20335512,
+          "adresa": "Havlíčkova 344, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34181440783253,
+            49.6691289250502
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34176561102878,
+        49.669130391571095
+      ],
+      "anchorBpv_m": 293.09,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1083,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Pohledové detaily ověřeny jen v rozsahu zaznamenaných zdrojů; ostatní pohledy nejsou potvrzené.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ce_XCFAzXa6syfyLR3dihw&heading=173"
+      ],
+      "dataSnimku": [
+        "2025-09 + 2025-10"
+      ],
+      "sha256": "50838428790ff6f695271d9cbde00dd0cb99b73e92b2ecea82ed208551d8b86f",
+      "aktualizujePuvodniID": [
+        "BZ-20335504"
+      ]
+    },
+    {
+      "modelId": "BZ-20335521",
+      "model": "modely/BZ-20335521.glb",
+      "ruian_stavebni_objekty": [
+        20335521,
+        20335539
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571887,
+          "ruianSo": 20335521,
+          "adresa": "Bezručova 345, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34205827674569,
+            49.669219080130155
+          ]
+        },
+        {
+          "ruianAm": 20571895,
+          "ruianSo": 20335539,
+          "adresa": "Havlíčkova 346, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341933328293642,
+            49.66928139623583
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34201531224805,
+        49.66922408829932
+      ],
+      "anchorBpv_m": 293.059,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 13686,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View September 2025: southwest elevations and exposed northwest gable on 346. Adjacent low annex not part of this RUIAN footprint. The 345 corner gable is documented from Bezrucova. Yard elevations unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "91581a00da65e3fe38c9b0772603b4789cd040bdb3d5fec41f66a244fffce035",
+      "aktualizujePuvodniID": [
+        "BZ-20335521"
+      ]
+    },
+    {
+      "modelId": "BZ-20335547",
+      "model": "modely/BZ-20335547.glb",
+      "ruian_stavebni_objekty": [
+        20335547,
+        20335555
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571909,
+          "ruianSo": 20335547,
+          "adresa": "Bezručova 347, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34228615599655,
+            49.66937187773264
+          ]
+        },
+        {
+          "ruianAm": 20571917,
+          "ruianSo": 20335555,
+          "adresa": "Bezručova 348, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34235773639189,
+            49.66943041895629
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.342321888189147,
+        49.6693816707128
+      ],
+      "anchorBpv_m": 293.13,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1402,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Dvorní strana, spodky štítů, přesné vstupy, profil odvrácené střešní roviny a skutečný materiál tamtéž nedoloženy. Nevymodelované otvory na zakrytých místech nejsou potvrzením slepé stěny.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=f8TGz7i6tqELOj3LJAfXTA&heading=322"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "84e17b075e7b4096222ec8619faa144618980de9c7e3ed198d1ea168c0261083",
+      "aktualizujePuvodniID": [
+        "BZ-20335547"
+      ]
+    },
+    {
+      "modelId": "BZ-20335563",
+      "model": "modely/BZ-20335563.glb",
+      "ruian_stavebni_objekty": [
+        20335563
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571925,
+          "ruianSo": 20335563,
+          "adresa": "Jungmannova 349, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.342518689453428,
+            49.66968022552149
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.342515083884894,
+        49.66966260173585
+      ],
+      "anchorBpv_m": 293.04,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 9180,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 IlkBXLUkNeGmhOXJwARNUQ / TEnJnE-DlitEhUQE2xsi8g",
+      "pokryti": "NE and SE street faces and partly the NW entrance recess. Other walls and hidden surfaces are unverified. Roof contact details approximate.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=IlkBXLUkNeGmhOXJwARNUQ&heading=193.18&pitch=3",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=TEnJnE-DlitEhUQE2xsi8g&heading=252.66&pitch=14.24"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "389f2c753974ece66f0cb45865531505cb36707e26daea021d6f9c3bcca427f6",
+      "aktualizujePuvodniID": [
+        "BZ-20335563"
+      ]
+    },
+    {
+      "modelId": "BZ-20335571",
+      "model": "modely/BZ-20335571.glb",
+      "ruian_stavebni_objekty": [
+        20335571,
+        20335610
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571933,
+          "ruianSo": 20335571,
+          "adresa": "Jungmannova 350, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34225291767319,
+            49.66980822383274
+          ]
+        },
+        {
+          "ruianAm": 20571976,
+          "ruianSo": 20335610,
+          "adresa": "Jungmannova 354, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.342143321063197,
+            49.66986371725054
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34219234948996,
+        49.66981278584109
+      ],
+      "anchorBpv_m": 292.887,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 11870,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 IlkBXLUkNeGmhOXJwARNUQ / VW6LG2_kMWCghxz2qzVdPw",
+      "pokryti": "Separate street elevations of 350 and 354; the courtyard and hidden parts of both are unverified. No entry invented for 354.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=IlkBXLUkNeGmhOXJwARNUQ&heading=254",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=VW6LG2_kMWCghxz2qzVdPw&heading=209.59"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "3253958a0cd12abd48f7554c1f7003eb55c8785b9873f0a6aaf135b3c3eb46d9",
+      "aktualizujePuvodniID": [
+        "BZ-20335571"
+      ]
+    },
+    {
+      "modelId": "BZ-20335580",
+      "model": "modely/BZ-20335580.glb",
+      "ruian_stavebni_objekty": [
+        20335580,
+        20335598,
+        20335601,
+        20335636
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571941,
+          "ruianSo": 20335580,
+          "adresa": "Havlíčkova 351, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341755455910207,
+            49.66937625435812
+          ]
+        },
+        {
+          "ruianAm": 20571950,
+          "ruianSo": 20335598,
+          "adresa": "Havlíčkova 352, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341677557623722,
+            49.66941265208045
+          ]
+        },
+        {
+          "ruianAm": 20571968,
+          "ruianSo": 20335601,
+          "adresa": "Havlíčkova 353, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34160518337097,
+            49.66944827174263
+          ]
+        },
+        {
+          "ruianAm": 20571992,
+          "ruianSo": 20335636,
+          "adresa": "Havlíčkova 356, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341525346802666,
+            49.669486728061585
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341641230856677,
+        49.66941710013203
+      ],
+      "anchorBpv_m": 292.861,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 12985,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View September 2025: four individual street elevations and visible west gable of 356. Yard elevations not documented. Roof heights estimated with CUZK DMP and orthophoto.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "cc10eea27e38fa894d95f61e7ac9d69c311f335a5d55a5fdad42e4fa64fdc788",
+      "aktualizujePuvodniID": [
+        "BZ-20335580"
+      ]
+    },
+    {
+      "modelId": "BZ-20335628",
+      "model": "modely/BZ-20335628.glb",
+      "ruian_stavebni_objekty": [
+        20335628
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20571984,
+          "ruianSo": 20335628,
+          "adresa": "Jungmannova 355, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341955527283574,
+            49.66994620760951
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34195333555938,
+        49.66993069014433
+      ],
+      "anchorBpv_m": 292.82,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 16118,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 rvvwiIHP9EVH1KfkusapFg / C-hYYKGdKBJtc2aECu6mmg",
+      "pokryti": "Street elevation and southeastern flank verified in part. Courtyard, northwest and the hidden roof joins remain unverified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=C-hYYKGdKBJtc2aECu6mmg&heading=254",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=rvvwiIHP9EVH1KfkusapFg&heading=254"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "3106066c5770b1b1e25acae166975c6c807d7daf5be01c5c980b3c83bb7286cc",
+      "aktualizujePuvodniID": [
+        "BZ-20335628"
+      ]
+    },
+    {
+      "modelId": "BZ-20335644",
+      "model": "modely/BZ-20335644.glb",
+      "ruian_stavebni_objekty": [
+        20335644
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572000,
+          "ruianSo": 20335644,
+          "adresa": "Havlíčkova 357, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.3413828510173,
+            49.66956305440173
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34139557909085,
+        49.6695513552212
+      ],
+      "anchorBpv_m": 292.831,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 6614,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View September 2025: main street front and part of southeast end. West/rear elevations undocumented. Adjacent garage is separate INSPIRE BU.986226; not merged here.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "6d0ebee5e8f02db02a6a34f0611bc8538879bc7a1e4953bd64008809a48c565e",
+      "aktualizujePuvodniID": [
+        "BZ-20335644"
+      ]
+    },
+    {
+      "modelId": "BZ-20335652",
+      "model": "modely/BZ-20335652.glb",
+      "ruian_stavebni_objekty": [
+        20335652,
+        20335661
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572018,
+          "ruianSo": 20335652,
+          "adresa": "Jungmannova 358, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341780450267528,
+            49.670053672510505
+          ]
+        },
+        {
+          "ruianAm": 20572026,
+          "ruianSo": 20335661,
+          "adresa": "Jungmannova 359, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341686338854835,
+            49.67010875667088
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341733412785953,
+        49.67006239386991
+      ],
+      "anchorBpv_m": 292.697,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 17589,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 OnFn-sUfpHX1g9o29RCHeQ / rvHiU9YnLrY_tGwToBvxsQ / nCh6QPS_NsHe3obi2I3HEg / iVrbjre60GW6UaPe2VZu7w",
+      "pokryti": "Street elevations and the partly observed NW gable and side entry of 359. Courtyard, covered lower parts, and approximate roof intersections remain unverified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=OnFn-sUfpHX1g9o29RCHeQ&heading=237",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=iVrbjre60GW6UaPe2VZu7w&heading=167",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=nCh6QPS_NsHe3obi2I3HEg&heading=167",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=rvHiU9YnLrY_tGwToBvxsQ&heading=307"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "0ff6dc67b114c40c4e9b119f3a909455a9a4bfef30f02080c08e1265287b05ee",
+      "aktualizujePuvodniID": [
+        "BZ-20335652"
+      ]
+    },
+    {
+      "modelId": "BZ-20335679",
+      "model": "modely/BZ-20335679.glb",
+      "ruian_stavebni_objekty": [
+        20335679
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572034,
+          "ruianSo": 20335679,
+          "adresa": "Havlíčkova 360, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34118786361896,
+            49.66966012559376
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34119762061797,
+        49.66964475156485
+      ],
+      "anchorBpv_m": 292.638,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 9433,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View September 2025: southwest and northwest elevations, rust-red standing seams and two flues. Courtyard and the east side are not verified; external gateway omitted. Roof calibrated to CUZK DMP and orthophoto.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "73e1c1310bdd4cc525c1da2840082d333ab508aa9abb072c869c3c5016c44e9d",
+      "aktualizujePuvodniID": [
+        "BZ-20335679"
+      ]
+    },
+    {
+      "modelId": "BZ-20335687",
+      "model": "modely/BZ-20335687.glb",
+      "ruian_stavebni_objekty": [
+        20335687,
+        20335695
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572042,
+          "ruianSo": 20335687,
+          "adresa": "Havlíčkova 361, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34099988175637,
+            49.66974828889299
+          ]
+        },
+        {
+          "ruianAm": 20572051,
+          "ruianSo": 20335695,
+          "adresa": "Havlíčkova 362, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.340875851163805,
+            49.66979720966335
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34092777974977,
+        49.66975621664295
+      ],
+      "anchorBpv_m": 292.566,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 17702,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View September 2025: Havlickova southwest facade, both gables and 362 west corner, common rust-red roof. Unknown courtyard openings omitted. Roof calibrated to CUZK DMP.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "982217d94c471559a0a9560de69b7b2b29de5cbcddabf46591f47f5483c8e370",
+      "aktualizujePuvodniID": [
+        "BZ-20335687"
+      ]
+    },
+    {
+      "modelId": "BZ-20335741",
+      "model": "modely/BZ-20335741.glb",
+      "ruian_stavebni_objekty": [
+        20335741
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572107,
+          "ruianSo": 20335741,
+          "adresa": "Jungmannova 367, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341412493416556,
+            49.67026969471669
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341409572079197,
+        49.670250457449214
+      ],
+      "anchorBpv_m": 292.416,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 7418,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 nCh6QPS_NsHe3obi2I3HEg / 8FWwYAYgf09bi-nUbg1fvw",
+      "pokryti": "Street elevation and southeastern flank verified in part. Main entrance, courtyard, covered northwest parts and dimensions of roof joins remain unverified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=8FWwYAYgf09bi-nUbg1fvw&heading=284.39",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=nCh6QPS_NsHe3obi2I3HEg&heading=248.55"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "d83b8a30f6a192221d429d876a4103191a342a1b11bc56af19af3ff214ac70ec",
+      "aktualizujePuvodniID": [
+        "BZ-20335741"
+      ]
+    },
+    {
+      "modelId": "BZ-20335750",
+      "model": "modely/BZ-20335750.glb",
+      "ruian_stavebni_objekty": [
+        20335750
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572115,
+          "ruianSo": 20335750,
+          "adresa": "Maxima Gorkého 368, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341121962167787,
+            49.67043593768511
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34111095425065,
+        49.670418202245536
+      ],
+      "anchorBpv_m": 292.376,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 6524,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 8FWwYAYgf09bi-nUbg1fvw / _SLAyEbsllPOoq7czS4xJw / CdW8GpMIZuJu-XFH-V2bTw",
+      "pokryti": "NE street wall, curved corner bay, and upper SE dormer corroborated. Entrance, rear yard and occluded lower SE wall unverified. Adjacent garages are outside this model footprint.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=8FWwYAYgf09bi-nUbg1fvw&heading=284",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=CdW8GpMIZuJu-XFH-V2bTw",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=_SLAyEbsllPOoq7czS4xJw&heading=229.61"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "3947a308ba9c53f79b9cdcd1d7fd2517a26113c398661a1343041b858dc31fd0",
+      "aktualizujePuvodniID": [
+        "BZ-20335750"
+      ]
+    },
+    {
+      "modelId": "BZ-20335768",
+      "model": "modely/BZ-20335768.glb",
+      "ruian_stavebni_objekty": [
+        20335768,
+        20335814
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572123,
+          "ruianSo": 20335768,
+          "adresa": "Jungmannova 369, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.340886095381403,
+            49.67056377877057
+          ]
+        },
+        {
+          "ruianAm": 20572174,
+          "ruianSo": 20335814,
+          "adresa": "Jungmannova 374, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.3407713144368,
+            49.670616368176916
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34079982069268,
+        49.67056575115758
+      ],
+      "anchorBpv_m": 292.279,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1713,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Přesný zadní průběh střech, krytina, neviditelné dvory a vstup 374 nedoloženy.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=UdRPGuKKplb4AxSK-geAIw&heading=248",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=nRCqZBsWrS07g1-avSHtCw&heading=239"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "52d47a726f9ffbdbd6af4a87f3725d6853fd85735e5ead098a4a044d280f4259",
+      "aktualizujePuvodniID": [
+        "BZ-20335768"
+      ]
+    },
+    {
+      "modelId": "BZ-20335776",
+      "model": "modely/BZ-20335776.glb",
+      "ruian_stavebni_objekty": [
+        20335776,
+        20335784
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572131,
+          "ruianSo": 20335776,
+          "adresa": "Maxima Gorkého 370, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34079556953699,
+            49.670171224518825
+          ]
+        },
+        {
+          "ruianAm": 20572140,
+          "ruianSo": 20335784,
+          "adresa": "Maxima Gorkého 371, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.340723995017285,
+            49.67010627596051
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.340749968010517,
+        49.67010825811346
+      ],
+      "anchorBpv_m": 292.545,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 8744,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 Tp2BoNx1pmfRmeX5_pugUg / pPffo9OjK296bGL4eKPnvA / dmB9MgGgMHs9nXMxxN7kwg",
+      "pokryti": "SE street fronts, roof surfaces visible from street, and set-back entry of 370. Rear, concealed sides and entry of 371 are unverified. Separate garages excluded.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=Tp2BoNx1pmfRmeX5_pugUg&heading=306",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=dmB9MgGgMHs9nXMxxN7kwg&heading=326",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=pPffo9OjK296bGL4eKPnvA&heading=290"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "49b9488b4a0e3a8c987cce01b4fe828978c0da1c87308fd00b831587e5823f4a",
+      "aktualizujePuvodniID": [
+        "BZ-20335776"
+      ]
+    },
+    {
+      "modelId": "BZ-20335792",
+      "model": "modely/BZ-20335792.glb",
+      "ruian_stavebni_objekty": [
+        20335792
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572158,
+          "ruianSo": 20335792,
+          "adresa": "Havlíčkova 372, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34056906625281,
+            49.669998377562216
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.340574127754262,
+        49.66996820984917
+      ],
+      "anchorBpv_m": 292.556,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 5124,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View September 2025: main SW and SE street facades, projecting bay, mixed roof and lower porch. NW/NE courtyard details are not verified; approximate dimensions for openings.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "e5233a4a4d72b6b998ca9a66f1927eb3ecaae9b3bd1a645f396ec93a9f3d9daa",
+      "aktualizujePuvodniID": [
+        "BZ-20335792"
+      ]
+    },
+    {
+      "modelId": "BZ-20335806",
+      "model": "modely/BZ-20335806.glb",
+      "ruian_stavebni_objekty": [
+        20335806,
+        20335865
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572166,
+          "ruianSo": 20335806,
+          "adresa": "Havlíčkova 373, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34012909637843,
+            49.670152761779505
+          ]
+        },
+        {
+          "ruianAm": 20572221,
+          "ruianSo": 20335865,
+          "adresa": "Havlíčkova 379, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34003006058563,
+            49.67020721200986
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.340076564013497,
+        49.67016649721172
+      ],
+      "anchorBpv_m": 292.27,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 14124,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View September 2025: Havlickova 379 and 373 southwest facades, left porch and side gable; unseen courtyard and east wall openings unknown. Roof calibrated to CUZK DMP.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "be8696cc2ec4d6c4012b56a76dcf67f1354b40f06e5db0fbeced6afd5e1786f3",
+      "aktualizujePuvodniID": [
+        "BZ-20335806"
+      ]
+    },
+    {
+      "modelId": "BZ-20335822",
+      "model": "modely/BZ-20335822.glb",
+      "ruian_stavebni_objekty": [
+        20335822,
+        20335831,
+        20335849
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572182,
+          "ruianSo": 20335822,
+          "adresa": "J. Jabůrkové 375, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.340187610528673,
+            49.67087236623805
+          ]
+        },
+        {
+          "ruianAm": 20572191,
+          "ruianSo": 20335831,
+          "adresa": "J. Jabůrkové 376, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.340040592335587,
+            49.670761384653495
+          ]
+        },
+        {
+          "ruianAm": 20572204,
+          "ruianSo": 20335849,
+          "adresa": "J. Jabůrkové 377, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.33998227948616,
+            49.670680113151285
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.34011077592496,
+        49.670784575768465
+      ],
+      "anchorBpv_m": 291.884,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 17711,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street elevations from September 2025. DMP OK and orthophoto roof profiles. Partial corner wall and exposed 377 gable; courtyards remain unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "e42251c4fab79230f9e314540435a56d0426c4968383b177361b1d947a6f40d7",
+      "aktualizujePuvodniID": [
+        "BZ-20335822"
+      ]
+    },
+    {
+      "modelId": "BZ-20335890",
+      "model": "modely/BZ-20335890.glb",
+      "ruian_stavebni_objekty": [
+        20335890,
+        20339704
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572255,
+          "ruianSo": 20335890,
+          "adresa": "J. Jabůrkové 382, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.339933326492947,
+            49.67101976279404
+          ]
+        },
+        {
+          "ruianAm": 20576072,
+          "ruianSo": 20339704,
+          "adresa": "Školská 763, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.33985684071852,
+            49.67112174803323
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.3399106345473,
+        49.6710223460722
+      ],
+      "anchorBpv_m": 292.0,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 15763,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "382 street faces and south gable in part; 763 street face; September 2025 Street View. Courtyards unverified; DMP/orthophoto roof envelope.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "7d65102cae62e7fef1c5d366f7aa0adef5a2bcf3e519115814e1c2f657a97bdb",
+      "aktualizujePuvodniID": [
+        "BZ-20335890"
+      ]
+    },
+    {
+      "modelId": "BZ-20335903",
+      "model": "modely/BZ-20335903.glb",
+      "ruian_stavebni_objekty": [
+        20335903,
+        20345160
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572263,
+          "ruianSo": 20335903,
+          "adresa": "Školská 383, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.33972594689275,
+            49.67116252882977
+          ]
+        },
+        {
+          "ruianAm": 20581556,
+          "ruianSo": 20345160,
+          "adresa": "Školská 1532, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.339475595133077,
+            49.67127458898832
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.339537731684633,
+        49.67122878699914
+      ],
+      "anchorBpv_m": 291.975,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 13954,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "383 and 1532 Northeast street elevations, 1532 visible Northwest wall, Google Street View September 2025. Courtyard walls and equipment not verified; generalized roof geometry from CUZK references.",
+      "zdroje": [],
+      "dataSnimku": [],
+      "sha256": "5e8387f37d33a9d5ce5a8fdfe0be3e5fcd6e230e8baf83b11871902cf8a5337a",
+      "aktualizujePuvodniID": [
+        "BZ-20335903"
+      ]
+    },
+    {
+      "modelId": "BZ-20336446",
+      "model": "modely/BZ-20336446.glb",
+      "ruian_stavebni_objekty": [
+        20336446
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572808,
+          "ruianSo": 20336446,
+          "adresa": "Komenského 437, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.341833756515584,
+            49.67231194057848
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341980560214264,
+        49.67238701490821
+      ],
+      "anchorBpv_m": 291.541,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 3660,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street elevation only, POLAR November 2024 and Google September 2025. 438 and roof structure not delivered; mural not copied.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2024–2025"
+      ],
+      "sha256": "3899147f695d4241775553581b7dbeb6710528e5d2cf0a0c4f52f7fb23b6a43c",
+      "aktualizujePuvodniID": [
+        "BZ-20336446"
+      ]
+    },
+    {
+      "modelId": "BZ-20336454",
+      "model": "modely/BZ-20336454.glb",
+      "ruian_stavebni_objekty": [
+        20336454
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572816,
+          "ruianSo": 20336454,
+          "adresa": "Komenského 438, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34205945689656,
+            49.672534549297154
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341980560214264,
+        49.67238701490821
+      ],
+      "anchorBpv_m": 291.541,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 5189,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "438 address plaque confirmed. Northwest street elevation September 2025. Rear is unverified. Shared placement anchor from the 437-438 group; not a replacement for the group.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=YCeQRadrzlNX7F4VxPIl9w&heading=140&pitch=20",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=dTA3YyUTSJ7oqeTcEC97kQ&heading=129&pitch=7"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "0de28eb58f4929cd63dbfa7351dbd7205a91971a8ee2b793ac6316933001187d",
+      "aktualizujePuvodniID": [
+        "BZ-20336446"
+      ]
+    },
+    {
+      "modelId": "BZ-20336471",
+      "model": "modely/BZ-20336471.glb",
+      "ruian_stavebni_objekty": [
+        20336471
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572824,
+          "ruianSo": 20336471,
+          "adresa": "Bezručova 439, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.343477490722577,
+            49.6707129756215
+          ]
+        },
+        {
+          "ruianAm": 20572832,
+          "ruianSo": 20336471,
+          "adresa": "Bezručova 440, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.343318532815253,
+            49.67058482701335
+          ]
+        },
+        {
+          "ruianAm": 20572841,
+          "ruianSo": 20336471,
+          "adresa": "Bezručova 441, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.343169446043845,
+            49.67045244022269
+          ]
+        },
+        {
+          "ruianAm": 20572859,
+          "ruianSo": 20336471,
+          "adresa": "Bezručova 442, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.343022569365953,
+            49.67032441613576
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.343200962885028,
+        49.670545487858426
+      ],
+      "anchorBpv_m": 293.007,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 18492,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 05k5nGHo2NHAxYOw3WHUGQ / iw0Urtg-stXZQidbA3B4Qg / S_CL7756j3B-ujO-1E6C_g",
+      "pokryti": "NE end certain; adjacent SE and NW faces partially verified. Geometry of covered axis positions and balcony variants approximate; obscured sections without openings; SW end and roof fittings unverified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=05k5nGHo2NHAxYOw3WHUGQ&heading=255&pitch=34",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=S_CL7756j3B-ujO-1E6C_g&heading=318&pitch=20",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=iw0Urtg-stXZQidbA3B4Qg&heading=195&pitch=20"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "47314fb97ceaa90eb68ab4c25b12dcda7c1ecdb9babd07421cc05def6b789373",
+      "aktualizujePuvodniID": [
+        "BZ-20336471"
+      ]
+    },
+    {
+      "modelId": "BZ-20336586",
+      "model": "modely/BZ-20336586.glb",
+      "ruian_stavebni_objekty": [
+        20336586
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572948,
+          "ruianSo": 20336586,
+          "adresa": "Jungmannova 451, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34257371290953,
+            49.67043311144365
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.342576401167562,
+        49.67041010413454
+      ],
+      "anchorBpv_m": 292.884,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 4259,
+      "stav": "pracovní historický model",
+      "zdrojovyPopis": "Google Street View 2019-04 AcLltyEMFAXGPFSmwh-rjg / eOiq9kuK_2im9neEIS6AxA; supplemental 2023-06 VV0UMrKxxQbvTtW3rbUaJg",
+      "pokryti": "Historical SW facade from 2019; current appearance largely obscured in 2025. SE hint from 2019 only; NE/NW elevations and roof fittings unverified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=AcLltyEMFAXGPFSmwh-rjg&heading=54&pitch=16",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=OnFn-sUfpHX1g9o29RCHeQ&heading=54&pitch=16",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=VV0UMrKxxQbvTtW3rbUaJg&heading=54&pitch=16",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=eOiq9kuK_2im9neEIS6AxA&heading=10&pitch=19"
+      ],
+      "dataSnimku": [
+        "2019-04"
+      ],
+      "sha256": "468151894e7881a33ac58a4f0658da24c1a4ac582463d7b0e925393f1d72d3de",
+      "aktualizujePuvodniID": [
+        "BZ-20336586"
+      ]
+    },
+    {
+      "modelId": "BZ-20336594",
+      "model": "modely/BZ-20336594.glb",
+      "ruian_stavebni_objekty": [
+        20336594
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572956,
+          "ruianSo": 20336594,
+          "adresa": "Jungmannova 452, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34116856061378,
+            49.6707637153109
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341183407882532,
+        49.67073940299742
+      ],
+      "anchorBpv_m": 292.448,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 13886,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 CdW8GpMIZuJu-XFH-V2bTw / nRCqZBsWrS07g1-avSHtCw / KdwKIqhTRH88trHlaeBVqg",
+      "pokryti": "SW facade and main glazed portal verified. NE door and observed windows only, tree-obscured fields omitted. Narrow sides partly obscured; roof edge verified from street, roof equipment unverified.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=CdW8GpMIZuJu-XFH-V2bTw&heading=5&pitch=24",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=KdwKIqhTRH88trHlaeBVqg&heading=248&pitch=20",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=nRCqZBsWrS07g1-avSHtCw&heading=31&pitch=27"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "9c3d92954b3d71a0020d37992f9a566d4d52c99add423a58d8ae7d1105495366",
+      "aktualizujePuvodniID": [
+        "BZ-20336594"
+      ]
+    },
+    {
+      "modelId": "BZ-20336616",
+      "model": "modely/BZ-20336616.glb",
+      "ruian_stavebni_objekty": [
+        20336616
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20572972,
+          "ruianSo": 20336616,
+          "adresa": "Jungmannova 454, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.34099867095719,
+            49.67119450618407
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.341010548329365,
+        49.67117176635918
+      ],
+      "anchorBpv_m": 292.184,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 10552,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "Google Street View 2025-09 bDMOu9bvyTxfDD5z9QjQbg / KdwKIqhTRH88trHlaeBVqg",
+      "pokryti": "SW and SE facades partially verified. NE and NW facades and roof fittings not verified. Behind tree details and door fittings approximate.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=KdwKIqhTRH88trHlaeBVqg&heading=304",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=bDMOu9bvyTxfDD5z9QjQbg&heading=47"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "a7fef83e6aef65e83659af129077cb9979e3922f224fbafd7dd4ab1ae708ab7b",
+      "aktualizujePuvodniID": [
+        "BZ-20336616"
+      ]
+    },
+    {
+      "modelId": "BZ-20337655",
+      "model": "modely/BZ-20337655.glb",
+      "ruian_stavebni_objekty": [
+        20337655
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20574011,
+          "ruianSo": 20337655,
+          "adresa": "J. Jabůrkové 558, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.339271709384267,
+            49.67039121416061
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.339265228159906,
+        49.67037426197613
+      ],
+      "anchorBpv_m": 291.753,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 8428,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street elevation with two continuous balconies in September 2025, April 2019 supplies front and west details. Concealed sides and exact bay operation not confirmed. Roof envelope from CUZK DMP.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2019-04 + 2025-09"
+      ],
+      "sha256": "3df148a9ef2030cfae682ba9affa441808e72dda324ebdd20257f777bb67c2f4",
+      "aktualizujePuvodniID": [
+        "BZ-20337655"
+      ]
+    },
+    {
+      "modelId": "BZ-20337663",
+      "model": "modely/BZ-20337663.glb",
+      "ruian_stavebni_objekty": [
+        20337663
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20574029,
+          "ruianSo": 20337663,
+          "adresa": "J. Jabůrkové 559, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.338777608911087,
+            49.670494961760035
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.338782948757018,
+        49.67047642535739
+      ],
+      "anchorBpv_m": 291.33,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 23228,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Street View 2019 detail and 2025 confirmation of visible facade and balcony. Original approximate mosaic tiles, not copied imagery. Hidden elevations are unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2019-04 + 2025-09"
+      ],
+      "sha256": "5b33cd081f0d7b9293fd3e1d767585787649c652ce44f4a0bdffbea67b46af83",
+      "aktualizujePuvodniID": [
+        "BZ-20337663"
+      ]
+    },
+    {
+      "modelId": "BZ-20343167",
+      "model": "modely/BZ-20343167.glb",
+      "ruian_stavebni_objekty": [
+        20343167
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20579535,
+          "ruianSo": 20343167,
+          "adresa": "J. Jabůrkové 1317, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.338357333868924,
+            49.67058067528668
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.33836605054487,
+        49.670558191622
+      ],
+      "anchorBpv_m": 291.15,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 3264,
+      "stav": "pracovní historický model",
+      "zdrojovyPopis": "",
+      "pokryti": "Southern front and horizontal cladding at SE corner as visible in Apr 2019 panorama; recent front appearance, exact lower entrance and other walls not verified. Roof form derived from ortho/DMP, roof equipment unclassified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2019-04"
+      ],
+      "sha256": "2804db990f2736b403a264a86d556ced103596cc713cff3d4c1870700d694100",
+      "aktualizujePuvodniID": [
+        "BZ-20343167"
+      ]
+    },
+    {
+      "modelId": "BZ-20345828",
+      "model": "modely/BZ-20345828.glb",
+      "ruian_stavebni_objekty": [
+        20345828
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20582218,
+          "ruianSo": 20345828,
+          "adresa": "J. Jabůrkové 1601, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.339036163900577,
+            49.67010597342619
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.339045734829394,
+        49.67007778138531
+      ],
+      "anchorBpv_m": 291.685,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 5163,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "Stavba má pohledové rozlišení jižní hrany; sever, západ, většina jihu a zakrytá pravá část východu bez dokladů.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=2_8DBEP8AFei7L5tantqiw&heading=290",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=7iFU-qUJ_tatMNYJAFG0Dg&heading=273"
+      ],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "4804673ebc0365ac5e4204f60937e45abd7d9fee74b700f575428e861b04c03b",
+      "aktualizujePuvodniID": [
+        "BZ-20345828"
+      ]
+    },
+    {
+      "modelId": "BZ-20345836",
+      "model": "modely/BZ-20345836.glb",
+      "ruian_stavebni_objekty": [
+        20345836
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20582226,
+          "ruianSo": 20345836,
+          "adresa": "J. Jabůrkové 1602, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.338574873199626,
+            49.67019808607379
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.338583403967696,
+        49.67016666243044
+      ],
+      "anchorBpv_m": 291.422,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 1797,
+      "stav": "pracovní historický model",
+      "zdrojovyPopis": "",
+      "pokryti": "Rovná střecha cca 14.665 m od pivotu; vzhled krytiny nedoložen. Ostatní fasády, vstup a současný stav neověřeny.",
+      "zdroje": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=BNhjL2kweWif3sCfkUNE_g&heading=209&pitch=16"
+      ],
+      "dataSnimku": [
+        "2019-04"
+      ],
+      "sha256": "9c36e9edf3d7f5bcca87811055df3d6fb69a58f3dad71490ef186427539394ce",
+      "aktualizujePuvodniID": [
+        "BZ-20345836"
+      ]
+    },
+    {
+      "modelId": "BZ-20346069",
+      "model": "modely/BZ-20346069.glb",
+      "ruian_stavebni_objekty": [
+        20346069
+      ],
+      "adresy": [
+        {
+          "ruianAm": 20582455,
+          "ruianSo": 20346069,
+          "adresa": "Školská 1625, Místek, 73801 Frýdek-Místek",
+          "wgs84": [
+            18.339018132865707,
+            49.671193122567814
+          ]
+        }
+      ],
+      "pivotWgs84": [
+        18.339023713092256,
+        49.67117522103415
+      ],
+      "anchorBpv_m": 291.551,
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "trojuhelniky": 9086,
+      "stav": "pracovní model; ověřené jen doložené části",
+      "zdrojovyPopis": "",
+      "pokryti": "North and part of east observed from September 2025 panoramas. DMP and orthophoto support the main shed plane and north transverse gable. Rear, west, and screened lower areas unverified.",
+      "zdroje": [],
+      "dataSnimku": [
+        "2025-09"
+      ],
+      "sha256": "556f0187de60c57473d43c8fc06fb54d91d630a4a9fe4930f948935085f46dac",
+      "aktualizujePuvodniID": [
+        "BZ-20346069"
+      ]
+    }
+  ]
+}

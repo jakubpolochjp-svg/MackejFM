@@ -1,0 +1,64 @@
+# Changelog
+## 20. 12. 2026 — ZAMECKE-BLOK-01-TEST
+- Ruční import dvou vlastních GLB: BP-20194391 v5, BP-20194404 v3. Kontrola SHA-256, převod WGS84 → herní metry, transformace uzlů včetně nápisů, lineární barvy, normály a UV. Původní soubory GLB přiloženy pro reprodukovatelnost.
+- Přesná deduplikace atributů v rámci materiálové skupiny, uint16 indexy, seskupení podle textur, šest původních PNG 512×512, jeden sdílený Lambert materiál pro neotexturované plochy.
+- Dvě samostatné ohraničené sítě, zapojení do existujícího prostorového cullingu, frustum culling Three.js, žádné nové dynamické stíny. Žádné nové snížení rozlišení. LOD / KTX2 / Draco nejsou dosud implementovány.
+- Původní kolizní záznamy se nemění, při úspěšném načtení se potlačí stará geometrie budov a překrývající se generické výlohy/vývěsky odvozené z jejich původních půdorysů. Ostatní zdrojové soubory shodné.
+- Přidán přepínač #squareblock=0 a fallback při chybě přípravy. Výchozí režim testovacího buildu má blok aktivní.
+- Přidány regresní testy, skripty reprodukce importu a náhradního renderu. Plný WebGL běh a FPS nebylo možné změřit.
+
+## 20. 12. 2026 — ZAMECKE-BLOK-02-TEST
+- Ručně spárovány BP-20194412 v3 (1250 / BU.29274913) a BP-20194421 v4 (1251 / BU.29274914). Původní GLB a kontrolní součet zachovány. Dvě nová tělesa 44 648 trojúhelníků, s předchozími 79 986.
+- Kontrola návaznosti výpočtem vodorovných řezů skutečné herní geometrie: 1249/1250 a 1250/1251 ve 15/15 vzorcích každý spoj překrytí přibližně 2 mm. Půdorysy manifestu sdílejí přesnou hranici. Stará budova 1253 má v pěti vzorcích odlišnost půdorysu 0,121–0,123 m; ponechána beze změny do další etapy.
+- LOD všech čtyř domů: 79 986 -> 49 304 trojúhelníků (-38,36 %) při vzdálenosti >160 m od středu bounding sphere; návrat na plný detail při <=135 m. V existujícím culling cyklu. Žádné nové změny renderovacího rozlišení.
+- Původní zkušební clustering odmítnut kvůli viditelným prasklinám. Finální LOD pouze vypouští samostatné neotexturované komponenty s maximálním rozměrem <0,45 m; všechny ponechané trojúhelníky a atributy jsou přesné z originálního mesh. LOD používá stejné BufferAttribute a materiály, pouze odlišný index buffer (295 824 B navíc). Nápisy/plastické drobnosti z dálky zmizí.
+- URL #squareblock=0 stará generická verze; #squareblock=1 pouze první blok; #squarelod=0 vypne detailové odlehčení. Kombinovat lze pomocí &. Pro korektní FPS benchmark vypnout také původního adaptivního pilota přes #pilot=0, používat identické grafické nastavení a pohyb.
+- Render z geometrie hry před/po a kontrolní LOD, s původními sousedy 1247 a 1253. WebGL a FPS stále nezměřeno.
+
+## 20. 12. 2026 — ZAMECKE-BLOK-03-TEST
+- Ruční import 1253 (BP-20194447 v4 / BU.29274915) a 1254 (BP-20194455 v3 / BU.29274916), podpisy GLB ověřeny, 38154 nových trojúhelníků.
+- Dva další LOD indexy, celkem 118140 → 72268 trojúhelníků. Přepínač #squareblock=2 pro srovnání s blokem 02. Zachována původní herní data.
+- Geometrický spoj 1251/1253 a 1253/1254: 15/15 vzorků, cca 1 mm překrytí. Další 1255 odchylka starého půdorysu 12,9–13,4 cm.
+- Dílčí testy PASS, FPS neověřeno. Render před/po z implementované Three.js geometrie a materiálů v Blenderu.
+
+## 20. 12. 2026 — ZAMECKE-BLOK-04-CHECKPOINT
+- Import 1255 (BP-20194463 / BU.29274917) a 1256 (BP-20194471 / BU.29274918), 404,07285 m²; SHA-256 zdrojových GLB ověřeno importérem. Překryv půdorysů 94,52 % a 93,84 %. Celkem 8 domů, 1819,71245 m².
+- LOD všech osmi: 156782 → 91974 trojúhelníků, 20 skupin v obou režimech. Původní kolizní index zachován; #squareblock=3 obnoví blok 03.
+- Lokální vodorovné řezy spojů 1254/1255 a 1255/1256: 15/15 vzorků, překrytí 1,5 a 1,2 mm. Výškové kotvy terénu a vizuální návaznost zatím neověřeny.
+- Šest Node testů a kontrola mostů prošly. Chromium WebGL2 context vrací null; Blender a @napi-rs/canvas nejsou dostupné. Render před/po, reálné FPS a praktický průchod neprovedeny. Nejde o dokončenou etapu ani stabilní verzi.
+- Další běh: nejprve dokončit render a ověřit výškové napojení 1254–1256; potom 1257. Nepřepisovat blok 03 ani tento checkpoint.
+
+## 20.12.2026 — BLOK 05 TEST
+- Import 1257/1258, kontrola otisků a půdorysů, stávající LOD rozšířen o dva modely.
+- Opt-in #squarehq=1 pro ostřejší textury při šikmém pohledu, 1x výchozí. Bez nových textur, stínových map a bez změn herní fyziky.
+- Nový diagnostický režim #squarebench=1, měření reálných intervalů RAF, výchozí hra nedotčena. Neověřený v živém browseru.
+- Dokončení offline renderů 04, náhradní rendery 05 z implementované geometrie a materiálů.
+- Dlažba Zámeckého náměstí: v existujícím 128×128 procedurálním vzoru žulových kostek doplněny zapečené hrany a zrnitost. Stejná velikost textury, materiál, UV měřítko, atlas i geometrie. Vizuální úprava není nové fotogrammetrické ověření.
+
+## 20.12.2026 — blok 06 CHECKPOINT
+Import dodaných 1259/1260, LOD a testy, viz PROJECT_STATE.md. Bez změny kolizí, bez potvrzení FPS či vizuálního ověření.
+
+## Grafický pilot 06
+- Především AO a mikrostruktura na již dodaných třech domech, volitelné #squaregfx=1, základní vzhled zachován. Korekce MAP_PROGRESS a doplnění PERFORMANCE.
+
+## GFX2 — 20.12.2026 (TEST)
+- Přesný gradient zasklení 1250, 1251, 1253 (67 ploch).
+- Plynulý místní denní světelný profil, volitelné zapojení existujících stínů, výchozí režim beze změny.
+- Reprodukovatelný generátor skla, export a offline render, regresní test; žádné nové modely.
+
+## GFX2-QA1
+- Oprava skutečného načtení registru 06, test HTML pořadí a počtu domů. Registr SHA a jednotný ověřovací packer.
+
+## 21.12.2026 — QA2-LOD (rozpracovaný technický checkpoint)
+- Inkrementální LOD: registr schválených ID, hash zdrojového payloadu, hash algoritmu a hash výsledného LOD. Výchozí režim pouze kontroluje; zápis explicitně --write, jednotlivé soubory atomicky. První běh 12 přepočtů, výstup byte-identický (SHA256 36bfb34649767126881572008cb1b3c05b551d5393ef3b53a22bb83fe9826bc8); druhý běh 12 cache hitů, 0 přepočtů.
+- Packer --repack 12/12 PASS, 9/11 Node testů PASS, 2 nelze spustit kvůli chybějícímu @napi-rs/canvas; statická kontrola mostů PASS. FPS a švy 1258/1259/1260 neověřeny. Žádné nové modely ani vizuální změny, render není nový.
+- Další krok: bezpečná zapisovací větev importéru pro explicitně schválená nová ID, kontrola švů, následně 1262/1263.
+
+## 21.12.2026 — BLOK-07-TEST
+- Hromadný import 12 domů Zámeckého náměstí; podpora GLB bez textur. Zachování předchozích modelů a kolizí.
+
+## 21.12.2026 — ALL70-GFX3-TEST
+- Hromadně integrováno zbývajících 46 GLB; kompletní fronta 70/70. 32bit indexy, průhledné materiály, rozšířen grafický pilot na náměstí, atlas mikrodetail.
+
+### ALL70-GFX4-TEST — 21.12.2026
+- Vratný detail krytiny č.p. 1264 a sdílený detail listů stávajících instancovaných stromů v okolí náměstí; žádný nový mesh ani draw call, nový texture sample u vegetace. Ověřená úplná shoda všech texturovaných střešních indexů mezi LOD. Oprava zastaralého GFX2 testu, který před rozšířením podporoval pouze 3 domy. Nové záběry celého zámku a náměstí s exportem skutečných instancí. FPS neověřeny.

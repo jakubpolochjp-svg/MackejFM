@@ -1,0 +1,1828 @@
+{
+  "schema": "anenska-placement/1.0",
+  "oblast": "Anenská, Místek",
+  "zsj": "034851",
+  "datum": "2026-12-09",
+  "souradnice": "WGS84 [lon,lat]; metry; výšky Bpv",
+  "osyGLB": {
+    "X": "východ",
+    "Y": "nahoru",
+    "Z": "jih"
+  },
+  "pocetModelu": 21,
+  "pocetRuianObjektu": 34,
+  "pocetAdres": 62,
+  "zdroje": {
+    "RUIAN": "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer",
+    "VDP": "https://vdp.cuzk.gov.cz/vdp/ruian/zsj/34851",
+    "DMR5G": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer",
+    "DMP1G": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmp/ImageServer",
+    "Ortofoto": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer"
+  },
+  "modely": [
+    {
+      "modelId": "AN-20341768",
+      "model": "modely/AN-969.glb",
+      "adresy": [
+        "J. Opletala 969, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 970, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.33877524702367,
+        49.68209943123609
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 284.886,
+      "hlavniStrechaNadPivotem_m": 25.074,
+      "nejvyssiBodNadPivotem_m": 26.406,
+      "ruianCasti": [
+        {
+          "ruianId": 20341768,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20578130,
+              "cp": 969,
+              "adresa": "J. Opletala 969, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338683278069453,
+                49.682055068459604
+              ],
+              "lokalneEN_m": [
+                -6.637166152801982,
+                -4.934153964415255
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 284.98,
+          "rozptylTerenuBpvP10P90_m": [
+            284.86,
+            285.083
+          ]
+        },
+        {
+          "ruianId": 20341776,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20578148,
+              "cp": 970,
+              "adresa": "J. Opletala 970, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338873173324924,
+                49.682177619633066
+              ],
+              "lokalneEN_m": [
+                7.067075016104136,
+                8.69634737383338
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 284.886,
+          "rozptylTerenuBpvP10P90_m": [
+            284.712,
+            285.034
+          ]
+        }
+      ],
+      "triangles": 5786,
+      "sha256": "6844be1f865afec865cda0e9ad38f5a1edb1da9ce98b28393efd470452bad26c",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27"
+      ]
+    },
+    {
+      "modelId": "AN-20340168",
+      "model": "modely/AN-809.glb",
+      "adresy": [
+        "Pionýrů 809, Místek, 73801 Frýdek-Místek",
+        "Pionýrů 810, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.340992237525093,
+        49.682066930518225
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 285.235,
+      "hlavniStrechaNadPivotem_m": 19.725,
+      "nejvyssiBodNadPivotem_m": 20.895,
+      "ruianCasti": [
+        {
+          "ruianId": 20340168,
+          "registrovanaPodlazi": 6,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20576536,
+              "cp": 809,
+              "adresa": "Pionýrů 809, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.340882029492406,
+                49.682074517141835
+              ],
+              "lokalneEN_m": [
+                -7.953431011937187,
+                0.8438123456771284
+              ]
+            },
+            {
+              "id": 20576544,
+              "cp": 810,
+              "adresa": "Pionýrů 810, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.341131555395464,
+                49.682083771218636
+              ],
+              "lokalneEN_m": [
+                10.054211416458237,
+                1.873081378611818
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 285.235,
+          "rozptylTerenuBpvP10P90_m": [
+            284.524,
+            285.403
+          ]
+        }
+      ],
+      "triangles": 2810,
+      "sha256": "5240e6e557424eb3555f0dc5628fad2f7d4f8afad166b59fb65effb57ff3fd35",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27"
+      ]
+    },
+    {
+      "modelId": "AN-20341741",
+      "model": "modely/AN-967.glb",
+      "adresy": [
+        "J. Opletala 967, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 968, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.338735564664944,
+        49.681785615459965
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 284.978,
+      "hlavniStrechaNadPivotem_m": 19.392,
+      "nejvyssiBodNadPivotem_m": 20.783,
+      "ruianCasti": [
+        {
+          "ruianId": 20341741,
+          "registrovanaPodlazi": 7,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20578113,
+              "cp": 967,
+              "adresa": "J. Opletala 967, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338848627967455,
+                49.68173573950882
+              ],
+              "lokalneEN_m": [
+                8.15954520395347,
+                -5.547343028130676
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 284.988,
+          "rozptylTerenuBpvP10P90_m": [
+            284.905,
+            285.113
+          ]
+        },
+        {
+          "ruianId": 20341750,
+          "registrovanaPodlazi": 7,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20578121,
+              "cp": 968,
+              "adresa": "J. Opletala 968, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338650387322488,
+                49.681855097949246
+              ],
+              "lokalneEN_m": [
+                -6.147057969214183,
+                7.72804924645728
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 284.978,
+          "rozptylTerenuBpvP10P90_m": [
+            284.905,
+            285.077
+          ]
+        }
+      ],
+      "triangles": 4848,
+      "sha256": "9a090494964e44e8eff7dffd3360fb400f6872f5c77d5b9b60c5eefcfe334527",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27"
+      ]
+    },
+    {
+      "modelId": "AN-20340133",
+      "model": "modely/AN-806.glb",
+      "adresy": [
+        "Pionýrů 806, Místek, 73801 Frýdek-Místek",
+        "Pionýrů 807, Místek, 73801 Frýdek-Místek",
+        "Pionýrů 808, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.34129485076751,
+        49.6816417537917
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 285.501,
+      "hlavniStrechaNadPivotem_m": 14.309,
+      "nejvyssiBodNadPivotem_m": 14.489,
+      "ruianCasti": [
+        {
+          "ruianId": 20340133,
+          "registrovanaPodlazi": 5,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20576501,
+              "cp": 806,
+              "adresa": "Pionýrů 806, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.341037308452126,
+                49.68165257517448
+              ],
+              "lokalneEN_m": [
+                -18.58632908976079,
+                1.2036176690208433
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 285.501,
+          "rozptylTerenuBpvP10P90_m": [
+            285.236,
+            285.601
+          ]
+        },
+        {
+          "ruianId": 20340141,
+          "registrovanaPodlazi": 5,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20576510,
+              "cp": 807,
+              "adresa": "Pionýrů 807, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.341301732975527,
+                49.681648935308885
+              ],
+              "lokalneEN_m": [
+                0.49667563317682023,
+                0.7987493525483411
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 285.501,
+          "rozptylTerenuBpvP10P90_m": [
+            285.208,
+            285.602
+          ]
+        },
+        {
+          "ruianId": 20340150,
+          "registrovanaPodlazi": 5,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20576528,
+              "cp": 808,
+              "adresa": "Pionýrů 808, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.34155841169825,
+                49.68165028162548
+              ],
+              "lokalneEN_m": [
+                19.020681774409756,
+                0.9485239518571708
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 285.532,
+          "rozptylTerenuBpvP10P90_m": [
+            285.35,
+            285.702
+          ]
+        }
+      ],
+      "triangles": 3426,
+      "sha256": "022de14964c6c394f3d66baf33a8bb5b02ee56eea1dc75e5db6a67d3cd588140",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27"
+      ]
+    },
+    {
+      "modelId": "AN-20340109",
+      "model": "modely/AN-803.glb",
+      "adresy": [
+        "Pionýrů 803, Místek, 73801 Frýdek-Místek",
+        "Pionýrů 804, Místek, 73801 Frýdek-Místek",
+        "Pionýrů 805, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.34129753273586,
+        49.68131461910895
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 285.626,
+      "hlavniStrechaNadPivotem_m": 14.244,
+      "nejvyssiBodNadPivotem_m": 14.424,
+      "ruianCasti": [
+        {
+          "ruianId": 20340109,
+          "registrovanaPodlazi": 5,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20576471,
+              "cp": 803,
+              "adresa": "Pionýrů 803, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.341055626443037,
+                49.681323869116426
+              ],
+              "lokalneEN_m": [
+                -17.45802537737168,
+                1.0288409071499205
+              ]
+            },
+            {
+              "id": 20576480,
+              "cp": 804,
+              "adresa": "Pionýrů 804, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.341375094434763,
+                49.68132678496826
+              ],
+              "lokalneEN_m": [
+                5.597514686111847,
+                1.3531252412421149
+              ]
+            },
+            {
+              "id": 20576498,
+              "cp": 805,
+              "adresa": "Pionýrů 805, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.3415654928861,
+                49.681300111676535
+              ],
+              "lokalneEN_m": [
+                19.338303802357284,
+                -1.6135244594459723
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 285.626,
+          "rozptylTerenuBpvP10P90_m": [
+            285.304,
+            285.7
+          ]
+        }
+      ],
+      "triangles": 2354,
+      "sha256": "6822950e9aaa1cc21d83a14f682be322c7ff005e531933a22c2a69c0cd36f3ae",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27"
+      ]
+    },
+    {
+      "modelId": "AN-20338864",
+      "model": "modely/AN-675.glb",
+      "adresy": [
+        "J. Opletala 675, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 676, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 677, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 678, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 679, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 680, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 681, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 682, Místek, 73801 Frýdek-Místek",
+        "J. Opletala 683, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.337445919835478,
+        49.68128830624433
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 286.355,
+      "hlavniStrechaNadPivotem_m": 13.805,
+      "nejvyssiBodNadPivotem_m": 13.985,
+      "ruianCasti": [
+        {
+          "ruianId": 20338864,
+          "registrovanaPodlazi": 5,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20575181,
+              "cp": 675,
+              "adresa": "J. Opletala 675, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338202245686684,
+                49.681767561517674
+              ],
+              "lokalneEN_m": [
+                54.582440162551926,
+                53.30444577114553
+              ]
+            },
+            {
+              "id": 20575190,
+              "cp": 676,
+              "adresa": "J. Opletala 676, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33802666860021,
+                49.68164507744868
+              ],
+              "lokalneEN_m": [
+                41.911517738246545,
+                39.6812967720672
+              ]
+            },
+            {
+              "id": 20575203,
+              "cp": 677,
+              "adresa": "J. Opletala 677, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33786086019579,
+                49.68152764398668
+              ],
+              "lokalneEN_m": [
+                29.94551725684988,
+                26.619924775270675
+              ]
+            },
+            {
+              "id": 20575211,
+              "cp": 678,
+              "adresa": "J. Opletala 678, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33767924585709,
+                49.681417278458085
+              ],
+              "lokalneEN_m": [
+                16.83876742343817,
+                14.344691962866122
+              ]
+            },
+            {
+              "id": 20575220,
+              "cp": 679,
+              "adresa": "J. Opletala 679, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.337521235969604,
+                49.68131038116924
+              ],
+              "lokalneEN_m": [
+                5.435457380032049,
+                2.455240242503436
+              ]
+            },
+            {
+              "id": 20575238,
+              "cp": 680,
+              "adresa": "J. Opletala 680, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33732295618267,
+                49.68115848939642
+              ],
+              "lokalneEN_m": [
+                -8.874138109709206,
+                -14.43860091007296
+              ]
+            },
+            {
+              "id": 20575246,
+              "cp": 681,
+              "adresa": "J. Opletala 681, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.337144499520477,
+                49.68105163587063
+              ],
+              "lokalneEN_m": [
+                -21.753187264334553,
+                -26.323124858121297
+              ]
+            },
+            {
+              "id": 20575254,
+              "cp": 682,
+              "adresa": "J. Opletala 682, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.336901025104538,
+                49.68097611367437
+              ],
+              "lokalneEN_m": [
+                -39.32454081724613,
+                -34.72282438278057
+              ]
+            },
+            {
+              "id": 20575262,
+              "cp": 683,
+              "adresa": "J. Opletala 683, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33661752389002,
+                49.680967230421686
+              ],
+              "lokalneEN_m": [
+                -59.78456801684924,
+                -35.71065864000459
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 286.355,
+          "rozptylTerenuBpvP10P90_m": [
+            285.56,
+            286.485
+          ]
+        }
+      ],
+      "triangles": 8782,
+      "sha256": "65b5fe45ca1b06ef3d8099a6f7c2d111495910b45e23d41718b40c6bc2929d63",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27"
+      ]
+    },
+    {
+      "modelId": "AN-20347383",
+      "model": "modely/AN-1757.glb",
+      "adresy": [
+        "Pionýrů 1757, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.340023935735548,
+        49.68109686316217
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 285.958,
+      "hlavniStrechaNadPivotem_m": 36.162,
+      "nejvyssiBodNadPivotem_m": 39.262,
+      "ruianCasti": [
+        {
+          "ruianId": 20347383,
+          "registrovanaPodlazi": 13,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 15,
+          "adresy": [
+            {
+              "id": 20583770,
+              "cp": 1757,
+              "adresa": "Pionýrů 1757, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.340031647273577,
+                49.68109710079205
+              ],
+              "lokalneEN_m": [
+                0.5565330738049766,
+                0.026429917718161437
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 285.958,
+          "rozptylTerenuBpvP10P90_m": [
+            285.724,
+            286.245
+          ]
+        }
+      ],
+      "triangles": 13868,
+      "sha256": "8c2c8ccd11a95193cd629196ba63eabddc71b406dc15296c864a467a4372a2a1",
+      "vernostFasady": "1757 (Paskov): podoba před dokončením přestavby Nová Lípa; použita fotografie skutečného stavu, ne vizualizace projektu. Světlá fasáda, střídání oken a skleněné svislé členění podle fotografie; ostatní strany orientační. Sousední nízký objekt není součástí tohoto GLB.",
+      "zdrojeVzhledu": [
+        "https://corecapital.cz/wp-content/uploads/2025/09/dji_0186-scaled.jpg",
+        "https://www.firmy.cz/detail/13778423-hotelovy-dum-paskov-frydek-mistek.html",
+        "https://www.penziony.cz/frydek-mistek/hotelovy-dum-paskov/",
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27",
+        "https://salutemreal.cz/udalosti/den-otevrenych-dveri-nova-lipa/"
+      ]
+    },
+    {
+      "modelId": "AN-20340079",
+      "model": "modely/AN-800.glb",
+      "adresy": [
+        "Pionýrů 800, Místek, 73801 Frýdek-Místek",
+        "Pionýrů 801, Místek, 73801 Frýdek-Místek",
+        "Pionýrů 802, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.341301077649874,
+        49.680986670232095
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 285.73,
+      "hlavniStrechaNadPivotem_m": 14.21,
+      "nejvyssiBodNadPivotem_m": 14.21,
+      "ruianCasti": [
+        {
+          "ruianId": 20340079,
+          "registrovanaPodlazi": 5,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20576447,
+              "cp": 800,
+              "adresa": "Pionýrů 800, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.341067733476017,
+                49.680989496543205
+              ],
+              "lokalneEN_m": [
+                -16.840225184319955,
+                0.3143766920640333
+              ]
+            },
+            {
+              "id": 20576455,
+              "cp": 801,
+              "adresa": "Pionýrů 801, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.34131656412566,
+                49.68098066530264
+              ],
+              "lokalneEN_m": [
+                1.1176443032741614,
+                -0.6678856113347404
+              ]
+            },
+            {
+              "id": 20576463,
+              "cp": 802,
+              "adresa": "Pionýrů 802, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.34156292635727,
+                49.68098748839002
+              ],
+              "lokalneEN_m": [
+                18.89737080414608,
+                0.09103082986474696
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 285.73,
+          "rozptylTerenuBpvP10P90_m": [
+            285.541,
+            285.777
+          ]
+        }
+      ],
+      "triangles": 2828,
+      "sha256": "76d3d8efc064123a9dd897fd9a30e330d7a7e896514ed22c621c8291a1f491c0",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27"
+      ]
+    },
+    {
+      "modelId": "AN-20347391",
+      "model": "modely/AN-1758.glb",
+      "adresy": [
+        "Pionýrů 1758, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.338879454900898,
+        49.680737247771184
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 286.3,
+      "hlavniStrechaNadPivotem_m": 36.19,
+      "nejvyssiBodNadPivotem_m": 39.15,
+      "ruianCasti": [
+        {
+          "ruianId": 20347391,
+          "registrovanaPodlazi": 13,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20583788,
+              "cp": 1758,
+              "adresa": "Pionýrů 1758, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338874774803678,
+                49.68074162331259
+              ],
+              "lokalneEN_m": [
+                -0.33775984384887386,
+                0.48666043742781684
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 286.3,
+          "rozptylTerenuBpvP10P90_m": [
+            285.501,
+            286.711
+          ]
+        }
+      ],
+      "triangles": 13608,
+      "sha256": "adbbd459aee65b93bf4307864e1a92e6c3a9ea501aaeb01916aa5ff817d6ae5c",
+      "vernostFasady": "1758: obrys, poloha a profil ČÚZK, typový fasádní rastr z párového exteriéru; stav barevných polí a zadní strany neověřen k současnému roku.",
+      "zdrojeVzhledu": [
+        "https://corecapital.cz/wp-content/uploads/2025/09/dji_0186-scaled.jpg",
+        "https://www.penziony.cz/frydek-mistek/hotelovy-dum-paskov/",
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27",
+        "https://fm.denik.cz/zpravy_region/frydek-mistek-ostudy-anenska-maly-koloredov-sidliste-problemove-problemy.html"
+      ]
+    },
+    {
+      "modelId": "AN-20340893",
+      "model": "modely/AN-882.glb",
+      "adresy": [
+        "Ostravská 882, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.336226183396167,
+        49.68064399042752
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 286.702,
+      "hlavniStrechaNadPivotem_m": 46.598,
+      "nejvyssiBodNadPivotem_m": 49.728,
+      "ruianCasti": [
+        {
+          "ruianId": 20340893,
+          "registrovanaPodlazi": 16,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20577265,
+              "cp": 882,
+              "adresa": "Ostravská 882, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33621793668932,
+                49.68067175781023
+              ],
+              "lokalneEN_m": [
+                -0.5951608006013306,
+                3.088368962459637
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 286.702,
+          "rozptylTerenuBpvP10P90_m": [
+            286.67,
+            286.868
+          ]
+        }
+      ],
+      "triangles": 6888,
+      "sha256": "93d6ec69bb5896047c8a5e9c4cfcb383f31fd7838a4c41b54e88d0fcde76035f",
+      "vernostFasady": "Městský snímek 2025: spodní zlatá pole a svrchní šedo-béžová pole; počet balkonů opřen o starší městský podklad, jejich vnější detail a vstupy orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/pomuzeme-najemnikum-vezaku/",
+        "https://www.frydekmistek.cz/wp-content/uploads/2022/05/1441802278-fm-zpravodaj-16-net.pdf#page=1"
+      ]
+    },
+    {
+      "modelId": "AN-20340907",
+      "model": "modely/AN-883.glb",
+      "adresy": [
+        "Ostravská 883, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.33609729581526,
+        49.68041223983322
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 287.247,
+      "hlavniStrechaNadPivotem_m": 46.533,
+      "nejvyssiBodNadPivotem_m": 49.833,
+      "ruianCasti": [
+        {
+          "ruianId": 20340907,
+          "registrovanaPodlazi": 16,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20577273,
+              "cp": 883,
+              "adresa": "Ostravská 883, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.336092973284682,
+                49.6804390904799
+              ],
+              "lokalneEN_m": [
+                -0.3119564066694801,
+                2.9864067751961576
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 287.247,
+          "rozptylTerenuBpvP10P90_m": [
+            287.19,
+            287.287
+          ]
+        }
+      ],
+      "triangles": 6860,
+      "sha256": "66ad60a93a81459307393224a3d2db5dc9d1427efe40e46eda4e79b730621891",
+      "vernostFasady": "Růžová sousední věž na městském snímku 2025 (přiřazení podle polohy a staršího snímku 882); vstupy, balkony a odvrácené strany orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/pomuzeme-najemnikum-vezaku/",
+        "https://www.frydekmistek.cz/wp-content/uploads/2022/05/1441802278-fm-zpravodaj-16-net.pdf#page=1"
+      ]
+    },
+    {
+      "modelId": "AN-20340184",
+      "model": "modely/AN-811.glb",
+      "adresy": [
+        "Malý Koloredov 811, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.34276159407227,
+        49.679871946529396
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 285.674,
+      "hlavniStrechaNadPivotem_m": 36.976,
+      "nejvyssiBodNadPivotem_m": 38.686,
+      "ruianCasti": [
+        {
+          "ruianId": 20340184,
+          "registrovanaPodlazi": 13,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20576552,
+              "cp": 811,
+              "adresa": "Malý Koloredov 811, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.342689665591635,
+                49.67967401672983
+              ],
+              "lokalneEN_m": [
+                -5.191149492326837,
+                -22.01432114158583
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 285.674,
+          "rozptylTerenuBpvP10P90_m": [
+            285.44,
+            285.853
+          ]
+        }
+      ],
+      "triangles": 4512,
+      "sha256": "20db694333dd1add889e587e599df4bb05ff621100adfa6cc54894cb3d5993ea",
+      "vernostFasady": "Dvojvěžový dům č. p. 811 včetně jižního křídla B (stejná zastavěná parcela st. 1856/1). Severní obrys RÚIAN, jižní obrys z obvodu zastavěné parcely s dělením podle ortofota a DMP OK. Západní uliční fasáda podle fotografie města; zadní fasády a detaily nižších spojek jsou orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/novy-vytah-jiz-slouzi-obyvatelum-mestskeho-domu/",
+        "https://www.frydekmistek.cz/magistrat/projekty/irop/uspory-energie-v-bytovych-domech-maly-koloredov-c-p-811/"
+      ]
+    },
+    {
+      "modelId": "AN-20338929",
+      "model": "modely/AN-685.glb",
+      "adresy": [
+        "Jaroslava Lohrera 685, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.33791987845983,
+        49.67981363146877
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 287.914,
+      "hlavniStrechaNadPivotem_m": 46.576,
+      "nejvyssiBodNadPivotem_m": 49.856,
+      "ruianCasti": [
+        {
+          "ruianId": 20338929,
+          "registrovanaPodlazi": 16,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20575289,
+              "cp": 685,
+              "adresa": "Jaroslava Lohrera 685, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33792280804409,
+                49.679832032271534
+              ],
+              "lokalneEN_m": [
+                0.21143030464779006,
+                2.0465904181367054
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 287.914,
+          "rozptylTerenuBpvP10P90_m": [
+            287.802,
+            287.987
+          ]
+        }
+      ],
+      "triangles": 6824,
+      "sha256": "82d7c6161da8df22e4dfaab67122e2caada51f4dc87d481c674f52871b2e79da",
+      "vernostFasady": "ČÚZK: doložený půdorys, orientace a výškový profil. Okenní/balkonový rytmus odvozen ze sesterského stavebního typu, fasáda a vstup detailně neověřeny; odstín orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2026/12/zarazeni-chodnik-ul.-Lohrera-Mistek.pdf#page=1"
+      ]
+    },
+    {
+      "modelId": "AN-20338937",
+      "model": "modely/AN-686.glb",
+      "adresy": [
+        "Jaroslava Lohrera 686, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.33805862668639,
+        49.6795792427509
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 287.98,
+      "hlavniStrechaNadPivotem_m": 46.64,
+      "nejvyssiBodNadPivotem_m": 49.75,
+      "ruianCasti": [
+        {
+          "ruianId": 20338937,
+          "registrovanaPodlazi": 16,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20575297,
+              "cp": 686,
+              "adresa": "Jaroslava Lohrera 686, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338068274568087,
+                49.67959859313286
+              ],
+              "lokalneEN_m": [
+                0.6962982284564159,
+                2.1522053116021644
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 287.98,
+          "rozptylTerenuBpvP10P90_m": [
+            287.888,
+            288.02
+          ]
+        }
+      ],
+      "triangles": 6824,
+      "sha256": "93376ea029951af8eb02f8fc94f202fb99637e41a79884025dced767dffcc45e",
+      "vernostFasady": "ČÚZK: doložený půdorys, orientace a výškový profil. Okenní/balkonový rytmus odvozen ze sesterského stavebního typu, fasáda a vstup detailně neověřeny; odstín orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2026/12/zarazeni-chodnik-ul.-Lohrera-Mistek.pdf#page=1"
+      ]
+    },
+    {
+      "modelId": "AN-20338368",
+      "model": "modely/AN-627.glb",
+      "adresy": [
+        "Ostravská 627, Místek, 73801 Frýdek-Místek",
+        "Ostravská 628, Místek, 73801 Frýdek-Místek",
+        "Ostravská 629, Místek, 73801 Frýdek-Místek",
+        "Ostravská 630, Místek, 73801 Frýdek-Místek",
+        "Anenská 631, Místek, 73801 Frýdek-Místek",
+        "Anenská 632, Místek, 73801 Frýdek-Místek",
+        "Anenská 633, Místek, 73801 Frýdek-Místek",
+        "Anenská 634, Místek, 73801 Frýdek-Místek",
+        "Anenská 635, Místek, 73801 Frýdek-Místek",
+        "Anenská 636, Místek, 73801 Frýdek-Místek",
+        "Anenská 637, Místek, 73801 Frýdek-Místek",
+        "Anenská 638, Místek, 73801 Frýdek-Místek",
+        "Anenská 639, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.33729416312568,
+        49.679292359067894
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 287.47,
+      "hlavniStrechaNadPivotem_m": 26.3,
+      "nejvyssiBodNadPivotem_m": 27.76,
+      "ruianCasti": [
+        {
+          "ruianId": 20338368,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20574703,
+              "cp": 627,
+              "adresa": "Ostravská 627, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.336797710420498,
+                49.68017634293186
+              ],
+              "lokalneEN_m": [
+                -35.82911298920391,
+                98.31935462416637
+              ]
+            },
+            {
+              "id": 20574711,
+              "cp": 628,
+              "adresa": "Ostravská 628, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.336791055628094,
+                49.6800011904756
+              ],
+              "lokalneEN_m": [
+                -36.309521404878204,
+                78.83839499394198
+              ]
+            },
+            {
+              "id": 20574720,
+              "cp": 629,
+              "adresa": "Ostravská 629, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.336789571863477,
+                49.67985023573987
+              ],
+              "lokalneEN_m": [
+                -36.41671818115675,
+                62.04877383534676
+              ]
+            },
+            {
+              "id": 20574738,
+              "cp": 630,
+              "adresa": "Ostravská 630, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33679723781049,
+                49.67968570946926
+              ],
+              "lokalneEN_m": [
+                -35.86358221757205,
+                43.749683450016924
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 287.47,
+          "rozptylTerenuBpvP10P90_m": [
+            287.345,
+            287.75
+          ]
+        },
+        {
+          "ruianId": 20338384,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20574746,
+              "cp": 631,
+              "adresa": "Anenská 631, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33675594942397,
+                49.67956152263384
+              ],
+              "lokalneEN_m": [
+                -38.843504063761266,
+                29.937286034989036
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 287.831,
+          "rozptylTerenuBpvP10P90_m": [
+            287.468,
+            288.178
+          ]
+        },
+        {
+          "ruianId": 20338392,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20574754,
+              "cp": 632,
+              "adresa": "Anenská 632, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33704539140621,
+                49.67938927153353
+              ],
+              "lokalneEN_m": [
+                -17.95420555096505,
+                10.778913070846464
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.05,
+          "rozptylTerenuBpvP10P90_m": [
+            287.588,
+            288.249
+          ]
+        },
+        {
+          "ruianId": 20338422,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20574762,
+              "cp": 633,
+              "adresa": "Anenská 633, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.337211974685925,
+                49.6792641980969
+              ],
+              "lokalneEN_m": [
+                -5.931670727001719,
+                -3.132140966591784
+              ]
+            },
+            {
+              "id": 20574771,
+              "cp": 634,
+              "adresa": "Anenská 634, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.337371933096012,
+                49.67913767593714
+              ],
+              "lokalneEN_m": [
+                5.612797307676082,
+                -17.20429971833168
+              ]
+            },
+            {
+              "id": 20574789,
+              "cp": 635,
+              "adresa": "Anenská 635, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.337545990323385,
+                49.67900967600006
+              ],
+              "lokalneEN_m": [
+                18.174865201240436,
+                -31.440792911223895
+              ]
+            },
+            {
+              "id": 20574797,
+              "cp": 636,
+              "adresa": "Anenská 636, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33766292109765,
+                49.678910104672845
+              ],
+              "lokalneEN_m": [
+                26.614043990131144,
+                -42.515366923692184
+              ]
+            },
+            {
+              "id": 20574801,
+              "cp": 637,
+              "adresa": "Anenská 637, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.337865900090925,
+                49.678757713187196
+              ],
+              "lokalneEN_m": [
+                41.26359686452352,
+                -59.464693395376266
+              ]
+            },
+            {
+              "id": 20574819,
+              "cp": 638,
+              "adresa": "Anenská 638, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338020541895368,
+                49.67863883750338
+              ],
+              "lokalneEN_m": [
+                52.42458615151012,
+                -72.68629121604825
+              ]
+            },
+            {
+              "id": 20574827,
+              "cp": 639,
+              "adresa": "Anenská 639, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33817932185945,
+                49.67852127288215
+              ],
+              "lokalneEN_m": [
+                63.88429027243498,
+                -85.7620421523184
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.327,
+          "rozptylTerenuBpvP10P90_m": [
+            287.604,
+            288.73
+          ]
+        }
+      ],
+      "triangles": 22460,
+      "sha256": "551bccfeaa1f9181e27743bc39723cdeb3486061fe3107f81fa22780e4fa378c",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27"
+      ]
+    },
+    {
+      "modelId": "AN-20338945",
+      "model": "modely/AN-687.glb",
+      "adresy": [
+        "Zahradní 687, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.339430990218812,
+        49.67902481287464
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 288.349,
+      "hlavniStrechaNadPivotem_m": 46.331,
+      "nejvyssiBodNadPivotem_m": 50.371,
+      "ruianCasti": [
+        {
+          "ruianId": 20338945,
+          "registrovanaPodlazi": 16,
+          "ruianKonstrukceKod": 7,
+          "ruianVyuzitiKod": 3,
+          "adresy": [
+            {
+              "id": 20575301,
+              "cp": 687,
+              "adresa": "Zahradní 687, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.339425510866416,
+                49.679056384201026
+              ],
+              "lokalneEN_m": [
+                -0.3954552832823617,
+                3.5114536190947234
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.349,
+          "rozptylTerenuBpvP10P90_m": [
+            288.257,
+            288.385
+          ]
+        }
+      ],
+      "triangles": 6824,
+      "sha256": "cee65716e06b5c6c96475fe3715bddeea62cdf7e5d416913d950fa298ecd50d8",
+      "vernostFasady": "ČÚZK: doložený půdorys, orientace a výškový profil. Okenní/balkonový rytmus odvozen ze sesterského stavebního typu, fasáda a vstup detailně neověřeny; odstín orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2026/12/zarazeni-chodnik-ul.-Lohrera-Mistek.pdf#page=1"
+      ]
+    },
+    {
+      "modelId": "AN-20338953",
+      "model": "modely/AN-688.glb",
+      "adresy": [
+        "Zahradní 688, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.339565105095378,
+        49.67879171758781
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 288.381,
+      "hlavniStrechaNadPivotem_m": 46.409,
+      "nejvyssiBodNadPivotem_m": 50.259,
+      "ruianCasti": [
+        {
+          "ruianId": 20338953,
+          "registrovanaPodlazi": 16,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 3,
+          "adresy": [
+            {
+              "id": 20575319,
+              "cp": 688,
+              "adresa": "Zahradní 688, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33956590349943,
+                49.678819144512694
+              ],
+              "lokalneEN_m": [
+                0.05762261922462572,
+                3.050501239627418
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.381,
+          "rozptylTerenuBpvP10P90_m": [
+            288.286,
+            288.422
+          ]
+        }
+      ],
+      "triangles": 6824,
+      "sha256": "36c737d11345c3e2136b99dcc853377bd1d175ba5f39711fd6b3d77817788b47",
+      "vernostFasady": "ČÚZK: doložený půdorys, orientace a výškový profil. Okenní/balkonový rytmus odvozen ze sesterského stavebního typu, fasáda a vstup detailně neověřeny; odstín orientační.",
+      "zdrojeVzhledu": []
+    },
+    {
+      "modelId": "AN-20337671",
+      "model": "modely/AN-560.glb",
+      "adresy": [
+        "Malý Koloredov 560, Místek, 73801 Frýdek-Místek",
+        "Malý Koloredov 561, Místek, 73801 Frýdek-Místek",
+        "Malý Koloredov 562, Místek, 73801 Frýdek-Místek",
+        "Malý Koloredov 563, Místek, 73801 Frýdek-Místek",
+        "Malý Koloredov 564, Místek, 73801 Frýdek-Místek",
+        "Malý Koloredov 565, Místek, 73801 Frýdek-Místek",
+        "Malý Koloredov 566, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.34271484541248,
+        49.678474817082254
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 287.303,
+      "hlavniStrechaNadPivotem_m": 20.707,
+      "nejvyssiBodNadPivotem_m": 22.038,
+      "ruianCasti": [
+        {
+          "ruianId": 20337671,
+          "registrovanaPodlazi": 6,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20574037,
+              "cp": 560,
+              "adresa": "Malý Koloredov 560, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.342709936131122,
+                49.67800760383344
+              ],
+              "lokalneEN_m": [
+                -0.35431979257829516,
+                -51.9647922957377
+              ]
+            },
+            {
+              "id": 20574045,
+              "cp": 561,
+              "adresa": "Malý Koloredov 561, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.342714785176657,
+                49.6781499904547
+              ],
+              "lokalneEN_m": [
+                -0.00434741474193579,
+                -36.128145954904504
+              ]
+            },
+            {
+              "id": 20574053,
+              "cp": 562,
+              "adresa": "Malý Koloredov 562, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.342723551630105,
+                49.67832191931289
+              ],
+              "lokalneEN_m": [
+                0.6283537476647612,
+                -17.005727147579904
+              ]
+            },
+            {
+              "id": 20574061,
+              "cp": 563,
+              "adresa": "Malý Koloredov 563, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.34271892637545,
+                49.678493109504494
+              ],
+              "lokalneEN_m": [
+                0.29453426113980247,
+                2.034535554491312
+              ]
+            },
+            {
+              "id": 20574070,
+              "cp": 564,
+              "adresa": "Malý Koloredov 564, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.342718011479526,
+                49.67864871332496
+              ],
+              "lokalneEN_m": [
+                0.22850299033523533,
+                19.341237996134677
+              ]
+            },
+            {
+              "id": 20574088,
+              "cp": 565,
+              "adresa": "Malý Koloredov 565, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.342726881606936,
+                49.67880711270689
+              ],
+              "lokalneEN_m": [
+                0.8686794852310437,
+                36.95887133601256
+              ]
+            },
+            {
+              "id": 20574096,
+              "cp": 566,
+              "adresa": "Malý Koloredov 566, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.342729642620416,
+                49.67895163996347
+              ],
+              "lokalneEN_m": [
+                1.067944932531825,
+                53.033607527473414
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 287.303,
+          "rozptylTerenuBpvP10P90_m": [
+            287.183,
+            287.37
+          ]
+        }
+      ],
+      "triangles": 7718,
+      "sha256": "8e952927d68d6f2b56314a83e27fac1f2fb5875b6b31b48fb3014b836cacc61e",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27"
+      ]
+    },
+    {
+      "modelId": "AN-20338961",
+      "model": "modely/AN-689.glb",
+      "adresy": [
+        "Anenská 689, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.34035151552416,
+        49.67806937511389
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 288.454,
+      "hlavniStrechaNadPivotem_m": 46.716,
+      "nejvyssiBodNadPivotem_m": 50.366,
+      "ruianCasti": [
+        {
+          "ruianId": 20338961,
+          "registrovanaPodlazi": 17,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20575327,
+              "cp": 689,
+              "adresa": "Anenská 689, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.340351471423816,
+                49.67808566283755
+              ],
+              "lokalneEN_m": [
+                -0.003182868978870858,
+                1.8115671056084364
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.454,
+          "rozptylTerenuBpvP10P90_m": [
+            288.307,
+            288.51
+          ]
+        }
+      ],
+      "triangles": 3616,
+      "sha256": "44b3d7a578f84e6977511216abab4ad1dff21cf559f529e56907714775f23574",
+      "vernostFasady": "Půdorys a výškový profil ČÚZK. Fasáda: skutečný stav po rekonstrukci z městských fotografií; obě boční konstrukce přesně nedoložené.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/vezovy-dum-v-anenske-ulici-v-mistku-ma-za-sebou-uspesnou-rekonstrukci/",
+        "https://www.frydekmistek.cz/wp-content/uploads/2023/06/obr-3-anen-1024x768.jpg"
+      ]
+    },
+    {
+      "modelId": "AN-20334273",
+      "model": "modely/AN-220.glb",
+      "adresy": [
+        "Anenská 220, Místek, 73801 Frýdek-Místek",
+        "Anenská 221, Místek, 73801 Frýdek-Místek",
+        "Anenská 222, Místek, 73801 Frýdek-Místek",
+        "Anenská 223, Místek, 73801 Frýdek-Místek",
+        "Anenská 224, Místek, 73801 Frýdek-Místek",
+        "Anenská 225, Místek, 73801 Frýdek-Místek",
+        "Anenská 226, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.338978519677866,
+        49.67806746225586
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 288.012,
+      "hlavniStrechaNadPivotem_m": 26.298,
+      "nejvyssiBodNadPivotem_m": 27.728,
+      "ruianCasti": [
+        {
+          "ruianId": 20334273,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 3,
+          "adresy": [
+            {
+              "id": 20570635,
+              "cp": 220,
+              "adresa": "Anenská 220, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.339742933065832,
+                49.67811452559631
+              ],
+              "lokalneEN_m": [
+                55.170233571255984,
+                5.234799633784865
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.012,
+          "rozptylTerenuBpvP10P90_m": [
+            287.933,
+            288.156
+          ]
+        },
+        {
+          "ruianId": 20334281,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 3,
+          "adresy": [
+            {
+              "id": 20570643,
+              "cp": 221,
+              "adresa": "Anenská 221, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.3394900092471,
+                49.67811437403721
+              ],
+              "lokalneEN_m": [
+                36.915888100284924,
+                5.217787835462745
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.133,
+          "rozptylTerenuBpvP10P90_m": [
+            288.0,
+            288.998
+          ]
+        },
+        {
+          "ruianId": 20334290,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 3,
+          "adresy": [
+            {
+              "id": 20570651,
+              "cp": 222,
+              "adresa": "Anenská 222, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33923350766202,
+                49.67811393424824
+              ],
+              "lokalneEN_m": [
+                18.403323432137682,
+                5.1687788445128895
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.576,
+          "rozptylTerenuBpvP10P90_m": [
+            287.977,
+            289.09
+          ]
+        },
+        {
+          "ruianId": 20334303,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 3,
+          "adresy": [
+            {
+              "id": 20570660,
+              "cp": 223,
+              "adresa": "Anenská 223, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338980598428694,
+                49.67811260934185
+              ],
+              "lokalneEN_m": [
+                0.15003030435329595,
+                5.021387754559404
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.565,
+          "rozptylTerenuBpvP10P90_m": [
+            287.973,
+            289.087
+          ]
+        },
+        {
+          "ruianId": 20334311,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 3,
+          "adresy": [
+            {
+              "id": 20570678,
+              "cp": 224,
+              "adresa": "Anenská 224, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33874163304889,
+                49.678112053478834
+              ],
+              "lokalneEN_m": [
+                -17.09688961327633,
+                4.959590026136235
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.563,
+          "rozptylTerenuBpvP10P90_m": [
+            288.033,
+            289.065
+          ]
+        },
+        {
+          "ruianId": 20334320,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 3,
+          "adresy": [
+            {
+              "id": 20570686,
+              "cp": 225,
+              "adresa": "Anenská 225, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.33848675196307,
+                49.67805999693445
+              ],
+              "lokalneEN_m": [
+                -35.49253643765012,
+                -0.8301982206633919
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.784,
+          "rozptylTerenuBpvP10P90_m": [
+            288.036,
+            289.152
+          ]
+        },
+        {
+          "ruianId": 20334338,
+          "registrovanaPodlazi": 9,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 3,
+          "adresy": [
+            {
+              "id": 20570694,
+              "cp": 226,
+              "adresa": "Anenská 226, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.338274073798893,
+                49.67793952512212
+              ],
+              "lokalneEN_m": [
+                -50.84236325955276,
+                -14.229294634277196
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.977,
+          "rozptylTerenuBpvP10P90_m": [
+            288.033,
+            289.144
+          ]
+        }
+      ],
+      "triangles": 11552,
+      "sha256": "5856e0de431e36c7bc5d4865da8b39bbcb2974db996d2da9d8d08a681cf51af4",
+      "vernostFasady": "Půdorysy, směr, adresní body a výškový profil ČÚZK. Polohy vstupů odvozené od adresních bodů, nikoli od přesného zaměření jednotlivých dveří. Balkonový rastr, drobné nástavby, barevnost a materiály orientační. Jižní skupina je vidět na městském leteckém snímku. Barevnost koncové stěny vychází z tohoto pohledu; nelze z něj ověřit každý vchod.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/wp-content/uploads/2025/03/fm-3-2025-web.pdf#page=27",
+        "https://www.frydekmistek.cz/wp-content/uploads/2023/06/obr-3-anen-1024x768.jpg"
+      ]
+    },
+    {
+      "modelId": "AN-20338970",
+      "model": "modely/AN-690.glb",
+      "adresy": [
+        "Anenská 690, Místek, 73801 Frýdek-Místek"
+      ],
+      "pivotWgs84": [
+        18.3402155279579,
+        49.67783577257988
+      ],
+      "yaw_deg": 0,
+      "nasobekMeritka": 1,
+      "anchorBpv_m": 288.658,
+      "hlavniStrechaNadPivotem_m": 46.482,
+      "nejvyssiBodNadPivotem_m": 50.162,
+      "ruianCasti": [
+        {
+          "ruianId": 20338970,
+          "registrovanaPodlazi": 16,
+          "ruianKonstrukceKod": 4,
+          "ruianVyuzitiKod": 6,
+          "adresy": [
+            {
+              "id": 20575335,
+              "cp": 690,
+              "adresa": "Anenská 690, Místek, 73801 Frýdek-Místek",
+              "wgs84": [
+                18.340211611266486,
+                49.677850915133746
+              ],
+              "lokalneEN_m": [
+                -0.282682055945444,
+                1.6841979920134778
+              ]
+            }
+          ],
+          "terenBpvMedian_m": 288.658,
+          "rozptylTerenuBpvP10P90_m": [
+            288.602,
+            288.69
+          ]
+        }
+      ],
+      "triangles": 3496,
+      "sha256": "57b7360847553be154b432a4e04c4206c8937e00295ba9a82f61ef5d03ba617b",
+      "vernostFasady": "Půdorys a výškový profil ČÚZK, barevnost je vidět u sesterské věže na městském snímku. Vstupy a zadní detaily orientační.",
+      "zdrojeVzhledu": [
+        "https://www.frydekmistek.cz/vezovy-dum-v-anenske-ulici-v-mistku-ma-za-sebou-uspesnou-rekonstrukci/",
+        "https://www.frydekmistek.cz/wp-content/uploads/2023/06/obr-3-anen-1024x768.jpg"
+      ]
+    }
+  ]
+}

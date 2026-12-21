@@ -1,0 +1,198 @@
+TAP version 13
+# PASS: mocked real HTML controller, pilot=0, automatic ratio, restore, toggle, diagnostics
+# Subtest: tests/render-pilot-integration.test.cjs
+ok 1 - tests/render-pilot-integration.test.cjs
+  ---
+  duration_ms: 169.06674
+  type: 'test'
+  ...
+# PASS: original ceilings, 30 FPS trigger, recovery, floor, manual and pause resets
+# Subtest: tests/render-pilot.test.cjs
+ok 2 - tests/render-pilot.test.cjs
+  ---
+  duration_ms: 124.12202
+  type: 'test'
+  ...
+# Square block fallback BU.29274911 Error: intentional decode failure
+#     at /tmp/game/tests/square-block.test.cjs:24:90
+#     at /tmp/game/fm-data/square-block-runtime.js:96:25
+#     at tex (/tmp/game/fm-data/square-block-runtime.js:98:9)
+#     at Array.map (<anonymous>)
+#     at /tmp/game/fm-data/square-block-runtime.js:116:49
+#     at Array.map (<anonymous>)
+#     at Object.prepare (/tmp/game/fm-data/square-block-runtime.js:107:30)
+#     at /tmp/game/tests/square-block.test.cjs:24:18
+# PASS: geometry, groups, uint16, exact old collision index, disabled and per-house image failure fallback, culling registration
+# {"triangles":35338,"vertices":57143,"drawGroups":8,"packedGeometryBytes":2726320,"textureCount":6}
+# Subtest: tests/square-block.test.cjs
+ok 3 - tests/square-block.test.cjs
+  ---
+  duration_ms: 1500.979554
+  type: 'test'
+  ...
+# Square LOD fallback BU.29274913 DOMException [InvalidCharacterError]: The string to be decoded is not correctly encoded.
+#     at atob (node:buffer:1304:13)
+#     at decode (/tmp/game/fm-data/square-block-runtime.js:4:53)
+#     at lodGeometry (/tmp/game/fm-data/square-block-runtime.js:15:48)
+#     at /tmp/game/fm-data/square-block-runtime.js:123:21
+#     at async Promise.all (index 0)
+#     at async Object.prepare (/tmp/game/fm-data/square-block-runtime.js:107:5)
+#     at async /tmp/game/tests/square-block02.test.cjs:44:15
+# PASS: new geometry, full detail fallback, LOD switch/hysteresis, malformed LOD fallback, unchanged collision index, bounds/groups
+# {"near":79986,"far":49304,"nearVertices":136827,"farVertices":92067,"nearBytes":6500304,"farBytes":295824,"groups":12,"farGroups":12,"images":8}
+# Subtest: tests/square-block02.test.cjs
+ok 4 - tests/square-block02.test.cjs
+  ---
+  duration_ms: 4172.176545
+  type: 'test'
+  ...
+# Square LOD fallback BU.29274913 DOMException [InvalidCharacterError]: The string to be decoded is not correctly encoded.
+#     at atob (node:buffer:1304:13)
+#     at decode (/tmp/game/fm-data/square-block-runtime.js:4:53)
+#     at lodGeometry (/tmp/game/fm-data/square-block-runtime.js:15:48)
+#     at /tmp/game/fm-data/square-block-runtime.js:123:21
+#     at async Promise.all (index 0)
+#     at async Object.prepare (/tmp/game/fm-data/square-block-runtime.js:107:5)
+#     at async /tmp/game/tests/square-block03.test.cjs:44:15
+# PASS: new geometry, full detail fallback, LOD switch/hysteresis, malformed LOD fallback, unchanged collision index, bounds/groups
+# {"near":118140,"far":72268,"nearVertices":195181,"farVertices":134037,"nearBytes":9296804,"farBytes":433608,"groups":16,"farGroups":16,"images":10}
+# Subtest: tests/square-block03.test.cjs
+ok 5 - tests/square-block03.test.cjs
+  ---
+  duration_ms: 4876.251582
+  type: 'test'
+  ...
+# Square LOD fallback BU.29274913 DOMException [InvalidCharacterError]: The string to be decoded is not correctly encoded.
+#     at atob (node:buffer:1304:13)
+#     at decode (/tmp/game/fm-data/square-block-runtime.js:4:53)
+#     at lodGeometry (/tmp/game/fm-data/square-block-runtime.js:15:48)
+#     at /tmp/game/fm-data/square-block-runtime.js:123:21
+#     at async Promise.all (index 0)
+#     at async Object.prepare (/tmp/game/fm-data/square-block-runtime.js:107:5)
+#     at async /tmp/game/tests/square-block04.test.cjs:44:15
+# PASS: new geometry, full detail fallback, LOD switch/hysteresis, malformed LOD fallback, unchanged collision index, bounds/groups
+# {"near":156782,"far":91974,"nearVertices":254919,"farVertices":171421,"nearBytes":12157128,"farBytes":551844,"groups":20,"farGroups":20,"images":12}
+# Subtest: tests/square-block04.test.cjs
+ok 6 - tests/square-block04.test.cjs
+  ---
+  duration_ms: 6853.529785
+  type: 'test'
+  ...
+# Square LOD fallback BU.29274913 DOMException [InvalidCharacterError]: The string to be decoded is not correctly encoded.
+#     at atob (node:buffer:1304:13)
+#     at decode (/tmp/game/fm-data/square-block-runtime.js:4:53)
+#     at lodGeometry (/tmp/game/fm-data/square-block-runtime.js:15:48)
+#     at /tmp/game/fm-data/square-block-runtime.js:123:21
+#     at async Promise.all (index 0)
+#     at async Object.prepare (/tmp/game/fm-data/square-block-runtime.js:107:5)
+#     at async /tmp/game/tests/square-block05.test.cjs:44:15
+# PASS: new geometry, full detail fallback, LOD switch/hysteresis, malformed LOD fallback, unchanged collision index, bounds/groups
+# {"near":187999,"far":115245,"nearVertices":310736,"farVertices":215209,"nearBytes":14800378,"farBytes":691470,"groups":24,"farGroups":24,"images":14}
+# Subtest: tests/square-block05.test.cjs
+ok 7 - tests/square-block05.test.cjs
+  ---
+  duration_ms: 8700.461354
+  type: 'test'
+  ...
+# Square LOD fallback BU.29274913 DOMException [InvalidCharacterError]: The string to be decoded is not correctly encoded.
+#     at atob (node:buffer:1304:13)
+#     at decode (/tmp/game/fm-data/square-block-runtime.js:4:53)
+#     at lodGeometry (/tmp/game/fm-data/square-block-runtime.js:15:48)
+#     at /tmp/game/fm-data/square-block-runtime.js:123:21
+#     at async Promise.all (index 0)
+#     at async Object.prepare (/tmp/game/fm-data/square-block-runtime.js:107:5)
+#     at async /tmp/game/tests/square-block06.test.cjs:44:15
+# PASS: new geometry, full detail fallback, LOD switch/hysteresis, malformed LOD fallback, unchanged collision index, bounds/groups
+# {"near":234104,"far":144708,"nearVertices":388406,"farVertices":267859,"nearBytes":18494488,"farBytes":868248,"groups":29,"farGroups":29,"images":17}
+# Subtest: tests/square-block06.test.cjs
+ok 8 - tests/square-block06.test.cjs
+  ---
+  duration_ms: 9811.629555
+  type: 'test'
+  ...
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@napi-rs/canvas'
+# Require stack:
+# - /tmp/game/tests/square-gfx.test.cjs
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/game/tests/square-gfx.test.cjs:1:114)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/game/tests/square-gfx.test.cjs' ]
+# }
+# Node.js v22.16.0
+# Subtest: tests/square-gfx.test.cjs
+not ok 9 - tests/square-gfx.test.cjs
+  ---
+  duration_ms: 48.44616
+  type: 'test'
+  location: '/tmp/game/tests/square-gfx.test.cjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@napi-rs/canvas'
+# Require stack:
+# - /tmp/game/tests/square-gfx2.test.cjs
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/game/tests/square-gfx2.test.cjs:1:114)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/game/tests/square-gfx2.test.cjs' ]
+# }
+# Node.js v22.16.0
+# Subtest: tests/square-gfx2.test.cjs
+not ok 10 - tests/square-gfx2.test.cjs
+  ---
+  duration_ms: 33.008393
+  type: 'test'
+  location: '/tmp/game/tests/square-gfx2.test.cjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# PASS actual HTML script assignment/order and fallback selections 1–6; unique 12 IDs
+# Subtest: tests/square-script-load.test.cjs
+ok 11 - tests/square-script-load.test.cjs
+  ---
+  duration_ms: 262.029458
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 9
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14893.802874
+
+
+## 21.12.2026 — QA2-LOD (rozpracovaný technický checkpoint)
+- Inkrementální LOD: registr schválených ID, hash zdrojového payloadu, hash algoritmu a hash výsledného LOD. Výchozí režim pouze kontroluje; zápis explicitně --write, jednotlivé soubory atomicky. První běh 12 přepočtů, výstup byte-identický (SHA256 36bfb34649767126881572008cb1b3c05b551d5393ef3b53a22bb83fe9826bc8); druhý běh 12 cache hitů, 0 přepočtů.
+- Packer --repack 12/12 PASS, 9/11 Node testů PASS, 2 nelze spustit kvůli chybějícímu @napi-rs/canvas; statická kontrola mostů PASS. FPS a švy 1258/1259/1260 neověřeny. Žádné nové modely ani vizuální změny, render není nový.
+- Další krok: bezpečná zapisovací větev importéru pro explicitně schválená nová ID, kontrola švů, následně 1262/1263.

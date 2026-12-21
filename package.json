@@ -1,0 +1,6 @@
+{
+  "name": "mackej-fm-dev",
+  "private": true,
+  "scripts": {"test": "node --test tests/*.test.cjs", "test:bridges": "node tools/overit_mosty.mjs"},
+  "devDependencies": {"@napi-rs/canvas": "0.1.100"}
+}

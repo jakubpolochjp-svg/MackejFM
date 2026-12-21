@@ -1,0 +1,567 @@
+{
+  "schema": 1,
+  "sourceManifest": "manifest-20-12.json",
+  "sourceModelCount": 70,
+  "models": {
+    "BP-20194391": {
+      "id": "BU.29274911",
+      "block": 1,
+      "sourceSHA256": "b9e17f63b0effb3d881cc54e66739ceaf4680bf12f99909fc23923e7d8e2d9f8",
+      "packedSHA256": "4af125098c5e8257b59594ac3f67ec224ced6d78a95744a29046a47b3abaa41d",
+      "areaM2": 218.66769999932148,
+      "name": "Zámecké nám. 1248, Frýdek-Místek"
+    },
+    "BP-20194404": {
+      "id": "BU.31947050",
+      "block": 1,
+      "sourceSHA256": "0002e118e946b746b5ecb7ed76ac214ed29853183b07abecc2a1e80b8e29f10e",
+      "packedSHA256": "7f3782a751293a768bea2a4d13cc5b91a5e39192d00858cb8966e912a86bae71",
+      "areaM2": 230.9879000009969,
+      "name": "Zámecké nám. 1249, Frýdek-Místek"
+    },
+    "BP-20194412": {
+      "id": "BU.29274913",
+      "block": 2,
+      "sourceSHA256": "99423241bb16518e7e91080739eeded974f897b3a6928ced6b21be11bd428f9b",
+      "packedSHA256": "9b7520e55bd732c7721c0e09a12efaf94e739bf3dd3eb2737e28520da50f3b97",
+      "areaM2": 253.4567499998957,
+      "name": "Zámecké nám. 1250, Frýdek-Místek"
+    },
+    "BP-20194421": {
+      "id": "BU.29274914",
+      "block": 2,
+      "sourceSHA256": "d17fba8a7adcec754eaa5e276892de4e4a35e0eca19d288e0a303972bae0ce5a",
+      "packedSHA256": "c5ae44a229762d40023089d1ecd7b69dd784c8ba11801d3809c52942a9d1ed72",
+      "areaM2": 221.90875000297092,
+      "name": "Zámecké nám. 1251, Frýdek-Místek"
+    },
+    "BP-20194447": {
+      "id": "BU.29274915",
+      "block": 3,
+      "sourceSHA256": "4fe27948a9f96694ef9ac85cfcf6b9e78abb0301acff000377cbf0c445a52f78",
+      "packedSHA256": "25d2356a1755f2076ebff95677dc38d63f1445f3bd07d2135bb1d81bc95ab163",
+      "areaM2": 237.03079999920737,
+      "name": "Zámecké nám. 1253, Frýdek-Místek"
+    },
+    "BP-20194455": {
+      "id": "BU.29274916",
+      "block": 3,
+      "sourceSHA256": "5cba50d7fbc80694fb1055b8beb8ef6b91f6f801544a57f92c815305e1cf0acd",
+      "packedSHA256": "3ea104d4463d92306cb068a288be1a18e5479fd8bb631947f5785acea0f967c0",
+      "areaM2": 253.58770000078948,
+      "name": "Zámecké nám. 1254, Frýdek-Místek"
+    },
+    "BP-20194463": {
+      "id": "BU.29274917",
+      "block": 4,
+      "sourceSHA256": "511c977305858de0ebd2d279d315ad02022f70252c4e0ff684da8900418353b3",
+      "packedSHA256": "394afcb8d5762e69f59ef93a12a70f03773bd02dfea89b3148b9159fed434cca",
+      "areaM2": 215.17305000056513,
+      "name": "Zámecké nám. 1255, Frýdek-Místek"
+    },
+    "BP-20194471": {
+      "id": "BU.29274918",
+      "block": 4,
+      "sourceSHA256": "046081de3ce4c3301191799cbae4a4828144a567a7ca28b15e6309d2aea723e5",
+      "packedSHA256": "2f3e006b434dacc808af640b447ca6550afb9fb719849ca3135c330ef95ddffc",
+      "areaM2": 188.8998000001302,
+      "name": "Zámecké nám. 1256, Frýdek-Místek"
+    },
+    "BP-20194480": {
+      "id": "BU.29274919",
+      "block": 5,
+      "sourceSHA256": "f0bdcf252e1302d1f970e59f41628e5a255f27b88aacd1d4730d78741a5c6f4b",
+      "packedSHA256": "71c4df116c3c4701ca58cde39855294fea7450a63a3596cc92e2d360b2194cde",
+      "areaM2": 226.0895000002347,
+      "name": "Zámecké nám. 1257, Frýdek-Místek"
+    },
+    "BP-20194498": {
+      "id": "BU.31947051",
+      "block": 5,
+      "sourceSHA256": "cd688b6ab2f25685ff3837e9306244c7405af734e7ca8f782316441ab3270ada",
+      "packedSHA256": "dd61b165d5005aa8c6e832b43d6a9dde5798b28d3b72045f56927d8b60e95fec",
+      "areaM2": 264.74894999846583,
+      "name": "Zámecké nám. 1258, Frýdek-Místek"
+    },
+    "BP-20194501": {
+      "id": "BU.31947297",
+      "block": 6,
+      "sourceSHA256": "2d811b45d5280025e7c98390de0167ca5166a010417fd531c398758f4c532700",
+      "packedSHA256": "c3581605ebd7625ed6d7297cf6dbb0070b66d828b431927abe63f3157f500fb1",
+      "areaM2": 277.5366999991238,
+      "name": "Zámecké nám. 1259, Frýdek-Místek"
+    },
+    "BP-20194510": {
+      "id": "BU.29274922",
+      "block": 6,
+      "sourceSHA256": "f5a745f093ba8f18795f735bc07b29592598eb5b8fa37a910ccaf78d5169501b",
+      "packedSHA256": "351672d1cee1bd0d5e610da968a85472060bf23669fb257caf8fe1fab7918a05",
+      "areaM2": 287.1677999981912,
+      "name": "Zámecké nám. 1260, Frýdek-Místek"
+    },
+    "BP-20194536": {
+      "id": "BU.29274923",
+      "block": 7,
+      "sourceSHA256": "7ffe1236438911f6b73d139d5520481128b356ee0a6fe8835d1ef893901fe617",
+      "packedSHA256": "bd2e16b26deba5e036c9f09041146217ad2298e1b675915c58c9fa793b829cea",
+      "areaM2": 265.4749500010839,
+      "name": "Zámecké nám. 1262, Frýdek-Místek"
+    },
+    "BP-20194544": {
+      "id": "BU.29274924",
+      "block": 7,
+      "sourceSHA256": "6f7297914a454d5b03a9518d17c535bf268c7adcefe09bbfd480962790752e8e",
+      "packedSHA256": "3a788e2237f5d9606108e31092b43e86e3bf16c3be1603c18d5a3a02c4307a26",
+      "areaM2": 334.35000000009313,
+      "name": "Zámecké nám. 1263, Frýdek-Místek"
+    },
+    "BP-20185651": {
+      "id": "BU.29274268",
+      "block": 7,
+      "sourceSHA256": "244c6449d46db51d8e0b0a912d53bc4c65b904747d225ebd1c36ba53ac77570b",
+      "packedSHA256": "989abc9aa8cbb1d4336d332778f05bfced22a1c0748233b03fed5633586c9fa6",
+      "areaM2": 232.31079999933718,
+      "name": "Zámecké nám. 42, Frýdek-Místek"
+    },
+    "BP-20185669": {
+      "id": "BU.29274269",
+      "block": 7,
+      "sourceSHA256": "67ba08982a81cd37597d6fae088cd6d713a4650b91f3f4bd45a00a9aa280ab9d",
+      "packedSHA256": "932b060271e519540c1912ef98941a7888bedfc4ba97abe11ee4841adededfb0",
+      "areaM2": 241.60604999899806,
+      "name": "Zámecké nám. 43 – Penzion Pod Kašnou, Frýdek-Místek"
+    },
+    "BP-20185677": {
+      "id": "BU.31857265",
+      "block": 7,
+      "sourceSHA256": "f6da7e537270449d181dff472dd4099ee77d023953ca8f2b7bafbcf6e5bba516",
+      "packedSHA256": "249adbdb92c90ed61278532c72246b18076effd7b8e05dbc036ed57c18034028",
+      "areaM2": 224.03335000152583,
+      "name": "Zámecké nám. 44 – Petroš interier, Frýdek-Místek"
+    },
+    "BP-20185685": {
+      "id": "BU.29274271",
+      "block": 7,
+      "sourceSHA256": "4bc4975300dc78dd8c89c842c495448da575e8b1ec3d788726b6cc6c44cd49db",
+      "packedSHA256": "ca5ec3535058a9ce7b754b2b3606a3dfa6c6bc86fc9294ea0994dd5cbd61b31b",
+      "areaM2": 240.6155000004219,
+      "name": "Zámecké nám. 45 – SkyGarage.cz, Frýdek-Místek"
+    },
+    "BP-20185693": {
+      "id": "BU.29274272",
+      "block": 7,
+      "sourceSHA256": "5c80e95201662d67377fdc571bbace60e311e5092691308e665487c7392a55b1",
+      "packedSHA256": "e5a23abd4397d36be84eded57d7196420562ca4fa4bc42815dc9b1d46e5c0e05",
+      "areaM2": 253.17315000016242,
+      "name": "Zámecké nám. 46, Frýdek-Místek"
+    },
+    "BP-20185715": {
+      "id": "BU.29274274",
+      "block": 7,
+      "sourceSHA256": "c09400357aa3768173bc88e18cafe0602c47f6ba29e91b07358b9dfc10a7db8c",
+      "packedSHA256": "b39452139edf548ae463b207c0897cee0506942be2803e8c1163dcc616d276e8",
+      "areaM2": 242.61810000054538,
+      "name": "Zámecké nám. 48 – Zámecká optika, Frýdek-Místek"
+    },
+    "BP-20185723": {
+      "id": "BU.31869301",
+      "block": 7,
+      "sourceSHA256": "af5818680055c6133b442bc3ed19d550f23c1c1aa5b3f313072eef168cc6f183",
+      "packedSHA256": "ac6ab4ebc8db9f6b00059cd07e2eac75094755b402adb8d6d25ea94de64ce613",
+      "areaM2": 185.57294999976875,
+      "name": "Zámecké nám. 49, Frýdek-Místek"
+    },
+    "BP-20185740": {
+      "id": "BU.31922325",
+      "block": 7,
+      "sourceSHA256": "462ee2de8e8e014227cd52d4d2deec22fca370f5f393218d7b7523aad0772d79",
+      "packedSHA256": "02222ca691a823a38775883769c434f0afa03fac97d3b55f5defe0abd306a2e0",
+      "areaM2": 278.385600002056,
+      "name": "Zámecké nám. 51, Frýdek-Místek"
+    },
+    "BP-20185618": {
+      "id": "BU.31920546",
+      "block": 7,
+      "sourceSHA256": "b9330211894780a1777afb432d321198ffb581f25b20e9980d855ad49a23e587",
+      "packedSHA256": "85fa33a063420b303e6a2c1c82ae5ad8ef28dc7f302872973d7da37249112d00",
+      "areaM2": 239.26575000025332,
+      "name": "Zámecké nám. 38, Frýdek-Místek"
+    },
+    "BP-20185642": {
+      "id": "BU.29274267",
+      "block": 7,
+      "sourceSHA256": "37efdb4845d586e888b7094205d31cdee3fc46e4be2e7e55e82215032754229c",
+      "packedSHA256": "93eacf48a1315f60bf054a2b5623d58bccf725a453836b4c2511230e020ae180",
+      "areaM2": 277.8188000032678,
+      "name": "Zámecké nám. 41, Frýdek-Místek"
+    },
+    "BP-20194552": {
+      "id": "BU.29274925",
+      "block": 8,
+      "sourceSHA256": "d1a0df485cac2709fd3206ca5d0b72a040b44646c999bfb7c63b79a383f960c1",
+      "packedSHA256": "0af5e8e26c1b3ae7ff5c0908d07f2bf20eda77d2c047ec53116472f2894537ce",
+      "areaM2": 2927.3718500082687,
+      "name": "Zámecké nám. 1264 – Frýdecký zámek, Frýdek-Místek"
+    },
+    "BP-20209096": {
+      "id": "BU.29276216",
+      "block": 11,
+      "sourceSHA256": "62150ca927396e89aae631925ac37eca12bd7649d9b81d6d575dc4f10403a615",
+      "packedSHA256": "1464e4b539ec6be5c314a86c8aae70086f16e74b7b8c228f2542b1975ca9a833",
+      "areaM2": 347.7145500002662,
+      "name": "Hasičská 3030, Frýdek-Místek"
+    },
+    "BP-20209100": {
+      "id": "BU.29276217",
+      "block": 11,
+      "sourceSHA256": "3d2ccf712694376954ca77d43f5bb379b8244331eb69e19298751055a0c33ec9",
+      "packedSHA256": "3a5fc61678d43c38f515ab92d2b61e9c2158b81d5840879864bcfbc1c62ffeed",
+      "areaM2": 347.7118499969074,
+      "name": "Hasičská 3031, Frýdek-Místek"
+    },
+    "BP-20209118": {
+      "id": "BU.29276218",
+      "block": 11,
+      "sourceSHA256": "9d3b2eb58a98997e6a2fae8550fa0d7dd9996203ed49a7b89fb3832703fcc3f2",
+      "packedSHA256": "b673247b1b0533e9e343137c69e832ae983939dde41726a047c80e0bc975b55a",
+      "areaM2": 349.4447500021197,
+      "name": "Hasičská 3032, Frýdek-Místek"
+    },
+    "BP-20209126": {
+      "id": "BU.29276219",
+      "block": 11,
+      "sourceSHA256": "3f8d771d4172839f6dde53064302c502063a3491b2cdba307c3dea5853bfe3e3",
+      "packedSHA256": "51a9827cbd73623b1f707cf695ce099746761baed1fa733284395dae1b03b3c2",
+      "areaM2": 348.111649999395,
+      "name": "Hasičská 3033, Frýdek-Místek"
+    },
+    "BP-20209134": {
+      "id": "BU.29276220",
+      "block": 11,
+      "sourceSHA256": "224b8059d99a3da2db161d3db4ba6f1a307042a595c74c27a57006264332af5e",
+      "packedSHA256": "201e061c9171f79cf93d98a0131fe77b3b179f5262796b49a93218206665be08",
+      "areaM2": 380.2562999992806,
+      "name": "Hasičská 3034, Frýdek-Místek"
+    },
+    "BP-20209142": {
+      "id": "BU.29276221",
+      "block": 11,
+      "sourceSHA256": "7a904f0ef2658e52c2e25e87c1be75f1eab2b479590a23f25341c0e211046827",
+      "packedSHA256": "06746d8023afcb554732a07f3edde43df0823045c04ce8359c6acc92d8249cbe",
+      "areaM2": 354.6418000012636,
+      "name": "Hasičská 3035, Frýdek-Místek"
+    },
+    "BP-20209169": {
+      "id": "BU.29276223",
+      "block": 11,
+      "sourceSHA256": "416d4489d2c102211709339c2b33d13735e3df2ae0774365d529c239187addb9",
+      "packedSHA256": "2251efd09fc17c557cecf90342f5612998f754712322f5e8baefc67b57dc2d55",
+      "areaM2": 364.26414999872213,
+      "name": "Hasičská 3037, Frýdek-Místek"
+    },
+    "BP-20209177": {
+      "id": "BU.29276224",
+      "block": 11,
+      "sourceSHA256": "cb4d0cf1431f7e77b023236c60699a5e7bcdfcf91b74b6be0e907c89f0430523",
+      "packedSHA256": "3b8b56a1413271bf9399ae1656c15c051c844e912dd614301c35f503ee877f6f",
+      "areaM2": 347.2470499993069,
+      "name": "Hasičská 3038, Frýdek-Místek"
+    },
+    "BP-20209185": {
+      "id": "BU.29276225",
+      "block": 11,
+      "sourceSHA256": "2a75e4f2fa7d5c3932a147129277e07b2731a8f12ab6ddb13f8225d72d433449",
+      "packedSHA256": "0e505f9851b4e57baf6b0852f562b7b0e3e935a2096ec8184f8d68b709c927ad",
+      "areaM2": 376.9941999989096,
+      "name": "Hasičská 3039, Frýdek-Místek"
+    },
+    "BP-20209193": {
+      "id": "BU.29276226",
+      "block": 11,
+      "sourceSHA256": "f9cbb9eb46a9c37f476be765f5c46a95414ff4905a6d862f127dec67246bd324",
+      "packedSHA256": "ef300c3cf764703de0efdf27401b5f5588e19c5396338b02784a694fa2e0e299",
+      "areaM2": 345.1857000008313,
+      "name": "Hasičská 3040, Frýdek-Místek"
+    },
+    "BP-20209207": {
+      "id": "BU.29276227",
+      "block": 11,
+      "sourceSHA256": "eb20ca0923ffe0c5ed1bba7c6b434641390a171ca0d4dbd1b9193084ffaffc76",
+      "packedSHA256": "75e1d20e3036fdf2cc65ea22a15d84e585d19c98aa807e59f64ad20b89e87fdb",
+      "areaM2": 345.93514999820036,
+      "name": "Hasičská 3041, Frýdek-Místek"
+    },
+    "BP-20209215": {
+      "id": "BU.29276228",
+      "block": 11,
+      "sourceSHA256": "a87ec4742d42dc529467be637994732f8eea244b78a9ed8a0adeeeb3ccc8e724",
+      "packedSHA256": "a22e78656d5c337ada275d718aecf3a08ee6ee23da7ad36975092451056ffc78",
+      "areaM2": 344.8876499966136,
+      "name": "Hasičská 3042, Frýdek-Místek"
+    },
+    "BP-20209223": {
+      "id": "BU.29276229",
+      "block": 11,
+      "sourceSHA256": "dece8901ad786d8efa486c09800cb7f887c459704287ea2d3cb8f9d4a02068e6",
+      "packedSHA256": "e3b9e0b6682ed5a83677bb73fa5a9772f6b23cf770ef858259b29a5694075609",
+      "areaM2": 345.24364999867976,
+      "name": "Hasičská 3043, Frýdek-Místek"
+    },
+    "BP-20194382": {
+      "id": "BU.29274910",
+      "block": 10,
+      "sourceSHA256": "c2addb39fe6325cb307ae88dab85d318e9e8aee6d510cccd1940dfcbfa3654a5",
+      "packedSHA256": "c87c989bc571126d7f5af8707b350399851325e32f368067353eb28b89ecc50b",
+      "areaM2": 273.58074999997916,
+      "name": "Radniční / Příčná 1247, Frýdek-Místek"
+    },
+    "BP-99167212": {
+      "id": "BU.31364802",
+      "block": 11,
+      "sourceSHA256": "2d8b2849724137fee7239413a651021e46c7b091bab23927f3434d411eb44296",
+      "packedSHA256": "7b166ee79b1c2a42d30ce5b7de1ced767cabfd4b98f099ea473b230f23d4998e",
+      "areaM2": 57.42255000048317,
+      "name": "Hasičská u Příčné, bez č.p./če., Frýdek-Místek"
+    },
+    "BP-20194366": {
+      "id": "BU.29274909",
+      "block": 10,
+      "sourceSHA256": "13cea3d8250c251041136a44f55c8edc173159b1f07886d3ce5c29bedb514bf7",
+      "packedSHA256": "c2fd46c9d84d31178e03b9843efc44719025e529d1fba88121c070581047f11c",
+      "areaM2": 230.90599999949336,
+      "name": "Radniční 1245, Frýdek-Místek"
+    },
+    "BP-20194358": {
+      "id": "BU.31925366",
+      "block": 10,
+      "sourceSHA256": "0061e9799c32a53b243e6194345c18248bae38d93a4632b55f520cf8e7c6ef4c",
+      "packedSHA256": "32a40d004f38c4eceef08d20d190eb74851bf12a03f9634f5cd583fd1d363b98",
+      "areaM2": 227.92000000108965,
+      "name": "Radniční 1244, Frýdek-Místek"
+    },
+    "BP-20194340": {
+      "id": "BU.29274907",
+      "block": 10,
+      "sourceSHA256": "df150dfb4e08deff2e381aa9adabdc3a39bb258b2b4ebdd8e98cdceffd40ced9",
+      "packedSHA256": "332848ec7ed41885fd7e515d55c363d0c2b29c6ecbe8e05c898ab17617d8ff46",
+      "areaM2": 227.86719999986235,
+      "name": "Radniční 1243, Frýdek-Místek"
+    },
+    "BP-20194331": {
+      "id": "BU.29274906",
+      "block": 10,
+      "sourceSHA256": "88189ed31ad0ea7ec93a1bdb1c0fc21b98f6da240718592e2f57b036b08c98f9",
+      "packedSHA256": "66a426e67d0ebe59f21ae128a75d337673ac8a5aaf328d596c620952e279a7bd",
+      "areaM2": 239.3294500010088,
+      "name": "Radniční 1242, Frýdek-Místek"
+    },
+    "BP-20194323": {
+      "id": "BU.29274905",
+      "block": 10,
+      "sourceSHA256": "1129203a085411fe18e8a2b520eb87b64fa0b130e8a5ce179d33beb2db466186",
+      "packedSHA256": "b23408c80bb932fa627c4a5a262ae2745aa486f742563ba5ea6aace1e9735a00",
+      "areaM2": 170.28560000061407,
+      "name": "Radniční 1241, Frýdek-Místek"
+    },
+    "BP-20194315": {
+      "id": "BU.29274904",
+      "block": 10,
+      "sourceSHA256": "89789c7acc3ebad81334f80073992509b4b22888d94d879fc0971ea5ed43fc5a",
+      "packedSHA256": "032027a6b830d2dd3e3d46957f9f3cf408cf7d6d29a7698fe426cea1169aa048",
+      "areaM2": 179.72189999907278,
+      "name": "Radniční 1239, Frýdek-Místek"
+    },
+    "BP-20194307": {
+      "id": "BU.29274903",
+      "block": 10,
+      "sourceSHA256": "2db444452e3b69fa2f7bd0a06633963626ca46dc608a141d6e0338cfdd46803d",
+      "packedSHA256": "f2fccaf9188fb50f9230389166ed885b3fd164a5661abd01c9ee2a7467288b57",
+      "areaM2": 164.02539999969304,
+      "name": "Radniční 1238, Frýdek-Místek"
+    },
+    "BP-20194293": {
+      "id": "BU.29274902",
+      "block": 10,
+      "sourceSHA256": "4fe8dd91384f930b67eba04bfaa22008a05f0ee7e95eaa8049f032ccfa72317f",
+      "packedSHA256": "58b3fe4eaecddfa6e8e1ee21a8e7fb2f11b435b29a60955cce59ae22e5603ab2",
+      "areaM2": 168.03165000118315,
+      "name": "Radniční 1237, Frýdek-Místek"
+    },
+    "BP-20194277": {
+      "id": "BU.29274901",
+      "block": 10,
+      "sourceSHA256": "6c7ad962caa95a42508dbbd21d4ae6a509ee28dde9e8293ae82b0dbd728aaef8",
+      "packedSHA256": "08cac8239f801372c687e7546079e21f40886c03ac6cf51bcd42bd1623d1aaa8",
+      "areaM2": 206.30415000172798,
+      "name": "Radniční 1235, Frýdek-Místek"
+    },
+    "BP-20193459": {
+      "id": "BU.29274842",
+      "block": 10,
+      "sourceSHA256": "46d72896296662a3b1808703c83ad1c596099129dbe56ea1ef876e637dd4c482",
+      "packedSHA256": "43aa4a59956bec9fc95f46193919758c80bd9984156921b354abb199c02062ec",
+      "areaM2": 423.284800000838,
+      "name": "Radniční 1149, Frýdek-Místek"
+    },
+    "BP-20194269": {
+      "id": "BU.31925365",
+      "block": 10,
+      "sourceSHA256": "8728589ee601734982e2f94b7d7cc096bfb20c6a5f5e539603c012012b718f33",
+      "packedSHA256": "57c24758242914da2cf9c7941af0cc01d089ed1f998ec7a4535d243515e8af60",
+      "areaM2": 170.27179999975488,
+      "name": "Radniční 1234, Frýdek-Místek"
+    },
+    "BP-20185880": {
+      "id": "BU.29274289",
+      "block": 9,
+      "sourceSHA256": "ed0646a1581eed4def8757a4c3f63d67acf176297b5b7dc592e4659709b603fc",
+      "packedSHA256": "20189cfa8f02ea1c854c608301b2aec9d7fe8cf0efe055bcbb997e2475846522",
+      "areaM2": 503.32404999877326,
+      "name": "Hluboká 66 – Langův dům, Frýdek-Místek"
+    },
+    "BP-20194579": {
+      "id": "BU.29274927",
+      "block": 9,
+      "sourceSHA256": "244e8d05574768e4824a2bbcad42e6d607a4009a0b97cf8ac6451bc812a860f2",
+      "packedSHA256": "8cbdb87f7d8e210d5a6085a78347b6ee5e070ca8ae158f808b94c75771bacff6",
+      "areaM2": 289.991849999642,
+      "name": "Zámecká 1266 – Centrum pečovatelské služby, Frýdek-Místek"
+    },
+    "BP-20185863": {
+      "id": "BU.29274287",
+      "block": 9,
+      "sourceSHA256": "2f4000b24221ac25bcfdf307f62f78c5f420bd30c287f8c93535711a3d2c9ef8",
+      "packedSHA256": "1ac2d6da3f0ea2e962b8b50774ffccec9be490a6b46c4ac341bebd6a8d05955b",
+      "areaM2": 159.22940000228118,
+      "name": "Hluboká 64, Frýdek-Místek"
+    },
+    "BP-20185855": {
+      "id": "BU.29274286",
+      "block": 9,
+      "sourceSHA256": "aed1d8be64e435ca2f7ea6fc12693558adcfd049d7052c7c389e10aa784a4001",
+      "packedSHA256": "026da93773627e668044fe2986e2f680da72aad513af268670fbeb9f6cabc284",
+      "areaM2": 178.8167999992147,
+      "name": "Hluboká 63 – Dobrá čajovna, Frýdek-Místek"
+    },
+    "BP-20185821": {
+      "id": "BU.29274284",
+      "block": 9,
+      "sourceSHA256": "3c36e26538b5783248321669456854fb8132c3fef9cbb6dadec1b569562dc896",
+      "packedSHA256": "c4b4e5892245dc1d7d51f0b940b0d9a56b47e94230f2beddc39974dfcc22ce02",
+      "areaM2": 143.01464999979362,
+      "name": "Hluboká 60, Frýdek-Místek"
+    },
+    "BP-20185847": {
+      "id": "BU.29274285",
+      "block": 9,
+      "sourceSHA256": "3b9b37de142eb0f7de53025a5cd483ff573b612f1c131e31595ccd241db2b3b8",
+      "packedSHA256": "79d07cf59f0de60d679ca63132e6780671503c6e804b2efa728fc8d034b92a99",
+      "areaM2": 192.78855000110343,
+      "name": "Hluboká 62, Frýdek-Místek"
+    },
+    "BP-20185812": {
+      "id": "BU.29274283",
+      "block": 9,
+      "sourceSHA256": "6421a774b4eedff926392b2875eaf8c940dee49882f16b5aebef14a563615532",
+      "packedSHA256": "402dfc54d3cc054e53c5e86b035d674477976a491ca0860fc2928f2b2317f9df",
+      "areaM2": 154.1521499993978,
+      "name": "Hluboká 59, Frýdek-Místek"
+    },
+    "BP-20185804": {
+      "id": "BU.29274282",
+      "block": 9,
+      "sourceSHA256": "c023d0f2ddaabfc448ce0844dab6499214935c98812da676977656474832c4b5",
+      "packedSHA256": "3149b09e8319133e8699ab88988d7c1ab9cac401d07a666e93abbb68f7837990",
+      "areaM2": 176.11295000067912,
+      "name": "Hluboká 58, Frýdek-Místek"
+    },
+    "BP-20185961": {
+      "id": "BU.29274292",
+      "block": 9,
+      "sourceSHA256": "672b83a8bfb676ce5b2011b57f38435228bc680e1421d1a02b49b92e45944b59",
+      "packedSHA256": "52072c96864f4151299d047567ef405a1537504844bdad091e1a299ff15e9bc5",
+      "areaM2": 114.26490000088234,
+      "name": "Na Půstkách 74, Frýdek-Místek"
+    },
+    "BP-20185979": {
+      "id": "BU.29274293",
+      "block": 9,
+      "sourceSHA256": "0d7980b74f8a6cc8e55bda8ea8b8c6340656b5f5d3d37dee7504330b9f46bf46",
+      "packedSHA256": "decc27577c589c032193aaf9717aa0905b00c98fe71a947b9da4dc61e9fc63bb",
+      "areaM2": 120.7304499996826,
+      "name": "Hluboká 75, Frýdek-Místek"
+    },
+    "BP-20185995": {
+      "id": "BU.29274295",
+      "block": 9,
+      "sourceSHA256": "2694da41c75f680f7cf26c2e5eceade9919effa61bcddd232acdf3005ab12944",
+      "packedSHA256": "2ffc7e56dadbebae0d854ca86d305b3f412baaecda9883538a42e765ccb5fc87",
+      "areaM2": 504.54179999597545,
+      "name": "Hluboká 77, Frýdek-Místek"
+    },
+    "BP-20185774": {
+      "id": "BU.29274279",
+      "block": 9,
+      "sourceSHA256": "2b59d13c30863e93e9e39de9041fc2ae2484ace9907d22f9706b152d7625bb27",
+      "packedSHA256": "547a0dd589512f92be19f2d3af1b158c5e084d01dcd1471a7640ed7197422cb3",
+      "areaM2": 230.90036059438717,
+      "name": "Zámecká 54, Frýdek-Místek"
+    },
+    "BP-20185782": {
+      "id": "BU.29274280",
+      "block": 9,
+      "sourceSHA256": "3daf751b1024e291e8eae577445cf40978696ea0002d24f2b9333e0566ff7660",
+      "packedSHA256": "f43cee48301fa13b47b6d76292565ed82d1fee3808db829b62a8655568e80021",
+      "areaM2": 182.46093610976823,
+      "name": "Zámecká 55, Frýdek-Místek"
+    },
+    "BP-20185791": {
+      "id": "BU.29274281",
+      "block": 9,
+      "sourceSHA256": "23647517cc0f9a04501153efe06e7295b2af56f4b9676f42871f6ae923275ce1",
+      "packedSHA256": "7d4afa6f2cb733b6b938b212055eab23867b43d3efbec8079c95f14ecf2dea07",
+      "areaM2": 215.7296641432913,
+      "name": "Zámecká 56, Frýdek-Místek"
+    },
+    "BP-20185871": {
+      "id": "BU.29274288",
+      "block": 9,
+      "sourceSHA256": "1c07bf65a64c23578669bbca43fcbb9112f228885d6e9a4a2fd283ef8ff89950",
+      "packedSHA256": "0caa6cb87d73e2bce6a2015973bc20a70a0a45cecf57ea3120d60e11546726c3",
+      "areaM2": 159.89840058254777,
+      "name": "Zámecká 65, Frýdek-Místek"
+    },
+    "BP-20185987": {
+      "id": "BU.29274294",
+      "block": 9,
+      "sourceSHA256": "b13848964cf6ecfa3cc4624f4b447c3906b43b7cfded98f7fdbca4330763cf86",
+      "packedSHA256": "5d624276e5c96b49d9d1eaf17eab471f8428455c506dd6e2a2571822165f82a5",
+      "areaM2": 187.1784499998903,
+      "name": "Hluboká 76, Frýdek-Místek"
+    },
+    "BP-20185707": {
+      "id": "BU.29274273",
+      "block": 8,
+      "sourceSHA256": "aa56157200cb6803c2de03246cb0599069a847858a5fac9d494f43741cf69587",
+      "packedSHA256": "a2a10bdc462f69231aefd778c221915248c46e549bbbf639ed7cc92e9c8e0440",
+      "areaM2": 266.6841000004788,
+      "name": "Zámecké nám. 47, Frýdek-Místek"
+    },
+    "BP-20185731": {
+      "id": "BU.29274276",
+      "block": 9,
+      "sourceSHA256": "336c60b3a8e3cefccb77bc2f95d603320e4435101f01ff2c54989e4925379fc6",
+      "packedSHA256": "cf7eda0bfc6fd93a53a2627b960b1d512c5dae553a2b5d64884b4e0898b527ec",
+      "areaM2": 123.21990000030928,
+      "name": "Hluboká 50, Frýdek-Místek"
+    },
+    "BP-20185758": {
+      "id": "BU.29274278",
+      "block": 9,
+      "sourceSHA256": "db33fa21aaee4afa5e9d1ff04feae2065c2e9ca6530ab5c985a541489fc8c92e",
+      "packedSHA256": "db9f9b425ac9b8bc28860e5a2ea27e6bbbe925ec7b71fb93f1cbd550cd28a058",
+      "areaM2": 290.28195000078995,
+      "name": "Zámecká 52, Frýdek-Místek"
+    }
+  }
+}
