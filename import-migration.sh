@@ -9,7 +9,7 @@ if [[ "${1:-}" == "--from-repo" ]]; then
   transfer_tmp="$(mktemp -d)"
   git -C "$root" fetch --no-tags origin refs/heads/migration-transfer:refs/remotes/origin/migration-transfer
   archive="$transfer_tmp/MACKEJ-FM-GITHUB-MIGRACE.zip"
-  for i in 00 01 02 03 04 05 06; do
+  for i in {00..21}; do
     git -C "$root" show "refs/remotes/origin/migration-transfer:MACKEJ-FM.part$i" >> "$archive"
   done
 else
