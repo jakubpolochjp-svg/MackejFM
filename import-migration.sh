@@ -8,9 +8,13 @@ if [[ "${1:-}" == "--from-repo" ]]; then
   root="$(git rev-parse --show-toplevel)"
   transfer_tmp="$(mktemp -d)"
   git -C "$root" fetch --no-tags origin refs/heads/migration-transfer:refs/remotes/origin/migration-transfer
+  transfer="$(git -C "$root" rev-parse refs/remotes/origin/migration-transfer)"
+  delta="$transfer_tmp/development.bundle"
+  git -C "$root" show "$transfer:development.bundle" > "$delta"
+  test "$(sha256sum "$delta" | cut -d' ' -f1)" = a39965aa8a8216d79abafa571bc768427f4bd7ce452aac2e4e887b8ca3a696a8
   archive="$transfer_tmp/MACKEJ-FM-GITHUB-MIGRACE.zip"
   for i in {00..21}; do
-    git -C "$root" show "refs/remotes/origin/migration-transfer:MACKEJ-FM.part$i" >> "$archive"
+    git -C "$root" show "$transfer:MACKEJ-FM.part$i" >> "$archive"
   done
 else
   archive="$(realpath "${1:?Specify migration ZIP or --from-repo}")"
@@ -25,7 +29,19 @@ base="$(git rev-parse GFX4-TEST)"
 dev="$(git rev-parse GFX5-WIP)"
 test "$base" = b868e3d6eff555aef08c269e067880c48eb28f4e
 test "$dev" = 1448a91088159cd5910dd778f6a054c37e7f897d
-git lfs fsck
+if [[ "${1:-}" == "--from-repo" ]]; then
+  git bundle verify "$delta"
+  git fetch --no-tags "$delta" refs/heads/development
+  test "$(git rev-parse FETCH_HEAD)" = 9410978e37f2b4208426e3e1b1b85a18ae95c534
+  git merge --ff-only FETCH_HEAD
+  dev="$(git rev-parse development)"
+  test "$dev" = 9410978e37f2b4208426e3e1b1b85a18ae95c534
+elif [[ "${IMPORT_EXECUTE:-0}" == 1 ]]; then
+  echo "ZIP alone omits newer commits. Use --from-repo for upload." >&2
+  exit 1
+fi
+git fsck --full
+git lfs fsck main development
 test -z "$(git status --porcelain)"
 echo "Verified full local migration: $tmp/game"
 if [[ "${IMPORT_EXECUTE:-0}" != 1 ]]; then
@@ -36,6 +52,7 @@ test "${CONFIRM_ZERO_BUDGET:-0}" = 1 || { echo "Confirm free LFS budget before u
 test "$(gh repo view "$repo" --json isPrivate --jq .isPrivate)" = true
 git remote add origin "https://github.com/$repo.git"
 refs="$(git ls-remote --heads --tags origin)"
+test "$(printf '%s\n' "$refs" | awk '$2=="refs/heads/migration-transfer"{print $1}')" = "$transfer"
 # Reject any non-bootstrap branch or tag; never overwrite existing work.
 printf '%s\n' "$refs" | grep -q $'\trefs/heads/main$'
 while IFS=$'\t' read -r sha ref; do

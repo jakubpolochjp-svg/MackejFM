@@ -9,3 +9,7 @@ V soukromé větvi `migration-transfer` je kompletní původní 127326597 B migr
 4. Vývoj: AGENTS.md v plném checkoutu; dokončit celý grafický celek Zámeckého náměstí, ne hlásit každou drobnou úpravu. Zachovat kolize, dopravu, fyziku, ovládání; skutečné rendery a FPS měřit pouze reálně.
 
 Není potřeba ručně nahrávat ZIP ani jeho části. Větev migration-transfer je přepravní úložiště, nikoli spustitelná hra; vlastní normalizovaný import na main/development zatím čeká na Codex Cloud.
+
+## Přírůstek development
+
+Po obnově ZIP skript --from-repo ověří SHA-256 development.bundle, původní tagy a aktualizuje development na 9410978e37f2b4208426e3e1b1b85a18ae95c534 pouze fast-forwardem. Samostatný ZIP obsahuje původní checkpoint a slouží jen pro lokální obnovu. Nulový rozpočet LFS musí být ověřen před jakýmkoli uploadem LFS.
