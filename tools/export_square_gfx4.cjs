@@ -108,7 +108,7 @@ async function exportScene(name){
  for(const [name,opts] of [['after',{gfx:true,gfx2:true,ao,glass,makeCanvas:()=>createCanvas(1,1)}]]){
   const prepared=await ctx.FMSquareBlock.prepare(ctx.THREE,models,ctx.groundMesh,true,loadImage,lod,opts);
   if(prepared.size!==models.length)throw Error('prepare failed');
-  ctx.makeBefore(prepared);vm.runInContext('squareDetails();zamSurfaceDetail();green();',ctx);await exportScene(name);ctx.scene.clear();
+  ctx.makeBefore(prepared);vm.runInContext('green();squareDetails();zamSurfaceDetail();',ctx);await exportScene(name);ctx.scene.clear();
  }
  ctx.terrainPreview();await exportScene('terrain');
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -8,14 +8,14 @@ function section(start, end) {
   return html.slice(a, b);
 }
 // Run the actual atlas generator up to the terrain mesh construction.
-const render = new Function('document', 'DOMMatrix', 'location', 'renderer',
+const render = new Function('document', 'DOMMatrix', 'location', 'renderer', 'green', 'FM_SQUARE_RINGS',
   section('function rng(seed)', 'const rand=rng(479001)') +
   section('const ZAM_SURF=', '\n};') + '\n};\n' +
   section('function zamSurfaceDetail(', '// The atlas must follow') +
   'return gx.getImageData(0,0,c.width,c.height).data;} return zamSurfaceDetail();');
-function atlas(hash) {
+function atlas(hash, squareTrees=[], rings=[]) {
   return render({createElement:()=>createCanvas(1,1)}, DOMMatrix, {hash},
-    {capabilities:{maxTextureSize:1004}});
+    {capabilities:{maxTextureSize:1004}}, {squareTrees}, rings);
 }
 const base = atlas('#squaregfx2=1');
 const updated = atlas('#squaregfx2=1&squaregfx5=1');
@@ -38,3 +38,13 @@ assert.equal(look(0,1).fill, 1.18);
 assert.equal(look(0,1).sun, 1);
 assert(look(100,1).hemi > 1 && look(100,1).hemi < look(75,1).hemi);
 assert.deepEqual(look(0,2), look(0,1));
+
+// Sample a retained tree and a synthetic wall on opaque paving at 4 px/m.
+const trees = [[1121.32,1076.22,6.3]];
+const rings = [[[1150,1070],[1150,1080],[1155,1080],[1155,1070]]];
+const contact = atlas('#squaregfx2=1&squaregfx5=1', trees, rings);
+assert.deepEqual(atlas('#squaregfx2=1',trees,rings),base);
+const red = (x,z) => (Math.floor((z-984)*4)*1004+Math.floor((x-1034)*4))*4;
+for (const i of [red(1121.32,1076.22),red(1150,1075)]) assert(contact[i]<updated[i]);
+assert.equal(contact[red(1160,1075)],updated[red(1160,1075)]);
+for(let i=3;i<contact.length;i+=4) assert.equal(contact[i],updated[i]);

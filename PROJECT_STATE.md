@@ -82,3 +82,8 @@
 ## Zámecké náměstí – večerní světlo TEST
 - S #squaregfx2=1&squaregfx5=1 roste po setmění intenzita stávajícího hemisférického a doplňkového světla v centru až o 32 % a 18 %. Přechod mezi 75 a 130 m je plynulý podle polohy kamery. Ve dne zůstává původní profil. Bez dalších světel a změn geometrie.
 - dev/check-square.py porovnává oba režimy v 19:30 UTC se stejnou kamerou. Dev/test prošel včetně 13 testů a všech 70 modelů. Před nasazením zůstává potřeba ověřit praktickou jízdu a výkon na cílovém zařízení.
+
+## Zámecké náměstí – kontakt povrchů a LOD Zámecké ulice, TEST
+- GFX5 ztmavuje již natřenou část atlasu u půdorysů integrovaných fasád a ponechaných kmenů. Průhlednost zachována, bez další geometrie a světel.
+- Zámecká 54, 55, 56 a 65 používají původní fasádní shader a výškové kotvy vstupů. Čtyři připravené kopie z bloku 09 se nedostávaly do scény. Nyní se po registraci původních domů vynechají. Vzdálené indexy pro původní síť generuje tools/build_zamecka_lod.py --write ze zamecka.js. Celkem 44 794 → 38 426 trojúhelníků u čtyř domů. Při vypnutém LOD zůstává původní detail.
+- Ověření přes .venv/bin/python dev/check-route.py after (Chromium, SwiftShader, 13:00 UTC). Ve čtyřech pohledech 70 unikátních ID včetně 4 původních domů, 8/10/16/10 vzdálených, nulový nesoulad s prahy 160/135 m. Všech 171 dotazů accessible na severní trase prošlo. Jde o diagnostiku kamery a kolizí, nikoli jízdu nebo měření FPS. Na dlažbě je v pohledu east vidět tmavá linie, původ zatím neurčen. Dev/test prošel včetně 14 testů.

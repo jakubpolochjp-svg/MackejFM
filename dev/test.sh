@@ -7,4 +7,5 @@ py=python3
 [[ ! -x .venv/bin/python ]] || py=.venv/bin/python
 "$py" tools/import_square_manifest.py
 "$py" tools/build_square_lod.py
+"$py" tools/build_zamecka_lod.py
 blender -b --factory-startup --python-expr "import bpy; print('BLENDER_OK', bpy.app.version_string)"

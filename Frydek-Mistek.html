@@ -300,6 +300,7 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/square-block-10.js"></script>
 <script defer charset="utf-8" src="fm-data/square-block-11.js"></script>
 <script defer charset="utf-8" src="fm-data/square-block-lod.js"></script>
+<script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js"></script>
 <script defer charset="utf-8" src="fm-data/square-block-runtime.js"></script>
@@ -4788,6 +4789,7 @@ function zamecka230Build(b){
   scene.add(mesh);return true;
 }
 
+const FM_ZAMECKA_ACTIVE=new Map();
 let FM_SQUARE_BLOCK=new Map();
 const FM_SQUARE_RINGS=new Set();
 function roofModel(b) {
@@ -5143,6 +5145,7 @@ function squareFoliageMaterial(){
  return new THREE.MeshLambertMaterial({color:'#fff',map,flatShading:false});
 }
 function green(){
+ const squareTrees=green.squareTrees=[];
  const material=new THREE.MeshLambertMaterial({color:'#fff',flatShading:true});
  const trunkGeo=new THREE.CylinderGeometry(.16,.26,1,6,1,true);
  const trunkMat=new THREE.MeshLambertMaterial({color:'#827259'});
@@ -5151,6 +5154,7 @@ function green(){
  const chunks=new Map(),o=new THREE.Object3D();
  for(const t of fm167ThinTrees(trees,'legacy')){
   const [x,z]=t,near=Math.hypot(x-start[0],z-start[1])<120;
+  if(x>=1029&&x<=1290&&z>=979&&z<=1134)squareTrees.push(t);
   const k=fm167TreeKey(x,z)+','+Number(near);
   if(!chunks.has(k))chunks.set(k,{near,l:[]});chunks.get(k).l.push(t);
  }
@@ -5995,7 +5999,7 @@ async function bootCity(){
   // Prepare all textures before hiding any existing model. Failure retains original.
   try{
     if(window.FMSquareBlock)FM_SQUARE_BLOCK=await window.FMSquareBlock.prepare(
-      THREE,[...(window.FM_DATA.squareBlock01||[]),...(/(?:[#&])squareblock=1(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock02||[])),...(/(?:[#&])squareblock=[12](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock03||[])),...(/(?:[#&])squareblock=[123](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock04||[])),...(/(?:[#&])squareblock=[1234](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock05||[])),...(/(?:[#&])squareblock=[12345](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock06||[])),...(/(?:[#&])squareblock=[123456](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock07||[])),...(/(?:[#&])squareblock=[1-7](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock08||[])),...(/(?:[#&])squareblock=[1-8](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock09||[])),...(/(?:[#&])squareblock=[1-9](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock10||[])),...(/(?:[#&])squareblock=(?:[1-9]|10)(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock11||[]))],groundMesh,
+      THREE,[...(window.FM_DATA.squareBlock01||[]),...(/(?:[#&])squareblock=1(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock02||[])),...(/(?:[#&])squareblock=[12](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock03||[])),...(/(?:[#&])squareblock=[123](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock04||[])),...(/(?:[#&])squareblock=[1234](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock05||[])),...(/(?:[#&])squareblock=[12345](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock06||[])),...(/(?:[#&])squareblock=[123456](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock07||[])),...(/(?:[#&])squareblock=[1-7](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock08||[])),...(/(?:[#&])squareblock=[1-8](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock09||[])),...(/(?:[#&])squareblock=[1-9](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock10||[])),...(/(?:[#&])squareblock=(?:[1-9]|10)(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock11||[]))].filter(m=>!FM_ZAMECKA_ACTIVE.has(m.id)),groundMesh,
       !/(?:[#&])squareblock=0(?:&|$)/.test(location.hash),window.FMSquareBlock.loadImage,
       /(?:[#&])squarelod=0(?:&|$)/.test(location.hash)?{}:(window.FM_DATA.squareBlockLod||{}),
       {anisotropy:/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
@@ -6580,6 +6584,32 @@ function zamSurfaceDetail(side='square'){
       }
       ctx.putImageData(pixels,0,0);
       gx.drawImage(noise,X,Z,Wd,Hd);
+    }
+    // Contact darkening in the existing atlas, clipped to painted pixels.
+    // Use a single stroke per width so shared wall segments do not stack.
+    gx.beginPath();
+    for(const ring of FM_SQUARE_RINGS){
+      if(!ring.length)continue;
+      gx.moveTo(...ring[0]);
+      for(let i=1;i<ring.length;i++)gx.lineTo(...ring[i]);
+      gx.closePath();
+    }
+    gx.lineJoin='round';
+    gx.strokeStyle='#211e20';
+    for(const [width,opacity] of [[2.4,.035],[1.4,.055],[.72,.085],[.32,.12]]){
+      gx.lineWidth=width;gx.globalAlpha=opacity;gx.stroke();
+    }
+    gx.globalAlpha=1;
+    // Only the retained trees have a trunk. Never shade thinned positions.
+    for(const [x,z,h] of green.squareTrees||[]){
+      const radius=Math.min(5,Math.max(.8,h*.34));
+      const shade=gx.createRadialGradient(x,z,0,x,z,radius);
+      shade.addColorStop(0,'rgba(24,28,21,.46)');
+      shade.addColorStop(.2,'rgba(24,28,21,.24)');
+      shade.addColorStop(.65,'rgba(24,28,21,.09)');
+      shade.addColorStop(1,'rgba(24,28,21,0)');
+      gx.fillStyle=shade;
+      gx.fillRect(x-radius,z-radius,2*radius,2*radius);
     }
     gx.restore();
   }
@@ -27127,6 +27157,25 @@ function localPublicBuild(B,M){
 }
 
 // Riviéra: native indexed geometry from supplied GLB, WGS84 pivots, original materials as linear vertex colors.
+// These four houses use surveyed entrance anchors and custom facade materials.
+// Use indices derived from those meshes, never indices from the newer GLB packing.
+function registerZamecka(mesh,model){
+ const record=window.FM_DATA.zameckaLod?.['BP-'+model.ids[0]];
+ if(!record||!window.FM_DATA.zamecka.removeWorld.includes(record.id))return;
+ FM_ZAMECKA_ACTIVE.set(record.id,mesh);
+ if(!window.FMSquareBlock||/(?:[#&])(?:squarelod=0|squareblock=[0-8])(?:&|$)/.test(location.hash))return;
+ try{
+  const near=mesh.geometry;
+  const index=window.FMSquareBlock.decode(record.i,Uint16Array);
+  if(record.vertices!==near.attributes.position.count||index.length!==record.triangles*3||
+     !index.length||index.length>=near.index.count||!index.every(i=>i<record.vertices))throw Error('Zámecká LOD index');
+  const far=new THREE.BufferGeometry();
+  for(const [name,attribute] of Object.entries(near.attributes))far.setAttribute(name,attribute);
+  far.setIndex(new THREE.BufferAttribute(index,1));
+  far.boundingSphere=near.boundingSphere.clone();
+  mesh.fmSquareLOD={near,far,active:false};
+ }catch(e){console.warn('Zámecká full detail fallback',record.id,e);}
+}
 function rivieraBuild(){
  const packs=[window.FM_DATA.riviera,window.FM_DATA.anenska,window.FM_DATA.revize,window.FM_DATA.zamecka].filter(Boolean);if(!packs.length)return;
  const R={models:packs.flatMap(p=>p.models)};
@@ -27281,6 +27330,7 @@ float fmSeam(float v,float width){
   const mesh=new THREE.Mesh(g,m.finishes?detail:surface);finishFacade(g,m.h<14);
   if(m.finishes)for(const [a,b,type] of m.finishes)g.attributes.lowRise.array.fill(type,a,b);mesh.name=m.name;mesh.position.set(m.x,y,m.z);mesh.receiveShadow=false;
   scene.add(mesh);OUTER_CULL.push({o:mesh,c:g.boundingSphere.center.clone().add(mesh.position),r:g.boundingSphere.radius+2});
+  if(window.FM_DATA.zamecka?.models.includes(m))registerZamecka(mesh,m);
   for(const [i,rings] of m.rings.entries())indexBuilding(['PANEL.'+m.ids[0]+'.'+i,m.name,rings,m.entry?y-3:y,y+(m.topByRing?.[i]??m.h),false]);
  }
  console.info('Panel blocks imported',R.models.length,'blocks');
