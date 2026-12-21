@@ -6558,6 +6558,31 @@ function zamSurfaceDetail(side='square'){
   paint(ZAM_SURF.entry,slab);
   paint(ZAM_SURF.island,greenStone);
   stroke([...ZAM_SURF.island,ZAM_SURF.island[0]],'#aaa698',.16);
+  // Bake metre-scale variation after tiling. Fine stone detail alone is
+  // averaged away when the 192 px pattern occupies only 31 atlas pixels.
+  if(/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash)){
+    const noise=document.createElement('canvas');
+    const random=rng(52941);
+    gx.save();
+    gx.globalCompositeOperation='source-atop';
+    gx.imageSmoothingEnabled=true;
+    for(const metres of [4,1]){
+      noise.width=Math.ceil(Wd/metres);
+      noise.height=Math.ceil(Hd/metres);
+      const ctx=noise.getContext('2d'), pixels=ctx.createImageData(noise.width,noise.height);
+      for(let i=0;i<pixels.data.length;i+=4){
+        const value=random()-.5;
+        const tone=value>0?245:34;
+        pixels.data[i]=tone;
+        pixels.data[i+1]=tone-3;
+        pixels.data[i+2]=tone-10;
+        pixels.data[i+3]=Math.round(Math.abs(value)*32);
+      }
+      ctx.putImageData(pixels,0,0);
+      gx.drawImage(noise,X,Z,Wd,Hd);
+    }
+    gx.restore();
+  }
   }
   // The atlas must follow the exact terrain triangles. On Zámecká,
   // coarse atlas faces used to dip below the separately refined hill.

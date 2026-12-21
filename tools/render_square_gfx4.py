@@ -1,4 +1,5 @@
 """Offline geometry comparison, not a game screenshot. Run with Blender -b -t 4 -P ... -- <preview-dir> <output-dir>."""
+import os
 import bpy,sys,json,pathlib,math
 from mathutils import Vector
 args=sys.argv[sys.argv.index('--')+1:];src,out=map(pathlib.Path,args[:2]);out.mkdir(exist_ok=True)
@@ -51,13 +52,13 @@ if (src/'granite.png').exists():
    uv.uv *= 2.4/3.84
 
 scene=bpy.context.scene
-scene.render.engine='CYCLES';scene.cycles.samples=32;scene.cycles.use_denoising=False
+scene.render.engine='CYCLES'
 scene.render.resolution_x=1440;scene.render.resolution_y=810;scene.render.resolution_percentage=100
 scene.world.use_nodes=True;scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.42,.51,.65,1);scene.world.node_tree.nodes['Background'].inputs[1].default_value=.65
 scene.view_settings.view_transform='AgX'
 bpy.ops.object.light_add(type='SUN',location=(0,15,20));sun=bpy.context.object;sun.rotation_euler=(math.radians(-34),math.radians(-22),math.radians(-15));sun.data.energy=2.2;sun.data.angle=math.radians(12)
 
-scene.cycles.samples=32;scene.cycles.use_denoising=False
+scene.cycles.samples=int(os.environ.get('SQUARE_SAMPLES','32'));scene.cycles.use_denoising=False
 scene.render.resolution_x=1440;scene.render.resolution_y=810
 # Presentation light for comparison, not a claim about game lighting.
 sun.rotation_euler=(math.radians(42),math.radians(-26),math.radians(-15));sun.data.energy=2.75;sun.data.color=(1,.84,.65);sun.data.angle=math.radians(5)

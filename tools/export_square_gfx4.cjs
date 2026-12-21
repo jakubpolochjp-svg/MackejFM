@@ -12,7 +12,7 @@ const ao=JSON.parse(fs.readFileSync(path.join(root,'fm-data/square-gfx-ao.js'),'
 const lod=JSON.parse(fs.readFileSync(path.join(root,'fm-data/square-block-lod.js'),'utf8').replace(/^[^=]+=/,'').replace(/;\s*$/,''));
 const glass=JSON.parse(fs.readFileSync(path.join(root,'fm-data/square-gfx-glass.js'),'utf8').replace(/^[^=]+=/,'').replace(/;\s*$/,''));
 const world=JSON.parse(JSON.parse(src.split('JSON.parse(')[1].slice(0,src.split('JSON.parse(')[1].lastIndexOf(')'))));
-const ctx={console,atob,document:{createElement:()=>createCanvas(1,1)},DOMMatrix,location:{hash:"#squaregfx2=1"},renderer:{capabilities:{getMaxAnisotropy:()=>1,maxTextureSize:2048}},world,models,loadImage,Buffer,setTimeout,clearTimeout};
+const ctx={console,atob,document:{createElement:()=>createCanvas(1,1)},DOMMatrix,location:{hash:process.argv.includes("--gfx5")?"#squaregfx2=1&squaregfx5=1":"#squaregfx2=1"},renderer:{capabilities:{getMaxAnisotropy:()=>1,maxTextureSize:2048}},world,models,loadImage,Buffer,setTimeout,clearTimeout};
 ctx.window=ctx;vm.createContext(ctx);
 const code='{'+slice('const t="160"','\n{\nconst $ =')+'\nwindow.THREE=THREE;}';vm.runInContext(code,ctx);
 const setup=`
