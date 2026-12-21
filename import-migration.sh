@@ -4,7 +4,17 @@
 # Set CONFIRM_ZERO_BUDGET=1 and IMPORT_EXECUTE=1 only after verifying LFS budget and repo privacy.
 set -euo pipefail
 repo="jakubpolochjp-svg/MackejFM"
-archive="$(realpath "${1:?Specify migration ZIP}")"
+if [[ "${1:-}" == "--from-repo" ]]; then
+  root="$(git rev-parse --show-toplevel)"
+  transfer_tmp="$(mktemp -d)"
+  git -C "$root" fetch --no-tags origin refs/heads/migration-transfer:refs/remotes/origin/migration-transfer
+  archive="$transfer_tmp/MACKEJ-FM-GITHUB-MIGRACE.zip"
+  for i in 00 01 02 03 04 05 06; do
+    git -C "$root" show "refs/remotes/origin/migration-transfer:MACKEJ-FM.part$i" >> "$archive"
+  done
+else
+  archive="$(realpath "${1:?Specify migration ZIP or --from-repo}")"
+fi
 expected=c3767d37cfe4a8a55b9e2e45bdd319c16c7e7c760931b639131cb2d49ab05a85
 test "$(sha256sum "$archive" | cut -d' ' -f1)" = "$expected"
 tmp="$(mktemp -d)"
@@ -27,8 +37,10 @@ test "$(gh repo view "$repo" --json isPrivate --jq .isPrivate)" = true
 git remote add origin "https://github.com/$repo.git"
 refs="$(git ls-remote --heads --tags origin)"
 # Reject any non-bootstrap branch or tag; never overwrite existing work.
-test "$(printf '%s\n' "$refs" | wc -l)" = 1
-[[ "$refs" == *$'\trefs/heads/main' ]]
+printf '%s\n' "$refs" | grep -q $'\trefs/heads/main$'
+while IFS=$'\t' read -r sha ref; do
+  case "$ref" in refs/heads/main|refs/heads/migration-transfer) ;; *) echo "Unexpected remote ref: $ref"; exit 1;; esac
+done <<< "$refs"
 git fetch --no-tags origin main:refs/remotes/origin/main
 old="$(git rev-parse origin/main)"
 while IFS= read -r p; do
@@ -44,3 +56,4 @@ git push --atomic origin refs/heads/main refs/heads/development refs/tags/GFX4-T
 test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$merge"
 test "$(git ls-remote origin refs/heads/development | cut -f1)" = "$dev"
 echo "Remote refs verified; next verify a fresh clone with LFS and dev/test.sh."
+
