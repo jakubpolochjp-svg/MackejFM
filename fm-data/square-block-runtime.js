@@ -83,10 +83,13 @@
     return true;
   }
   // Fade local existing-light adjustment in and out, preserving day/night cycle.
-  function lightProfile(x,z,night){
+  function lightProfile(x,z,night,nightBounce=false){
     const d=Math.hypot(x-1153,z-1100),r=Math.max(0,Math.min(1,(130-d)/55));
-    const k=r*r*(3-2*r)*(1-Math.max(0,Math.min(1,night)));
-    return {strength:k,sun:1+.16*k,hemi:1-.20*k,fill:1-.12*k,g:1-.055*k,b:1-.17*k};
+    const weight=r*r*(3-2*r), n=Math.max(0,Math.min(1,night));
+    const k=weight*(1-n);
+    // Retain sky fill on shaded stone after sunset without adding lights.
+    const bounce=nightBounce ? weight*n*n : 0;
+    return {strength:k,sun:1+.16*k,hemi:1-.20*k+.32*bounce,fill:1-.12*k+.18*bounce,g:1-.055*k,b:1-.17*k};
   }
   // Original roof image remains the base; periodic, low-amplitude baked weathering.
   // Same dimensions, UVs, draw calls, sampler and original triangle groups.

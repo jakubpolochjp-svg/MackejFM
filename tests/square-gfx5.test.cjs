@@ -27,3 +27,14 @@ for (let i=0; i<base.length; i+=4) {
   if (base[i] !== updated[i]) changed++;
 }
 assert(changed > 10000);
+
+// No discontinuity at the edge, no daytime or legacy lighting change.
+const {lightProfile} = require('../fm-data/square-block-runtime.js');
+const look = (distance, night, enabled=true) => lightProfile(1153+distance,1100,night,enabled);
+assert.deepEqual(look(0,0), look(0,0,false));
+assert.deepEqual(look(130,1), look(0,1,false));
+assert.equal(look(0,1).hemi, 1.32);
+assert.equal(look(0,1).fill, 1.18);
+assert.equal(look(0,1).sun, 1);
+assert(look(100,1).hemi > 1 && look(100,1).hemi < look(75,1).hemi);
+assert.deepEqual(look(0,2), look(0,1));

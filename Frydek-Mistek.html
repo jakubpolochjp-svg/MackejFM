@@ -14364,6 +14364,7 @@ function shcFrame(dir){
   if(dyn||(SHC.due&&!(part&&SHC.SEP))){renderer.shadowMap.needsUpdate=true;SHC.due=false;SHC.stats.dyn++;if(SHC.TILE&&SHC.mapOK)shcArm();}   // a due update after a partition frame moves 1 frame later
 }
 const FM_SQUARE_LIGHT2=/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash);
+const FM_SQUARE_BOUNCE=/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash);
 function polishSun(dt){
   const dir=POL.shadowSun.copy(sun.position).normalize();
   POL.uSunDir.value.copy(dir);
@@ -14376,7 +14377,7 @@ function polishSun(dt){
   const dayK=1-n;sun.intensity*=1+1.25*dayK;hemisphere.intensity*=1-.36*dayK;fillLight.intensity*=1-.45*dayK;
   FM_PILOT.grade();
   if(FM_SQUARE_LIGHT2&&window.FMSquareBlock){
-    const look=window.FMSquareBlock.lightProfile(camera.position.x,camera.position.z,n);
+    const look=window.FMSquareBlock.lightProfile(camera.position.x,camera.position.z,n,FM_SQUARE_BOUNCE);
     sun.intensity*=look.sun;hemisphere.intensity*=look.hemi;fillLight.intensity*=look.fill;
     sun.color.g*=look.g;sun.color.b*=look.b;
   }

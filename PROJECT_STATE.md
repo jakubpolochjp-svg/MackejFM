@@ -78,3 +78,7 @@
 - Volba #squaregfx2=1&squaregfx5=1 přidává do atlasu náměstí deterministické tónování v měřítku 1 a 4 m. Výchozí režim zachován. Porovnání exportů v Blenderu ukázalo změnu pouze jedné textury. Pohled na dvůr zámku nedokládá chybějící tvar střechy. Geometrie zůstává původní.
 - dev/test.sh prošel včetně 13 Node testů, mostů, SHA 70 modelů a LOD (70 použito, 0 přestavěno). bash dev/render-offline.sh vytvoří dvojici offline pohledů s aproximací terénu.
 - Diagnostická kamera byla za fasádou. Nově míří přes náměstí k zámku. Po dev/setup.sh spustit .venv/bin/python dev/check-square.py pro snímky a JSON v outputs/. Chromium 156 SwiftShader, kamera menu, pilot=0, 816×459, kvalita 0, po 15 s. GFX5 vypnuto 0,96 FPS (15 intervalů), zapnuto 1,04 FPS (16 intervalů). Oba režimy 389 volání a 1 646 229 trojúhelníků. Příliš málo vzorků pro závěr o výkonu. Ověřit jízdu a FPS na cílovém GPU před vydáním.
+
+## Zámecké náměstí – večerní světlo TEST
+- S #squaregfx2=1&squaregfx5=1 roste po setmění intenzita stávajícího hemisférického a doplňkového světla v centru až o 32 % a 18 %. Přechod mezi 75 a 130 m je plynulý podle polohy kamery. Ve dne zůstává původní profil. Bez dalších světel a změn geometrie.
+- dev/check-square.py porovnává oba režimy v 19:30 UTC se stejnou kamerou. Dev/test prošel včetně 13 testů a všech 70 modelů. Před nasazením zůstává potřeba ověřit praktickou jízdu a výkon na cílovém zařízení.

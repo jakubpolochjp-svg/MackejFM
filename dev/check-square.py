@@ -23,7 +23,9 @@ class GameFiles(SimpleHTTPRequestHandler):
 
 
 def capture(browser, url, mode):
-    page = browser.new_page(viewport={"width": 960, "height": 540})
+    page = browser.new_page(viewport={"width": 960, "height": 540}, timezone_id="UTC")
+    # Fix local game time across both runs. RAF and performance.now still advance.
+    page.clock.set_fixed_time("2026-12-21T19:30:00Z")
     page.set_default_timeout(480000)
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
@@ -34,7 +36,7 @@ def capture(browser, url, mode):
     page.wait_for_timeout(3000)
     page.screenshot(path=OUT / f"plaza{mode}.png")
     result = page.evaluate("FM_SQUARE_BENCH(15)")
-    result.update(browser=browser.version, software="SwiftShader", errors=errors)
+    result.update(gameHour=19.5, browser=browser.version, software="SwiftShader", errors=errors)
     (OUT / f"plaza{mode}.json").write_text(json.dumps(result, indent=2))
     print(result, flush=True)
     page.close()
