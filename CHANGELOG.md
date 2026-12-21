@@ -62,3 +62,6 @@ Import dodaných 1259/1260, LOD a testy, viz PROJECT_STATE.md. Bez změny koliz�
 
 ### ALL70-GFX4-TEST — 21.12.2026
 - Vratný detail krytiny č.p. 1264 a sdílený detail listů stávajících instancovaných stromů v okolí náměstí; žádný nový mesh ani draw call, nový texture sample u vegetace. Ověřená úplná shoda všech texturovaných střešních indexů mezi LOD. Oprava zastaralého GFX2 testu, který před rozšířením podporoval pouze 3 domy. Nové záběry celého zámku a náměstí s exportem skutečných instancí. FPS neověřeny.
+
+### GFX5-WIP
+- Volitelný CPU bake mikroreliéfu dlažby, čtyři vzory, žádná nová GPU textura. Viz PROJECT_STATE.md.

@@ -6519,6 +6519,17 @@ function zamSurfaceDetail(side='square'){
       size=4.8;rect(0,0,192,192,'#778552');
       for(let i=0;i<2800;i++)rect(rand()*192,rand()*192,1+rand()*3,1+rand()*3,rand()>.46?'#354e2944':'#c3ba754f');
     }
+    // GFX5: baked stone microrelief, no additional GPU texture or geometry.
+    if(side==='square'&&kind<=3&&/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash)){
+      const img=g.getImageData(0,0,192,192),a=img.data,src=new Uint8ClampedArray(a),r=rng(50921+kind*7919);
+      for(let y=0;y<192;y++)for(let x=0;x<192;x++){
+        const i=(y*192+x)*4, left=(y*192+(x+191)%192)*4, up=(((y+191)%192)*192+x)*4;
+        const edge=Math.max(-13,Math.min(13,(src[i]-src[left])*.20+(src[i]-src[up])*.25));
+        const grain=(r()-.5)*12, mineral=3*Math.sin(x*Math.PI/12)*Math.sin(y*Math.PI/16);
+        for(let c=0;c<3;c++)a[i+c]=src[i+c]+edge+grain+mineral;
+      }
+      g.putImageData(img,0,0);
+    }
     if(side==='square'&&kind<=3&&/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash)){
       const grain=rng(77413+kind*211); // baked microdetail, same atlas and GPU footprint
       for(let i=0;i<3200;i++){

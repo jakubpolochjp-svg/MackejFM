@@ -67,3 +67,8 @@
 - GFX2 rozšířen: u tří původních textur krytiny zámku jemná zapečená periodická barevná variace, původní rozměry/UV/alpha zachovány. V existujících dávkách vegetace v okolí náměstí sdílená procedurální 256 px textura listů, stejná geometrie, barvy instancí, matice, thinning i počet dávek. V offline testu 7 dávek s mapou; nový texture sample, skutečná cena FPS neznámá. Bez GFX2 beze změny. Žádné nové modely; 70/70.
 - Nový offline export skutečných instancí legacy vegetace v okolí (87 kmenů, 183 korun), širší okolí zámku. Offline terén je aproximace, nezahrnuje všechny vrstvy okolního města a světlo není WebGL. WebGL, FPS ani průchod neověřeny.
 - Další: upřesnit podezřelý střešní spoj a neověřené části dle dodaného aktualizovaného modelu nebo podkladů; materiálová a terénní kvalita ostatních budov, za běhu ověřit FPS.
+
+## 21.12.2026 — ALL70-GFX5-WIP
+- Volitelný #squaregfx5=1: zapečená mikrostruktura a hranový kontrast čtyř stávajících dlažebních vzorů náměstí. Rozměry 192×192, atlas, UV a geometrie nezměněny. Výchozí režim nedotčen. Vzhled procedurální, nikoli fotograficky ověřený.
+- Dva integrační Node testy PASS; GFX4 test blokován chybějícím @napi-rs/canvas. Chromium vykreslil skutečné vzory před/po, ale navigace na lokální server byla odmítnuta ERR_BLOCKED_BY_ADMINISTRATOR. Blender/bpy chybí. FPS a scéna neověřeny; rozpracovaný checkpoint.
+- Další: render scény, ověřit vzhled dlažby v měřítku a střechu zámku podle podkladů. 70 modelů beze změny.

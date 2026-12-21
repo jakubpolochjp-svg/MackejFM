@@ -1,0 +1,6 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+s=Path(__file__).resolve().parents[1].joinpath('Frydek-Mistek.html').read_text(); start=s.index('  function pattern(kind){',s.index('function zamSurfaceDetail')); end=s.index('  const granite=pattern(0)',start); code=s[start:end].replace("const p=gx.createPattern(t,'repeat');p.setTransform(new DOMMatrix().rotate(kind===2?6:8).scale(size/192));return p;","return t;")
+rng=s[s.index('function rng(seed)'):s.index('const rand=rng(479001)')]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);page=b.new_page(viewport={'width':1000,'height':650});page.set_content('<body style="background:#eee;font:18px sans-serif"><h2>GFX5 – skutečné textury dlažby (výřez atlasu)</h2><div id="out"></div></body>');page.evaluate('''([code,rng])=>{const run=new Function('location',rng+'const side="square";'+code+';return [0,1,2,3].map(pattern)');for(const [label,hash] of [['GFX4 – před','#squaregfx2=1'],['GFX5 – po','#squaregfx2=1&squaregfx5=1']]){const row=document.createElement('div');row.innerHTML='<h3>'+label+'</h3>';for(const c of run({hash})){c.style.marginRight='12px';row.append(c)}document.querySelector('#out').append(row)}}''',[code,rng]);page.screenshot(path='/mnt/data/GFX5-dlazba-pred-po.png');b.close()
