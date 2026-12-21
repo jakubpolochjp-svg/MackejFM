@@ -10025,6 +10025,19 @@ function prepareStreetDetails(streets,islands,crossings){
   return {features,crosswalks,onFootway,inWall,openGround};
 }
 
+// Exclude only synthetic road-edge strips in the continuous granite field.
+// Keep a margin for the half-segment (0.825 m) and the 0.19 m curb width.
+function zamOpenPaving(x,z){
+  if(x<1068||x>1185||z<1046||z>1114||!contains(x,z,ZAM_SURF.square))return false;
+  for(const band of ['square','island','north','south','east','entry']){
+    const ring=ZAM_SURF[band];
+    if(band!=='square'&&contains(x,z,ring))return false;
+    for(let i=0;i<ring.length;i++){
+      if(pointSegment(x,z,ring[i],ring[(i+1)%ring.length])[0]<1.05)return false;
+    }
+  }
+  return true;
+}
 function buildStreetDetails(details,streets,islands){
   const {features,onFootway,inWall,openGround}=details;
   const curbLight=batch(localMaterial('#a6a59a'));
@@ -10061,6 +10074,7 @@ function buildStreetDetails(details,streets,islands){
           const vx=x-f.x,vz=z-f.z;
           return Math.abs(vx*dx+vz*dz)<1.38&&Math.hypot(vx,vz)<half+1.0;
         });
+        if(!drop&&zamOpenPaving(x,z))continue;
         curb(p,q,dx,dz,side,drop);
       }
     });

@@ -46,11 +46,17 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         page.wait_for_function('x=>squareRoute.snapshot().position[0]===x', arg=pose[0])
         page.screenshot(path=out / (name+'.png'))
         views[name] = page.evaluate('squareRoute.snapshot()')
-    data.update(views=views, errors=errors)
+    page.evaluate('squareRoute.drive()')
+    page.wait_for_function('squareRoute.result', timeout=180000)
+    drive = page.evaluate('squareRoute.result')
+    page.screenshot(path=out / 'drive.png')
+    data.update(views=views, errors=errors, drive=drive)
     (out / 'route.json').write_text(json.dumps(data,indent=2))
     browser.close()
     server.shutdown()
     assert not errors and not data['blocked'], (errors, data['blocked'])
+    assert drive['stopped'] and 25 <= drive['travel'] <= 60, drive['travel']
+    assert all(abs(p['z'] - (1054 + (p['x']-1080)*.10)) < 1 for p in drive['steps'])
     for v in views.values():
         ids = v['far'] + v['near']
         assert len(ids) == len(set(ids)) == 70 and not v['mismatch'], v['mismatch']

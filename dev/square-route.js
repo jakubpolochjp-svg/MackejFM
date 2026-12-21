@@ -25,3 +25,33 @@ window.squareRoute = {
     return {near,far,mismatch,position:camera.position.toArray()};
   }
 };
+
+// Start a parked car at the east waypoint in this disposable QA session.
+// Drive through the normal frame loop and brake after 25 m.
+window.squareRoute.drive=()=>{
+  chooseVehicle(parkedFleet.get('octestate'));
+  const yaw=Math.atan2(-1,.1);
+  Object.assign(vehicle,{x:1165,z:1062.5,yaw,vyaw:yaw,level:groundMesh(1165,1062.5),speed:0});
+  syncVehicle();
+  state.active=true;
+  state.driving=true;
+  state.mode=false;
+  chaseReady=false;
+  keys.add('KeyW');
+  const start=vehicle.driven,steps=[];
+  const deadline=performance.now()+150000;
+  function sample(){
+    steps.push({x:vehicle.x,z:vehicle.z,speed:vehicle.speed,height:vehicle.level});
+    const braking=vehicle.x<1140;
+    if(braking)keys.delete('KeyW');
+    if(braking&&vehicle.speed>.5)keys.add('KeyS');
+    const stopped=braking&&Math.abs(vehicle.speed)<=.5;
+    if(stopped||performance.now()>deadline){
+      keys.clear();
+      window.squareRoute.result={kind:vehicle.kind,travel:vehicle.driven-start,steps,stopped};
+      return;
+    }
+    requestAnimationFrame(sample);
+  }
+  sample();
+};
