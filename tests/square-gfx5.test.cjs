@@ -8,14 +8,14 @@ function section(start, end) {
   return html.slice(a, b);
 }
 // Run the actual atlas generator up to the terrain mesh construction.
-const render = new Function('document', 'DOMMatrix', 'location', 'renderer', 'green', 'FM_SQUARE_RINGS',
+const render = new Function('document', 'DOMMatrix', 'location', 'renderer', 'green', 'FM_SQUARE_RINGS', 'squareDetails',
   section('function rng(seed)', 'const rand=rng(479001)') +
   section('const ZAM_SURF=', '\n};') + '\n};\n' +
   section('function zamSurfaceDetail(', '// The atlas must follow') +
   'return gx.getImageData(0,0,c.width,c.height).data;} return zamSurfaceDetail();');
-function atlas(hash, squareTrees=[], rings=[]) {
+function atlas(hash, squareTrees=[], rings=[], contact=null) {
   return render({createElement:()=>createCanvas(1,1)}, DOMMatrix, {hash},
-    {capabilities:{maxTextureSize:1004}}, {squareTrees}, rings);
+    {capabilities:{maxTextureSize:1004}}, {squareTrees}, rings, {contact});
 }
 const base = atlas('#squaregfx2=1');
 const updated = atlas('#squaregfx2=1&squaregfx5=1');
@@ -48,3 +48,22 @@ const red = (x,z) => (Math.floor((z-984)*4)*1004+Math.floor((x-1034)*4))*4;
 for (const i of [red(1121.32,1076.22),red(1150,1075)]) assert(contact[i]<updated[i]);
 assert.equal(contact[red(1160,1075)],updated[red(1160,1075)]);
 for(let i=3;i<contact.length;i+=4) assert.equal(contact[i],updated[i]);
+
+// A rotated bench on a slope must retain its seat height and reach both feet.
+const support = new Function('fit','contact','groundMesh',
+  section('  function support(g,offset,', '  const stoneMaterial=')+'return support;');
+const detail={pads:[],rim:[[1130,1068],[1134,1068],[1134,1072],[1130,1072]]};
+const slope=(x,z)=>42+(z-1063)*.08;
+const group={position:{x:1124,y:42.12,z:1063},rotation:{y:Math.PI/2}};
+for(const offset of [-.73,.73]){
+  const [mid,h]=support(true,detail,slope)(group,offset,.01,.47,.29,.45);
+  assert(Math.abs(mid+h/2-.47)<1e-8);
+  assert(group.position.y+mid-h/2 < slope(1124,1063-offset));
+  assert.deepEqual(detail.pads.at(-1).slice(0,2),[1124,1063-offset]);
+}
+assert.deepEqual(support(false,detail,slope)(group,.73,.01,.47,.29,.45),[.24,.47-.01]);
+assert.equal(detail.pads.length,2);
+const shaded=atlas('#squaregfx2=1&squaregfx5=1',[],[],detail);
+for(const i of [red(1124,1063.73),red(1130,1070)])assert(shaded[i]<updated[i]);
+for(let i=3;i<shaded.length;i+=4)assert.equal(shaded[i],updated[i]);
+assert.deepEqual(atlas('#squaregfx2=1',[],[],detail),base);

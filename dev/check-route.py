@@ -18,9 +18,9 @@ marker = 'function polishMenuCamera(){'
 assert html.count(marker) == 1
 html = html.replace(marker, (HERE / 'square-route.js').read_text() + marker + '''
   if (window.squareRoute.pose) {
-    const [x,z,tx,tz]=window.squareRoute.pose;
-    camera.position.set(x,groundMesh(x,z)+1.72,z);
-    camera.lookAt(tx,groundMesh(tx,tz)+2.5,tz);
+    const [x,z,tx,tz,eye=1.72,target=2.5]=window.squareRoute.pose;
+    camera.position.set(x,groundMesh(x,z)+eye,z);
+    camera.lookAt(tx,groundMesh(tx,tz)+target,tz);
     return;
   }
 ''')
@@ -46,6 +46,11 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         page.wait_for_function('x=>squareRoute.snapshot().position[0]===x', arg=pose[0])
         page.screenshot(path=out / (name+'.png'))
         views[name] = page.evaluate('squareRoute.snapshot()')
+    for name, pose in [('bench',[1125,1060,1123.65,1063.16,.65,.38]),
+                       ('fountain',[1138,1073,1132,1070,1.45,1.1])]:
+        page.evaluate('pose => {squareRoute.pose=pose}', pose)
+        page.wait_for_function('x=>squareRoute.snapshot().position[0]===x', arg=pose[0])
+        page.screenshot(path=out / (name+'.png'))
     page.evaluate('squareRoute.drive()')
     page.wait_for_function('squareRoute.result', timeout=180000)
     drive = page.evaluate('squareRoute.result')

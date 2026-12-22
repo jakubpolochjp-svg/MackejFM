@@ -95,3 +95,7 @@
 ## Zámecké náměstí – kontakt aut a brzdné stopy TEST
 - V režimu #squaregfx5=1 při vypnutých dynamických stínech jedna společná síť kopíruje dlažbu pod garážovými vozidly na náměstí. Původní plochý stín se po dobu náhrady skryje. Úseky brzdných stop na náměstí se naklánějí podle výšek koncových bodů. Fyzika a ovládání beze změny.
 - Dev/test 16/16, SHA a LOD ověřeny. Chromium SwiftShader přes dev/check-route.py final-contacts ověřilo 171 bodů, 70 modelů ve čtyřech pohledech a jízdu Octavií 37,36 m do zastavení. Čtyři úseky stop, po zastavení společný stín zapnutý a původní vypnutý. Přechod na dynamické stíny pokrývá jednotkový test. Výkon na cílovém GPU dosud nezměřen.
+
+## Zámecké náměstí – mobiliář GFX5 TEST
+- Spodní hrany podpěr laviček, lamp a venkovního posezení v GFX5 dosedají podle groundMesh. Patka kašny sleduje terén při zachování vodorovné hladiny a původního obrysu. Kontaktní stíny ve stávajícím atlasu bez nového materiálu. Kolize a poloha sedáků beze změny.
+- dev/check-route.py přidává detail lavičky a kašny. Srovnání WebGL při 13:00, 171 kontrol průchodnosti, 70 modelů, Octavia 37,83 m do zastavení. Dev/test 16/16. Skutečný výkon na GPU neověřen.

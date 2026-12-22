@@ -6600,6 +6600,27 @@ function zamSurfaceDetail(side='square'){
       gx.lineWidth=width;gx.globalAlpha=opacity;gx.stroke();
     }
     gx.globalAlpha=1;
+    // Contact shadows use the same positions and rotation as the furniture.
+    const contact=squareDetails.contact;
+    if(contact){
+      if(contact.rim.length){
+        shape(contact.rim);gx.closePath();
+        for(const [width,opacity] of [[1.1,.07],[.58,.12],[.24,.22]]){
+          gx.lineWidth=width;gx.globalAlpha=opacity;gx.stroke();
+        }
+      }
+      gx.globalAlpha=1;
+      for(const [x,z,angle,rx,rz] of contact.pads){
+        gx.save();
+        gx.translate(x,z);gx.rotate(-angle);gx.scale(rx,rz);
+        const shade=gx.createRadialGradient(0,0,0,0,0,1);
+        shade.addColorStop(0,'rgba(28,24,20,.43)');
+        shade.addColorStop(.42,'rgba(28,24,20,.23)');
+        shade.addColorStop(1,'rgba(28,24,20,0)');
+        gx.fillStyle=shade;gx.fillRect(-1,-1,2,2);
+        gx.restore();
+      }
+    }
     // Only the retained trees have a trunk. Never shade thinned positions.
     for(const [x,z,h] of green.squareTrees||[]){
       const radius=Math.min(5,Math.max(.8,h*.34));
@@ -6647,6 +6668,17 @@ function zamSurfaceDetail(side='square'){
 }
 
 function squareDetails(){
+  const contact=squareDetails.contact={pads:[],rim:[]};
+  const fit=/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash);
+  // Extend only the underside. Keep the top, placement and collision radius intact.
+  function support(g,offset,bottom,top,rx,rz){
+    if(!fit)return [(bottom+top)/2,top-bottom];
+    const a=g.rotation.y,c=Math.cos(a),s=Math.sin(a);
+    const x=g.position.x+c*offset,z=g.position.z-s*offset;
+    contact.pads.push([x,z,a,rx,rz]);
+    const foot=Math.min(bottom,groundMesh(x,z)-g.position.y-.035);
+    return [(foot+top)/2,top-foot];
+  }
   const stoneMaterial=new THREE.MeshLambertMaterial({color:'#ad9b83',side:THREE.DoubleSide});
   const agedStone=new THREE.MeshLambertMaterial({color:'#8d7960'});
   const plaster=new THREE.MeshLambertMaterial({color:'#dfcfb1',side:THREE.DoubleSide});
@@ -6683,7 +6715,13 @@ function squareDetails(){
     const sand=new THREE.MeshLambertMaterial({color:'#9c8d70'});
     const bathingWater=new THREE.MeshPhongMaterial({color:'#6e7d77',shininess:63,specular:'#94a69e',side:THREE.DoubleSide});
     const basin=batch(granite),edge=batch(edgeStone),joint=batch(jointStone),water=batch(bathingWater);
-    const g=group(x,z),y=g.position.y,at=(p,h,s=1)=>[x+(p[0]-x)*s,y+h,z+(p[1]-z)*s];
+    const g=group(x,z),y=g.position.y;
+    const at=(p,h,s=1)=>{
+      const px=x+(p[0]-x)*s,pz=z+(p[1]-z)*s;
+      const base=fit&&h<0?Math.min(y+h,groundMesh(px,pz)-.08):y+h;
+      return [px,base,pz];
+    };
+    if(fit)contact.rim=outline.map(p=>[x+(p[0]-x)*1.08,z+(p[1]-z)*1.08]);
     // Profile cut through the photographed gray granite: foot, two reveals and overhanging rim.
     const pr=[
       [-.10,1.08,0],[.02,1.08,1],[.08,1.08,1],[.10,1.005,1],
@@ -6743,11 +6781,13 @@ function squareDetails(){
   function bench(x,z,angle) {
     const g=group(...local(x,z),angle);
     for(const v of [-.73,.73]){
-      box(g,metal,.075,.46,.35,v,.24,0);
+      const [mid,h]=support(g,v,.01,.47,.29,.45);
+      box(g,metal,.075,h,.35,v,mid,0);
       box(g,metal,.07,.50,.08,v,.62,-.19);
     }
     for(const v of [-.12,0,.12])box(g,wood,1.85,.045,.101,0,.46,v);
     for(const v of [.63,.75])box(g,wood,1.85,.09,.04,0,v,-.22);
+    if(fit)contact.pads.push([g.position.x,g.position.z,angle,1.42,.61]);
     furniture.push([g.position.x,g.position.z,.44]);
   }
   bench(330,140,.25);bench(345,143,-.44);bench(342,154,Math.PI+.1);bench(328,151,Math.PI*.62);
@@ -6764,7 +6804,8 @@ function squareDetails(){
       cylinder(g,metal,.081,.235,.174,px,dy+.65,0,6);
       mesh(g,new THREE.SphereGeometry(.052,7,5),metal,px,dy+.767,0);
     };
-    cylinder(g,metal,.145,.255,.40,0,.20,0);
+    const [mid,h]=support(g,0,0,.40,.65,.65);
+    cylinder(g,metal,.145,.255,h,0,mid,0);
     cylinder(g,metal,.095,.154,.66,0,.68,0);
     cylinder(g,metal,.052,.095,2.51,0,2.26,0);
     cylinder(g,metal,.105,.07,.17,0,3.54,0);
@@ -6784,12 +6825,14 @@ function squareDetails(){
   for(const [x,z,m] of [[293,123,1],[316,125,0],[341,129,1],[375,133,0],[377,171,0],[349,181,1],[313,176,1],[290,172,0],[279,137,1],[264,154,0]])lantern(x,z,m);
   function table(x,z){
     const g=group(...local(x,z));
-    cylinder(g,metal,.044,.086,.74,0,.36,0);
+    const [mid,h]=support(g,0,-.01,.73,.60,.60);
+    cylinder(g,metal,.044,.086,h,0,mid,0);
     cylinder(g,wood,.48,.48,.055,0,.75,0);
     for(const side of [-.68,.68]){
       box(g,wood,.34,.04,.34,side,.44,0);
       box(g,wood,.04,.32,.31,side+Math.sign(side)*.15,.63,0);
-      box(g,metal,.28,.42,.25,side,.21,0);
+      const [seatMid,seatHeight]=support(g,side,0,.42,.40,.38);
+      box(g,metal,.28,seatHeight,.25,side,seatMid,0);
     }
   }
   for(const [x,z] of [[383,167],[383,170],[382.5,159],[306,177],[313,179]])table(x,z);
