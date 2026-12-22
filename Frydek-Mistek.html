@@ -624,7 +624,7 @@ scene.add(sun,fillLight,hemisphere);
 const sky = new THREE.Mesh(new THREE.SphereGeometry(820,32,18),new THREE.ShaderMaterial({
   side:THREE.BackSide,depthWrite:false,
   uniforms:{top:{value:new THREE.Color('#6c9fca')},horizon:{value:new THREE.Color('#d9e2dc')},night:{value:0},sunDir:{value:new THREE.Vector3(-.62,.71,.3)}},
-  vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w;}',
   fragmentShader:'uniform vec3 top;uniform vec3 horizon;uniform float night;uniform vec3 sunDir;varying vec3 dir;void main(){vec3 d=normalize(dir);float t=pow(max(0.,d.y),.55);float s=pow(max(0.,dot(d,sunDir)),32.); vec3 m=normalize(vec3(.62,.45,-.68)); float moon=smoothstep(.99986,.99994,dot(d,m));float halo=pow(max(0.,dot(d,m)),480.);gl_FragColor=vec4(mix(horizon,top,t)+vec3(.16,.12,.07)*s*(1.-night)+night*(vec3(.74,.78,.72)*moon+vec3(.03,.04,.06)*halo),1.); #include <colorspace_fragment>\n}'.replace(' #include','\n#include')
 }));
 sky.renderOrder=-100;
@@ -4833,20 +4833,24 @@ function squareEntryGround(x,z,model){
 }
 let FM_SQUARE_BLOCK=new Map();
 const FM_SQUARE_RINGS=new Set();
+function attachCityModel(b){
+  const squareMesh=FM_SQUARE_BLOCK.get(b[0]);
+  if(squareMesh){
+    FM_SQUARE_RINGS.add(b[2][0]);
+    scene.add(squareMesh);
+    const sphere=squareMesh.geometry.boundingSphere;
+    OUTER_CULL.push({o:squareMesh,c:sphere.center.clone().add(squareMesh.position),r:sphere.radius+2});
+    return true;
+  }
+  return false;
+}
 function roofModel(b) {
   const [id, name, rings, base, ref, fallback]=b;
   if(id==='BU.29288495'){an689Index(b);an689Make(b);return;}
   if(id==='BU.29288496'){an690Index(b);an690Build(b);return;}
   indexBuilding(b);
   // Visual-only substitution: same original record and index, no new collider.
-  const squareMesh=FM_SQUARE_BLOCK.get(id);
-  if(squareMesh){
-    FM_SQUARE_RINGS.add(b[2][0]);
-    scene.add(squareMesh);
-    const sphere=squareMesh.geometry.boundingSphere;
-    OUTER_CULL.push({o:squareMesh,c:sphere.center.clone().add(squareMesh.position),r:sphere.radius+2});
-    return;
-  }
+  if(attachCityModel(b))return;
   if(PEK_191[id]&&pek191(b))return;
   if(id==='BU.29276271'&&sl124Pekar(b))return;
   if(id==='BU.29276272'&&sl129Pekar(b))return;
@@ -6045,6 +6049,8 @@ async function bootCity(){
       /(?:[#&])squarelod=0(?:&|$)/.test(location.hash)?{}:(window.FM_DATA.squareBlockLod||{}),
       {anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
   }catch(e){console.warn('Square block pilot disabled',e);}
+  // Decide between imported and legacy hotel models only after texture preparation.
+  try{mkAfrika();}catch(e){console.warn('mkAfrika',e);}
   for(const building of buildings)roofModel(building);
   for(const layer of [...tileRoofs,castleCopper,roofMembrane,roofMetal,roofLead,roofBrick,...MK_WALL_LAYERS,...MK_ROOF_LAYERS,...archWalls,...polAccentLayers(),...bareWalls,...plasterWalls.values(),...landmarkWalls.values(),...Object.values(wallAccents)])layer.render();
   const oldPustkyTree=trees.find(t=>Math.hypot(t[0]-1160.61,t[1]-983.16)<.15);
@@ -13974,7 +13980,7 @@ function polishSky(){
   sky.material=new THREE.ShaderMaterial({
     side:THREE.BackSide,depthWrite:false,
     uniforms:{top:old.top,horizon:old.horizon,night:old.night,sunDir:old.sunDir,time:POL.uTime,fogColor:{value:scene.fog.color}},
-    vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w;}',
     fragmentShader:POL_SKY_FRAG
   });
   sky.geometry.dispose();
@@ -22478,6 +22484,10 @@ function outerLandTexture(O){
     poly(fr);g.fillStyle=color;g.fill();
     if(code==='a'){g.save();g.clip();g.strokeStyle='#00000012';g.lineWidth=1;for(let k=-Ht;k<Wt;k+=5){g.beginPath();g.moveTo(k,0);g.lineTo(k+Ht*.4,Ht);g.stroke();}g.restore();}
   }
+  if(x0<2581&&z0<2003&&x0+Wt/sx>2515&&z0+Ht/sz>1895){
+    poly(SLEZ_CEMETERY.flat().map(n=>n*10));
+    g.fillStyle='#748151';g.fill();
+  }
   if(typeof mkPaintLand==='function')mkPaintLand(g,x0,z0,sx,sz,O);      // Místek: paved old-town ground (mistek.js)
   g.fillStyle='#4e8288';for(const fr of O.w){poly(fr);g.fill();}
   g.strokeStyle='#4e8288';g.lineCap='round';
@@ -22683,6 +22693,102 @@ function slezskaVerifiedFacade(O){
   BB.render({pl:new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,depthWrite:true})});
   return info;
 }
+// Židovský hřbitov ve Frýdku. © OpenStreetMap contributors, ODbL 1.0.
+// Boundary 465729089, sections I–VII 688975355/354/353/352/351/349/350,
+// southern access on 688975348. Wall finish and individual stones are illustrative.
+const SLEZ_CEMETERY=[[2579.98,1900.02],[2578.55,2001.85],[2517.08,1999.76],[2516.51,1896.45]];
+const SLEZ_FIELDS=[[2549.4,1984,2562.8,1996.7],[2565.3,1984,2578.1,1996.9],
+    [2549.7,1963.7,2562.9,1981],[2565.3,1964,2578.1,1981],
+    [2549.9,1946.8,2563,1960.6],[2565.3,1946.6,2578.1,1960.7],[2522.8,1928,2546.2,1944.1]];
+// Ortho samples represent crown centres. Do not generate trunks in the
+// entrance, mapped walking lanes, masonry or illustrative grave rows.
+function slezCemeteryClear(x,z){
+  if(x<2515||x>2582||z<1895||z>2007)return false;
+  if(x>2539&&x<2546&&z>1995)return true;
+  if(SLEZ_FIELDS.some(([a,b,c,d])=>x>a-.25&&x<c+.25&&z>b-.25&&z<d+.25))return true;
+  const path=[[2563.78,1998.68],[2564.55,1922.91],[2548.68,1922.91],[2547.13,1997.24],[2541.71,1999.16],[2543.76,2006.43]];
+  if(pointSegment(x,z,[2547.44,1982.47],[2563.94,1982.57])[0]<1.6)return true;
+  if(path.some((a,i)=>i&&pointSegment(x,z,path[i-1],a)[0]<1.6))return true;
+  return SLEZ_CEMETERY.some((a,i)=>pointSegment(x,z,a,SLEZ_CEMETERY[(i+1)%4])[0]<.8);
+}
+function slezCemeteryPlan(trees){
+  const walls=[],stones=[],gate=[],random=rng(465729089);
+  for(let i=0;i<4;i++){
+    const a=SLEZ_CEMETERY[i],b=SLEZ_CEMETERY[(i+1)%4];
+    if(i!==1){walls.push([a,b]);continue;}
+    const at=x=>[x,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])];
+    gate.push(at(2544.45),at(2539.95));
+    walls.push([a,gate[0]],[gate[1],b]);
+  }
+  const nearby=trees.filter(([x,z])=>x>2515&&x<2582&&z>1894&&z<2004);
+  SLEZ_FIELDS.forEach(([left,top,right,bottom],section)=>{
+    for(let z=top+1.3;z<bottom-1;z+=2.58)for(let x=left+1;x<right-.8;x+=1.46){
+      if(random()<.13||nearby.some(([u,v])=>Math.hypot(u-x,v-z)<1.9))continue;
+      stones.push({x:x+random()*.12,z:z+random()*.18,section,height:.61+random()*.71,
+        angle:(random()-.5)*.16,shade:Math.floor(random()*5)});
+    }
+  });
+  return {walls,stones,gate};
+}
+function slezCemetery(O){
+  const {walls,stones,gate}=slezCemeteryPlan(O.t);
+  const wall=[],bases=[],markers=[],o=new THREE.Object3D();
+  const box=(list,x,y,z,w,h,d,yaw,color)=>list.push([x,y,z,w,h,d,yaw,color]);
+  for(const [i,[a,b]] of walls.entries()){
+    const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx);
+    const n=Math.ceil(len/3.5),at=t=>[a[0]+dx*t,a[1]+dz*t];
+    const edge=(p,s)=>[p[0]-s*.225*dz/len,p[1]+s*.225*dx/len];
+    indexBuilding(['SLEZ.CEM.'+i,'Hřbitovní zeď',[[edge(a,1),edge(b,1),edge(b,-1),edge(a,-1)]],0,0,true]);
+    for(let j=0;j<n;j++){
+      const [x,z]=at((j+.5)/n),y=groundMesh(x,z),w=len/n+.02;
+      box(wall,x,y+.78,z,w,1.98,.37,yaw,j%3?'#b9ab90':'#b4a78d');
+      box(wall,x,y+.10,z,w,.54,.43,yaw,'#746e61');
+      box(wall,x,y+1.81,z,w,.11,.5,yaw,'#69574b');
+      const [u,v]=at(j/n),h=groundMesh(u,v);
+      box(wall,u,h+.88,v,.53,2.04,.53,yaw,'#a3947b');
+      box(wall,u,h+1.94,v,.61,.12,.61,yaw,'#5e554d');
+    }
+  }
+  for(const [x,z] of gate){
+    const y=groundMesh(x,z);
+    box(wall,x,y+1.08,z,.74,2.44,.74,0,'#a89a80');
+    box(wall,x,y+2.35,z,.88,.15,.88,0,'#595048');
+  }
+  const colors=['#77776f','#a59f8b','#625f56','#898571','#4e5050'];
+  for(const {x,z,height,angle,shade} of stones){
+    const y=groundMesh(x,z);
+    box(bases,x,y+.015,z,.78,.20,1.84,angle,'#827c6c');
+    box(bases,x,y+.12,z,.63,.03,1.62,angle,'#525540');
+    box(markers,x-.65*Math.sin(angle),y+.09,z-.65*Math.cos(angle),.62,height,.19,angle,colors[shade]);
+  }
+  // Shallow rounded top, extruded once and instanced across all sections.
+  const profile=[[-.5,0],[.5,0],[.5,.75],[.38,.9],[.18,.98],[0,1],[-.18,.98],[-.38,.9],[-.5,.75]];
+  const vertices=[];
+  for(let i=0;i<profile.length;i++){
+    const a=profile[i],b=profile[(i+1)%profile.length];
+    vertices.push(...a,-.5,...b,-.5,...b,.5,...a,-.5,...b,.5,...a,.5);
+    if(i>0&&i<profile.length-1)
+      vertices.push(...profile[0],.5,...a,.5,...b,.5,...profile[0],-.5,...b,-.5,...a,-.5);
+  }
+  const slab=new THREE.BufferGeometry();
+  slab.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  slab.computeVertexNormals();
+  const cube=new THREE.BoxGeometry(),mat=new THREE.MeshLambertMaterial(),color=new THREE.Color();
+  function batch(name,list,geometry,far){
+    const mesh=new THREE.InstancedMesh(geometry,mat,list.length);
+    list.forEach(([x,y,z,w,h,d,yaw,tint],i)=>{
+      o.position.set(x,y,z);o.rotation.y=yaw;o.scale.set(w,h,d);o.updateMatrix();
+      mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,color.set(tint));
+    });
+    mesh.name='Slezská · '+name;mesh.receiveShadow=true;mesh.castShadow=list!==bases;
+    mesh.computeBoundingSphere();scene.add(mesh);
+    OUTER_CULL.push({o:mesh,c:mesh.boundingSphere.center,r:mesh.boundingSphere.radius,far});
+  }
+  batch('hřbitovní zeď',wall,cube,340);
+  batch('hrobová pole',bases,cube,120);
+  batch('náhrobky',markers,slab,175);
+}
+
 function slezskaVerifiedDetails(O){
   const inf=slezskaVerifiedFacade(O),byId=new Map(inf.map(i=>[i.id,i])), group=new THREE.Group();
   const wallMat=c=>new THREE.MeshLambertMaterial({color:c,roughness:1,side:THREE.DoubleSide});
@@ -29404,6 +29510,7 @@ function outerWorld(){
   if(O.b.some(b=>b[5]===206222482)){pol75Shelter();POL_BATCH_BUILT.small=true;}
   if(O.b.some(b=>b[5]===199766605)){pol76Terminal();POL_BATCH_BUILT.large=true;}
   slezskaVerifiedDetails(O);
+  slezCemetery(O);
   // ---- trees (instanced per chunk)
   const crownGeo=new THREE.IcosahedronGeometry(1,0),trunkGeo=new THREE.CylinderGeometry(.13,.2,1,6,1,true);   // perf: open trunk (caps hidden in ground / crown)
   const crownMat=new THREE.MeshLambertMaterial({color:'#ffffff',flatShading:true}),trunkMat=new THREE.MeshLambertMaterial({color:'#827259'});
@@ -32248,6 +32355,14 @@ function mkFlatRoofMesh(group,ring,y,col){
 }
 function mkAfrika(){
   const R=MK.rebuilt;if(!R)return;const r3=R.get('BU.29274595')?.[2][0],r2=R.get('BU.29274594')?.[2][0];if(!r2||!r3)return;
+  // These lots bypass roofModel. Keep the paired legacy fallback and collision IDs.
+  const lots=['BU.29274595','BU.29274594'];
+  if(lots.every(id=>FM_SQUARE_BLOCK.has(id))){
+    for(const id of lots)attachCityModel(R.get(id));
+    indexBuilding(['MK.INVA463','INVA',[r3],0,0,true]);
+    indexBuilding(['MK.AFRIKA462','Hotel Afrika',[r2],0,0,true]);
+    return;
+  }
   const low=ring=>Math.min(...ring.map(p=>groundMesh(p[0],p[1]))),C={},M=c=>C[c]??=new THREE.MeshLambertMaterial({color:c});
   const grp=new THREE.Group(),acc={};
   // ---- INVA (463): ground floor glazing, two white office storeys, flat roof
@@ -33368,7 +33483,7 @@ function mkCanopyTrees(){
   const crownMat=new THREE.MeshLambertMaterial({color:'#ffffff',flatShading:true}),trunkMat=new THREE.MeshLambertMaterial({color:'#6f5f48'});
   const byChunk=new Map(),greens=['#56723d','#647f45','#4f6a3a','#6e8a4b','#5d7a3f','#7a8f4a'];
   const near=(x,z)=>(MK.fuelSpots||[]).some(f=>Math.hypot(f[0]-x,f[1]-z)<17);
-  for(const t of fm167ThinTrees(list.filter(t=>!near(t[0],t[1])),'ortho')){if(PORICI236_TRUNK_SAMPLES.has(Math.round(t[0]*10)+','+Math.round(t[1]*10)))continue;const k=fm167TreeKey(t[0],t[1]);if(!byChunk.has(k))byChunk.set(k,[]);byChunk.get(k).push(t);}
+  for(const t of fm167ThinTrees(list.filter(t=>!near(t[0],t[1])),'ortho')){if(slezCemeteryClear(t[0],t[1]))continue;if(PORICI236_TRUNK_SAMPLES.has(Math.round(t[0]*10)+','+Math.round(t[1]*10)))continue;const k=fm167TreeKey(t[0],t[1]);if(!byChunk.has(k))byChunk.set(k,[]);byChunk.get(k).push(t);}
   const o=new THREE.Object3D(),col=new THREE.Color();let total=0;
   for(const items of byChunk.values()){
     const crowns=new THREE.InstancedMesh(crownGeo,crownMat,items.length),trunks=new THREE.InstancedMesh(trunkGeo,trunkMat,items.length);let cx=0,cz=0;
@@ -33582,7 +33697,6 @@ function mkFacelift(){
   mkDraculino(BB);
   try{mkMagistrat();}catch(e){console.warn('mkMagistrat',e);}
   try{mkCsob();}catch(e){console.warn('mkCsob',e);}
-  try{mkAfrika();}catch(e){console.warn('mkAfrika',e);}
   try{mkSoud();}catch(e){console.warn('mkSoud',e);}
   try{if(typeof dobraInit==='function')dobraInit();}catch(e){console.warn('dobraInit',e);}   // Dobrá: station, church (dobra.js)
   try{console.info('Místek steps flights',mkSteps());}catch(e){console.warn('mkSteps',e);}

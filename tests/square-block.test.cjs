@@ -25,7 +25,7 @@ vm.runInContext('{'+html.slice(start,end)+'\nwindow.THREE=THREE;}',ctx);const T=
  // Exercise exact early-return branch from real HTML with same old record.
  const a=html.indexOf('  indexBuilding(b);\n  // Visual-only substitution:'),b=html.indexOf('  if(PEK_191[id]',a);assert.ok(a>0&&b>a);
  const ring=[[0,0],[1,0],[1,1]],old=[models[1].id,'old',[ring],38,52,false],indexed=[],added=[],cull=[];
- const branch=new Function('b','id','indexBuilding','FM_SQUARE_BLOCK','FM_SQUARE_RINGS','scene','OUTER_CULL',html.slice(a,b)+'\nreturn "old";');
+ const branch=new Function('b','id','indexBuilding','FM_SQUARE_BLOCK','FM_SQUARE_RINGS','scene','OUTER_CULL',html.slice(html.indexOf('function attachCityModel('),html.indexOf('function roofModel('))+html.slice(a,b)+'\nreturn "old";');
  let rings=new Set();assert.equal(branch(old,old[0],x=>indexed.push(x),result,rings,{add:x=>added.push(x)},cull),undefined);assert.equal(indexed[0],old);assert.equal(added.length,1);assert.equal(cull.length,1);assert.ok(rings.has(ring));
  assert.equal(branch(old,old[0],x=>indexed.push(x),new Map(),new Set(),{add:()=>assert.fail()},[]),'old');assert.equal(indexed[1],old);
  console.log('PASS: geometry, groups, uint16, exact old collision index, disabled and per-house image failure fallback, culling registration');

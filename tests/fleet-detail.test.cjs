@@ -26,3 +26,18 @@ for(const kind of Object.keys(ctx.FM_DATA.trafficFleet174)){
  assert.equal(levels[0],sourceCount+8*12*4*3);
  assert(levels[0]>levels[1]&&levels[1]>=levels[2]);
 }
+const T=ctx.THREE;
+Object.assign(ctx,{camera:{position:new T.Vector3()},POL:{quality:1},lighting:{night:0},polActorO:new T.Object3D(),npcTint:new T.Color(),FMC:{trafficPaint:()=>0x778899}});
+vm.runInContext(slice('function drawActors(list,origin)','\n}')+'\n}',ctx);
+const makeMesh=g=>new T.InstancedMesh(g,new T.MeshBasicMaterial(),1);
+for(const kind of Object.keys(ctx.fleet)){
+ const L=Object.fromEntries(['hi','mid','lo'].map(k=>[k,{mesh:makeMesh(ctx.fleet174Geometry(kind,k))}]));
+ const cars=[{carKind174:kind,x:0,y:0,z:0,yaw:0,style:1,edge:true}];
+ cars.parts={motor:true,types:[{L,len:4}],idx:{[kind]:0},U:{uHead:{},uTail:{}},shadow:makeMesh(new T.PlaneGeometry())};
+ for(const [d,level] of [[5,'hi'],[15,'mid'],[55,'lo'],[155,null],[7,'hi']]){
+  ctx.camera.position.x=d;
+  ctx.drawActors(cars,{x:300,z:0});
+  assert.deepEqual(Object.keys(L).filter(k=>L[k].mesh.visible),level?[level]:[]);
+  assert.equal(cars.parts.shadow.count,level?1:0);
+ }
+}

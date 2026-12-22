@@ -54,6 +54,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     page.add_style_tag(content='body > *:not(#stage){display:none!important}')
     data = {}
     shots = {
+        'hrbitov':[2541,2029,2550,1944,56,0],
+        'vstup':[2543,2009,2542,1995,1.7,1.4],
+        'oddily':[2546,1996,2565,1964,10,1],
+        'afrika':[1459,974,1440,1013,22,6],
         'centrum':[1180,1095,1080,1060,36,6],
         'ulice':[1165,1062.5,1080,1054,2.1,4],
         'zamecka':[1085,1038,1032,967,30,7],
@@ -61,11 +65,14 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         'mistek':[790,2260,695,2175,33,7],
         'riviera':[1688,2917,1510,2795,56,8],
         'panorama':[1340,1325,1020,1020,142,10],
-        'vychod':[1170,1081,1190,1083,1.8,3],
+        'vychod':[1175,1079,1182,1082,1.8,3],
         'jih':[1123,1095,1116,1106,1.65,2.1],
         'sever':[1110,1054,1114,1043,1.65,2.1],
         'brana':[1059,1057,1046,1052,1.65,2.1],
     }
+    if '--cemetery' in sys.argv:
+        shots = {k:shots[k] for k in ('hrbitov','vstup')}
+        shots['oddily']=[2546,1996,2565,1964,10,1]
     if '--entries' in sys.argv:
         shots = {side+'-'+version:pose for side,pose in [
             ('jih',[1123,1095,1116,1106,1.65,2.1]),

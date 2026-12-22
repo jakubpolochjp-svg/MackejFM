@@ -20,3 +20,22 @@ const uploaded=vm.runInContext(selection,ctx);
 assert.equal(uploaded.length,128);
 assert.deepEqual(new Set([...uploaded.map(m=>m.id),...ctx.FM_ZAMECKA_ACTIVE.keys()]),
                  new Set(expected.map(m=>m.id)));
+
+// Hotel Afrika and INVA are intercepted by mkFilterBuildings before roofModel.
+const pair=['BU.29274595','BU.29274594'];
+const registered=[],colliders=[],cull=[];
+const local={
+ MK:{rebuilt:new Map(pair.map(id=>[id,[id,'',[[[1,2],[2,3],[3,4]]]]]))},
+ FM_SQUARE_BLOCK:new Map(pair.map(id=>[id,{id,geometry:{boundingSphere:{center:{clone:()=>({add:()=>0})},radius:10}}}])),
+ FM_SQUARE_RINGS:new Set(),scene:{add:m=>registered.push(m.id)},OUTER_CULL:cull,
+ indexBuilding:b=>colliders.push(b[0])
+};
+const fn=name=>{const i=html.indexOf('function '+name+'(');return html.slice(i,html.indexOf('\n}',i)+2);};
+vm.runInNewContext(fn('attachCityModel')+'\n'+fn('mkAfrika')+'\nmkAfrika();',local);
+assert.deepEqual(registered,pair);
+assert.deepEqual(cull.map(x=>x.o.id),pair);
+assert.deepEqual(colliders,['MK.INVA463','MK.AFRIKA462']);
+const prepareAt=html.indexOf('FM_SQUARE_BLOCK=await window.FMSquareBlock.prepare(');
+const hotelAt=html.indexOf('try{mkAfrika();}');
+assert(prepareAt>0&&hotelAt>prepareAt&&hotelAt<html.indexOf('for(const building of buildings)roofModel(building);'));
+assert.equal(html.split('try{mkAfrika();}').length,2);

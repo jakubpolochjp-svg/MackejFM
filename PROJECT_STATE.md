@@ -1,7 +1,12 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Kontrola města 22. 12.
+- Ve všech 15 kontrolních záběrech WebGL byla sada 132 jedinečných ID shodná s registrem, bez chyb LOD. Hotel Afrika a INVA se napojují až po přípravě textur, při výpadku zůstává párový původní model. Záběr hotelu je částečně zakrytý střechou.
+- Slezská, židovský hřbitov. Hranice a oddíly podle © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/way/465729089. Vzhled zdi a 302 náhrobků je ilustrační. Při úpravě zeleně kontroluj také ortofoto vrstvu a průchod bránou. Rychlá kontrola přes dev/check-city.py hrbitov --cemetery.
+- Ověření přes bash dev/test.sh a .venv/bin/python dev/check-sky.py. Na šesti z porovnatelných sedmi záběrů ubylo 13–37 % vykreslených trojúhelníků, v panoramatu přibylo 0,33 %. FPS na PC hráče nebylo měřeno.
+
 ## Město a prahy na Zámeckém náměstí
 - Výchozí režim pro nové hráče je Střední. Uložená volba a #q=0 mají přednost. #city=0 obnovuje starší osvětlení, usazení budov zůstane opravené.
-- Čtyři sady fasád využívají směr slunce. Terén, stíny a koruny stromů se mění napříč městem. Jedenáct záběrů pořídí .venv/bin/python dev/check-city.py mesto
+- Čtyři sady fasád využívají směr slunce. Terén, stíny a koruny stromů se mění napříč městem. Patnáct záběrů pořídí .venv/bin/python dev/check-city.py mesto
 - U 30 domů určuje výšku průčelí hrana parcely k náměstí. Průjezd zámkem má vlastní výškový bod. Mění se pouze poloha vizuálního modelu včetně LOD. Kontrola přímo z chodníku přes .venv/bin/python dev/check-city.py vstupy --entries přepíná původní a nové umístění při Q0.
 - Oba díly z 22. 12. mají 128 modelů v manifestech. Doplněno 62 nových, aktualizovány č.p. 38, 41 a zámek v7. Čajovna je v Hluboké 64. Čtyři dřívější modely Zámecké zůstávají, registr má 132 položek. Rozpracované lodě kostela jsou mimo manifest a nenahrazují celý kostel.
 - Ulice používají podle režimu vzdálenost světa 320/455/680 m, dohled provozu 115/155/210 m a přepnutí budov na nižší detail při 75/100/160 m. Nejbližší civilní vozidla používají do 15 m původní karoserii včetně normál. FPS na cílovém PC není ověřeno.

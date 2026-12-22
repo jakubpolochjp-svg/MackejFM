@@ -24,3 +24,6 @@ for(const [q,enter,exit] of [[0,75,58],[1,100,80],[2,160,135]]){
   assert.equal(selectLOD(mesh,exit**2,q),false);
   assert.equal(mesh.geometry,mesh.fmSquareLOD.near);
 }
+// Both sky shaders must remain at the far depth, even when the draw range
+// is shorter than the physical 820 m dome.
+assert.equal(html.split('dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w;').length-1,2);
