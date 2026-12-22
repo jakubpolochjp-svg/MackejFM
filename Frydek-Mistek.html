@@ -15799,7 +15799,7 @@ function fleet174Geometry(kind,lod){
  const exterior=kind==='octestate'?FM_DATA.octaviaEstate:FM_DATA.batchCars?.[kind];
  const full=lod==='hi'&&exterior;
  const shape=full?exterior:FM_DATA.trafficFleet174[kind][lod==='mid'?'hi':'mid'];
- const spec=fleet[kind],B=polBuilder(),PG=[];
+ const spec=fleet[kind],B=polBuilder(),PG=[],indices=[],normal=new THREE.Vector3();
  const a=(s,T)=>new T(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer);
  const dark='#22272a',cols={paint:'#ffffff',trim:dark,glass:'#49606c',metal:'#889298',head:'#d6e5ec',lamp:'#d6e5ec',tail:'#a82d32'};
  for(const [part,[p,second,third]] of Object.entries(shape)){
@@ -15808,24 +15808,79 @@ function fleet174Geometry(kind,lod){
    g.setIndex(new THREE.BufferAttribute(a(full?third:second,Uint16Array),1));
    if(full)g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(a(second,Int8Array),n=>n/127),3));
    else g.computeVertexNormals();
-   const before=B.p.length/3,glow=part==='tail'?2:part==='head'||part==='lamp'?1:0;
-   B.add(g,cols[part]||dark);
-   for(let j=before;j<B.p.length/3;j++)PG.push(part==='paint'?1:0,glow);
+   const glow=part==='tail'?2:part==='head'||part==='lamp'?1:0;
+   // Keep the source index per part. Remap only referenced vertices, without
+   // welding normals across seams or sharing paint/glow between materials.
+   const tint=new THREE.Color(cols[part]||dark),pos=g.attributes.position;
+   const remap=new Int32Array(pos.count).fill(-1);
+   for(const i of g.index.array){
+     if(remap[i]===-1){
+       remap[i]=B.p.length/3;
+       B.p.push(pos.getX(i),pos.getY(i),pos.getZ(i));
+       normal.fromBufferAttribute(g.attributes.normal,i).normalize();
+       B.n.push(normal.x,normal.y,normal.z);
+       B.c.push(tint.r,tint.g,tint.b);
+       PG.push(part==='paint'?1:0,glow);
+     }
+     indices.push(remap[i]);
+   }
    g.dispose();
  }
  const wheel=new THREE.CylinderGeometry(1,1,1,lod==='lo'?8:12),r=spec.tire,halfW=spec.track,d=spec.wheelbase*.5;
  const prev=B.p.length/3;
+ const liner=fleet174Liner(kind,true);
+ B.add(liner,'#191c20');liner.dispose();
  for(const x of [-halfW,halfW])for(const z of [-d,d]){
    B.add(wheel,'#202124',[x,r,z],[r,.212,r],[0,0,Math.PI*.5]);
    B.add(wheel,'#8f9494',[x+Math.sign(x)*.111,r,z],[r*.67,.016,r*.67],[0,0,Math.PI*.5]);
  }
  wheel.dispose();
- for(let j=prev;j<B.p.length/3;j++)PG.push(0,0);
+ for(let j=prev;j<B.p.length/3;j++){indices.push(j);PG.push(0,0);}
  const g=B.build();
+ g.setIndex(indices);
  g.setAttribute('fmPG',new THREE.Float32BufferAttribute(PG,2));
  g.computeBoundingBox();g.computeBoundingSphere();
  g.userData={len:g.boundingBox.max.z-g.boundingBox.min.z,roof:spec.H,origin174:kind,lod};
  return FLEET174_GEO[key]=g;
+}
+
+// Recessed continuous backing for gaps between separately simplified panels.
+// The driving model retains its transparent cabin and detailed interior.
+function fleet174Liner(kind,cabin){
+ const profiles={
+  octestate:[[-2.13,.53,.58],[-1.85,.64,.78],[-.95,.67,.91],[-.25,.68,1.36],[.16,.68,1.442],[1.5,.68,1.426],[2.12,.64,1.24],[2.34,.65,.83]],
+  brok:[[-2.01,.57,.59],[-1.68,.6,.81],[-.96,.63,1.01],[-.44,.64,1.345],[-.12,.64,1.458],[.45,.64,1.495],[.85,.64,1.495],[1.12,.64,1.461],[1.7,.59,1.185],[1.86,.55,.941]],
+  mlada:[[-2.06,.48,.56],[-1.99,.64,.794],[-1.85,.64,.833],[-.98,.65,.91],[-.43,.66,1.272],[-.18,.66,1.38],[.34,.66,1.436],[1.03,.66,1.394],[1.8,.62,1.04],[2.22,.55,.994],[2.34,.46,.74]],
+  prach:[[-2.25,.52,.67],[-2.13,.77,.88],[-1.86,.68,1.03],[-.88,.7,1.1],[-.24,.72,1.61],[.16,.72,1.704],[1.52,.72,1.685],[1.96,.68,1.616],[2.12,.67,1.48],[2.37,.55,1.02]]
+ };
+ const pos=[],ix=[],profile=profiles[kind],bottom=kind==='prach'?.28:.21;
+ for(const [z,w,h] of profile){
+  const y=cabin?h:Math.min(h,bottom+.29);
+  pos.push(-w,bottom,z,w,bottom,z,w*.85,y,z,-w*.85,y,z);
+ }
+ for(let i=4;i<pos.length/3;i+=4)for(let k=0;k<4;k++){
+  const a=i+k,b=i+(k+1)%4;
+  ix.push(a-4,b-4,b,a-4,b,a);
+ }
+ const n=pos.length/3-4;
+ ix.push(0,2,1,0,3,2,n,n+1,n+2,n,n+2,n+3);
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setIndex(ix);g.computeVertexNormals();
+ return g;
+}
+function fleet174Floor(model,kind){
+ const mesh=new THREE.Mesh(fleet174Liner(kind,false),new THREE.MeshLambertMaterial({color:'#191c20',side:THREE.DoubleSide}));
+ mesh.name='Kryt podvozku';mesh.userData.carBody=true;model.add(mesh);
+}
+
+// Keep the current detail across a narrow distance band to prevent flicker
+// when a vehicle follows the player at nearly the same speed.
+function fleet174Level(car,d){
+ const last=car.fmDetail;
+ const near=last==='hi'?17:last?13:15;
+ const middle=last==='lo'?50:last?60:55;
+ return car.fmDetail=d<near?'hi':d<middle?'mid':'lo';
 }
 
 function cityModels(motor,capacity){
@@ -15872,7 +15927,7 @@ function drawActors(list,origin){
     R.U.uHead.value=lighting.night*1.4;R.U.uTail.value=.18+lighting.night*1.1;
     visible.forEach((a,i)=>{
       // real dimensions: no random scaling; model by the CIVIL mix, paint by register colour share (car_models.js)
-      const t=R.types[R.idx[a.carKind174||fleet174Kind(a.style)]],d=Math.hypot(a.x-eye.x,a.z-eye.z),e=t.L[d<15?'hi':d<55?'mid':'lo'],k=e.n++;
+      const t=R.types[R.idx[a.carKind174||fleet174Kind(a.style)]],d=Math.hypot(a.x-eye.x,a.z-eye.z),e=t.L[fleet174Level(a,d)],k=e.n++;
       O.position.set(a.x,a.y+.012,a.z);O.rotation.set(0,-a.yaw,0);O.scale.setScalar(1);O.updateMatrix();
       e.mesh.setMatrixAt(k,O.matrix);e.mesh.setColorAt(k,tint.set(FMC.trafficPaint(a.style)));
       O.position.y=a.y+.058;O.scale.set(3.2,1,t.len+1.7);O.updateMatrix();R.shadow.setMatrixAt(i,O.matrix);
@@ -17779,6 +17834,7 @@ function batchCarInstall(kind,paintOverride){
  shadow.addColorStop(0,'#21241eac');shadow.addColorStop(1,'#21241e00');g.fillStyle=shadow;g.fillRect(0,0,64,64);
  const pad=new THREE.Mesh(new THREE.PlaneGeometry(spec.width*3.1,spec.length*2.35),new THREE.MeshBasicMaterial({map:texture(sc),transparent:true,depthWrite:false}));
  pad.rotation.x=-Math.PI*.5;pad.position.y=.018;pad.name='garage-contact';model.add(pad);
+ fleet174Floor(model,kind);
  model.userData.fmRoof=spec.H;model.userData.batchCar=kind;
  return {model,wheels,head:mats.head,tail:mats.tail};
 }
@@ -33016,7 +33072,7 @@ function mkParkedCars(){
   const prev=scene.onBeforeRender;scene.onBeforeRender=function(r,s,cam,...a){if(cam===camera)mkParkedFrame();return prev.call(this,r,s,cam,...a);};
   return items.length;
 }
-var MK_PARKED=null,MK_PARK_D={hi:15,mid:55,lo:155};
+var MK_PARKED=null,MK_PARK_D={lo:155};
 // refill the pools when the camera moved > 3 m or turned > ~6 deg (cheap: ~1.2 k distance tests, matrices only for the cars in range)
 function mkParkedFrame(force){
   const P=MK_PARKED;if(!P)return;
@@ -33026,7 +33082,7 @@ function mkParkedFrame(force){
   for(const key in P.pools)for(const l in P.pools[key])P.pools[key][l].count=0;
   if(!state.mode)for(const it of P.items){if(it.taken)continue;const dx=it.x-c.x,dz=it.z-c.z,d2=dx*dx+dz*dz;if(d2>lo2)continue;const d=Math.sqrt(d2);
     if(d>20&&(dx*fx+dz*fz)<-.25*d)continue;                                  // behind the camera
-    let lod=d<D.hi?'hi':d<D.mid?'mid':'lo',M=P.pools[it.key][lod];
+    let lod=fleet174Level(it,d),M=P.pools[it.key][lod];
     if(M.count>=M.userData.cap&&lod==='hi')M=P.pools[it.key].mid;
     if(M.count>=M.userData.cap){M=P.pools[it.key].lo;if(M.count>=M.userData.cap)continue;}
     o.position.set(it.x,it.y,it.z);o.rotation.set(0,it.ang,0);o.updateMatrix();M.setMatrixAt(M.count,o.matrix);M.setColorAt(M.count,it.col);M.count++;}
@@ -33786,6 +33842,7 @@ function installOctaviaEstate(car,paint){
  }
  car.head=mats.lamp;car.tail=mats.tail;
  model.userData.fmRoof=1.468;
+ fleet174Floor(model,'octestate');
  model.userData.octaviaEstate=true;
  return true;
 }

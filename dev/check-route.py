@@ -26,6 +26,14 @@ html = html.replace(marker, (HERE / 'square-route.js').read_text() + marker + ''
 ''')
 # Freeze only the game date. Browser animation timing stays native.
 html = html.replace('new Date(Date.now()+lighting.shift*3600000)', 'new Date("2026-12-21T13:00:00Z")')
+# Software WebGL can take seconds per frame. Keep the simulation running
+# and render periodic samples while driving. Never use this mode for FPS.
+if '--sampled' in sys.argv:
+    marker = 'renderer.render(scene,camera);requestAnimationFrame(frame);'
+    assert html.count(marker) == 1
+    html = html.replace(marker, """if(!state.driving||window.squareRoute.result||POL.frameNo%40===0)
+      renderer.render(scene,camera);
+    requestAnimationFrame(frame);""")
 with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
@@ -54,6 +62,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     page.evaluate('squareRoute.drive()')
     page.wait_for_function('squareRoute.result', timeout=180000)
     drive = page.evaluate('squareRoute.result')
+    page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')
     page.screenshot(path=out / 'drive.png')
     data.update(views=views, errors=errors, drive=drive)
     (out / 'route.json').write_text(json.dumps(data,indent=2))

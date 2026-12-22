@@ -21,9 +21,21 @@ for(const kind of Object.keys(ctx.FM_DATA.trafficFleet174)){
   }
   assert(g.userData.len>3&&g.userData.len<6);
   assert.equal(g,ctx.fleet174Geometry(kind,level));
-  return a.position.count;
+  assert(g.index.array.every(i=>i<a.position.count));
+  assert(a.position.count<g.index.count);
+  return g.index.count;
  });
- assert.equal(levels[0],sourceCount+8*12*4*3);
+ assert.equal(levels[0],sourceCount+8*12*4*3+ctx.fleet174Liner(kind,true).index.count);
+ for(const cabin of [true,false]){
+  const liner=ctx.fleet174Liner(kind,cabin),edges=new Map(),idx=liner.index.array;
+  for(let i=0;i<idx.length;i+=3)for(let j=0;j<3;j++){
+   const a=idx[i+j],b=idx[i+(j+1)%3],key=Math.min(a,b)+','+Math.max(a,b);
+   edges.set(key,(edges.get(key)||0)+1);
+  }
+  assert([...edges.values()].every(n=>n===2));
+  liner.computeBoundingBox();
+  if(!cabin)assert(liner.boundingBox.max.y<.6);
+ }
  assert(levels[0]>levels[1]&&levels[1]>=levels[2]);
 }
 const T=ctx.THREE;
@@ -34,10 +46,27 @@ for(const kind of Object.keys(ctx.fleet)){
  const L=Object.fromEntries(['hi','mid','lo'].map(k=>[k,{mesh:makeMesh(ctx.fleet174Geometry(kind,k))}]));
  const cars=[{carKind174:kind,x:0,y:0,z:0,yaw:0,style:1,edge:true}];
  cars.parts={motor:true,types:[{L,len:4}],idx:{[kind]:0},U:{uHead:{},uTail:{}},shadow:makeMesh(new T.PlaneGeometry())};
- for(const [d,level] of [[5,'hi'],[15,'mid'],[55,'lo'],[155,null],[7,'hi']]){
+ for(const [d,level] of [[5,'hi'],[15,'hi'],[17,'mid'],[14,'mid'],[12,'hi'],[55,'mid'],[60,'lo'],[52,'lo'],[49,'mid'],[155,null],[7,'hi']]){
   ctx.camera.position.x=d;
   ctx.drawActors(cars,{x:300,z:0});
   assert.deepEqual(Object.keys(L).filter(k=>L[k].mesh.visible),level?[level]:[]);
   assert.equal(cars.parts.shadow.count,level?1:0);
  }
+}
+
+// Parked and moving cars share the same bands. Test both crossing directions.
+vm.runInContext(slice('var MK_PARKED=null','// white bay lines'),ctx);
+ctx.camera=new T.PerspectiveCamera();
+ctx.state={mode:false};
+const pools={};
+for(const level of ['hi','mid','lo']){
+ const mesh=makeMesh(ctx.fleet174Geometry('brok',level));
+ mesh.userData.cap=1;
+ pools[level]=mesh;
+}
+ctx.MK_PARKED={items:[{x:0,y:0,z:0,key:'brok',ang:0,col:new T.Color()}],pools:{brok:pools},o:new T.Object3D()};
+for(const [d,level] of [[5,'hi'],[16,'hi'],[18,'mid'],[14,'mid'],[12,'hi'],[58,'mid'],[61,'lo'],[52,'lo'],[49,'mid'],[160,null]]){
+ ctx.camera.position.z=d;
+ ctx.mkParkedFrame(true);
+ assert.deepEqual(Object.keys(pools).filter(k=>pools[k].visible),level?[level]:[]);
 }

@@ -1,4 +1,8 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Karoserie v provozu
+- Čtyři typy aut ve třech úrovních detailu používají sdílené indexované vrcholy a vnitřní krytí. Řiditelné varianty mají pouze kryt podvozku kvůli viditelnosti interiéru. Přepnutí při prvním vykreslení v 15 a 55 m, poté s hysterezí 13–17 a 50–60 m.
+- Test siluet přes WebGL při 240 × 112 px na pohled, čtyři směry a stejné testovací rozměry kol. Celkem 48 pohledů, 5009 pixelů uzavřených mezer před úpravou a 212 po ní. Nepokrývá pohled zevnitř ani všechny možné úhly. Pro softwarové vykreslování trasy lze použít dev/check-route.py se jménem výstupu a --sampled, bez měření FPS.
+
 ## Kontrola města 22. 12.
 - Ve všech 15 kontrolních záběrech WebGL byla sada 132 jedinečných ID shodná s registrem, bez chyb LOD. Hotel Afrika a INVA se napojují až po přípravě textur, při výpadku zůstává párový původní model. Záběr hotelu je částečně zakrytý střechou.
 - Slezská, židovský hřbitov. Hranice a oddíly podle © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/way/465729089. Vzhled zdi a 302 náhrobků je ilustrační. Při úpravě zeleně kontroluj také ortofoto vrstvu a průchod bránou. Rychlá kontrola přes dev/check-city.py hrbitov --cemetery.
