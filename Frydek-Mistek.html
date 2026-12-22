@@ -17321,7 +17321,7 @@ function createCarFM(kind,paintOverride,police,modelKey){
   const g=shadowMap.getContext('2d'),gradient=g.createRadialGradient(32,32,8,32,32,32);
   gradient.addColorStop(0,'#21241ebd');gradient.addColorStop(1,'#21241e00');g.fillStyle=gradient;g.fillRect(0,0,64,64);
   const shade=new THREE.Mesh(new THREE.PlaneGeometry(S.W*1.85,S.L*1.3),new THREE.MeshBasicMaterial({map:texture(shadowMap),transparent:true,depthWrite:false}));
-  shade.rotation.x=-Math.PI/2;shade.position.set(0,.018,(S.z0+S.z1)/2);model.add(shade);
+  shade.rotation.x=-Math.PI/2;shade.position.set(0,.018,(S.z0+S.z1)/2);shade.name='garage-contact';model.add(shade);
   const U=mat.userData.U;
   const head={get emissiveIntensity(){return U.uHead.value;},set emissiveIntensity(v){U.uHead.value=v;}};
   const tail={get emissiveIntensity(){return U.uTail.value;},set emissiveIntensity(v){U.uTail.value=v;}};
@@ -17612,7 +17612,7 @@ function batchCarInstall(kind,paintOverride){
  const g=sc.getContext('2d'),shadow=g.createRadialGradient(32,32,8,32,32,32);
  shadow.addColorStop(0,'#21241eac');shadow.addColorStop(1,'#21241e00');g.fillStyle=shadow;g.fillRect(0,0,64,64);
  const pad=new THREE.Mesh(new THREE.PlaneGeometry(spec.width*3.1,spec.length*2.35),new THREE.MeshBasicMaterial({map:texture(sc),transparent:true,depthWrite:false}));
- pad.rotation.x=-Math.PI*.5;pad.position.y=.018;model.add(pad);
+ pad.rotation.x=-Math.PI*.5;pad.position.y=.018;pad.name='garage-contact';model.add(pad);
  model.userData.fmRoof=spec.H;model.userData.batchCar=kind;
  return {model,wheels,head:mats.head,tail:mats.tail};
 }
@@ -17639,7 +17639,7 @@ function createMoto(){
   const sc=document.createElement('canvas');sc.width=sc.height=64;
   const g=sc.getContext('2d'),gr=g.createRadialGradient(32,32,6,32,32,32);gr.addColorStop(0,'#21241ebd');gr.addColorStop(1,'#21241e00');g.fillStyle=gr;g.fillRect(0,0,64,64);
   const shade=new T.Mesh(new T.PlaneGeometry(1.15,2.9),new T.MeshBasicMaterial({map:texture(sc),transparent:true,depthWrite:false}));
-  shade.rotation.x=-Math.PI/2;shade.position.set(0,.018,0);model.add(shade);
+  shade.rotation.x=-Math.PI/2;shade.position.set(0,.018,0);shade.name='garage-contact';model.add(shade);
   return {model,wheels,tail,head};
 }
 
@@ -33799,11 +33799,74 @@ function carCrash(speed){
 
 // ---------- tyre marks + tyre smoke (drift, handbrake, hard braking)
 const SK={mesh:null,n:0,MAX:900,last:[null,null],o:null,smokeT:0};
+// GFX5: one translucent batch for garage cars on the square when shadow
+// maps are off. Only a moving car needs fresh terrain samples.
+function squareCarContacts(){
+  const profile=[-1.42,-1.15,-.94,-.68,0,.68,.94,1.15,1.42];
+  const alpha=[0,.10,.46,.74,.80,.74,.46,.10,0];
+  const n=profile.length, slots=GARAGE174.length;
+  const geometry=new THREE.BufferGeometry(),indices=[],colors=[];
+  const xyz=new THREE.BufferAttribute(new Float32Array(slots*n*n*3),3);
+  for(let k=0;k<slots;k++)for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const a=k*n*n+j*n+i;
+    colors.push(1,1,1,alpha[i]*alpha[j]);
+    if(i&&j)indices.push(a-n-1,a-1,a,a-n-1,a,a-n);
+  }
+  geometry.setAttribute('position',xyz);
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,4));
+  geometry.setIndex(indices);
+  const material=new THREE.MeshBasicMaterial({color:'#16151a',vertexColors:true,
+    transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  const mesh=new THREE.Mesh(geometry,material);
+  mesh.name='Zámecké náměstí – kontakt aut';
+  mesh.frustumCulled=false;mesh.visible=false;
+  scene.add(mesh);
+  const cache=[],replaced=[];
+  return ()=>{
+    // Restore only the pads this batch hid, including cars that left the square.
+    for(const pad of replaced)pad.visible=true;
+    replaced.length=0;
+    mesh.visible=false;
+    if(state.mode||sun.castShadow||Math.hypot(camera.position.x-1128,camera.position.z-1076)>180)return;
+    let used=0,dirty=false;
+    for(const kind of GARAGE174){
+      const car=parkedFleet.get(kind);
+      if(!car?.mesh.visible||!contains(car.x,car.z,ZAM_SURF.square))continue;
+      const {x,z,yaw}=car,spec=fleet[kind];
+      if(Math.abs(car.level-groundMesh(x,z))>.35)continue;
+      const pad=car.mesh.getObjectByName('garage-contact');
+      if(pad?.visible)replaced.push(pad);
+      const slot=used++,old=cache[slot];
+      if(old&&old.kind===kind&&old.x===x&&old.z===z&&old.yaw===yaw)continue;
+      cache[slot]={kind,x,z,yaw};dirty=true;
+      const c=Math.cos(yaw),s=Math.sin(yaw);
+      for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+        const lateral=profile[i]*spec.width,longitudinal=profile[j]*spec.length;
+        const px=x+c*lateral-s*longitudinal,pz=z+s*lateral+c*longitudinal;
+        xyz.setXYZ(slot*n*n+j*n+i,px,groundMesh(px,pz)+.035,pz);
+      }
+    }
+    if(dirty)xyz.needsUpdate=true;
+    geometry.setDrawRange(0,used*(n-1)*(n-1)*6);
+    mesh.visible=used>0;
+    for(const pad of replaced)pad.visible=false;
+  };
+}
+
+function alignTyreMark(o,dx,dy,dz,length){
+  // The horizontal plane's local +Z axis runs from the preceding sample
+  // to the current rear wheel. Pitch it before rotating into road heading.
+  o.rotation.set(-Math.atan2(dy,length),Math.atan2(dx,dz),0,'YXZ');
+  o.scale.set(.24,1,Math.hypot(length,dy)+.04);
+}
 function carSkidInit(){
   const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);
   const m=new THREE.MeshBasicMaterial({color:'#141414',transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
   SK.mesh=new THREE.InstancedMesh(g,m,SK.MAX);SK.mesh.count=0;SK.mesh.frustumCulled=false;SK.mesh.renderOrder=1;scene.add(SK.mesh);
   SK.o=new THREE.Object3D();
+  if(/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash)){
+    SK.contacts=squareCarContacts();
+  }
 }
 function carSkidFrame(dt){
   if(!SK.mesh)return;
@@ -33817,7 +33880,10 @@ function carSkidFrame(dt){
     if(marking&&q){
       const dx=x-q[0],dz=z-q[2],L=Math.hypot(dx,dz);
       if(L>.35){
-        const o=SK.o;o.position.set((x+q[0])/2,(y+q[1])/2,(z+q[2])/2);o.rotation.set(0,Math.atan2(dx,dz),0);o.scale.set(.24,1,L+.04);o.updateMatrix();
+        const o=SK.o;o.position.set((x+q[0])/2,(y+q[1])/2,(z+q[2])/2);
+        if(SK.contacts&&contains(x,z,ZAM_SURF.square))alignTyreMark(o,dx,y-q[1],dz,L);
+        else {o.rotation.set(0,Math.atan2(dx,dz),0);o.scale.set(.24,1,L+.04);}
+        o.updateMatrix();
         SK.mesh.setMatrixAt(SK.n%SK.MAX,o.matrix);SK.n++;SK.mesh.count=Math.min(SK.MAX,SK.n);SK.mesh.instanceMatrix.needsUpdate=true;
         SK.last[w]=p;
       }
@@ -33828,6 +33894,7 @@ function carSkidFrame(dt){
 function carsInit(){carSkidInit();}
 function carsFrame(dt){
   carSkidFrame(dt);
+  if(SK.contacts)SK.contacts();
   if(CJ.drivers.length)carDriversUpdate(dt);
   policeCarFx(dt);
   CJ.tick=(CJ.tick||0)+dt;if(CJ.tick>3){CJ.tick=0;if(CJ.stolen.length)carDropStolen(false);}

@@ -55,6 +55,9 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     browser.close()
     server.shutdown()
     assert not errors and not data['blocked'], (errors, data['blocked'])
+    shadows = drive['shadows']
+    assert shadows['batch'] != shadows['dynamic'], shadows
+    assert shadows['pad'] != shadows['batch'], shadows
     assert drive['stopped'] and 25 <= drive['travel'] <= 60, drive['travel']
     assert all(abs(p['z'] - (1054 + (p['x']-1080)*.10)) < 1 for p in drive['steps'])
     for v in views.values():

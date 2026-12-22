@@ -91,3 +91,7 @@
 ## Zámecké náměstí – průjezd a obrubníky TEST
 - Tmavá linie v pohledu east byla svislá stěna generického obrubníku. Na souvislé žulové ploše se nyní vynechávají automatické obrubníky silnic s rezervou 1,05 m od hran. Snížené přechody, samostatné ostrůvky a kolize beze změny. Tři kontrolní paprsky po opravě zasáhly dlažbu.
 - .venv/bin/python dev/check-route.py verified nyní po kontrole 171 bodů a 70 modelů ve čtyřech pohledech spustí simulovanou jízdu. V izolované relaci nastaví výchozí pozici Octavie, poté herní smyčka zpracuje W a S. Chromium se SwiftShaderem, 37,37 m a zastavení před i po úpravě. Všech 15 testů prošlo. Zbývá měření na cílovém GPU.
+
+## Zámecké náměstí – kontakt aut a brzdné stopy TEST
+- V režimu #squaregfx5=1 při vypnutých dynamických stínech jedna společná síť kopíruje dlažbu pod garážovými vozidly na náměstí. Původní plochý stín se po dobu náhrady skryje. Úseky brzdných stop na náměstí se naklánějí podle výšek koncových bodů. Fyzika a ovládání beze změny.
+- Dev/test 16/16, SHA a LOD ověřeny. Chromium SwiftShader přes dev/check-route.py final-contacts ověřilo 171 bodů, 70 modelů ve čtyřech pohledech a jízdu Octavií 37,36 m do zastavení. Čtyři úseky stop, po zastavení společný stín zapnutý a původní vypnutý. Přechod na dynamické stíny pokrývá jednotkový test. Výkon na cílovém GPU dosud nezměřen.

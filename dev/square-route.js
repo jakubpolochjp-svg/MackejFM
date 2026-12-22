@@ -48,7 +48,10 @@ window.squareRoute.drive=()=>{
     const stopped=braking&&Math.abs(vehicle.speed)<=.5;
     if(stopped||performance.now()>deadline){
       keys.clear();
-      window.squareRoute.result={kind:vehicle.kind,travel:vehicle.driven-start,steps,stopped};
+      const batch=scene.getObjectByName('Zámecké náměstí – kontakt aut');
+      const pad=vehicle.mesh.getObjectByName('garage-contact');
+      const shadows={batch:batch?.visible,pad:pad?.visible,dynamic:sun.castShadow};
+      window.squareRoute.result={kind:vehicle.kind,travel:vehicle.driven-start,steps,stopped,shadows,marks:SK.n};
       return;
     }
     requestAnimationFrame(sample);
