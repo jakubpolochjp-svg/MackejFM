@@ -82,6 +82,106 @@
     }
     return true;
   }
+  // One shared atlas. Each cell has overscan for the view-dependent window
+  // reveal. Draw in local canvas coordinates, from back wall to foreground.
+  function roomAtlas(makeCanvas){
+    const c=makeCanvas();c.width=c.height=1024;
+    const g=c.getContext('2d');
+    const rect=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h);};
+    const oval=(x,y,w,h,color,angle=0)=>{
+      g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,angle,0,Math.PI*2);g.fill();
+    };
+    const gradient=(x,y,r,a,b)=>{
+      const light=g.createRadialGradient(x,y,0,x,y,r);
+      light.addColorStop(0,a);light.addColorStop(1,b);return light;
+    };
+    const wood='#422e2b',iron='#252331',gold='#b18348';
+    function lamp(x,y){
+      rect(x-1,0,2,y,iron);
+      rect(0,0,256,256,gradient(x,y,82,'#fff2bda6','#ffe8a500'));
+      oval(x,y,19,12,wood);rect(x-19,y,38,5,gold);
+      oval(x,y+5,18,3,'#ffffea');oval(x,y+7,5,4,'#fffce2');
+    }
+    function plant(x,y,s){
+      g.save();g.translate(x,y);g.scale(s,s);
+      for(let j=0;j<9;j++){
+        const a=(j-4)*.31;
+        oval(12*Math.sin(a),-14-12*Math.cos(a),4,15,j%2?'#314337':'#546244',a);
+      }
+      rect(-9,-14,18,14,'#975639');rect(-11,-15,22,4,'#c98758');g.restore();
+    }
+    function picture(x,y,w,h){
+      rect(x,y,w,h,wood);rect(x+3,y+3,w-6,h-6,'#e9cda3');
+      rect(x+7,y+7,w-14,h-14,'#718289');
+      oval(x+w*.58,y+h*.38,5,5,'#ffcc7b');
+      rect(x+7,y+h*.6,w-14,h*.4-7,'#435555');
+    }
+    for(let i=0;i<16;i++){
+      g.save();g.translate((i%4)*256,(i>>2)*256);
+      g.beginPath();g.rect(0,0,256,256);g.clip();
+      const side=i%2,focus=side?165:92;
+      rect(0,0,256,256,gradient(focus,98,190,'#fff0c8','#76534b'));
+      rect(0,164,256,92,'#563731');rect(0,161,256,5,gold);
+      for(let j=0;j<8;j++)rect(16+j*32,171,27,42,'#714834');
+      rect(0,214,256,42,'#332832');
+      if(i<4){ // dining rooms
+        if(i<2)picture(side?55:141,79,57,45);
+        else{
+          const x=side?77:180;
+          oval(x,104,39,39,wood);rect(x-39,104,78,78,wood);
+          oval(x,104,34,34,'#825844');rect(x-34,104,68,78,'#825844');
+          for(let j=0;j<3;j++)rect(x-34,102+j*24,68,4,wood);
+          plant(x,148,1.3);
+        }
+        lamp(focus,56+i*5);
+        for(const x of [57,189]){
+          rect(x-20,145,40,9,wood);
+          for(let k=-18;k<=18;k+=9)rect(x+k,150,3,69,wood);
+        }
+        rect(118,178,11,45,iron);oval(123,218,36,4,iron);
+        oval(123,180,69,7,wood);oval(123,176,69,5,'#bd855b');
+        plant(side?145:90,174,.77);
+        rect(side?88:148,165,14,9,'#ffedcb');oval(side?95:155,174,13,2,'#efcca5');
+      }else if(i<8){ // illuminated shelves
+        for(let x=28;x<236;x+=65){
+          if((i===6&&x===93)||(i===7&&x===158)){
+            picture(x+6,76,51,60);plant(x+31,180,1.45);continue;
+          }
+          rect(x,48,62,132,wood);
+          for(let r=0;r<4;r++){
+            const y=52+31*r;
+            rect(x+3,y,56,28,gradient(x+31,y,40,'#ffebae','#a26a43'));
+            rect(x+4,y,54,2,'#ffffd3');
+            for(let j=0;j<4;j++){
+              const h=7+(r*7+j*3+i+x)%13;
+              rect(x+7+j*12,y+28-h,9,h,[iron,'#8e4839','#e6b981','#466362'][(j+r+i)%4]);
+              rect(x+8+j*12,y+31-h,7,2,'#ecc181');
+            }
+          }
+        }
+        rect(35,183,187,52,wood);rect(30,180,197,6,gold);plant(focus,180,.83);
+      }else if(i<12){ // display counters
+        lamp(focus,57);picture(side?52:154,82,49,60);
+        for(let j=0;j<3;j++){
+          const x=45+j*59,y=158-((j+i)%3)*16;
+          rect(x,y,53,220-y,['#795348','#4a5550','#ac8051'][j]);
+          rect(x-2,y,57,4,'#ffdda0');
+          if(j===1||i%2)plant(x+26,y,.8+j*.14);
+          else{oval(x+27,y-13,12,14,'#466164');rect(x+21,y-35,12,18,'#466164');}
+        }
+      }else{ // upper rooms
+        if(i<14)picture(94,90,64,48);
+        else for(let j=0;j<7;j++)rect(0,40+j*10,256,5,'#916957');
+        for(const x of [16,179])for(let j=0;j<10;j++)
+          rect(x+6*j,0,7,244,j%2?'#804c3d':'#aa7253');
+        rect(focus-2,124,4,63,wood);rect(focus-19,120,38,25,'#ffe4a0');
+        rect(0,0,256,256,gradient(focus,142,54,'#fff3c194','#fff2c000'));
+        rect(32,185,192,43,wood);plant(side?95:153,185,.88);
+      }
+      g.restore();
+    }
+    return c;
+  }
   // Packed once, shared by both LODs. RGB = pane UV and room key (zero
   // reserved for masonry). Alpha = bounce from the square's fixed lanterns.
   function nightFront(THREE,g,m,y,entry,lamps){
@@ -104,32 +204,56 @@
       }
       packed[i*4+3]=Math.round(255*Math.min(1,energy));
     }
+    // Keep the decorative style consistent across adjacent panes of a shop.
+    const house=Number(m.name.match(/nám\. (\d+)/)?.[1]);
+    const type=[22,25,43,1259,1264].includes(house)?0:
+      [42,44,48,1249,1250,1255].includes(house)?1:2;
+    g.setAttribute('fmStyle',new THREE.BufferAttribute(new Uint8Array(count).fill(type),1));
     g.setAttribute('fmPane',new THREE.BufferAttribute(packed,4,true));
     return true;
   }
-  function nightMaterial(material,night){
+  function nightMaterial(material,night,rooms){
     const lit=material.clone();
     lit.onBeforeCompile=shader=>{
       shader.uniforms.fmDusk=night;
-      shader.vertexShader='attribute vec4 fmPane; varying vec4 vPane; varying float vFloor;\n'+shader.vertexShader.replace(
-        '#include <begin_vertex>','#include <begin_vertex>\nvPane=fmPane; vFloor=position.y;');
-      shader.fragmentShader='uniform float fmDusk; varying vec4 vPane; varying float vFloor;\n'+shader.fragmentShader.replace(
+      shader.uniforms.fmRooms={value:rooms};
+      const varying='varying vec4 vPane; varying vec4 vRoomRay; varying float vFloor;\n';
+      shader.vertexShader='attribute vec4 fmPane; attribute float fmStyle; '+varying+shader.vertexShader.replace(
+        '#include <begin_vertex>',`#include <begin_vertex>
+        vPane=fmPane;
+        vFloor=position.y;
+        vec3 ray=(modelMatrix*vec4(position,1.)).xyz-cameraPosition;
+        // Match the dominant horizontal axis used by build_square_glass_full.
+        vRoomRay=vec4(abs(normal.z)>abs(normal.x)?ray.x:ray.z,ray.y,length(ray),fmStyle);`);
+      shader.fragmentShader='uniform float fmDusk; uniform sampler2D fmRooms; '+varying+shader.fragmentShader.replace(
         '#include <opaque_fragment>',`
-        if(fmDusk>0.001){
-          outgoingLight+=fmDusk*diffuseColor.rgb*(vec3(.024,.031,.048)+vec3(.54,.31,.135)*vPane.w);
-          if(vPane.z>0.001){
-            vec2 pane=vPane.xy;
-            float seed=vPane.z;
-            float shop=1.0-smoothstep(3.6,4.4,vFloor);
-            float occupied=step(.63-.44*shop,seed);
-            float warmth=fract(17.0*seed);
-            vec3 tint=mix(vec3(1.,.45,.16),vec3(1.,.79,.52),warmth);
-            vec2 edge=smoothstep(vec2(0.),vec2(.085),min(pane,1.-pane));
-            float curtain=.76+.24*smoothstep(.04,.26,min(pane.x,1.-pane.x));
-            float interior=(.36+.64*edge.x*edge.y)*curtain*(.46+.54*pane.y);
-            outgoingLight+=fmDusk*(tint*interior*occupied*(.23+.40*fract(seed*29.)+.16*shop)
-              +vec3(.017,.036,.068)*(.25+.75*pane.y));
+        outgoingLight+=fmDusk*diffuseColor.rgb*(vec3(.024,.031,.048)+vec3(.54,.31,.135)*vPane.w);
+        if(vPane.z>0.001){
+          vec2 pane=vPane.xy;
+          float seed=floor(vPane.z*255.+.5)/255.;
+          float shop=1.-smoothstep(3.6,4.4,vFloor);
+          float occupied=step(.63-.44*shop,seed);
+          vec3 tint=mix(vec3(1.,.53,.22),vec3(1.,.87,.67),fract(17.*seed));
+          vec2 edge=smoothstep(vec2(0.),vec2(.085),min(pane,1.-pane));
+          float interior=(.36+.64*edge.x*edge.y)*(.46+.54*pane.y);
+          vec3 room=vec3(.68);
+          if(vRoomRay.z<60.){
+            vec2 sight=vRoomRay.xy/max(.25,vRoomRay.z);
+            vec2 uv=.16+.68*pane+vec2(.135,.10)*sight;
+            float row=vFloor<4.?vRoomRay.w:3.;
+            vec2 tile=vec2(mod(floor(seed*255.+.5),4.),row);
+            vec3 decor=texture2D(fmRooms,(tile+vec2(uv.x,1.-uv.y))*.25).rgb;
+            float closeUp=1.-smoothstep(32.,60.,vRoomRay.z);
+            room=mix(room,.045+decor*1.35,closeUp);
+            // Blue sky reflection grows at grazing angles. In daylight the
+            // interior is subdued behind the existing baked glass gradient.
+            float glare=dot(sight,sight);
+            outgoingLight=mix(outgoingLight,outgoingLight*.63+decor*.105,
+              closeUp*(1.-fmDusk)*(1.-glare*.75));
+            outgoingLight+=closeUp*glare*vec3(.032,.054,.085)*(.25+.75*pane.y);
           }
+          outgoingLight+=fmDusk*(tint*room*interior*occupied*(.23+.40*fract(seed*29.)+.16*shop)
+            +vec3(.017,.036,.068)*(.25+.75*pane.y));
         }
         #include <opaque_fragment>`);
     };
@@ -179,6 +303,11 @@
       const map=new THREE.Texture(plasterTile(options.makeCanvas));map.flipY=false;map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;map.anisotropy=Math.max(1,Math.min(4,Number(options.anisotropy)||1));map.needsUpdate=true;
       plaster=new THREE.MeshLambertMaterial({vertexColors:true,map,side:THREE.DoubleSide});
     }catch(e){console.warn('Square plaster fallback',e);}
+    let rooms=null;
+    if(options.night&&options.gfx2&&options.makeCanvas)try{
+      rooms=new THREE.Texture(roomAtlas(options.makeCanvas));
+      rooms.flipY=false;rooms.colorSpace=THREE.SRGBColorSpace;rooms.needsUpdate=true;
+    }catch(e){console.warn('Square window fallback',e);}
     const lit=new Map();
     await Promise.all(models.map(async m=>{
       let g,materials=[];
@@ -192,9 +321,9 @@
         const glassOK=pilot&&options.gfx2&&options.glass&&applyGlass(g,options.glass[m.id]);
         const images=await Promise.all(m.images.map((url,i)=>tex(url,options.gfx2&&m.id==="BU.29274925"?i:-1)));
         materials=[plasterOK?plaster:solid,...images.map(map=>new THREE.MeshLambertMaterial({map,vertexColors:true,side:THREE.DoubleSide}))];
-        if(glassOK&&options.night&&nightFront(THREE,g,m,y,options.glass[m.id],options.lamps||[])){
+        if(glassOK&&rooms&&nightFront(THREE,g,m,y,options.glass[m.id],options.lamps||[])){
           const base=materials[0];
-          if(!lit.has(base))lit.set(base,nightMaterial(base,options.night));
+          if(!lit.has(base))lit.set(base,nightMaterial(base,options.night,rooms));
           materials[0]=lit.get(base);
         }
         for(const e of m.extraMaterials||[]){

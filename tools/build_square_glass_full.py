@@ -28,16 +28,28 @@ for f in sorted((p/'fm-data').glob('square-block-[0-9][0-9].js')):
   unique,inv=np.unique(np.round(pos[verts],4),axis=0,return_inverse=True)
   remap=np.full(len(pos),-1);remap[verts]=inv;tt=remap[tri];edge=np.vstack([tt[:,[0,1]],tt[:,[1,2]],tt[:,[2,0]]]);g=coo_matrix((np.ones(len(edge)),(edge[:,0],edge[:,1])),shape=(len(unique),len(unique)))
   n,labels=connected_components(g,directed=False);lo=np.full(n,np.inf);hi=np.full(n,-np.inf);np.minimum.at(lo,labels,unique[:,1]);np.maximum.at(hi,labels,unique[:,1])
-  frac=np.clip((unique[:,1]-lo[labels])/np.maximum(.05,hi[labels]-lo[labels]),0,1)
-  # Local horizontal coordinate and constant room key across each connected pane.
+  # Join a transom to the opening directly below it. A single room and
+  # light switch must span both pieces, even when a frame splits the mesh.
+  centres=np.array([unique[labels==k][:,[0,2]].mean(axis=0) for k in range(n)])
+  widths=np.array([np.ptp(unique[labels==k][:,[0,2]],axis=0).max() for k in range(n)])
+  group=np.arange(n)
+  for top in np.flatnonzero(hi-lo<.9):
+   candidates=np.flatnonzero((hi-lo>=1.) & (abs(hi-lo[top])<.16)
+      & (np.linalg.norm(centres-centres[top],axis=1)<.18)
+      & (abs(widths-widths[top])<.28))
+   if len(candidates)==1:
+    group[top]=candidates[0]
+  openings=group[labels]
   uv=np.zeros((len(unique),2),dtype='u1')
-  for pane in range(n):
-   mask=labels==pane
+  frac=np.zeros(len(unique))
+  for pane in np.unique(openings):
+   mask=openings==pane
    xyz=unique[mask]
    axis=0 if np.ptp(xyz[:,0])>=np.ptp(xyz[:,2]) else 2
    uv[mask,0]=np.rint(255*(xyz[:,axis]-xyz[:,axis].min())/max(.05,np.ptp(xyz[:,axis])))
-   x,y,z=xyz.mean(axis=0)
+   frac[mask]=(xyz[:,1]-xyz[:,1].min())/max(.05,np.ptp(xyz[:,1]))
+   x,y,z=unique[labels==pane].mean(axis=0)
    uv[mask,1]=round((m['x']+x)*37+(m['z']+z)*71+y*53)%256
-  out[m['id']]={'room':base64.b64encode(uv[inv].tobytes()).decode(),'indices':base64.b64encode(verts.astype(dtype).tobytes()).decode(),'height':base64.b64encode(np.rint(frac[inv]*255).astype('u1').tobytes()).decode(),'vertices':m['vertices'],'panes':n,'triangles':len(tri),'indexType':'u32' if dtype=='<u4' else 'u16'}
+  out[m['id']]={'room':base64.b64encode(uv[inv].tobytes()).decode(),'indices':base64.b64encode(verts.astype(dtype).tobytes()).decode(),'height':base64.b64encode(np.rint(frac[inv]*255).astype('u1').tobytes()).decode(),'vertices':m['vertices'],'panes':n,'openings':len(np.unique(openings)),'triangles':len(tri),'indexType':'u32' if dtype=='<u4' else 'u16'}
   print(m['id'],n,len(verts),flush=True)
 (p/'fm-data/square-gfx-glass.js').write_text('window.FM_DATA.squareGfxGlass='+json.dumps(out,separators=(',',':'))+';\n')

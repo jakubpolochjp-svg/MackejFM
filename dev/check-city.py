@@ -45,6 +45,9 @@ if '--night' in sys.argv:
     html=html.replace('2026-12-21T15:30:00Z','2026-12-22T21:16:00Z')
     # Skip the initial sunset transition to compare the same fully dark frame.
     html=html.replace('lighting.night+=(target-lighting.night)*(1-Math.exp(-dt*2.4));','lighting.night=target;')
+if '--day-check' in sys.argv and '--night' in sys.argv:
+    html=html.replace('new Date("2026-12-22T21:16:00Z")',
+                      'new Date(window.qaDay?"2026-12-22T13:00:00Z":"2026-12-22T21:16:00Z")')
 with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
@@ -97,10 +100,18 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
                'vychod':[1164,1092,1181,1082,2,2.2],
                'kvetiny':[1149,1099,1146,1112,2,2.3],
                'penzion':[1140,1060,1140,1046,2,2.3]}
+        if '--windows' in sys.argv:
+            shots={'hotel-detail':[1100,1099,1098,1104,1.7,1.75],
+                   'hotel-z-boku':[1103,1100,1098,1104,1.7,1.75],
+                   'obchody':[1149,1106,1146,1112,1.7,1.7],**shots}
         if '--all' in sys.argv:
             shots.update({('vychod-detail' if k=='vychod' else k):v for k,v in standard.items()})
             shots['vykon']=shots['silesia']
+    if '--day-check' in sys.argv and '--night' in sys.argv and '--windows' in sys.argv:
+        shots.update({'den-hotel':shots['hotel-detail'],'den-obchody':shots['obchody']})
     for name, pose in shots.items():
+        if name=='den-hotel':
+            page.evaluate('()=>{window.qaDay=true;squareRoute.setQuality(2)}')
         if '--all' in sys.argv and '--fronts' in sys.argv and name in ('hrbitov','vykon'):
             page.evaluate('q=>squareRoute.setQuality(q)', 0 if name=='vykon' else 1)
         if '--entries' in sys.argv:

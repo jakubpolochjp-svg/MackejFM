@@ -1,4 +1,9 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Náměstí 4 · Výlohy
+- 30 domů a zámek používají společnou procedurální texturu 1024 × 1024 se 16 ilustrativními variantami interiérů. Poloha pohledu mění výřez. Detail mizí mezi 32 a 60 metry. Interiéry nejsou průchozí a neodpovídají přesnému vybavení obchodů.
+- Generátor tools/build_square_glass_full.py spojuje 12 nadsvětlíků s příslušným oknem. Kontrolní záběry přes .venv/bin/python dev/check-city.py shops-after --fronts --windows --night --all --day-check.
+- Prošlo 21 testů a 26 pohledů ve WebGL. Ve 24 párech se nezměnil počet trojúhelníků ani vykreslovacích volání. Čas GPU na hráčově zařízení nezměřen.
+
 ## Náměstí 3 a spouštění v Codespaces
 - Vývoj v development. Po ověření hry doručit opravy i do main bez přepisování historie. Spouštěč dev/play.py načítá na portu 8173 aktuální main při otevření hry. Test dvou vydání a selhání aktualizace spustí python3 dev/test-play.py.
 - Sklo 30 domů a zámku podle původních materiálů GLB. tools/build_square_glass_full.py vytváří souřadnice každé tabule a stálý klíč světla. Deset luceren používá společné polohy pro modely a simulovaný odraz na stěnách. Nové atributy sdílejí oba stupně detailu. Simulace neobsahuje skutečné interiéry.

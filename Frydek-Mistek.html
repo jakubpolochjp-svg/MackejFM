@@ -254,7 +254,7 @@ h1{text-shadow:0 6px 50px #0008}
   </fieldset>
   <div class="launch"><button id="start" class="primary" disabled>Načítám hru…</button><button id="garageMenu">Garáž</button><button id="about">Zdroje a přesnost</button></div>
   <div class="rule"></div><div class="controls"><span><kbd>W A S D</kbd> pohyb / řízení</span><span><kbd>E</kbd> nastoupit / vystoupit</span><span><kbd>Mezerník</kbd> ruční brzda / drift</span><span><kbd>S</kbd> brzda / couvání</span><span><kbd>G</kbd> garáž</span><span><kbd>M</kbd> mapa</span><span><kbd>L</kbd> auto / den / soumrak / noc</span><span><kbd>Shift</kbd> sprint</span><span><kbd>H</kbd> klakson</span><span><kbd>Tab</kbd> celá mapa</span><span><kbd>N</kbd> hudba</span><span><kbd>Q</kbd> kvalita grafiky</span><span><kbd>1–5</kbd> zbraně</span><span><kbd>Myš</kbd> střelba / míření</span><span><kbd>T</kbd> nabít</span><span><kbd>F</kbd> mise / akce</span><span><kbd>J</kbd> seznam misí</span><span><kbd>V</kbd> pohled</span></div></div>
-  <div class="credit">ČÚZK / Zeměměřický úřad · © OpenStreetMap přispěvatelé · <span id="squareVersion">Náměstí 3</span></div>
+  <div class="credit">ČÚZK / Zeměměřický úřad · © OpenStreetMap přispěvatelé · <span id="squareVersion">Náměstí 4</span></div>
 </section>
 <div id="garagePanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="garageTitle" hidden><article>
 <button id="garageClose">Zavřít</button><div class="cap">Frýdek / vozový park</div><h2 id="garageTitle">Garáž</h2>
@@ -303,8 +303,8 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/square-block-lod.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js?v=prahy2"></script>
-<script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=okna3"></script>
-<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=okna3"></script>
+<script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=vylohy4"></script>
+<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=vylohy4"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
 <script defer charset="utf-8" src="fm-data/octavia_estate.js?v=1"></script>
 <script defer charset="utf-8" src="fm-data/batch-car-exteriors.js?v=1"></script>
@@ -6062,7 +6062,7 @@ async function bootCity(){
       }),anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
   }catch(e){console.warn('Square block pilot disabled',e);}
   const badge=document.getElementById('squareVersion');
-  if(badge)badge.textContent='Náměstí 3 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
+  if(badge)badge.textContent='Náměstí 4 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
   // Decide between imported and legacy hotel models only after texture preparation.
   try{mkAfrika();}catch(e){console.warn('mkAfrika',e);}
   for(const building of buildings)roofModel(building);
