@@ -129,7 +129,7 @@
     await Promise.all(models.map(async m=>{
       let g,materials=[];
       try{
-        const y=ground(m.x,m.z);if(!Number.isFinite(y))throw Error('Square block ground');
+        const y=ground(m.x,m.z,m);if(!Number.isFinite(y))throw Error('Square block ground');
         if(m.indexType==='u32'&&options.uint32===false)throw Error('32-bit indices unsupported');
         g=geometry(THREE,m);
         const pilot=options.gfx&&options.ao&&options.ao[m.id];

@@ -303,7 +303,7 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js"></script>
-<script defer charset="utf-8" src="fm-data/square-block-runtime.js"></script>
+<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=frontage1"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
 <script defer charset="utf-8" src="fm-data/octavia_estate.js?v=1"></script>
 <script defer charset="utf-8" src="fm-data/batch-car-exteriors.js?v=1"></script>
@@ -588,10 +588,20 @@ scene.background=new THREE.Color('#a5c8db');
 scene.fog=new THREE.FogExp2('#b7cfda',.00162);
 const camera = new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.08,3650);
 camera.rotation.order='YXZ';
+// Shared by context creation and the Q selector. #city=0 restores the previous look.
+const cityLook=!/(?:[#&])city=0(?:&|$)/.test(location.hash);
+function startupQuality(){
+  const requested=location.href.match(/[#&?]q=([0-2])(?:&|$)/);
+  if(requested)return Number(requested[1]);
+  try{
+    const saved=localStorage.getItem('fmQuality');
+    if(saved!==null&&/^[0-2]$/.test(saved))return Number(saved);
+  }catch{}
+  return cityLook?1:0;
+}
+const fmQ=startupQuality();
 let renderer;
 try {
-  // v49: MSAA only above 'Výkon' (graphics.js POL.quality: #q=N, else the saved choice, else 0); it is fixed at context creation
-  const fmQ=/[#&?]q=([0-2])/.test(location.href)?+RegExp.$1:(()=>{try{const v=localStorage.getItem('fmQuality');return v!=null&&/^[0-2]$/.test(v)?+v:0;}catch(e){return 0;}})();
   renderer = new THREE.WebGLRenderer({antialias:fmQ>0,powerPreference:'high-performance'});
 } catch (err) {
   $('start').textContent='WebGL není dostupné';
@@ -4790,6 +4800,34 @@ function zamecka230Build(b){
 }
 
 const FM_ZAMECKA_ACTIVE=new Map();
+// GLB zero is the street elevation. Courtyards slope away on both rows.
+// Move the whole mesh, including its buried plinth and both levels of detail.
+function squareEntryGround(x,z,model){
+  const base=groundMesh(x,z);
+  if(!model?.name?.startsWith('Zámecké nám.'))return base;
+  // Castle passage paving is 18 cm below its local origin.
+  if(model.id==='BU.29274925')return groundMesh(1045.6,1052.1)+.18+.019;
+  const north=z>=1018&&z<=1040,south=z>=1100&&z<=1140;
+  if(x<1055||x>1185||!(north||south))return base;
+  const ring=buildings.find(b=>b[0]===model.id)?.[2]?.[0];
+  if(!ring)return base;
+  const dir=north?1:-1;
+  let front=null,best=-Infinity;
+  for(let i=0;i<ring.length;i++){
+    const [ax,az]=ring[i],[bx,bz]=ring[(i+1)%ring.length];
+    const score=dir*((az+bz)/2-z);
+    if(Math.abs(bx-ax)<=Math.max(1,Math.abs(bz-az))||score<=best||score<2)continue;
+    front=[ax,az,bx,bz];best=score;
+  }
+  if(!front)return base;
+  const [ax,az,bx,bz]=front;
+  let high=-Infinity;
+  for(let i=0;i<=20;i++){
+    const t=i/20;
+    high=Math.max(high,groundMesh(ax+(bx-ax)*t,az+(bz-az)*t+dir*.18));
+  }
+  return high+.019; // same paving lift as zamSurfaceDetail
+}
 let FM_SQUARE_BLOCK=new Map();
 const FM_SQUARE_RINGS=new Set();
 function roofModel(b) {
@@ -5999,18 +6037,18 @@ async function bootCity(){
   // Prepare all textures before hiding any existing model. Failure retains original.
   try{
     if(window.FMSquareBlock)FM_SQUARE_BLOCK=await window.FMSquareBlock.prepare(
-      THREE,[...(window.FM_DATA.squareBlock01||[]),...(/(?:[#&])squareblock=1(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock02||[])),...(/(?:[#&])squareblock=[12](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock03||[])),...(/(?:[#&])squareblock=[123](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock04||[])),...(/(?:[#&])squareblock=[1234](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock05||[])),...(/(?:[#&])squareblock=[12345](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock06||[])),...(/(?:[#&])squareblock=[123456](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock07||[])),...(/(?:[#&])squareblock=[1-7](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock08||[])),...(/(?:[#&])squareblock=[1-8](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock09||[])),...(/(?:[#&])squareblock=[1-9](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock10||[])),...(/(?:[#&])squareblock=(?:[1-9]|10)(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock11||[]))].filter(m=>!FM_ZAMECKA_ACTIVE.has(m.id)),groundMesh,
+      THREE,[...(window.FM_DATA.squareBlock01||[]),...(/(?:[#&])squareblock=1(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock02||[])),...(/(?:[#&])squareblock=[12](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock03||[])),...(/(?:[#&])squareblock=[123](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock04||[])),...(/(?:[#&])squareblock=[1234](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock05||[])),...(/(?:[#&])squareblock=[12345](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock06||[])),...(/(?:[#&])squareblock=[123456](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock07||[])),...(/(?:[#&])squareblock=[1-7](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock08||[])),...(/(?:[#&])squareblock=[1-8](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock09||[])),...(/(?:[#&])squareblock=[1-9](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock10||[])),...(/(?:[#&])squareblock=(?:[1-9]|10)(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock11||[]))].filter(m=>!FM_ZAMECKA_ACTIVE.has(m.id)),squareEntryGround,
       !/(?:[#&])squareblock=0(?:&|$)/.test(location.hash),window.FMSquareBlock.loadImage,
       /(?:[#&])squarelod=0(?:&|$)/.test(location.hash)?{}:(window.FM_DATA.squareBlockLod||{}),
-      {anisotropy:/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
+      {anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
   }catch(e){console.warn('Square block pilot disabled',e);}
   for(const building of buildings)roofModel(building);
   for(const layer of [...tileRoofs,castleCopper,roofMembrane,roofMetal,roofLead,roofBrick,...MK_WALL_LAYERS,...MK_ROOF_LAYERS,...archWalls,...polAccentLayers(),...bareWalls,...plasterWalls.values(),...landmarkWalls.values(),...Object.values(wallAccents)])layer.render();
   const oldPustkyTree=trees.find(t=>Math.hypot(t[0]-1160.61,t[1]-983.16)<.15);
   if(oldPustkyTree){[oldPustkyTree[0],oldPustkyTree[1]]=pusPoint(48.2,21.3);}
   green();
-  squareDetails();
-  polGuard('frydek-square-surfaces',zamSurfaceDetail);
+  squareDetails(cityLook);
+  polGuard('frydek-square-surfaces',()=>zamSurfaceDetail('square',cityLook));
   polGuard('frydek-streets-west',()=>zamSurfaceDetail('west'));
   polGuard('frydek-zamecka-wall',zam229Wall);
   polGuard('frydek-streets-east',()=>zamSurfaceDetail('east'));
@@ -6481,7 +6519,7 @@ function tgm224Surface(){
  TGM224={swatches,road:'202753916',length,crossings:1,curbVisual:true,atlasY:.064,physicalChange:false,quads:ix.length/6};
 }
 
-function zamSurfaceDetail(side='square'){
+function zamSurfaceDetail(side='square',enhanced=false){
   const [X,Z,Wd,Hd]=side==='west'?[1003,899,188,167]:side==='east'?[1179,941,109,187]:[1034,984,251,145];
   const scale=Math.min(16,renderer.capabilities.maxTextureSize/Wd);
   const c=document.createElement('canvas');c.width=Math.floor(Wd*scale);c.height=Math.floor(Hd*scale);
@@ -6524,7 +6562,7 @@ function zamSurfaceDetail(side='square'){
       for(let i=0;i<2800;i++)rect(rand()*192,rand()*192,1+rand()*3,1+rand()*3,rand()>.46?'#354e2944':'#c3ba754f');
     }
     // GFX5: baked stone microrelief, no additional GPU texture or geometry.
-    if(side==='square'&&kind<=3&&/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash)){
+    if(side==='square'&&kind<=3&&(enhanced||/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash))){
       const img=g.getImageData(0,0,192,192),a=img.data,src=new Uint8ClampedArray(a),r=rng(50921+kind*7919);
       for(let y=0;y<192;y++)for(let x=0;x<192;x++){
         const i=(y*192+x)*4, left=(y*192+(x+191)%192)*4, up=(((y+191)%192)*192+x)*4;
@@ -6534,7 +6572,7 @@ function zamSurfaceDetail(side='square'){
       }
       g.putImageData(img,0,0);
     }
-    if(side==='square'&&kind<=3&&/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash)){
+    if(side==='square'&&kind<=3&&(enhanced||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash))){
       const grain=rng(77413+kind*211); // baked microdetail, same atlas and GPU footprint
       for(let i=0;i<3200;i++){
         const x=grain()*192,y=grain()*192,l=grain();
@@ -6564,7 +6602,7 @@ function zamSurfaceDetail(side='square'){
   stroke([...ZAM_SURF.island,ZAM_SURF.island[0]],'#aaa698',.16);
   // Bake metre-scale variation after tiling. Fine stone detail alone is
   // averaged away when the 192 px pattern occupies only 31 atlas pixels.
-  if(/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash)){
+  if(enhanced||/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash)){
     const noise=document.createElement('canvas');
     const random=rng(52941);
     gx.save();
@@ -6667,9 +6705,9 @@ function zamSurfaceDetail(side='square'){
   const m=new THREE.Mesh(geo,mat);m.name=side==='square'?'Zámecké náměstí – dlažba a návaznosti':'Frýdek – povrchy ulic '+side;m.receiveShadow=true;scene.add(m);
 }
 
-function squareDetails(){
+function squareDetails(enhanced=false){
   const contact=squareDetails.contact={pads:[],rim:[]};
-  const fit=/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash);
+  const fit=enhanced||/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash);
   // Extend only the underside. Keep the top, placement and collision radius intact.
   function support(g,offset,bottom,top,rx,rz){
     if(!fit)return [(bottom+top)/2,top-bottom];
@@ -9926,6 +9964,23 @@ function streetWorld(){
     const g=tile.getContext('2d'),x0=ix*W/2,z0=iz*D/2;
     g.setTransform(size/(W/2),0,0,size/(D/2),-ix*size,-iz*size);
     paintTile(g,x0,z0,W/2,D/2);
+    if(cityLook){
+      // Soft ambient contact follows the supplied rings, including the panel estates.
+      g.save();g.lineJoin='round';
+      const shade=ring=>{
+        if(!ring?.length)return;
+        g.beginPath();g.moveTo(...ring[0]);
+        for(let i=1;i<ring.length;i++)g.lineTo(...ring[i]);
+        g.closePath();
+        g.lineWidth=5;g.strokeStyle='#18212c12';g.stroke();
+        g.lineWidth=2;g.strokeStyle='#151c2840';g.stroke();
+      };
+      for(const b of buildings)shade(b[2][0]);
+      for(const pack of ['anenska','riviera','revize','zamecka']){
+        for(const m of window.FM_DATA[pack]?.models||[])for(const rings of m.rings)shade(rings[0]);
+      }
+      g.restore();
+    }
     let geometry=new THREE.PlaneGeometry(W/2,D/2,terrainGrid/2,terrainGrid/2);
     geometry.rotateX(-Math.PI/2);geometry.translate(x0+W/4,0,z0+D/4);
     const pos=geometry.attributes.position;
@@ -13848,13 +13903,11 @@ function buildRubikPlate(){
 // ================= POLISH LAYER · GRAPHICS =================
 const POL={
   uTime:{value:0},uNight:{value:0},uSky:{value:new THREE.Color('#b7cfda')},uSunDir:{value:new THREE.Vector3(0,1,0)},
-  // v49: level 0 = 'Výkon' (was 'Nízká': no shadow map, pixel ratio 1, no leaves, 1150 m view) is the default for everyone (weak GPUs
-  // stuttered on the old default 'Vysoká'); the player's own choice (Q / button) is remembered in localStorage; #q=N still wins
-  quality:/[#&?]q=([0-2])/.test(location.href)?+RegExp.$1:(()=>{try{const v=localStorage.getItem('fmQuality');return v!=null&&/^[0-2]$/.test(v)?+v:0;}catch(e){return 0;}})(),qualityNames:['Výkon','Střední','Vysoká'],
+  quality:fmQ,qualityNames:['Výkon','Střední','Vysoká'],
   time:0,frameNo:0,bob:0,shake:0,fov:65,shadowSize:0,shadowFocus:new THREE.Vector3(),shadowSun:new THREE.Vector3(),
   leaves:null,birds:null,halos:null,terrain:[],ready:false,sunVis:0
 };
-const POL_SHADOW_R=72;
+const POL_SHADOW_R=cityLook?116:72;
 function polHour(){return lighting.mode?[0,13,19.5,0][lighting.mode]:lighting.hour;}
 function polGuard(name,fn){
   const P=self.__prof,t=P?performance.now():0;            // dev profiling: window.__prof={} collects ms per subsystem
@@ -14012,13 +14065,41 @@ function polishTrees(){
   });
 }
 
+// One shared canopy mesh and material across core, outer OSM and Místek.
+function cityCanopy(detail=1){
+  const geometry=new THREE.IcosahedronGeometry(1,detail);
+  const p=geometry.attributes.position,colors=[];
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    // A continuous function of position keeps UV duplicates welded.
+    const r=.97+.10*Math.sin(x*6+z*3)*Math.cos(5*y-2*z)+.045*Math.sin(z*9+y*4);
+    p.setXYZ(i,x*r,y*r,z*r);
+    const v=.75+.32*y+.12*Math.sin(7*x+5*z);
+    colors.push(v*.91,v,v*.84);
+  }
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geometry.computeBoundingSphere();
+  const material=squareFoliageMaterial();
+  material.vertexColors=true;
+  material.color.setRGB(2.4,2.52,2.32);
+  return {geometry,material};
+}
+function polishCityTrees(){
+  const canopy=cityCanopy(),coarse=cityCanopy(0);
+  scene.traverse(o=>{
+    if(!o.isInstancedMesh||o.userData.fmTree!=='crown')return;
+    o.cityCrowns={near:canopy.geometry,far:coarse.geometry};
+    o.geometry=canopy.geometry;o.material=canopy.material;
+    o.computeBoundingSphere();
+  });
+}
 function polishFlags(){
   scene.traverse(o=>{
     if(!o.isMesh||o===sky)return;
     const geo=o.geometry,mat=o.material;
     const terrain=!o.isInstancedMesh&&geo.type==='PlaneGeometry'&&mat.map&&(geo.index?.count||0)>100000;
     const blob=mat.transparent||mat.depthWrite===false;
-    if(o.userData.fmTree){o.castShadow=false;o.receiveShadow=o.userData.fmTree==='crown';return;}
+    if(o.userData.fmTree){o.castShadow=cityLook&&o.userData.fmTree==='crown';o.receiveShadow=o.userData.fmTree==='crown';return;}
     if(o.isInstancedMesh){
       const tree=geo.type==='IcosahedronGeometry'||(geo.type==='CylinderGeometry'&&mat.color&&mat.color.getHexString()==='827259');
       o.castShadow=tree;o.receiveShadow=!blob;
@@ -14206,7 +14287,7 @@ function polishSetQuality(q,silent){
   const ratio=FMRenderPilot.baseRatio(POL.quality,devicePixelRatio); // original quality ceiling
   OUTER_CULL_AT=-Infinity;
   renderer.setPixelRatio(ratio);renderer.setSize(innerWidth,innerHeight);
-  const size=[0,0,1024][POL.quality];
+  const size=(cityLook?[0,1024,1536]:[0,0,1024])[POL.quality];
   if(size!==POL.shadowSize){
     POL.shadowSize=size;
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}
@@ -14269,6 +14350,7 @@ function polishInit(){
   polGuard('sky',polishSky);
   polGuard('terrain',polishTerrain);
   polGuard('trees',polishTrees);
+  if(cityLook)polGuard('city-canopy',polishCityTrees);
   if(!/nofacade/.test(location.hash))polGuard('facades',polishFacadeMaterials);
   polGuard('piers',()=>{POL.piers=polishPiers();});
   if(!/novice/.test(location.hash))polGuard('vice',viceInit);
@@ -14418,16 +14500,27 @@ function shcPass(rt,mask,clear){                 // static casters on 'mask' -> 
   try{renderer.setRenderTarget(SHC.dummy);renderer.render(scene,SHC.cam);}
   finally{for(const o of SHC.noCull)o.frustumCulled=false;renderer.clear=rc;sh.map=main;renderer.setRenderTarget(prev);}
 }
+const cityFocus=new THREE.Vector3();
+function shadowFocus(){
+  if(!cityLook)return camera.position;
+  // Follow the visible streets below elevated cameras, including the helicopter.
+  const p=camera.position,height=Math.max(0,p.y-groundMesh(p.x,p.z));
+  const lead=Math.min(300,32+height*1.65);
+  camera.getWorldDirection(cityFocus);
+  cityFocus.multiplyScalar(lead).add(p);
+  cityFocus.y=groundMesh(cityFocus.x,cityFocus.z)+8;
+  return cityFocus;
+}
 function shcFrame(dir){
   POL.frameNo++;
   const sh=sun.shadow,map=sh.map;
   if(SHC.front&&(!map||SHC.front.width!==map.width||SHC.front.height!==map.height)){SHC.front.dispose();SHC.back.dispose();SHC.front=SHC.back=null;SHC.valid=false;}
   if(!SHC.front&&map){SHC.front=map.clone();SHC.back=map.clone();SHC.dummy??=new map.constructor(1,1);SHC.valid=false;}
   if(!SHC.front){       // first update after (re)enabling: three creates the map with every caster
-    SHC.use=false;SHC.mapOK=false;shcPlace(shcAnchor(dir,camera.position,SHC.want),dir);
+    SHC.use=false;SHC.mapOK=false;shcPlace(shcAnchor(dir,shadowFocus(),SHC.want),dir);
     renderer.shadowMap.needsUpdate=true;POL.shadowKick=false;return;
   }
-  const want=shcAnchor(dir,camera.position,SHC.want);
+  const want=shcAnchor(dir,shadowFocus(),SHC.want);
   if(typeof DX!=='undefined'){const k=DX.blasts+':'+DX.gone;if(DX.dying.length||k!==SHC.dxk){SHC.dirty=true;SHC.dxk=k;}}
   let dyn=false,part=false;
   if(!SHC.valid||POL.shadowKick||want.distanceTo(SHC.fT)>60||dir.angleTo(SHC.fDir)>.035){   // start, teleport, quality, L key: rebuild now
@@ -14450,8 +14543,10 @@ function shcFrame(dir){
   if(POL.frameNo%(state.driving?5:7)===0)SHC.due=true;
   if(dyn||(SHC.due&&!(part&&SHC.SEP))){renderer.shadowMap.needsUpdate=true;SHC.due=false;SHC.stats.dyn++;if(SHC.TILE&&SHC.mapOK)shcArm();}   // a due update after a partition frame moves 1 frame later
 }
-const FM_SQUARE_LIGHT2=/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash);
-const FM_SQUARE_BOUNCE=/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash);
+const FM_SQUARE_LIGHT2=cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash);
+const FM_SQUARE_BOUNCE=cityLook||/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash);
+const CITY_PALETTE={sun:new THREE.Color('#ffdfa9'),sky:new THREE.Color('#b6d2fb'),
+  zenith:new THREE.Color('#357ec3'),haze:new THREE.Color('#e3d8c8')};
 function polishSun(dt){
   const dir=POL.shadowSun.copy(sun.position).normalize();
   POL.uSunDir.value.copy(dir);
@@ -14463,19 +14558,30 @@ function polishSun(dt){
   POL.uNight.value=n;
   const dayK=1-n;sun.intensity*=1+1.25*dayK;hemisphere.intensity*=1-.36*dayK;fillLight.intensity*=1-.45*dayK;
   FM_PILOT.grade();
+  if(cityLook){
+    // Cool diffuse skylight and warm direct light retain detail in the shade.
+    const daylight=dayK*dayK;
+    sun.color.lerp(CITY_PALETTE.sun,daylight*.52);
+    hemisphere.color.lerp(CITY_PALETTE.sky,daylight*.74);
+    hemisphere.intensity*=1-.15*daylight;
+    sky.material.uniforms.top.value.lerp(CITY_PALETTE.zenith,daylight*.82);
+    sky.material.uniforms.horizon.value.lerp(CITY_PALETTE.haze,daylight*.65);
+    scene.fog.color.lerp(CITY_PALETTE.haze,daylight*.64);
+    POL.uSky.value.copy(scene.fog.color);
+  }
   if(FM_SQUARE_LIGHT2&&window.FMSquareBlock){
     const look=window.FMSquareBlock.lightProfile(camera.position.x,camera.position.z,n,FM_SQUARE_BOUNCE);
     sun.intensity*=look.sun;hemisphere.intensity*=look.hemi;fillLight.intensity*=look.fill;
     sun.color.g*=look.g;sun.color.b*=look.b;
   }
 
-  const enabled=POL.quality>0&&state.active&&!state.mode&&n<.86&&POL.shadowSize>0;
+  const enabled=POL.quality>0&&(state.active||cityLook)&&!state.mode&&n<.86&&POL.shadowSize>0;
   if(sun.castShadow!==enabled){sun.castShadow=enabled;POL.shadowKick=true;}
   shcRestore();
   if(!enabled){SHC.mapOK=false;return;}
   if(SHC.ok){try{shcFrame(dir);return;}catch(err){console.warn('Polish: shadow cache off',err);SHC.ok=false;}}
   SHC.use=false;SHC.mapOK=false;   // fallback: every caster each update (pre-v40 behaviour)
-  const focus=camera.position;
+  const focus=shadowFocus();
   POL_F.copy(dir);POL_X.crossVectors(POL_UP,POL_F).normalize();POL_Y.crossVectors(POL_F,POL_X);
   const texel=(2*POL_SHADOW_R)/POL.shadowSize;
   let cx=Math.round(POL_X.dot(focus)/texel)*texel,cy=Math.round(POL_Y.dot(focus)/texel)*texel,cz=POL_F.dot(focus);
@@ -22366,7 +22472,9 @@ function outerLandTexture(O){
   g.strokeStyle='#4e8288';g.lineCap='round';
   for(const [w,fr] of O.l){g.lineWidth=Math.max(1,w*sx);g.beginPath();for(let i=0;i<fr.length;i+=2){const x=(fr[i]/10-x0)*sx,z=(fr[i+1]/10-z0)*sz;i?g.lineTo(x,z):g.moveTo(x,z);}g.stroke();}
   // soft darkening under buildings (ambient occlusion)
-  g.fillStyle='#2a2a2226';for(const b of O.b){poly(b[0]);g.fill();}
+  g.fillStyle='#2a2a2226';
+  g.lineJoin='round';g.lineWidth=3*sx;g.strokeStyle='#131c2835';
+  for(const b of O.b){poly(b[0]);g.fill();if(cityLook)g.stroke();}
   const t=texture(c);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   return t;
 }
@@ -27238,7 +27346,7 @@ function rivieraBuild(){
  const R={models:packs.flatMap(p=>p.models)};
  const decode=(s,C)=>new C(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
  const mat=new THREE.ShaderMaterial({
-  uniforms:{fmDay:{value:new THREE.Color(0xffffff)},fmFog:{value:scene.fog.color},fmDensity:{value:scene.fog.density}},
+  uniforms:{fmSun:POL.uSunDir,fmNight:POL.uNight,fmDay:{value:new THREE.Color(0xffffff)},fmFog:{value:scene.fog.color},fmDensity:{value:scene.fog.density}},
   side:THREE.DoubleSide,
   vertexShader:`attribute vec3 fmRGB; attribute float lowRise;varying float fmHouse;
   varying vec3 fmPoint,fmNormal,fmTint;
@@ -27248,7 +27356,7 @@ function rivieraBuild(){
    vec4 mv=modelViewMatrix*vec4(position,1.0);fmDistance=-mv.z;
    gl_Position=projectionMatrix*mv;
   }`,
-  fragmentShader:`uniform vec3 fmDay,fmFog;
+  fragmentShader:`uniform vec3 fmDay,fmFog,fmSun;uniform float fmNight;
   uniform float fmDensity;
   varying float fmHouse; varying vec3 fmTint; varying float fmDistance;
 
@@ -27284,6 +27392,18 @@ float fmSeam(float v,float width){
   #include <colorspace_fragment>
  }`
  });
+ if(cityLook){
+   // The imported shader bypasses Three lighting. Match the solar direction
+   // across all four packs without changing the source colours or geometry.
+   mat.fragmentShader=mat.fragmentShader.replace('  gl_FragColor=vec4(mix(diffuseColor.rgb,fmFog',`
+  float direct=max(dot(N,fmSun),0.);
+  float skyAccess=smoothstep(-.4,.95,N.y);
+  float footing=mix(.63,1.,smoothstep(.0,3.8,fmPoint.y));
+  vec3 skyFill=mix(vec3(.47,.57,.72),vec3(.69,.78,.91),skyAccess);
+  vec3 irradiance=skyFill+vec3(1.05,.87,.61)*direct;
+  diffuseColor.rgb*=mix(irradiance*footing,vec3(1.),fmNight);
+  gl_FragColor=vec4(mix(diffuseColor.rgb,fmFog`);
+ }
  lighting.importedFacade=mat;
  // Extra finishes only on surveyed models. Use the same light and fog values.
  const detail=mat.clone();detail.uniforms=mat.uniforms;
@@ -27337,7 +27457,7 @@ float fmSeam(float v,float width){
   const c=g.attributes.color.array,n=g.attributes.normal.array,p=g.attributes.position.array;
   for(let i=0;i<c.length;i+=3){
    // Stable indirect light even with shadow maps disabled. Preserve GLB palette.
-   const wall=.78+.15*n[i]-.10*n[i+2]+.18*n[i+1];
+   const wall=cityLook?1:.78+.15*n[i]-.10*n[i+2]+.18*n[i+1];
    const shade=Math.max(.5,wall)*(.89+.11*Math.min(1,Math.max(0,p[i+1])/3));
    for(let j=i;j<i+3;j++)c[j]=Math.min(1,Math.max(.018,c[j]*shade));
   }
@@ -29327,6 +29447,11 @@ function outerCull(){
   const limit=e.tree==='crown'?crown:e.tree==='trunk'?trunk:e.far?Math.min(far,e.far):far;
   const rr=e.r+limit+(e.o.visible&&!reset?(e.tree?16:30):0);
   const dx=e.c.x-p.x,dz=e.c.z-p.z;
+  if(e.o.cityCrowns){
+    const lod=e.o.cityCrowns;
+    const reach=e.r+(e.o.geometry===lod.near?110:90);
+    e.o.geometry=q>0&&dx*dx+dz*dz<reach*reach?lod.near:lod.far;
+  }
   e.o.visible=dx*dx+dz*dz<rr*rr;
  }
 }
@@ -33907,7 +34032,7 @@ function carSkidInit(){
   const m=new THREE.MeshBasicMaterial({color:'#141414',transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
   SK.mesh=new THREE.InstancedMesh(g,m,SK.MAX);SK.mesh.count=0;SK.mesh.frustumCulled=false;SK.mesh.renderOrder=1;scene.add(SK.mesh);
   SK.o=new THREE.Object3D();
-  if(/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash)){
+  if(cityLook||/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash)){
     SK.contacts=squareCarContacts();
   }
 }

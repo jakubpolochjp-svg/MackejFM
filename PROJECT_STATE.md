@@ -1,4 +1,10 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Město a prahy na Zámeckém náměstí
+- Výchozí režim pro nové hráče je Střední. Uložená volba a #q=0 mají přednost. #city=0 obnovuje starší osvětlení, usazení budov zůstane opravené.
+- Čtyři sady fasád využívají směr slunce. Terén, stíny a koruny stromů se mění napříč městem. Sedm záběrů pořídí .venv/bin/python dev/check-city.py mesto
+- U 25 domů určuje výšku průčelí hrana parcely k náměstí. Průjezd zámkem má vlastní výškový bod. Mění se pouze poloha vizuálního modelu včetně LOD. Kontrola přímo z chodníku přes .venv/bin/python dev/check-city.py vstupy --entries přepíná původní a nové umístění při Q0.
+- Evidence zůstává na 70 budovách do ověření dalšího archivu. Kontrola dávky v tools/check_building_batch.py je pouze pro čtení.
+
 ## Zámecké náměstí, blok 03 — TESTOVACÍ
 - Základ: RENDER-PILOT-01 (libfile_bfeea23dac5081918565d39d3b62c24a), předchozí kandidát blok 02 (libfile_1e1c8971da7c819189ff65d8b1fe886c; SHA-256 87580af71938b5f2fd600531f7b4bd091cd738e4888338616151bb868bf8c65f). Obě verze nedotčeny.
 - Nově č.p. 1253 a 1254, 490,6185 m²; celkem šest individuálních domů, 1415,6396 m², 6/57 modelů manifestu (nikoli celé město). Vizuální náhrada, původní kolizní a herní data zachována.
