@@ -48,7 +48,7 @@ vm.runInContext('{'+html.slice(start,end)+'\nwindow.THREE=THREE;}',ctx);const T=
  for(const m of third){const ring=[[0,0],[1,0],[1,1]],old=[m.id,'old',[ring],38,52,false],indexed=[],cull=[],rings=new Set(),added=[];
  assert.equal(branch(old,m.id,o=>indexed.push(o),meshes,rings,{add:o=>added.push(o)},cull),undefined);
  assert.equal(indexed[0],old);assert.equal(cull.length,1);assert.equal(added[0],meshes.get(m.id));assert.ok(rings.has(ring));}
- assert.ok(html.includes('window.FMSquareBlock.selectLOD(e.o,x*x+y*y+z*z)'));
+ assert.ok(html.includes('window.FMSquareBlock.selectLOD(e.o,x*x+y*y+z*z,q)'));
  console.log('PASS: new geometry, full detail fallback, LOD switch/hysteresis, malformed LOD fallback, unchanged collision index, bounds/groups');
  console.log(JSON.stringify({near,far,nearVertices,farVertices,nearBytes,farBytes,groups,farGroups,images:models.reduce((s,m)=>s+m.images.length,0)}));
 })().catch(e=>{console.error(e);process.exit(1)});

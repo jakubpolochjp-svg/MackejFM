@@ -1,9 +1,11 @@
 # MAČKEJ F-M — 20. 12. 2026
 ## Město a prahy na Zámeckém náměstí
 - Výchozí režim pro nové hráče je Střední. Uložená volba a #q=0 mají přednost. #city=0 obnovuje starší osvětlení, usazení budov zůstane opravené.
-- Čtyři sady fasád využívají směr slunce. Terén, stíny a koruny stromů se mění napříč městem. Sedm záběrů pořídí .venv/bin/python dev/check-city.py mesto
-- U 25 domů určuje výšku průčelí hrana parcely k náměstí. Průjezd zámkem má vlastní výškový bod. Mění se pouze poloha vizuálního modelu včetně LOD. Kontrola přímo z chodníku přes .venv/bin/python dev/check-city.py vstupy --entries přepíná původní a nové umístění při Q0.
-- Evidence zůstává na 70 budovách do ověření dalšího archivu. Kontrola dávky v tools/check_building_batch.py je pouze pro čtení.
+- Čtyři sady fasád využívají směr slunce. Terén, stíny a koruny stromů se mění napříč městem. Jedenáct záběrů pořídí .venv/bin/python dev/check-city.py mesto
+- U 30 domů určuje výšku průčelí hrana parcely k náměstí. Průjezd zámkem má vlastní výškový bod. Mění se pouze poloha vizuálního modelu včetně LOD. Kontrola přímo z chodníku přes .venv/bin/python dev/check-city.py vstupy --entries přepíná původní a nové umístění při Q0.
+- Oba díly z 22. 12. mají 128 modelů v manifestech. Doplněno 62 nových, aktualizovány č.p. 38, 41 a zámek v7. Čajovna je v Hluboké 64. Čtyři dřívější modely Zámecké zůstávají, registr má 132 položek. Rozpracované lodě kostela jsou mimo manifest a nenahrazují celý kostel.
+- Ulice používají podle režimu vzdálenost světa 320/455/680 m, dohled provozu 115/155/210 m a přepnutí budov na nižší detail při 75/100/160 m. Nejbližší civilní vozidla používají do 15 m původní karoserii včetně normál. FPS na cílovém PC není ověřeno.
+- Kontrola dávky v tools/check_building_batch.py je pouze pro čtení.
 
 ## Zámecké náměstí, blok 03 — TESTOVACÍ
 - Základ: RENDER-PILOT-01 (libfile_bfeea23dac5081918565d39d3b62c24a), předchozí kandidát blok 02 (libfile_1e1c8971da7c819189ff65d8b1fe886c; SHA-256 87580af71938b5f2fd600531f7b4bd091cd738e4888338616151bb868bf8c65f). Obě verze nedotčeny.

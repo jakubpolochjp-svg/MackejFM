@@ -67,5 +67,5 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     assert all(abs(p['z'] - (1054 + (p['x']-1080)*.10)) < 1 for p in drive['steps'])
     for v in views.values():
         ids = v['far'] + v['near']
-        assert len(ids) == len(set(ids)) == 70 and not v['mismatch'], v['mismatch']
+        assert len(ids) == len(set(ids)) == 132 and not v['mismatch'], v['mismatch']
     assert set(views['east']['far']) ^ set(views['west']['far'])

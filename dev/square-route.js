@@ -19,7 +19,7 @@ window.squareRoute = {
       const center=lod.near.boundingSphere.center.clone().add(mesh.position);
       const distance=center.distanceTo(camera.position);
       (lod.active ? far : near).push(id);
-      if (!mesh.parent || !OUTER_CULL.some(e=>e.o===mesh) || (lod.active ? distance<=135 : distance>160) ||
+      if (!mesh.parent || !OUTER_CULL.some(e=>e.o===mesh) || (lod.active ? distance<=[58,80,135][POL.quality] : distance>[75,100,160][POL.quality]) ||
           mesh.geometry!==(lod.active ? lod.far : lod.near)) mismatch.push(id);
     }
     return {near,far,mismatch,position:camera.position.toArray()};

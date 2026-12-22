@@ -16,3 +16,11 @@ assert.equal(startup('#city=0&q=2','0'),2);
 assert.equal(startup('#q=0','2'),0);
 assert.equal(startup('', 'blocked'),1);
 assert.equal(startup('', ''),1);
+const {selectLOD}=require('../fm-data/square-block-runtime.js');
+for(const [q,enter,exit] of [[0,75,58],[1,100,80],[2,160,135]]){
+  const mesh={fmSquareLOD:{near:{},far:{},active:false}};
+  assert.equal(selectLOD(mesh,(enter+1)**2,q),true);
+  assert.equal(selectLOD(mesh,(enter-1)**2,q),true);
+  assert.equal(selectLOD(mesh,exit**2,q),false);
+  assert.equal(mesh.geometry,mesh.fmSquareLOD.near);
+}

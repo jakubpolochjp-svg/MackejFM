@@ -13,6 +13,7 @@ qa = runpy.run_path(str(HERE / 'check-square.py'))
 root = qa['ROOT']
 out = qa['OUT'] / sys.argv[1]
 out.mkdir(parents=True, exist_ok=True)
+count=len(json.loads((root/'tools/square-import-registry.json').read_text())['models'])
 html = (root / 'Frydek-Mistek.html').read_text()
 marker = 'function polishMenuCamera(){'
 assert html.count(marker) == 1
@@ -60,6 +61,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         'mistek':[790,2260,695,2175,33,7],
         'riviera':[1688,2917,1510,2795,56,8],
         'panorama':[1340,1325,1020,1020,142,10],
+        'vychod':[1170,1081,1190,1083,1.8,3],
+        'jih':[1123,1095,1116,1106,1.65,2.1],
+        'sever':[1110,1054,1114,1043,1.65,2.1],
+        'brana':[1059,1057,1046,1052,1.65,2.1],
     }
     if '--entries' in sys.argv:
         shots = {side+'-'+version:pose for side,pose in [
@@ -80,6 +85,5 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     browser.close()
     server.shutdown()
     assert not errors, errors
-    count=len(json.loads((root/'tools/square-import-registry.json').read_text())['models'])
     for v in data.values():
         assert len(set(v['near']+v['far']))==count and not v['mismatch']

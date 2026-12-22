@@ -3,11 +3,12 @@ import pathlib,json,base64,struct,numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 p=pathlib.Path(__file__).resolve().parents[1]
+files={m['modelId']:m['file'] for m in json.loads((p/'square-block-source/manifest-20-12.json').read_text())['models']}
 out=json.loads((p/'fm-data/square-gfx-glass.js').read_text().split('=',1)[1].rstrip(';\n'))
 for f in sorted((p/'fm-data').glob('square-block-[0-9][0-9].js')):
  for m in json.loads(f.read_text().split('=',1)[1].rstrip(';\n')):
   if not m['name'].startswith('Zámecké nám.') or m['id'] in out:continue
-  glb=next((p/'square-block-source').glob(m['modelId']+'*.glb'));b=glb.read_bytes();j=json.loads(b[20:20+struct.unpack_from('<I',b,12)[0]])
+  glb=p/'square-block-source'/pathlib.Path(files[m['modelId']]).name;b=glb.read_bytes();j=json.loads(b[20:20+struct.unpack_from('<I',b,12)[0]])
   mats=j['materials'];colors=[tuple(np.asarray(x.get('pbrMetallicRoughness',{}).get('baseColorFactor',[1,1,1,1])[:3],np.float32)) for x in mats]
   selrgb=[]
   for k,x in enumerate(mats):

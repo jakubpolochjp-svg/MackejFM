@@ -48,7 +48,7 @@ vm.runInContext('{'+html.slice(start,end)+'\nwindow.THREE=THREE;}',ctx);const T=
  for(const m of sixth){const ring=[[0,0],[1,0],[1,1]],old=[m.id,'old',[ring],38,52,false],indexed=[],cull=[],rings=new Set(),added=[];
  assert.equal(branch(old,m.id,o=>indexed.push(o),meshes,rings,{add:o=>added.push(o)},cull),undefined);
  assert.equal(indexed[0],old);assert.equal(cull.length,1);assert.equal(added[0],meshes.get(m.id));assert.ok(rings.has(ring));}
- assert.ok(html.includes('window.FMSquareBlock.selectLOD(e.o,x*x+y*y+z*z)'));
+ assert.ok(html.includes('window.FMSquareBlock.selectLOD(e.o,x*x+y*y+z*z,q)'));
  const enhanced=await rt.prepare(T,fifth,()=>40,true,async()=>({width:512,height:512}),lod,{anisotropy:4});
  for(const mesh of enhanced.values())for(const mat of mesh.material)if(mat.map)assert.equal(mat.map.anisotropy,4);
  for(const mesh of meshes.values())for(const mat of mesh.material)if(mat.map)assert.equal(mat.map.anisotropy,1);

@@ -299,6 +299,7 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/square-block-09.js"></script>
 <script defer charset="utf-8" src="fm-data/square-block-10.js"></script>
 <script defer charset="utf-8" src="fm-data/square-block-11.js"></script>
+<script defer charset="utf-8" src="fm-data/square-block-12.js"></script>
 <script defer charset="utf-8" src="fm-data/square-block-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js"></script>
@@ -4808,15 +4809,17 @@ function squareEntryGround(x,z,model){
   // Castle passage paving is 18 cm below its local origin.
   if(model.id==='BU.29274925')return groundMesh(1045.6,1052.1)+.18+.019;
   const north=z>=1018&&z<=1040,south=z>=1100&&z<=1140;
-  if(x<1055||x>1185||!(north||south))return base;
+  const east=x>1185&&x<1210&&z>1055&&z<1105;
+  if(!east&&(x<1055||x>1185||!(north||south)))return base;
   const ring=buildings.find(b=>b[0]===model.id)?.[2]?.[0];
   if(!ring)return base;
   const dir=north?1:-1;
   let front=null,best=-Infinity;
   for(let i=0;i<ring.length;i++){
     const [ax,az]=ring[i],[bx,bz]=ring[(i+1)%ring.length];
-    const score=dir*((az+bz)/2-z);
-    if(Math.abs(bx-ax)<=Math.max(1,Math.abs(bz-az))||score<=best||score<2)continue;
+    const score=east?x-(ax+bx)/2:dir*((az+bz)/2-z);
+    const span=Math.abs(east?bz-az:bx-ax),depth=Math.abs(east?bx-ax:bz-az);
+    if(span<=Math.max(1,depth)||score<=best||score<2)continue;
     front=[ax,az,bx,bz];best=score;
   }
   if(!front)return base;
@@ -4824,7 +4827,7 @@ function squareEntryGround(x,z,model){
   let high=-Infinity;
   for(let i=0;i<=20;i++){
     const t=i/20;
-    high=Math.max(high,groundMesh(ax+(bx-ax)*t,az+(bz-az)*t+dir*.18));
+    high=Math.max(high,groundMesh(ax+(bx-ax)*t-(east?.18:0),az+(bz-az)*t+(east?0:dir*.18)));
   }
   return high+.019; // same paving lift as zamSurfaceDetail
 }
@@ -6037,7 +6040,7 @@ async function bootCity(){
   // Prepare all textures before hiding any existing model. Failure retains original.
   try{
     if(window.FMSquareBlock)FM_SQUARE_BLOCK=await window.FMSquareBlock.prepare(
-      THREE,[...(window.FM_DATA.squareBlock01||[]),...(/(?:[#&])squareblock=1(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock02||[])),...(/(?:[#&])squareblock=[12](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock03||[])),...(/(?:[#&])squareblock=[123](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock04||[])),...(/(?:[#&])squareblock=[1234](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock05||[])),...(/(?:[#&])squareblock=[12345](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock06||[])),...(/(?:[#&])squareblock=[123456](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock07||[])),...(/(?:[#&])squareblock=[1-7](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock08||[])),...(/(?:[#&])squareblock=[1-8](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock09||[])),...(/(?:[#&])squareblock=[1-9](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock10||[])),...(/(?:[#&])squareblock=(?:[1-9]|10)(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock11||[]))].filter(m=>!FM_ZAMECKA_ACTIVE.has(m.id)),squareEntryGround,
+      THREE,[...(window.FM_DATA.squareBlock01||[]),...(/(?:[#&])squareblock=1(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock02||[])),...(/(?:[#&])squareblock=[12](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock03||[])),...(/(?:[#&])squareblock=[123](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock04||[])),...(/(?:[#&])squareblock=[1234](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock05||[])),...(/(?:[#&])squareblock=[12345](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock06||[])),...(/(?:[#&])squareblock=[123456](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock07||[])),...(/(?:[#&])squareblock=[1-7](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock08||[])),...(/(?:[#&])squareblock=[1-8](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock09||[])),...(/(?:[#&])squareblock=[1-9](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock10||[])),...(/(?:[#&])squareblock=(?:[1-9]|10)(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock11||[])),...(/(?:[#&])squareblock=(?:[1-9]|1[01])(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock12||[]))].filter(m=>!FM_ZAMECKA_ACTIVE.has(m.id)),squareEntryGround,
       !/(?:[#&])squareblock=0(?:&|$)/.test(location.hash),window.FMSquareBlock.loadImage,
       /(?:[#&])squarelod=0(?:&|$)/.test(location.hash)?{}:(window.FM_DATA.squareBlockLod||{}),
       {anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
@@ -15786,13 +15789,19 @@ function fleet174Material(opt={}){
 function fleet174Geometry(kind,lod){
  const key=kind+'|'+lod;
  if(FLEET174_GEO[key])return FLEET174_GEO[key];
- const shape=FM_DATA.trafficFleet174[kind][lod],spec=fleet[kind],B=polBuilder(),PG=[];
+ // At street distance use the original exterior and its authored normals.
+ const exterior=kind==='octestate'?FM_DATA.octaviaEstate:FM_DATA.batchCars?.[kind];
+ const full=lod==='hi'&&exterior;
+ const shape=full?exterior:FM_DATA.trafficFleet174[kind][lod==='mid'?'hi':'mid'];
+ const spec=fleet[kind],B=polBuilder(),PG=[];
  const a=(s,T)=>new T(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer);
  const dark='#22272a',cols={paint:'#ffffff',trim:dark,glass:'#49606c',metal:'#889298',head:'#d6e5ec',lamp:'#d6e5ec',tail:'#a82d32'};
- for(const [part,[p,i]] of Object.entries(shape)){
+ for(const [part,[p,second,third]] of Object.entries(shape)){
    const g=new THREE.BufferGeometry();
    g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(a(p,Int16Array),n=>n/2000),3));
-   g.setIndex(new THREE.BufferAttribute(a(i,Uint16Array),1));g.computeVertexNormals();
+   g.setIndex(new THREE.BufferAttribute(a(full?third:second,Uint16Array),1));
+   if(full)g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(a(second,Int8Array),n=>n/127),3));
+   else g.computeVertexNormals();
    const before=B.p.length/3,glow=part==='tail'?2:part==='head'||part==='lamp'?1:0;
    B.add(g,cols[part]||dark);
    for(let j=before;j<B.p.length/3;j++)PG.push(part==='paint'?1:0,glow);
@@ -15823,8 +15832,8 @@ function cityModels(motor,capacity){
   const shadow=inst(blob,new THREE.MeshBasicMaterial({map:texture(shadowCanvas),transparent:true,depthWrite:false}));shadow.renderOrder=1;
   if(motor){
     // the civil models of car_models.js (CIVIL): one instanced mesh per model and level of detail (body, glass, wheels, lamps and
-    // badges merged; paint = instance colour, lamps = per-vertex glow): hi (with wheels) < 25 m, mid < 90 m, lo farther (drawActors
-    // keeps the 230 m limit); empty levels are hidden -> usually 4-8 draw calls
+    // badges merged; paint = instance colour, lamps = per-vertex glow): original < 15 m, high < 55 m, medium beyond (drawActors
+    // uses the quality range); empty levels are hidden -> usually 4-8 draw calls
     const mat=fleet174Material({head:0,tail:.2});
     const types=FLEET174_KEYS().map(key=>{
       const L={};for(const [l,g] of [['hi','hip'],['mid','mid'],['lo','lo']]){const m=inst(fleet174Geometry(key,l),mat);m.setColorAt(0,npcTint.set('#ffffff'));m.visible=false;L[l]={mesh:m,n:0};}
@@ -15848,14 +15857,16 @@ function cityModels(motor,capacity){
 }
 function drawActors(list,origin){
   const R=list.parts,O=polActorO,tint=npcTint;
-  const visible=list.filter(a=>a.edge&&Math.hypot(a.x-origin.x,a.z-origin.z)<230);
+  const eye=R.motor?camera.position:origin;
+  const range=R.motor?[115,155,210][POL.quality]:230;
+  const visible=list.filter(a=>a.edge&&Math.hypot(a.x-eye.x,a.z-eye.z)<range);
   R.shadow.count=visible.length;
   if(R.motor){
     for(const t of R.types)for(const l in t.L)t.L[l].n=0;
     R.U.uHead.value=lighting.night*1.4;R.U.uTail.value=.18+lighting.night*1.1;
     visible.forEach((a,i)=>{
       // real dimensions: no random scaling; model by the CIVIL mix, paint by register colour share (car_models.js)
-      const t=R.types[R.idx[a.carKind174||fleet174Kind(a.style)]],d=Math.hypot(a.x-origin.x,a.z-origin.z),e=t.L[d<25?'hi':d<90?'mid':'lo'],k=e.n++;
+      const t=R.types[R.idx[a.carKind174||fleet174Kind(a.style)]],d=Math.hypot(a.x-eye.x,a.z-eye.z),e=t.L[d<15?'hi':d<55?'mid':'lo'],k=e.n++;
       O.position.set(a.x,a.y+.012,a.z);O.rotation.set(0,-a.yaw,0);O.scale.setScalar(1);O.updateMatrix();
       e.mesh.setMatrixAt(k,O.matrix);e.mesh.setColorAt(k,tint.set(FMC.trafficPaint(a.style)));
       O.position.y=a.y+.058;O.scale.set(3.2,1,t.len+1.7);O.updateMatrix();R.shadow.setMatrixAt(i,O.matrix);
@@ -29426,7 +29437,7 @@ function outerWorld(){
 
 // Render cutoffs only; terrain samples, collisions and map data stay resident.
 const FM167_RANGE={
- world:[625,890,1120],trees:[285,400,540],trunks:[145,205,265],fog:[.00310,.00224,.00179]
+ world:[320,455,680],trees:[145,215,320],trunks:[80,110,165],fog:[.00645,.00455,.0031]
 };
 var OUTER_CULL_AT=0, FM167_VIEW_LAST=null;
 function outerCull(){
@@ -29436,13 +29447,13 @@ function outerCull(){
  if(!reset&&(now-OUTER_CULL_AT<100||delta<6))return;
  OUTER_CULL_AT=now;FM167_VIEW_LAST={x:p.x,y:p.y,z:p.z,q,mode};
  const lift=mode?0:Math.min(1,Math.max(0,(p.y-groundMesh(p.x,p.z)-18)/140));
- const far=FM167_RANGE.world[q]+lift*[350,435,510][q];
+ const far=FM167_RANGE.world[q]+lift*[230,320,400][q];
  const farClip=mode?3650:Math.round((far*1.14+110)/25)*25;
  if(camera.far!==farClip){camera.far=farClip;camera.updateProjectionMatrix();}
  scene.fog.density=mode?.00013:FM167_RANGE.fog[q]*FM167_RANGE.world[q]/far;
  const crown=FM167_RANGE.trees[q]+lift*95,trunk=FM167_RANGE.trunks[q]+lift*25;
  for(const e of OUTER_CULL){
-  if(e.o.fmSquareLOD){const x=e.c.x-p.x,y=e.c.y-p.y,z=e.c.z-p.z;window.FMSquareBlock.selectLOD(e.o,x*x+y*y+z*z);}
+  if(e.o.fmSquareLOD){const x=e.c.x-p.x,y=e.c.y-p.y,z=e.c.z-p.z;window.FMSquareBlock.selectLOD(e.o,x*x+y*y+z*z,q);}
   if(mode){e.o.visible=e.tree!=='trunk';continue;}
   const limit=e.tree==='crown'?crown:e.tree==='trunk'?trunk:e.far?Math.min(far,e.far):far;
   const rr=e.r+limit+(e.o.visible&&!reset?(e.tree?16:30):0);
@@ -32890,13 +32901,13 @@ function mkParkedCars(){
   const prev=scene.onBeforeRender;scene.onBeforeRender=function(r,s,cam,...a){if(cam===camera)mkParkedFrame();return prev.call(this,r,s,cam,...a);};
   return items.length;
 }
-var MK_PARKED=null,MK_PARK_D={hi:25,mid:90,lo:400};
+var MK_PARKED=null,MK_PARK_D={hi:15,mid:55,lo:155};
 // refill the pools when the camera moved > 3 m or turned > ~6 deg (cheap: ~1.2 k distance tests, matrices only for the cars in range)
 function mkParkedFrame(force){
   const P=MK_PARKED;if(!P)return;
   const c=camera.position,f=camera.getWorldDirection(MK_PARK_V),fl=Math.hypot(f.x,f.z)||1,fx=f.x/fl,fz=f.z/fl;
-  const k=Math.round(c.x/3)+','+Math.round(c.z/3)+','+Math.round(Math.atan2(fx,fz)*10)+','+(state.mode?1:0);if(!force&&k===P.key)return;P.key=k;
-  const D=MK_PARK_D,o=P.o,lo2=D.lo*D.lo;
+  const k=Math.round(c.x/3)+','+Math.round(c.z/3)+','+Math.round(Math.atan2(fx,fz)*10)+','+(state.mode?1:0)+','+POL.quality;if(!force&&k===P.key)return;P.key=k;
+  const D=MK_PARK_D,o=P.o,lo2=[115,D.lo,210][POL.quality]**2;
   for(const key in P.pools)for(const l in P.pools[key])P.pools[key][l].count=0;
   if(!state.mode)for(const it of P.items){if(it.taken)continue;const dx=it.x-c.x,dz=it.z-c.z,d2=dx*dx+dz*dz;if(d2>lo2)continue;const d=Math.sqrt(d2);
     if(d>20&&(dx*fx+dz*fz)<-.25*d)continue;                                  // behind the camera

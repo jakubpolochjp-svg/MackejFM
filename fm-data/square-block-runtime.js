@@ -156,9 +156,10 @@
     if(!result.size)solid.dispose();
     return result;
   }
-  function selectLOD(mesh,distanceSquared){
+  function selectLOD(mesh,distanceSquared,quality=2){
     const l=mesh.fmSquareLOD;if(!l)return false;
-    const far=l.active?distanceSquared>135*135:distanceSquared>160*160;
+    const limit=l.active?[58,80,135][quality]:[75,100,160][quality];
+    const far=distanceSquared>limit*limit;
     if(far!==l.active){mesh.geometry=far?l.far:l.near;l.active=far;}
     return far;
   }

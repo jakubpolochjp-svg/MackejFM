@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "stage": "ALL70-GFX3-TEST",
+  "stage": "CITY132-TEST",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
   "status": "test_only",
   "areas": [
@@ -203,21 +203,21 @@
           "address": "Zámecké nám. 38, Frýdek-Místek",
           "areaM2": 239.26575000025332,
           "status": "integrated_unverified",
-          "limitations": "Zadní fasáda a detaily střechy stále nedoložené, interiér nemodelován."
+          "limitations": "Obě hlavní fasády a jižní střešní prvky doloženy. Spodní úsek dvora a odvrácená střecha nejsou plně doloženy, míry prvků pracovní."
         },
         {
           "id": "BP-20185642",
           "address": "Zámecké nám. 41, Frýdek-Místek",
           "areaM2": 277.8188000032678,
           "status": "integrated_unverified",
-          "limitations": "Zadní fasáda a přesný text vývěsek nejsou zpracované."
+          "limitations": "Doložená čelní a horní dvorní fasáda, jižní střešní detaily. Nízká přístavba/terasa, část nejnižšího dvora a zadní střešní rovina nedoloženy geometricky."
         },
         {
           "id": "BP-20194552",
           "address": "Zámecké nám. 1264 – Frýdecký zámek, Frýdek-Místek",
           "areaM2": 2927.3718500082687,
           "status": "integrated_unverified",
-          "limitations": "V6: krátká dvorní fasáda e66, stanice otvorů, členění výplní a svod podle fotografií muzea. Menší portál spojky, některé části západní a jihozápadní obálky a střešní detaily zůstávají neověřené."
+          "limitations": "V7: oprava orientace doložených hlavních střešních ploch, bez změny rozměrů nebo umístění. Části západní a jihozápadní obálky, menší portál spojky a střešní detaily nadále neověřené."
         },
         {
           "id": "BP-20185707",
@@ -248,14 +248,14 @@
         },
         {
           "id": "BP-20185863",
-          "address": "Hluboká 64, Frýdek-Místek",
+          "address": "Hluboká 64 – Dobrá čajovna, Frýdek-Místek",
           "areaM2": 159.22940000228118,
           "status": "integrated_unverified",
           "limitations": "Severní žlutý omítaný dům mezi čajovnou a Langovým domem podle 09/2025. Zadní fasáda a střešní detaily nedoložené."
         },
         {
           "id": "BP-20185855",
-          "address": "Hluboká 63 – Dobrá čajovna, Frýdek-Místek",
+          "address": "Hluboká 63, Frýdek-Místek",
           "areaM2": 178.8167999992147,
           "status": "integrated_unverified",
           "limitations": "Dobrá čajovna, potvrzená panorama 09/2025 a vlastní adresa provozovny. Zadní fasáda a střešní detaily nedoložené."
@@ -573,19 +573,473 @@
         }
       ],
       "status": "integrated_pending_runtime_qa"
+    },
+    {
+      "id": "city-12",
+      "status": "integrated_pending_runtime_qa",
+      "models": [
+        {
+          "id": "BP-20185600",
+          "address": "Zámecké nám. 37, Frýdek-Místek",
+          "areaM2": 249.46555000166336,
+          "status": "integrated_unverified",
+          "limitations": "Obě fasády, jeden střešní otvor a komín doloženy; přesné rozměry otvorů, spodní zakrytý okraj dvora a zbývající střešní detaily nejsou ověřené."
+        },
+        {
+          "id": "BP-20185596",
+          "address": "Karolíny Světlé 36, Frýdek-Místek",
+          "areaM2": 267.0900500006974,
+          "status": "integrated_unverified",
+          "limitations": "Průčelí, bok do uličky a viditelný dvůr doloženy; přesné rozměry otvorů, nejnižší zakrytá část dvora, střešní detaily a interiér zůstávají neověřené."
+        },
+        {
+          "id": "BP-20185588",
+          "address": "Farní 35, Frýdek-Místek",
+          "areaM2": 99.18604999908712,
+          "status": "integrated_unverified",
+          "limitations": "Severní průčelí, bok do uličky a viditelný vyšší jižní štít doloženy; zákryty nízko na jihu, spoj k Farní 6, detail krytiny a interiér zůstávají neověřené."
+        },
+        {
+          "id": "BP-20185294",
+          "address": "Farní 6, Frýdek-Místek",
+          "areaM2": 79.98769999970682,
+          "status": "integrated_unverified",
+          "limitations": "Doložená jen viditelná část severního průčelí. Zadní forma střechy se s DMP neshoduje, boky a dvůr zůstávají neověřené."
+        },
+        {
+          "id": "BP-20185499",
+          "address": "Zámecké nám. 26, Frýdek-Místek",
+          "areaM2": 484.832450002541,
+          "status": "integrated_unverified",
+          "limitations": "Tři doložené strany; aktualizovaný severní oblouk a světle okrová markýza. Neověřené rozměry detailů, střecha v okolí otvoru a interiér."
+        },
+        {
+          "id": "BP-20185481",
+          "address": "Zámecké nám. 25, Frýdek-Místek",
+          "areaM2": 235.5842999969609,
+          "status": "integrated_unverified",
+          "limitations": "Průčelí, viditelná část zadní fasády, dělicí stěna k č.26. Skrytý dvůr, střešní detaily a skutečné rozměry otvorů nejsou ověřené."
+        },
+        {
+          "id": "BP-20185472",
+          "address": "Zámecké nám. 24, Frýdek-Místek",
+          "areaM2": 249.4660000007134,
+          "status": "integrated_unverified",
+          "limitations": "Parter doplněn podle nedatované galerie Caffè Maxim: dva obloukové prosklené otvory a mezilehlá lucerna. Zadní nižší partie a přesné rozměry otvorů i střešních prvků nejsou ověřené."
+        },
+        {
+          "id": "BP-20185456",
+          "address": "Zámecké nám. 22, Frýdek-Místek",
+          "areaM2": 256.3754000006302,
+          "status": "integrated_unverified",
+          "limitations": "Uliční fasáda doložena panoramatem a fotografií provozovatele. Zadní fasáda, boky, přesné rozměry a střešní detaily jsou neověřené."
+        },
+        {
+          "id": "BP-20185448",
+          "address": "Radniční 21, Frýdek-Místek",
+          "areaM2": 291.5340999992404,
+          "status": "integrated_unverified",
+          "limitations": "Nedoložený přechod snížené dvorní střechy, východní část parteru a dvorní otvory. Střecha pracovní aproximace z DMP, západní a jižní fasáda podle září 2025."
+        },
+        {
+          "id": "BP-20185251",
+          "address": "Radniční 2, Frýdek-Místek",
+          "areaM2": 191.82794999906037,
+          "status": "integrated_unverified",
+          "limitations": "V2 upravené průčelí do Farní podle čelního snímku, tři osy v obou patrech. Zadní části a detaily střechy stále nedoložené."
+        },
+        {
+          "id": "BP-20185464",
+          "address": "Farní 23, Frýdek-Místek",
+          "areaM2": 98.7868500003242,
+          "status": "integrated_unverified",
+          "limitations": "Zadní fasáda a spodní dvorní otvory z veřejných pohledů neověřené. Uliční průčelí doložené dvěma panoramaty ze září 2025."
+        },
+        {
+          "id": "BP-27023265",
+          "address": "Farní 3551, Frýdek-Místek",
+          "areaM2": 192.53405000071507,
+          "status": "integrated_unverified",
+          "limitations": "Západní dvorní průčelí a přesné rozměry průjezdu/vikýřů nedoložené. Východní fasáda a severní štít doložené, průjezd oddělený od průhledné brány."
+        },
+        {
+          "id": "BP-20185367",
+          "address": "Radniční 13, Frýdek-Místek",
+          "areaM2": 258.22534999868367,
+          "status": "integrated_unverified",
+          "limitations": "Severní a boční fasády nedoložené. Uliční průčelí podle září 2025 vylučuje historickou zelenou fasádu; přesné rozměry otvorů nejsou ověřené."
+        },
+        {
+          "id": "BP-20185375",
+          "address": "Farní 14, Frýdek-Místek",
+          "areaM2": 215.55325000127777,
+          "status": "integrated_unverified",
+          "limitations": "Nedoložený dvůr a boční fasády neutrální, přesný rozměr členění a materiál střechy neověřeny."
+        },
+        {
+          "id": "BP-20185383",
+          "address": "Farní 15, Frýdek-Místek",
+          "areaM2": 208.16285000096104,
+          "status": "integrated_unverified",
+          "limitations": "Dvorní a boční fasády nedoložené. Ornamenty a přesné rozměry otvorů jsou pracovní rekonstrukce."
+        },
+        {
+          "id": "BP-20185391",
+          "address": "Farní 16, Frýdek-Místek",
+          "areaM2": 227.37699999893084,
+          "status": "integrated_unverified",
+          "limitations": "Dvůr, boční fasády a materiál krytiny neověřené; rozměry oken jsou pracovní."
+        },
+        {
+          "id": "BP-20185405",
+          "address": "Farní 17, Frýdek-Místek",
+          "areaM2": 183.83340000116732,
+          "status": "integrated_unverified",
+          "limitations": "Pracovní ornament a hloubka vstupu; zadní a boční fasády i materiál krytiny nedoložené."
+        },
+        {
+          "id": "BP-20185413",
+          "address": "Farní 18, Frýdek-Místek",
+          "areaM2": 124.55199999944307,
+          "status": "integrated_unverified",
+          "limitations": "Dvůr, zadní část střechy a boční fasády nedoložené; funkce menšího střešního prvku neověřená."
+        },
+        {
+          "id": "BP-20185421",
+          "address": "Farní 19, Frýdek-Místek",
+          "areaM2": 232.97414999763714,
+          "status": "integrated_unverified",
+          "limitations": "Zadní fasáda a spodní detaily zakryté parkujícími auty nedoložené; členitá zadní střecha není přesně ověřena."
+        },
+        {
+          "id": "BP-20185430",
+          "address": "Farní 20, Frýdek-Místek",
+          "areaM2": 217.90210000117077,
+          "status": "integrated_unverified",
+          "limitations": "Dvorní a boční fasády neověřeny; přesný materiál krytiny a rozměry zábradlí neurčeny."
+        },
+        {
+          "id": "BP-20185243",
+          "address": "Farní 1, Frýdek-Místek",
+          "areaM2": 204.59125000084168,
+          "status": "integrated_unverified",
+          "limitations": "Dvůr, západní fasáda včetně přesné polohy dveří a detaily střešních prvků nejsou ještě ověřené."
+        },
+        {
+          "id": "BP-20185511",
+          "address": "Farní 28, Frýdek-Místek",
+          "areaM2": 59.06400000024587,
+          "status": "integrated_unverified",
+          "limitations": "Jižní fasáda a vstup jsou zakryté porostem, západní strana a střešní detaily nejsou plně ověřené."
+        },
+        {
+          "id": "BP-20185529",
+          "address": "Řeznická 29, Frýdek-Místek",
+          "areaM2": 247.39929999952437,
+          "status": "integrated_unverified",
+          "limitations": "Nedoložená dvorní a boční okna a střešní detaily mimo měřené výšky. Pracovní model bez automatického importu."
+        },
+        {
+          "id": "BP-20185545",
+          "address": "Řeznická 31, Frýdek-Místek",
+          "areaM2": 182.9205000018701,
+          "status": "integrated_unverified",
+          "limitations": "Dvorní a boční fasády a detaily střešní krytiny nejsou zdrojově ověřené."
+        },
+        {
+          "id": "BP-20185553",
+          "address": "Řeznická 32, Frýdek-Místek",
+          "areaM2": 189.6269999993965,
+          "status": "integrated_unverified",
+          "limitations": "Dvorní a boční fasáda i přesné detaily krytiny nejsou ověřené."
+        },
+        {
+          "id": "BP-20185561",
+          "address": "Řeznická 33, Frýdek-Místek",
+          "areaM2": 161.17945000290638,
+          "status": "integrated_unverified",
+          "limitations": "Dvorní a zakrytá západní fasáda i konkrétní krytina zůstávají neověřené."
+        },
+        {
+          "id": "BP-20185502",
+          "address": "Farní 27, Frýdek-Místek",
+          "areaM2": 182.50204999931157,
+          "status": "integrated_unverified",
+          "limitations": "Pracovní studie. Část jižní strany, západní stěna a detaily střechy neověřeny; bez automatického importu."
+        },
+        {
+          "id": "BP-20185537",
+          "address": "Farní 30, Frýdek-Místek",
+          "areaM2": 131.56149999942863,
+          "status": "integrated_unverified",
+          "limitations": "Pracovní studie. Část horních oken známa z historického snímku; dvůr a přesné detaily střechy neověřeny."
+        },
+        {
+          "id": "BP-20185626",
+          "address": "Na Půstkách 39, Frýdek-Místek",
+          "areaM2": 116.51345000090078,
+          "status": "integrated_unverified",
+          "limitations": "Doložené severní průčelí, střecha z DMP, zakryté boky a dvůr zůstávají bez ověření."
+        },
+        {
+          "id": "BP-20185634",
+          "address": "Na Půstkách 40, Frýdek-Místek",
+          "areaM2": 171.21965000138152,
+          "status": "integrated_unverified",
+          "limitations": "Ověřeno bohatě členěné severní průčelí, styk s č. 39; dvorní a skryté části ani krytina nejsou úplně ověřené."
+        },
+        {
+          "id": "BP-20185901",
+          "address": "Na Půstkách 68, Frýdek-Místek",
+          "areaM2": 533.662349995262,
+          "status": "integrated_unverified",
+          "limitations": "Ověřeno hlavní jižní průčelí a právní styk s kostelem. Střešní sklony a zakryté části pracovně; neposílat k importu."
+        },
+        {
+          "id": "BP-20186185",
+          "address": "Dolní 96, Frýdek-Místek",
+          "areaM2": 177.3443500001449,
+          "status": "integrated_unverified",
+          "limitations": "Doložené severní průčelí, západní štít a rovinné části střechy s komínem; jižní vstup a východní fasáda zůstávají nedoložené. Pracovní interpretace bez automatického importu."
+        },
+        {
+          "id": "BP-40331458",
+          "address": "Kaple Panny Marie Bolestné u Dolní 96, Frýdek-Místek",
+          "areaM2": 62.52185000113968,
+          "status": "integrated_unverified",
+          "limitations": "Severní fasáda a rovný okap doloženy 09/2025, západní střešní roviny zpřesněny. Dnešní jižní/východní vzhled, východní valba a přesná výška špice nejsou ověřeny."
+        },
+        {
+          "id": "BP-20190417",
+          "address": "Revoluční 533, Frýdek-Místek",
+          "areaM2": 1208.781800003664,
+          "status": "integrated_unverified",
+          "limitations": "Dvě průjezdová pole a čelo zachovány. Nízký severovýchodní pás střechy a dvě vyšší plošiny zpřesněny z DMP, funkce červených prvků neurčena. Nezaměřené pilíře a podhled, ostatní fasády neutrální, schodiště nehotová. Bez importu."
+        },
+        {
+          "id": "BP-20190395",
+          "address": "Revoluční 531, Frýdek-Místek",
+          "areaM2": 738.2283000036405,
+          "status": "integrated_unverified",
+          "limitations": "V2 rozlišuje tři střešní úrovně, pět doložených nástřešních hmot a čtyři okna v horním průčelí. Rozměry detailů pracovní, zadní část neutrální a odskok střechy má lokální odchylku. Neimportovat."
+        },
+        {
+          "id": "BP-20190387",
+          "address": "Revoluční 530, Frýdek-Místek",
+          "areaM2": 1039.4154000015697,
+          "status": "integrated_unverified",
+          "limitations": "Obchodní průčelí 07/2023 a část severozápadní fasády 09/2025; aktuálnost tabule není doložena. Podloubí a střešní hladiny pracovní, přesné detaily a skryté fasády neověřené. Bez importu."
+        },
+        {
+          "id": "BP-20185324",
+          "address": "Na Blatnici 9, Frýdek-Místek",
+          "areaM2": 438.5352999996394,
+          "status": "integrated_unverified",
+          "limitations": "V2 rozlišuje čtyři střešní roviny a červený zvýšený prvek z ortofota a DMP. Rozměry a tvar přechodů pracovní, zadní fasády neutrální. P90 na odložených bodech 0,122 m, lokální max 2,143 m; vyšší než interpolovaná v1. Neimportovat."
+        },
+        {
+          "id": "BP-20185332",
+          "address": "Radniční 10, Frýdek-Místek",
+          "areaM2": 481.3661500008893,
+          "status": "integrated_unverified",
+          "limitations": "V2 přidává 13 dvorních otvorů ze dvou 09/2025 panoramat a 13 rámovaných střešních polí z ortofota. Neověřený přesný rozměr, funkce střešních prvků a zakryté části dvora. Neimportovat."
+        },
+        {
+          "id": "BP-20185359",
+          "address": "Radniční 12, Frýdek-Místek",
+          "areaM2": 83.99460000032559,
+          "status": "integrated_unverified",
+          "limitations": "Pracovní model se skutečným severním průchodem, 12 otvory, 5 střešními obdélníky. Rozměr průchodu a střešních detailů přibližný, zadní fasáda neutrální. Samostatný od sousední 11. Neimportovat."
+        },
+        {
+          "id": "BP-20185341",
+          "address": "Radniční 11, Frýdek-Místek",
+          "areaM2": 230.93455000058748,
+          "status": "integrated_unverified",
+          "limitations": "09/2025 průčelí, bok, štíty, arkýř a nika; detailní dekor, polovalby, zadní/východní neověřeny. Pracovní bez importu."
+        },
+        {
+          "id": "BP-20193441",
+          "address": "Radniční 1148, Frýdek-Místek",
+          "areaM2": 882.2331500015862,
+          "status": "integrated_unverified",
+          "limitations": "10/2025 dvě uliční fasády; v2 odstraněna nadbytečná čtvrtá šedá osa, tři náleží SO20193432. Dvůr, výzdoba a přesná střecha neověřeny. Neimportovat."
+        },
+        {
+          "id": "BP-20193432",
+          "address": "Těšínská / tř. T. G. Masaryka 1147, Frýdek-Místek",
+          "areaM2": 790.4362499995623,
+          "status": "integrated_unverified",
+          "limitations": "10/2025 průčelí, deset středních okenních os, dva rizality, tři okna na zakulaceném nároží, tři šedé osy, tvar kovové koruny pracovní; zadní části a výzdoba neověřeny; bez importu. Druhá adresa AM20429436 tř. T.G. Masaryka 1147."
+        },
+        {
+          "id": "BP-20193424",
+          "address": "tř. T. G. Masaryka 1146, Frýdek-Místek",
+          "areaM2": 275.9735000017099,
+          "status": "integrated_unverified",
+          "limitations": "Pracovní studie; 10/2025 dnešní uliční průčelí, zadní fasáda a detaily střechy/komínů neověřeny; bez automatického importu."
+        },
+        {
+          "id": "BP-27775399",
+          "address": "tř. T. G. Masaryka 3546, Frýdek-Místek",
+          "areaM2": 254.06540000019595,
+          "status": "integrated_unverified",
+          "limitations": "V2 doplňuje čtyři hnědá pole bočního štítu z dvou panoramat 10/2025 a neutrální viditelný okrový výřez nad pavilonem. Zadní fasáda, přesné rozměry a zakrytá část bočního průjezdu neověřeny; neimportovat."
+        },
+        {
+          "id": "BP-20193416",
+          "address": "tř. T. G. Masaryka 1145, Frýdek-Místek",
+          "areaM2": 236.48040000046603,
+          "status": "integrated_unverified",
+          "limitations": "Pracovní studie; doložené čelní průčelí, dvě hlavní střešní roviny a dva zvýšené prvky, zadní fasáda a střešní detaily neověřeny."
+        },
+        {
+          "id": "BP-20193335",
+          "address": "tř. T. G. Masaryka 1135, Frýdek-Místek",
+          "areaM2": 304.5820999999414,
+          "status": "integrated_unverified",
+          "limitations": "Průčelí 10/2025 (5+4 osy, ustoupený vikýř), autobus zakrývá pravý parter doložený 05/2024. Zadní a zakryté boční fasády neutrální, přesné detaily a přechody střechy neověřeny; neimportovat."
+        },
+        {
+          "id": "BP-20193327",
+          "address": "tř. T. G. Masaryka 1134, Frýdek-Místek",
+          "areaM2": 375.742100001371,
+          "status": "integrated_unverified",
+          "limitations": "Doložené průčelí 10/2025, dva rizality a čtyři segmentové frontony, atika a 28 otvorů; ornamenty a rozměry přibližné, zadní fasáda a střešní detaily nedoložené; neimportovat."
+        },
+        {
+          "id": "BP-20193297",
+          "address": "tř. T. G. Masaryka 1131, Frýdek-Místek",
+          "areaM2": 319.0881499983079,
+          "status": "integrated_unverified",
+          "limitations": "Průčelí 10/2025, dva arkýře s prosklenými návraty, balkony, štít a dva vikýře, boční štít s oválnými okny; zakryté strany neutrální, přesnost střech a ornamentů nedoložena; neimportovat."
+        },
+        {
+          "id": "BP-20190042",
+          "address": "tř. T. G. Masaryka 496, Frýdek-Místek",
+          "areaM2": 232.04275000002235,
+          "status": "integrated_unverified",
+          "limitations": "Průčelí 10/2025, boční fasáda 09/2025, zadní otvory a tři lodžie doloženy výhradně 10/2011, aktuální zadní stav neověřen. Přechody střech přibližné; neimportovat."
+        },
+        {
+          "id": "BP-20193271",
+          "address": "tř. T. G. Masaryka 1129, Frýdek-Místek",
+          "areaM2": 403.5706500010565,
+          "status": "integrated_unverified",
+          "limitations": "Průčelí a severní strana 09/2025, dva prosklené štíty a severní dveře; zadní i jižní fasáda včetně nízké hmoty neověřeny. Střešní přechody a detaily aproximované; neimportovat."
+        },
+        {
+          "id": "BP-20189630",
+          "address": "tř. T. G. Masaryka 453, Frýdek-Místek",
+          "areaM2": 923.698149996344,
+          "status": "integrated_unverified",
+          "limitations": "V2: doložené žluté zadní a boční křídlo 09/2025, 27 dalších zapuštěných polí (osm výplnově neověřených ostění, nikoli certifikovaná okna), deset geometrických mříží. Zbývající dvůr, detaily střech a přesná heraldika nedoložené. Neimportovat."
+        },
+        {
+          "id": "BP-20210663",
+          "address": "Husova 3218, Frýdek-Místek",
+          "areaM2": 316.56194999907166,
+          "status": "integrated_unverified",
+          "limitations": "Dvorní průčelí doloženo pouze zčásti, zbytek neutrální a detaily střechy nedoložené. Samostatný objekt, neimportovat automaticky."
+        },
+        {
+          "id": "BP-27615031",
+          "address": "Husova 3293, Frýdek-Místek",
+          "areaM2": 293.38549999846146,
+          "status": "integrated_unverified",
+          "limitations": "Veřejně doložené vnější velké plochy a dekorativní barevné akcenty; skryté fasády neutrální. Husova 3294 samostatný soused. Neimportovat."
+        },
+        {
+          "id": "BP-27615049",
+          "address": "Husova 3294, Frýdek-Místek",
+          "areaM2": 99.86599999968894,
+          "status": "integrated_unverified",
+          "limitations": "Zjednodušená veřejná herní silueta a barvy, nikoli přesná kopie; neověřené plochy neutrální, pouze nefunkční vnější dekorace."
+        },
+        {
+          "id": "BP-20190131",
+          "address": "tř. T. G. Masaryka 505, Frýdek-Místek",
+          "areaM2": 271.7023000024492,
+          "status": "integrated_unverified",
+          "limitations": "Historická pracovní studie 07/2023 a 09–10/2025; aktuální fasáda je v rekonstrukci, stav 2026 nezjištěn. Zakryté spodní části neutrální, nízká pasáž samostatná. Dva úzké WFS výběžky bez vysoké střechy, detail nástavby ne zcela ověřen."
+        },
+        {
+          "id": "BP-20190123",
+          "address": "tř. T. G. Masaryka 504, Frýdek-Místek",
+          "areaM2": 266.80840000114404,
+          "status": "integrated_unverified",
+          "limitations": "Pracovní model dle 09–10/2025, porovnání 07/2023; tři viditelné řady lodžií a čtyři řady bočních oken. Zakryté spodní části a zadní plochy bez odhadu. Nový stav po rekonstrukci neověřen."
+        },
+        {
+          "id": "BP-48982270",
+          "address": "tř. T. G. Masaryka, obchodní část bez č.p. (SO48982270), Frýdek-Místek",
+          "areaM2": 325.14079999912065,
+          "status": "integrated_unverified",
+          "limitations": "Historická studie 05/2024 a 07/2023, 2025 lešení, současná fasáda neověřena; zakryté části neutrální, přesný typ střešních prvků nejistý."
+        },
+        {
+          "id": "BP-48989517",
+          "address": "tř. T. G. Masaryka, obchodní část bez č.p. (SO48989517), Frýdek-Místek",
+          "areaM2": 529.3823499931314,
+          "status": "integrated_unverified",
+          "limitations": "Historická studie 05/2024, 10/2025 rekonstrukce, zadní část neviditelná a současný stav neověřen; zlom střechy přibližný."
+        },
+        {
+          "id": "BP-20190115",
+          "address": "tř. T. G. Masaryka 503, Frýdek-Místek",
+          "areaM2": 667.0688000015216,
+          "status": "integrated_unverified",
+          "limitations": "Pracovní studie dle října 2025, nezakryté průčelí; zadní části a současný stav neověřeny, výškový zlom a průchody aproximované."
+        },
+        {
+          "id": "BP-20190107",
+          "address": "tř. T. G. Masaryka 502, Frýdek-Místek",
+          "areaM2": 797.1406499980949,
+          "status": "integrated_unverified",
+          "limitations": "Pracovní studie. Uliční doložené části z října 2025, tři hladiny střechy z nativního DMP; skryté boky a zadní plochy bez odhadu. Hraniční DMP skoky a nedoložené fasády brání vydání 1:1."
+        },
+        {
+          "id": "BP-20189737",
+          "address": "tř. T. G. Masaryka 463, Frýdek-Místek",
+          "areaM2": 933.4938500002027,
+          "status": "integrated_unverified",
+          "limitations": "Hotel Afrika. Pracovní studie doloženého proskleného průčelí a zaobleného zakončení, části boku a střechy. Zadní fasáda, terasa a detaily střechy nejsou potvrzeny 1:1."
+        },
+        {
+          "id": "BP-20189729",
+          "address": "Bruzovská 462, Frýdek-Místek",
+          "areaM2": 609.7409000013431,
+          "status": "integrated_unverified",
+          "limitations": "Samostatná hotelová část; aktuálně doložené čtyři řady lodžií, zelený obklad a část parteru. Úřední podlažnost v rozporu s obrazovým a DMP stavem, zadní fasáda neutrální, přesná shoda 1:1 neověřena."
+        }
+      ]
     }
   ],
-  "sourceModels": 70,
-  "integratedThisCycle": 46,
+  "sourceModels": 132,
+  "integratedThisCycle": 62,
   "fpsVerified": false,
   "previousCandidateLibraryId": "libfile_9a74f5c92b7481919b9cc5d60a7ea6cb",
-  "integratedTotal": 70,
-  "integratedAreaM2": 20347.76326143986,
+  "integratedTotal": 132,
+  "integratedAreaM2": 41462.58071144793,
   "lod": {
     "enterM": 160,
     "exitM": 135,
-    "nearTriangles": 1088200,
-    "farTriangles": 809460
+    "nearTriangles": 1983968,
+    "farTriangles": 1441152,
+    "qualityRangesM": [
+      [
+        58,
+        75
+      ],
+      [
+        80,
+        100
+      ],
+      [
+        135,
+        160
+      ]
+    ]
   },
   "gfxPilot": {
     "status": "opt_in_unverified_webgl",
@@ -596,11 +1050,11 @@
     ]
   },
   "gfx2Pilot": {
-    "status": "opt_in_unverified_webgl",
+    "status": "enabled_city",
     "addresses": "all supplied Zámecké nám. models",
-    "aoModels": 26,
-    "glassModels": 25,
-    "glassComponents": 504,
+    "aoModels": 31,
+    "glassModels": 26,
+    "glassComponents": 540,
     "fps": "not_measured",
     "flags": [
       "squaregfx2=1",
@@ -614,5 +1068,19 @@
     "vegetationSharedDetail": true,
     "status": "TEST_WEBGL_FPS_UNVERIFIED",
     "newModels": 0
+  },
+  "batch12": {
+    "new": 62,
+    "revised": [
+      "BP-20194552",
+      "BP-20185618",
+      "BP-20185642"
+    ],
+    "addressCorrections": [
+      "BP-20185855",
+      "BP-20185863"
+    ],
+    "retainedOutsideBatch": 4,
+    "excluded": "ROZPRACOVANE-KOSTEL (unfinished, outside placement manifest)"
   }
 }
