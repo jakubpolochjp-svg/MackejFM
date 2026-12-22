@@ -82,6 +82,59 @@
     }
     return true;
   }
+  // Packed once, shared by both LODs. RGB = pane UV and room key (zero
+  // reserved for masonry). Alpha = bounce from the square's fixed lanterns.
+  function nightFront(THREE,g,m,y,entry,lamps){
+    const count=g.attributes.position.count;
+    if(!entry?.room||entry.vertices!==count)return false;
+    const ids=decode(entry.indices,entry.indexType==='u32'?Uint32Array:Uint16Array);
+    const room=decode(entry.room,Uint8Array),height=decode(entry.height,Uint8Array);
+    if(room.length!==2*ids.length||height.length!==ids.length||ids.some(i=>i>=count))return false;
+    const packed=new Uint8Array(count*4),p=g.attributes.position.array;
+    for(let k=0;k<ids.length;k++){
+      const i=ids[k]*4;
+      packed[i]=room[k*2];packed[i+1]=height[k];packed[i+2]=Math.max(1,room[k*2+1]);
+    }
+    for(let i=0;i<count;i++){
+      const x=m.x+p[3*i],z=m.z+p[3*i+2],h=y+p[3*i+1];
+      let energy=0;
+      for(const light of lamps){
+        const d2=(x-light.x)**2+(z-light.z)**2+1.6*(h-light.y)**2;
+        if(d2<400)energy+=(1-d2/400)**2/(1+d2/55);
+      }
+      packed[i*4+3]=Math.round(255*Math.min(1,energy));
+    }
+    g.setAttribute('fmPane',new THREE.BufferAttribute(packed,4,true));
+    return true;
+  }
+  function nightMaterial(material,night){
+    const lit=material.clone();
+    lit.onBeforeCompile=shader=>{
+      shader.uniforms.fmDusk=night;
+      shader.vertexShader='attribute vec4 fmPane; varying vec4 vPane; varying float vFloor;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>','#include <begin_vertex>\nvPane=fmPane; vFloor=position.y;');
+      shader.fragmentShader='uniform float fmDusk; varying vec4 vPane; varying float vFloor;\n'+shader.fragmentShader.replace(
+        '#include <opaque_fragment>',`
+        if(fmDusk>0.001){
+          outgoingLight+=fmDusk*diffuseColor.rgb*(vec3(.024,.031,.048)+vec3(.54,.31,.135)*vPane.w);
+          if(vPane.z>0.001){
+            vec2 pane=vPane.xy;
+            float seed=vPane.z;
+            float shop=1.0-smoothstep(3.6,4.4,vFloor);
+            float occupied=step(.63-.44*shop,seed);
+            float warmth=fract(17.0*seed);
+            vec3 tint=mix(vec3(1.,.45,.16),vec3(1.,.79,.52),warmth);
+            vec2 edge=smoothstep(vec2(0.),vec2(.085),min(pane,1.-pane));
+            float curtain=.76+.24*smoothstep(.04,.26,min(pane.x,1.-pane.x));
+            float interior=(.36+.64*edge.x*edge.y)*curtain*(.46+.54*pane.y);
+            outgoingLight+=fmDusk*(tint*interior*occupied*(.23+.40*fract(seed*29.)+.16*shop)
+              +vec3(.017,.036,.068)*(.25+.75*pane.y));
+          }
+        }
+        #include <opaque_fragment>`);
+    };
+    return lit;
+  }
   // Fade local existing-light adjustment in and out, preserving day/night cycle.
   function lightProfile(x,z,night,nightBounce=false){
     const d=Math.hypot(x-1153,z-1100),r=Math.max(0,Math.min(1,(130-d)/55));
@@ -126,6 +179,7 @@
       const map=new THREE.Texture(plasterTile(options.makeCanvas));map.flipY=false;map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;map.anisotropy=Math.max(1,Math.min(4,Number(options.anisotropy)||1));map.needsUpdate=true;
       plaster=new THREE.MeshLambertMaterial({vertexColors:true,map,side:THREE.DoubleSide});
     }catch(e){console.warn('Square plaster fallback',e);}
+    const lit=new Map();
     await Promise.all(models.map(async m=>{
       let g,materials=[];
       try{
@@ -138,6 +192,11 @@
         const glassOK=pilot&&options.gfx2&&options.glass&&applyGlass(g,options.glass[m.id]);
         const images=await Promise.all(m.images.map((url,i)=>tex(url,options.gfx2&&m.id==="BU.29274925"?i:-1)));
         materials=[plasterOK?plaster:solid,...images.map(map=>new THREE.MeshLambertMaterial({map,vertexColors:true,side:THREE.DoubleSide}))];
+        if(glassOK&&options.night&&nightFront(THREE,g,m,y,options.glass[m.id],options.lamps||[])){
+          const base=materials[0];
+          if(!lit.has(base))lit.set(base,nightMaterial(base,options.night));
+          materials[0]=lit.get(base);
+        }
         for(const e of m.extraMaterials||[]){
           const map=e.image>=0?images[e.image]:null;
           materials.push(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,map,opacity:e.opacity,transparent:e.alphaMode==='BLEND',alphaTest:e.alphaMode==='MASK'?e.cutoff:0,depthWrite:e.alphaMode!=='BLEND'}));
@@ -168,6 +227,6 @@
     image.onload=()=>{clearTimeout(timer);resolve(image);};
     image.onerror=()=>{clearTimeout(timer);reject(Error('Image decode failed'));};image.src=url;
   });}
-  root.FMSquareBlock={decode,geometry,lodGeometry,prepare,loadImage,selectLOD,applyAO,plasterTile,plasterUV,applyGlass,lightProfile,roofWeather};
+  root.FMSquareBlock={decode,geometry,lodGeometry,prepare,loadImage,selectLOD,nightFront,applyAO,plasterTile,plasterUV,applyGlass,lightProfile,roofWeather};
   if(typeof module!=='undefined')module.exports=root.FMSquareBlock;
 })(typeof window!=='undefined'?window:globalThis);

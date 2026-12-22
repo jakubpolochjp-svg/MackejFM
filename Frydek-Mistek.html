@@ -254,7 +254,7 @@ h1{text-shadow:0 6px 50px #0008}
   </fieldset>
   <div class="launch"><button id="start" class="primary" disabled>Načítám hru…</button><button id="garageMenu">Garáž</button><button id="about">Zdroje a přesnost</button></div>
   <div class="rule"></div><div class="controls"><span><kbd>W A S D</kbd> pohyb / řízení</span><span><kbd>E</kbd> nastoupit / vystoupit</span><span><kbd>Mezerník</kbd> ruční brzda / drift</span><span><kbd>S</kbd> brzda / couvání</span><span><kbd>G</kbd> garáž</span><span><kbd>M</kbd> mapa</span><span><kbd>L</kbd> auto / den / soumrak / noc</span><span><kbd>Shift</kbd> sprint</span><span><kbd>H</kbd> klakson</span><span><kbd>Tab</kbd> celá mapa</span><span><kbd>N</kbd> hudba</span><span><kbd>Q</kbd> kvalita grafiky</span><span><kbd>1–5</kbd> zbraně</span><span><kbd>Myš</kbd> střelba / míření</span><span><kbd>T</kbd> nabít</span><span><kbd>F</kbd> mise / akce</span><span><kbd>J</kbd> seznam misí</span><span><kbd>V</kbd> pohled</span></div></div>
-  <div class="credit">ČÚZK / Zeměměřický úřad · © OpenStreetMap přispěvatelé · <span id="squareVersion">Prahy 2</span></div>
+  <div class="credit">ČÚZK / Zeměměřický úřad · © OpenStreetMap přispěvatelé · <span id="squareVersion">Náměstí 3</span></div>
 </section>
 <div id="garagePanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="garageTitle" hidden><article>
 <button id="garageClose">Zavřít</button><div class="cap">Frýdek / vozový park</div><h2 id="garageTitle">Garáž</h2>
@@ -303,8 +303,8 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/square-block-lod.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js?v=prahy2"></script>
-<script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=prahy2"></script>
-<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=prahy2"></script>
+<script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=okna3"></script>
+<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=okna3"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
 <script defer charset="utf-8" src="fm-data/octavia_estate.js?v=1"></script>
 <script defer charset="utf-8" src="fm-data/batch-car-exteriors.js?v=1"></script>
@@ -4803,6 +4803,7 @@ function zamecka230Build(b){
 const FM_ZAMECKA_ACTIVE=new Map();
 // GLB zero is the street elevation. Courtyards slope away on both rows.
 // Move the whole mesh, including its buried plinth and both levels of detail.
+function squareLanterns(){return [[293,123,1],[316,125,0],[341,129,1],[375,133,0],[377,171,0],[349,181,1],[313,176,1],[290,172,0],[279,137,1],[264,154,0]];}
 function squareEntryGround(x,z,model){
   const base=groundMesh(x,z);
   if(!model?.name?.startsWith('Zámecké nám.'))return base;
@@ -4837,7 +4838,7 @@ function squareEntryGround(x,z,model){
     42:.07,43:.13,44:.05,45:.03,46:.01,47:.04,48:.19,49:-.03,51:-.03,
     1248:.07,1249:.09,1250:.11,1251:.09,1253:.05,1254:.10,1255:.01,
     1256:.04,1257:.14,1258:.10,1259:.13,1260:.13,1262:.06,1263:.17};
-  const number=model.name.match(/^Zámecké nám\. (\d+),/)?.[1];
+  const number=model.name.match(/^Zámecké nám\. (\d+)\b/)?.[1];
   return high+.019+.02-(sill[number]??0);
 }
 let FM_SQUARE_BLOCK=new Map();
@@ -6056,10 +6057,12 @@ async function bootCity(){
       THREE,[...(window.FM_DATA.squareBlock01||[]),...(/(?:[#&])squareblock=1(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock02||[])),...(/(?:[#&])squareblock=[12](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock03||[])),...(/(?:[#&])squareblock=[123](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock04||[])),...(/(?:[#&])squareblock=[1234](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock05||[])),...(/(?:[#&])squareblock=[12345](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock06||[])),...(/(?:[#&])squareblock=[123456](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock07||[])),...(/(?:[#&])squareblock=[1-7](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock08||[])),...(/(?:[#&])squareblock=[1-8](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock09||[])),...(/(?:[#&])squareblock=[1-9](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock10||[])),...(/(?:[#&])squareblock=(?:[1-9]|10)(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock11||[])),...(/(?:[#&])squareblock=(?:[1-9]|1[01])(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock12||[]))].filter(m=>!FM_ZAMECKA_ACTIVE.has(m.id)),squareEntryGround,
       !/(?:[#&])squareblock=0(?:&|$)/.test(location.hash),window.FMSquareBlock.loadImage,
       /(?:[#&])squarelod=0(?:&|$)/.test(location.hash)?{}:(window.FM_DATA.squareBlockLod||{}),
-      {anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
+      {night:cityLook?lighting.squareDusk:null,lamps:squareLanterns().map(([u,v])=>{
+        const [x,z]=local(u,v);return {x,z,y:groundMesh(x,z)+3.89};
+      }),anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
   }catch(e){console.warn('Square block pilot disabled',e);}
   const badge=document.getElementById('squareVersion');
-  if(badge)badge.textContent='Prahy 2 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
+  if(badge)badge.textContent='Náměstí 3 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
   // Decide between imported and legacy hotel models only after texture preparation.
   try{mkAfrika();}catch(e){console.warn('mkAfrika',e);}
   for(const building of buildings)roofModel(building);
@@ -6880,7 +6883,7 @@ function squareDetails(enhanced=false){
     }
     registerLamp(g.position.x,g.position.y+3.89,g.position.z);
   }
-  for(const [x,z,m] of [[293,123,1],[316,125,0],[341,129,1],[375,133,0],[377,171,0],[349,181,1],[313,176,1],[290,172,0],[279,137,1],[264,154,0]])lantern(x,z,m);
+  for(const [x,z,m] of squareLanterns())lantern(x,z,m);
   function table(x,z){
     const g=group(...local(x,z));
     const [mid,h]=support(g,0,-.01,.73,.60,.60);
@@ -11771,7 +11774,7 @@ function fixDeckContinuity(decks,groundAt,roadList=[]){
 }
 // Fixed-size light pool: mapped fixture positions, illustrative photometry.
 const lampSources=[];
-const lighting={mode:0,hour:15,shift:0,night:0,clock:0,pool:[],heads:[]};
+const lighting={squareDusk:{value:0},mode:0,hour:15,shift:0,night:0,clock:0,pool:[],heads:[]};
 function gameDate(){return new Date(Date.now()+lighting.shift*3600000);}   // real time 1:1, L shifts by +6 h
 var SOKOLIK_RAIL_LENS=null;
 const lampLens=new THREE.MeshStandardMaterial({color:'#e5debf',emissive:'#ffdf9c',emissiveIntensity:0,roughness:.3});
@@ -11801,6 +11804,7 @@ function updateLighting(dt){
   if($('lighting').textContent!==label)$('lighting').textContent=label;
   lighting.night+=(target-lighting.night)*(1-Math.exp(-dt*2.4));
   const n=lighting.night;
+  lighting.squareDusk.value=n;
   litWindowMaterial.emissiveIntensity=n*1.10;
   if(lighting.importedFacade){lighting.importedFacade.uniforms.fmDay.value.setRGB(1-.84*n,1-.82*n,1-.74*n);lighting.importedFacade.uniforms.fmDensity.value=scene.fog.density;}
   sun.position.set(-Math.cos((hour-6)*Math.PI/12)*245,Math.max(38,elevation*292),130);

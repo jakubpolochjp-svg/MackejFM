@@ -41,6 +41,10 @@ html = html.replace(marker, (HERE / 'square-route.js').read_text() + marker + ''
 ''')
 # Freeze only the game date. Browser animation timing stays native.
 html = html.replace('new Date(Date.now()+lighting.shift*3600000)', 'new Date("2026-12-21T15:30:00Z")')
+if '--night' in sys.argv:
+    html=html.replace('2026-12-21T15:30:00Z','2026-12-22T21:16:00Z')
+    # Skip the initial sunset transition to compare the same fully dark frame.
+    html=html.replace('lighting.night+=(target-lighting.night)*(1-Math.exp(-dt*2.4));','lighting.night=target;')
 with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'),

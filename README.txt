@@ -1,3 +1,17 @@
+MAČKEJ F-M · GitHub Codespaces
+
+Otevři port 8173 (Spustit MAČKEJ F-M) a ulož si jeho soukromou adresu.
+Při každém otevření nebo F5 načte spouštěč poslední verzi z main.
+V menu vidíš krátký identifikátor sestavení. Pokud aktualizace selže,
+zobrazí se upozornění. Bez přístupu k GitHubu může být verze starší.
+Rozehranou hru spouštěč sám nerestartuje. Obnov stránku až po uložení.
+
+Nový Codespace spouští server automaticky. V existujícím Codespace
+po prvním stažení této verze použij Codespaces: Rebuild Container,
+aby spouštěč nabíhal i po restartu. Pro okamžité spuštění stačí
+bash dev/play.sh. Lokální změny v pracovním adresáři se nepublikují.
+Pro práci na místních souborech používej zvlášť offline verzi níže.
+
 FRÝDEK-MÍSTEK 3D – přenosná offline verze (v6.2)
 
 Spuštění: rozbal celou složku, dvojklik na SPUSTIT_HRU.cmd nebo Frydek-Mistek.html (Chrome / Edge).

@@ -1,0 +1,9 @@
+{
+  "name": "MAČKEJ F-M",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [8173],
+  "portsAttributes": {
+    "8173": {"label": "Spustit MAČKEJ F-M", "onAutoForward": "openBrowser", "visibility": "private"}
+  },
+  "postStartCommand": "bash dev/play.sh"
+}

@@ -1,7 +1,12 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Náměstí 3 a spouštění v Codespaces
+- Vývoj v development. Po ověření hry doručit opravy i do main bez přepisování historie. Spouštěč dev/play.py načítá na portu 8173 aktuální main při otevření hry. Test dvou vydání a selhání aktualizace spustí python3 dev/test-play.py.
+- Sklo 30 domů a zámku podle původních materiálů GLB. tools/build_square_glass_full.py vytváří souřadnice každé tabule a stálý klíč světla. Deset luceren používá společné polohy pro modely a simulovaný odraz na stěnách. Nové atributy sdílejí oba stupně detailu. Simulace neobsahuje skutečné interiéry.
+- Regrese v noci přes .venv/bin/python dev/check-city.py vystup --night --fronts --all. Čas 21.16, pět detailů, patnáct scén a režim Výkon. U pojmenovaných provozoven je opravené načítání čísla před pomlčkou.
+
 ## Prahy 2 · Zámecké náměstí
 - Výška 30 průčelí zohledňuje lokální souřadnice otvorů v GLB a terén ve čtyřech vzdálenostech od hrany parcely. Dlažba ve dvou texturových vrstvách dosahuje k domům. Při výměně GLB přeměřit vstupy v squareEntryGround a testu square-entries.
-- Menu při běžném načtení ukazuje „Prahy 2 · 132 modelů“. Starší main neobsahuje blok 12. Pro kontrolu používat development.
+- Menu při běžném načtení ukazuje „Prahy 2 · 132 modelů“. Historická verze před sjednocením větví.
 - bash dev/test.sh a .venv/bin/python dev/check-city.py fronts-verified --fronts --all prošly. Pět vysokých pohledů z úrovně ulice, 15 standardních scén, Výkon u hotelu, kontrola průchodnosti a LOD. Denní WebGL. Na svahu zůstává sokl na nižší straně viditelný, jednotlivé výlohy a noční světla nejsou plošně přepracované.
 
 ## Karoserie v provozu
