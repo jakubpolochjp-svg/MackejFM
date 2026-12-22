@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as tmp:
     git('config','user.name','Local test')
     git('config','user.email','test@example.invalid')
     (repo/'fm-data').mkdir()
-    (repo/play.GAME).write_text('<span id="squareVersion">Test</span><script src="fm-data/game.js?v=1"></script>')
+    (repo/play.GAME).write_text('<span id="squareVersion">Test</span><script src="fm-data/game.js?v=1"></script><script type="module">// "fm-data/name.js"\n</script>')
     asset = repo/'fm-data/game.js'
     def publish(text):
         asset.write_text(text)

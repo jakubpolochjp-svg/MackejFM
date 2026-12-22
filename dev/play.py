@@ -66,7 +66,10 @@ class Builds:
             uri = '/build/'+path.name+'/'+name
             self.assets[uri] = path
             return uri.encode()
-        page,count = re.subn(rb"""(?<=["'])fm-data/[\w.-]+\.js""",pin,page)
+        # The module also contains documentation examples of fictitious URLs.
+        head,marker,module = page.partition(b'<script type="module">')
+        head,count = re.subn(rb"""(?<=["'])fm-data/[\w.-]+\.js""",pin,head)
+        page = head+marker+module
         if count < 1:
             raise ValueError('No game scripts')
         self.current = rev,page
