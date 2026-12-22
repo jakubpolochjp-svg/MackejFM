@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'Frydek-Mistek.html'),'utf8'),ctx=vm.createContext({window:{FM_DATA:{}},location:{hash:''}});
-const scripts=[...html.matchAll(/src="(fm-data\/square-block-\d\d\.js)"/g)].map(m=>m[1]);assert.equal(scripts.length,12);
+const scripts=[...html.matchAll(/src="(fm-data\/square-block-\d\d\.js)\?v=prahy2"/g)].map(m=>m[1]);assert.equal(scripts.length,12);
 for(const f of scripts)vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
 const start=html.indexOf('[...(window.FM_DATA.squareBlock01'),end=html.indexOf(',squareEntryGround,',start);assert.ok(start>0&&end>start);
 ctx.FM_ZAMECKA_ACTIVE=new Map();

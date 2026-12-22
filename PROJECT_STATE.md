@@ -1,4 +1,9 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Prahy 2 · Zámecké náměstí
+- Výška 30 průčelí zohledňuje lokální souřadnice otvorů v GLB a terén ve čtyřech vzdálenostech od hrany parcely. Dlažba ve dvou texturových vrstvách dosahuje k domům. Při výměně GLB přeměřit vstupy v squareEntryGround a testu square-entries.
+- Menu při běžném načtení ukazuje „Prahy 2 · 132 modelů“. Starší main neobsahuje blok 12. Pro kontrolu používat development.
+- bash dev/test.sh a .venv/bin/python dev/check-city.py fronts-verified --fronts --all prošly. Pět vysokých pohledů z úrovně ulice, 15 standardních scén, Výkon u hotelu, kontrola průchodnosti a LOD. Denní WebGL. Na svahu zůstává sokl na nižší straně viditelný, jednotlivé výlohy a noční světla nejsou plošně přepracované.
+
 ## Karoserie v provozu
 - Čtyři typy aut ve třech úrovních detailu používají sdílené indexované vrcholy a vnitřní krytí. Řiditelné varianty mají pouze kryt podvozku kvůli viditelnosti interiéru. Přepnutí při prvním vykreslení v 15 a 55 m, poté s hysterezí 13–17 a 50–60 m.
 - Test siluet přes WebGL při 240 × 112 px na pohled, čtyři směry a stejné testovací rozměry kol. Celkem 48 pohledů, 5009 pixelů uzavřených mezer před úpravou a 212 po ní. Nepokrývá pohled zevnitř ani všechny možné úhly. Pro softwarové vykreslování trasy lze použít dev/check-route.py se jménem výstupu a --sampled, bez měření FPS.

@@ -18,6 +18,11 @@ html = (root / 'Frydek-Mistek.html').read_text()
 marker = 'function polishMenuCamera(){'
 assert html.count(marker) == 1
 html = html.replace(marker, (HERE / 'square-route.js').read_text() + marker + '''
+  window.squareRoute.setQuality=q=>polishSetQuality(q,true);
+  window.squareRoute.fronts=()=>[...FM_SQUARE_BLOCK].filter(([id,m])=>m.name.includes('Zámecké nám.')).map(([id,m])=>{
+    const {x,y,z}=m.position;
+    return {id,name:m.name,y,lift:y-groundMesh(x,z),matrixY:m.matrixWorld.elements[13]};
+  });
   window.squareRoute.entries=before=>{
     for(const mesh of FM_SQUARE_BLOCK.values()){
       const p=mesh.position;
@@ -48,6 +53,8 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
 
     page.on('console', lambda m: errors.append(m.text[:500]) if m.type=='error' and 'favicon' not in m.text and '404' not in m.text else None)
     quality='&q=0' if '--entries' in sys.argv else ''
+    if '--fronts' in sys.argv:
+        quality='&q=2'
     page.goto(f'http://127.0.0.1:{server.server_port}/Frydek-Mistek.html#squarebench=1&pilot=0{quality}',
               wait_until='domcontentloaded')
     page.wait_for_function("!document.querySelector('#menu').inert")
@@ -79,7 +86,19 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
             ('sever',[1110,1054,1114,1043,1.65,2.1]),
             ('brana',[1059,1057,1046,1052,1.65,2.1])
         ] for version in ('pred','po')}
+    if '--fronts' in sys.argv:
+        standard=shots
+        shots={'silesia':[1104,1094,1099,1104,2,2.4],
+               'optika':[1106,1056,1100,1042,2,2.3],
+               'vychod':[1164,1092,1181,1082,2,2.2],
+               'kvetiny':[1149,1099,1146,1112,2,2.3],
+               'penzion':[1140,1060,1140,1046,2,2.3]}
+        if '--all' in sys.argv:
+            shots.update({('vychod-detail' if k=='vychod' else k):v for k,v in standard.items()})
+            shots['vykon']=shots['silesia']
     for name, pose in shots.items():
+        if '--all' in sys.argv and '--fronts' in sys.argv and name in ('hrbitov','vykon'):
+            page.evaluate('q=>squareRoute.setQuality(q)', 0 if name=='vykon' else 1)
         if '--entries' in sys.argv:
             page.evaluate("before=>squareRoute.entries(before)", name.endswith('-pred'))
         page.evaluate('pose => {squareRoute.pose=pose}', pose)
@@ -87,7 +106,14 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')
         page.screenshot(path=out / (name+'.png'))
         data[name]=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS()})')
+        (out/'city.json').write_text(json.dumps(dict(views=data,errors=errors),indent=2))
         print(name,data[name]['triangles'],data[name]['calls'], flush=True)
+    if '--fronts' in sys.argv:
+        fronts=page.evaluate('squareRoute.fronts()')
+        (out/'fronts.json').write_text(json.dumps(fronts,indent=2))
+        print(page.locator('#squareVersion').text_content(),flush=True)
+        assert fronts and all(abs(m['matrixY']-m['y'])<.001 for m in fronts)
+        assert not page.evaluate('squareRoute.scan().blocked')
     (out/'city.json').write_text(json.dumps(dict(views=data,errors=errors),indent=2))
     browser.close()
     server.shutdown()
