@@ -254,7 +254,7 @@ h1{text-shadow:0 6px 50px #0008}
   </fieldset>
   <div class="launch"><button id="start" class="primary" disabled>Načítám hru…</button><button id="garageMenu">Garáž</button><button id="about">Zdroje a přesnost</button></div>
   <div class="rule"></div><div class="controls"><span><kbd>W A S D</kbd> pohyb / řízení</span><span><kbd>E</kbd> nastoupit / vystoupit</span><span><kbd>Mezerník</kbd> ruční brzda / drift</span><span><kbd>S</kbd> brzda / couvání</span><span><kbd>G</kbd> garáž</span><span><kbd>M</kbd> mapa</span><span><kbd>L</kbd> auto / den / soumrak / noc</span><span><kbd>Shift</kbd> sprint</span><span><kbd>H</kbd> klakson</span><span><kbd>Tab</kbd> celá mapa</span><span><kbd>N</kbd> hudba</span><span><kbd>Q</kbd> kvalita grafiky</span><span><kbd>1–5</kbd> zbraně</span><span><kbd>Myš</kbd> střelba / míření</span><span><kbd>T</kbd> nabít</span><span><kbd>F</kbd> mise / akce</span><span><kbd>J</kbd> seznam misí</span><span><kbd>V</kbd> pohled</span></div></div>
-  <div class="credit">ČÚZK / Zeměměřický úřad · © OpenStreetMap přispěvatelé · <span id="squareVersion">Náměstí 4</span></div>
+  <div class="credit">ČÚZK / Zeměměřický úřad · © OpenStreetMap přispěvatelé · <span id="squareVersion">Náměstí 5</span></div>
 </section>
 <div id="garagePanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="garageTitle" hidden><article>
 <button id="garageClose">Zavřít</button><div class="cap">Frýdek / vozový park</div><h2 id="garageTitle">Garáž</h2>
@@ -6062,7 +6062,7 @@ async function bootCity(){
       }),anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
   }catch(e){console.warn('Square block pilot disabled',e);}
   const badge=document.getElementById('squareVersion');
-  if(badge)badge.textContent='Náměstí 4 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
+  if(badge)badge.textContent='Náměstí 5 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
   // Decide between imported and legacy hotel models only after texture preparation.
   try{mkAfrika();}catch(e){console.warn('mkAfrika',e);}
   for(const building of buildings)roofModel(building);
@@ -6542,6 +6542,104 @@ function tgm224Surface(){
  TGM224={swatches,road:'202753916',length,crossings:1,curbVisual:true,atlasY:.064,physicalChange:false,quads:ix.length/6};
 }
 
+// A repeatable 4.8 m patch. R carries linear brightness, GB the two slopes.
+// Sample opposite edges for the bevel so no seam appears between repeats.
+function zamStoneTile(canvas){
+  const n=512,rows=36,cols=30,random=rng(391907);
+  canvas.width=canvas.height=n;
+  const g=canvas.getContext('2d'),image=g.createImageData(n,n),pix=image.data;
+  const height=new Float32Array(n*n);
+  const tone=Float32Array.from({length:rows*cols},()=>random()*.32-.16);
+  const wrap=(i,size)=>(i%size+size)%size;
+  for(let x=0;x<n;x++){
+    const u=(x+.5)/n,curve=.74*Math.sin(6*Math.PI*u)+.31*Math.sin(12*Math.PI*u);
+    for(let z=0;z<n;z++){
+      const v=(z+.5)/n*rows+curve,j=Math.floor(v);
+      const h=u*cols+(j&1)*.5,i=Math.floor(h);
+      const id=wrap(j,rows)*cols+wrap(i,cols);
+      const a=Math.abs(h-i-.5),b=Math.abs(v-j-.5);
+      const grain=random()-.5;
+      const bevel=Math.min(.5-a,.5-b,(.91-a-b)*.7)+grain*.039;
+      const crown=Math.max(0,Math.min(1,(bevel-.018)*10));
+      const k=z*n+x;
+      height[k]=crown*(1-.46*(a*a+b*b))+grain*.11;
+      pix[4*k]=Math.round(128*(.52+crown*(.63+tone[id])+grain*.18));
+      pix[4*k+3]=255;
+    }
+  }
+  for(let z=0;z<n;z++)for(let x=0;x<n;x++){
+    const k=z*n+x;
+    pix[k*4+1]=128+44*(height[z*n+wrap(x-1,n)]-height[z*n+wrap(x+1,n)]);
+    pix[k*4+2]=128+44*(height[wrap(z-1,n)*n+x]-height[wrap(z+1,n)*n+x]);
+  }
+  g.putImageData(image,0,0);
+  return canvas;
+}
+
+// Low-frequency coverage and indirect light are independent of stone scale.
+// Black keeps the streets and castle lawns outside this treatment.
+function zamPavingMask(canvas,X,Z,Wd,Hd,lamps){
+  canvas.width=512;canvas.height=320;
+  const g=canvas.getContext('2d');
+  g.setTransform(512/Wd,0,0,320/Hd,-X*512/Wd,-Z*320/Hd);
+  g.fillStyle='black';g.fillRect(X,Z,Wd,Hd);
+  for(const key of ['square','island','north','south','east']){
+    g.beginPath();
+    for(const [x,z] of ZAM_SURF[key])g.lineTo(x,z);
+    g.closePath();
+    g.fillStyle=key==='square'||key==='island'?'#ff0000':'#00ff00';
+    g.fill();
+  }
+  g.globalCompositeOperation='lighter';
+  for(const [x,z] of lamps){
+    const glow=g.createRadialGradient(x,z,0,x,z,14);
+    glow.addColorStop(0,'#0000ff');
+    glow.addColorStop(.38,'#0000ac');
+    glow.addColorStop(.72,'#000038');
+    glow.addColorStop(1,'#000000');
+    g.fillStyle=glow;g.fillRect(x-14,z-14,28,28);
+  }
+  return canvas;
+}
+
+function zamPavingMaterial(mat,X,Z,Wd,Hd){
+  const stone=new THREE.Texture(zamStoneTile(document.createElement('canvas')));
+  stone.flipY=false;
+  stone.wrapS=stone.wrapT=THREE.RepeatWrapping;
+  stone.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+  const lamps=squareLanterns().map(([x,z])=>local(x,z));
+  const mask=new THREE.Texture(zamPavingMask(document.createElement('canvas'),X,Z,Wd,Hd,lamps));
+  stone.needsUpdate=mask.needsUpdate=true;
+  mat.onBeforeCompile=shader=>{
+    shader.uniforms.fmStone={value:stone};
+    shader.uniforms.fmPaving={value:mask};
+    shader.uniforms.fmEvening=lighting.squareDusk;
+    shader.uniforms.fmExtent={value:new THREE.Vector2(Wd,Hd)};
+    shader.fragmentShader=`uniform sampler2D fmStone;
+      uniform sampler2D fmPaving;
+      uniform float fmEvening;
+      uniform vec2 fmExtent;
+      `+shader.fragmentShader
+      .replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
+        vec3 fmZone=texture2D(fmPaving,vMapUv).rgb;
+        float fmArea=min(1.,fmZone.r+fmZone.g);
+        float fmNear=fmArea*(1.-smoothstep(14.,42.,length(vViewPosition)));
+        vec2 fmSlope=vec2(0.);
+        if(fmNear>.001){
+          vec2 metres=vec2(vMapUv.x,1.-vMapUv.y)*fmExtent;
+          vec2 course=mat2(.990268,-.139173,.139173,.990268)*metres;
+          vec3 tile=texture2D(fmStone,course*mix(1./4.8,1./3.2,step(.5,fmZone.g))).rgb;
+          diffuseColor.rgb*=mix(1.,tile.r*1.9921875,fmNear);
+          fmSlope=mat2(.990268,.139173,-.139173,.990268)*(tile.gb-vec2(.50196))*fmNear;
+        }`)
+      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+        normal=normalize(normal+mat3(viewMatrix)*vec3(fmSlope.x,0.,fmSlope.y));`)
+      .replace('#include <opaque_fragment>',`
+        outgoingLight+=diffuseColor.rgb*fmEvening*fmArea*fmZone.b*vec3(.39,.235,.10);
+        #include <opaque_fragment>`);
+  };
+}
+
 function zamSurfaceDetail(side='square',enhanced=false){
   const [X,Z,Wd,Hd]=side==='west'?[1003,899,188,167]:side==='east'?[1179,941,109,187]:[1034,984,251,145];
   const scale=Math.min(16,renderer.capabilities.maxTextureSize/Wd);
@@ -6623,6 +6721,25 @@ function zamSurfaceDetail(side='square',enhanced=false){
   paint(ZAM_SURF.entry,slab);
   paint(ZAM_SURF.island,greenStone);
   stroke([...ZAM_SURF.island,ZAM_SURF.island[0]],'#aaa698',.16);
+  if(enhanced){
+    // Flush granite borders follow the measured walkways, leaving the
+    // carriageway continuous. All courses are baked into the surface atlas.
+    gx.save();
+    gx.globalCompositeOperation='source-atop';
+    const inlay=path=>{
+      stroke(path,'#554f49a8',.72);
+      stroke(path,'#c8bda7df',.49);
+      stroke(path,'#6f6860dc',.22);
+      gx.setLineDash([.21,.43]);
+      stroke(path,'#dfd2bbed',.22);
+      gx.setLineDash([]);
+    };
+    inlay(ZAM_SURF.north.slice(5));
+    inlay(ZAM_SURF.south.slice(0,5));
+    inlay([ZAM_SURF.east[0],ZAM_SURF.east[3]]);
+    inlay([...ZAM_SURF.island,ZAM_SURF.island[0]]);
+    gx.restore();
+  }
   // Bake metre-scale variation after tiling. Fine stone detail alone is
   // averaged away when the 192 px pattern occupies only 31 atlas pixels.
   if(enhanced||/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash)){
@@ -6725,6 +6842,10 @@ function zamSurfaceDetail(side='square',enhanced=false){
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(a,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();
   // UV cells outside the atlas must stay invisible; atlas edges are empty.
   const mat=new THREE.MeshLambertMaterial({map:texture(c),alphaTest:.5,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  if(enhanced&&side==='square'){
+    try{zamPavingMaterial(mat,X,Z,Wd,Hd);}
+    catch(e){console.warn('Square stone fallback',e);}
+  }
   const m=new THREE.Mesh(geo,mat);m.name=side==='square'?'Zámecké náměstí – dlažba a návaznosti':'Frýdek – povrchy ulic '+side;m.receiveShadow=true;scene.add(m);
 }
 
@@ -10160,6 +10281,19 @@ function zamOpenPaving(x,z){
   }
   return true;
 }
+// The transition from the central field to the shopfront mosaic is flush.
+// Suppress short leftover road curbs along that seam, not at street exits.
+function zamFlushSeam(x,z){
+  if(x<1081||x>1179||z<1045||z>1110)return false;
+  const near=(points,start,end)=>{
+    for(let i=start;i<end;i++)
+      if(pointSegment(x,z,points[i],points[i+1])[0]<1.6)return true;
+    return false;
+  };
+  if(x<1172&&near(ZAM_SURF.north,5,9))return true;
+  if(near(ZAM_SURF.south,0,4))return true;
+  return z>1062&&z<1101&&pointSegment(x,z,ZAM_SURF.east[0],ZAM_SURF.east[3])[0]<1.6;
+}
 function buildStreetDetails(details,streets,islands){
   const {features,onFootway,inWall,openGround}=details;
   const curbLight=batch(localMaterial('#a6a59a'));
@@ -10196,7 +10330,7 @@ function buildStreetDetails(details,streets,islands){
           const vx=x-f.x,vz=z-f.z;
           return Math.abs(vx*dx+vz*dz)<1.38&&Math.hypot(vx,vz)<half+1.0;
         });
-        if(!drop&&zamOpenPaving(x,z))continue;
+        if(!drop&&(zamOpenPaving(x,z)||zamFlushSeam(x,z)))continue;
         curb(p,q,dx,dz,side,drop);
       }
     });

@@ -1,4 +1,9 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Náměstí 5 · Dlažba a archiv
+- Na náměstí se do 42 metrů přidává detail kostek a změna normál. Maska rozlišuje hlavní plochu, chodníky a nepřímé světlo luceren. Okrajové pásy jsou součástí stávající textury. Terén a kolize zůstaly stejné.
+- bash dev/test.sh prošlo 22 testů. dev/check-city.py paving-after --fronts --paving --night --all --day-check ověřilo 23 pohledů. Ve 21 zůstaly počty volání a trojúhelníků stejné, dva záběry Radniční se lišily. Dopad na FPS na běžném PC nezměřen.
+- revize.js je součástí Gitu v plné velikosti kvůli stažení zdrojového ZIPu z GitHubu. Při růstu k limitu 100 MiB rozdělit na menší moduly. Zdrojové GLB zůstávají v LFS. Pro přenosnou verzi spustit python3 dev/package-game.py, soubor vznikne v outputs/MackejFM.zip.
+
 ## Náměstí 4 · Výlohy
 - 30 domů a zámek používají společnou procedurální texturu 1024 × 1024 se 16 ilustrativními variantami interiérů. Poloha pohledu mění výřez. Detail mizí mezi 32 a 60 metry. Interiéry nejsou průchozí a neodpovídají přesnému vybavení obchodů.
 - Generátor tools/build_square_glass_full.py spojuje 12 nadsvětlíků s příslušným oknem. Kontrolní záběry přes .venv/bin/python dev/check-city.py shops-after --fronts --windows --night --all --day-check.

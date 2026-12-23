@@ -1,3 +1,12 @@
+MAČKEJ F-M · Windows bez Codespaces
+
+Stáhni ZIP z větve main a zvol Extrahovat vše. V rozbalené složce
+otevři Frydek-Mistek.html v aktuálním Chrome nebo Edge. Složka
+fm-data musí zůstat vedle hry. Dvojklik na SPUSTIT_HRU.cmd navíc
+zkontroluje přítomnost základních souborů.
+Kopie v počítači zůstává na stažené verzi. Pro novou verzi rozbal
+nový ZIP do vlastní složky. Automatické aktualizace fungují v Codespaces.
+
 MAČKEJ F-M · GitHub Codespaces
 
 Otevři port 8173 (Spustit MAČKEJ F-M) a ulož si jeho soukromou adresu.
@@ -17,7 +26,7 @@ FRÝDEK-MÍSTEK 3D – přenosná offline verze (v6.2)
 Spuštění: rozbal celou složku, dvojklik na SPUSTIT_HRU.cmd nebo Frydek-Mistek.html (Chrome / Edge).
 První start trvá ~1 minutu (generuje se město). Hra nic nestahuje, vše je v lokálních souborech.
 Složku fm-data nepřesouvej od Frydek-Mistek.html.
-Výchozí kvalita je „Výkon“ (přepínač Grafika v horní liště).
+Výchozí kvalita je „Střední“ (přepínač Grafika v horní liště).
 Ovládání: W A S D, E nastoupit/vystoupit, P vzhled zbraně, O optika/tlumič, klávesy 1–4 garáž (Žhavka Primus, Větrovoz Průvan, Bourák Hrom ’69, Motorka).
 Architektura a datové soubory: viz ARCHITECTURE.md ve zdrojích (project\Frydek_Mistek_v6\reference).
 
