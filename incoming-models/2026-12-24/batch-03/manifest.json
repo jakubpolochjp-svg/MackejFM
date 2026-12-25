@@ -1,0 +1,1644 @@
+{
+  "schema": 1,
+  "source": "2026-12-24 working backup v303",
+  "batch": 3,
+  "models": [
+    {
+      "modelId": "BP-20200200",
+      "file": "modely/BP-20200200-Strelnicni-2127-studie-v1.glb",
+      "version": 1,
+      "address": "Střelniční 2127, Frýdek-Místek",
+      "so": "20200200",
+      "am": "20436246",
+      "bu": "BU.2456078",
+      "fingerprintSHA256": "de777ffc1bd6c34dfeeb7e28f63ef3d79d25f9788e8bcd913107cfa5a48eef46",
+      "bytes": 193352,
+      "pivotWGS84": [
+        18.358936493143915,
+        49.68889031149934
+      ],
+      "kotvaBpv": 342.5435485839844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358958554349858,
+            49.68881096879984
+          ],
+          [
+            18.35905690223674,
+            49.68887151034446
+          ],
+          [
+            18.359000998685246,
+            49.68890976176362
+          ],
+          [
+            18.35900395232877,
+            49.68891163864185
+          ],
+          [
+            18.358976911023696,
+            49.6889301827984
+          ],
+          [
+            18.358973819288938,
+            49.68892829832378
+          ],
+          [
+            18.358913800776183,
+            49.68896930102899
+          ],
+          [
+            18.3588154528686,
+            49.6889087593667
+          ],
+          [
+            18.358958554349858,
+            49.68881096879984
+          ]
+        ]
+      ],
+      "areaM2": 147.59445000067353,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Doložená uliční fasáda z 07/2023, WFS/ČÚZK DMP/DMR. Zadní a zakryté boky neutrální. Současný vzhled a přesné detaily neověřeny; pracovní studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200200-Strelnicni-2127-studie-v1.glb.gz",
+      "compressedSHA256": "a7cc40f6d6055a82f5e87cb8a8b080f36a17868a2e22ae1669b7c72efbaa2661",
+      "mapPreflight": {
+        "model": "BP-20200200",
+        "address": "Střelniční 2127, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275430",
+        "iou": 0.9151,
+        "triangles": 1806
+      }
+    },
+    {
+      "modelId": "BP-20200196",
+      "file": "modely/BP-20200196-Strelnicni-2126-studie-v1.glb",
+      "version": 1,
+      "address": "Střelniční 2126, Frýdek-Místek",
+      "so": "20200196",
+      "am": "20436238",
+      "bu": "BU.2456778",
+      "fingerprintSHA256": "6af05e99750d28d7b3a56ea625bd776b58f8c3a70e15f002cc5ec421d34287fd",
+      "bytes": 192832,
+      "pivotWGS84": [
+        18.359076740120553,
+        49.68879448665647
+      ],
+      "kotvaBpv": 342.0068664550781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359138601683075,
+            49.68881572900506
+          ],
+          [
+            18.359141555326158,
+            49.68881760587984
+          ],
+          [
+            18.35911559783825,
+            49.68883530735468
+          ],
+          [
+            18.359112644195076,
+            49.68883343047922
+          ],
+          [
+            18.35905690223674,
+            49.68887151034446
+          ],
+          [
+            18.358958554349858,
+            49.68881096879984
+          ],
+          [
+            18.359095995648165,
+            49.688717107668836
+          ],
+          [
+            18.35919434351527,
+            49.68877764910038
+          ],
+          [
+            18.359138601683075,
+            49.68881572900506
+          ]
+        ]
+      ],
+      "areaM2": 141.67420000140555,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Doložená uliční fasáda z 07/2023, WFS/ČÚZK DMP/DMR. Zadní a zakryté boky neutrální. Současný vzhled a přesné detaily neověřeny; pracovní studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200196-Strelnicni-2126-studie-v1.glb.gz",
+      "compressedSHA256": "3e6694638f6b86b1da67336845a1c4db771f1a64874e432ae22fc7730c0c3ffd",
+      "mapPreflight": {
+        "model": "BP-20200196",
+        "address": "Střelniční 2126, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275429",
+        "iou": 0.9135,
+        "triangles": 1807
+      }
+    },
+    {
+      "modelId": "BP-20188579",
+      "file": "modely/BP-20188579-Strelnicni-347-studie-v1.glb",
+      "version": 1,
+      "address": "Střelniční 347, Frýdek-Místek",
+      "so": "20188579",
+      "am": "20424272",
+      "bu": "BU.2435456",
+      "fingerprintSHA256": "adf536e709bbf7169019fc7763718924e4b96c292638b5001a743402edce3daf",
+      "bytes": 54516,
+      "pivotWGS84": [
+        18.35836977878124,
+        49.68921515210311
+      ],
+      "kotvaBpv": 344.4639892578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358558914454928,
+            49.689209378096834
+          ],
+          [
+            18.358568809871954,
+            49.68921560706294
+          ],
+          [
+            18.3583794877062,
+            49.68934351876715
+          ],
+          [
+            18.35823718603585,
+            49.6892574592557
+          ],
+          [
+            18.358183568809178,
+            49.689225003722086
+          ],
+          [
+            18.358171328300468,
+            49.68921756292505
+          ],
+          [
+            18.358216646220168,
+            49.68918369229874
+          ],
+          [
+            18.35836161271385,
+            49.68908654634908
+          ],
+          [
+            18.358427688064843,
+            49.68912690570869
+          ],
+          [
+            18.35846770730852,
+            49.689151665226056
+          ],
+          [
+            18.358558914454928,
+            49.689209378096834
+          ]
+        ]
+      ],
+      "areaM2": 412.9652500001248,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Doložené průčelí 07/2023, DMP/WFS. Zadní a boční fasády neověřené. Lokální výška střechy při společné stěně nejasná; pracovní studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188579-Strelnicni-347-studie-v1.glb.gz",
+      "compressedSHA256": "a64bc90b7b483f3e18f42e62ebc83385869eb833091e9b52ca6c08df425b3dad",
+      "mapPreflight": {
+        "model": "BP-20188579",
+        "address": "Střelniční 347, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274510",
+        "iou": 0.9544,
+        "triangles": 366
+      }
+    },
+    {
+      "modelId": "BP-20188480",
+      "file": "modely/BP-20188480-Strelnicni-338-studie-v1.glb",
+      "version": 1,
+      "address": "Střelniční 338, Frýdek-Místek",
+      "so": "20188480",
+      "am": "20424183",
+      "bu": "BU.2439296",
+      "fingerprintSHA256": "d2e720730dd2203b46f7175aa6c841bbe492152ee1e82a18cd1d7815a4b24487",
+      "bytes": 323492,
+      "pivotWGS84": [
+        18.359347523574904,
+        49.68860349718363
+      ],
+      "kotvaBpv": 340.7749938964844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359420006338453,
+            49.68862385333651
+          ],
+          [
+            18.35942934938444,
+            49.688630051850616
+          ],
+          [
+            18.359393065373634,
+            49.68865440398031
+          ],
+          [
+            18.359382662036825,
+            49.6886488690032
+          ],
+          [
+            18.359290105046465,
+            49.68871217419338
+          ],
+          [
+            18.35918135628031,
+            49.68864501519043
+          ],
+          [
+            18.359294786776008,
+            49.68856778940082
+          ],
+          [
+            18.359330057312036,
+            49.68854374248687
+          ],
+          [
+            18.35940335316532,
+            49.68849372480917
+          ],
+          [
+            18.359511687627275,
+            49.688560860824985
+          ],
+          [
+            18.359420006338453,
+            49.68862385333651
+          ]
+        ]
+      ],
+      "areaM2": 255.08339999825694,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Doložená uliční fasáda 07/2023, přesný půdorys WFS/ČÚZK a fit střechy DMP. Zadní a zakryté boky neutrální. Současný vzhled a přesné detaily neověřeny; pracovní studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188480-Strelnicni-338-studie-v1.glb.gz",
+      "compressedSHA256": "bbfa13d102281d11976c70f961b88a8ef00c3bfff935fb1da951f63fa6231c16",
+      "mapPreflight": {
+        "model": "BP-20188480",
+        "address": "Střelniční 338, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274503",
+        "iou": 0.9269,
+        "triangles": 3492
+      }
+    },
+    {
+      "modelId": "BP-20188498",
+      "file": "modely/BP-20188498-Strelnicni-339-studie-v1.glb",
+      "version": 1,
+      "address": "Střelniční 339, Frýdek-Místek",
+      "so": "20188498",
+      "am": "20424191",
+      "bu": "BU.2421610",
+      "fingerprintSHA256": "ec7a12b84da42dd4fc948789e4d435127e8935bb7beaaf420fb0c4b1a65038bd",
+      "bytes": 404908,
+      "pivotWGS84": [
+        18.359661428605552,
+        49.688387975345044
+      ],
+      "kotvaBpv": 338.9015197753906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359608959962188,
+            49.68835290187661
+          ],
+          [
+            18.359596340307984,
+            49.68834516967584
+          ],
+          [
+            18.359628717582385,
+            49.6883230388976
+          ],
+          [
+            18.35964147532553,
+            49.68833077868995
+          ],
+          [
+            18.35971720240159,
+            49.68827918015339
+          ],
+          [
+            18.359827182185448,
+            49.688346496609945
+          ],
+          [
+            18.359734591213602,
+            49.68841007092155
+          ],
+          [
+            18.35974314083901,
+            49.688415955077055
+          ],
+          [
+            18.359707606123045,
+            49.68843989733786
+          ],
+          [
+            18.35969818113211,
+            49.68843432596395
+          ],
+          [
+            18.359605131123306,
+            49.688497153085365
+          ],
+          [
+            18.359495057648417,
+            49.6884305531312
+          ],
+          [
+            18.359608959962188,
+            49.68835290187661
+          ]
+        ]
+      ],
+      "areaM2": 260.9319499996491,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Uliční fasáda 07/2023, září 2025 doložená jižní a část zadní fasády. Spodní zadní část za živým plotem a ostatní neviděné plochy neověřeny. WFS a DMP; pracovní studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188498-Strelnicni-339-studie-v1.glb.gz",
+      "compressedSHA256": "009af1bafd1946ea50f7d894a279816abf2b79741197ee7cb47b43c3d122c8be",
+      "mapPreflight": {
+        "model": "BP-20188498",
+        "address": "Střelniční 339, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274504",
+        "iou": 0.9275,
+        "triangles": 4645
+      }
+    },
+    {
+      "modelId": "BP-20207981",
+      "file": "modely/BP-20207981-Strelnicni-2918-studie-v1.glb",
+      "version": 1,
+      "address": "Střelniční 2918, Frýdek-Místek",
+      "so": "20207981",
+      "am": "20444095",
+      "bu": "BU.2442009",
+      "fingerprintSHA256": "99e2dde1b59b9e97af4f65c4a5dddce0565629213ba97568abd9f710fb0b9ee7",
+      "bytes": 87076,
+      "pivotWGS84": [
+        18.359380616994418,
+        49.68897811582474
+      ],
+      "kotvaBpv": 341.41656494140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359474307633253,
+            49.68902359108743
+          ],
+          [
+            18.359413322781517,
+            49.68906454088033
+          ],
+          [
+            18.359271217036834,
+            49.68897271858467
+          ],
+          [
+            18.35938984186033,
+            49.688894063967545
+          ],
+          [
+            18.359463098269117,
+            49.68894014138365
+          ],
+          [
+            18.359402474040316,
+            49.68897939658915
+          ],
+          [
+            18.359474307633253,
+            49.68902359108743
+          ]
+        ]
+      ],
+      "areaM2": 134.52879999915604,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Doložená uliční fasáda 07/2023, přesný půdorys WFS/ČÚZK a fit střechy DMP. Zadní a zakryté boky neutrální. Současný vzhled a přesné detaily neověřeny; pracovní studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207981-Strelnicni-2918-studie-v1.glb.gz",
+      "compressedSHA256": "0816fca66440b38da8bf58d42a7a30b2a29ee83d5078b325ff8176c3051253e4",
+      "mapPreflight": {
+        "model": "BP-20207981",
+        "address": "Střelniční 2918, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29276124",
+        "iou": 0.9126,
+        "triangles": 450
+      }
+    },
+    {
+      "modelId": "BP-20188501",
+      "file": "modely/BP-20188501-Strelnicni-340-studie-v1.glb",
+      "version": 1,
+      "address": "Střelniční 340, Frýdek-Místek",
+      "so": "20188501",
+      "am": "20424205",
+      "bu": "BU.2428339",
+      "fingerprintSHA256": "abfcbc3caa558c253c37680e868300d7238879e556786bf617f3d8cbe4d2c14c",
+      "bytes": 237324,
+      "pivotWGS84": [
+        18.359960221107414,
+        49.68820051161951
+      ],
+      "kotvaBpv": 337.6568908691406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36004419779135,
+            49.688187532183306
+          ],
+          [
+            18.36005873663702,
+            49.68819654290232
+          ],
+          [
+            18.360016484856338,
+            49.68822399580876
+          ],
+          [
+            18.360022345314288,
+            49.688228107868575
+          ],
+          [
+            18.35995279081913,
+            49.68827291771396
+          ],
+          [
+            18.359941282785073,
+            49.68826732202892
+          ],
+          [
+            18.359939291002416,
+            49.688267663646556
+          ],
+          [
+            18.359854103552674,
+            49.688214974969675
+          ],
+          [
+            18.35987712068581,
+            49.68819954791582
+          ],
+          [
+            18.359862778492776,
+            49.68819009682693
+          ],
+          [
+            18.359907443530993,
+            49.68815907717636
+          ],
+          [
+            18.35992293726126,
+            49.68816823066329
+          ],
+          [
+            18.359965367021,
+            49.68813835130865
+          ],
+          [
+            18.35998311223874,
+            49.68814943325777
+          ],
+          [
+            18.360006969541264,
+            49.68813396215708
+          ],
+          [
+            18.360047756389715,
+            49.688160297309025
+          ],
+          [
+            18.360040737051552,
+            49.68816505450222
+          ],
+          [
+            18.36005988421801,
+            49.68817711586277
+          ],
+          [
+            18.36004419779135,
+            49.688187532183306
+          ]
+        ]
+      ],
+      "areaM2": 131.36069999902975,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025, zadní a vedlejší plochy pouze částečně doložené, detail střechy a nízké přístavby aproximován; největší odchylka DMP na hraně přístavby 4,40 m, nápis stav 09/2025.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188501-Strelnicni-340-studie-v1.glb.gz",
+      "compressedSHA256": "d8be4ea53cc2f15be351a040fe6f2591e05d26cf6d5cdf462a6df974ce7b7c57",
+      "mapPreflight": {
+        "model": "BP-20188501",
+        "address": "Střelniční 340, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274505",
+        "iou": 0.9098,
+        "triangles": 3206
+      }
+    },
+    {
+      "modelId": "BP-20188510",
+      "file": "modely/BP-20188510-Strelnicni-341-studie-v2.glb",
+      "version": 2,
+      "address": "Střelniční 341, Frýdek-Místek",
+      "so": "20188510",
+      "am": "20424213",
+      "bu": "BU.2432558",
+      "fingerprintSHA256": "8f522e7820a2875ca97386e84f9ce4c80531e64d1b744324a706680dfa07f88d",
+      "bytes": 261072,
+      "pivotWGS84": [
+        18.36022975656847,
+        49.688022875845505
+      ],
+      "kotvaBpv": 335.6958312988281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360162992129897,
+            49.68812458665943
+          ],
+          [
+            18.360114039348986,
+            49.68809581734464
+          ],
+          [
+            18.360129716405993,
+            49.68808440794751
+          ],
+          [
+            18.3600861818864,
+            49.688056748690975
+          ],
+          [
+            18.360166898113548,
+            49.68800208570477
+          ],
+          [
+            18.3602028816741,
+            49.68797789731932
+          ],
+          [
+            18.360209301793166,
+            49.687973468092714
+          ],
+          [
+            18.360273685453848,
+            49.68792990770326
+          ],
+          [
+            18.360275817685828,
+            49.68792849101874
+          ],
+          [
+            18.36032023925628,
+            49.687955747828944
+          ],
+          [
+            18.36033530534005,
+            49.6879447559695
+          ],
+          [
+            18.36038425335028,
+            49.68797569050436
+          ],
+          [
+            18.36029035313706,
+            49.688038651790066
+          ],
+          [
+            18.36029907596904,
+            49.68804427473478
+          ],
+          [
+            18.36026528317331,
+            49.68806659852279
+          ],
+          [
+            18.36025680140247,
+            49.68806125952929
+          ],
+          [
+            18.360162992129897,
+            49.68812458665943
+          ]
+        ]
+      ],
+      "areaM2": 202.00445000082254,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie dle panoramat 09/2025; zadní a boční fasády nedoložené, neutrální. Rozměry otvorů, střešní doplňky, sklon čepice a barevnost aproximovány; nikoli kompletní 1:1. v2: střední schodišťová věž má jednospádovou rovinnou střechu s čelní oplechovanou hranou, nikoliv sedlový štít.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188510-Strelnicni-341-studie-v2.glb.gz",
+      "compressedSHA256": "3353d84a7e9c5ed7db6deb05d6b539a3feb26db99fb89625e089a8b1f831c117",
+      "mapPreflight": {
+        "model": "BP-20188510",
+        "address": "Střelniční 341, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274506",
+        "iou": 0.9112,
+        "triangles": 2659
+      }
+    },
+    {
+      "modelId": "BP-20188528",
+      "file": "modely/BP-20188528-Strelnicni-342-studie-v2.glb",
+      "version": 2,
+      "address": "Střelniční 342, Frýdek-Místek",
+      "so": "20188528",
+      "am": "20424221",
+      "bu": "BU.2438428",
+      "fingerprintSHA256": "a387d5c2f108f556dc6e5a8041cca20fb03860e9f93d05183a1e9ac096860c5f",
+      "bytes": 444052,
+      "pivotWGS84": [
+        18.360484487472974,
+        49.68780673015548
+      ],
+      "kotvaBpv": 333.85321044921875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36050422589971,
+            49.68784730093463
+          ],
+          [
+            18.360398960919607,
+            49.68790250896109
+          ],
+          [
+            18.3603568449552,
+            49.687868250634246
+          ],
+          [
+            18.360372805016418,
+            49.68785893211449
+          ],
+          [
+            18.360335479953815,
+            49.68782845630392
+          ],
+          [
+            18.36042656130956,
+            49.68778067945066
+          ],
+          [
+            18.360464341940755,
+            49.687760830739116
+          ],
+          [
+            18.360548855570347,
+            49.6877164823699
+          ],
+          [
+            18.36058684770996,
+            49.68774717525988
+          ],
+          [
+            18.360604705806676,
+            49.68773823178736
+          ],
+          [
+            18.36064691546908,
+            49.68777177331894
+          ],
+          [
+            18.360540936958927,
+            49.687827122682
+          ],
+          [
+            18.360550116124887,
+            49.68783457534722
+          ],
+          [
+            18.360539724237196,
+            49.68783959825986
+          ],
+          [
+            18.360522706327057,
+            49.687848497697225
+          ],
+          [
+            18.360512670173726,
+            49.68785399133145
+          ],
+          [
+            18.36050422589971,
+            49.68784730093463
+          ]
+        ]
+      ],
+      "areaM2": 202.3892500011716,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie dle panoramat 09/2025; zadní a boční fasády nedoložené, neutrální. Rozměry otvorů, střešní doplňky, sklon čepice a barevnost aproximovány; nikoli kompletní 1:1. v2: oprava čepice věže, doplněny tmavozelené prosklené dveře a pět viditelných sklepních otvorů, dva zadní střešní příčné štíty zachovány.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188528-Strelnicni-342-studie-v2.glb.gz",
+      "compressedSHA256": "ecbec7f2c6cbe77b2af31f69dd1fa3ab573f1bfc237d5df44e808f5567860f07",
+      "mapPreflight": {
+        "model": "BP-20188528",
+        "address": "Střelniční 342, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274507",
+        "iou": 0.9125,
+        "triangles": 4737
+      }
+    },
+    {
+      "modelId": "BP-20188951",
+      "file": "modely/BP-20188951-Klicperova-385-studie-v1.glb",
+      "version": 1,
+      "address": "Klicperova 385, Frýdek-Místek",
+      "so": "20188951",
+      "am": "20424663",
+      "bu": "BU.2433453",
+      "fingerprintSHA256": "8065438e80d64bf826235bac4b6175b4405cd17d684f74ccc8946a84c7134b47",
+      "bytes": 889028,
+      "pivotWGS84": [
+        18.35903058146781,
+        49.68795329516602
+      ],
+      "kotvaBpv": 340.1259460449219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359128294965387,
+            49.68805594771351
+          ],
+          [
+            18.35912649981208,
+            49.6880558489713
+          ],
+          [
+            18.358913342203238,
+            49.688046921262895
+          ],
+          [
+            18.35891979184278,
+            49.687982669698954
+          ],
+          [
+            18.35892646872876,
+            49.68791455064436
+          ],
+          [
+            18.358932871503402,
+            49.687850657429536
+          ],
+          [
+            18.359017936193325,
+            49.68785425374768
+          ],
+          [
+            18.359079214609906,
+            49.687856812325826
+          ],
+          [
+            18.359147823413117,
+            49.68785968384708
+          ],
+          [
+            18.35914165506603,
+            49.687921785306216
+          ],
+          [
+            18.359134840387952,
+            49.68798989677664
+          ],
+          [
+            18.359128294965387,
+            49.68805594771351
+          ]
+        ]
+      ],
+      "areaM2": 339.9421499981545,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025; zadní a boční fasády pouze částečně doložené, výplně lodžií reprezentativní; individuální detaily a rozměry nezaměřeny. 72 kontrol krátké právní hrany s 386.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188951-Klicperova-385-studie-v1.glb.gz",
+      "compressedSHA256": "1dd48e19425128de66d333939303358596806e4b936f7fe814159e8edfe04999",
+      "mapPreflight": {
+        "model": "BP-20188951",
+        "address": "Klicperova 385, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274543",
+        "iou": 0.9468,
+        "triangles": 16201
+      }
+    },
+    {
+      "modelId": "BP-20188960",
+      "file": "modely/BP-20188960-Klicperova-386-studie-v1.glb",
+      "version": 1,
+      "address": "Klicperova 386, Frýdek-Místek",
+      "so": "20188960",
+      "am": "20424671",
+      "bu": "BU.2437107",
+      "fingerprintSHA256": "547e7713ed9e366c14000414552cfdb4f2f40bbd473d1abe2b83f6e47a1c8fca",
+      "bytes": 872432,
+      "pivotWGS84": [
+        18.35922797075871,
+        49.68815845026859
+      ],
+      "kotvaBpv": 340.48651123046875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359329451963333,
+            49.68826101152857
+          ],
+          [
+            18.35930220153875,
+            49.68825987360167
+          ],
+          [
+            18.359214224546726,
+            49.68825620757612
+          ],
+          [
+            18.35910702974439,
+            49.68825166487742
+          ],
+          [
+            18.359113245004473,
+            49.688189205074906
+          ],
+          [
+            18.359120106568724,
+            49.68812073525789
+          ],
+          [
+            18.35912649981208,
+            49.6880558489713
+          ],
+          [
+            18.359128294965387,
+            49.68805594771351
+          ],
+          [
+            18.35920506299132,
+            49.6880591777494
+          ],
+          [
+            18.359246283680942,
+            49.68806090366035
+          ],
+          [
+            18.359348921150957,
+            49.6880651955883
+          ],
+          [
+            18.359342565718045,
+            49.68812873046578
+          ],
+          [
+            18.359335856655488,
+            49.68819603564655
+          ],
+          [
+            18.359329451963333,
+            49.68826101152857
+          ]
+        ]
+      ],
+      "areaM2": 350.9236000000965,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025, východní a jižní fasáda (část zakrytá stromy), zadní a severní nedoloženy; přesné rámy a detail střechy nezaměřeny. 72 kontrol krátké právní hrany s 385.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188960-Klicperova-386-studie-v1.glb.gz",
+      "compressedSHA256": "a2b94e73b1c3ae6ace15fb30f9dfe1709d74b718d408259780b4ea1231311d58",
+      "mapPreflight": {
+        "model": "BP-20188960",
+        "address": "Klicperova 386, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274544",
+        "iou": 0.9484,
+        "triangles": 11925
+      }
+    },
+    {
+      "modelId": "BP-20188978",
+      "file": "modely/BP-20188978-Tranovskeho-387-studie-v1.glb",
+      "version": 1,
+      "address": "Třanovského 387, Frýdek-Místek",
+      "so": "20188978",
+      "am": "20424680",
+      "bu": "BU.2034554",
+      "fingerprintSHA256": "d01b8a888a174e6e6511fa703beb70b486bf895436c9038fa6ab03d65102aa46",
+      "bytes": 471588,
+      "pivotWGS84": [
+        18.3595554359,
+        49.68782881216769
+      ],
+      "kotvaBpv": 337.66900634765625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359577061998742,
+            49.68774659143272
+          ],
+          [
+            18.359683101061304,
+            49.68782063925621
+          ],
+          [
+            18.359648816708955,
+            49.68784140189173
+          ],
+          [
+            18.35960485180152,
+            49.68786812880061
+          ],
+          [
+            18.359533633450347,
+            49.68791077154092
+          ],
+          [
+            18.359427662263254,
+            49.6878372687101
+          ],
+          [
+            18.359465888203392,
+            49.68781401596245
+          ],
+          [
+            18.35954276594613,
+            49.6877674436262
+          ],
+          [
+            18.359577061998742,
+            49.68774659143272
+          ]
+        ]
+      ],
+      "areaM2": 165.56799999973737,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025; koncová malba stylizovaná, zadní fasáda pouze zčásti doložená, skryté části a individuální výplně lodžií neověřené. Společné hrany a výškové úrovně v bloku ověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188978-Tranovskeho-387-studie-v1.glb.gz",
+      "compressedSHA256": "c31403dfb566c8c68246058c66c03e0b18ca9db08865510a2e77618ed7c9c30c",
+      "mapPreflight": {
+        "model": "BP-20188978",
+        "address": "Třanovského 387, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274545",
+        "iou": 0.9241,
+        "triangles": 8457
+      }
+    },
+    {
+      "modelId": "BP-20188986",
+      "file": "modely/BP-20188986-Tranovskeho-388-studie-v1.glb",
+      "version": 1,
+      "address": "Třanovského 388, Frýdek-Místek",
+      "so": "20188986",
+      "am": "20424698",
+      "bu": "BU.2433451",
+      "fingerprintSHA256": "3091c865629df9b4834a3956919b4a911d063f097099e147e11188d51d48e197",
+      "bytes": 428080,
+      "pivotWGS84": [
+        18.359705159268707,
+        49.687738069655815
+      ],
+      "kotvaBpv": 337.1729736328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359683101061304,
+            49.68782063925621
+          ],
+          [
+            18.359577061998742,
+            49.68774659143272
+          ],
+          [
+            18.35960983666443,
+            49.687726738339734
+          ],
+          [
+            18.359685665575615,
+            49.68768073986237
+          ],
+          [
+            18.359727060360832,
+            49.68765558598859
+          ],
+          [
+            18.35973700004875,
+            49.68766253916233
+          ],
+          [
+            18.35983341074582,
+            49.687729380103264
+          ],
+          [
+            18.35975547307083,
+            49.687776616173586
+          ],
+          [
+            18.35971694770766,
+            49.687800033002745
+          ],
+          [
+            18.359683101061304,
+            49.68782063925621
+          ]
+        ]
+      ],
+      "areaM2": 166.6407499978086,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025; zadní fasáda nedoložená, skryté části fronty a individuální výplně lodžií neověřené; rozměry otvorů aproximovány. Společné hrany a výškové úrovně v bloku ověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188986-Tranovskeho-388-studie-v1.glb.gz",
+      "compressedSHA256": "08b705e78bd5f33c4f510bbec6faed8d5dc3aad07ae05dbc12e2a19923fd17a0",
+      "mapPreflight": {
+        "model": "BP-20188986",
+        "address": "Třanovského 388, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274546",
+        "iou": 0.9245,
+        "triangles": 7699
+      }
+    },
+    {
+      "modelId": "BP-20188994",
+      "file": "modely/BP-20188994-Tranovskeho-389-studie-v1.glb",
+      "version": 1,
+      "address": "Třanovského 389, Frýdek-Místek",
+      "so": "20188994",
+      "am": "20424701",
+      "bu": "BU.2433449",
+      "fingerprintSHA256": "1c9376aa262cd6b45a2fd2ab4b5db4ad861dba8fe41d665125f66ab5f9428e20",
+      "bytes": 427532,
+      "pivotWGS84": [
+        18.35986508571084,
+        49.68765503039714
+      ],
+      "kotvaBpv": 336.1747741699219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35983341074582,
+            49.687729380103264
+          ],
+          [
+            18.35973700004875,
+            49.68766253916233
+          ],
+          [
+            18.359772805591888,
+            49.68764077738712
+          ],
+          [
+            18.35984802333786,
+            49.68759519636653
+          ],
+          [
+            18.35988518863108,
+            49.68757260702497
+          ],
+          [
+            18.3599931937416,
+            49.68764757478839
+          ],
+          [
+            18.35995801087797,
+            49.68766882947852
+          ],
+          [
+            18.359918575226153,
+            49.68769282792597
+          ],
+          [
+            18.35984501683867,
+            49.6877374174713
+          ],
+          [
+            18.35983341074582,
+            49.687729380103264
+          ]
+        ]
+      ],
+      "areaM2": 167.0077999997593,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025; zadní fasáda nedoložená, skryté části fronty a individuální výplně lodžií neověřené; rozměry otvorů aproximovány. Společné hrany a výškové úrovně v bloku ověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188994-Tranovskeho-389-studie-v1.glb.gz",
+      "compressedSHA256": "47031f5094518dff6980edf499bb21cfce648855cbc2e48128ec1755605666cf",
+      "mapPreflight": {
+        "model": "BP-20188994",
+        "address": "Třanovského 389, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274547",
+        "iou": 0.9255,
+        "triangles": 7685
+      }
+    },
+    {
+      "modelId": "BP-20189001",
+      "file": "modely/BP-20189001-Tranovskeho-390-studie-v1.glb",
+      "version": 1,
+      "address": "Třanovského 390, Frýdek-Místek",
+      "so": "20189001",
+      "am": "20424710",
+      "bu": "BU.2433447",
+      "fingerprintSHA256": "9bcf3e0048d480beffecc045163bbeff88472112eb3691269fb528210f2d2726",
+      "bytes": 411240,
+      "pivotWGS84": [
+        18.36001510455659,
+        49.68756400658098
+      ],
+      "kotvaBpv": 335.5256652832031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360036995116747,
+            49.68748052766685
+          ],
+          [
+            18.360050014791984,
+            49.68748945485064
+          ],
+          [
+            18.36014501196038,
+            49.68755540570457
+          ],
+          [
+            18.360068123412443,
+            49.68760206802637
+          ],
+          [
+            18.360030232625583,
+            49.68762488821839
+          ],
+          [
+            18.3599931937416,
+            49.68764757478839
+          ],
+          [
+            18.35988518863108,
+            49.68757260702497
+          ],
+          [
+            18.359924462704004,
+            49.68754878016998
+          ],
+          [
+            18.359992880948056,
+            49.68750733671793
+          ],
+          [
+            18.360036995116747,
+            49.68748052766685
+          ]
+        ]
+      ],
+      "areaM2": 171.0992500007851,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025; zadní fasáda nedoložená, skryté části fronty a individuální výplně lodžií neověřené; rozměry otvorů aproximovány. Společné hrany a výškové úrovně v bloku ověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189001-Tranovskeho-390-studie-v1.glb.gz",
+      "compressedSHA256": "e7f2a4b1cc25f471a561ab61ef614de32026d410b8526cb602f6b80543cf77c6",
+      "mapPreflight": {
+        "model": "BP-20189001",
+        "address": "Třanovského 390, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274548",
+        "iou": 0.9258,
+        "triangles": 7387
+      }
+    },
+    {
+      "modelId": "BP-20189010",
+      "file": "modely/BP-20189010-Tranovskeho-391-studie-v1.glb",
+      "version": 1,
+      "address": "Třanovského 391, Frýdek-Místek",
+      "so": "20189010",
+      "am": "20424728",
+      "bu": "BU.2432955",
+      "fingerprintSHA256": "9d502a12244c1cd262db76a4178a3c501e95803d775e6e50504e3e8954af17cb",
+      "bytes": 411984,
+      "pivotWGS84": [
+        18.36017821797614,
+        49.6874816306525
+      ],
+      "kotvaBpv": 334.5732116699219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360234908373407,
+            49.687517760083296
+          ],
+          [
+            18.360157502736143,
+            49.68756412332178
+          ],
+          [
+            18.36014501196038,
+            49.68755540570457
+          ],
+          [
+            18.360050014791984,
+            49.68748945485064
+          ],
+          [
+            18.360088827634613,
+            49.68746596351043
+          ],
+          [
+            18.360157615443974,
+            49.687423818442724
+          ],
+          [
+            18.360198134428494,
+            49.68739897718863
+          ],
+          [
+            18.360306462627022,
+            49.68747360150311
+          ],
+          [
+            18.360269309307288,
+            49.687496101390195
+          ],
+          [
+            18.36026461891274,
+            49.68749900156512
+          ],
+          [
+            18.360234908373407,
+            49.687517760083296
+          ]
+        ]
+      ],
+      "areaM2": 167.48795000149403,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025; zadní fasáda nedoložená, skryté části fronty a individuální výplně lodžií neověřené; rozměry otvorů aproximovány. Společné hrany a výškové úrovně v bloku ověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189010-Tranovskeho-391-studie-v1.glb.gz",
+      "compressedSHA256": "792291ff34198f5df250b08f8ee5b37d83082eec76c2253322729dd5a2f33d5e",
+      "mapPreflight": {
+        "model": "BP-20189010",
+        "address": "Třanovského 391, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274549",
+        "iou": 0.9253,
+        "triangles": 7386
+      }
+    },
+    {
+      "modelId": "BP-20189028",
+      "file": "modely/BP-20189028-Tranovskeho-392-studie-v1.glb",
+      "version": 1,
+      "address": "Třanovského 392, Frýdek-Místek",
+      "so": "20189028",
+      "am": "20424736",
+      "bu": "BU.2432953",
+      "fingerprintSHA256": "97de6364488ef7e5e33647eb7c126974db165994cde0bc7b4244d8506fa345a7",
+      "bytes": 416912,
+      "pivotWGS84": [
+        18.360327371950895,
+        49.68739091568423
+      ],
+      "kotvaBpv": 333.9774475097656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360348797609582,
+            49.68730818808918
+          ],
+          [
+            18.36045617093092,
+            49.6873826695206
+          ],
+          [
+            18.36038233731836,
+            49.687427244218725
+          ],
+          [
+            18.36034739583859,
+            49.68744878298049
+          ],
+          [
+            18.360306462627022,
+            49.68747360150311
+          ],
+          [
+            18.360198134428494,
+            49.68739897718863
+          ],
+          [
+            18.360232336304275,
+            49.68737884150902
+          ],
+          [
+            18.36030393480413,
+            49.68733540723023
+          ],
+          [
+            18.360348797609582,
+            49.68730818808918
+          ]
+        ]
+      ],
+      "areaM2": 168.11704999918584,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025; zadní fasáda nedoložená, skryté části fronty a individuální výplně lodžií neověřené; rozměry otvorů aproximovány. Společné hrany a výškové úrovně v bloku ověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189028-Tranovskeho-392-studie-v1.glb.gz",
+      "compressedSHA256": "f539255a8ad2ae89e6f9d7fcc567c1ef9fca2efd3fa5daf3f5b4241422c86478",
+      "mapPreflight": {
+        "model": "BP-20189028",
+        "address": "Třanovského 392, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274550",
+        "iou": 0.9254,
+        "triangles": 7518
+      }
+    },
+    {
+      "modelId": "BP-20188536",
+      "file": "modely/BP-20188536-Strelnicni-343-studie-v1.glb",
+      "version": 1,
+      "address": "Střelniční 343, Frýdek-Místek",
+      "so": "20188536",
+      "am": "20424230",
+      "bu": "BU.2449966",
+      "fingerprintSHA256": "73f82c2125c9d4776b5172637e2135a283374e81ab76f5324783907427bf4575",
+      "bytes": 420080,
+      "pivotWGS84": [
+        18.36081726132563,
+        49.687631950552095
+      ],
+      "kotvaBpv": 331.58795166015625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360667589606912,
+            49.68765398426881
+          ],
+          [
+            18.360758082853796,
+            49.687606445546415
+          ],
+          [
+            18.360795886626658,
+            49.68758641755022
+          ],
+          [
+            18.360881033938558,
+            49.68754147219452
+          ],
+          [
+            18.360919014444672,
+            49.68757225456722
+          ],
+          [
+            18.360936481563186,
+            49.6875631090865
+          ],
+          [
+            18.360979575985322,
+            49.68759733077395
+          ],
+          [
+            18.36087445015979,
+            49.68765254682411
+          ],
+          [
+            18.36088257145754,
+            49.68765958036174
+          ],
+          [
+            18.36084572257518,
+            49.687679751128634
+          ],
+          [
+            18.360837233833095,
+            49.68767233645384
+          ],
+          [
+            18.360732095983447,
+            49.68772764196389
+          ],
+          [
+            18.36068869032837,
+            49.687693673765025
+          ],
+          [
+            18.360706066263194,
+            49.68768416237123
+          ],
+          [
+            18.360667589606912,
+            49.68765398426881
+          ]
+        ]
+      ],
+      "areaM2": 203.31895000021905,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie dle panoramat 09/2025; zadní a boční fasády nedoložené, neutrální. Rozměry otvorů, střešní doplňky, sklon čepice a barevnost aproximovány; nikoli kompletní 1:1. v1: dvě okenní řady, střední věž s rovinnou čepicí a dřevěnými dveřmi, kamenný sokl, šest přibližně umístěných střešních oken, dva komíny, dva zadní příčné štíty z ortofota a DMP; pravý malý otvor v dolní řadě zakrytý.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188536-Strelnicni-343-studie-v1.glb.gz",
+      "compressedSHA256": "ca16715632610c4d571ec60aad2683ea19908550a822d78b948baefaa30e96e7",
+      "mapPreflight": {
+        "model": "BP-20188536",
+        "address": "Střelniční 343, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274508",
+        "iou": 0.9125,
+        "triangles": 4411
+      }
+    },
+    {
+      "modelId": "BP-20188871",
+      "file": "modely/BP-20188871-Husova-377-studie-v1.glb",
+      "version": 1,
+      "address": "Husova 377, Frýdek-Místek",
+      "so": "20188871",
+      "am": "20424574",
+      "bu": "BU.2440071",
+      "fingerprintSHA256": "92ecb6de2845159620151e4755fdbbcf4ad4935ed2076e2bacb08190b917cb91",
+      "bytes": 142520,
+      "pivotWGS84": [
+        18.356472344827683,
+        49.6869900178103
+      ],
+      "kotvaBpv": 337.9038391113281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356374260924397,
+            49.68699912582252
+          ],
+          [
+            18.356348354464128,
+            49.686979202504084
+          ],
+          [
+            18.35647579695203,
+            49.68690969834791
+          ],
+          [
+            18.356595102537952,
+            49.687002435691
+          ],
+          [
+            18.356469712759996,
+            49.6870700678194
+          ],
+          [
+            18.356376070208754,
+            49.686998052363066
+          ],
+          [
+            18.356374260924397,
+            49.68699912582252
+          ]
+        ]
+      ],
+      "areaM2": 158.6913499998882,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025. Zadní a zakryté boční fasády nedoložené, neutrální. Rozměry otvorů, barvy, stříška a doplňky střechy aproximovány; nikoli kompletní 1:1. Společný plášť a střecha s vedlejším domem geometricky ověřeny. Dvě okenní řady vysoké části, tři okna nižší části, tmavý cihlový sokl s jedním dokumentovaným sklepním otvorem, zahloubené přízemí, oblouková stříška na jihozápadě; vchod za živým plotem nedoložen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188871-Husova-377-studie-v1.glb.gz",
+      "compressedSHA256": "50ce048781f4332a093da4fe1749a8aa0886cd919dea4a50d0968e5e2f0f18bb",
+      "mapPreflight": {
+        "model": "BP-20188871",
+        "address": "Husova 377, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274536",
+        "iou": 0.9338,
+        "triangles": 1140
+      }
+    },
+    {
+      "modelId": "BP-71323945",
+      "file": "modely/BP-71323945-Prokopa-Holeho-378-studie-v1.glb",
+      "version": 1,
+      "address": "Prokopa Holého 378, Frýdek-Místek",
+      "so": "71323945",
+      "am": "71047441",
+      "bu": "BU.686058",
+      "fingerprintSHA256": "99e2359acc221624ca8d53997c60a456256ecb6ec2b0228e613964bc0d6068d8",
+      "bytes": 168132,
+      "pivotWGS84": [
+        18.356605339184465,
+        49.68706051946446
+      ],
+      "kotvaBpv": 338.222412109375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356564102115552,
+            49.68714275590642
+          ],
+          [
+            18.356469712759996,
+            49.6870700678194
+          ],
+          [
+            18.356595102537952,
+            49.687002435691
+          ],
+          [
+            18.356625397049612,
+            49.68702602925102
+          ],
+          [
+            18.356695410909186,
+            49.6869872921459
+          ],
+          [
+            18.356749466187253,
+            49.68702807408807
+          ],
+          [
+            18.356744614120437,
+            49.687031145700864
+          ],
+          [
+            18.3566371922379,
+            49.68709751089482
+          ],
+          [
+            18.356564102115552,
+            49.68714275590642
+          ]
+        ]
+      ],
+      "areaM2": 160.6783499980811,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie z 09/2025. Zadní a zakryté boční fasády nedoložené, neutrální. Rozměry otvorů, barvy, stříška a doplňky střechy aproximovány; nikoli kompletní 1:1. Společný plášť a střecha s vedlejším domem geometricky ověřeny. Dvě okenní řady do Husovy; nároží s prostornou zapuštěnou lodžií a kovovým zábradlím, tři přízemní okna a prosklené dveře, schod s červeným madlem; nízká zadní přístavba z DMP a ortofota.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-71323945-Prokopa-Holeho-378-studie-v1.glb.gz",
+      "compressedSHA256": "ed6f2be6efadd2fa4231f72b66254a731ef913c57c46ee80d85ec399754c28b6",
+      "mapPreflight": {
+        "model": "BP-71323945",
+        "address": "Prokopa Holého 378, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.31160012",
+        "iou": 0.9101,
+        "triangles": 1480
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
