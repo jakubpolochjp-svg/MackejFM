@@ -1,0 +1,1916 @@
+{
+  "schema": 1,
+  "source": "2026-12-24 working backup v303",
+  "batch": 5,
+  "models": [
+    {
+      "modelId": "BP-27722961",
+      "file": "modely/BP-27722961-Tesinska-3663-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 3663, Frýdek-Místek",
+      "so": "27722961",
+      "am": "28263057",
+      "bu": "BU.1800371",
+      "fingerprintSHA256": "224ac893257e63827065fddc3cf714923071367a24f9f2f14fc1d783126b85b5",
+      "bytes": 97508,
+      "pivotWGS84": [
+        18.351198395822166,
+        49.684671992832065
+      ],
+      "kotvaBpv": 306.5196838378906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351239228560775,
+            49.68457835578654
+          ],
+          [
+            18.35134660677925,
+            49.68469092547525
+          ],
+          [
+            18.35115752403967,
+            49.684765962329124
+          ],
+          [
+            18.35105041310164,
+            49.68465241461066
+          ],
+          [
+            18.351239228560775,
+            49.68457835578654
+          ]
+        ]
+      ],
+      "areaM2": 235.62600000062957,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 krémový bytový dům se třemi spodními a třemi horními skutečnými okny, kamenný sokl a krajní nika s horním prosklením; tři štítové vikýře dle orto/pano. 11 kontrol, 944 DMP P90 .370m max2.122m; skryté části neutrální. Společná zeď14.807m s 1141.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27722961-Tesinska-3663-studie-v1.glb.gz",
+      "compressedSHA256": "26e94fd0f181a638b0858e4d60d5f4ac495155c2b0983774502b33d07dffecde",
+      "mapPreflight": {
+        "model": "BP-27722961",
+        "address": "Těšínská 3663, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29941442",
+        "iou": 0.9478,
+        "triangles": 873
+      }
+    },
+    {
+      "modelId": "BP-20193572",
+      "file": "modely/BP-20193572-Tesinska-1161-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 1161, Frýdek-Místek",
+      "so": "20193572",
+      "am": "20429576",
+      "bu": "BU.1944204",
+      "fingerprintSHA256": "2f5493d42698da2e9b4738ade851b04005c7d989335e1fdf3b9933c67a48f53a",
+      "bytes": 563080,
+      "pivotWGS84": [
+        18.35116906238686,
+        49.684451733297344
+      ],
+      "kotvaBpv": 302.8931884765625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35123048127867,
+            49.684380533887065
+          ],
+          [
+            18.35123146868599,
+            49.6843814906032
+          ],
+          [
+            18.35128777698261,
+            49.68443476157715
+          ],
+          [
+            18.3512939541532,
+            49.68444069625596
+          ],
+          [
+            18.351294688850025,
+            49.684441458586555
+          ],
+          [
+            18.35122825236705,
+            49.68447091508089
+          ],
+          [
+            18.351229366132564,
+            49.6844719689896
+          ],
+          [
+            18.351219020882045,
+            49.68447663273197
+          ],
+          [
+            18.351190358456094,
+            49.68448949140521
+          ],
+          [
+            18.351176326835045,
+            49.68449575677372
+          ],
+          [
+            18.35117522479134,
+            49.68449461327679
+          ],
+          [
+            18.351107891949688,
+            49.68452347894172
+          ],
+          [
+            18.351045852014206,
+            49.68446086885975
+          ],
+          [
+            18.35104739032662,
+            49.68445761495683
+          ],
+          [
+            18.35123048127867,
+            49.684380533887065
+          ]
+        ]
+      ],
+      "areaM2": 136.30569999851286,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 čitelná 1161, čtyři spodní okna, dvě horní, 3 otevřená sklepní pole a jedno slepé, drobný štítový otvor a dřevěný segmentový vstup, skutečné schody. Mansardová střecha a střední štít dle pano/DMP, rozměry odhad. 12 kontrol, 548 DMP P90 .266m max3.307m. Skryté části neutrální, sdílená zeď7.184m. 96 párových kontrol společné zdi.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193572-Tesinska-1161-studie-v1.glb.gz",
+      "compressedSHA256": "9411dbfc2778038ef2257aed93d896c9537118b06187ac140f76cf6938218775",
+      "mapPreflight": {
+        "model": "BP-20193572",
+        "address": "Těšínská 1161, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274848",
+        "iou": 0.9127,
+        "triangles": 2290
+      }
+    },
+    {
+      "modelId": "BP-20193581",
+      "file": "modely/BP-20193581-Tesinska-1162-studie-v2.glb",
+      "version": 2,
+      "address": "Těšínská 1162, Frýdek-Místek",
+      "so": "20193581",
+      "am": "20429584",
+      "bu": "BU.2433704",
+      "fingerprintSHA256": "e87e1c5bfc9f1afb608049ac4b042e2a4b3f153e6db211a286fe270f27a0aed0",
+      "bytes": 1195156,
+      "pivotWGS84": [
+        18.351290589564222,
+        49.68433217827626
+      ],
+      "kotvaBpv": 301.4424133300781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35123146868599,
+            49.6843814906032
+          ],
+          [
+            18.351234094729474,
+            49.684380552439066
+          ],
+          [
+            18.3512344320649,
+            49.68437903705318
+          ],
+          [
+            18.35124023850947,
+            49.68435697900758
+          ],
+          [
+            18.351204701026916,
+            49.68432353029215
+          ],
+          [
+            18.351200577003777,
+            49.684325288283226
+          ],
+          [
+            18.351195766332204,
+            49.68432060189351
+          ],
+          [
+            18.35119964936432,
+            49.684318559929665
+          ],
+          [
+            18.35115166389822,
+            49.68427395853022
+          ],
+          [
+            18.35115455412377,
+            49.68426356042535
+          ],
+          [
+            18.351154612729697,
+            49.6842631124869
+          ],
+          [
+            18.35115616790459,
+            49.68425760368001
+          ],
+          [
+            18.351177181362274,
+            49.68424793306396
+          ],
+          [
+            18.351203874508403,
+            49.684250125126084
+          ],
+          [
+            18.351207547971523,
+            49.684253936781914
+          ],
+          [
+            18.351263618113784,
+            49.68422824056218
+          ],
+          [
+            18.35130661714554,
+            49.68426949934684
+          ],
+          [
+            18.35129987164203,
+            49.68429448337135
+          ],
+          [
+            18.35132578779961,
+            49.68431855928976
+          ],
+          [
+            18.351354082743082,
+            49.68430531941776
+          ],
+          [
+            18.351383684694984,
+            49.68430866420813
+          ],
+          [
+            18.351443704294777,
+            49.68436439533816
+          ],
+          [
+            18.351387105224784,
+            49.68438988204857
+          ],
+          [
+            18.35138859806138,
+            49.68439122753306
+          ],
+          [
+            18.35134694102099,
+            49.68440986734411
+          ],
+          [
+            18.351345712618784,
+            49.6844086266563
+          ],
+          [
+            18.35128777698261,
+            49.68443476157715
+          ],
+          [
+            18.35123146868599,
+            49.6843814906032
+          ]
+        ]
+      ],
+      "areaM2": 221.53294999874197,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 čitelná 1162, aktuálně vlasový ateliér: čtyři výkladové otvory, černé segmentové dveře, drobný horní otvor, cihlový štít, krémová fasáda, břečťan a květináče. Z orto šest tmavých střešních polí a jeden oddělený prvek. 6 kontrol, 882 DMP P90 .609m max3.877m, zadní části nejisté. Společná zeď7.184m. VDP rodinný 4NP, z uliční fotografie vyšší/zadní podlaží neověřena. 96 párových kontrol společné zdi. V2: Sep2025 alcu_LUiCFA-fvNygnUjsQ h223, východní štít skutečně 3 spodní +1 horní okno; 10 kontrol, 882 DMP shodné s v1, 18531 trojúhelníků mimo východní pás shodných.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193581-Tesinska-1162-studie-v2.glb.gz",
+      "compressedSHA256": "8034373d1a5ec31fbd6da367dc74a739828e7d8febcd47c288c802d3e792df12",
+      "mapPreflight": {
+        "model": "BP-20193581",
+        "address": "Těšínská 1162, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274849",
+        "iou": 0.9428,
+        "triangles": 19207
+      }
+    },
+    {
+      "modelId": "BP-20193611",
+      "file": "modely/BP-20193611-Tesinska-1165-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 1165, Frýdek-Místek",
+      "so": "20193611",
+      "am": "20429614",
+      "bu": "BU.2434165",
+      "fingerprintSHA256": "ef75456e0da8be72e1ac7081160aa811ce4e9f04e5ba0614da89bebc667e8daa",
+      "bytes": 725312,
+      "pivotWGS84": [
+        18.351593237692803,
+        49.684260794152884
+      ],
+      "kotvaBpv": 303.0743103027344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351716563431655,
+            49.6842793541982
+          ],
+          [
+            18.351711844266553,
+            49.684284598524926
+          ],
+          [
+            18.351608399557012,
+            49.684308858883746
+          ],
+          [
+            18.351577000348236,
+            49.68431606268881
+          ],
+          [
+            18.351520326749423,
+            49.684329363866404
+          ],
+          [
+            18.35151495859975,
+            49.68432681238617
+          ],
+          [
+            18.351479203913577,
+            49.68426844742771
+          ],
+          [
+            18.351483141522504,
+            49.68426279913178
+          ],
+          [
+            18.351468078798597,
+            49.68424293033625
+          ],
+          [
+            18.351542352939692,
+            49.68422265800919
+          ],
+          [
+            18.351545586186568,
+            49.68422770867355
+          ],
+          [
+            18.351607579471462,
+            49.68421307626938
+          ],
+          [
+            18.351602717539652,
+            49.68419602512283
+          ],
+          [
+            18.351617348209594,
+            49.684189431769646
+          ],
+          [
+            18.35165420008085,
+            49.684183069656385
+          ],
+          [
+            18.351716563431655,
+            49.6842793541982
+          ]
+        ]
+      ],
+      "areaM2": 164.55615000100806,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 čtyři skutečná tmavohnědá okna s nadsvětlíkem, oprýskaná bílá omítka, šedý sokl a v pravé části bez oken. Dvě roviny střechy: tmavá ulice, červený rub z ortofota. 4 kontroly oken, DMP 657 P90 .24008m max 2.61227m zadní lokální nejistota. Skryté plochy neutrální, vizuální odhad.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193611-Tesinska-1165-studie-v1.glb.gz",
+      "compressedSHA256": "6702f461f55f76b30aa9c743cfab4bfad9051d6bbf398c0514ec36ff4d8ba7b9",
+      "mapPreflight": {
+        "model": "BP-20193611",
+        "address": "Těšínská 1165, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274851",
+        "iou": 0.9292,
+        "triangles": 575
+      }
+    },
+    {
+      "modelId": "BP-20193629",
+      "file": "modely/BP-20193629-Tesinska-1166-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 1166, Frýdek-Místek",
+      "so": "20193629",
+      "am": "20429622",
+      "bu": "BU.2434612",
+      "fingerprintSHA256": "8f55ebbb67eb0ae04ba201002ee9117faf4648fb1e6b61c03c5a27f02a1f1fe1",
+      "bytes": 2224928,
+      "pivotWGS84": [
+        18.352469454378745,
+        49.68403024613402
+      ],
+      "kotvaBpv": 301.18707275390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.352384651771494,
+            49.68420290336777
+          ],
+          [
+            18.352336515640282,
+            49.68413393125929
+          ],
+          [
+            18.35235859276368,
+            49.684092737418894
+          ],
+          [
+            18.3524078501379,
+            49.6840032316282
+          ],
+          [
+            18.352366501126923,
+            49.68399400668213
+          ],
+          [
+            18.35237030308662,
+            49.68398726809509
+          ],
+          [
+            18.352379166509326,
+            49.683971604449994
+          ],
+          [
+            18.35238552263399,
+            49.683960224157715
+          ],
+          [
+            18.35242463896201,
+            49.68396950661689
+          ],
+          [
+            18.352445940977656,
+            49.68392998451232
+          ],
+          [
+            18.352473114512943,
+            49.68387959682261
+          ],
+          [
+            18.352487422450057,
+            49.68388291124587
+          ],
+          [
+            18.35261971363952,
+            49.68391347618847
+          ],
+          [
+            18.3525813637287,
+            49.68398445325151
+          ],
+          [
+            18.35258379051031,
+            49.683985038050345
+          ],
+          [
+            18.352546653119212,
+            49.68405418697882
+          ],
+          [
+            18.35254435269257,
+            49.68405369937046
+          ],
+          [
+            18.352504630968937,
+            49.68412559344079
+          ],
+          [
+            18.352384651771494,
+            49.68420290336777
+          ]
+        ]
+      ],
+      "areaM2": 369.3483500024304,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 skutečná obnovená devítiosá fasáda, 8 spodních a 9 horních oken (3 střední klenutá), vstup, tři sklepní otvory, střední balkon, štukové ozdoby a bosáž. 21 kontrol polí, 1174 roof rays P90 .327m max1.834m. Legální 369.34835 m², fyzická střešní obálka cca294.15359m²; nízký severní trojúhelník cca75.198 m² (301 DMP vzorků) ponechán bez smyšleného domu. Skryté strany neutrální a odhadované ozdoby; pouze exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "physicalAreaM2": 294.15357983112335,
+      "excludedLegalWedgeAreaM2": 75.1981962240892,
+      "stagedFile": "BP-20193629-Tesinska-1166-studie-v1.glb.gz",
+      "compressedSHA256": "b5aa3b8e539db0228dcee0132e239e83cc362f1f5bd1486f1e33a2335a823dfa",
+      "mapPreflight": {
+        "model": "BP-20193629",
+        "address": "Těšínská 1166, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274852",
+        "iou": 0.9384,
+        "triangles": 29334
+      }
+    },
+    {
+      "modelId": "BP-20193637",
+      "file": "modely/BP-20193637-Tesinska-1167-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 1167, Frýdek-Místek",
+      "so": "20193637",
+      "am": "20429631",
+      "bu": "BU.2457278",
+      "fingerprintSHA256": "731609aee8a51b5d151ef4d24d586ede084bc81a5d18e7755ff2d46b00c4f319",
+      "bytes": 1032604,
+      "pivotWGS84": [
+        18.35260407552489,
+        49.683782619334835
+      ],
+      "kotvaBpv": 299.197509765625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.352660307272814,
+            49.683832787258
+          ],
+          [
+            18.352647233450337,
+            49.68386256613794
+          ],
+          [
+            18.35254828439279,
+            49.683820572985866
+          ],
+          [
+            18.352511392659014,
+            49.6838049162769
+          ],
+          [
+            18.35255361270924,
+            49.68371285732732
+          ],
+          [
+            18.352635424303894,
+            49.68372638569592
+          ],
+          [
+            18.35263264497692,
+            49.68373381223317
+          ],
+          [
+            18.35266485330133,
+            49.683739556065795
+          ],
+          [
+            18.35268580873579,
+            49.68374946260055
+          ],
+          [
+            18.352687930374834,
+            49.6837672651224
+          ],
+          [
+            18.35267670607714,
+            49.683793536524064
+          ],
+          [
+            18.35267859226546,
+            49.68379400132033
+          ],
+          [
+            18.352662067104895,
+            49.68383315486343
+          ],
+          [
+            18.352660307272814,
+            49.683832787258
+          ]
+        ]
+      ],
+      "areaM2": 133.94969999999466,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 zaoblený cihlový roh, tmavá omítka, kamenný sokl, 2 skutečná hlavní okna, zapuštěný vstup, oválný otvor v secesním štítu a 3 sklepní otvory. 7 kontrol, 535 DMP P90 .33919m max5.3965m; spojitá střecha vizuálně podle DMP/ortho, skryté strany neutrální. Pracovní aproximace.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193637-Tesinska-1167-studie-v1.glb.gz",
+      "compressedSHA256": "b5a6516efba14368a659bfe5f4afacfd923df6585272ffcef15afa1ecf1185fd",
+      "mapPreflight": {
+        "model": "BP-20193637",
+        "address": "Těšínská 1167, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274853",
+        "iou": 0.9239,
+        "triangles": 5601
+      }
+    },
+    {
+      "modelId": "BP-120604213",
+      "file": "modely/BP-120604213-Tesinska-3921-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 3921, Frýdek-Místek",
+      "so": "120604213",
+      "am": "85406830",
+      "bu": "BU.157375",
+      "fingerprintSHA256": "8a24ff081312e3428e45dab98db2cafa826b68cb371a40b179537630fd36c2b5",
+      "bytes": 384704,
+      "pivotWGS84": [
+        18.351851889175684,
+        49.68444028871132
+      ],
+      "kotvaBpv": 302.6305236816406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351750928826288,
+            49.68438023262748
+          ],
+          [
+            18.351949929023228,
+            49.68437819835252
+          ],
+          [
+            18.351950004862406,
+            49.684385060250904
+          ],
+          [
+            18.351952712628762,
+            49.68450043714025
+          ],
+          [
+            18.35175360902145,
+            49.68450219505353
+          ],
+          [
+            18.351751270173306,
+            49.684381875624034
+          ],
+          [
+            18.351750928826288,
+            49.68438023262748
+          ]
+        ]
+      ],
+      "areaM2": 194.92470000023604,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 víceúčelová stavba 2 NP, světle zelená fasáda, tři skutečná uliční okna, dvě postranní, jeden tmavý vikýř, plastický rám fasády. Nízký zadní střešní objem dle ortofota, skryté části neutrální. Střešní výšky přibližné.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-120604213-Tesinska-3921-studie-v1.glb.gz",
+      "compressedSHA256": "243f1f9cfbe48cef6e2e9c3b9b5313dd60bfe3aaef93917b9e4fcf4b37bb0043",
+      "mapPreflight": {
+        "model": "BP-120604213",
+        "address": "Těšínská 3921, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.31515200",
+        "iou": 0.9306,
+        "triangles": 1430
+      }
+    },
+    {
+      "modelId": "BP-20193319",
+      "file": "modely/BP-20193319-Tesinska-1133-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 1133, Frýdek-Místek",
+      "so": "20193319",
+      "am": "20429312",
+      "bu": "BU.2439735",
+      "fingerprintSHA256": "ba10f92e7f5d7c7fa35fde682730038c5e1eee463046ab52c5160f093929fdec",
+      "bytes": 502084,
+      "pivotWGS84": [
+        18.352255647690875,
+        49.68445482059035
+      ],
+      "kotvaBpv": 301.28125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.352205219698128,
+            49.684500807659134
+          ],
+          [
+            18.352150695563655,
+            49.68446153134746
+          ],
+          [
+            18.35226735980777,
+            49.68439468657397
+          ],
+          [
+            18.352362417067166,
+            49.684452617321355
+          ],
+          [
+            18.352250779200123,
+            49.68451080590075
+          ],
+          [
+            18.352225175307847,
+            49.6844907176751
+          ],
+          [
+            18.352205219698128,
+            49.684500807659134
+          ]
+        ]
+      ],
+      "areaM2": 100.41674999991665,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 rodinný dům v renovaci, čtyři uliční otvory, dva boční; jejich finální výplň neověřena. Nízká zadní střecha dle DMP/ortofota; skryté části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193319-Tesinska-1133-studie-v1.glb.gz",
+      "compressedSHA256": "5fbe83dca87dcad3c70067e75d494577c565069bd982083e6f5bccfac3b3dd3a",
+      "mapPreflight": {
+        "model": "BP-20193319",
+        "address": "Těšínská 1133, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274831",
+        "iou": 0.9023,
+        "triangles": 752
+      }
+    },
+    {
+      "modelId": "BP-20188188",
+      "file": "modely/BP-20188188-Bruzovska-307-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 307, Frýdek-Místek",
+      "so": "20188188",
+      "am": "20423870",
+      "bu": "BU.2436236",
+      "fingerprintSHA256": "f2fc19f8b3f5885079fbc3eda9944fc6547fe0db8f5d9da8564dcfab18b0cba0",
+      "bytes": 167032,
+      "pivotWGS84": [
+        18.351351800230354,
+        49.68700785444044
+      ],
+      "kotvaBpv": 323.4676513671875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351337851031133,
+            49.686902961158395
+          ],
+          [
+            18.35138930678082,
+            49.68694125660837
+          ],
+          [
+            18.35137879692927,
+            49.686947174588035
+          ],
+          [
+            18.351393881024553,
+            49.68695838212263
+          ],
+          [
+            18.351408459673905,
+            49.68696920088603
+          ],
+          [
+            18.35144598041366,
+            49.686997073920466
+          ],
+          [
+            18.35145650198897,
+            49.68699106634728
+          ],
+          [
+            18.351509359643035,
+            49.68703034126965
+          ],
+          [
+            18.351484650815507,
+            49.68704486154331
+          ],
+          [
+            18.351374535571118,
+            49.68710836699812
+          ],
+          [
+            18.351299255613593,
+            49.68705125424528
+          ],
+          [
+            18.35127698392937,
+            49.68706202867528
+          ],
+          [
+            18.35124075945526,
+            49.68703594140529
+          ],
+          [
+            18.351261086228707,
+            49.6870251501019
+          ],
+          [
+            18.351204599420296,
+            49.686982787721526
+          ],
+          [
+            18.351296516335097,
+            49.686925498833546
+          ],
+          [
+            18.351337851031133,
+            49.686902961158395
+          ]
+        ]
+      ],
+      "areaM2": 245.30309999966994,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Bytový dům 6 NP; historická uliční fasáda 04/2012, současné barvy a zasklení NEOVĚŘENY; 12 hlubokých lodžií, dvě uliční okenní osy, 3+3 zadní osy z dostupného ortofota, nízký zadní objem a výšky střech z DMP. 68 kontrol modelovaných otvorů. Pracovní studie, nikoli současná 1:1 kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188188-Bruzovska-307-studie-v1.glb.gz",
+      "compressedSHA256": "8f8f6b2c6c8f07485c8e6394ea8002b12c852a3c1a2acc117df1e5b26194148f",
+      "mapPreflight": {
+        "model": "BP-20188188",
+        "address": "Bruzovská 307, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274476",
+        "iou": 0.9422,
+        "triangles": 2836
+      }
+    },
+    {
+      "modelId": "BP-20188170",
+      "file": "modely/BP-20188170-Bruzovska-306-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 306, Frýdek-Místek",
+      "so": "20188170",
+      "am": "20423861",
+      "bu": "BU.2451399",
+      "fingerprintSHA256": "1b047553383eb21ef7c702c19a9b40b6461513c64006afde511d8b9c8cca9bd2",
+      "bytes": 241528,
+      "pivotWGS84": [
+        18.351494702648733,
+        49.6871486535536
+      ],
+      "kotvaBpv": 324.4599914550781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351554966831607,
+            49.687113340868386
+          ],
+          [
+            18.351593428349805,
+            49.68714252891623
+          ],
+          [
+            18.35160437591412,
+            49.68713645455577
+          ],
+          [
+            18.351650131438813,
+            49.68717154848704
+          ],
+          [
+            18.351513954933246,
+            49.68724715384091
+          ],
+          [
+            18.35143912145052,
+            49.68719087788882
+          ],
+          [
+            18.351418712598484,
+            49.687202296335755
+          ],
+          [
+            18.35138548808224,
+            49.687177727833564
+          ],
+          [
+            18.351406519600573,
+            49.68716580228534
+          ],
+          [
+            18.35134896299057,
+            49.68712311037746
+          ],
+          [
+            18.351374535571118,
+            49.68710836699812
+          ],
+          [
+            18.351484650815507,
+            49.68704486154331
+          ],
+          [
+            18.351488188994743,
+            49.687047582924855
+          ],
+          [
+            18.351538320200557,
+            49.687086436978696
+          ],
+          [
+            18.351527372639126,
+            49.68709251133307
+          ],
+          [
+            18.351536988006252,
+            49.68709980834861
+          ],
+          [
+            18.351554966831607,
+            49.687113340868386
+          ]
+        ]
+      ],
+      "areaM2": 237.97500000073342,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Bytový dům 6 NP; historická uliční fasáda 04/2012, současné barvy a zasklení NEOVĚŘENY; 12 hlubokých lodžií, dvě uliční okenní osy, 3+3 zadní osy z dostupného ortofota, nízký zadní objem a výšky střech z DMP. 68 kontrol modelovaných otvorů. Pracovní studie, nikoli současná 1:1 kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188170-Bruzovska-306-studie-v1.glb.gz",
+      "compressedSHA256": "cbcd7c1c1c858bc5c56bd55b953adf12fd9e23204725036672a3e866ef6c2de4",
+      "mapPreflight": {
+        "model": "BP-20188170",
+        "address": "Bruzovská 306, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274475",
+        "iou": 0.9406,
+        "triangles": 5068
+      }
+    },
+    {
+      "modelId": "BP-20188218",
+      "file": "modely/BP-20188218-Revolucni-310-studie-v1.glb",
+      "version": 1,
+      "address": "Revoluční 310, Frýdek-Místek",
+      "so": "20188218",
+      "am": "20423900",
+      "bu": "BU.2430784",
+      "fingerprintSHA256": "1587b862d2f2dac961e107f3a8606942f382c4c0ba415a6cda1f215728d24298",
+      "bytes": 182784,
+      "pivotWGS84": [
+        18.350552888619312,
+        49.6872332824678
+      ],
+      "kotvaBpv": 320.47052001953125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35043976855479,
+            49.68721154285945
+          ],
+          [
+            18.350448417189135,
+            49.68721878672366
+          ],
+          [
+            18.3505101772575,
+            49.68718789985643
+          ],
+          [
+            18.35053175874188,
+            49.68717708754373
+          ],
+          [
+            18.35055392772545,
+            49.68716603688712
+          ],
+          [
+            18.350545417169887,
+            49.68715880063625
+          ],
+          [
+            18.350607455861116,
+            49.68712684627265
+          ],
+          [
+            18.350716515774682,
+            49.68722128170355
+          ],
+          [
+            18.350624223577253,
+            49.687266548512355
+          ],
+          [
+            18.350639246397186,
+            49.687279286736484
+          ],
+          [
+            18.350595346058814,
+            49.687301231718706
+          ],
+          [
+            18.350580185158144,
+            49.68728848588335
+          ],
+          [
+            18.35049105954273,
+            49.68733293444789
+          ],
+          [
+            18.35038158036804,
+            49.68724064130529
+          ],
+          [
+            18.35043976855479,
+            49.68721154285945
+          ]
+        ]
+      ],
+      "areaM2": 264.3285500011407,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 bytový dům VDP 7NP, 6 doložených obytných řad; 12 hlubokých lodžií, tvarované bílé panely, dvě centrální osy, bílá dvojgaráž a vstup; 3+3 zadní osy z ortofota. 68 kontrol. Stromy zakrývají části fasády; pracovní studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188218-Revolucni-310-studie-v1.glb.gz",
+      "compressedSHA256": "2bbb7f8ecf92e90653ef06b7cd254a5137cba3c35bce61ad80a860ff5da08f5a",
+      "mapPreflight": {
+        "model": "BP-20188218",
+        "address": "Revoluční 310, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274479",
+        "iou": 0.9378,
+        "triangles": 3116
+      }
+    },
+    {
+      "modelId": "BP-20188226",
+      "file": "modely/BP-20188226-Revolucni-311-studie-v1.glb",
+      "version": 1,
+      "address": "Revoluční 311, Frýdek-Místek",
+      "so": "20188226",
+      "am": "20423918",
+      "bu": "BU.2430770",
+      "fingerprintSHA256": "0065be17e1f5338ea9daa6c2b663b13f5097c2c1f618046354af9638999b6f80",
+      "bytes": 203160,
+      "pivotWGS84": [
+        18.350325696926497,
+        49.68734684012503
+      ],
+      "kotvaBpv": 320.5120544433594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35049105954273,
+            49.68733293444789
+          ],
+          [
+            18.350400435678516,
+            49.687378202760705
+          ],
+          [
+            18.350415722922886,
+            49.68739104581222
+          ],
+          [
+            18.350371384681797,
+            49.68741314706748
+          ],
+          [
+            18.3503562238043,
+            49.6874004012037
+          ],
+          [
+            18.350265341774445,
+            49.68744764033638
+          ],
+          [
+            18.35024038328798,
+            49.68742686542659
+          ],
+          [
+            18.350152207399955,
+            49.68735352143997
+          ],
+          [
+            18.350215519334924,
+            49.68732353229006
+          ],
+          [
+            18.350224167956153,
+            49.68733077617053
+          ],
+          [
+            18.350287253137363,
+            49.687299330763665
+          ],
+          [
+            18.350309134336865,
+            49.68728835452922
+          ],
+          [
+            18.350329667249117,
+            49.68727811612477
+          ],
+          [
+            18.35032101862172,
+            49.68727087225195
+          ],
+          [
+            18.35038158036804,
+            49.68724064130529
+          ],
+          [
+            18.35049105954273,
+            49.68733293444789
+          ]
+        ]
+      ],
+      "areaM2": 267.24189999932423,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 oranžový bytový dům 6NP se 12 hlubokými lodžiemi a hnědými panely, 3 okenní osy, 3 spodní garážová pole, oblouková stříška vstupu, 3 nízká okna. Zadní 3+3 osy z ortofota, 78 kontrol; střešní rám pouze přibližná silueta. Skryté prvky neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188226-Revolucni-311-studie-v1.glb.gz",
+      "compressedSHA256": "1fc02c02697ffda43e49219b3e9344a191d2aa4c1f29dff6f0fc960141dc6e45",
+      "mapPreflight": {
+        "model": "BP-20188226",
+        "address": "Revoluční 311, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274480",
+        "iou": 0.9384,
+        "triangles": 3478
+      }
+    },
+    {
+      "modelId": "BP-20188234",
+      "file": "modely/BP-20188234-Ruzovy-pahorek-312-studie-v1.glb",
+      "version": 1,
+      "address": "Růžový pahorek 312, Frýdek-Místek",
+      "so": "20188234",
+      "am": "20423926",
+      "bu": "BU.2451393",
+      "fingerprintSHA256": "e5c2c9595a0c012517148d59d64606e497556cff4c6756b473d2fcf08bf77542",
+      "bytes": 837488,
+      "pivotWGS84": [
+        18.350268566143125,
+        49.68754140507086
+      ],
+      "kotvaBpv": 321.2304992675781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350185060039976,
+            49.68756160427125
+          ],
+          [
+            18.350113484307123,
+            49.68750063426887
+          ],
+          [
+            18.350178411785528,
+            49.68746892945264
+          ],
+          [
+            18.350169901232398,
+            49.68746169317536
+          ],
+          [
+            18.35024038328798,
+            49.68742686542659
+          ],
+          [
+            18.350265341774445,
+            49.68744764033638
+          ],
+          [
+            18.35031349886513,
+            49.687488822499546
+          ],
+          [
+            18.350335263181698,
+            49.68750743632001
+          ],
+          [
+            18.350377539961094,
+            49.687543602427034
+          ],
+          [
+            18.350388693596642,
+            49.687538080917385
+          ],
+          [
+            18.350435161268766,
+            49.687578357864794
+          ],
+          [
+            18.350408521237487,
+            49.68759168877245
+          ],
+          [
+            18.35028995533405,
+            49.68765066738245
+          ],
+          [
+            18.35021897598326,
+            49.687590452177155
+          ],
+          [
+            18.350198859774654,
+            49.687599630723675
+          ],
+          [
+            18.350165070199058,
+            49.687570880005644
+          ],
+          [
+            18.350185060039976,
+            49.68756160427125
+          ]
+        ]
+      ],
+      "areaM2": 276.10719999985304,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 skutečný svislý nápis REVITA, hnědé lodžie a dvojgaráž, zadní okenní osy z ortofota. Horní blok historické geometrie 04/2012, současné otvory částečně neověřené. Dolní střed a druhý lodžiový pás nekompletní/neověřené; ponecháno neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188234-Ruzovy-pahorek-312-studie-v1.glb.gz",
+      "compressedSHA256": "780305bf1acadbb24e0448c6711ba548d9a74f81307caa47c185feacd615745a",
+      "mapPreflight": {
+        "model": "BP-20188234",
+        "address": "Růžový pahorek 312, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274481",
+        "iou": 0.9514,
+        "triangles": 2424
+      }
+    },
+    {
+      "modelId": "BP-20188242",
+      "file": "modely/BP-20188242-Ruzovy-pahorek-313-studie-v1.glb",
+      "version": 1,
+      "address": "Růžový pahorek 313, Frýdek-Místek",
+      "so": "20188242",
+      "am": "20423934",
+      "bu": "BU.2438963",
+      "fingerprintSHA256": "d1e0870890a650993fece06f48bb7d63135c595f2b8093169f4f6bd49e7b6abb",
+      "bytes": 798408,
+      "pivotWGS84": [
+        18.350420220808438,
+        49.687704873586924
+      ],
+      "kotvaBpv": 322.3561706542969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350313911449014,
+            49.68773436985538
+          ],
+          [
+            18.350334524014652,
+            49.68772458699488
+          ],
+          [
+            18.350262187086706,
+            49.68766411658369
+          ],
+          [
+            18.35028995533405,
+            49.68765066738245
+          ],
+          [
+            18.350408521237487,
+            49.68759168877245
+          ],
+          [
+            18.350456437585958,
+            49.687632586899646
+          ],
+          [
+            18.35044662049904,
+            49.68763746016769
+          ],
+          [
+            18.35049616792248,
+            49.68767971137799
+          ],
+          [
+            18.350506111376117,
+            49.687674935299086
+          ],
+          [
+            18.350507789267645,
+            49.68767593004856
+          ],
+          [
+            18.350525530969293,
+            49.687692337129306
+          ],
+          [
+            18.350528634027743,
+            49.68769413224127
+          ],
+          [
+            18.35051748037273,
+            49.68769965376393
+          ],
+          [
+            18.350525852931543,
+            49.68770688240938
+          ],
+          [
+            18.350537006587235,
+            49.68770136088586
+          ],
+          [
+            18.350584064639758,
+            49.68774031677534
+          ],
+          [
+            18.35055963394738,
+            49.68775376940669
+          ],
+          [
+            18.350440545474235,
+            49.687814614292066
+          ],
+          [
+            18.35036818743146,
+            49.6877532404684
+          ],
+          [
+            18.350347736394077,
+            49.68776285176567
+          ],
+          [
+            18.350313911449014,
+            49.68773436985538
+          ]
+        ]
+      ],
+      "areaM2": 278.46740000043064,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 barevné členění, čtyři horní řady loggií a oken, spodní části zakryté stromy a odleskem, úmyslně bez vymyšlených otvorů. Zadní 3+3 osy z ortofota. Nekompletní čelní fasáda, pracovní studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188242-Ruzovy-pahorek-313-studie-v1.glb.gz",
+      "compressedSHA256": "bc960e4e8d4f324b2d3497dd29668986ad67388634033dc4e673ab00b5e2a780",
+      "mapPreflight": {
+        "model": "BP-20188242",
+        "address": "Růžový pahorek 313, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274482",
+        "iou": 0.9475,
+        "triangles": 2658
+      }
+    },
+    {
+      "modelId": "BP-20188251",
+      "file": "modely/BP-20188251-Ruzovy-pahorek-314-studie-v1.glb",
+      "version": 1,
+      "address": "Růžový pahorek 314, Frýdek-Místek",
+      "so": "20188251",
+      "am": "20423942",
+      "bu": "BU.2092814",
+      "fingerprintSHA256": "c04748ef1ec15a791243fe00001d2f5c781b7080cd6d66826d04b984f80c8bc6",
+      "bytes": 836024,
+      "pivotWGS84": [
+        18.350571468294977,
+        49.68786688987953
+      ],
+      "kotvaBpv": 323.18682861328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35055963394738,
+            49.68775376940669
+          ],
+          [
+            18.35060755057912,
+            49.68779466746874
+          ],
+          [
+            18.35059654672006,
+            49.687800107016805
+          ],
+          [
+            18.35064582998505,
+            49.68784225336161
+          ],
+          [
+            18.35065934940421,
+            49.68783884725768
+          ],
+          [
+            18.350679462138267,
+            49.68785520443291
+          ],
+          [
+            18.35066873185983,
+            49.68786174185445
+          ],
+          [
+            18.35067711619128,
+            49.68786888090091
+          ],
+          [
+            18.35068825814364,
+            49.687863448950864
+          ],
+          [
+            18.35073480584112,
+            49.68790418131588
+          ],
+          [
+            18.35064581993132,
+            49.687947554939136
+          ],
+          [
+            18.350589672318886,
+            49.68797487101594
+          ],
+          [
+            18.35052084032013,
+            49.68791630828669
+          ],
+          [
+            18.350501044510974,
+            49.6879262264012
+          ],
+          [
+            18.35046735745198,
+            49.68789775214335
+          ],
+          [
+            18.350487038616016,
+            49.68788764725369
+          ],
+          [
+            18.350415356525122,
+            49.68782748373332
+          ],
+          [
+            18.350440545474235,
+            49.687814614292066
+          ],
+          [
+            18.35055963394738,
+            49.68775376940669
+          ]
+        ]
+      ],
+      "areaM2": 274.5656000007875,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 12 skutečných hlubokých lodžií, tři uliční osy, béžová horní a lososová spodní část, malé zastřešení vstupu; zadní 3+3 osy z ortofota. Skryté prvky neutrální; pracovní studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188251-Ruzovy-pahorek-314-studie-v1.glb.gz",
+      "compressedSHA256": "60c5ad40e8db6d29a5e8a780aad738d74cecbf769016281d302d23c5996e123e",
+      "mapPreflight": {
+        "model": "BP-20188251",
+        "address": "Růžový pahorek 314, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274483",
+        "iou": 0.9469,
+        "triangles": 3170
+      }
+    },
+    {
+      "modelId": "BP-20187751",
+      "file": "modely/BP-20187751-Rokycanova-262-studie-v1.glb",
+      "version": 1,
+      "address": "Rokycanova 262, Frýdek-Místek",
+      "so": "20187751",
+      "am": "20423446",
+      "bu": "BU.2433068",
+      "fingerprintSHA256": "ae3cba93e20424ea075144a3bb9151bde368084d6c8d1dbd3286527063d2b737",
+      "bytes": 608368,
+      "pivotWGS84": [
+        18.35179326063929,
+        49.68771498783704
+      ],
+      "kotvaBpv": 328.6131286621094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35171185139117,
+            49.687691622098036
+          ],
+          [
+            18.35174599175156,
+            49.68766986110424
+          ],
+          [
+            18.351825522202645,
+            49.687619018083595
+          ],
+          [
+            18.351941671474858,
+            49.68769543501141
+          ],
+          [
+            18.35186031989009,
+            49.68774744108675
+          ],
+          [
+            18.35182813874635,
+            49.68776804674059
+          ],
+          [
+            18.351761044674564,
+            49.687811002485
+          ],
+          [
+            18.351644907129106,
+            49.68773449579396
+          ],
+          [
+            18.35171185139117,
+            49.687691622098036
+          ]
+        ]
+      ],
+      "areaM2": 218.52254999871366,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 růžová a zelená fasáda, 12 skutečných předsazených lodžií, lomené tan panely, 6×2 uliční otvorové řady a dveře. Zadní pásy z ortofota, 53 kontrol geometrie částí otvorů. Skryté detaily neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187751-Rokycanova-262-studie-v1.glb.gz",
+      "compressedSHA256": "8653e12041d500d4fcb84db1ebe8374112f6fdaa760da085572954c42d2fe776",
+      "mapPreflight": {
+        "model": "BP-20187751",
+        "address": "Rokycanova 262, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274437",
+        "iou": 0.9311,
+        "triangles": 4536
+      }
+    },
+    {
+      "modelId": "BP-20187769",
+      "file": "modely/BP-20187769-Rokycanova-263-studie-v1.glb",
+      "version": 1,
+      "address": "Rokycanova 263, Frýdek-Místek",
+      "so": "20187769",
+      "am": "20423454",
+      "bu": "BU.2433066",
+      "fingerprintSHA256": "7404f2c6dfbfad0aadeefc1edfd0588a2026f0ab00d467f0f7f46a13091c9271",
+      "bytes": 670676,
+      "pivotWGS84": [
+        18.351612668709816,
+        49.6878304863048
+      ],
+      "kotvaBpv": 328.6096496582031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351651465033648,
+            49.687881034534726
+          ],
+          [
+            18.35158042874871,
+            49.68792648008904
+          ],
+          [
+            18.3514642912095,
+            49.68784997322247
+          ],
+          [
+            18.351533955775693,
+            49.687805444760265
+          ],
+          [
+            18.35156916839239,
+            49.68778293076178
+          ],
+          [
+            18.351644907129106,
+            49.68773449579396
+          ],
+          [
+            18.351761044674564,
+            49.687811002485
+          ],
+          [
+            18.35168424555743,
+            49.687860100996986
+          ],
+          [
+            18.351651465033648,
+            49.687881034534726
+          ]
+        ]
+      ],
+      "areaM2": 218.51284999912605,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 růžová, zelená a krémová fasáda, 12 skutečných předsazených lodžií, hnědé lomené panely, 6×2 uliční otvorové řady a dveře. Zadní pásy z ortofota, 53 kontrol. Skryté detaily neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187769-Rokycanova-263-studie-v1.glb.gz",
+      "compressedSHA256": "37933226a1d2fc28e140a087ffbdb744e4abcc9e6a1e01e6ffa0ef1ccae3320e",
+      "mapPreflight": {
+        "model": "BP-20187769",
+        "address": "Rokycanova 263, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274438",
+        "iou": 0.9312,
+        "triangles": 4660
+      }
+    },
+    {
+      "modelId": "BP-20187793",
+      "file": "modely/BP-20187793-Rokycanova-264-265-266-studie-v1.glb",
+      "version": 1,
+      "address": "Rokycanova 264/265/266, Frýdek-Místek",
+      "so": "20187793",
+      "am": "20423462",
+      "bu": "BU.2443486",
+      "fingerprintSHA256": "fbecf638bf6b18732fd2aae57d936c3e39177aad30cbc0f81a5c96ee1fa858ad",
+      "bytes": 1160300,
+      "pivotWGS84": [
+        18.351130344286045,
+        49.68811130999382
+      ],
+      "kotvaBpv": 328.5281066894531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35135538210479,
+            49.688054128353
+          ],
+          [
+            18.35120052596216,
+            49.68813854017167
+          ],
+          [
+            18.351163995809042,
+            49.68815836475873
+          ],
+          [
+            18.35108417051397,
+            49.68820188228644
+          ],
+          [
+            18.35109491160271,
+            49.688210143655404
+          ],
+          [
+            18.351014636731552,
+            49.6882539070827
+          ],
+          [
+            18.35097795660761,
+            49.68827381359364
+          ],
+          [
+            18.350896932474797,
+            49.688317986851466
+          ],
+          [
+            18.35079044156918,
+            49.68823578452558
+          ],
+          [
+            18.350870566800307,
+            49.68819210323341
+          ],
+          [
+            18.35090591033651,
+            49.68817284500853
+          ],
+          [
+            18.350988294236632,
+            49.68812784431344
+          ],
+          [
+            18.3509776912714,
+            49.688119590539515
+          ],
+          [
+            18.351055868620058,
+            49.688076974890194
+          ],
+          [
+            18.35109525686304,
+            49.68805550308079
+          ],
+          [
+            18.351245918269637,
+            49.687973386914855
+          ],
+          [
+            18.351286355010384,
+            49.68795134116164
+          ],
+          [
+            18.351367078574572,
+            49.687907331595845
+          ],
+          [
+            18.351473696092057,
+            49.68798963060005
+          ],
+          [
+            18.35139148611948,
+            49.68803437047936
+          ],
+          [
+            18.35135538210479,
+            49.688054128353
+          ]
+        ]
+      ],
+      "areaM2": 661.6335500021232,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jeden právní bytový objekt 264/265/266; 09/2025 růžovo-okrové čelo, 3 sekce, 36 předsazených lodžií. Dvě skutečné výškové úrovně střech. Střed dolní fasády nekompletní, strom zakrývá otvory; 145 geometrických kontrol částí otvorů, zadní pásy z ortofota.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "addressAliases": [
+        {
+          "cp": 264,
+          "am": "20423462"
+        },
+        {
+          "cp": 265,
+          "am": "20423471"
+        },
+        {
+          "cp": 266,
+          "am": "20423489"
+        }
+      ],
+      "stagedFile": "BP-20187793-Rokycanova-264-265-266-studie-v1.glb.gz",
+      "compressedSHA256": "9f350c6ff1e4ca39def2855c90dfc65bf4b67b4190ea6f86a77ac8e16f4259e2",
+      "mapPreflight": {
+        "model": "BP-20187793",
+        "address": "Rokycanova 264/265/266, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274439",
+        "iou": 0.938,
+        "triangles": 11644
+      }
+    },
+    {
+      "modelId": "BP-20187807",
+      "file": "modely/BP-20187807-Tolsteho-267-studie-v1.glb",
+      "version": 1,
+      "address": "Tolstého 267, Frýdek-Místek",
+      "so": "20187807",
+      "am": "20423497",
+      "bu": "BU.2452229",
+      "fingerprintSHA256": "8a4e54e707d36c48d55baf8ba8bb1b3cfd15cbb657115b5ac8567a364084ec9c",
+      "bytes": 459256,
+      "pivotWGS84": [
+        18.35103150895748,
+        49.68849327038724
+      ],
+      "kotvaBpv": 328.15240478515625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35103329056753,
+            49.688592857496026
+          ],
+          [
+            18.35097124299591,
+            49.688531330145054
+          ],
+          [
+            18.350946247097962,
+            49.68850658312516
+          ],
+          [
+            18.35089159414059,
+            49.68845232069265
+          ],
+          [
+            18.351029725496062,
+            49.68839369711053
+          ],
+          [
+            18.35108451662838,
+            49.68844796708472
+          ],
+          [
+            18.351109868220654,
+            49.68847318482829
+          ],
+          [
+            18.351171433868508,
+            49.688534144162126
+          ],
+          [
+            18.351158761118473,
+            49.68853958208998
+          ],
+          [
+            18.35103329056753,
+            49.688592857496026
+          ]
+        ]
+      ],
+      "areaM2": 222.5154500012286,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 krémový čelní líc, šest skutečných středových lodžií, dvě široké okenní osy, tmavý vstup a 3 schody. Pravý spodní detail a zadní líc neověřené, neutrální. 21 geometrických kontrol.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187807-Tolsteho-267-studie-v1.glb.gz",
+      "compressedSHA256": "bde5ca72d664046f3450ae2e05168119f2a73f845e65693087c87363e94af7bc",
+      "mapPreflight": {
+        "model": "BP-20187807",
+        "address": "Tolstého 267, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274440",
+        "iou": 0.955,
+        "triangles": 1562
+      }
+    },
+    {
+      "modelId": "BP-20187815",
+      "file": "modely/BP-20187815-Tolsteho-268-studie-v1.glb",
+      "version": 1,
+      "address": "Tolstého 268, Frýdek-Místek",
+      "so": "20187815",
+      "am": "20423501",
+      "bu": "BU.2431948",
+      "fingerprintSHA256": "d6a2426ac15fd7dbb52070fb1c87e1772556540b9261e24fc5021b0de8817734",
+      "bytes": 496680,
+      "pivotWGS84": [
+        18.35116049200357,
+        49.68863916104428
+      ],
+      "kotvaBpv": 329.30120849609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35103329056753,
+            49.688592857496026
+          ],
+          [
+            18.351158761118473,
+            49.68853958208998
+          ],
+          [
+            18.35121243869672,
+            49.68859279809296
+          ],
+          [
+            18.351237055670623,
+            49.6886172534776
+          ],
+          [
+            18.351300458557326,
+            49.688680118562814
+          ],
+          [
+            18.351287797506117,
+            49.688685466916844
+          ],
+          [
+            18.35116232672503,
+            49.6887387424585
+          ],
+          [
+            18.351100519819823,
+            49.688677499152924
+          ],
+          [
+            18.35107490367059,
+            49.688652176612
+          ],
+          [
+            18.351020479698096,
+            49.68859828780378
+          ],
+          [
+            18.35103329056753,
+            49.688592857496026
+          ]
+        ]
+      ],
+      "areaM2": 222.5505000007688,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 lososové a oranžové diagonální plochy, šest skutečných hlubokých lodžií, dvě široké okenní osy, bílý vstup č.268, 6 schodů a zábradlí. Zadní líc neověřený neutrální. 23 kontrol.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187815-Tolsteho-268-studie-v1.glb.gz",
+      "compressedSHA256": "456c87c44d3deba9a18a65ea538508d13c3e4dc9326e47e8690d0d044cb3882f",
+      "mapPreflight": {
+        "model": "BP-20187815",
+        "address": "Tolstého 268, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274441",
+        "iou": 0.9549,
+        "triangles": 1884
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
