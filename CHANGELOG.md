@@ -1,5 +1,9 @@
 # Changelog
 
+## 26. 12. 2026 – CITY559, jihovýchodní Zátiší
+- Přidány tři právně samostatné pracovní studie 3259, 1784, 1783; vlastní WGS84/Bpv/ID, 20 kontrol otvorů a 1735 DMP vzorků bez miss. 559 herních ID (152 eager + 407 lazy ve 120 buňkách), původní payloady/registry/pozice zachovány. 1784 zásadní rozpor DMP západního okraje, 1783 částečná historická studie; nejde o zaměřené kopie.
+- Node 24/24 a kompletní SHA/LOD/PNG, Blender a mosty, matched reference 4/4, běžné WebGL q1 7/7, izolované q2 3/3 s fallback/LOD, 16 nových textur, package CRC a launcher všechny prošly. Jízda posledně CITY556, při čistě modelovém inkrementu neopakována; produkční nastavení beze změny. FPS a běžný q2 neověřeny.
+
 ## 26. 12. 2026 – CITY556, východní Zátiší
 - Přidány čtyři právně samostatné pracovní studie 3536, 3804, 3630, 1785; vlastní WGS84/Bpv/ID, 27 kontrol otvorů a 2122 DMP vzorků bez miss. 556 herních ID (152 eager + 404 lazy ve 118 buňkách). Původní payloady/registry/pozice zachovány. 3610 odloženo kvůli porostu.
 - Node 24/24 a kompletní SHA/LOD/PNG, Blender a mosty, matched reference 5/5, běžné WebGL q1 8/8, izolované q2 4/4 s fallback/LOD, 21 nových textur, jízda 41,63 m se zastavením, package CRC a launcher všechny prošly. Zakryté fasády, FPS ani běžný q2 nepovažovat za změřené.
