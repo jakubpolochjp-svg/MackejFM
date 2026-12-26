@@ -1,5 +1,9 @@
 # Changelog
 
+## 26. 12. 2026 – CITY569, východní Zátiší
+- Přidáno pět právně samostatných pracovních studií 3715, 3428, 3646, 3194 a 1781; vlastní WGS84/Bpv/ID, 28 kontrol otvorů a 2795 DMP vzorků bez miss. 569 herních ID (152 eager + 417 lazy ve 126 buňkách), původní payloady/registry/pozice zachovány. 2023 zdroje, skryté části neutrální, nejde o zaměřené kopie.
+- Node 24/24 a kompletní SHA/LOD/PNG, Blender a mosty, opakovaná matched reference 5/5 po prvním pádu softwarového Chromium, běžné WebGL q1 8/8, izolované q2 5/5 s fallback/LOD, 27 nových textur, package CRC a launcher všechny prošly. Jízda 35.74 m se zastavením; produkční nastavení beze změny. FPS a běžný q2 neověřeny.
+
 ## 26. 12. 2026 – CITY564, severní Zátiší
 - Přidáno pět právně samostatných pracovních studií 3908, 3447, 1780, 3911 a 1782; vlastní WGS84/Bpv/ID, 26 kontrol otvorů a 2683 DMP vzorků bez miss. 564 herních ID (152 eager + 412 lazy ve 123 buňkách), původní payloady/registry/pozice zachovány. 3447 historické přízemí, 1782 částečný 2023, 3911/1782 odlehlé DMP vzorky; nejde o zaměřené kopie.
 - Node 24/24 a kompletní SHA/LOD/PNG, Blender a mosty, matched reference 5/5, běžné WebGL q1 8/8, opakované izolované q2 5/5 s fallback/LOD (první softwarový Chromium běh se zřítil, příčina neověřena), 28 nových textur, package CRC a launcher všechny prošly. Jízda posledně CITY556, při čistě modelovém inkrementu neopakována; produkční nastavení beze změny. FPS a běžný q2 neověřeny.
