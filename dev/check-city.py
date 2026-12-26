@@ -244,6 +244,8 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
                       'dale-3830':[1389.226605,-282.141921,1382.0912434517948,-269.23604887906674,4.5,2.7]})
     if '--zatisi-next' in sys.argv:
         shots.update({'next-3446': [1603.1224949999798, -266.63729519981996, 1592.57321861647, -249.99496283810933, 5.6, 4.0], 'next-3915': [1603.1224949999798, -266.63729519981996, 1609.117019205622, -244.10584962854628, 4.6, 2.4], 'next-3520': [1554.4717499999786, -208.98989599947737, 1550.3888636778179, -193.48838582377257, 5.4, 3.3], 'next-3522': [1554.4717499999786, -208.98989599947737, 1563.102764783159, -220.53967559574434, 5.3, 3.4], 'next-3529': [1592.3216399998737, -194.2193487999417, 1615.1147911514727, -209.86543580820978, 5.7, 4.0], 'next-3822': [1592.3216399998737, -194.2193487999417, 1571.7914984107172, -181.0194010902082, 5.3, 3.8]})
+    if '--zatisi-east2' in sys.argv:
+        shots.update({'east2-3536': [1678.8872100000158, -233.95968399965827, 1665.5790010327596, -220.98691433124597, 4.7, 2.4], 'east2-3804': [1669.4788500000336, -237.94150319956282, 1649.4975135895656, -232.05943286061938, 5.1, 3.8], 'east2-3630': [1697.884305000037, -225.9515559993292, 1680.82932575701, -207.11032111114295, 4.9, 2.8], 'east2-1785': [1678.8872100000158, -233.95968399965827, 1674.2811328419627, -248.50356364120321, 5.4, 4.0], 'east2-3804-zapad': [1631.650604999879, -254.4471447996176, 1649.4975135895656, -232.05943286061938, 5.1, 3.8]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
@@ -317,6 +319,13 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         assert '--zatisi-next' in sys.argv and '--dale' in sys.argv
         selection=('next-3446', 'next-3915', 'next-3520', 'next-3522', 'next-3529', 'next-3822', 'dale-3574', 'dale-3830', 'vykon')
         shots={k:shots[k] for k in selection}
+    if '--zatisi-east2-only' in sys.argv:
+        assert '--zatisi-east2' in sys.argv
+        shots={k:v for k,v in shots.items() if k.startswith('east2-')}
+    if '--zatisi-east2-release' in sys.argv:
+        assert '--zatisi-east2' in sys.argv and '--zatisi-next' in sys.argv
+        selection=('east2-3536', 'east2-3804', 'east2-3630', 'east2-1785', 'east2-3804-zapad', 'next-3915', 'next-3522', 'vykon')
+        shots={k:shots[k] for k in selection}
     detailedQA={}; cycled={}
     gcQA={}
     if '--qa-gc-before-shots' in sys.argv:
@@ -374,7 +383,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('next-'):
             target={'next-3446': 'OB.157536051', 'next-3915': 'OB.1233641910', 'next-3520': 'OB.157536067', 'next-3522': 'OB.157535871', 'next-3529': 'OB.157535859', 'next-3822': 'OB.938094974'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
-        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-')) and not reference:
+        if name.startswith('east2-'):
+            target={'east2-3536': 'OB.157535880', 'east2-3804': 'OB.671968764', 'east2-3630': 'OB.157536039', 'east2-1785': 'OB.421331924', 'east2-3804-zapad': 'OB.671968764'}[name]
+            assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
+        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-','east2-')) and not reference:
             v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]
             assert v['gl'] and not v['glError'] and v['nearOk'] and v['farOk'] and v['activeBefore'] and v['parent'] and v['visible'] and v['groupsValid'] and v['colorFinite'] and v['uvFinite'],v
             assert v['fallbackCount'] and v['fallbackHidden'],v

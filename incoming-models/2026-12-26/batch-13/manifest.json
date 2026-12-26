@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + 09/2025 dated public street imagery + ČÚZK orthophoto",
+  "batch": 13,
+  "models": [
+    {
+      "modelId": "BP-26705753",
+      "file": "modely/BP-26705753-zatisi-3536-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3536, Frýdek-Místek (Frýdek)",
+      "so": "26705753",
+      "am": "27223345",
+      "bu": "BU.2256419",
+      "fingerprintSHA256": "6aed8d9f024b1b6422e3a6fc4073d0429d2054b69d93e0e2bde9a0d58608354b",
+      "bytes": 740188,
+      "pivotWGS84": [
+        18.355084948039263,
+        49.69728686357559
+      ],
+      "kotvaBpv": 334.04522705078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355178035262956,
+            49.697301463286664
+          ],
+          [
+            18.35514995228196,
+            49.69730984349667
+          ],
+          [
+            18.355141506686618,
+            49.69732336476783
+          ],
+          [
+            18.355123330992498,
+            49.69732831992758
+          ],
+          [
+            18.35510499374665,
+            49.69733344665956
+          ],
+          [
+            18.35508696787625,
+            49.697338319826265
+          ],
+          [
+            18.355065799508417,
+            49.69733318473409
+          ],
+          [
+            18.355037545715813,
+            49.69734074342825
+          ],
+          [
+            18.35499011193445,
+            49.697269466341204
+          ],
+          [
+            18.35502623394331,
+            49.69725918250898
+          ],
+          [
+            18.355030694461146,
+            49.6972516679832
+          ],
+          [
+            18.355082227349264,
+            49.69723735963416
+          ],
+          [
+            18.355094214840467,
+            49.69724036533213
+          ],
+          [
+            18.355130325089238,
+            49.69723017105542
+          ],
+          [
+            18.355178035262956,
+            49.697301463286664
+          ]
+        ]
+      ],
+      "areaM2": 104.90214999974705,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3536 SO26705753 BU.2256419 AM27223345 OB.157535880, 09/2025 pano KdQ3RXYEcNCeBU4vb1KvAQ (49.6974393,18.355139, h337, heading cca 200–222) a -ReDIybcP7E2fe_bsXuGSg (49.6974035,18.3552694, h337, heading222), číslo 3536 u dřevěných dveří. Oranžová jednoúrovňová fasáda, tmavě šedá keramická valba, přední mělká hmotová projekce, skutečné hnědé vstupní dveře v ustoupení, vlevo široké okno a malé vysoké okno, vpravo větší čtvercové okno a v úhlu KdQ také úzké malé okno mezi dveřmi a pravým oknem. Vpravo připojený otevřený dřevěný carport s tmavou krytinou, oddělit, pokud mimo WFS. Bílý komín, menší flue a satelit/anténa. Nezakreslovat vozidla, osoby, vybavení pozemku. 5 kontrol otvorů, 419 DMP paprsků, P90 0.192 m, max 0.639 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26705753-zatisi-3536-studie-v1.glb.gz",
+      "compressedSHA256": "347a87e8811b93597dea0437284eb30b8d7368a994ecc854b49554bf2159c4a7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535880",
+        "iou": 0.92426
+      }
+    },
+    {
+      "modelId": "BP-94961158",
+      "file": "modely/BP-94961158-zatisi-3804-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3804, Frýdek-Místek (Frýdek)",
+      "so": "94961158",
+      "am": "78637023",
+      "bu": "BU.404208",
+      "fingerprintSHA256": "8335bc7cc4ef41eb71e234859a07cc3b9e26353a760ef96250dfc31be626c064",
+      "bytes": 663928,
+      "pivotWGS84": [
+        18.35486205840041,
+        49.69738641509801
+      ],
+      "kotvaBpv": 334.2118225097656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35480489195034,
+            49.69743802400749
+          ],
+          [
+            18.354765053153795,
+            49.6973778122012
+          ],
+          [
+            18.35491911161733,
+            49.69733476744796
+          ],
+          [
+            18.354959076963684,
+            49.69739507639053
+          ],
+          [
+            18.35480489195034,
+            49.69743802400749
+          ]
+        ]
+      ],
+      "areaM2": 88.29030000045896,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "horní dvojice oken a dlouhá plná šedá plocha, dole malé vodorovné okno; části skryté vegetací. Štíhlý světlý komín. Viditelná stříška za stavbou není automaticky součást právního polygonu. 10 kontrol otvorů, 355 DMP paprsků, P90 0.090 m, max 7.363 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-94961158-zatisi-3804-studie-v1.glb.gz",
+      "compressedSHA256": "1afec4eaf77c788b8dd468d4877b1cc501fbb57d573b3a8796aceb6f3a77e6f3",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.671968764",
+        "iou": 0.9041
+      }
+    },
+    {
+      "modelId": "BP-27734951",
+      "file": "modely/BP-27734951-zatisi-3630-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3630, Frýdek-Místek (Frýdek)",
+      "so": "27734951",
+      "am": "28275268",
+      "bu": "BU.2205720",
+      "fingerprintSHA256": "e4a627a8dd9af2a5698c99f195be216ccebbaec326aa0ba031e1eff20b8b0587",
+      "bytes": 735124,
+      "pivotWGS84": [
+        18.35529631775131,
+        49.69716210099539
+      ],
+      "kotvaBpv": 333.86309814453125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355173660670147,
+            49.697176431202024
+          ],
+          [
+            18.355229536031757,
+            49.697160827802364
+          ],
+          [
+            18.355215736773125,
+            49.697139766179724
+          ],
+          [
+            18.355369770664115,
+            49.69709690000773
+          ],
+          [
+            18.355416905165914,
+            49.69716834092075
+          ],
+          [
+            18.355206604777447,
+            49.69722660859378
+          ],
+          [
+            18.355173660670147,
+            49.697176431202024
+          ]
+        ]
+      ],
+      "areaM2": 131.12614999851212,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3630 SO27734951 BU.2205720 AM28275268 OB.157536039, 09/2025 pano SZxwndj5A7B621XKIZ2zmQ (49.6973315,18.3555327, h337, heading214–215) a -ReDIybcP7E2fe_bsXuGSg heading122 (šikmý vzdálený). Zelenavě světlý nízký dům, tmavě šedá keramická sedlová/valbová krytina, jasně doložené 2 různé dřevěné dveře (levé plné a pravé s úzkými prosklenými poli), malé čtvercové okno mezi nimi, širší vodorovné vpravo a úzký vysoký otvor na pravém okraji, drobná schodišťová plošina, žlab, svod, komín, satelit. Číslo nečitelné, přiřazení polohou a WFS. Nepřebírat oranžové sousedy jako součást domu. 5 kontrol otvorů, 522 DMP paprsků, P90 0.124 m, max 0.827 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27734951-zatisi-3630-studie-v1.glb.gz",
+      "compressedSHA256": "e4b34cff61c1266b349409b44150096a5e12de929e76038b154a4fe123f540ba",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536039",
+        "iou": 0.91081
+      }
+    },
+    {
+      "modelId": "BP-20197110",
+      "file": "modely/BP-20197110-zatisi-1785-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 1785, Frýdek-Místek (Frýdek)",
+      "so": "20197110",
+      "am": "20433131",
+      "bu": "BU.2435091",
+      "fingerprintSHA256": "7de31975a6d44af73af3207c0e9d22378563620bd92ede816d631f3d084a0d71",
+      "bytes": 911196,
+      "pivotWGS84": [
+        18.35520555970675,
+        49.69753426206252
+      ],
+      "kotvaBpv": 334.85760498046875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355101222086823,
+            49.69759202552988
+          ],
+          [
+            18.35505607059721,
+            49.69751924990412
+          ],
+          [
+            18.355299513857183,
+            49.697455407119676
+          ],
+          [
+            18.35534500969123,
+            49.69752874297829
+          ],
+          [
+            18.355289562496587,
+            49.69754319699261
+          ],
+          [
+            18.35530792324107,
+            49.69757299143688
+          ],
+          [
+            18.355162049032586,
+            49.69761089267496
+          ],
+          [
+            18.355143700078834,
+            49.69758100862047
+          ],
+          [
+            18.355101222086823,
+            49.69759202552988
+          ]
+        ]
+      ],
+      "areaM2": 206.48389999830397,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1785 SO20197110 BU.2435091 AM20433131 OB.421331924, 09/2025 KdQ3RXYEcNCeBU4vb1KvAQ heading34 a -ReDIybcP7E2fe_bsXuGSg heading340. Dlouhá zelenošedá omítaná uliční stěna, světležluté svislé pásy kolem doložených 3 oken (část výšek zakryta květinami), hnědá keramická sedlová krytina s dlouhým vystouplým pultovým vikýřem, diagonální dřevěné tmavě hnědé čelo, dvě dvojice skutečných oken v hnědém dřevěném rámu, dva komíny s krytkami a satelit/anténa, šedý žlab a svod. Uliční průčelí podle WFS a bearing, č.p. není na viditelném místě. Skryté plochy bez doplňování oken. 7 kontrol otvorů, 826 DMP paprsků, P90 0.558 m, max 4.495 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197110-zatisi-1785-studie-v1.glb.gz",
+      "compressedSHA256": "879595d901f38be184836e603b901bee61687b512d8f2149f42bd102f7278b08",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.421331924",
+        "iou": 0.93317
+      }
+    }
+  ]
+}
