@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY532-VERIFIED",
+  "stage": "CITY536-TEST",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city532_verified",
+  "status": "city536_pending_webgl",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1251,24 +1251,24 @@
   "integratedThisCycleAll": 5,
   "cityStream": {
     "schema": 1,
-    "models": 380,
-    "cells": 108,
+    "models": 384,
+    "cells": 110,
     "catalog": "fm-data/city-stream-catalog.js",
     "registry": "tools/city-stream-registry.json",
     "mapPlan": "tools/staged-map-plan.json",
-    "runtimeJSBytes": 279144120,
-    "nearTriangles": 979323,
-    "farTriangles": 879977,
-    "sourceImages": 1656,
+    "runtimeJSBytes": 282940134,
+    "nearTriangles": 985287,
+    "farTriangles": 885553,
+    "sourceImages": 1676,
     "sourceUniqueImages": 1093,
     "webGL2ModelsPassed": 380,
     "webGL2CellsPassed": 108,
     "fallbackTargets": 380,
-    "visualComparisonPending": false,
-    "drivePending": false,
+    "visualComparisonPending": true,
+    "drivePending": true,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
-    "webGL2AllNewPassed": 5,
+    "webGL2AllNewPassed": 0,
     "webGL2ViewsPassed": 82,
     "webGL2Errors": 0,
     "driveDistanceM": 37.61722685790927,
@@ -1318,7 +1318,7 @@
       "city532Isolated": "c87d3ed1c6b6f51c139805d2b833e28d94ad583b0e8a18f8cac19132c06a68a3",
       "city527ZatisiReference": "df58212129ab6f88b3f74bb5f82f447a3b2ec6d8b5075311035295d92acd2196"
     },
-    "expectedFallbackTargets": 380,
+    "expectedFallbackTargets": 384,
     "qaViewport": {
       "width": 480,
       "height": 270,
@@ -1336,17 +1336,16 @@
   },
   "latestIncrement": {
     "sources": [
-      "incoming-models/2026-12-26/batch-08/manifest.json"
+      "incoming-models/2026-12-26/batch-09/manifest.json"
     ],
     "models": [
-      "BP-27563561",
-      "BP-30075815",
-      "BP-81013728",
-      "BP-20197047",
-      "BP-25298429"
+      "BP-25553232",
+      "BP-27872998",
+      "BP-30075700",
+      "BP-27700658"
     ],
-    "candidateTotal": 532,
-    "status": "verified_webgl",
-    "previousRelease": "eb80bab2ad1ed0dd1577ce6f9a693ba3ac9c9ec7"
+    "candidateTotal": 536,
+    "status": "packed_pending_webgl",
+    "previousRelease": "4eddba94787a29922bde352bb883af3d9f5a5519"
   }
 }

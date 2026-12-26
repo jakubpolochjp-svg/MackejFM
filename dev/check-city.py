@@ -219,6 +219,12 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
                       'zatisi-3752-vychod':[1445,-338,1421.6404642235368,-366.8270458227544,7.2,4.4],
                       'zatisi-1778':[1437,-326,1455.5642553832479,-345.20772769701233,5.6,3.4],
                       'zatisi-3433':[1445,-343,1434.154008122251,-322.5812469013751,6.3,3.5]})
+    if '--vresova' in sys.argv:
+        shots.update({'vresova-3451':[1404.8,-423.2,1408.963544288088,-406.0512267757624,4.0,2.4],
+                      'vresova-3452':[1440.1,-407.0,1440.7684336815796,-387.4458706443976,4.5,2.7],
+                      'vresova-3452-vychod':[1459,-396,1440.7684336815796,-387.4458706443976,4.3,2.7],
+                      'vresova-3547':[1366.95,-292.01,1381.8177388473591,-309.8974427369783,4.8,3.0],
+                      'vresova-3555':[1389.23,-282.14,1404.2026599491892,-296.72908927642544,4.9,3.0]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
@@ -264,6 +270,13 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         assert '--zatisi' in sys.argv and '--horni-north2' in sys.argv and '--hrad' in sys.argv
         selection=('zatisi-3590','zatisi-3588','zatisi-3752','zatisi-3752-vychod','zatisi-1778','zatisi-3433','north2-3938','north2-3676','north2-132','hrad-vez','vykon')
         shots={k:shots[k] for k in selection}
+    if '--vresova-only' in sys.argv:
+        assert '--vresova' in sys.argv
+        shots={k:v for k,v in shots.items() if k.startswith('vresova-')}
+    if '--vresova-release' in sys.argv:
+        assert '--vresova' in sys.argv and '--zatisi' in sys.argv and '--horni-north2' in sys.argv and '--hrad' in sys.argv
+        selection=('vresova-3451','vresova-3452','vresova-3452-vychod','vresova-3547','vresova-3555','zatisi-3590','zatisi-3752','zatisi-1778','zatisi-3433','north2-132','hrad-vez','vykon')
+        shots={k:shots[k] for k in selection}
     detailedQA={}; cycled={}
     planById={p['id']:p for p in json.loads((root/'tools/staged-map-plan.json').read_text())['models']}
     streamById={r['id']:r for r in json.loads((root/'tools/city-stream-registry.json').read_text())['models'].values()}
@@ -302,7 +315,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('zatisi-'):
             target={'zatisi-3590':'OB.157535866','zatisi-3588':'OB.157535875','zatisi-3752':'OB.421331849','zatisi-3752-vychod':'OB.421331849','zatisi-1778':'OB.157536011','zatisi-3433':'OB.157536047'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
-        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-')) and not reference:
+        if name.startswith('vresova-'):
+            target={'vresova-3451':'OB.157535982','vresova-3452':'OB.157535862','vresova-3452-vychod':'OB.157535862','vresova-3547':'OB.157535861','vresova-3555':'OB.157535888'}[name]
+            assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
+        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-')) and not reference:
             v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]
             assert v['gl'] and not v['glError'] and v['nearOk'] and v['farOk'] and v['activeBefore'] and v['parent'] and v['visible'] and v['groupsValid'] and v['colorFinite'] and v['uvFinite'],v
             assert v['fallbackCount'] and v['fallbackHidden'],v
