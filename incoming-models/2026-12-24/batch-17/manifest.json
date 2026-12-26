@@ -1,0 +1,1396 @@
+{
+  "schema": 1,
+  "source": "2026-12-24 working backup v303",
+  "batch": 17,
+  "models": [
+    {
+      "modelId": "BP-20197535",
+      "file": "modely/BP-20197535-Bruzovska-1827-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 1827, Frýdek-Místek",
+      "so": "20197535",
+      "am": "20433557",
+      "bu": "BU.2436532",
+      "fingerprintSHA256": "ad91e7d72ac94df9c88e07f9b7d5e5a260322097ec54a7067bd5626c042323a5",
+      "bytes": 255204,
+      "pivotWGS84": [
+        18.368641068269937,
+        49.695032619438976
+      ],
+      "kotvaBpv": 361.4653625488281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.368644650429687,
+            49.695080607158474
+          ],
+          [
+            18.36861372478677,
+            49.695090548683964
+          ],
+          [
+            18.36855368590281,
+            49.695011277096555
+          ],
+          [
+            18.368668196296237,
+            49.69497479593863
+          ],
+          [
+            18.368728684723518,
+            49.69505382145374
+          ],
+          [
+            18.368659174611423,
+            49.69507590065645
+          ],
+          [
+            18.368644650429687,
+            49.695080607158474
+          ]
+        ]
+      ],
+      "areaM2": 90.51885000104085,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 dvě viditelná spodní bílá okna přes vegetaci; červenohnědá valbová střecha z ortofota a DMP. Omezená pracovní studie, další fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197535-Bruzovska-1827-studie-v1.glb.gz",
+      "compressedSHA256": "560efe569f40ba4cccd82dc61ef4c7577d82847475b9c6536eedb0400c506ec7",
+      "mapPreflight": {
+        "model": "BP-20197535",
+        "address": "Bruzovská 1827, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20202229",
+      "file": "modely/BP-20202229-Pod-Vodojemem-2339-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 2339, Frýdek-Místek",
+      "so": "20202229",
+      "am": "20438338",
+      "bu": "BU.2435727",
+      "fingerprintSHA256": "925383a7c2cb2b5f150b14ceacb7d2fd8edbe6f7df63558ccd3cab3c29d8feec",
+      "bytes": 426168,
+      "pivotWGS84": [
+        18.369553865479215,
+        49.69545247003866
+      ],
+      "kotvaBpv": 359.88433837890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36959149062824,
+            49.695405817999536
+          ],
+          [
+            18.369632911878217,
+            49.69546574982998
+          ],
+          [
+            18.369529546997985,
+            49.69549463289674
+          ],
+          [
+            18.369515404212304,
+            49.695498548370985
+          ],
+          [
+            18.369474774497256,
+            49.69544001341811
+          ],
+          [
+            18.36959149062824,
+            49.695405817999536
+          ]
+        ]
+      ],
+      "areaM2": 66.70779999962542,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: taupe průčelí, dvě bílá okna, skutečný vstup s lemem, ozdobná okapová lišta, šedá střecha a komín. Přesné rozměry a skryté fasády nedoloženy.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202229-Pod-Vodojemem-2339-studie-v1.glb.gz",
+      "compressedSHA256": "92c12da045601131f5c5d23cad2306b034c449d67b26816dc21e15581750b921",
+      "mapPreflight": {
+        "model": "BP-20202229",
+        "address": "Pod Vodojemem 2339, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20203632",
+      "file": "modely/BP-20203632-Pod-Vodojemem-2480-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 2480, Frýdek-Místek",
+      "so": "20203632",
+      "am": "20439741",
+      "bu": "BU.2035102",
+      "fingerprintSHA256": "3e673257a957be67fd6f9a84c6c9c0cd29bdeb2536ea994911534433f8296627",
+      "bytes": 504712,
+      "pivotWGS84": [
+        18.36987371425451,
+        49.695375047018594
+      ],
+      "kotvaBpv": 358.1676025390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36997349887166,
+            49.695401256656474
+          ],
+          [
+            18.369834880515334,
+            49.69544020515898
+          ],
+          [
+            18.36981790762829,
+            49.6954146402427
+          ],
+          [
+            18.369773919690694,
+            49.695348792785836
+          ],
+          [
+            18.36991252614937,
+            49.69530993394361
+          ],
+          [
+            18.36997349887166,
+            49.695401256656474
+          ]
+        ]
+      ],
+      "areaM2": 120.63240000000224,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: dřevěný štít, čtyři skutečné okenní otvory, skutečný prostorový dřevěný balkon s vodorovným zábradlím, šedá střecha. Boční nízká stavbička mimo evidovaný půdorys nedoložená, zadní plochy neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20203632-Pod-Vodojemem-2480-studie-v1.glb.gz",
+      "compressedSHA256": "17002836dcf50a1dbc1daa9e49d2e554ef7cd5820142c7ebd9d1ce751eaf02be",
+      "mapPreflight": {
+        "model": "BP-20203632",
+        "address": "Pod Vodojemem 2480, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20188099",
+      "file": "modely/BP-20188099-Pod-Vodojemem-296-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 296, Frýdek-Místek",
+      "so": "20188099",
+      "am": "20423781",
+      "bu": "BU.2434330",
+      "fingerprintSHA256": "e2f070d312ab6929af76f438dcc3d5f8b5f58c5eccb3b2ed95863e235500ff64",
+      "bytes": 362368,
+      "pivotWGS84": [
+        18.37108341541307,
+        49.695025307860114
+      ],
+      "kotvaBpv": 351.952392578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37115940192644,
+            49.69504029047871
+          ],
+          [
+            18.371039305127457,
+            49.695073760388446
+          ],
+          [
+            18.371014616844437,
+            49.69503802721481
+          ],
+          [
+            18.371037351994186,
+            49.695031154475124
+          ],
+          [
+            18.371019900592568,
+            49.69500285656504
+          ],
+          [
+            18.37111702096777,
+            49.69497597550393
+          ],
+          [
+            18.37115940192644,
+            49.69504029047871
+          ]
+        ]
+      ],
+      "areaM2": 67.58325000060722,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: bílý dům, široký asymetrický vikýř, dva spodní hnědé rámy, dvě soklová okna, horní a boční okno, vstup a nízká předsíň. Předsíň DMP lokální P90 3.775 m, výška a vikýř aproximované. Zadní neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188099-Pod-Vodojemem-296-studie-v1.glb.gz",
+      "compressedSHA256": "af98391cc6bc8a99465ced2fc8f4b2beb3bacc187e66ddbe7f89736976f2c77f",
+      "mapPreflight": {
+        "model": "BP-20188099",
+        "address": "Pod Vodojemem 296, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20206879",
+      "file": "modely/BP-20206879-Pod-Vodojemem-2805-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 2805, Frýdek-Místek",
+      "so": "20206879",
+      "am": "20442980",
+      "bu": "BU.2437853",
+      "fingerprintSHA256": "06b8da9e10ab0706e9cce0363f9043e51f50a6a9d1b290055d7ae57af53b1514",
+      "bytes": 423900,
+      "pivotWGS84": [
+        18.371410089579353,
+        49.69493898865687
+      ],
+      "kotvaBpv": 352.8450622558594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371299312721156,
+            49.69492850502092
+          ],
+          [
+            18.37147941670531,
+            49.69487541011041
+          ],
+          [
+            18.371515412116647,
+            49.694926832358504
+          ],
+          [
+            18.37148345239471,
+            49.6949361764579
+          ],
+          [
+            18.371499624951383,
+            49.69495935116849
+          ],
+          [
+            18.37135149217258,
+            49.69500301246511
+          ],
+          [
+            18.371299312721156,
+            49.69492850502092
+          ]
+        ]
+      ],
+      "areaM2": 122.76304999901913,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: dvě spodní okna, vyšší dveřní pole a kovový balkon, dvě boční horní pole a trojúhelníkový otvor. Šedá střecha a nižší červenohnědá část, lokální DMP přístavku P90 2.191 m; tvar přibližný, zadní části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206879-Pod-Vodojemem-2805-studie-v1.glb.gz",
+      "compressedSHA256": "a0d567de0582f447cb2b35455abdade68bfcecfbe50dec31bc6698f942eb5e7e",
+      "mapPreflight": {
+        "model": "BP-20206879",
+        "address": "Pod Vodojemem 2805, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20206232",
+      "file": "modely/BP-20206232-Pod-Vodojemem-2741-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 2741, Frýdek-Místek",
+      "so": "20206232",
+      "am": "20442343",
+      "bu": "BU.2433291",
+      "fingerprintSHA256": "8fdb612d78b81aadcb94f8a9427dee9c6bb9a8998e41f6487f654dd2614dc5e5",
+      "bytes": 330348,
+      "pivotWGS84": [
+        18.372114707027404,
+        49.69463612129884
+      ],
+      "kotvaBpv": 353.212646484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37204405946562,
+            49.69461594974093
+          ],
+          [
+            18.372034485247806,
+            49.69460297241374
+          ],
+          [
+            18.372098137388644,
+            49.694585261806985
+          ],
+          [
+            18.372104164309214,
+            49.694593442667944
+          ],
+          [
+            18.372159403454805,
+            49.69457518004668
+          ],
+          [
+            18.372215051469077,
+            49.694654028047374
+          ],
+          [
+            18.372097206471665,
+            49.69469050992243
+          ],
+          [
+            18.37209565644721,
+            49.69468853000414
+          ],
+          [
+            18.372063477082275,
+            49.694698493807074
+          ],
+          [
+            18.37203452490439,
+            49.69465918831136
+          ],
+          [
+            18.37205075268774,
+            49.694654213995186
+          ],
+          [
+            18.372027333449733,
+            49.69462261109265
+          ],
+          [
+            18.37204405946562,
+            49.69461594974093
+          ]
+        ]
+      ],
+      "areaM2": 113.84665000069072,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: jedno třípolové hnědé okno, skutečná zapuštěná lodžie se zábradlím a členěné boční zasklení s kovovou mříží. Spodní a skryté části nedoloženy.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206232-Pod-Vodojemem-2741-studie-v1.glb.gz",
+      "compressedSHA256": "e28dc4a32b36c7901a7357b398501466948954a7c9f537701b37f72be36e5639",
+      "mapPreflight": {
+        "model": "BP-20206232",
+        "address": "Pod Vodojemem 2741, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20206208",
+      "file": "modely/BP-20206208-Pod-Vodojemem-2738-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 2738, Frýdek-Místek",
+      "so": "20206208",
+      "am": "20442319",
+      "bu": "BU.2428153",
+      "fingerprintSHA256": "893734a76efb5b694a512927e27b26182c7367a3e676dfa074d8a2ef3591c444",
+      "bytes": 488256,
+      "pivotWGS84": [
+        18.372387344700225,
+        49.69454891421051
+      ],
+      "kotvaBpv": 352.01434326171875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372370430967166,
+            49.694605981255805
+          ],
+          [
+            18.372336582718457,
+            49.69461594376464
+          ],
+          [
+            18.372291572301457,
+            49.69455365049211
+          ],
+          [
+            18.37230230650099,
+            49.694550269478285
+          ],
+          [
+            18.372287222663125,
+            49.69452941040855
+          ],
+          [
+            18.372307918711442,
+            49.69452323760628
+          ],
+          [
+            18.372305794990694,
+            49.694520323897486
+          ],
+          [
+            18.372364163740137,
+            49.69450259387578
+          ],
+          [
+            18.372364978596742,
+            49.69450381159651
+          ],
+          [
+            18.372372648907962,
+            49.69450152564953
+          ],
+          [
+            18.37236735712681,
+            49.69449410699627
+          ],
+          [
+            18.372402125306984,
+            49.694484555894604
+          ],
+          [
+            18.37240741709231,
+            49.694491974546295
+          ],
+          [
+            18.372434804969625,
+            49.694483552302415
+          ],
+          [
+            18.372494922796545,
+            49.69456652538727
+          ],
+          [
+            18.37243104881132,
+            49.69458593840706
+          ],
+          [
+            18.372441770523235,
+            49.694600783286695
+          ],
+          [
+            18.372426855887678,
+            49.69460528833921
+          ],
+          [
+            18.37241612249437,
+            49.69459053304755
+          ],
+          [
+            18.372369477999715,
+            49.69460475595528
+          ],
+          [
+            18.372370430967166,
+            49.694605981255805
+          ]
+        ]
+      ],
+      "areaM2": 133.10235000117973,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečné červenohnědé dřevěné nároží, zapuštěný vstup se schody, 2×2 okna hlavního průčelí, skutečné boční otvory, krokve. 10 jednoznačně umístitelných FV panelů z ortofota, další nejisté nepřidány. Skryté plochy neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206208-Pod-Vodojemem-2738-studie-v1.glb.gz",
+      "compressedSHA256": "34d43edd1f0ab98588fac5fff1aadb158e3ef3f3410b3f3e76964924127f9e08",
+      "mapPreflight": {
+        "model": "BP-20206208",
+        "address": "Pod Vodojemem 2738, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20204604",
+      "file": "modely/BP-20204604-Pod-Vodojemem-2577-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 2577, Frýdek-Místek",
+      "so": "20204604",
+      "am": "20440715",
+      "bu": "BU.2447586",
+      "fingerprintSHA256": "c06323f6d81daedb70c4f73f17a22f56b781e1a016bcd38cb5d03a57123464f4",
+      "bytes": 399584,
+      "pivotWGS84": [
+        18.372662493281645,
+        49.69457580537152
+      ],
+      "kotvaBpv": 350.87713623046875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37270223626732,
+            49.69453621648297
+          ],
+          [
+            18.372716643525315,
+            49.69455586536002
+          ],
+          [
+            18.372733032682873,
+            49.69455071935009
+          ],
+          [
+            18.372745667425587,
+            49.69454663052401
+          ],
+          [
+            18.37276062503769,
+            49.69456739236531
+          ],
+          [
+            18.372732015454996,
+            49.69457664994326
+          ],
+          [
+            18.37274384002515,
+            49.69459263808274
+          ],
+          [
+            18.37270381738148,
+            49.69460514922135
+          ],
+          [
+            18.372698080366053,
+            49.6945958113091
+          ],
+          [
+            18.372610397659738,
+            49.6946239333883
+          ],
+          [
+            18.37256858370484,
+            49.69456912435014
+          ],
+          [
+            18.372696209254713,
+            49.694528035652844
+          ],
+          [
+            18.37270223626732,
+            49.69453621648297
+          ]
+        ]
+      ],
+      "areaM2": 79.17125000030501,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: dřevěný štít, jedno horní dvojité a tři spodní hnědá okna, nepravidelně prodloužená střecha a skutečný krytý vstup se schody. Zadní části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204604-Pod-Vodojemem-2577-studie-v1.glb.gz",
+      "compressedSHA256": "9d564a7f276520db8d62dea1006abe529e679825f05663af46a46cd8478ba688",
+      "mapPreflight": {
+        "model": "BP-20204604",
+        "address": "Pod Vodojemem 2577, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-24682870",
+      "file": "modely/BP-24682870-Pod-Vodojemem-3262-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 3262, Frýdek-Místek",
+      "so": "24682870",
+      "am": "25143956",
+      "bu": "BU.2439747",
+      "fingerprintSHA256": "7c1e9cbb40872c8ded97374f5b29bf38bf5adb547355108f5d31bba5895c0fc1",
+      "bytes": 387180,
+      "pivotWGS84": [
+        18.372878189322623,
+        49.69449835024602
+      ],
+      "kotvaBpv": 349.2121887207031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372796468715972,
+            49.69447813630691
+          ],
+          [
+            18.372907216112196,
+            49.69444487350046
+          ],
+          [
+            18.372959928638867,
+            49.69451850708215
+          ],
+          [
+            18.372849169429283,
+            49.694551859527095
+          ],
+          [
+            18.372796468715972,
+            49.69447813630691
+          ]
+        ]
+      ],
+      "areaM2": 79.56945000076666,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: světlý nízký dům, tmavá sedlová střecha, viditelné hnědé okno a dveřní pole, hnědá výplň štítu a komín. Ostatní části zakryty vegetací. Samostatný přístřešek odděleným AUX, nikoli součást tohoto BP.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-24682870-Pod-Vodojemem-3262-studie-v1.glb.gz",
+      "compressedSHA256": "1859399af6be5d0c187d80fbfe99a22c73d72c47ab69d29dc34106884fa0214b",
+      "mapPreflight": {
+        "model": "BP-24682870",
+        "address": "Pod Vodojemem 3262, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20207867",
+      "file": "modely/BP-20207867-Pod-Vodojemem-2905-studie-v2.glb",
+      "version": 2,
+      "address": "Pod Vodojemem 2905, Frýdek-Místek",
+      "so": "20207867",
+      "am": "20443978",
+      "bu": "BU.2433293",
+      "fingerprintSHA256": "e27bcd9fb069281216c99502d7af0901066d6327095ff8555bca7c2a3cdecb34",
+      "bytes": 300216,
+      "pivotWGS84": [
+        18.373137625374294,
+        49.69436380782404
+      ],
+      "kotvaBpv": 347.3117980957031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.373094117509616,
+            49.694416421361275
+          ],
+          [
+            18.373067936436332,
+            49.69437826076116
+          ],
+          [
+            18.37308687736229,
+            49.69437487889225
+          ],
+          [
+            18.373062446197192,
+            49.69434249884663
+          ],
+          [
+            18.373170693382313,
+            49.694310271608884
+          ],
+          [
+            18.373220488787098,
+            49.69438067714161
+          ],
+          [
+            18.373094117509616,
+            49.694416421361275
+          ]
+        ]
+      ],
+      "areaM2": 79.16540000098757,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: šedá dvoupodlažní hmota, červenohnědý cihlový sokl, čtyři skutečná bílá okna 2×2, plochá střecha. V2 doplněno pravé boční horní bílé okno z nového pohledu. Rozměr okna přibližný; spodní část této stěny a skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207867-Pod-Vodojemem-2905-studie-v2.glb.gz",
+      "compressedSHA256": "9e9c37a2f98c3e25b11424365357514ae17aba1165ecf0d854abb9ee7117a845",
+      "mapPreflight": {
+        "model": "BP-20207867",
+        "address": "Pod Vodojemem 2905, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "AUX-24682870-CARPORT",
+      "file": "modely/AUX-24682870-CARPORT-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 3262 – samostatný dřevěný přístřešek, Frýdek-Místek",
+      "so": null,
+      "am": null,
+      "bu": null,
+      "parentModelId": "BP-24682870",
+      "isAccessory": true,
+      "footprintType": "roof_projection_ortho_not_WFS",
+      "footprintSource": "ČÚZK orthophoto approximate digitized roof projection, DMP/DMR .5m; not registered WFS footprint. Street View Sep2025 3RjdAviBXFcdHTJ12lng3w, n-DvQzTSmk0d5SvWAhE96g. Partial tree cover; approximate outline and elevation.",
+      "fingerprintSHA256": "c01551bc32039bb546f3be7f100fc92bdf0fbe55202abc388096a6252292be29",
+      "bytes": 166420,
+      "pivotWGS84": [
+        18.372766690216807,
+        49.69435634245068
+      ],
+      "kotvaBpv": 349.6766662597656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37273352242127,
+            49.69439338401786
+          ],
+          [
+            18.372831536128434,
+            49.694361768455195
+          ],
+          [
+            18.372798123640756,
+            49.69431933100611
+          ],
+          [
+            18.372702930584826,
+            49.69435065018403
+          ],
+          [
+            18.37273352242127,
+            49.69439338401786
+          ]
+        ]
+      ],
+      "areaM2": 41.09375000023283,
+      "roofBpv": 353.6201531464792,
+      "status": "pracovni_doplnek_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Skutečný otevřený dřevěný přístřešek mimo evidovaný BP. Přibližná projekce střechy z částečně zakrytého ortofota, sedlová střecha podle DMP, bedněný štít, otevřené boky, sloupky a vzpěry z 09/2025 panoramat. Není samostatný právní dům; rozměry a sloupky přibližné.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "AUX-24682870-CARPORT-studie-v1.glb.gz",
+      "compressedSHA256": "38345a8da5c5535c367af3ada58999e9d7736445e97c33b1b9e4d18ccfa095b1",
+      "mapPreflight": {
+        "model": "AUX-24682870-CARPORT",
+        "address": "Pod Vodojemem 3262 – samostatný dřevěný přístřešek, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20210353",
+      "file": "modely/BP-20210353-Pod-Vodojemem-3181-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 3181, Frýdek-Místek",
+      "so": "20210353",
+      "am": "20446462",
+      "bu": "BU.2437603",
+      "fingerprintSHA256": "f9323a3a9ce4c15827379e1ff44fdb60e3ad2adff5d1748dd37fd6823415ac59",
+      "bytes": 415480,
+      "pivotWGS84": [
+        18.371559356885225,
+        49.6944943589197
+      ],
+      "kotvaBpv": 354.87261962890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37154824217195,
+            49.694556793529706
+          ],
+          [
+            18.371522020770684,
+            49.69452214930778
+          ],
+          [
+            18.371514614947326,
+            49.69452453995022
+          ],
+          [
+            18.371498714484986,
+            49.69450354570334
+          ],
+          [
+            18.37150612030597,
+            49.6945011550619
+          ],
+          [
+            18.371476087193702,
+            49.69446160959798
+          ],
+          [
+            18.371536288772603,
+            49.6944426271199
+          ],
+          [
+            18.37157211945713,
+            49.69443132996367
+          ],
+          [
+            18.371644286262065,
+            49.69452642424779
+          ],
+          [
+            18.37154824217195,
+            49.694556793529706
+          ]
+        ]
+      ],
+      "areaM2": 92.41099999961443,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: dřevěný tmavý štít, skutečné horní dvojité a dolní vysoké pole, otevřený krytý vstup se schody a šikmým zábradlím. Čtyři jednoznačné FV panely dle ortofota, další nejisté nepřidány. Zadní fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210353-Pod-Vodojemem-3181-studie-v1.glb.gz",
+      "compressedSHA256": "ff66b49eda666df0166192acfaa9878e08a24523d7395fb5bb7d63761e62727a",
+      "mapPreflight": {
+        "model": "BP-20210353",
+        "address": "Pod Vodojemem 3181, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20202407",
+      "file": "modely/BP-20202407-Pod-Vodojemem-2357-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 2357, Frýdek-Místek",
+      "so": "20202407",
+      "am": "20438516",
+      "bu": "BU.2452102",
+      "fingerprintSHA256": "29f59f70a393902fd94316a939ec527b2c4c00c6eafc9b5c83861388bdf74c97",
+      "bytes": 451136,
+      "pivotWGS84": [
+        18.370723137916862,
+        49.694398359896375
+      ],
+      "kotvaBpv": 357.7427673339844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37078993636226,
+            49.694409236335325
+          ],
+          [
+            18.37079715497717,
+            49.69442000916153
+          ],
+          [
+            18.370685167522037,
+            49.69445103643587
+          ],
+          [
+            18.37063669305923,
+            49.694377995216904
+          ],
+          [
+            18.370748553959277,
+            49.69434687081723
+          ],
+          [
+            18.3707546018565,
+            49.694355955222825
+          ],
+          [
+            18.370771115930925,
+            49.69438077297348
+          ],
+          [
+            18.370792053261194,
+            49.694374884369466
+          ],
+          [
+            18.370796533305814,
+            49.69437359638678
+          ],
+          [
+            18.370815480169504,
+            49.69440215691549
+          ],
+          [
+            18.37078993636226,
+            49.694409236335325
+          ]
+        ]
+      ],
+      "areaM2": 84.65665000092122,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: tři horní obdélníkové otvory, trojúhelník, 3 dolní okenní/dveřní pole a 2 soklové, nízká prosklená přístavba. Barva ve stínu přibližná. Křížová střecha z DMP, přístavba lokální P90 3.294 m (smíšené výšky); zadní neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202407-Pod-Vodojemem-2357-studie-v1.glb.gz",
+      "compressedSHA256": "d5a5dcb1cac2379f148e52e181088d699b5aae73343343a7c49378574b6320a5",
+      "mapPreflight": {
+        "model": "BP-20202407",
+        "address": "Pod Vodojemem 2357, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-118968297",
+      "file": "modely/BP-118968297-Pod-Vodojemem-3907-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 3907, Frýdek-Místek",
+      "so": "118968297",
+      "am": "84932694",
+      "bu": "BU.184525",
+      "fingerprintSHA256": "7bc8e9937049fc3afdc9bc7b9e5dcd616d6abd813fac8a96a5ff7a7aec2627c4",
+      "bytes": 333916,
+      "pivotWGS84": [
+        18.371982413202517,
+        49.69428344009948
+      ],
+      "kotvaBpv": 352.2496643066406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371879737587772,
+            49.69431665843356
+          ],
+          [
+            18.3719234912478,
+            49.69430326959384
+          ],
+          [
+            18.37189636563415,
+            49.6942659591386
+          ],
+          [
+            18.37203792284616,
+            49.69422256799912
+          ],
+          [
+            18.372044649819326,
+            49.694231779828726
+          ],
+          [
+            18.3720801672599,
+            49.69428046875518
+          ],
+          [
+            18.3720871237234,
+            49.69429005409981
+          ],
+          [
+            18.371945578047292,
+            49.69433335570856
+          ],
+          [
+            18.37194475151818,
+            49.69433222757409
+          ],
+          [
+            18.371901124260773,
+            49.69434571359136
+          ],
+          [
+            18.371879737587772,
+            49.69431665843356
+          ]
+        ]
+      ],
+      "areaM2": 106.2335999996867,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: světlý moderní dům, tmavá sedlová střecha, jedno horní a dvě dolní prosklená pole štítu a tři další skutečné boční otvory. Nižší křídlo výškově přibližné, lokální DMP P90 3.608 m a celkově 2.252 m. Samostatná terasová stříška mimo WFS zvlášť jako AUX; skryté části nedoloženy.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-118968297-Pod-Vodojemem-3907-studie-v1.glb.gz",
+      "compressedSHA256": "03f3766378ea90f85272e1d010685a9187e454c01e6028fc169259809be2c4e3",
+      "mapPreflight": {
+        "model": "BP-118968297",
+        "address": "Pod Vodojemem 3907, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-24977501",
+      "file": "modely/BP-24977501-Nove-Dvory-Vrsavec-3264-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3264, Frýdek-Místek",
+      "so": "24977501",
+      "am": "25450727",
+      "bu": "BU.2428288",
+      "fingerprintSHA256": "f4aeddc4314da63a6a53cf0ed3d6c3a34ddac50d807c110f9d4e368711909891",
+      "bytes": 420300,
+      "pivotWGS84": [
+        18.37271652162441,
+        49.69410418853372
+      ],
+      "kotvaBpv": 349.943603515625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37266775550929,
+            49.69407216282989
+          ],
+          [
+            18.372778498805573,
+            49.69403465912184
+          ],
+          [
+            18.372836598998703,
+            49.69410750571706
+          ],
+          [
+            18.37264399969653,
+            49.694172188092914
+          ],
+          [
+            18.372594997968147,
+            49.6941085028767
+          ],
+          [
+            18.37267755599919,
+            49.6940812726049
+          ],
+          [
+            18.37266775550929,
+            49.69407216282989
+          ]
+        ]
+      ],
+      "areaM2": 133.89119999983814,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: bílá členěná vila, dvouúrovňová střecha, dva skutečné prostorové vikýře (2+3 pole), vstup s valbovou stříškou na sloupcích a viditelné prosklení. Přesná velikost a výška vikýřů aproximované; boční prosklená terasa mimo WFS zatím odděleně nedoložena. Zadní neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-24977501-Nove-Dvory-Vrsavec-3264-studie-v1.glb.gz",
+      "compressedSHA256": "1a1aa43b5ab21cc9096dff501d245531e51641df64961096add21ed16776163e",
+      "mapPreflight": {
+        "model": "BP-24977501",
+        "address": "Nové Dvory-Vršavec 3264, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "AUX-118968297-EAST-CANOPY",
+      "file": "modely/AUX-118968297-EAST-CANOPY-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem 3907 – samostatné zastřešení terasy, Frýdek-Místek",
+      "so": null,
+      "am": null,
+      "bu": null,
+      "parentModelId": "BP-118968297",
+      "isAccessory": true,
+      "footprintType": "roof_projection_ortho_not_WFS",
+      "footprintSource": "ČÚZK orthophoto digitized translucent canopy roof projection, DMP/DMR .5m; not registered WFS footprint. Street View Sep2025 3RjdAviBXFcdHTJ12lng3w heading254. Approximate support detail.",
+      "fingerprintSHA256": "e410e2fccb6a750dd3cccb74d97534a2d4801d2ee3b0dbb0eb2723dc8fe64a31",
+      "bytes": 15596,
+      "pivotWGS84": [
+        18.372091204687578,
+        49.69424509625447
+      ],
+      "kotvaBpv": 351.6619567871094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372090096137153,
+            49.69427686310045
+          ],
+          [
+            18.37213351506166,
+            49.694263906968565
+          ],
+          [
+            18.372094191103507,
+            49.69421347521354
+          ],
+          [
+            18.372047893200026,
+            49.69422717561919
+          ],
+          [
+            18.372090096137153,
+            49.69427686310045
+          ]
+        ]
+      ],
+      "areaM2": 22.37999999988824,
+      "roofBpv": 355.6346439554948,
+      "status": "pracovni_doplnek_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Skutečné průsvitné zastřešení terasy mimo evidovaný BP. Střešní projekce z ortofota, sklon nízké střechy podle 41 DMP vzorků, celková výšková data smíšená (P90 5.577 m). Otevřené boky a sloupky přibližně dle 09/2025. Není právní dům.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "AUX-118968297-EAST-CANOPY-studie-v1.glb.gz",
+      "compressedSHA256": "fcc67653dc276860f804af22f271b3c6bbc3b44136e170402d9aff108278fcbe",
+      "mapPreflight": {
+        "model": "AUX-118968297-EAST-CANOPY",
+        "address": "Pod Vodojemem 3907 – samostatné zastřešení terasy, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-102450536",
+      "file": "modely/BP-102450536-Nove-Dvory-Vrsavec-3861-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3861, Frýdek-Místek",
+      "so": "102450536",
+      "am": "81127219",
+      "bu": "BU.319093",
+      "fingerprintSHA256": "ea42e9195db8f754578e7fcb0ff7665458c6817468a68ddc330f194c6ec6f05d",
+      "bytes": 328096,
+      "pivotWGS84": [
+        18.369773160327366,
+        49.694658961617364
+      ],
+      "kotvaBpv": 359.5400085449219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369660164174977,
+            49.69463540723709
+          ],
+          [
+            18.369712958575676,
+            49.69461989887205
+          ],
+          [
+            18.36970693204791,
+            49.69461171788726
+          ],
+          [
+            18.369734114377888,
+            49.69460274357329
+          ],
+          [
+            18.369740711163992,
+            49.69459056367603
+          ],
+          [
+            18.369761316209583,
+            49.694584025383584
+          ],
+          [
+            18.369778491451054,
+            49.694588848331485
+          ],
+          [
+            18.369789834938818,
+            49.69460318625284
+          ],
+          [
+            18.36978393822873,
+            49.69461639713038
+          ],
+          [
+            18.36980547359819,
+            49.69464537066365
+          ],
+          [
+            18.36985456240725,
+            49.69462947831842
+          ],
+          [
+            18.369898115564556,
+            49.694687993219915
+          ],
+          [
+            18.369812275427336,
+            49.694714770775875
+          ],
+          [
+            18.369797513399725,
+            49.69469465084612
+          ],
+          [
+            18.36972084165253,
+            49.69471832249412
+          ],
+          [
+            18.369660164174977,
+            49.69463540723709
+          ]
+        ]
+      ],
+      "areaM2": 137.0205000010319,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: členitá bílá vila, skutečný prostorový balkon s kovovým vodorovným zábradlím, otevřená terasa a sloup, polygonální arkýř, doložená garáž a boční otvory. 10 otvorů a 9 průchozích kontrol. Sedlová střecha s přesahy je aproximována z ortofota a DMP; garážový sklon nejistý, DMP P90 celkem 2.873 m, hlavní očištěný svah 0.570 m. Zadní fasády neutrální, nikoliv ověřená kopie 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-102450536-Nove-Dvory-Vrsavec-3861-studie-v1.glb.gz",
+      "compressedSHA256": "a3d0c00a97fe0411766c55025760eb1d1578adc97fa2ff836a49ba16bd7b9b1c",
+      "mapPreflight": {
+        "model": "BP-102450536",
+        "address": "Nové Dvory-Vršavec 3861, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-27781305",
+      "file": "modely/BP-27781305-Nove-Dvory-Vrsavec-ce9-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec č.e. 9, Frýdek-Místek",
+      "so": "27781305",
+      "am": "28322410",
+      "bu": "BU.4316730",
+      "fingerprintSHA256": "d8b6a4978864fb11de4710bc51c340d26840969e66fde2241d84569c7e22a07b",
+      "bytes": 278008,
+      "pivotWGS84": [
+        18.372052435869012,
+        49.69347528265962
+      ],
+      "kotvaBpv": 342.1833801269531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372025189241082,
+            49.69349478993841
+          ],
+          [
+            18.372007006649678,
+            49.693416644657304
+          ],
+          [
+            18.37207792385665,
+            49.69341467212806
+          ],
+          [
+            18.372101635288956,
+            49.69352614529896
+          ],
+          [
+            18.37201796440856,
+            49.693534185139065
+          ],
+          [
+            18.372009129668793,
+            49.69349634469645
+          ],
+          [
+            18.372025189241082,
+            49.69349478993841
+          ]
+        ]
+      ],
+      "areaM2": 69.07534999976633,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: nízká rekreační stavba, tři skutečná dvojitá okna, pět světlých neprůhledných horních polí a jedno tmavé pole severního boku. Opotřebená světlá omítka, šachovnicový sokl, dřevěné výplně, červenohnědé okapy; skutečná snížená jižní okapová hrana a malá přisazená stříška aproximovány. Zadní stěny nedoložené.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "addressNumberType": "ce",
+      "ce": 9,
+      "stagedFile": "BP-27781305-Nove-Dvory-Vrsavec-ce9-studie-v1.glb.gz",
+      "compressedSHA256": "7c875c7c46ed062bf6634990628279f2a40e0898191cd403b2bebfda95a7fc21",
+      "mapPreflight": {
+        "model": "BP-27781305",
+        "address": "Nové Dvory-Vršavec č.e. 9, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20197551",
+      "file": "modely/BP-20197551-Nove-Dvory-Vrsavec-1829-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 1829, Frýdek-Místek",
+      "so": "20197551",
+      "am": "20433573",
+      "bu": "BU.2440126",
+      "fingerprintSHA256": "dccc75ab0f67d109bc99622b1eded70178bce585e3611389c369835dc8c8d14e",
+      "bytes": 122040,
+      "pivotWGS84": [
+        18.372821686995337,
+        49.69300961025262
+      ],
+      "kotvaBpv": 344.5126037597656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372837224061424,
+            49.69293697780846
+          ],
+          [
+            18.37291539907241,
+            49.69304999606975
+          ],
+          [
+            18.37280660206211,
+            49.693082192764415
+          ],
+          [
+            18.372727678306447,
+            49.692969584481425
+          ],
+          [
+            18.372837224061424,
+            49.69293697780846
+          ]
+        ]
+      ],
+      "areaM2": 119.25839999923483,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Detail 07/2023, vzdálený pohled 09/2025 potvrzuje hmotu a střechu, nikoliv všechny detaily. Dvě úzká svislá tmavá pole, malé vodorovné a dvě dvojitá okna; dva střešní světlíky a komín. Zadní fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197551-Nove-Dvory-Vrsavec-1829-studie-v1.glb.gz",
+      "compressedSHA256": "4f07cc990a88e7a0d0f542fcb4d10cc9f085c96dbe26044c6a00d61701d9631e",
+      "mapPreflight": {
+        "model": "BP-20197551",
+        "address": "Nové Dvory-Vršavec 1829, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-41221559",
+      "file": "modely/BP-41221559-Nove-Dvory-Vrsavec-stavba-bez-cp-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec – dřevěná stavba bez č.p./č.e., Frýdek-Místek",
+      "so": "41221559",
+      "am": null,
+      "bu": "BU.1001035",
+      "fingerprintSHA256": "a150a78abb63f0953548e48c0e0511d63f6637ba17a62376d513d8e4147beb06",
+      "bytes": 150764,
+      "pivotWGS84": [
+        18.37241075725713,
+        49.693307881326525
+      ],
+      "kotvaBpv": 343.12420654296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37239907576028,
+            49.693344414109056
+          ],
+          [
+            18.372368948864576,
+            49.6932821255702
+          ],
+          [
+            18.372422778940322,
+            49.693271455177715
+          ],
+          [
+            18.372452353475513,
+            49.693333713383645
+          ],
+          [
+            18.37239907576028,
+            49.693344414109056
+          ]
+        ]
+      ],
+      "areaM2": 29.322299999650568,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: dřevěná nízká stavba, červenohnědá lemovka, jedno široké vícečlenné okno se světlými závěsy a jedno skutečné vysoké štítové okno s rastrem. Neověřené stěny neutrální. Bez adresního místa; nepočítat jako ověřený rodinný dům.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-41221559-Nove-Dvory-Vrsavec-stavba-bez-cp-studie-v1.glb.gz",
+      "compressedSHA256": "6a4bf7b552c70db6cf8dc67f8b93c96d9809a6222ebc6e6abf411ae720ea6159",
+      "mapPreflight": {
+        "model": "BP-41221559",
+        "address": "Nové Dvory-Vršavec – dřevěná stavba bez č.p./č.e., Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
