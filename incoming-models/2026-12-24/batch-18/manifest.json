@@ -1,0 +1,1576 @@
+{
+  "schema": 1,
+  "source": "2026-12-24 working backup v303",
+  "batch": 18,
+  "models": [
+    {
+      "modelId": "BP-95556818",
+      "file": "modely/BP-95556818-Nove-Dvory-Vrsavec-3809-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3809, Frýdek-Místek",
+      "so": "95556818",
+      "am": "78822971",
+      "bu": "BU.372778",
+      "fingerprintSHA256": "9fb9c2f152a490a5bc71668f66f980e12daf0ed96070090dd420b2553e361323",
+      "bytes": 192748,
+      "pivotWGS84": [
+        18.372789778969317,
+        49.69246526851643
+      ],
+      "kotvaBpv": 341.1965637207031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372622726920884,
+            49.69258088538703
+          ],
+          [
+            18.37257635288024,
+            49.69251626147716
+          ],
+          [
+            18.372704659427868,
+            49.6924773759532
+          ],
+          [
+            18.372663794763977,
+            49.69242063382633
+          ],
+          [
+            18.372711139308706,
+            49.69240635910189
+          ],
+          [
+            18.372712230344742,
+            49.69240759198031
+          ],
+          [
+            18.372731773891843,
+            49.692401716821955
+          ],
+          [
+            18.372737491493922,
+            49.69240906861448
+          ],
+          [
+            18.372920016359274,
+            49.69235439053224
+          ],
+          [
+            18.372993640416563,
+            49.69245750436736
+          ],
+          [
+            18.372856109987648,
+            49.69249886158368
+          ],
+          [
+            18.372861837203132,
+            49.69250720643321
+          ],
+          [
+            18.372845345684883,
+            49.69251207611607
+          ],
+          [
+            18.372846401675734,
+            49.69251357776159
+          ],
+          [
+            18.372622726920884,
+            49.69258088538703
+          ]
+        ]
+      ],
+      "areaM2": 348.1385500028264,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: bílá nízká moderní stavba s plochou střechou, jedno částečně doložené široké prosklení a úzké vodorovné okno. 47 jednotlivě digitalizovaných FV modulů uvnitř publikované hranice (nikoli tvrzení o celkovém počtu instalace), rámy/sklon přibližné. Další panely mimo WFS a samostatná sousední stavba 95557440 nezahrnuty. Dlouhé tmavé střešní pole dle ortofota, typ neurčen. Převážně zarostlé průčelí a odvrácené strany nedoložené.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-95556818-Nove-Dvory-Vrsavec-3809-studie-v1.glb.gz",
+      "compressedSHA256": "fabb0fb79c893cbe32c668e3c10f324ae9fd157c39a63b71d9c6cfbf54c5a71f",
+      "mapPreflight": {
+        "model": "BP-95556818",
+        "address": "Nové Dvory-Vršavec 3809, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-26489708",
+      "file": "modely/BP-26489708-Nove-Dvory-Vrsavec-3465-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3465, Frýdek-Místek",
+      "so": "26489708",
+      "am": "27004155",
+      "bu": "BU.2243783",
+      "fingerprintSHA256": "b8a6f0a3d45b94097d11b2d5c7269938360eceb19ab73c4399cabb389addf633",
+      "bytes": 346752,
+      "pivotWGS84": [
+        18.37232843822881,
+        49.69260545795403
+      ],
+      "kotvaBpv": 339.0443115234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372485637730428,
+            49.69261992042201
+          ],
+          [
+            18.372354294471247,
+            49.692657556294186
+          ],
+          [
+            18.372336031576395,
+            49.69263228185296
+          ],
+          [
+            18.372237842479546,
+            49.6926609998348
+          ],
+          [
+            18.372186597973375,
+            49.69258573188742
+          ],
+          [
+            18.372230532744467,
+            49.69257307480293
+          ],
+          [
+            18.372225250764046,
+            49.69256664920037
+          ],
+          [
+            18.372277028678308,
+            49.69255144497129
+          ],
+          [
+            18.372281884669345,
+            49.692557937420965
+          ],
+          [
+            18.372320003146623,
+            49.69254721683807
+          ],
+          [
+            18.372353333350585,
+            49.69259560525927
+          ],
+          [
+            18.372365471523125,
+            49.69259212085828
+          ],
+          [
+            18.37236153339204,
+            49.69258712248217
+          ],
+          [
+            18.372445983184907,
+            49.692562432555306
+          ],
+          [
+            18.372485637730428,
+            49.69261992042201
+          ]
+        ]
+      ],
+      "areaM2": 160.86509999958798,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: bílá vila s falcovanou střechou a předsazeným štítem, dvě skutečná šikmá horní okna, jedno nižší, dvě horní pravého štítu, vstup a garážová vrata. Modelováno 10+6 FV modulů v obrazově doložených dvou skupinách relativně k ploše střechy; počet/rozměr/posun přibližný, v ortofotu projekce posunutá. Dvě střešní zóny, 7 kontrol otvorů +16 FV, 644 DMP P90 .4445m, 36 kontrol společných hran. Skryté části nedoloženy.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26489708-Nove-Dvory-Vrsavec-3465-studie-v1.glb.gz",
+      "compressedSHA256": "79d39d134076936459ada1d2cfabca9ceda110b7c521402043fe3954c472da0a",
+      "mapPreflight": {
+        "model": "BP-26489708",
+        "address": "Nové Dvory-Vršavec 3465, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20210868",
+      "file": "modely/BP-20210868-Nove-Dvory-Vrsavec-3240-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3240, Frýdek-Místek",
+      "so": "20210868",
+      "am": "20446977",
+      "bu": "BU.1825514",
+      "fingerprintSHA256": "46e67902549f1819c122fa879bd38bac26333b4436a69f6d1e64f871dd885ff8",
+      "bytes": 388348,
+      "pivotWGS84": [
+        18.372755975116096,
+        49.69200748820778
+      ],
+      "kotvaBpv": 336.9372253417969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372564501885893,
+            49.6920290869802
+          ],
+          [
+            18.372582625572523,
+            49.691995703782176
+          ],
+          [
+            18.3725657771611,
+            49.69199477906355
+          ],
+          [
+            18.37259278166133,
+            49.69195195790425
+          ],
+          [
+            18.372637659531996,
+            49.69196299291466
+          ],
+          [
+            18.37265772026711,
+            49.69195741685475
+          ],
+          [
+            18.372682303523213,
+            49.69196408969093
+          ],
+          [
+            18.372689646503936,
+            49.69197604223331
+          ],
+          [
+            18.372722731558394,
+            49.69198471559172
+          ],
+          [
+            18.372793738718382,
+            49.69196497223448
+          ],
+          [
+            18.37284379231669,
+            49.691882992668546
+          ],
+          [
+            18.372927977268905,
+            49.69190511766874
+          ],
+          [
+            18.37285785729605,
+            49.69201938133874
+          ],
+          [
+            18.37286420276404,
+            49.69202938427665
+          ],
+          [
+            18.372823100780096,
+            49.692041655650506
+          ],
+          [
+            18.37285749669782,
+            49.69209253864758
+          ],
+          [
+            18.37274835755461,
+            49.69212417502092
+          ],
+          [
+            18.372716928700413,
+            49.69206867260162
+          ],
+          [
+            18.372691458356748,
+            49.69206240224336
+          ],
+          [
+            18.372686977632004,
+            49.692070096628605
+          ],
+          [
+            18.372637670812388,
+            49.69205782602747
+          ],
+          [
+            18.37264327225259,
+            49.692047937384906
+          ],
+          [
+            18.372564501885893,
+            49.6920290869802
+          ]
+        ]
+      ],
+      "areaM2": 309.1963499984704,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: členitá krémová vila, čtyři samostatně fitované střešní zóny, skutečný široký arched fanlight portál s příčkami, světlé cihlové sloupky, předsazená gable stříška, dvě malá boční okna a jedno dvojité, dvě horní úzká pole. Tmavé plochy na střeše z ortofota, typ neurčen. 10 kontrol prosklení,1240 DMP P90 .2005m,108 kontrol společných střešních hran. Rozměry jednotlivých detailů přibližné, zakryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210868-Nove-Dvory-Vrsavec-3240-studie-v1.glb.gz",
+      "compressedSHA256": "fd761e4a2460683a85c22a864723c068061259c144bee97243afbe4783ed5eb3",
+      "mapPreflight": {
+        "model": "BP-20210868",
+        "address": "Nové Dvory-Vršavec 3240, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20197594",
+      "file": "modely/BP-20197594-Nove-Dvory-Vrsavec-1833-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 1833, Frýdek-Místek",
+      "so": "20197594",
+      "am": "20433611",
+      "bu": "BU.2422833",
+      "fingerprintSHA256": "e22baa85f1f1ecc97254a0fbe16697e14118a4aea70b42b2d510e48f6bb47584",
+      "bytes": 378400,
+      "pivotWGS84": [
+        18.372422148289946,
+        49.692776313711896
+      ],
+      "kotvaBpv": 341.1596984863281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372346997685575,
+            49.69277535806188
+          ],
+          [
+            18.372316372141597,
+            49.692732892863916
+          ],
+          [
+            18.372444911037576,
+            49.69269329849064
+          ],
+          [
+            18.3725368857739,
+            49.69281781193745
+          ],
+          [
+            18.372405471920786,
+            49.69285598540175
+          ],
+          [
+            18.37236949625436,
+            49.69280654950905
+          ],
+          [
+            18.372352255644184,
+            49.69281182916985
+          ],
+          [
+            18.37236920979205,
+            49.69283540761829
+          ],
+          [
+            18.372363416884344,
+            49.69283716497885
+          ],
+          [
+            18.37234066546664,
+            49.69280577919225
+          ],
+          [
+            18.37232343513486,
+            49.69278218557938
+          ],
+          [
+            18.372346997685575,
+            49.69277535806188
+          ]
+        ]
+      ],
+      "areaM2": 165.95925000036368,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: velká bílá stavba s červenohnědou střechou, skutečný předsazený štít se dvěma horními okny a červenou nízkou stříškou pod nimi, dvě horní pole jižního štítu a dva komíny. 3 střešní pravoúhlá pole z ortofota, přesný typ nejistý. Tvar štítu foto a DMP (celkový P90 1.1583m, smíšené výšky). Úzká nižší zóna z 4 nízkých DMP bodů. Přízemní/zakryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197594-Nove-Dvory-Vrsavec-1833-studie-v1.glb.gz",
+      "compressedSHA256": "9a06c210e624ecc358a5f8eec14eb63e6c883d2d61c60488e19057f26adff0df",
+      "mapPreflight": {
+        "model": "BP-20197594",
+        "address": "Nové Dvory-Vršavec 1833, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20210680",
+      "file": "modely/BP-20210680-Nove-Dvory-Vrsavec-3220-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3220, Frýdek-Místek",
+      "so": "20210680",
+      "am": "20446799",
+      "bu": "BU.2030466",
+      "fingerprintSHA256": "5ff17474c01a0c5398d0ff104d97ccb730a5947cbbd2a940f25b7633e88db1b3",
+      "bytes": 366500,
+      "pivotWGS84": [
+        18.372273988034433,
+        49.69216402890575
+      ],
+      "kotvaBpv": 337.0169372558594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372324930730038,
+            49.692139373625466
+          ],
+          [
+            18.372334499051792,
+            49.69213746256725
+          ],
+          [
+            18.372351210823226,
+            49.69216716342653
+          ],
+          [
+            18.37237166207995,
+            49.69220338568014
+          ],
+          [
+            18.37232904492571,
+            49.692213408195315
+          ],
+          [
+            18.37224279710987,
+            49.692233758476526
+          ],
+          [
+            18.372197073903283,
+            49.692154552698334
+          ],
+          [
+            18.37219346088237,
+            49.69214812846495
+          ],
+          [
+            18.372180980515534,
+            49.69212650990696
+          ],
+          [
+            18.372214108981673,
+            49.69211885402169
+          ],
+          [
+            18.372228689142325,
+            49.69209664544505
+          ],
+          [
+            18.37223128436749,
+            49.69209381027507
+          ],
+          [
+            18.37227100366211,
+            49.69210600597353
+          ],
+          [
+            18.372302128565437,
+            49.692098781479714
+          ],
+          [
+            18.372324930730038,
+            49.692139373625466
+          ]
+        ]
+      ],
+      "areaM2": 127.52529999858234,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: krémový dům s hnědou polovalbovou střechou, skutečné obloukové horní okno ve štítovém vikýři, dvě nižší okna, dvě úzká horní pole, doložené nižší ustoupené tmavé pole neurčené funkce, kamenný obklad rohu, skutečné zadní horní dvojité pole nad polygonální nižší střechou. 9 kontrol otvorů, 509 DMP P90 .2624m, nižší střecha z 9 nízkých vzorků, 18 kontrol společné hrany. Skryté části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210680-Nove-Dvory-Vrsavec-3220-studie-v1.glb.gz",
+      "compressedSHA256": "39e6314e1fe160664fc0bde69c74e126af74dcc8978fa4537fddb26d6c4772e8",
+      "mapPreflight": {
+        "model": "BP-20210680",
+        "address": "Nové Dvory-Vršavec 3220, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-101020392",
+      "file": "modely/BP-101020392-Nove-Dvory-Vrsavec-3852-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3852, Frýdek-Místek",
+      "so": "101020392",
+      "am": "80615163",
+      "bu": "BU.333333",
+      "fingerprintSHA256": "b84c36791a713879882236018b453c293bd62f664d8ab3c9d2f03cf3da62e925",
+      "bytes": 134472,
+      "pivotWGS84": [
+        18.37098984449376,
+        49.693297904663645
+      ],
+      "kotvaBpv": 346.16925048828125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3708054803425,
+            49.69331450667914
+          ],
+          [
+            18.37084388826234,
+            49.69326852214873
+          ],
+          [
+            18.37086297110197,
+            49.693274712915915
+          ],
+          [
+            18.370887585185844,
+            49.69324276898405
+          ],
+          [
+            18.37095645319864,
+            49.6932234505554
+          ],
+          [
+            18.37118513627736,
+            49.69329799294135
+          ],
+          [
+            18.37116020367589,
+            49.69332811482377
+          ],
+          [
+            18.371037471072984,
+            49.693363695594606
+          ],
+          [
+            18.37094653016137,
+            49.693334701840534
+          ],
+          [
+            18.37093032899994,
+            49.6933554678492
+          ],
+          [
+            18.3708054803425,
+            49.69331450667914
+          ]
+        ]
+      ],
+      "areaM2": 248.80295000015758,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Stav 09/2025: dřevěná garáž s širokými sekčními vraty, úzkým a dvojitým bočním oknem, nižší bílá část s úzkými otvory, tři skutečné střešní světlíky (poloha aproximovaná), dvě střešní roviny, exponované krokve. 10 kontrol otvorů/světlíků; 995 DMP paprsků P90 0.204m. Nedokončené cihlové pole, skryté fasády neutrální, aktuální dokončení nejisté.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-101020392-Nove-Dvory-Vrsavec-3852-studie-v1.glb.gz",
+      "compressedSHA256": "7e2b57628584f1cb6a175de830a24e2106f59c429c04d3d840f2eb261bc2a802",
+      "mapPreflight": {
+        "model": "BP-101020392",
+        "address": "Nové Dvory-Vršavec 3852, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-120384914",
+      "file": "modely/BP-120384914-Nove-Dvory-Vrsavec-3919-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3919, Frýdek-Místek",
+      "so": "120384914",
+      "am": "85339474",
+      "bu": "BU.168769",
+      "fingerprintSHA256": "1aa44543410258d28f8ebd4aaed2039ade112a1b16b239c5f0fb6a459437da35",
+      "bytes": 41288,
+      "pivotWGS84": [
+        18.370440302191582,
+        49.693130019261865
+      ],
+      "kotvaBpv": 345.4134521484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37045286287991,
+            49.69309285035214
+          ],
+          [
+            18.370548961828927,
+            49.69312068401987
+          ],
+          [
+            18.370502337005956,
+            49.69318913599974
+          ],
+          [
+            18.370331283758055,
+            49.69313878003603
+          ],
+          [
+            18.37037806809806,
+            49.69307123917899
+          ],
+          [
+            18.37045286287991,
+            49.69309285035214
+          ]
+        ]
+      ],
+      "areaM2": 112.01610000053188,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Stav 09/2025: nedokončené šedé průčelí s nezakrytou izolační deskou, dřevěné krokve, dveře s prosklením, dvojité okno a kruhová větrací štěrbina. Dvě kontrolované otvorové sestavy, 448 DMP paprsků P90 0.0595m (max smíšený 3.6475m). Boky a zadní část neutrální, aktuální dokončení nejisté.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-120384914-Nove-Dvory-Vrsavec-3919-studie-v1.glb.gz",
+      "compressedSHA256": "039a2182505eb3aa26bf2f7cf8a1b43345ceb17506f5bde64fc59f70739e4647",
+      "mapPreflight": {
+        "model": "BP-120384914",
+        "address": "Nové Dvory-Vršavec 3919, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20209240",
+      "file": "modely/BP-20209240-Nove-Dvory-Vrsavec-3045-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3045, Frýdek-Místek",
+      "so": "20209240",
+      "am": "20445351",
+      "bu": "BU.2107851",
+      "fingerprintSHA256": "31e107ef206076f3b5348ba3112363125b0395ddc9dda201517b72374de63b26",
+      "bytes": 809104,
+      "pivotWGS84": [
+        18.369924499954895,
+        49.69330332803654
+      ],
+      "kotvaBpv": 352.79718017578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369822717998286,
+            49.693304312576494
+          ],
+          [
+            18.36986878620691,
+            49.69329023952327
+          ],
+          [
+            18.369848044958285,
+            49.693261580248944
+          ],
+          [
+            18.36990902757855,
+            49.69324300245352
+          ],
+          [
+            18.369932948299763,
+            49.693276077142485
+          ],
+          [
+            18.369998572352806,
+            49.693256039754836
+          ],
+          [
+            18.370040193149276,
+            49.6933133658285
+          ],
+          [
+            18.36994240181224,
+            49.69334327687476
+          ],
+          [
+            18.369937695845,
+            49.693336702323336
+          ],
+          [
+            18.36991393613918,
+            49.6933439697192
+          ],
+          [
+            18.369918653793096,
+            49.69335045468243
+          ],
+          [
+            18.36986751807682,
+            49.69336605413885
+          ],
+          [
+            18.369822717998286,
+            49.693304312576494
+          ]
+        ]
+      ],
+      "areaM2": 117.287800000282,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: dva odlišné skutečné krabicové vikýře, tři okenní pole, úzké štítové okno, bílá šupinová fasáda, nižší oddělená střecha potvrzená druhým úhlem, světlý komín s tmavou krytkou. 469 DMP paprsků, středová hlavní rovina P90 .2535m, plná obálka P90 3.4116m kvůli výraznému nesouladu východního pásu a dalších míst. 18 kontrol společné hrany. Rozměry vikýřů a komína aproximované, přízemí a skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209240-Nove-Dvory-Vrsavec-3045-studie-v1.glb.gz",
+      "compressedSHA256": "911a719d6b9b1e4ca69dcf493bdeecddcd8e7ca90439611597f8444d0314b577",
+      "mapPreflight": {
+        "model": "BP-20209240",
+        "address": "Nové Dvory-Vršavec 3045, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20197624",
+      "file": "modely/BP-20197624-Nove-Dvory-Vrsavec-1836-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 1836, Frýdek-Místek",
+      "so": "20197624",
+      "am": "20433646",
+      "bu": "BU.2434991",
+      "fingerprintSHA256": "65852f429ae7387af6c1127b783317caf5c3fdd1586cd87fc9c636c04d4badcc",
+      "bytes": 1188984,
+      "pivotWGS84": [
+        18.36975459570314,
+        49.69292189036642
+      ],
+      "kotvaBpv": 349.4044494628906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36964974681305,
+            49.69291900305583
+          ],
+          [
+            18.369717194536474,
+            49.69287325991267
+          ],
+          [
+            18.36974846321568,
+            49.69285214837099
+          ],
+          [
+            18.36981577247124,
+            49.692892748635856
+          ],
+          [
+            18.36984516778589,
+            49.69291051399505
+          ],
+          [
+            18.369829397942755,
+            49.692922641381465
+          ],
+          [
+            18.369809441696134,
+            49.69292741065411
+          ],
+          [
+            18.36984135580234,
+            49.69294612639169
+          ],
+          [
+            18.369771916190963,
+            49.69299221138937
+          ],
+          [
+            18.36964974681305,
+            49.69291900305583
+          ]
+        ]
+      ],
+      "areaM2": 115.69955000071786,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Doloženo 09/2025 a 07/2023: starý dřevěný štít, bílá místy opadaná omítka, zelené dveře, širší levé okno, pravá část s vodorovnými trámy a bílými okny; jedna poloha okna doplněna jen z historického 04/2012. 6 otvorových kontrol, 18 kontrol společné hrany, 460 DMP paprsků P90 2.4373m (vegetace/terén; max14.19m); foto-korigovaný sklon a nižší střecha aproximované. Skryté části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197624-Nove-Dvory-Vrsavec-1836-studie-v1.glb.gz",
+      "compressedSHA256": "ff541bfe4f7fb0b67741aa991f314e6a08abfcaabd3fb6208ae065811c3aca0b",
+      "mapPreflight": {
+        "model": "BP-20197624",
+        "address": "Nové Dvory-Vršavec 1836, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-120384981",
+      "file": "modely/BP-120384981-Nove-Dvory-Vrsavec-bez-cp-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec, stavba bez č.p. SO120384981, Frýdek-Místek",
+      "so": "120384981",
+      "am": null,
+      "bu": "BU.4264318",
+      "fingerprintSHA256": "cbee2d537bd51bd10f7e0e0e83b537fdfed07a34160e945db088bc91e88bdb75",
+      "bytes": 356556,
+      "pivotWGS84": [
+        18.370150045939383,
+        49.693062148555114
+      ],
+      "kotvaBpv": 347.46173095703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.370105906014633,
+            49.693081561221724
+          ],
+          [
+            18.370143386173236,
+            49.69302776608941
+          ],
+          [
+            18.37019413804819,
+            49.6930428239824
+          ],
+          [
+            18.370156819415495,
+            49.693096447534685
+          ],
+          [
+            18.370105906014633,
+            49.693081561221724
+          ]
+        ]
+      ],
+      "areaM2": 26.40285000030417,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Samostatná evidovaná neadresovaná stavba (nikoli obytný dům), stav 09/2025: odkryté tvárnice, hnědé dveře, tmavá hydroizolační krytina a 3 bílé nedokončené atiky, tmavá fólie na boku. 1 vstupní kontrola, 105 DMP paprsků P90 .23145m. Aktuální dokončení nedoloženo, bez cizích objektů.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-120384981-Nove-Dvory-Vrsavec-bez-cp-studie-v1.glb.gz",
+      "compressedSHA256": "9f1c4adc7494af49c10cc1fe39bb001f476b0932b0250e73d0f8cb7b8187b98e",
+      "mapPreflight": {
+        "model": "BP-120384981",
+        "address": "Nové Dvory-Vršavec, stavba bez č.p. SO120384981, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20210957",
+      "file": "modely/BP-20210957-Akatova-3250-studie-v1.glb",
+      "version": 1,
+      "address": "Akátová 3250, Frýdek-Místek",
+      "so": "20210957",
+      "am": "20447060",
+      "bu": "BU.2087720",
+      "fingerprintSHA256": "f29926923f169c886c782ee6df19a11ed8d446761bb8f30bcf757cbbe3d06720",
+      "bytes": 471176,
+      "pivotWGS84": [
+        18.37017762768737,
+        49.69378948706748
+      ],
+      "kotvaBpv": 356.15667724609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.370072530349844,
+            49.69380644874822
+          ],
+          [
+            18.370123399772716,
+            49.69379182710246
+          ],
+          [
+            18.370095224189928,
+            49.693750849244005
+          ],
+          [
+            18.370198795482747,
+            49.69372035306206
+          ],
+          [
+            18.37021720532706,
+            49.69374662847269
+          ],
+          [
+            18.37024512221591,
+            49.69373841624619
+          ],
+          [
+            18.370292042477868,
+            49.69380523668544
+          ],
+          [
+            18.37011004052157,
+            49.69385903751689
+          ],
+          [
+            18.370072530349844,
+            49.69380644874822
+          ]
+        ]
+      ],
+      "areaM2": 137.49834999954328,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 čitelné číslo 3250, Akátová. Zelená vila, členitá křížová střecha, skutečné šestiboké štítové okno a dolní průčelní okna, dveře pod okapem, 3 úzké dolní otvory pod prostorovým balkonem s dřevěným zábradlím a hlubokým přesahem střechy. 10 otvorových a 2 světlíkové kontroly; 552 DMP P90 .1369m,18 kontrol společné hrany. Rozměry detailů aproximované; skrytá zadní a boční část neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210957-Akatova-3250-studie-v1.glb.gz",
+      "compressedSHA256": "f5a3b43f5496fac0a4d5c85cdee80db4f8d6d6dbc1f7e856e1c822bc19368db9",
+      "mapPreflight": {
+        "model": "BP-20210957",
+        "address": "Akátová 3250, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20197586",
+      "file": "modely/BP-20197586-Nove-Dvory-Vrsavec-1832-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 1832, Frýdek-Místek",
+      "so": "20197586",
+      "am": "20433603",
+      "bu": "BU.2427563",
+      "fingerprintSHA256": "e99e9ab5ac9dd8f1aea40fc87179dc6fef121c8b483260ec1e7e2125e3ff25de",
+      "bytes": 394108,
+      "pivotWGS84": [
+        18.370007911756808,
+        49.69353820835461
+      ],
+      "kotvaBpv": 354.5415954589844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369954079916763,
+            49.69361623508443
+          ],
+          [
+            18.369905545887423,
+            49.69353940045798
+          ],
+          [
+            18.369886913328596,
+            49.693509503515514
+          ],
+          [
+            18.369861272926016,
+            49.69346722107662
+          ],
+          [
+            18.36998796061571,
+            49.693434385097056
+          ],
+          [
+            18.37001712908289,
+            49.69347947790887
+          ],
+          [
+            18.370049582119606,
+            49.69347061248187
+          ],
+          [
+            18.370066243173724,
+            49.693496430988446
+          ],
+          [
+            18.37005240059237,
+            49.693500182516125
+          ],
+          [
+            18.37007702463597,
+            49.69353852916948
+          ],
+          [
+            18.370123308597044,
+            49.69352600178079
+          ],
+          [
+            18.370139534173546,
+            49.69355089405444
+          ],
+          [
+            18.37014198717009,
+            49.69355021665463
+          ],
+          [
+            18.37017221178,
+            49.69359681109457
+          ],
+          [
+            18.370042020069207,
+            49.69363198136803
+          ],
+          [
+            18.370020861217917,
+            49.6935990583598
+          ],
+          [
+            18.369954079916763,
+            49.69361623508443
+          ]
+        ]
+      ],
+      "areaM2": 257.35935000306927,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 bílé průčelí, skutečné dvojité štítové okno a částečný spodní otvor, red tile roof. 07/2023 tři malá okna pod okapem, skutečný tmavý sedlový vikýř a bílé okno, dva komíny, dva světlíky. Zadní zvýšené obdélníkové střešní pole z DMP a ortofota, typ a případné otvory neověřené. Třízónový střechový fit, 1027 DMP P90 .3314m, 54 kontrol společných hran,8 otvorových a světlíkových kontrol. Skryté strany neutrální; rozměry detailů aproximované.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197586-Nove-Dvory-Vrsavec-1832-studie-v1.glb.gz",
+      "compressedSHA256": "4323b72804f96ee8c2c14b52c6287ba36e7258e864760daeccdab304c4064305",
+      "mapPreflight": {
+        "model": "BP-20197586",
+        "address": "Nové Dvory-Vršavec 1832, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-25640518",
+      "file": "modely/BP-25640518-Akatova-3474-studie-v1.glb",
+      "version": 1,
+      "address": "Akátová 3474, Frýdek-Místek",
+      "so": "25640518",
+      "am": "26139782",
+      "bu": "BU.2313465",
+      "fingerprintSHA256": "c60bb4d8a0c35f392dba8aac362ce1caede22f4aa6f5bc5c9b49ce03047b48c4",
+      "bytes": 501568,
+      "pivotWGS84": [
+        18.369485719472195,
+        49.69368434237483
+      ],
+      "kotvaBpv": 357.3525085449219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369411575972006,
+            49.69376465374098
+          ],
+          [
+            18.369334013554248,
+            49.69364805717806
+          ],
+          [
+            18.36944743003936,
+            49.69361566601164
+          ],
+          [
+            18.369475651766784,
+            49.69365628567319
+          ],
+          [
+            18.369601965295637,
+            49.69362099328932
+          ],
+          [
+            18.36965244844923,
+            49.693695679308995
+          ],
+          [
+            18.369411575972006,
+            49.69376465374098
+          ]
+        ]
+      ],
+      "areaM2": 217.85690000094473,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 a 07/2023: světle béžový dům s dvojitou valbovou střechou, skutečná bílá sekční vrata, dvě okna a vstup pod malou připojenou valbovou stříškou. 4 skutečné střešní světlíky, 6 polí z ortofota s neověřeným typem, 873 DMP paprsků P90 .134225m, 14 kontrol otvorů/polí. Zadní a zakryté plochy neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-25640518-Akatova-3474-studie-v1.glb.gz",
+      "compressedSHA256": "989ecbfd9f3263b5bbcc3d9065e2f15b489def86d4de417cb6fa5ceeefe31efc",
+      "mapPreflight": {
+        "model": "BP-25640518",
+        "address": "Akátová 3474, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "AUX-25640518-CARPORT",
+      "file": "modely/AUX-25640518-CARPORT-Akatova-3474-studie-v1.glb",
+      "version": 1,
+      "address": "Akátová 3474 – samostatný přístřešek, Frýdek-Místek",
+      "so": null,
+      "am": null,
+      "bu": null,
+      "fingerprintSHA256": "ff52148b4c08c937355d9aec2115e5b2d398061c81c914eb7e7ad3a279b7209e",
+      "bytes": 284956,
+      "pivotWGS84": [
+        18.369413487584758,
+        49.693808863261324
+      ],
+      "kotvaBpv": 357.87249755859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36939549112932,
+            49.69384741466238
+          ],
+          [
+            18.36947172697514,
+            49.69382814067091
+          ],
+          [
+            18.3694294903607,
+            49.693768073650396
+          ],
+          [
+            18.369355315300457,
+            49.69379287462883
+          ],
+          [
+            18.36939549112932,
+            49.69384741466238
+          ]
+        ]
+      ],
+      "areaM2": 41.87000000011176,
+      "status": "pracovni_doplnek_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Skutečný samostatný dřevěný přístřešek u 3474, 09/2025 red hip tile roof; 41.87 m² digitizovaná projekce, nikoli WFS právní půdorys. 167 DMP paprsků P90 .16631m, 4 kontroly podpor, otevřený střed, konstrukce a mříž přibližné, 0.86994m od nejbližšího WFS objektu; žádný překryv.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "parentModelId": "BP-25640518",
+      "isAccessory": true,
+      "footprintType": "roof_projection_ortho_not_WFS",
+      "footprintSource": "ČÚZK orthophoto digitized roof projection, DMP/DMR .5m; not registered WFS footprint. Street View September 2025.",
+      "stagedFile": "AUX-25640518-CARPORT-Akatova-3474-studie-v1.glb.gz",
+      "compressedSHA256": "2d04fff8c665462ae2bb1f616a9b112e167153e5a0b76a89c24beda992aa97a4",
+      "mapPreflight": {
+        "model": "AUX-25640518-CARPORT",
+        "address": "Akátová 3474 – samostatný přístřešek, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-30075874",
+      "file": "modely/BP-30075874-Akatova-3637-studie-v1.glb",
+      "version": 1,
+      "address": "Akátová 3637, Frýdek-Místek",
+      "so": "30075874",
+      "am": "30724635",
+      "bu": "BU.2090186",
+      "fingerprintSHA256": "018f271486fceef86819dd83cc142611d8b5094d18cd97659f5c44dc59843998",
+      "bytes": 454128,
+      "pivotWGS84": [
+        18.369105135954616,
+        49.693812208732396
+      ],
+      "kotvaBpv": 359.0483703613281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369043259561014,
+            49.69388076810218
+          ],
+          [
+            18.36898264413443,
+            49.6937909981893
+          ],
+          [
+            18.369127685931012,
+            49.69374969668963
+          ],
+          [
+            18.369151819773204,
+            49.69378539994976
+          ],
+          [
+            18.369207733596784,
+            49.69376943152624
+          ],
+          [
+            18.36924473279698,
+            49.69382379718928
+          ],
+          [
+            18.36918264653673,
+            49.69384123131524
+          ],
+          [
+            18.369174740008525,
+            49.69382933781521
+          ],
+          [
+            18.369126702535628,
+            49.6938435731894
+          ],
+          [
+            18.36913437960442,
+            49.693855093168956
+          ],
+          [
+            18.369043259561014,
+            49.69388076810218
+          ]
+        ]
+      ],
+      "areaM2": 148.51499999733642,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: samostatná krémová vila, dvě skutečné valbové střešní úrovně, červenohnědá sekční vrata, vstup se třemi skly, dvě dolní a dvě horní okna a zapuštěný otevřený balkon se dvěma pilíři, šesti příčkami a doloženými dveřmi/roletou. 9 otvorů, 594 DMP paprsků P90 0.20737 m, max 2.89 m smíšených okrajů, bez miss. Přesahy, balkon a okenní proporce přibližné; skryté zadní a boční plochy neutrální, přístřešek nezahrnut.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075874-Akatova-3637-studie-v1.glb.gz",
+      "compressedSHA256": "f29da46ebb396fbd498c1e7e5fde2ab00319fc41a5b5c224ed20bd4c75fd2d3d",
+      "mapPreflight": {
+        "model": "BP-30075874",
+        "address": "Akátová 3637, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20193751",
+      "file": "modely/BP-20193751-Akatova-3507-studie-v1.glb",
+      "version": 1,
+      "address": "Akátová 3507, Frýdek-Místek",
+      "so": "20193751",
+      "am": "20429754",
+      "bu": "BU.496748",
+      "fingerprintSHA256": "daa49ed8581531a4ae0b737cebceb7544f50c7e8fd6c641330e756f2bf8b2e62",
+      "bytes": 859536,
+      "pivotWGS84": [
+        18.368697167281024,
+        49.69386790402655
+      ],
+      "kotvaBpv": 359.1188659667969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.368549611660697,
+            49.69385835150571
+          ],
+          [
+            18.368658560788887,
+            49.69382715941143
+          ],
+          [
+            18.36866717745075,
+            49.69381229332179
+          ],
+          [
+            18.368703109181,
+            49.69380235604347
+          ],
+          [
+            18.36872602605225,
+            49.69380794562984
+          ],
+          [
+            18.368794516462728,
+            49.69378833695289
+          ],
+          [
+            18.36881194933914,
+            49.693813566433136
+          ],
+          [
+            18.36883082826009,
+            49.693818122175124
+          ],
+          [
+            18.368838641173912,
+            49.693830732410916
+          ],
+          [
+            18.368831756361306,
+            49.693842986682306
+          ],
+          [
+            18.36884884291613,
+            49.6938687385225
+          ],
+          [
+            18.368694667237683,
+            49.69391287666493
+          ],
+          [
+            18.36870879431339,
+            49.69393359352807
+          ],
+          [
+            18.368618640648187,
+            49.69395932122049
+          ],
+          [
+            18.368549611660697,
+            49.69385835150571
+          ]
+        ]
+      ],
+      "areaM2": 214.15214999997988,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečné číslo 3507, bílá fasáda a dělená okna, široká bílá vrata se čtyřmi prosklenými skupinami, částečně doložený vstup, skutečný dvouokenní vikýř a otevřená balkonová kapsa se zkosenými rohy, dvojicí dveří a zábradlím; 10 otvorů a 3 svislé kontroly otevřeného balkonu. 854 DMP paprsků, P90 cca .765 m a max ~4.47 m, bez miss; rovné okapy podle fotografie, složité střešní přechody, komíny, rozměry otvorů a balkon přibližné. Zadní a boční neviděné fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193751-Akatova-3507-studie-v1.glb.gz",
+      "compressedSHA256": "d76b58fdbc28dd1ccbadac3706278e098685d0970ededdcde940f12c48620ad0",
+      "mapPreflight": {
+        "model": "BP-20193751",
+        "address": "Akátová 3507, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-27642992",
+      "file": "modely/BP-27642992-Akatova-3607-studie-v1.glb",
+      "version": 1,
+      "address": "Akátová 3607, Frýdek-Místek",
+      "so": "27642992",
+      "am": "28182049",
+      "bu": "BU.2222383",
+      "fingerprintSHA256": "e1d9dcaa8f57363d50d6155c0db5eecf417a4d43bdd4fd01f8c9fcfd0ca61c42",
+      "bytes": 512932,
+      "pivotWGS84": [
+        18.368731502797537,
+        49.694252507025546
+      ],
+      "kotvaBpv": 360.3937072753906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.368763390860007,
+            49.694221902312165
+          ],
+          [
+            18.368760831846316,
+            49.69421806231151
+          ],
+          [
+            18.368815524515135,
+            49.69420292929357
+          ],
+          [
+            18.368859360344775,
+            49.694268859151634
+          ],
+          [
+            18.36868042343114,
+            49.69431939747332
+          ],
+          [
+            18.368613601333838,
+            49.69421963181264
+          ],
+          [
+            18.368715133616682,
+            49.69419091971663
+          ],
+          [
+            18.36874028820696,
+            49.694228393504254
+          ],
+          [
+            18.368763390860007,
+            49.694221902312165
+          ]
+        ]
+      ],
+      "areaM2": 144.70259999964037,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: samostatný lososový přízemní dům se dvěma skutečnými nízkými valbami, hnědými vraty, vstupem, dvěma předními a dvěma bočními doloženými okny. Tři foto doložené zóny FVE, rozložení a počet modulů pouze přibližný (starší ortofoto bez FVE). 577 DMP paprsků P90 cca .094 m, max .926 m, bez miss; 6 kontrol otvorů. Komín/parabola přibližně. Zakryté zadní části neutrální, levý částečně doložený přístřešek není sloučen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27642992-Akatova-3607-studie-v1.glb.gz",
+      "compressedSHA256": "e67e0fe9ca74b98e382b8b4380fefafd809b7d5f071f2ef8b706a753ad827037",
+      "mapPreflight": {
+        "model": "BP-27642992",
+        "address": "Akátová 3607, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-30075556",
+      "file": "modely/BP-30075556-Akatova-3475-studie-v1.glb",
+      "version": 1,
+      "address": "Akátová 3475, Frýdek-Místek",
+      "so": "30075556",
+      "am": "30724317",
+      "bu": "BU.1806465",
+      "fingerprintSHA256": "717a6dd0d369275895ad3223ed80b5a196e23a4c9497b32d8d7fbfcd93f4f8cd",
+      "bytes": 355304,
+      "pivotWGS84": [
+        18.36907032863812,
+        49.69415502968406
+      ],
+      "kotvaBpv": 360.0111083984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369020376581496,
+            49.694223472217864
+          ],
+          [
+            18.368983454792918,
+            49.69417064467438
+          ],
+          [
+            18.368965645507906,
+            49.69416641839624
+          ],
+          [
+            18.36894742104304,
+            49.69413979202003
+          ],
+          [
+            18.36906095363905,
+            49.69410758799294
+          ],
+          [
+            18.36905788894324,
+            49.69410335930729
+          ],
+          [
+            18.36912278666429,
+            49.694084635914045
+          ],
+          [
+            18.369185275578506,
+            49.69417604251076
+          ],
+          [
+            18.369020376581496,
+            49.694223472217864
+          ]
+        ]
+      ],
+      "areaM2": 144.78635000088252,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: samostatný žlutý dům, skutečná červená polovalbová střecha, široký přední vikýř s opravdovým dvoupolovým oknem se zkosenými horními rohy, hnědé dveře, dvě okna a červenohnědá široká vrata, přední stříška a pilíř; 3 skutečná střešní okna. 8 kontrol otvorů/polí, 580 DMP paprsků P90 0.32821 m, max 5.32189 m smíšených okrajů, bez miss. Proporce a přesahy vikýře, oken a stříšky přibližné. Zadní a boční neviděné plochy neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075556-Akatova-3475-studie-v1.glb.gz",
+      "compressedSHA256": "a7d8adda52eca681460dc7337fea0108ae60e213af6d85019d68b0afe8374125",
+      "mapPreflight": {
+        "model": "BP-30075556",
+        "address": "Akátová 3475, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20186665",
+      "file": "modely/BP-20186665-Na-Podlesi-144-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podlesí 144, Frýdek-Místek",
+      "so": "20186665",
+      "am": "20422351",
+      "bu": "BU.2455863",
+      "fingerprintSHA256": "ca896d9295e6bea90274bfcc931cfc087323aba99d14dbea40154c746338f523",
+      "bytes": 604660,
+      "pivotWGS84": [
+        18.36534488643166,
+        49.694363846570596
+      ],
+      "kotvaBpv": 351.5397033691406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365466315944403,
+            49.694372487838685
+          ],
+          [
+            18.365282591176374,
+            49.69443196173645
+          ],
+          [
+            18.365223473870916,
+            49.694355265183674
+          ],
+          [
+            18.365407072015923,
+            49.69429569420044
+          ],
+          [
+            18.365466315944403,
+            49.694372487838685
+          ]
+        ]
+      ],
+      "areaM2": 141.3756500002928,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečné číslo 144, asymetrická sedlová střecha a dvě dřevem obložená pole, široké dělené horní okno, levé okno se žaluziemi, částečně doložený vstup a dvě venkovní schodiště, dvě boční doložená pole (spodní částečně). Dva panely FVE z ortofota, 27 přibližných modulů a 27 kontrol reimportem, nikoli odečtený přesný počet. 567 DMP paprsků P90 .23674m, max6.90751 smíšený okraj/stromy, bez miss; 5 kontrol otvorů. Skryté zadní části neutrální, schody a proporce přibližné.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186665-Na-Podlesi-144-studie-v1.glb.gz",
+      "compressedSHA256": "20f2a72b8e50c8d8f4ded1427d7a077d0ab462a3ac64e1b53ad13fe760bbb87a",
+      "mapPreflight": {
+        "model": "BP-20186665",
+        "address": "Na Podlesí 144, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-30075718",
+      "file": "modely/BP-30075718-Na-Podlesi-3561-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podlesí 3561, Frýdek-Místek",
+      "so": "30075718",
+      "am": "30724473",
+      "bu": "BU.2075503",
+      "fingerprintSHA256": "1797b6906117d62e0af2e3a7be75bc660bd07ceb2cfe810a6b67ca6d2f972e3d",
+      "bytes": 661948,
+      "pivotWGS84": [
+        18.36401982571686,
+        49.694743453465186
+      ],
+      "kotvaBpv": 347.3412780761719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364083145942434,
+            49.69468971318937
+          ],
+          [
+            18.364122951935,
+            49.69475343859324
+          ],
+          [
+            18.364000528869905,
+            49.69478551044889
+          ],
+          [
+            18.363998567136647,
+            49.69478242500135
+          ],
+          [
+            18.363950887644467,
+            49.69479496366105
+          ],
+          [
+            18.363915281508152,
+            49.694737424277214
+          ],
+          [
+            18.36396279944523,
+            49.694725057219124
+          ],
+          [
+            18.363960837716757,
+            49.69472197177083
+          ],
+          [
+            18.364083145942434,
+            49.69468971318937
+          ]
+        ]
+      ],
+      "areaM2": 98.2531000005547,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: žlutá fasáda, skutečná číslice 3561, dvě části sedlové střechy, skutečný široký vikýř se dvěma dvojokny, dvoubarevná vrata, dolní okno, úzké štítové okno a doložená tmavá dřevěná veranda. 8 přibližných modulů FVE, 8 reimport kontrol, 5 kontrol otvorů. 393 DMP paprsků P90 1,311 m, max 7,264 m; vnitřní 262 P90 .883 m. Rozpor u okraje a DMP výšek je podstatný, střecha a rozměry verandy/vikýře jen pracovní odhad, skrytá část neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075718-Na-Podlesi-3561-studie-v1.glb.gz",
+      "compressedSHA256": "8bbd5ff10a92df5393c68243871f46031c5888e475b4cd0e6b2003b816915e26",
+      "mapPreflight": {
+        "model": "BP-30075718",
+        "address": "Na Podlesí 3561, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
