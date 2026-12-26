@@ -1,0 +1,1684 @@
+{
+  "schema": 1,
+  "source": "2026-12-24 working backup v303",
+  "batch": 7,
+  "models": [
+    {
+      "modelId": "BP-20187181",
+      "file": "modely/BP-20187181-Josefa-Kajetana-Tyla-205-studie-v2.glb",
+      "version": 2,
+      "address": "Josefa Kajetána Tyla 205, Frýdek-Místek",
+      "so": "20187181",
+      "am": "20422873",
+      "bu": "BU.2443786",
+      "fingerprintSHA256": "e37ce98ad814cf7db95c6f27f30bb737d32e3680698ebbc1f5c4f1f67204bac9",
+      "bytes": 287060,
+      "pivotWGS84": [
+        18.349329322488213,
+        49.68985675242127
+      ],
+      "kotvaBpv": 324.3719482421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349435811733347,
+            49.689881556097156
+          ],
+          [
+            18.34930609031818,
+            49.689924760339636
+          ],
+          [
+            18.349304173984073,
+            49.68992239894293
+          ],
+          [
+            18.349283126880664,
+            49.6898972374699
+          ],
+          [
+            18.349261713333558,
+            49.689904630012066
+          ],
+          [
+            18.34923606242706,
+            49.68987001112346
+          ],
+          [
+            18.349257993154605,
+            49.68986291777656
+          ],
+          [
+            18.349230855816817,
+            49.68982902910021
+          ],
+          [
+            18.34935743348891,
+            49.689786463870455
+          ],
+          [
+            18.34936121149539,
+            49.6897852282568
+          ],
+          [
+            18.349435811733347,
+            49.689881556097156
+          ]
+        ]
+      ],
+      "areaM2": 134.0479000005871,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Aktualizace v2 po nových zářijových panoramatech 2025: deset otvorových kontrol, správné nesymetrické uliční otvory a oranžová část, odstraněné předpokládané dveře, čtyři střešní světlíky; zadní líce neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187181-Josefa-Kajetana-Tyla-205-studie-v2.glb.gz",
+      "compressedSHA256": "d288227c0b2c38e494f1f8abb02bdd96d80d4cda3377ee976eec8e72ae620b2e",
+      "mapPreflight": {
+        "model": "BP-20187181",
+        "address": "Josefa Kajetána Tyla 205, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274385",
+        "iou": 0.9323,
+        "triangles": 1212
+      }
+    },
+    {
+      "modelId": "BP-20187211",
+      "file": "modely/BP-20187211-Josefa-Kajetana-Tyla-208-studie-v2.glb",
+      "version": 2,
+      "address": "Josefa Kajetána Tyla 208, Frýdek-Místek",
+      "so": "20187211",
+      "am": "20422903",
+      "bu": "BU.2443788",
+      "fingerprintSHA256": "e6b1e843964dbc43100c057821460395140b121fec7d0791dd99c167ae5be83f",
+      "bytes": 318820,
+      "pivotWGS84": [
+        18.34894012355841,
+        49.68992034047522
+      ],
+      "kotvaBpv": 326.357177734375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.348926230517467,
+            49.6899758405009
+          ],
+          [
+            18.348926780261984,
+            49.68997695358597
+          ],
+          [
+            18.348907134529558,
+            49.68998146575892
+          ],
+          [
+            18.34885322941024,
+            49.68988961628533
+          ],
+          [
+            18.348973641377576,
+            49.68986015652842
+          ],
+          [
+            18.349016764068175,
+            49.68993237271481
+          ],
+          [
+            18.34902737866406,
+            49.6899501017919
+          ],
+          [
+            18.34901687576004,
+            49.68995277159005
+          ],
+          [
+            18.348926230517467,
+            49.6899758405009
+          ]
+        ]
+      ],
+      "areaM2": 100.69060000032187,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Aktualizace v2 po přímém panoramatu 09/2025: dvě horní a tři spodní okna na přední straně a tři na západní stěně, skutečný světlík, zalomená mansardová polovalba. DMP P90 .418 m, max 5.24 m; zadní část neověřena, přístřešek mimo právní půdorys není sloučen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187211-Josefa-Kajetana-Tyla-208-studie-v2.glb.gz",
+      "compressedSHA256": "52800c9faeedbc9a6a7e588a665f7841deb0a36c2133718d7fced5760cdaa104",
+      "mapPreflight": {
+        "model": "BP-20187211",
+        "address": "Josefa Kajetána Tyla 208, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274388",
+        "iou": 0.926,
+        "triangles": 1660
+      }
+    },
+    {
+      "modelId": "BP-42254914",
+      "file": "modely/BP-42254914-Josefa-Kajetana-Tyla-garaz-studie-v1.glb",
+      "version": 1,
+      "address": "Garáž bez č.p., Josefa Kajetána Tyla, Frýdek-Místek",
+      "so": "42254914",
+      "am": null,
+      "bu": "BU.981700",
+      "fingerprintSHA256": "94929bd67d076403c0263f86f3b61400b51596c62883bc81b005fa3db949c7fd",
+      "bytes": 11684,
+      "pivotWGS84": [
+        18.34905055659656,
+        49.68995770244024
+      ],
+      "kotvaBpv": 326.4317321777344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34909090865779,
+            49.68997904739271
+          ],
+          [
+            18.349039545759407,
+            49.68999209891276
+          ],
+          [
+            18.349038181805998,
+            49.68998976794149
+          ],
+          [
+            18.34901687576004,
+            49.68995277159005
+          ],
+          [
+            18.34902737866406,
+            49.6899501017919
+          ],
+          [
+            18.349016764068175,
+            49.68993237271481
+          ],
+          [
+            18.349043301435117,
+            49.68992408945024
+          ],
+          [
+            18.349055625609136,
+            49.689920256716626
+          ],
+          [
+            18.34909090865779,
+            49.68997904739271
+          ]
+        ]
+      ],
+      "areaM2": 25.36769999959506,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 západní samostatná garáž se šedobílým průčelím a tmavými vraty; plochá/mírně skloněná střecha podle DMP, zadní líce neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-42254914-Josefa-Kajetana-Tyla-garaz-studie-v1.glb.gz",
+      "compressedSHA256": "3e21acfb3de28e6356858d7a56e46cd36119ea015347475f3d047afb5b555c0f",
+      "mapPreflight": {
+        "model": "BP-42254914",
+        "address": "Garáž bez č.p., Josefa Kajetána Tyla, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.30388397",
+        "iou": 0.8727,
+        "triangles": 58
+      }
+    },
+    {
+      "modelId": "BP-48904104",
+      "file": "modely/BP-48904104-Josefa-Kajetana-Tyla-garaz-studie-v1.glb",
+      "version": 1,
+      "address": "Garáž bez č.p., Josefa Kajetána Tyla, Frýdek-Místek",
+      "so": "48904104",
+      "am": null,
+      "bu": "BU.980002",
+      "fingerprintSHA256": "b52ac3de54221c5fbb987355c251ee61061f36a049bc99bc3bc4c2272a12a1b1",
+      "bytes": 12728,
+      "pivotWGS84": [
+        18.34910097770821,
+        49.68994267177124
+      ],
+      "kotvaBpv": 326.09027099609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34914629056129,
+            49.689965044219896
+          ],
+          [
+            18.34909090865779,
+            49.68997904739271
+          ],
+          [
+            18.349055625609136,
+            49.689920256716626
+          ],
+          [
+            18.349111133823058,
+            49.689906350754974
+          ],
+          [
+            18.34914629056129,
+            49.689965044219896
+          ]
+        ]
+      ],
+      "areaM2": 30.082450000569224,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 střední samostatná žlutá garáž s bílými sekčními vraty; střešní rovina podle DMP, zadní líce neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-48904104-Josefa-Kajetana-Tyla-garaz-studie-v1.glb.gz",
+      "compressedSHA256": "578456879b864b9887caa66fc0d08a6e8c5347c008c8905ee959c20e426ccc42",
+      "mapPreflight": {
+        "model": "BP-48904104",
+        "address": "Garáž bez č.p., Josefa Kajetána Tyla, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.30956897",
+        "iou": 0.8846,
+        "triangles": 70
+      }
+    },
+    {
+      "modelId": "BP-42338760",
+      "file": "modely/BP-42338760-Josefa-Kajetana-Tyla-garaz-studie-v1.glb",
+      "version": 1,
+      "address": "Garáž bez č.p., Josefa Kajetána Tyla, Frýdek-Místek",
+      "so": "42338760",
+      "am": null,
+      "bu": "BU.995701",
+      "fingerprintSHA256": "283337e9834e68fc78510f38f11c49d2f1fb937a78ddd63fdd1423a5c7b4e47b",
+      "bytes": 12740,
+      "pivotWGS84": [
+        18.349157761890744,
+        49.68992840981695
+      ],
+      "kotvaBpv": 325.80572509765625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349204390000114,
+            49.689950468860104
+          ],
+          [
+            18.34914629056129,
+            49.689965044219896
+          ],
+          [
+            18.349111133823058,
+            49.689906350754974
+          ],
+          [
+            18.349169233203295,
+            49.6898917754124
+          ],
+          [
+            18.349204390000114,
+            49.689950468860104
+          ]
+        ]
+      ],
+      "areaM2": 31.479200000176206,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 východní samostatná žlutá garáž s bílými sekčními vraty; střešní rovina podle DMP, zadní líce neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-42338760-Josefa-Kajetana-Tyla-garaz-studie-v1.glb.gz",
+      "compressedSHA256": "8dc3e6ba8e7750d64f60442bafc3b08e05861876de11b1fe67c2b35c0d40a99d",
+      "mapPreflight": {
+        "model": "BP-42338760",
+        "address": "Garáž bez č.p., Josefa Kajetána Tyla, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.30395896",
+        "iou": 0.8842,
+        "triangles": 70
+      }
+    },
+    {
+      "modelId": "BP-20187149",
+      "file": "modely/BP-20187149-Josefa-Kajetana-Tyla-201-studie-v1.glb",
+      "version": 1,
+      "address": "Josefa Kajetána Tyla 201, Frýdek-Místek",
+      "so": "20187149",
+      "am": "20422831",
+      "bu": "BU.1820073",
+      "fingerprintSHA256": "4aa605e1061475f126dcfbbd03a9f6793ad9b4fa8e23394f31df99629d7e6f8b",
+      "bytes": 341492,
+      "pivotWGS84": [
+        18.34875652759261,
+        49.690281386576764
+      ],
+      "kotvaBpv": 329.38958740234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.348740780530797,
+            49.690232263274794
+          ],
+          [
+            18.348798627672235,
+            49.690217493726706
+          ],
+          [
+            18.348850483885915,
+            49.69030480889171
+          ],
+          [
+            18.348793256764395,
+            49.69032015402721
+          ],
+          [
+            18.348794632442317,
+            49.69032239541379
+          ],
+          [
+            18.34879087783417,
+            49.690323451834544
+          ],
+          [
+            18.348772542525456,
+            49.690328577585305
+          ],
+          [
+            18.348731541457617,
+            49.69034003424047
+          ],
+          [
+            18.348703073134708,
+            49.690347128269465
+          ],
+          [
+            18.34867677905619,
+            49.69030254815824
+          ],
+          [
+            18.348705247357213,
+            49.69029545413555
+          ],
+          [
+            18.348697372419572,
+            49.69028229739448
+          ],
+          [
+            18.348691904911863,
+            49.690273063081534
+          ],
+          [
+            18.34867459701455,
+            49.690243776295006
+          ],
+          [
+            18.348738672743632,
+            49.690228176888084
+          ],
+          [
+            18.348740780530797,
+            49.690232263274794
+          ]
+        ]
+      ],
+      "areaM2": 114.4172000009712,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 bílý křížový štít, pět doložených otvorů s tmavými žaluziemi, fotovoltaické pole (šest přibližných modulů), dva světlíky a komín. Zásadní nesoulad DMP P90 2.08 m, zadní střešní část a neviděné líce neověřeny; neúplná studie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187149-Josefa-Kajetana-Tyla-201-studie-v1.glb.gz",
+      "compressedSHA256": "ce15e258e42c414768cd9c5f34c0f05606a5305b6716c57268d17ac7b6118ba2",
+      "mapPreflight": {
+        "model": "BP-20187149",
+        "address": "Josefa Kajetána Tyla 201, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274381",
+        "iou": 0.921,
+        "triangles": 1262
+      }
+    },
+    {
+      "modelId": "BP-20187157",
+      "file": "modely/BP-20187157-Josefa-Kajetana-Tyla-202-studie-v1.glb",
+      "version": 1,
+      "address": "Josefa Kajetána Tyla 202, Frýdek-Místek",
+      "so": "20187157",
+      "am": "20422849",
+      "bu": "BU.2435418",
+      "fingerprintSHA256": "965cd6c24abfdfb9c334bff6f22354c6ad1a2f69a715eb8d787a7f2ad8862b4e",
+      "bytes": 693852,
+      "pivotWGS84": [
+        18.34895491919656,
+        49.69022545546497
+      ],
+      "kotvaBpv": 328.7273254394531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349038845795313,
+            49.690252473583804
+          ],
+          [
+            18.348922584814634,
+            49.690283154699834
+          ],
+          [
+            18.348870411875843,
+            49.6901982584222
+          ],
+          [
+            18.348988409267857,
+            49.69016812419109
+          ],
+          [
+            18.349038845795313,
+            49.690252473583804
+          ]
+        ]
+      ],
+      "areaM2": 92.0650000013411,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 4 doložená okna, tmavý obklad vyššího pásu, červená valba, trojúhelný vikýř, komín. DMP P90 .254 m; dolní líc částečně za břečťanem, ostatní líce neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187157-Josefa-Kajetana-Tyla-202-studie-v1.glb.gz",
+      "compressedSHA256": "bfe2ffda09d97c3a403da5ba4145dee9fbbac619146770fb86a6551d152df8c8",
+      "mapPreflight": {
+        "model": "BP-20187157",
+        "address": "Josefa Kajetána Tyla 202, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274382",
+        "iou": 0.9224,
+        "triangles": 647
+      }
+    },
+    {
+      "modelId": "BP-20187173",
+      "file": "modely/BP-20187173-Gogolova-204-studie-v1.glb",
+      "version": 1,
+      "address": "Gogolova 204, Frýdek-Místek",
+      "so": "20187173",
+      "am": "20422865",
+      "bu": "BU.2437096",
+      "fingerprintSHA256": "c2663d064bad2cc893a80eac8771739cccf161c7e602c268f2ef5d780860058c",
+      "bytes": 318328,
+      "pivotWGS84": [
+        18.349476295533073,
+        49.69004909818686
+      ],
+      "kotvaBpv": 326.0664367675781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34958495968212,
+            49.690072494249044
+          ],
+          [
+            18.349483764676386,
+            49.69009859178734
+          ],
+          [
+            18.349428923366375,
+            49.690112715134255
+          ],
+          [
+            18.34942572512364,
+            49.69010739566197
+          ],
+          [
+            18.349418767157598,
+            49.690095733221625
+          ],
+          [
+            18.34937598765875,
+            49.69002407753472
+          ],
+          [
+            18.349374509047237,
+            49.69002155978578
+          ],
+          [
+            18.349497758455865,
+            49.68998954879881
+          ],
+          [
+            18.349524835015938,
+            49.689996273845864
+          ],
+          [
+            18.34958495968212,
+            49.690072494249044
+          ]
+        ]
+      ],
+      "areaM2": 124.76054999930784,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 dvě současná panoramata: bílá fasáda, šest tmavých oken a jedno vikýřové, šedá průběžná linka, dva střešní světlíky a komín. DMP P90 1.105 m; střešní geometrie přibližná a zadní líce neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187173-Gogolova-204-studie-v1.glb.gz",
+      "compressedSHA256": "26e173638960399af221ab956fe730cdb92b62c7a45189c084834cc0f801d0e8",
+      "mapPreflight": {
+        "model": "BP-20187173",
+        "address": "Gogolova 204, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274384",
+        "iou": 0.9308,
+        "triangles": 889
+      }
+    },
+    {
+      "modelId": "BP-20187220",
+      "file": "modely/BP-20187220-Josefa-Kajetana-Tyla-209-studie-v1.glb",
+      "version": 1,
+      "address": "Josefa Kajetána Tyla 209, Frýdek-Místek",
+      "so": "20187220",
+      "am": "20422911",
+      "bu": "BU.2427566",
+      "fingerprintSHA256": "560c8bcf1f875bdc1fe55d325a6457d5b91b2a501e8d713d1f5b17ac925276a9",
+      "bytes": 316000,
+      "pivotWGS84": [
+        18.348744701770432,
+        49.689968464657824
+      ],
+      "kotvaBpv": 326.8390808105469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.348784814659734,
+            49.68990542785263
+          ],
+          [
+            18.34883692446494,
+            49.68999717845763
+          ],
+          [
+            18.34877708566174,
+            49.69001228945324
+          ],
+          [
+            18.348777750042366,
+            49.69001358932132
+          ],
+          [
+            18.34871920094306,
+            49.69002841040795
+          ],
+          [
+            18.348718536563773,
+            49.69002711053958
+          ],
+          [
+            18.34871682081669,
+            49.690027467182105
+          ],
+          [
+            18.348708772645686,
+            49.69001457159422
+          ],
+          [
+            18.34869994546176,
+            49.69000018935483
+          ],
+          [
+            18.34867926268872,
+            49.69000518575825
+          ],
+          [
+            18.348671224598945,
+            49.69000708898646
+          ],
+          [
+            18.348653606874095,
+            49.68997273205241
+          ],
+          [
+            18.34868133761776,
+            49.689965958344565
+          ],
+          [
+            18.348665022568248,
+            49.689935462978355
+          ],
+          [
+            18.348784814659734,
+            49.68990542785263
+          ]
+        ]
+      ],
+      "areaM2": 111.10634999896865,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 přímo čelní pohled: tři bílá horní okna, trojúhelné půdní pole, velké spodní okno a dva malé v předsazení, kamenná nároží a kryt spodní části. DMP P90 1.0 m, max 10.82 m na zadním okraji; neúplná střešní studie, zadní líce neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187220-Josefa-Kajetana-Tyla-209-studie-v1.glb.gz",
+      "compressedSHA256": "1c6013960738812838e3ac2eccbb36de6dfc33031715ed7e36071c3130cc6294",
+      "mapPreflight": {
+        "model": "BP-20187220",
+        "address": "Josefa Kajetána Tyla 209, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274389",
+        "iou": 0.9181,
+        "triangles": 950
+      }
+    },
+    {
+      "modelId": "BP-20187165",
+      "file": "modely/BP-20187165-Josefa-Kajetana-Tyla-203-studie-v1.glb",
+      "version": 1,
+      "address": "Josefa Kajetána Tyla 203, Frýdek-Místek",
+      "so": "20187165",
+      "am": "20422857",
+      "bu": "BU.2429322",
+      "fingerprintSHA256": "8a8b045ec5e1d973f70a19393b2a93b4eb301b035407323ce1a477edcafdbd3a",
+      "bytes": 394384,
+      "pivotWGS84": [
+        18.34914552248808,
+        49.690176678703395
+      ],
+      "kotvaBpv": 328.2076721191406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3492284982962,
+            49.690204089120186
+          ],
+          [
+            18.349112401716123,
+            49.69023351620252
+          ],
+          [
+            18.349062344182876,
+            49.69014945842513
+          ],
+          [
+            18.34915730836358,
+            49.690125273819454
+          ],
+          [
+            18.34917889005287,
+            49.690119785451714
+          ],
+          [
+            18.349187532400453,
+            49.690134518395816
+          ],
+          [
+            18.3492284982962,
+            49.690204089120186
+          ]
+        ]
+      ],
+      "areaM2": 90.3953000002075,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 číslo přímo potvrzeno, břečťanem pokrytá jižní fasáda, dvě skutečná okna, čtyřdílný otvor ve velkém štítovém vikýři, červená valba a komín. 3 otvorové kontroly, DMP P90 .723 m; syntetická vegetace, neviděné líce neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187165-Josefa-Kajetana-Tyla-203-studie-v1.glb.gz",
+      "compressedSHA256": "ba045ab9219274b3d723b1a4072db1a3116078820923a479c5cf8633332006a6",
+      "mapPreflight": {
+        "model": "BP-20187165",
+        "address": "Josefa Kajetána Tyla 203, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274383",
+        "iou": 0.9202,
+        "triangles": 662
+      }
+    },
+    {
+      "modelId": "BP-20187238",
+      "file": "modely/BP-20187238-Josefa-Kajetana-Tyla-210-studie-v1.glb",
+      "version": 1,
+      "address": "Josefa Kajetána Tyla 210, Frýdek-Místek",
+      "so": "20187238",
+      "am": "20422920",
+      "bu": "BU.2436087",
+      "fingerprintSHA256": "55cecbae43b10854c68716e2132c8b0266a01821fb1893d3f623608075f419ee",
+      "bytes": 951688,
+      "pivotWGS84": [
+        18.348558153447737,
+        49.69001909693066
+      ],
+      "kotvaBpv": 327.53021240234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34850105365947,
+            49.69006177938982
+          ],
+          [
+            18.348479272434158,
+            49.69002629070767
+          ],
+          [
+            18.348500475060373,
+            49.690020510878675
+          ],
+          [
+            18.34848031960285,
+            49.68998854063188
+          ],
+          [
+            18.348561499157913,
+            49.68996765755549
+          ],
+          [
+            18.348579925538584,
+            49.68996289779418
+          ],
+          [
+            18.348592155941457,
+            49.68995978180725
+          ],
+          [
+            18.348644692885053,
+            49.69004614204621
+          ],
+          [
+            18.34853327066021,
+            49.69007492374446
+          ],
+          [
+            18.34852036727418,
+            49.69005661735027
+          ],
+          [
+            18.34850105365947,
+            49.69006177938982
+          ]
+        ]
+      ],
+      "areaM2": 96.51119999936782,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Neúplná studie: 09/2025 dva skutečné otvory v horní čelní stěně, zvětralá omítka s odhalenou cihlou, římsa, atika a centrální štít s oválným polem; spodní líc zakryt, bez vymyšlených otvorů. DMP P90 .992 m, max 7.68 m, zadní část střechy neověřena.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187238-Josefa-Kajetana-Tyla-210-studie-v1.glb.gz",
+      "compressedSHA256": "62f80a0fbd7bb8a0ea7cfca56a6ef552a59edc4080e80be3b6b4e89403f03b4a",
+      "mapPreflight": {
+        "model": "BP-20187238",
+        "address": "Josefa Kajetána Tyla 210, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274390",
+        "iou": 0.9182,
+        "triangles": 606
+      }
+    },
+    {
+      "modelId": "BP-20187254",
+      "file": "modely/BP-20187254-2-kvetna-212-studie-v1.glb",
+      "version": 1,
+      "address": "2. května 212, Frýdek-Místek",
+      "so": "20187254",
+      "am": "20422946",
+      "bu": "BU.2431070",
+      "fingerprintSHA256": "f13e88e3f5a4e5d71a8f5aa4f2b63e127e2155bd95b6c7c61f6931168b62cb0f",
+      "bytes": 230148,
+      "pivotWGS84": [
+        18.348092196253685,
+        49.6899683296899
+      ],
+      "kotvaBpv": 327.2043151855469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.348043210134055,
+            49.69003068893668
+          ],
+          [
+            18.347986170197366,
+            49.68995535943216
+          ],
+          [
+            18.348141182249726,
+            49.689905970421385
+          ],
+          [
+            18.34819822236526,
+            49.68998129985146
+          ],
+          [
+            18.348043210134055,
+            49.69003068893668
+          ]
+        ]
+      ],
+      "areaM2": 116.32019999902695,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 dvě současná panoramata: čtyři skutečná západní okna, malý půdní otvor, úzké boční okno a viditelný vstup, dva komíny; 7 otvorových kontrol, DMP P90 .114 m. Carport mimo právní půdorys nesloučen, zadní líce neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187254-2-kvetna-212-studie-v1.glb.gz",
+      "compressedSHA256": "3b1dd8e898dd508c154440ba60979e88175d6a599e6ee38377e8448bef36d054",
+      "mapPreflight": {
+        "model": "BP-20187254",
+        "address": "2. května 212, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274392",
+        "iou": 0.9227,
+        "triangles": 518
+      }
+    },
+    {
+      "modelId": "BP-20187262",
+      "file": "modely/BP-20187262-2-kvetna-213-studie-v1.glb",
+      "version": 1,
+      "address": "2. května 213, Frýdek-Místek",
+      "so": "20187262",
+      "am": "20422954",
+      "bu": "BU.2444395",
+      "fingerprintSHA256": "27837e6dcc2580b475092922d77736919fb0a2b79f7d10c3987ffcadc4ba1859",
+      "bytes": 262084,
+      "pivotWGS84": [
+        18.347998707873767,
+        49.68982830493425
+      ],
+      "kotvaBpv": 326.1927490234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34802207248045,
+            49.68986385579421
+          ],
+          [
+            18.347949496569047,
+            49.68987745247982
+          ],
+          [
+            18.3479316020717,
+            49.689838839184034
+          ],
+          [
+            18.34793016250952,
+            49.6898392110326
+          ],
+          [
+            18.347911418681118,
+            49.689799648600044
+          ],
+          [
+            18.348044225229735,
+            49.68977538437888
+          ],
+          [
+            18.348062381602993,
+            49.68981518511759
+          ],
+          [
+            18.348058673929902,
+            49.689815883166276
+          ],
+          [
+            18.348083054366704,
+            49.68987082510755
+          ],
+          [
+            18.348047361159153,
+            49.68987679902665
+          ],
+          [
+            18.34804429209,
+            49.68987049405659
+          ],
+          [
+            18.348039321123817,
+            49.68986065542672
+          ],
+          [
+            18.34802207248045,
+            49.68986385579421
+          ]
+        ]
+      ],
+      "areaM2": 93.03920000050857,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 oranžová samostatná část dvojdomu, tři skutečná hnědá uliční okna a jedno boční, trojúhelné půdní pole, jeden světlík, komín, čtyři kontrolované otvory, DMP P90 .333 m; zadní líce neutrální. Bez překryvu s 214.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187262-2-kvetna-213-studie-v1.glb.gz",
+      "compressedSHA256": "3401fe825cbce51e5ee133c96d5eefebd431342161aaa79addd6da6be723c40c",
+      "mapPreflight": {
+        "model": "BP-20187262",
+        "address": "2. května 213, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274393",
+        "iou": 0.9119,
+        "triangles": 779
+      }
+    },
+    {
+      "modelId": "BP-20187271",
+      "file": "modely/BP-20187271-2-kvetna-214-studie-v1.glb",
+      "version": 1,
+      "address": "2. května 214, Frýdek-Místek",
+      "so": "20187271",
+      "am": "20422962",
+      "bu": "BU.2428241",
+      "fingerprintSHA256": "5424361a5bb1f7ce4eeb46cc116fd676c44c6d64232ff7849411e99877404343",
+      "bytes": 254748,
+      "pivotWGS84": [
+        18.347960586332913,
+        49.689745202218376
+      ],
+      "kotvaBpv": 325.16204833984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.348003787985604,
+            49.68969754076691
+          ],
+          [
+            18.348021673405118,
+            49.689735160986054
+          ],
+          [
+            18.34802510488911,
+            49.68973444772127
+          ],
+          [
+            18.348044225229735,
+            49.68977538437888
+          ],
+          [
+            18.347911418681118,
+            49.689799648600044
+          ],
+          [
+            18.34789256289641,
+            49.689758816725636
+          ],
+          [
+            18.347894877920957,
+            49.68975813218158
+          ],
+          [
+            18.347886017350497,
+            49.68973869495254
+          ],
+          [
+            18.347881049078108,
+            49.689727773660316
+          ],
+          [
+            18.34787760359846,
+            49.68972009444251
+          ],
+          [
+            18.34794713863395,
+            49.68970741306417
+          ],
+          [
+            18.347959251731577,
+            49.68970519301495
+          ],
+          [
+            18.347953500670105,
+            49.68968962669186
+          ],
+          [
+            18.34799636808326,
+            49.68968197272917
+          ],
+          [
+            18.348003787985604,
+            49.68969754076691
+          ]
+        ]
+      ],
+      "areaM2": 94.9655499990331,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 krémová samostatná polovina dvojdomu, tři odlišně členěná hnědá okna, jedno hnědé garážové pole, trojúhelný půdní otvor a světlík; 4 kontroly, DMP P90 .555 m max9.066 m nízké body, zadní část nedoložena. Bez překryvu s 213.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187271-2-kvetna-214-studie-v1.glb.gz",
+      "compressedSHA256": "484ee96d70cba80dfc97b8e58c5b775a369b28b95f2f602738f53937e26f8a43",
+      "mapPreflight": {
+        "model": "BP-20187271",
+        "address": "2. května 214, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274394",
+        "iou": 0.9129,
+        "triangles": 844
+      }
+    },
+    {
+      "modelId": "BP-20187131",
+      "file": "modely/BP-20187131-2-kvetna-200-studie-v1.glb",
+      "version": 1,
+      "address": "2. května 200, Frýdek-Místek",
+      "so": "20187131",
+      "am": "20422822",
+      "bu": "BU.2443779",
+      "fingerprintSHA256": "c8d9c25cf640a3579acc7e66cd1a8440b6d96d89b2da07b7201d5b9f9e5803e8",
+      "bytes": 729944,
+      "pivotWGS84": [
+        18.348317767205977,
+        49.69035548804887
+      ],
+      "kotvaBpv": 329.3475036621094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.348392208771855,
+            49.69037899847358
+          ],
+          [
+            18.3483728806519,
+            49.69038533273355
+          ],
+          [
+            18.348385986077123,
+            49.6904010335043
+          ],
+          [
+            18.34838923377512,
+            49.690404912001064
+          ],
+          [
+            18.3483375131375,
+            49.690422816138096
+          ],
+          [
+            18.34832102193511,
+            49.6904032292552
+          ],
+          [
+            18.348284748429638,
+            49.690415758328314
+          ],
+          [
+            18.34828020042443,
+            49.69041650032124
+          ],
+          [
+            18.348250241773503,
+            49.69037866616238
+          ],
+          [
+            18.34825442240624,
+            49.69037754299682
+          ],
+          [
+            18.34821593750226,
+            49.690329403630614
+          ],
+          [
+            18.348345502032107,
+            49.69028528950903
+          ],
+          [
+            18.348347544700303,
+            49.6902877481166
+          ],
+          [
+            18.348414025209184,
+            49.690371718502696
+          ],
+          [
+            18.348392208771855,
+            49.69037899847358
+          ]
+        ]
+      ],
+      "areaM2": 125.86234999875887,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 tři současná panoramata: bílá omítka, pískovcový sokl, sedlové a ploché vikýře, skutečné okenní otvory, dvě klimatizace, střešní světlíky a komín; 13 kontrol, 505 DMP P90 .983 m max 8.155 m. Střešní odhad a zadní líce neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187131-2-kvetna-200-studie-v1.glb.gz",
+      "compressedSHA256": "eac7a987e0c020063f89e6b15819a5da23aaf144d196c19d8c879801c157e30c",
+      "mapPreflight": {
+        "model": "BP-20187131",
+        "address": "2. května 200, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274380",
+        "iou": 0.9371,
+        "triangles": 3591
+      }
+    },
+    {
+      "modelId": "BP-20187246",
+      "file": "modely/BP-20187246-2-kvetna-211-studie-v1.glb",
+      "version": 1,
+      "address": "2. května 211, Frýdek-Místek",
+      "so": "20187246",
+      "am": "20422938",
+      "bu": "BU.2422752",
+      "fingerprintSHA256": "0a0b588e1b1114478f3be4d22c3ada7bfb16dd1c7530be5a2f99f9172beab389",
+      "bytes": 378656,
+      "pivotWGS84": [
+        18.348157812845173,
+        49.69017131519577
+      ],
+      "kotvaBpv": 328.3841857910156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.348186598419726,
+            49.69011790436303
+          ],
+          [
+            18.348213938378464,
+            49.69015342867342
+          ],
+          [
+            18.34821880945787,
+            49.69015234355106
+          ],
+          [
+            18.348251863157884,
+            49.69019522085638
+          ],
+          [
+            18.34813983430672,
+            49.690231819091544
+          ],
+          [
+            18.348124424535992,
+            49.69021247222139
+          ],
+          [
+            18.348122835143204,
+            49.69021292605088
+          ],
+          [
+            18.348096823946623,
+            49.69018000146376
+          ],
+          [
+            18.34809856315973,
+            49.690179465655966
+          ],
+          [
+            18.348064939065,
+            49.69013457173719
+          ],
+          [
+            18.348114756097182,
+            49.69011845774769
+          ],
+          [
+            18.348121801141676,
+            49.6901273278461
+          ],
+          [
+            18.348129328192275,
+            49.690136765901286
+          ],
+          [
+            18.348166682819894,
+            49.69012447691734
+          ],
+          [
+            18.348186598419726,
+            49.69011790436303
+          ]
+        ]
+      ],
+      "areaM2": 97.15239999920595,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 tři současné panoramatické pohledy: šedofialový štít, žlutá křídla, skutečné bílé kosočtvercové ornamenty, 9 kontrol, 388 DMP P90 1.033 m max 6.679 m, zadní líce neutrální a střecha přibližná.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187246-2-kvetna-211-studie-v1.glb.gz",
+      "compressedSHA256": "4c059502026774702d1b93ac8cc0629ed09fb7cf9e599528be16bdb0838f5bfa",
+      "mapPreflight": {
+        "model": "BP-20187246",
+        "address": "2. května 211, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.31926428",
+        "iou": 0.9308,
+        "triangles": 1930
+      }
+    },
+    {
+      "modelId": "BP-20187289",
+      "file": "modely/BP-20187289-skarabelova-215-studie-v1.glb",
+      "version": 1,
+      "address": "Škarabelova 215, Frýdek-Místek",
+      "so": "20187289",
+      "am": "20422971",
+      "bu": "BU.2104040",
+      "fingerprintSHA256": "f71a0a430602e82826c9c500e8499006c34bde4606e32174e2236a207e5f8f68",
+      "bytes": 1103152,
+      "pivotWGS84": [
+        18.34784064353538,
+        49.68955506990462
+      ],
+      "kotvaBpv": 323.4824523925781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347741894063336,
+            49.689543429134744
+          ],
+          [
+            18.3477541967241,
+            49.689524887302206
+          ],
+          [
+            18.34787902133255,
+            49.68948403170861
+          ],
+          [
+            18.347880432130413,
+            49.689486004345284
+          ],
+          [
+            18.347893367665048,
+            49.689505124708624
+          ],
+          [
+            18.34790725547142,
+            49.689525470574054
+          ],
+          [
+            18.347926948027826,
+            49.689520600219396
+          ],
+          [
+            18.347927811759583,
+            49.689520377110334
+          ],
+          [
+            18.347953677968004,
+            49.68955121841322
+          ],
+          [
+            18.34793292228951,
+            49.689557834863756
+          ],
+          [
+            18.347944658168505,
+            49.689573370015374
+          ],
+          [
+            18.347895878639502,
+            49.68958899967329
+          ],
+          [
+            18.3478989177839,
+            49.68959340809952
+          ],
+          [
+            18.347852659050996,
+            49.68960890593582
+          ],
+          [
+            18.347849343726985,
+            49.68960448229077
+          ],
+          [
+            18.347779129679985,
+            49.68962660070049
+          ],
+          [
+            18.347741894063336,
+            49.689543429134744
+          ]
+        ]
+      ],
+      "areaM2": 143.23760000010952,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 pět současných pohledů: šedá historická vila, šest samostatných vikýřů včetně dvojitého jižního, zkoseného nároží a tří komínů. 19 otvorových kontrol, 574 DMP P90 cca 1.11 m max 6.825 m. Mansardový tvar a vikýře přibližné; zakrytá zadní fasáda neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187289-skarabelova-215-studie-v1.glb.gz",
+      "compressedSHA256": "187cd74fc880b2eb9a4ba527603727a6784f30096d09024d0c5903ea22272583",
+      "mapPreflight": {
+        "model": "BP-20187289",
+        "address": "Škarabelova 215, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274395",
+        "iou": 0.9233,
+        "triangles": 7269
+      }
+    },
+    {
+      "modelId": "BP-20187467",
+      "file": "modely/BP-20187467-marycky-magdonove-233-studie-v1.glb",
+      "version": 1,
+      "address": "Maryčky Magdonové 233, Frýdek-Místek",
+      "so": "20187467",
+      "am": "20423152",
+      "bu": "BU.2432574",
+      "fingerprintSHA256": "9a827647168ee3a49b7912a8a7956956bfaa8148a388a72eb58dd529d78b8d8e",
+      "bytes": 997872,
+      "pivotWGS84": [
+        18.34698260551448,
+        49.690614429133845
+      ],
+      "kotvaBpv": 329.23431396484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347013507486924,
+            49.6905503614287
+          ],
+          [
+            18.3470078435195,
+            49.69054156736299
+          ],
+          [
+            18.34708203514463,
+            49.69052201458573
+          ],
+          [
+            18.34713608908661,
+            49.69060845919352
+          ],
+          [
+            18.347148963315576,
+            49.690629110220364
+          ],
+          [
+            18.34703236542226,
+            49.69066022217666
+          ],
+          [
+            18.347044234042382,
+            49.69067793033058
+          ],
+          [
+            18.34701204579591,
+            49.69068581155219
+          ],
+          [
+            18.347001822586176,
+            49.690668284300045
+          ],
+          [
+            18.346880030233294,
+            49.69070082430502
+          ],
+          [
+            18.346864802107167,
+            49.69067796815702
+          ],
+          [
+            18.34685337396623,
+            49.69065902098609
+          ],
+          [
+            18.346812021256387,
+            49.69059348846416
+          ],
+          [
+            18.346884761715955,
+            49.690574397233654
+          ],
+          [
+            18.346890046574423,
+            49.690582899714144
+          ],
+          [
+            18.346964963969235,
+            49.69056311629972
+          ],
+          [
+            18.347013507486924,
+            49.6905503614287
+          ]
+        ]
+      ],
+      "areaM2": 265.9059499996365,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 potvrzené průčelí, dvě samostatné čtyřpodlažní lodžie, tři okenní osy, odlišné garáže a vstup; 27 kontrol, 1064 DMP P90 .171 m; zadní líce neutrální, nízké hraniční body max15.161 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187467-marycky-magdonove-233-studie-v1.glb.gz",
+      "compressedSHA256": "10a952fcd997a15e9bcff1874015a08eddc840dda3e1b72b07016ee89a46d732",
+      "mapPreflight": {
+        "model": "BP-20187467",
+        "address": "Maryčky Magdonové 233, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274413",
+        "iou": 0.9392,
+        "triangles": 2650
+      }
+    },
+    {
+      "modelId": "BP-20187475",
+      "file": "modely/BP-20187475-marycky-magdonove-234-studie-v1.glb",
+      "version": 1,
+      "address": "Maryčky Magdonové 234, Frýdek-Místek",
+      "so": "20187475",
+      "am": "20423161",
+      "bu": "BU.2432579",
+      "fingerprintSHA256": "b2899cf92289ad61329440c361229c7cf4d66910d2f012459cf2c8a8d510901f",
+      "bytes": 1018828,
+      "pivotWGS84": [
+        18.347238980043247,
+        49.69052190281596
+      ],
+      "kotvaBpv": 329.25689697265625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347336688294885,
+            49.69042975210899
+          ],
+          [
+            18.34734222594379,
+            49.690438448962524
+          ],
+          [
+            18.347407060169996,
+            49.69053604476743
+          ],
+          [
+            18.3472898750958,
+            49.6905673953042
+          ],
+          [
+            18.347299322063925,
+            49.69058235321724
+          ],
+          [
+            18.34726372316344,
+            49.69059185123189
+          ],
+          [
+            18.347254276204264,
+            49.69057689331607
+          ],
+          [
+            18.34713608908661,
+            49.69060845919352
+          ],
+          [
+            18.34708203514463,
+            49.69052201458573
+          ],
+          [
+            18.34706867897691,
+            49.690500795589045
+          ],
+          [
+            18.347141304565678,
+            49.69048151741515
+          ],
+          [
+            18.347146715822156,
+            49.69049011708108
+          ],
+          [
+            18.34722193261923,
+            49.69047016954731
+          ],
+          [
+            18.347269911874,
+            49.69045747371869
+          ],
+          [
+            18.347264488870024,
+            49.69044896364552
+          ],
+          [
+            18.34729936201029,
+            49.69043969634421
+          ],
+          [
+            18.347336688294885,
+            49.69042975210899
+          ]
+        ]
+      ],
+      "areaM2": 266.01590000040596,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 broskvový střed, dvě růžové lodžie po čtyřech podlažích, 3 okenní osy, dvě soklová okna, obloukový vstup a odlišné garáže; 31 kontrol, 1065 DMP P90 .249 m, nízké hraniční body max14.929 m, zadní líce neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187475-marycky-magdonove-234-studie-v1.glb.gz",
+      "compressedSHA256": "aedc1922808e3381f0110b960769c38f9040ea1d2b5a6f2d83b0a3625ffdb8b3",
+      "mapPreflight": {
+        "model": "BP-20187475",
+        "address": "Maryčky Magdonové 234, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274414",
+        "iou": 0.9401,
+        "triangles": 2966
+      }
+    },
+    {
+      "modelId": "BP-20187483",
+      "file": "modely/BP-20187483-marycky-magdonove-235-studie-v1.glb",
+      "version": 1,
+      "address": "Maryčky Magdonové 235, Frýdek-Místek",
+      "so": "20187483",
+      "am": "20423179",
+      "bu": "BU.2432570",
+      "fingerprintSHA256": "d2d54fef598157d583f1a09f2d28107123f43725b0c63008e677519f3d792050",
+      "bytes": 1114592,
+      "pivotWGS84": [
+        18.347539578323747,
+        49.69045677344397
+      ],
+      "kotvaBpv": 329.2766418457031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34741629091594,
+            49.69041879877689
+          ],
+          [
+            18.347421702213367,
+            49.69042739843023
+          ],
+          [
+            18.34746248346201,
+            49.690416561733585
+          ],
+          [
+            18.347532793711977,
+            49.690397967852476
+          ],
+          [
+            18.347521065734817,
+            49.69037918470077
+          ],
+          [
+            18.34763532413961,
+            49.69034893596999
+          ],
+          [
+            18.34766687504905,
+            49.690399039559445
+          ],
+          [
+            18.34765376900096,
+            49.690402468143795
+          ],
+          [
+            18.347682786244267,
+            49.69044855208159
+          ],
+          [
+            18.34769590403142,
+            49.69044503390685
+          ],
+          [
+            18.347727557971755,
+            49.69049541384814
+          ],
+          [
+            18.347614013212873,
+            49.690525521539044
+          ],
+          [
+            18.3475959332927,
+            49.690496823659174
+          ],
+          [
+            18.34754737825054,
+            49.69050966835854
+          ],
+          [
+            18.347556837014654,
+            49.69052453666381
+          ],
+          [
+            18.347505678951325,
+            49.69053814025187
+          ],
+          [
+            18.347496358293895,
+            49.69052327955174
+          ],
+          [
+            18.34741293001932,
+            49.690545391554984
+          ],
+          [
+            18.347407060169996,
+            49.69053604476743
+          ],
+          [
+            18.34734222594379,
+            49.690438448962524
+          ],
+          [
+            18.347380703885555,
+            49.69042820724033
+          ],
+          [
+            18.34741629091594,
+            49.69041879877689
+          ]
+        ]
+      ],
+      "areaM2": 334.33935000019846,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 potvrzená jižní a východní fasáda, tři lodžiové sestavy po čtyřech podlažích, světlé vodorovné obklady, středová a nárožní okna, garáže a devět východních soklových polí; 53 kontrol, 1339 DMP P90 .160 m, max13.547 m nízké hraniční body; zadní líce neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20187483-marycky-magdonove-235-studie-v1.glb.gz",
+      "compressedSHA256": "01c99477499cd647ecade14713811c9b8e23f273946397afa9adaa60d7b398e8",
+      "mapPreflight": {
+        "model": "BP-20187483",
+        "address": "Maryčky Magdonové 235, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274415",
+        "iou": 0.9445,
+        "triangles": 4624
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
