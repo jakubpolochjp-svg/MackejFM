@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY522-TEST",
+  "stage": "CITY522-VERIFIED",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city522_pending_webgl",
+  "status": "city522_verified",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1260,18 +1260,18 @@
     "nearTriangles": 968589,
     "farTriangles": 869391,
     "sourceImages": 1604,
-    "sourceUniqueImages": 1038,
-    "webGL2ModelsPassed": 368,
-    "webGL2CellsPassed": 102,
-    "fallbackTargets": 368,
-    "visualComparisonPending": true,
-    "drivePending": true,
+    "sourceUniqueImages": 1050,
+    "webGL2ModelsPassed": 370,
+    "webGL2CellsPassed": 104,
+    "fallbackTargets": 370,
+    "visualComparisonPending": false,
+    "drivePending": false,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
-    "webGL2AllNewPassed": 4,
-    "webGL2ViewsPassed": 51,
+    "webGL2AllNewPassed": 2,
+    "webGL2ViewsPassed": 62,
     "webGL2Errors": 0,
-    "driveDistanceM": 40.71663884848171,
+    "driveDistanceM": 36.52517688654575,
     "driveStopped": true,
     "qualityPerformanceChecked": true,
     "qaReportSHA256": {
@@ -1299,7 +1299,12 @@
       "city520Fallback": "a0904c8dd280885635c1c12b50984d952d5790bd2741808cf20e2a77a5d1cce1",
       "city520Clear1771": "e883a3d334fc20fd4bb4ba0bcaf5240643c1812b260047ecbbdf6adc3229b3d2",
       "city520ClearTarget": "6746586e92eba68a46ec7dd91be8a409f62e99028311a533d6193cf9b778d2e8",
-      "city520ClearCycle": "b213550052d9eafba52d6a883978ddf9b26e173472ac47f76eff85a32808c4ac"
+      "city520ClearCycle": "b213550052d9eafba52d6a883978ddf9b26e173472ac47f76eff85a32808c4ac",
+      "city522Hrad": "9e0b36b2523d95ea3ce831145c3c35c52a0a4fd97e09e9aacc5ca3ea504f1ab8",
+      "city522Targets": "c754390ffbc4ac363625c54ba94d7164dd4e40b4b12aa901cc20dd5cd2b95db7",
+      "city522Cycles": "55d26d75c05588f93ac56681d5e61899f00fb728157808b1e3cdb500e9f335c4",
+      "city522Fallback": "da6d8d85750b24319fe0aae7d0e722182a062b6e3967d615a3e9f4bea80d2274",
+      "city520HradReference": "62986fb70afe9bdccc32f575f47bfedb7d9ef48775620be6240c81ee0bb6f5e8"
     },
     "expectedFallbackTargets": 370
   },
@@ -1312,7 +1317,7 @@
       "BP-46460004"
     ],
     "candidateTotal": 522,
-    "status": "packed_pending_webgl",
+    "status": "verified_webgl",
     "previousRelease": "1b45cdbf85ed7f141cd4a2a88150841be5055631"
   }
 }

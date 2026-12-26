@@ -219,7 +219,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         shots={k:v for k,v in shots.items() if k.startswith('horni-') or k=='vykon'}
     if '--horni-and-nad' in sys.argv:
         assert '--horni' in sys.argv and '--nad-all-five' in sys.argv
-        shots={k:v for k,v in shots.items() if k.startswith(('horni-','nad-rybnikem-')) or k=='vykon'}
+        shots={k:v for k,v in shots.items() if k.startswith(('horni-','nad-rybnikem-')) or k=='vykon' or ('--hrad-affected' in sys.argv and k.startswith('hrad-'))}
     if '--horni-north-only' in sys.argv:
         assert '--horni-north' in sys.argv
         shots={k:v for k,v in shots.items() if k in ('horni-1765','horni-1773','horni-1772','horni-1771','vykon')}

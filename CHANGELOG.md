@@ -1,5 +1,8 @@
 # Changelog
 
+## 26. 12. 2026 – CITY522
+- Penzion Hrad: dva právně samostatné pracovní GLB včetně věže, dvě lazy buňky, 522 ID. 15 nových textur, 2/2 referenčních a 10/10 běžných herních pohledů, sedm cyklů unload/reload a jízda 36,53 m. Node 24/24, SHA/PNG/LOD všech 370 lazy. Exteriérové studie, nikoli zaměřené kopie.
+
 ## 26. 12. 2026 – CITY520
 - Horní sever: čtyři samostatné pracovní GLB, dvě lazy buňky, 520 ID. 22 nových textur, 10/10 severních pohledů, sedm cyklů unload/reload a jízda 40,72 m, Node 24/24 a SHA/PNG/LOD všech 368 lazy. Tři rodinné domy a jedna víceúčelová stavba, nikoli zaměřené kopie.
 
