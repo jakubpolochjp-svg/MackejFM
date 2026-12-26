@@ -1,0 +1,1426 @@
+{
+  "schema": 1,
+  "source": "2026-12-24 working backup v303",
+  "batch": 15,
+  "models": [
+    {
+      "modelId": "BP-20204515",
+      "file": "modely/BP-20204515-Bruzovska-2568-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 2568, Frýdek-Místek",
+      "so": "20204515",
+      "am": "20440626",
+      "bu": "BU.1819148",
+      "fingerprintSHA256": "8462c3348c18785e3884ce528ac5a29a4e782471c4823880ef16cc6fe998308c",
+      "bytes": 661652,
+      "pivotWGS84": [
+        18.36354667600251,
+        49.69213957910003
+      ],
+      "kotvaBpv": 344.37890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363488133767444,
+            49.692158860083495
+          ],
+          [
+            18.363449722276386,
+            49.692133469109315
+          ],
+          [
+            18.363543895496907,
+            49.692073768528076
+          ],
+          [
+            18.36364810754012,
+            49.69214274859748
+          ],
+          [
+            18.36355406071551,
+            49.69220254643968
+          ],
+          [
+            18.363515787257366,
+            49.69217716307812
+          ],
+          [
+            18.363500458401305,
+            49.692186967906395
+          ],
+          [
+            18.36347280491153,
+            49.69216866490821
+          ],
+          [
+            18.363488133767444,
+            49.692158860083495
+          ]
+        ]
+      ],
+      "areaM2": 106.5365499985055,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025: dva dolní a dva horní otvory, skutečný trojúhelníkový průzor a hnědá garážová vrata, strmý štít a kamenný sokl, boční hmota podle DMP. Boční a zadní pohledy neověřené.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204515-Bruzovska-2568-studie-v1.glb.gz",
+      "compressedSHA256": "2acf59df146547a714d7d2f51326ec659ff46628c075936487a8750e2241683e",
+      "mapPreflight": {
+        "model": "BP-20204515",
+        "address": "Bruzovská 2568, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "AUX-25093142-PRIM-CANOPY",
+      "file": "modely/AUX-25093142-PRIM-pristresek-studie-v1.glb",
+      "version": 1,
+      "address": "ČS PRIM, Bruzovská 3204 – samostatný přístřešek stojanů",
+      "so": null,
+      "am": null,
+      "bu": null,
+      "parentModelId": "BP-25093142",
+      "isAccessory": true,
+      "footprintType": "roof_projection_ortho_not_WFS",
+      "footprintSource": "ČÚZK orthophoto digitized roof projection, DMP/DMR .5m; not registered WFS footprint. Street View September 2025.",
+      "fingerprintSHA256": "58cac7c1c177b2c0731e6f150cbd273d9ccecb2daaaf04f343686e29762d5114",
+      "bytes": 115100,
+      "pivotWGS84": [
+        18.363199082278193,
+        49.69251255325888
+      ],
+      "kotvaBpv": 346.7148742675781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363199530103408,
+            49.69257764345004
+          ],
+          [
+            18.363098550209926,
+            49.69250592317563
+          ],
+          [
+            18.363197966214965,
+            49.69244762384639
+          ],
+          [
+            18.363299944818184,
+            49.692518797383634
+          ],
+          [
+            18.363199530103408,
+            49.69257764345004
+          ]
+        ]
+      ],
+      "areaM2": 104.98666666750796,
+      "roofBpv": 351.8500061035156,
+      "status": "pracovni_doplnek_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Samostatné nadzemní zastřešení PRIM, nikoli právní dům. Čtyři rohy střešní projekce digitalizované z ČÚZK ortofota, Bpv DMP 351,85; sloupky, stojany a světlá výška přibližné dle 09/2025 panoramat. Šest průjezdových paprsků ověřeno v Blenderu, ne ověření v herním runtime.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "AUX-25093142-PRIM-pristresek-studie-v1.glb.gz",
+      "compressedSHA256": "498ba7f2fe072c7899cb9de9bc7965487704bd5b67d7d24bacee04503ba725a7",
+      "mapPreflight": {
+        "model": "AUX-25093142-PRIM-CANOPY",
+        "address": "ČS PRIM, Bruzovská 3204 – samostatný přístřešek stojanů",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20201800",
+      "file": "modely/BP-20201800-NoveDvory-Vrsavec-2297-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 2297, Frýdek-Místek",
+      "so": "20201800",
+      "am": "20437919",
+      "bu": "BU.2439391",
+      "fingerprintSHA256": "361108e524d636fdd3d8177fbf243c2fb1cce49c718349961f1bd0cc0a31ec35",
+      "bytes": 784560,
+      "pivotWGS84": [
+        18.364174392812338,
+        49.69196428090176
+      ],
+      "kotvaBpv": 342.6304016113281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364150392329165,
+            49.69201795247345
+          ],
+          [
+            18.364149439616,
+            49.692016727104146
+          ],
+          [
+            18.364129675194388,
+            49.69202322036473
+          ],
+          [
+            18.364112170567516,
+            49.692000693001084
+          ],
+          [
+            18.364106066161895,
+            49.692002703541036
+          ],
+          [
+            18.364080090158847,
+            49.69196942420066
+          ],
+          [
+            18.36408256655969,
+            49.69196856774997
+          ],
+          [
+            18.36410609706686,
+            49.691960927998295
+          ],
+          [
+            18.36409682276132,
+            49.6919488686577
+          ],
+          [
+            18.364088248368585,
+            49.6919378403295
+          ],
+          [
+            18.364220738514632,
+            49.69190424667847
+          ],
+          [
+            18.364273203914667,
+            49.6919839170804
+          ],
+          [
+            18.364150392329165,
+            49.69201795247345
+          ]
+        ]
+      ],
+      "areaM2": 110.59095000033267,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: oba postranní štíty a čelo, 15 skutečných otvorů, balkon se skutečným zábradlím, vstupní schody a stříška. Zadní neověřená část neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201800-NoveDvory-Vrsavec-2297-studie-v1.glb.gz",
+      "compressedSHA256": "91bd5dd2124fdcf6d02bafb555a6e2c5997600587527ca35b998ec121ae3047d",
+      "mapPreflight": {
+        "model": "BP-20201800",
+        "address": "Nové Dvory-Vršavec 2297, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20204353",
+      "file": "modely/BP-20204353-Bruzovska-2552-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 2552, Frýdek-Místek",
+      "so": "20204353",
+      "am": "20440464",
+      "bu": "BU.2435802",
+      "fingerprintSHA256": "12695c8914431d5538990c52434d6934657cd93bbc18eb3faca552781b6f4d48",
+      "bytes": 637268,
+      "pivotWGS84": [
+        18.363904672463164,
+        49.69246028003395
+      ],
+      "kotvaBpv": 346.4357604980469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36382242352778,
+            49.69245135673445
+          ],
+          [
+            18.36391389817834,
+            49.69239421449186
+          ],
+          [
+            18.364002957388028,
+            49.692455684250355
+          ],
+          [
+            18.363909940206682,
+            49.69251292224973
+          ],
+          [
+            18.363902262486594,
+            49.69250780824915
+          ],
+          [
+            18.363875581466495,
+            49.69252465891582
+          ],
+          [
+            18.363820990057484,
+            49.692486829215845
+          ],
+          [
+            18.363835314831594,
+            49.692478322636155
+          ],
+          [
+            18.363849040393717,
+            49.69247014404938
+          ],
+          [
+            18.363836433017863,
+            49.69246124008054
+          ],
+          [
+            18.36382242352778,
+            49.69245135673445
+          ]
+        ]
+      ],
+      "areaM2": 101.690599999798,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Průčelí 09/2025 a boční pohled 07/2023 (nejnovější v uličce): balkon, 11 otvorů, skutečný červený štít a světlík. DMP plný P90 5,06 m, 47 nízkých nejednoznačných návratů; pro 361 střešních hodnot >=350 m P90 1,02 m, střecha aproximovaná. Garáž samostatná.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204353-Bruzovska-2552-studie-v1.glb.gz",
+      "compressedSHA256": "428cc28d55ce6ba394fb71972c84e335461b5c0beffd569be8ac1f36a69df03e",
+      "mapPreflight": {
+        "model": "BP-20204353",
+        "address": "Bruzovská 2552, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20204736",
+      "file": "modely/BP-20204736-Bruzovska-2590-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 2590, Frýdek-Místek",
+      "so": "20204736",
+      "am": "20440847",
+      "bu": "BU.2423826",
+      "fingerprintSHA256": "a446f5b7a99319a3e5e43b1070a93af62e473d9ddb2bdd03e5764df2e03b9d13",
+      "bytes": 713288,
+      "pivotWGS84": [
+        18.364222663250565,
+        49.6923731873257
+      ],
+      "kotvaBpv": 345.8238525390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364108750762448,
+            49.692365582171064
+          ],
+          [
+            18.364145131769444,
+            49.69235540028811
+          ],
+          [
+            18.36413780020794,
+            49.69234444027195
+          ],
+          [
+            18.364176933813663,
+            49.692333417106454
+          ],
+          [
+            18.364271520079996,
+            49.692306763436875
+          ],
+          [
+            18.3642801367979,
+            49.692319598701765
+          ],
+          [
+            18.36433203150952,
+            49.69239725257557
+          ],
+          [
+            18.364198632149577,
+            49.692435668956556
+          ],
+          [
+            18.364195844178283,
+            49.6924314553187
+          ],
+          [
+            18.36419305620746,
+            49.6924272416807
+          ],
+          [
+            18.36418013698748,
+            49.69240794398
+          ],
+          [
+            18.36414389405074,
+            49.692418133463256
+          ],
+          [
+            18.364108750762448,
+            49.692365582171064
+          ]
+        ]
+      ],
+      "areaM2": 134.08940000017174,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "07/2023, nejnovější v uličce: 14 otvorů, horizontální světlý obklad, barevné pásy, prosklený vstup a schody, valbová střecha. Současný stav detailů/zadní fasády neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204736-Bruzovska-2590-studie-v1.glb.gz",
+      "compressedSHA256": "d85c49b8c9f2c1366d07331dcc12574950e8b573cb56e1788dd516805b3c3da9",
+      "mapPreflight": {
+        "model": "BP-20204736",
+        "address": "Bruzovská 2590, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-46453253",
+      "file": "modely/BP-46453253-Bruzovska-garaz-studie-v1.glb",
+      "version": 1,
+      "address": "Vedlejší garáž u Bruzovské 2552 (bez č.p.), Frýdek-Místek",
+      "so": "46453253",
+      "am": null,
+      "bu": "BU.1000735",
+      "fingerprintSHA256": "fa87418c4792609c957c554ad08e6f55cefbd48a1de69174ecac44b2cc014685",
+      "bytes": 608996,
+      "pivotWGS84": [
+        18.364026532910746,
+        49.69249986333536
+      ],
+      "kotvaBpv": 346.4234619140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363976317463624,
+            49.69250204293417
+          ],
+          [
+            18.364032881426734,
+            49.69246725428189
+          ],
+          [
+            18.364076923084017,
+            49.692497466027206
+          ],
+          [
+            18.3640198980129,
+            49.692532590285566
+          ],
+          [
+            18.363976317463624,
+            49.69250204293417
+          ]
+        ]
+      ],
+      "areaM2": 26.13620000029914,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 a 07/2023: samostatná garáž bez č.p., pět skutečných otvorů, hnědá dvojitá vrata, stříška a šedá omítka. Skryté části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-46453253-Bruzovska-garaz-studie-v1.glb.gz",
+      "compressedSHA256": "44552895ca1eb349deba6be88d4bd046da0d85c2befc8ffc6c26befec21e6619",
+      "mapPreflight": {
+        "model": "BP-46453253",
+        "address": "Vedlejší garáž u Bruzovské 2552 (bez č.p.), Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20202831",
+      "file": "modely/BP-20202831-NoveDvory-Vrsavec-2400-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 2400, Frýdek-Místek",
+      "so": "20202831",
+      "am": "20438940",
+      "bu": "BU.2436817",
+      "fingerprintSHA256": "3b297d30a0d813068a4d9b445f2963b3f81d31fec5f9a788e0ddeffda46961db",
+      "bytes": 666264,
+      "pivotWGS84": [
+        18.364630929216084,
+        49.69198165830199
+      ],
+      "kotvaBpv": 342.70513916015625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364559601851862,
+            49.691972135377995
+          ],
+          [
+            18.36454886682143,
+            49.691959544649805
+          ],
+          [
+            18.36466552651939,
+            49.69192255408447
+          ],
+          [
+            18.364722432689383,
+            49.6919980469278
+          ],
+          [
+            18.364592562276083,
+            49.692039274322596
+          ],
+          [
+            18.364573056114484,
+            49.692016095660186
+          ],
+          [
+            18.36456824142573,
+            49.69201781617128
+          ],
+          [
+            18.364547820225265,
+            49.69199738439759
+          ],
+          [
+            18.36455015851876,
+            49.691996520347935
+          ],
+          [
+            18.364573206755438,
+            49.69198831261399
+          ],
+          [
+            18.364559601851862,
+            49.691972135377995
+          ]
+        ]
+      ],
+      "areaM2": 95.35969999950612,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: 13 otvorů; skutečné 4 čelní okna, bílá garáž, úzké boční otvory, levý vstup se schody a stříškou. Skutečné výrazné přesahy střech a dřevěný podhled; neviditelné zadní části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202831-NoveDvory-Vrsavec-2400-studie-v1.glb.gz",
+      "compressedSHA256": "6b48639aab8503416b862b3a03e5bce77628fcc4565aee59e75aba36729f55bb",
+      "mapPreflight": {
+        "model": "BP-20202831",
+        "address": "Nové Dvory-Vršavec 2400, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-103047115",
+      "file": "modely/BP-103047115-Bruzovska-3864-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 3864, Frýdek-Místek",
+      "so": "103047115",
+      "am": "81259930",
+      "bu": "BU.300764",
+      "fingerprintSHA256": "0c6d7537fc79ca26b04fe6e447b412a918492272430b8bc2686d33c1f3740324",
+      "bytes": 638160,
+      "pivotWGS84": [
+        18.364552396686538,
+        49.69226625839184
+      ],
+      "kotvaBpv": 345.64117431640625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364434829441116,
+            49.69224274074361
+          ],
+          [
+            18.364590309427044,
+            49.69219073955359
+          ],
+          [
+            18.364670013126553,
+            49.69228977238504
+          ],
+          [
+            18.36451439481206,
+            49.692341766090145
+          ],
+          [
+            18.364434829441116,
+            49.69224274074361
+          ]
+        ]
+      ],
+      "areaM2": 156.8455999996513,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "07/2023 nejnovější v uličce: 2 skutečné prostorové vikýře, 5 horních a 2 dolní otvory. Střecha z DMP aproximovaná, celý vzorek P90 3,81 m, 559 hodnot >=349 m P90 1,02 m. Dolní čelní část zakrytá, nezaneseny domnělé otvory; samostatný přístřešek AUX.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-103047115-Bruzovska-3864-studie-v1.glb.gz",
+      "compressedSHA256": "a79a2ba9102a9de16fd4398fdefbf2ed2a9e9c4337ee7f1805c3cac32dffa246",
+      "mapPreflight": {
+        "model": "BP-103047115",
+        "address": "Bruzovská 3864, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "AUX-103047115-CARPORT",
+      "file": "modely/AUX-103047115-carport-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 3864 – samostatný přístřešek",
+      "so": null,
+      "am": null,
+      "bu": null,
+      "parentModelId": "BP-103047115",
+      "isAccessory": true,
+      "footprintType": "roof_projection_ortho_not_WFS",
+      "footprintSource": "ČÚZK orthophoto digitized roof projection, DMP/DMR .5m; not registered WFS footprint. Street View July 2023 (latest available lane series).",
+      "fingerprintSHA256": "3dc2cbc84fa30b91f63710053da86ec10584dfa2826e0f4aa8989d8dbccbc4b0",
+      "bytes": 74848,
+      "pivotWGS84": [
+        18.364617503723817,
+        49.692328595649094
+      ],
+      "kotvaBpv": 346.38995361328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364537397461323,
+            49.6923679942297
+          ],
+          [
+            18.364708324181933,
+            49.69231948850966
+          ],
+          [
+            18.364689304227618,
+            49.69228761421363
+          ],
+          [
+            18.364520855242137,
+            49.69234377535858
+          ],
+          [
+            18.364537397461323,
+            49.6923679942297
+          ]
+        ]
+      ],
+      "areaM2": 45.65972222411074,
+      "roofBpv": 349.3831092481223,
+      "status": "pracovni_doplnek_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Samostatný skutečný přístřešek před BP-103047115, nikoli právní dům; střešní projekce z ortofota, sklon střechy z DMP, sloupky přibližně z 07/2023 panoramatu. Bez ověření v herním runtime.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "AUX-103047115-carport-studie-v1.glb.gz",
+      "compressedSHA256": "d34b32da948ca0ca4607ad015bfe30402f365da1d5af4cf9f43af6ca97d57c79",
+      "mapPreflight": {
+        "model": "AUX-103047115-CARPORT",
+        "address": "Bruzovská 3864 – samostatný přístřešek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20200129",
+      "file": "modely/BP-20200129-Bruzovska-2119-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 2119, Frýdek-Místek",
+      "so": "20200129",
+      "am": "20436165",
+      "bu": "BU.2443772",
+      "fingerprintSHA256": "a48c49e1c2adebc898d4e15b40e838e5fd3c2b4383874750542c1e9f19d07e41",
+      "bytes": 491320,
+      "pivotWGS84": [
+        18.364368851797185,
+        49.69270511673213
+      ],
+      "kotvaBpv": 347.829345703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3643395353943,
+            49.692767975337794
+          ],
+          [
+            18.364302475782416,
+            49.69273968135186
+          ],
+          [
+            18.364305322016865,
+            49.69273812336632
+          ],
+          [
+            18.36432075160044,
+            49.69272967744339
+          ],
+          [
+            18.364304204459003,
+            49.692716857531245
+          ],
+          [
+            18.364276407437536,
+            49.69269538876783
+          ],
+          [
+            18.364372271028035,
+            49.69264191617198
+          ],
+          [
+            18.36445616068384,
+            49.69270463536862
+          ],
+          [
+            18.364472881059825,
+            49.69271719408252
+          ],
+          [
+            18.364432020338306,
+            49.692739311160764
+          ],
+          [
+            18.3644160372741,
+            49.69272643203287
+          ],
+          [
+            18.3643395353943,
+            49.692767975337794
+          ]
+        ]
+      ],
+      "areaM2": 98.47949999989942,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: cihlově červený štít, skutečné nízké vystouplé čelo se valbovou stříškou, dvě sklepní tmavé výplně a tři doložená okna (5 kontrol). Střecha aproximovaná z DMP, přesný tvar vikýřů a zadní strana neověřeny. Samostatná garáž je BP-46453245.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200129-Bruzovska-2119-studie-v1.glb.gz",
+      "compressedSHA256": "acde17f73d2fd5296167610835241f3e6bb3f7b010b5e1774f9c272dda0129bf",
+      "mapPreflight": {
+        "model": "BP-20200129",
+        "address": "Bruzovská 2119, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20197713",
+      "file": "modely/BP-20197713-Bruzovska-1845-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 1845, Frýdek-Místek",
+      "so": "20197713",
+      "am": "20433735",
+      "bu": "BU.2457204",
+      "fingerprintSHA256": "a5ff1eb044f5ce583346a6af15d168ce1d6d2258da8c24a66db0bd0dc4316a95",
+      "bytes": 564420,
+      "pivotWGS84": [
+        18.36445910344231,
+        49.69290694332844
+      ],
+      "kotvaBpv": 348.7291564941406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364499939032754,
+            49.69288172941928
+          ],
+          [
+            18.3645108534571,
+            49.69287483998054
+          ],
+          [
+            18.364534530702947,
+            49.69289057815831
+          ],
+          [
+            18.364523328373455,
+            49.69289754200961
+          ],
+          [
+            18.36457395772589,
+            49.69293163456503
+          ],
+          [
+            18.364469770768487,
+            49.692996650740255
+          ],
+          [
+            18.36435355909004,
+            49.69291834993593
+          ],
+          [
+            18.3643552007509,
+            49.6928876711894
+          ],
+          [
+            18.364480362162617,
+            49.69281009253733
+          ],
+          [
+            18.364529439449615,
+            49.69284328774522
+          ],
+          [
+            18.364483813233516,
+            49.69287100801856
+          ],
+          [
+            18.364499939032754,
+            49.69288172941928
+          ]
+        ]
+      ],
+      "areaM2": 173.52289999843924,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečné béžové průčelí, bílá boční stěna, pět doložených oken a čtyři skutečné střešní světlíky (9 kontrol), dva valbové střešní celky z DMP. Zadní fasáda neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197713-Bruzovska-1845-studie-v1.glb.gz",
+      "compressedSHA256": "50318304af43ced36226931599e8421d80e86a29ce703b86bab2d50a4fae7019",
+      "mapPreflight": {
+        "model": "BP-20197713",
+        "address": "Bruzovská 1845, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20206496",
+      "file": "modely/BP-20206496-Bruzovska-2767-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 2767, Frýdek-Místek",
+      "so": "20206496",
+      "am": "20442602",
+      "bu": "BU.2457198",
+      "fingerprintSHA256": "53c59277c2b6e5a018e33e20a64e64659f6fd2e7944d48cc0688544da120e53a",
+      "bytes": 724144,
+      "pivotWGS84": [
+        18.364741628896265,
+        49.692994929777434
+      ],
+      "kotvaBpv": 349.4681091308594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364616565231756,
+            49.6930037249113
+          ],
+          [
+            18.36478533141579,
+            49.692918165477145
+          ],
+          [
+            18.364866862932438,
+            49.69298616862514
+          ],
+          [
+            18.364697544244095,
+            49.6930716978188
+          ],
+          [
+            18.364616565231756,
+            49.6930037249113
+          ]
+        ]
+      ],
+      "areaM2": 148.00880000111647,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: šedý blokový štít, reálné členění soklu, cihlové překlady, devět doložených průčelních/bočních otvorů včetně malého štítového a sklepa. Zadní fasáda neutrální, tvar střechy aproximovaný.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206496-Bruzovska-2767-studie-v1.glb.gz",
+      "compressedSHA256": "596d14ebbe6b528453a380ee312760ebeca4e0dae35f8520f6cb746c1b3ffdc6",
+      "mapPreflight": {
+        "model": "BP-20206496",
+        "address": "Bruzovská 2767, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20197705",
+      "file": "modely/BP-20197705-Bruzovska-1844-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 1844, Frýdek-Místek",
+      "so": "20197705",
+      "am": "20433727",
+      "bu": "BU.2435421",
+      "fingerprintSHA256": "802198b4cc721a5469ad67896adfadd750d32262fa1582bae195b64c33f0f8ea",
+      "bytes": 957936,
+      "pivotWGS84": [
+        18.36498481120292,
+        49.69314229622398
+      ],
+      "kotvaBpv": 350.7765197753906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364929729980364,
+            49.69324930937232
+          ],
+          [
+            18.36489445624366,
+            49.693230768521005
+          ],
+          [
+            18.364904268132012,
+            49.693222735683946
+          ],
+          [
+            18.36484667715757,
+            49.69319295280521
+          ],
+          [
+            18.36494007730541,
+            49.693117869275305
+          ],
+          [
+            18.365054320358418,
+            49.693026967444325
+          ],
+          [
+            18.365128559120425,
+            49.6930656053501
+          ],
+          [
+            18.365097049823117,
+            49.69309067274207
+          ],
+          [
+            18.36501411952162,
+            49.693156947606845
+          ],
+          [
+            18.36500431708975,
+            49.69316597351751
+          ],
+          [
+            18.365034761726363,
+            49.6931820834316
+          ],
+          [
+            18.364952982813403,
+            49.69324806060473
+          ],
+          [
+            18.36493995617893,
+            49.69324129929836
+          ],
+          [
+            18.364929729980364,
+            49.69324930937232
+          ]
+        ]
+      ],
+      "areaM2": 194.88824999801,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: dekorativní špičatý vikýř s tvarovanými rameny a skutečně zapuštěným dvojoknem, 2 doložená dolní okna a 2 světlíky (5 kontrol). Přední nízké vytažení zákryté zelení bez domyšlených otvorů, zadní střešní pole aproximace. DMP P90 .599 m; 0 chybějících paprsků. Zadní fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197705-Bruzovska-1844-studie-v1.glb.gz",
+      "compressedSHA256": "08b59cae0a09caf3f8f185254fd91d845efc0c5e7fdee7fbf980005519bbfae1",
+      "mapPreflight": {
+        "model": "BP-20197705",
+        "address": "Bruzovská 1844, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-46453245",
+      "file": "modely/BP-46453245-Bruzovska-garaz-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská – samostatná garáž u č.p. 2119 (bez č.p.), Frýdek-Místek",
+      "so": "46453245",
+      "am": null,
+      "bu": "BU.1000713",
+      "fingerprintSHA256": "bddca07fbf0e429e0dfed521557c3b251f6197dbb4f1d07c3c37a52139803724",
+      "bytes": 531812,
+      "pivotWGS84": [
+        18.36458231083503,
+        49.6927081235334
+      ],
+      "kotvaBpv": 348.2477111816406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364626560618596,
+            49.69267366582789
+          ],
+          [
+            18.36465146307816,
+            49.69270878086414
+          ],
+          [
+            18.36453799642081,
+            49.69274260841003
+          ],
+          [
+            18.364513243826064,
+            49.69270741135051
+          ],
+          [
+            18.364626560618596,
+            49.69267366582789
+          ]
+        ]
+      ],
+      "areaM2": 38.72210000024643,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: právně samostatná červená garáž bez adresy, skutečná vrata a malé štítové okno (2 kontroly), světlá sedlová střecha. Nezaměnit s domem BP-20200129, jiné strany nedoložené.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-46453245-Bruzovska-garaz-studie-v1.glb.gz",
+      "compressedSHA256": "35ee5816f098a2bec481f5866062f16ff78c003eb93e65642d9999dfc20f6319",
+      "mapPreflight": {
+        "model": "BP-46453245",
+        "address": "Bruzovská – samostatná garáž u č.p. 2119 (bez č.p.), Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-51360314",
+      "file": "modely/BP-51360314-Bruzovska-3604-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 3604, Frýdek-Místek",
+      "so": "51360314",
+      "am": "41046722",
+      "bu": "BU.851596",
+      "fingerprintSHA256": "d4a0b6125b18b671826590d59fe91d4c92f66b5c9a13ee9e4e0fd23078d54c75",
+      "bytes": 661288,
+      "pivotWGS84": [
+        18.364314761658996,
+        49.6933487853647
+      ],
+      "kotvaBpv": 348.1978454589844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36431859278277,
+            49.6932883628693
+          ],
+          [
+            18.36435310861182,
+            49.69327329611791
+          ],
+          [
+            18.364440141721776,
+            49.693357753331
+          ],
+          [
+            18.36427705606222,
+            49.69342855587323
+          ],
+          [
+            18.36420580512966,
+            49.69335958335547
+          ],
+          [
+            18.36421287871903,
+            49.69335654328469
+          ],
+          [
+            18.364196946889564,
+            49.693341140470224
+          ],
+          [
+            18.36426256829012,
+            49.69331262424438
+          ],
+          [
+            18.364252322382956,
+            49.69330267710311
+          ],
+          [
+            18.364308346869404,
+            49.69327841573289
+          ],
+          [
+            18.36431859278277,
+            49.6932883628693
+          ]
+        ]
+      ],
+      "areaM2": 165.20524999976624,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: růžová omítka a bílé štítové obložení, dva horní a jedno viditelné dolní okno, atypické šestihranné zapuštěné štítové dvojokno (4 kontroly). Vegetací zakryté části nezaneseny; červená střecha a vedlejší výstupek z ortofota/WFS/DMP, approximace.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-51360314-Bruzovska-3604-studie-v1.glb.gz",
+      "compressedSHA256": "e3e9642e96d1d368e5387ef5f748b1cf7687bde5bd0293613795c818bf8981db",
+      "mapPreflight": {
+        "model": "BP-51360314",
+        "address": "Bruzovská 3604, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-51360071",
+      "file": "modely/BP-51360071-Bruzovska-garaz-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská – samostatná garáž u č.p. 3604 (bez č.p.), Frýdek-Místek",
+      "so": "51360071",
+      "am": null,
+      "bu": "BU.851595",
+      "fingerprintSHA256": "52a4e89e5d43324eab7afaf967731709516aad36c958182fb15cad44ee92aafd",
+      "bytes": 531264,
+      "pivotWGS84": [
+        18.36411922502097,
+        49.69320810883458
+      ],
+      "kotvaBpv": 347.8400573730469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364196631916098,
+            49.693212543181126
+          ],
+          [
+            18.364083161729866,
+            49.693252776612034
+          ],
+          [
+            18.36404186425684,
+            49.69320367686417
+          ],
+          [
+            18.36415519626045,
+            49.69316343588307
+          ],
+          [
+            18.364196631916098,
+            49.693212543181126
+          ]
+        ]
+      ],
+      "areaM2": 58.042500000679865,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: právně samostatná garáž bez adresy, skutečný tmavý vjezd a malé boční okno (2 kontroly); sedlová červená krytina z ortofota. Nízký přístřešek mimo půdorys není sloučen; jiné strany nedoložené.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-51360071-Bruzovska-garaz-studie-v1.glb.gz",
+      "compressedSHA256": "1d8cbd9e6d39f3a3f8057b82712899ad523fc6f2c82f41479dd2d6ccd30dd58a",
+      "mapPreflight": {
+        "model": "BP-51360071",
+        "address": "Bruzovská – samostatná garáž u č.p. 3604 (bez č.p.), Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20205732",
+      "file": "modely/BP-20205732-Bruzovska-2690-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 2690, Frýdek-Místek",
+      "so": "20205732",
+      "am": "20441843",
+      "bu": "BU.2423857",
+      "fingerprintSHA256": "d49bdcb2934cfecd7d145bdb0265bc5d4aace68fc1f3e1613ceede0b9db6c640",
+      "bytes": 626176,
+      "pivotWGS84": [
+        18.364707364640598,
+        49.69357338843221
+      ],
+      "kotvaBpv": 348.718017578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364596571127183,
+            49.69356693413838
+          ],
+          [
+            18.36464368713306,
+            49.6935480481175
+          ],
+          [
+            18.3647496576386,
+            49.69350559739817
+          ],
+          [
+            18.36481466914293,
+            49.693575489913194
+          ],
+          [
+            18.364748420238282,
+            49.693601355252206
+          ],
+          [
+            18.364762683364052,
+            49.69361675651178
+          ],
+          [
+            18.36472236472544,
+            49.69363258730095
+          ],
+          [
+            18.364713452915574,
+            49.69362307444535
+          ],
+          [
+            18.364708906841013,
+            49.693617410747365
+          ],
+          [
+            18.364679254797938,
+            49.69362931607973
+          ],
+          [
+            18.364662378311074,
+            49.693636058383966
+          ],
+          [
+            18.364596571127183,
+            49.69356693413838
+          ]
+        ]
+      ],
+      "areaM2": 123.61619999958202,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "07/2023 nejnovější v uličce: šedý hlavní dům, tmavý sokl, 8 doložených otvorů, bílá předsíň s reálnými schody a madlem, nižší bílé křídlo. Střešní plochy aproximované ze 3 DMP zón; krajové nízké návraty (viz qa.json). Zadní fasáda neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205732-Bruzovska-2690-studie-v1.glb.gz",
+      "compressedSHA256": "cbd2d83d945f2d8aff0f9a467aa7386adb5d35f6e232d66d09753606d83f1129",
+      "mapPreflight": {
+        "model": "BP-20205732",
+        "address": "Bruzovská 2690, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20207999",
+      "file": "modely/BP-20207999-Bruzovska-2919-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 2919, Frýdek-Místek",
+      "so": "20207999",
+      "am": "20444109",
+      "bu": "BU.2248941",
+      "fingerprintSHA256": "ab527478a28790c723dc6d589a04b94fb6626caebaef02f58796cc543d35bdb3",
+      "bytes": 485996,
+      "pivotWGS84": [
+        18.36428822723173,
+        49.69373970560788
+      ],
+      "kotvaBpv": 347.2467346191406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364283042088292,
+            49.69378214132298
+          ],
+          [
+            18.36424212622852,
+            49.693797217290594
+          ],
+          [
+            18.36417769564191,
+            49.69372501033846
+          ],
+          [
+            18.36431808030019,
+            49.69367254062234
+          ],
+          [
+            18.364394648569636,
+            49.693758317600214
+          ],
+          [
+            18.36437752147347,
+            49.69376378285475
+          ],
+          [
+            18.364381620395385,
+            49.693768609910556
+          ],
+          [
+            18.364327882136916,
+            49.693789207252394
+          ],
+          [
+            18.364323518706883,
+            49.693784275427376
+          ],
+          [
+            18.364295423017705,
+            49.6937949127269
+          ],
+          [
+            18.364283042088292,
+            49.69378214132298
+          ]
+        ]
+      ],
+      "areaM2": 125.21689999930095,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "07/2023 nejnovější v uličce: světle zelený dům s dvěma střešními úrovněmi, 10 kontrol oken, sklepní výplně a vstupů, skutečná tmavá stříška. Nízký dřevěný/prosklený přístřešek mimo právní půdorys není sloučen; skrytá část zatím neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207999-Bruzovska-2919-studie-v1.glb.gz",
+      "compressedSHA256": "851cdb560d1eed10c719fb17a919ab6fa59b85abc85e6f0444a2cf4c56a6573d",
+      "mapPreflight": {
+        "model": "BP-20207999",
+        "address": "Bruzovská 2919, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20188374",
+      "file": "modely/BP-20188374-Bruzovska-327-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 327, Frýdek-Místek",
+      "so": "20188374",
+      "am": "20424078",
+      "bu": "BU.2429171",
+      "fingerprintSHA256": "3b739acc2e356af738b0ff3a6be0ff63f014eb2d8b21b98178f2c89d3fe2e1a6",
+      "bytes": 478308,
+      "pivotWGS84": [
+        18.36477959812502,
+        49.69383838558929
+      ],
+      "kotvaBpv": 348.6117858886719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364814072166165,
+            49.69377180082124
+          ],
+          [
+            18.364842446486602,
+            49.693803767972646
+          ],
+          [
+            18.36486194701326,
+            49.69379716982889
+          ],
+          [
+            18.364882579987242,
+            49.693821312609444
+          ],
+          [
+            18.36486373488717,
+            49.69382821746619
+          ],
+          [
+            18.36488480558933,
+            49.69385220383489
+          ],
+          [
+            18.364739465776566,
+            49.69390746980702
+          ],
+          [
+            18.36466777974887,
+            49.693825841343035
+          ],
+          [
+            18.364814072166165,
+            49.69377180082124
+          ]
+        ]
+      ],
+      "areaM2": 130.9670000001788,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "07/2023 nejnovější v uličce: béžový štít se skutečnou prostorovou zapuštěnou terasou, 3 doložená okna (4 kontroly). Vegetací zakryté části nezaneseny; skrytá zadní fasáda neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188374-Bruzovska-327-studie-v1.glb.gz",
+      "compressedSHA256": "3595d781b0a4e72aa869eb99eb30e47f8cb178fd13b113fc86650c50fa106c7a",
+      "mapPreflight": {
+        "model": "BP-20188374",
+        "address": "Bruzovská 327, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20193050",
+      "file": "modely/BP-20193050-Bruzovska-1102-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 1102, Frýdek-Místek",
+      "so": "20193050",
+      "am": "20429053",
+      "bu": "BU.2450835",
+      "fingerprintSHA256": "fc3296ead37bb65ef63afbea7b57948b53ace5d40c54472217b3b492731e1c89",
+      "bytes": 693980,
+      "pivotWGS84": [
+        18.365296476298465,
+        49.69336858958787
+      ],
+      "kotvaBpv": 351.5912170410156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365328298108533,
+            49.693397984722644
+          ],
+          [
+            18.365285660711955,
+            49.69342198957462
+          ],
+          [
+            18.365204161077195,
+            49.69336012429557
+          ],
+          [
+            18.36529330952225,
+            49.69330907914615
+          ],
+          [
+            18.365376201926463,
+            49.69337093065703
+          ],
+          [
+            18.36536284615733,
+            49.693378407886236
+          ],
+          [
+            18.365386037154625,
+            49.693395743308194
+          ],
+          [
+            18.365351362695783,
+            49.69341522297442
+          ],
+          [
+            18.365328298108533,
+            49.693397984722644
+          ]
+        ]
+      ],
+      "areaM2": 86.70089999900665,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025, doložené čelní okna a terasa s kovovým zábradlím, 10 kontrol, přibližná střecha; skryté stěny neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193050-Bruzovska-1102-studie-v1.glb.gz",
+      "compressedSHA256": "09c0589935580c8b90a04ff6d1e719806cddfe88af45e903792bf8499535ce47",
+      "mapPreflight": {
+        "model": "BP-20193050",
+        "address": "Bruzovská 1102, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
