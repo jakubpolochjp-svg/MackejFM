@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY552-CANDIDATE",
+  "stage": "CITY552-VERIFIED",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city552_pending_game_qa",
+  "status": "city552_verified",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1260,16 +1260,16 @@
     "nearTriangles": 1002138,
     "farTriangles": 902046,
     "sourceImages": 1762,
-    "sourceUniqueImages": 1153,
-    "webGL2ModelsPassed": 394,
-    "webGL2CellsPassed": 115,
-    "fallbackTargets": 394,
-    "visualComparisonPending": true,
+    "sourceUniqueImages": 1178,
+    "webGL2ModelsPassed": 400,
+    "webGL2CellsPassed": 116,
+    "fallbackTargets": 400,
+    "visualComparisonPending": false,
     "drivePending": false,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
-    "webGL2AllNewPassed": 0,
-    "webGL2ViewsPassed": 121,
+    "webGL2AllNewPassed": 6,
+    "webGL2ViewsPassed": 130,
     "webGL2Errors": 0,
     "driveDistanceM": 39.29313456640127,
     "driveStopped": true,
@@ -1340,7 +1340,13 @@
       "city546IsolatedV1": "a20db750b10228eddcc8a713c115e2d89703e03bbd002eebe11811ee88465357",
       "city546Q1InitialLog": "96009cf946aae80c18a36b3f970db32ee00798bf0a7f059aac9ffa4f83b04dbd",
       "city546Q1R2Log": "7683cd36ec31a1cadf88242fc25675311f637157c3fceb86f121250545d16d4d",
-      "city546IsolatedR2": "fb8cf684a0d64dc83ad3228b6d1aa5a6e9b3d9a1ce030dae8f5afdabe6844bd6"
+      "city546IsolatedR2": "fb8cf684a0d64dc83ad3228b6d1aa5a6e9b3d9a1ce030dae8f5afdabe6844bd6",
+      "city552NextQ1": "9edff662243dba011734c13b1d8cac5221377a6830566b8a3834a55a70a50fc7",
+      "city552TargetsQ1": "965b26c72c8f0bcb9902179703606546b927bd990202b57a2c47c07a83ab1e65",
+      "city552FallbackQ1": "0c2c796d809c3294d1fbba9f8dfeb67cdbf93884419869ccae7d937b758afc3a",
+      "city552EagerQ1": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073",
+      "city552Isolated": "cbd52c1510464600b814b63675860df207cd974105949cd1cf5c528c526f2be2",
+      "city546NextReference": "e90ae5301ef4b8f88b7cf08ae9361ff415da275709de7af24d29d0f5c80b6ca6"
     },
     "expectedFallbackTargets": 400,
     "qaViewport": {
@@ -1348,16 +1354,14 @@
       "height": 270,
       "quality": 1,
       "ordinaryQ1Passed": true,
-      "ordinaryQ1Initial720CrashAfterSixNewViews": true,
       "isolatedWidth": 720,
       "isolatedHeight": 404,
       "isolatedQuality": 2,
+      "isolatedQ2Passed": true,
       "ordinaryQ2NotRepeated": true,
       "ordinaryDirectCycleNotVerified": true,
       "productionSettingsChanged": false,
-      "driveNotRepeated": true,
-      "isolatedQ2Passed": true,
-      "isolatedQ2R2AffectedCellPassed": true
+      "driveNotRepeated": true
     },
     "driveCheckedThisIncrement": false,
     "driveSourceRelease": "CITY541"
@@ -1375,7 +1379,7 @@
       "BP-97266566"
     ],
     "candidateTotal": 552,
-    "status": "candidate_pending_webgl",
+    "status": "verified_webgl",
     "previousRelease": "c3502aa7cc84fccc1f65d04a8d4da7c3fbd99e65"
   }
 }

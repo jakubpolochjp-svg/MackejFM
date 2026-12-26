@@ -1,5 +1,9 @@
 # Changelog
 
+## 26. 12. 2026 – CITY552, Zátiší
+- Přidáno šest právně samostatných pracovních studií 3446, 3915, 3520, 3522, 3529, 3822; vlastní WGS84/Bpv/ID, 28 kontrol otvorů a 3547 DMP vzorků bez miss. 552 herních ID (152 eager + 400 lazy v 116 buňkách). Původní payloady/registry/pozice zachovány.
+- Node 24/24 a kompletní SHA/LOD/PNG, Blender a mosty, matched reference 6/6, běžné WebGL q1 9/9, izolované q2 6/6 s fallback/LOD, 32 nových textur, package CRC a launcher všechny prošly. Neověřený stav zakrytých ploch, FPS ani běžný q2 nepovažovat za změřené.
+
 ## 26. 12. 2026 – CITY546
 - Zátiší a Vřesová: 5 samostatných rodinných domů, 546 ID, 2 nové lazy buňky, 26 textur; oprava nižší pravé střechy 3876 zlepšila P90 0,410 → 0,168 m. Izolovaně při q2 5/5 a opětovně zasažená buňka 4/4, běžná hra q1 10/10 pohledů včetně Výkonu. Node 24/24 a SHA/PNG/LOD všech 394 lazy. První běžná q1 relace 720×404 se po všech nových pohledech ukončila pádem; finální 480×270 bez chyb. Jízda posledně CITY541, při čistém modelovém inkrementu neopakována; produkční nastavení beze změny. Tři studie 09/2025, dvě 07/2023, nikoli zaměřené kopie.
 
