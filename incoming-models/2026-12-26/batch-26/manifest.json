@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 26,
+  "models": [
+    {
+      "modelId": "BP-20200048",
+      "file": "modely/BP-20200048-na-vyhlidce-2111-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2111, Frýdek-Místek (Frýdek)",
+      "so": "20200048",
+      "am": "20436084",
+      "bu": "BU.2428155",
+      "fingerprintSHA256": "e61f600efa07376c97cfd550ceed549e8dc872ff95650b12e0f84964833cd9d7",
+      "bytes": 709304,
+      "pivotWGS84": [
+        18.362081035120415,
+        49.68946982821002
+      ],
+      "kotvaBpv": 334.3329162597656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36216613435602,
+            49.689496356923755
+          ],
+          [
+            18.36204168205999,
+            49.689524885752576
+          ],
+          [
+            18.361996373306756,
+            49.68944371250554
+          ],
+          [
+            18.362119273630924,
+            49.689414286323114
+          ],
+          [
+            18.36216613435602,
+            49.689496356923755
+          ]
+        ]
+      ],
+      "areaM2": 91.73150000001122,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2111 SO20200048: 09/2025 ho-yKCMZ8D79rAbQ79cuJQ (49.6893334,18.3620878 heading7°). Bílý jižní štít, hnědá okna, dvě horní dvojvýplně, dvě dolní, úzké podkrovní okno, dva nízké suterénní otvory. Tmavá šikmá střecha a doložený vyšší boční vikýř, šedý sokl. 09/2025 sedm skutečných otvorů, šedý sokl, doložený boční vikýř. DMP v jednom výrazném nízkém okrajovém vzorku max9.042 m, P90 0.346 m. Ostatní fasády neutrální. 7 kontrol otvorů, 367 DMP paprsků, P90 0.346 m, max 9.042 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200048-na-vyhlidce-2111-studie-v1.glb.gz",
+      "compressedSHA256": "6a214f47a774466913c24c73892a5d2c6f94d212a7cc6a6edd9a65eacca70cad",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730662",
+        "iou": 0.91296
+      }
+    },
+    {
+      "modelId": "BP-20200056",
+      "file": "modely/BP-20200056-na-vyhlidce-2112-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2112, Frýdek-Místek (Frýdek)",
+      "so": "20200056",
+      "am": "20436092",
+      "bu": "BU.2422991",
+      "fingerprintSHA256": "f50988e542017b5bd3412605a825d454978b7e143e057fc2efe2c348426bfa42",
+      "bytes": 714232,
+      "pivotWGS84": [
+        18.362329097495007,
+        49.68941265940212
+      ],
+      "kotvaBpv": 334.0111389160156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36225575838713,
+            49.68938308035054
+          ],
+          [
+            18.36237482929025,
+            49.68935741359256
+          ],
+          [
+            18.362414324591494,
+            49.689434116403504
+          ],
+          [
+            18.36229594398974,
+            49.689459821160206
+          ],
+          [
+            18.362256437730544,
+            49.68946838685526
+          ],
+          [
+            18.362244116861905,
+            49.689444519897194
+          ],
+          [
+            18.362283623104172,
+            49.68943595420626
+          ],
+          [
+            18.36225575838713,
+            49.68938308035054
+          ]
+        ]
+      ],
+      "areaM2": 89.67470000032044,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2112 SO20200056: 09/2025 FZrRXDUQaOcYqoDIAn3DSA (49.68935,18.36231 heading7°) a CP3vEyUNZAw7JG00sFB2bQ heading7°. Bílý jižní štít, velké centrální dvojokno, dvě velmi úzká boční okénka, dvě skutečná dolní hnědá dvojokna; tmavá krytina, boční křížový plášť. Spodní fasáda zakrytá, bez domyšlených otvorů. 09/2025 pět skutečných otvorů, bílá omítka a tmavá křížová krytina; složitý boční plášť a nízká přístavba geometricky aproximovány; P90 .938 m, max6.012 m. Zadní a zakryté části neutrální. 5 kontrol otvorů, 358 DMP paprsků, P90 0.938 m, max 6.012 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200056-na-vyhlidce-2112-studie-v1.glb.gz",
+      "compressedSHA256": "11d3dc929a0a993223d0a1e0581e6bc1715ba785447ce1542881a7a3e4cef65c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730393",
+        "iou": 0.89794
+      }
+    },
+    {
+      "modelId": "BP-20200064",
+      "file": "modely/BP-20200064-na-vyhlidce-2113-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2113, Frýdek-Místek (Frýdek)",
+      "so": "20200064",
+      "am": "20436106",
+      "bu": "BU.2434310",
+      "fingerprintSHA256": "2827eaf19bf2dcaf1e397ef3e93955b7423c2fe731c42f1a29d2a8b484ed64d5",
+      "bytes": 512676,
+      "pivotWGS84": [
+        18.36258972325954,
+        49.68935758068552
+      ],
+      "kotvaBpv": 332.43829345703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362550203055118,
+            49.68940648604007
+          ],
+          [
+            18.362503404941922,
+            49.68932180233902
+          ],
+          [
+            18.362626419346753,
+            49.689292562393284
+          ],
+          [
+            18.362674093006202,
+            49.68937693323951
+          ],
+          [
+            18.36262069807434,
+            49.689389608070925
+          ],
+          [
+            18.36263550013614,
+            49.68941577694415
+          ],
+          [
+            18.362574055997005,
+            49.68943044552759
+          ],
+          [
+            18.362559253963333,
+            49.6894042766467
+          ],
+          [
+            18.362550203055118,
+            49.68940648604007
+          ]
+        ]
+      ],
+      "areaM2": 109.49385000072836,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2113 SO20200064: 09/2025 CP3vEyUNZAw7JG00sFB2bQ (49.6892434,18.3625231 heading7°). Žluto-okrová omítka, hnědá výplň, skutečných šest oken: dvě dole, tři v horním podlaží a jedno úzké nejvýše; šedý lem střechy. Nízká zadní zákonná přístavba z DMP, vegetací zakrytá fasáda bez doplnění. 09/2025 šest doložených oken, žlutý štít, šedý lem a nižší zadní přístavek. P90 .329 m, max3.775 m, neověřené zadní a boční fasády neutrální. 6 kontrol otvorů, 436 DMP paprsků, P90 0.329 m, max 3.775 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200064-na-vyhlidce-2113-studie-v1.glb.gz",
+      "compressedSHA256": "aa7ceeb90e737104b08ca160e8c6e3daf245b37bb93009c12c33de4c5284ab82",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91729878",
+        "iou": 0.92551
+      }
+    },
+    {
+      "modelId": "BP-20202202",
+      "file": "modely/BP-20202202-na-vyhlidce-2337-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2337, Frýdek-Místek (Frýdek)",
+      "so": "20202202",
+      "am": "20438311",
+      "bu": "BU.2430512",
+      "fingerprintSHA256": "291fe7ac5208053e88ad0a57d8447be6c01304596f02e72f88b146e64e5e6109",
+      "bytes": 768152,
+      "pivotWGS84": [
+        18.36286568438464,
+        49.68931770572721
+      ],
+      "kotvaBpv": 331.2734069824219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362930223489464,
+            49.68931458680182
+          ],
+          [
+            18.362967928931663,
+            49.68938370174765
+          ],
+          [
+            18.362864596144433,
+            49.68940707612271
+          ],
+          [
+            18.362841447161614,
+            49.689360687667886
+          ],
+          [
+            18.362836264998734,
+            49.68935137961155
+          ],
+          [
+            18.362829514593066,
+            49.68933810537637
+          ],
+          [
+            18.3628017182794,
+            49.68934433730655
+          ],
+          [
+            18.362757733186506,
+            49.68926260555112
+          ],
+          [
+            18.362885777128955,
+            49.68923319067529
+          ],
+          [
+            18.362930223489464,
+            49.68931458680182
+          ]
+        ]
+      ],
+      "areaM2": 157.84729999883837,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2337 SO20202202: 09/2025 v1GSMy4DgaYHvbiG6bLjuA (49.6891811,18.3628104 heading7°), č.p. 2337 patrné na stěně. Oranžovo-béžový štít, hnědé lemování, šest skutečných oken, jeden doložený nízký suterénní otvor. Výrazně složitý křížový plášť a nízká zadní hmota podle DMP/ortofota; samostatná sousední garáž nezapočtena. 09/2025 přímo přečtené č.p., sedm doložených otvorů, oranžový štít, složitá vyšší a nižší střešní hmota; P90 .948 m, max6.700 m, tvar skrytých polí aproximován. Samostatná garáž mimo model. 7 kontrol otvorů, 631 DMP paprsků, P90 0.948 m, max 6.700 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202202-na-vyhlidce-2337-studie-v1.glb.gz",
+      "compressedSHA256": "8d1707ecbc0202cc7067630ff6678132a5d07082797c9da04639d6286436ebd3",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730066",
+        "iou": 0.94756
+      }
+    },
+    {
+      "modelId": "BP-20200081",
+      "file": "modely/BP-20200081-na-vyhlidce-2115-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2115, Frýdek-Místek (Frýdek)",
+      "so": "20200081",
+      "am": "20436122",
+      "bu": "BU.2435806",
+      "fingerprintSHA256": "3279ab2432bedaa89c9a651428cc499fa9d46ae5a6cff203955418fd0e6027e4",
+      "bytes": 722556,
+      "pivotWGS84": [
+        18.36334411219576,
+        49.68916807699054
+      ],
+      "kotvaBpv": 330.05755615234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363382749509654,
+            49.68911478440425
+          ],
+          [
+            18.36343019704736,
+            49.68919237507067
+          ],
+          [
+            18.36333543124138,
+            49.68921405516075
+          ],
+          [
+            18.363302602917425,
+            49.68922154454684
+          ],
+          [
+            18.36327054043296,
+            49.689161402160245
+          ],
+          [
+            18.363260360883224,
+            49.689142435320036
+          ],
+          [
+            18.363382749509654,
+            49.68911478440425
+          ]
+        ]
+      ],
+      "areaM2": 88.81030000036785,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2115 SO20200081: 09/2025 BDooc5X5ri5dGQ_R5alFcg (49.6890468,18.3633422 heading7°). Hrubá šedobéžová omítka s okrovým úzkým středovým polem mezi dvojicí dvojoken a spodními trojokny, dvě větrací suterénní okna, skutečné trojúhelníkové okno pod hřebenem. Červená pálená krytina, na východní straně skutečná příčná střešní hmota. 09/2025 sedm otvorů včetně trojúhelníkového podkroví; šedý štít s okrovým polem, skutečná příčná střešní hmota, červená krytina; P90 .673 m, max8.136 m, skryté části neutrální. 7 kontrol otvorů, 356 DMP paprsků, P90 0.673 m, max 8.136 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200081-na-vyhlidce-2115-studie-v1.glb.gz",
+      "compressedSHA256": "73c5ff4c6e9d27cbbe3b65d2c67bd2ad9c552a705846ecae77d5bda864e25b3c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730102",
+        "iou": 0.92156
+      }
+    },
+    {
+      "modelId": "BP-20202385",
+      "file": "modely/BP-20202385-na-vyhlidce-2355-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2355, Frýdek-Místek (Frýdek)",
+      "so": "20202385",
+      "am": "20438494",
+      "bu": "BU.2433964",
+      "fingerprintSHA256": "57567b61005b1c0babb55b1d74cf58462f06174a0e32cf679ba888a3d83bc6d7",
+      "bytes": 721212,
+      "pivotWGS84": [
+        18.36373489847602,
+        49.68907185142298
+      ],
+      "kotvaBpv": 329.3505554199219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363826073284933,
+            49.68908979498166
+          ],
+          [
+            18.363674173666148,
+            49.68913468272932
+          ],
+          [
+            18.36365729514918,
+            49.689110565441936
+          ],
+          [
+            18.363690841808936,
+            49.68910076942026
+          ],
+          [
+            18.363652667964786,
+            49.68904588562024
+          ],
+          [
+            18.363771538031312,
+            49.68901109308035
+          ],
+          [
+            18.363826073284933,
+            49.68908979498166
+          ]
+        ]
+      ],
+      "areaM2": 98.19700000024761,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2355 SO20202385: 09/2025 W7wjWOzLcLfTwWQmx9HR4A (49.6889344,18.3637474 heading7°), č.p. na navigační hlavičce odpovídá poloze. Světle modrošedý štít, dvě horní a dvě dolní hnědá dvojokna, úzké malé podkrovní okno, dva suterénní otvory v nízkém kamenném soklu. Boční nástavba a nižší přístavba z DMP, zadní fasáda bez domyšlených otvorů. 09/2025 sedm skutečných otvorů, modrošedý štít a nízký sokl. Složitý křížový plášť a nižší přístavba z DMP, P90 .992 m, max9.605 m (výslovné omezení); skryté stěny neutrální. 7 kontrol otvorů, 394 DMP paprsků, P90 0.992 m, max 9.605 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202385-na-vyhlidce-2355-studie-v1.glb.gz",
+      "compressedSHA256": "75169c86bfaadb58880d93830ea830696bb0e0ba7574cf214f6e75ba571c7dc6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730310",
+        "iou": 0.91101
+      }
+    }
+  ]
+}

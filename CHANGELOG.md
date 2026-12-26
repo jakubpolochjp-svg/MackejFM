@@ -1,5 +1,9 @@
 # Changelog
 
+## 26. 12. 2026 – CITY633, větší dávka K Lesu / Borová / Zátiší / Vřesová / Rybnická / Na Vyhlídce
+- 49 nových samostatných pracovních GLB (46 domů a 3 samostatné garáže), 633 herních ID (152 eager + 481 lazy ve 151 buňkách), původní 584 ID/registry/payloady zachovány. Doložené zdroje, jednotlivá omezení a kontroly jsou v osmi manifestech batch-19–26.
+- 24/24 Node a plná SHA/LOD/PNG, matched reference 13/13, běžná q1 16/16, skutečné izolované q2 49/49 s fallback/LOD a 258 texturami, package+launcher prošly. Jízda 36.31 m se zastavením. Produkční nastavení beze změny, FPS na cílovém zařízení neověřeny.
+
 ## 26. 12. 2026 – CITY584, K Lesu
 - Osm právně samostatných pracovních studií 3495, 3427, 3304, 3497, 1819, 3254, 1818 a 2521; vlastní WGS84/Bpv/ID, 36 kontrol otvorů a 4412 DMP vzorků bez miss. 584 herních ID (152 eager + 432 lazy ve 133 buňkách), původní payloady/registry/pozice zachovány. Datované podklady 06/2023; skryté části neutrální, nejde o zaměřené kopie.
 - Node 24/24 a úplná SHA/LOD/PNG, Blender a mosty, matched reference 8/8, běžné WebGL q1 11/11, izolované q2 8/8 s fallback/LOD, 42 nových textur, package CRC a launcher všechny prošly. Jízda 36.56 m se zastavením a kontrolou trajektorie; produkční nastavení beze změny. FPS a běžný q2 neověřeny.

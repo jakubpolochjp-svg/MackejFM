@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 06/2023 + ČÚZK orthophoto",
+  "batch": 25,
+  "models": [
+    {
+      "modelId": "BP-20207956",
+      "file": "modely/BP-20207956-rybnicka-2915-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2915, Frýdek-Místek (Frýdek)",
+      "so": "20207956",
+      "am": "20444061",
+      "bu": "BU.2429943",
+      "fingerprintSHA256": "60b17c61396f06b7a058662f2a4aa93ac6a14c4c0ab7eefb901f064cecb97151",
+      "bytes": 494064,
+      "pivotWGS84": [
+        18.350858252398588,
+        49.69706186877183
+      ],
+      "kotvaBpv": 332.2906799316406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350864821472374,
+            49.69710815958942
+          ],
+          [
+            18.350799580521688,
+            49.69712622294523
+          ],
+          [
+            18.35074760172006,
+            49.697047204170104
+          ],
+          [
+            18.350923041312406,
+            49.696998123273715
+          ],
+          [
+            18.350954478625912,
+            49.69704596332827
+          ],
+          [
+            18.35093936453803,
+            49.6970509059781
+          ],
+          [
+            18.350956590138516,
+            49.69707766108269
+          ],
+          [
+            18.3509732443419,
+            49.69707370556379
+          ],
+          [
+            18.350975537620506,
+            49.69707744115399
+          ],
+          [
+            18.350894274476815,
+            49.69709994604335
+          ],
+          [
+            18.35089052058506,
+            49.697095678858545
+          ],
+          [
+            18.35086208127105,
+            49.69710358729138
+          ],
+          [
+            18.350864821472374,
+            49.69710815958942
+          ]
+        ]
+      ],
+      "areaM2": 126.72524999991869,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2915 SO20207956: 06/2023 0NVa4khKw4RaUjF-qxRZTA (49.6971758,18.3509316 heading195°). Severní fasáda; starší šedé stěny, skutečný ustoupený kamenný střed se dvěma dvojokny a jedním dvojoknem soklu, na pravém křídle dva menší otvory, na levém nízká dvoukřídlá garáž. Před horním levým polem bílá vystouplá plocha, podél boku částečně patrné balkonové zábradlí. Nejde o dům 2908 uvedený v navigační hlavičce, geometrie a poloha určují protější 2915. Severní WFS ustoupení, suterénní a dvě horní dvojokna, dvě drobná okna a dvoukřídlá garáž; kamenný střed a horní vystouplá plocha. Částečně patrný boční balkon není celý odměřen, nepřidán. 6 kontrol otvorů, 506 DMP paprsků, P90 0.110 m, max 0.710 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207956-rybnicka-2915-studie-v1.glb.gz",
+      "compressedSHA256": "0dfbb662dcb866d095b3c067db78d6c13b16f53dd1e2657315ac0d45d7fcd2a5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536071",
+        "iou": 0.91492
+      }
+    },
+    {
+      "modelId": "BP-20210531",
+      "file": "modely/BP-20210531-rybnicka-3203-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 3203, Frýdek-Místek (Frýdek)",
+      "so": "20210531",
+      "am": "20446641",
+      "bu": "BU.2439389",
+      "fingerprintSHA256": "6d20b466ee24fbd4bed21a0ab2b41a697f53adc287fd1e284029e90c70b64d69",
+      "bytes": 496412,
+      "pivotWGS84": [
+        18.35091827353103,
+        49.69736493134156
+      ],
+      "kotvaBpv": 333.3045654296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351006391096647,
+            49.69738484881021
+          ],
+          [
+            18.350878444049236,
+            49.69741967153375
+          ],
+          [
+            18.350830206989524,
+            49.697345009577724
+          ],
+          [
+            18.350958015764377,
+            49.69731017930106
+          ],
+          [
+            18.351006391096647,
+            49.69738484881021
+          ]
+        ]
+      ],
+      "areaM2": 90.11470000052097,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3203 SO20210531: 06/2023 stejná kamera heading7°. Jižní bílá fasáda s oranžovým pravoúhlým polem kolem levého horního okna; čtyři skutečná okna, spodní garáž a pravý úzký suterénní otvor. Šedý kamenný sokl, plochá střecha, viditelný malý kus bočního balkonu. Jižní biaxiální čtyři okna, spodní garáž a suterénní otvor, oranžová plocha; boční balkon nekompletní, nepřidán. 6 kontrol otvorů, 359 DMP paprsků, P90 0.068 m, max 0.262 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210531-rybnicka-3203-studie-v1.glb.gz",
+      "compressedSHA256": "6dd5403f9a275e187aede36de6f6aa6d019975ca7056d6cef1b0a48239e111ac",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535935",
+        "iou": 0.91458
+      }
+    },
+    {
+      "modelId": "BP-20207883",
+      "file": "modely/BP-20207883-rybnicka-2908-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2908, Frýdek-Místek (Frýdek)",
+      "so": "20207883",
+      "am": "20443994",
+      "bu": "BU.2431094",
+      "fingerprintSHA256": "5b8eec81dba1ea7159ac967bd69c214ddf85e5802d181e894795153624dad83a",
+      "bytes": 498148,
+      "pivotWGS84": [
+        18.3511574462713,
+        49.697261144597036
+      ],
+      "kotvaBpv": 332.98297119140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35112090758686,
+            49.697319780313656
+          ],
+          [
+            18.351067589840238,
+            49.69723716892296
+          ],
+          [
+            18.351193567523264,
+            49.69720250828597
+          ],
+          [
+            18.351247599457896,
+            49.69728497846942
+          ],
+          [
+            18.35112090758686,
+            49.697319780313656
+          ]
+        ]
+      ],
+      "areaM2": 98.63280000009368,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2908 SO20207883: 06/2023 0NVa4khKw4RaUjF-qxRZTA heading60° + CSS0g578SbdWa7djRMoF0Q (49.6970717,18.3513323 heading315°). Oranžový plášť, skutečné levé okno s bílou obrubou, hluboká lodžie vpravo a jedno okno východního boku. Zelení zakrytý spodek; bez domyšlených otvorů. Dvě veřejné perspektivy, levé horní okno, skutečná hluboká lodžie s jedinou zaznamenanou výplní a jedno boční okno. Vegetací zakrytý spodek neutrální. 3 kontrol otvorů, 394 DMP paprsků, P90 0.103 m, max 0.381 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207883-rybnicka-2908-studie-v1.glb.gz",
+      "compressedSHA256": "78f80dcd297d4554eaf0c000e066ac111d2fe843b7437a05024873ed6aa5f42b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535970",
+        "iou": 0.92335
+      }
+    },
+    {
+      "modelId": "BP-20207891",
+      "file": "modely/BP-20207891-rybnicka-2909-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2909, Frýdek-Místek (Frýdek)",
+      "so": "20207891",
+      "am": "20444001",
+      "bu": "BU.2431110",
+      "fingerprintSHA256": "170160e86ccd6413de8d5cc12fb91fd7e8edb2eb972287922ed6a1a3e9fe0725",
+      "bytes": 660216,
+      "pivotWGS84": [
+        18.35169405436237,
+        49.697113731458
+      ],
+      "kotvaBpv": 333.1904602050781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35173672250944,
+            49.69706160378309
+          ],
+          [
+            18.351781926207654,
+            49.697139256448644
+          ],
+          [
+            18.35165798416931,
+            49.69717005952468
+          ],
+          [
+            18.35160722573502,
+            49.69708064140699
+          ],
+          [
+            18.351660240953535,
+            49.69706776962128
+          ],
+          [
+            18.351666533324412,
+            49.69707921469585
+          ],
+          [
+            18.35173672250944,
+            49.69706160378309
+          ]
+        ]
+      ],
+      "areaM2": 93.50575000041235,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2909 SO20207891: 06/2023 CSS0g578SbdWa7djRMoF0Q heading79° a Z40sDhUu_RF85x2XRXYMBw (49.696965,18.351724 heading359°). Šedobéžová omítka, hnědý lem střechy, skutečné západní tmavé dvojokno, jižní dvojokno a širší trojokno, spodní úzký vstup pod dřevěnou balkonovou balustrádou; zdokumentovaný kamenný sokl. Levá vyšší část má kopírovaný zákonný výstupek. Dvě veřejné perspektivy, ověřená tři okna a úzký vstup, dřevěný balkon zjednodušený, kamenný sokl. Zadní fasáda neutrální. 4 kontrol otvorů, 375 DMP paprsků, P90 0.106 m, max 0.241 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207891-rybnicka-2909-studie-v1.glb.gz",
+      "compressedSHA256": "2acbb7873c516d53a1db7388ee7dacaf53dc821363b88530e8fc0ae3f53166c2",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536017",
+        "iou": 0.92316
+      }
+    },
+    {
+      "modelId": "BP-147656842",
+      "file": "modely/BP-147656842--SO147656842-studie-v1.glb",
+      "version": 1,
+      "address": "Samostatná garáž SO147656842, Rybnická, Frýdek-Místek (Frýdek)",
+      "so": "147656842",
+      "am": null,
+      "bu": "BU.4294339",
+      "fingerprintSHA256": "6076226327c795d7ba72b654ef62f15f6640b74f5b9eed8fe9f13b9df5b697f8",
+      "bytes": 332348,
+      "pivotWGS84": [
+        18.351266118800655,
+        49.69700940583962
+      ],
+      "kotvaBpv": 332.2640075683594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35130894256479,
+            49.69702776385667
+          ],
+          [
+            18.351256556666556,
+            49.697042204095354
+          ],
+          [
+            18.35122316976321,
+            49.696991188874904
+          ],
+          [
+            18.35127585529,
+            49.696976584685906
+          ],
+          [
+            18.35130894256479,
+            49.69702776385667
+          ]
+        ]
+      ],
+      "areaM2": 25.413499999529506,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- SO147656842: 06/2023 CSS0g578SbdWa7djRMoF0Q heading211° a vedlejší I_ihFqp0acv9CPz2wiFrxA heading245°. Samostatná garáž/plochá střecha, šedá hrubá omítka, rezavě vínové dvoukřídlé dveře, na východní boční ploše skutečné dlouhé sklobetonové pole. Samostatná garáž, přední dvoukřídlá vrata a skutečné boční sklobetonové pole, zcela samostatný objekt bez č.p. 2 kontrol otvorů, 101 DMP paprsků, P90 0.085 m, max 0.148 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-147656842--SO147656842-studie-v1.glb.gz",
+      "compressedSHA256": "33d42f559cbf7462aeb9050075abb473a644b9487a484f790f383fd05da423d4",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.671968762",
+        "iou": 0.85875
+      }
+    },
+    {
+      "modelId": "BP-49199838",
+      "file": "modely/BP-49199838--SO49199838-studie-v1.glb",
+      "version": 1,
+      "address": "Samostatná garáž SO49199838, Rybnická, Frýdek-Místek (Frýdek)",
+      "so": "49199838",
+      "am": null,
+      "bu": "BU.982987",
+      "fingerprintSHA256": "9b7752393124b88cda822b558f67935c3c27a4f4320c54d8874ee364a366af7a",
+      "bytes": 336380,
+      "pivotWGS84": [
+        18.35043488998727,
+        49.69721365183854
+      ],
+      "kotvaBpv": 332.47576904296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35043291767475,
+            49.697162156652546
+          ],
+          [
+            18.350489547764504,
+            49.69725027454381
+          ],
+          [
+            18.35043696464759,
+            49.69726515474604
+          ],
+          [
+            18.35038018479591,
+            49.69717711881104
+          ],
+          [
+            18.35043291767475,
+            49.697162156652546
+          ]
+        ]
+      ],
+      "areaM2": 44.00505000049165,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- SO49199838: 06/2023 C0WPPgqLclS0ckThcBFy8g (49.6973054,18.3504862 heading183°). Samostatná dlouhá garáž, přední hluboké ostění, béžová dvoukřídlá vrata se svislými žebry, malý tmavý otvor dolního průčelí, stárnoucí šedá omítka. Samostatná garáž, hluboké ostění, svisle žebrovaná vrata a drobný spodní otvor, ostatní strany neutrální. 2 kontrol otvorů, 174 DMP paprsků, P90 0.102 m, max 0.516 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-49199838--SO49199838-studie-v1.glb.gz",
+      "compressedSHA256": "77529d50bd68b826c59693489846cc308cc8157db200b15adeba1aca9a18a218",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535925",
+        "iou": 0.91875
+      }
+    }
+  ]
+}

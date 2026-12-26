@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 06/2023 + ČÚZK orthophoto",
+  "batch": 23,
+  "models": [
+    {
+      "modelId": "BP-20207921",
+      "file": "modely/BP-20207921-rybnicka-2912-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2912, Frýdek-Místek (Frýdek)",
+      "so": "20207921",
+      "am": "20444036",
+      "bu": "BU.2422695",
+      "fingerprintSHA256": "8bac39b7abfea60fd53e25e5d3aa40b7235334cbb2a703a958b903c4f335da11",
+      "bytes": 635672,
+      "pivotWGS84": [
+        18.352186811418335,
+        49.6969919455017
+      ],
+      "kotvaBpv": 332.9635314941406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35228612645341,
+            49.69698348197206
+          ],
+          [
+            18.352316756808076,
+            49.697022614823844
+          ],
+          [
+            18.352148035568497,
+            49.69707883505666
+          ],
+          [
+            18.3521175592041,
+            49.69704277854544
+          ],
+          [
+            18.352071154160676,
+            49.697059353062066
+          ],
+          [
+            18.35202731011653,
+            49.69700532611955
+          ],
+          [
+            18.35207588464777,
+            49.6969913073458
+          ],
+          [
+            18.352085812370227,
+            49.697003674398694
+          ],
+          [
+            18.35212847148084,
+            49.69698914946621
+          ],
+          [
+            18.352095210546,
+            49.696947796376826
+          ],
+          [
+            18.35225576593688,
+            49.69689338249834
+          ],
+          [
+            18.35230279479043,
+            49.6969783540254
+          ],
+          [
+            18.35228612645341,
+            49.69698348197206
+          ]
+        ]
+      ],
+      "areaM2": 230.8137999997169,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2912 SO20207921: 06/2023 qgD0thkPsMLR0BeZmK97lw (49.6968615,18.3521175 h336 heading19°). Skutečné č.p. 2912 na bílé omítce, hnědý vodorovný dřevěný pás nízké stupňovité střechy, skutečné trojdílné velké hnědé prosklení ve střední nižší části, jedno vysoké svislé hnědé okno v pravé vyšší části, vlevo částečně patrné tmavé dveře, dva komíny s krytkou. Vegetací zakrytý spodek a zadní plochy neutrální. 06/2023 ověřené č.p., tři skutečné otvory, tři střešní hmoty podle DMP a dokumentované fasády. Vegetací zakryté části neutrální, přesný výškový styk aproximovaný. 3 kontrol otvorů, 925 DMP paprsků, P90 0.141 m, max 1.242 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207921-rybnicka-2912-studie-v1.glb.gz",
+      "compressedSHA256": "373a20461a468da7551d6f161f83de15d2b47abd95dd6d061ae054fb063ecffa",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535882",
+        "iou": 0.93877
+      }
+    },
+    {
+      "modelId": "BP-20202512",
+      "file": "modely/BP-20202512-rybnicka-2368-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2368, Frýdek-Místek (Frýdek)",
+      "so": "20202512",
+      "am": "20438621",
+      "bu": "BU.2443547",
+      "fingerprintSHA256": "195a76bde31d132252c2352da8944bebad27c05736b6a5d6dc96280f20e09fb2",
+      "bytes": 868584,
+      "pivotWGS84": [
+        18.352814505216145,
+        49.696908170690435
+      ],
+      "kotvaBpv": 333.0089111328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.352845912075292,
+            49.69684619518193
+          ],
+          [
+            18.352892794378793,
+            49.69690571275282
+          ],
+          [
+            18.352901149521152,
+            49.69691627873929
+          ],
+          [
+            18.35291033080518,
+            49.69692797299353
+          ],
+          [
+            18.35278309424117,
+            49.69697014561081
+          ],
+          [
+            18.352718675666438,
+            49.69688836773025
+          ],
+          [
+            18.352845912075292,
+            49.69684619518193
+          ]
+        ]
+      ],
+      "areaM2": 105.29485000040893,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2368 SO20202512: 06/2023 dkg5s-JDSDCCpXGEn9Dx_g (49.6969494,18.3526412 h336 heading110°). Západní skutečný šedobéžový hrubý štít, šedý sokl, trojúhelníkové vrcholové okno, jedno horní hnědé dvojokno, dvě přízemní hnědá dvojokna, dvě vodorovná suterénní okna. Dva cihlové trojúhelníkové fragmenty nejsou okna. Viditelná hnědá křížová sedlová střecha, střechy vzadu nejisté. DMP odlehlé nízké body a geometrie křížení přiznány. 06/2023 průkazný západní štít, šest skutečných otvorů, dva cihlové trojúhelníky jako materiál; složitá křížová střecha s DMP P90 .757 m a ojedinělým výrazným nízkým vzorkem (max9.111 m). Neověřený zadní plášť, studie. 6 kontrol otvorů, 419 DMP paprsků, P90 0.757 m, max 9.111 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202512-rybnicka-2368-studie-v1.glb.gz",
+      "compressedSHA256": "5521bc9172ea3c447382bf0c9c848ceb2340cd6bda1d1abaf6100a25cda679f2",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535932",
+        "iou": 0.92774
+      }
+    },
+    {
+      "modelId": "BP-20205911",
+      "file": "modely/BP-20205911-rybnicka-2708-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2708, Frýdek-Místek (Frýdek)",
+      "so": "20205911",
+      "am": "20442025",
+      "bu": "BU.2008501",
+      "fingerprintSHA256": "1330162dfbd3dea09994645e08e697695ac1d5169d0b323cb035aad4114d4db7",
+      "bytes": 506800,
+      "pivotWGS84": [
+        18.35311847672951,
+        49.69671419764504
+      ],
+      "kotvaBpv": 331.79437255859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.353015710118978,
+            49.69670304906964
+          ],
+          [
+            18.353047618444762,
+            49.69669307528922
+          ],
+          [
+            18.353105800027155,
+            49.696675795190046
+          ],
+          [
+            18.353161654573995,
+            49.69665928929625
+          ],
+          [
+            18.353213764154123,
+            49.69673308052311
+          ],
+          [
+            18.35309973961097,
+            49.696766776978684
+          ],
+          [
+            18.353080258816192,
+            49.69673917624471
+          ],
+          [
+            18.353049111351677,
+            49.69674865052253
+          ],
+          [
+            18.353015710118978,
+            49.69670304906964
+          ]
+        ]
+      ],
+      "areaM2": 95.77324999873976,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2708 SO20205911: 06/2023 yQj6RW0UwTF89Y3YaIEK9g (49.6966186,18.3530131 h334 heading35°). Dvoupatrová lososová fasáda s bledě růžovým vyšším centrálním polem, dvě hnědá dvojokna ve střední ose, dvě hnědá trojokna v pravé ose, dvě malá suterénní okna, zapuštěná hnědá garáž a vstup se svislým prosklením pod plochou stříškou s jedním kruhovým sloupem, betonové schůdky. Boční pohled BQh7Et-z5VFLiObGb4RjZg (49.696509,18.3533976 h333 heading0°) potvrzuje barvu pravého okraje, skrytá boční plocha neutrální. 06/2023 dva průkazné pohledy, osm skutečných otvorů, dvě zóny odstínu, plochá střecha s přechodem, vstupní stříška a sloup. Boční a zadní plochy bez odvozených otvorů. 8 kontrol otvorů, 384 DMP paprsků, P90 0.123 m, max 3.068 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205911-rybnicka-2708-studie-v1.glb.gz",
+      "compressedSHA256": "b76aede55ffa6c69b369e5c40e7847401999cc8718cb9d357db2632a641c6a33",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535916",
+        "iou": 0.91462
+      }
+    },
+    {
+      "modelId": "BP-20205694",
+      "file": "modely/BP-20205694-rybnicka-2686-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2686, Frýdek-Místek (Frýdek)",
+      "so": "20205694",
+      "am": "20441801",
+      "bu": "BU.2452296",
+      "fingerprintSHA256": "bea7a5aea4c6d5a9675d5a2ac9904bc99bd13490a1d62374a544ef2bd860f8ca",
+      "bytes": 496728,
+      "pivotWGS84": [
+        18.35348907532365,
+        49.69660743094176
+      ],
+      "kotvaBpv": 330.9710388183594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.353511169028828,
+            49.69655554114622
+          ],
+          [
+            18.353562431058915,
+            49.69663262415037
+          ],
+          [
+            18.353557236356504,
+            49.696634052639155
+          ],
+          [
+            18.35351795883584,
+            49.696645064649566
+          ],
+          [
+            18.353469581769712,
+            49.69665864368615
+          ],
+          [
+            18.353466990275713,
+            49.696659313134774
+          ],
+          [
+            18.35341572836665,
+            49.69658223008943
+          ],
+          [
+            18.353506550219272,
+            49.69655682086617
+          ],
+          [
+            18.353511169028828,
+            49.69655554114622
+          ]
+        ]
+      ],
+      "areaM2": 70.02475000030773,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2686 SO20205694: 06/2023 BQh7Et-z5VFLiObGb4RjZg (49.696509,18.3533976 h333 heading0–50°), č.p. na okně přízemí. Béžový levý dům dvojdomu, dvě bílá dvojokna a dvě trojokna ve dvou podlažích, dvě menší suterénní bílá okna, skutečná hnědá sekční/dvoukřídlá garážová vrata, světlý hrubý sokl. Společný plochý střešní plášť, samostatný GLB, přesný právní styk se 2687. 06/2023 č.p. ověřené, sedm skutečných otvorů včetně garáže, plochá střecha napojená na 2687 na společné absolutní výšce 338.65 m Bpv. Samostatný GLB, nezávislé materiály, zadní neutrální. 7 kontrol otvorů, 280 DMP paprsků, P90 0.080 m, max 0.100 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205694-rybnicka-2686-studie-v1.glb.gz",
+      "compressedSHA256": "986d3d2b04e6224d338b314f83be98a47997a2dc4c259dd509714a98e66f8bcf",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535950",
+        "iou": 0.9217
+      }
+    },
+    {
+      "modelId": "BP-20205708",
+      "file": "modely/BP-20205708-rybnicka-2687-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2687, Frýdek-Místek (Frýdek)",
+      "so": "20205708",
+      "am": "20441819",
+      "bu": "BU.2452292",
+      "fingerprintSHA256": "493e13ce81fcb980835b6f5d8bca670e5db2a1a10586b1464d44ef7d3d2156b1",
+      "bytes": 778708,
+      "pivotWGS84": [
+        18.353584510848098,
+        49.69658073237598
+      ],
+      "kotvaBpv": 330.90667724609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.353606609587317,
+            49.69652885212519
+          ],
+          [
+            18.353657871738413,
+            49.69660593508818
+          ],
+          [
+            18.353655280249765,
+            49.69660660454099
+          ],
+          [
+            18.353606903259447,
+            49.696620183634245
+          ],
+          [
+            18.353562431058915,
+            49.69663262415037
+          ],
+          [
+            18.353511169028828,
+            49.69655554114622
+          ],
+          [
+            18.353606609587317,
+            49.69652885212519
+          ]
+        ]
+      ],
+      "areaM2": 69.99880000072507,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2687 SO20205708: 06/2023 stejný pohled BQh7Et-z5VFLiObGb4RjZg heading50°, č.p. 2687 na fasádě vedle dolního pravého okna. Pravá část; béžový podklad, dva hnědé dřevěné pásy, dvě hnědá trojokna, dvě hnědá dvojokna, hnědá široká garáž, červenohnědý cihelný sokl, zadní neutrální. Samostatný GLB a přesný WFS styk s 2686. Společná krytina zachována na stejné absolutní výšce. 06/2023 č.p. ověřené, pět skutečných otvorů včetně samostatné garáže, dřevěné pásy a cihelný sokl. Společná střecha 338.65 m Bpv s 2686, samostatný GLB. DMP má ojedinělý výrazný nízký vzorek, P90 0.100 m, max7.070 m, omezení přiznáno; zadní neutrální. 5 kontrol otvorů, 281 DMP paprsků, P90 0.100 m, max 7.070 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205708-rybnicka-2687-studie-v1.glb.gz",
+      "compressedSHA256": "81cbf7dca59b7fa7345d63196323a393d9a1aecfdd4ed8aa58d0a5e5c7d557ce",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535984",
+        "iou": 0.91589
+      }
+    }
+  ]
+}

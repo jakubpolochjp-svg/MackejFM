@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 06/2023 + ČÚZK orthophoto",
+  "batch": 24,
+  "models": [
+    {
+      "modelId": "BP-20207531",
+      "file": "modely/BP-20207531-rybnicka-2872-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2872, Frýdek-Místek (Frýdek)",
+      "so": "20207531",
+      "am": "20443641",
+      "bu": "BU.2412276",
+      "fingerprintSHA256": "569db561c3b6d9c1f362b12fd5afaf3e55ac4dcbc6dfbcbbcdb6bc1fc41b1719",
+      "bytes": 487656,
+      "pivotWGS84": [
+        18.353374669468018,
+        49.69635734725719
+      ],
+      "kotvaBpv": 329.5076904296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.353338267826768,
+            49.696313043459384
+          ],
+          [
+            18.35340692943308,
+            49.696293272202844
+          ],
+          [
+            18.353466543671598,
+            49.69638200386215
+          ],
+          [
+            18.353336973743694,
+            49.69641863458989
+          ],
+          [
+            18.3532827165958,
+            49.69633786750883
+          ],
+          [
+            18.35334338367499,
+            49.69632072413294
+          ],
+          [
+            18.353338267826768,
+            49.696313043459384
+          ]
+        ]
+      ],
+      "areaM2": 105.05860000086294,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2872 SO20207531: 06/2023 0KW9FDI8GQkHPb8Ls2FyxQ (49.6964743,18.3535249 h333 heading228°). Světle zelená omítka, plochá střecha s tmavším zeleným lemem, čtyři skutečné horní otvory zleva: malé čtvercové, širší vodorovné, vysoké bílé dvojokno a malé čtvercové. Šedý kamenný sokl, komín s širokou krytkou. Vegetací zakrytá plocha bez domyšlených otvorů. 06/2023 severní pohled, čtyři skutečné horní otvory, plochá střecha s tmavě zeleným lemem, komín, kamenný sokl; nízký vzorek DMP max3.410 m, P90 0.149 m. Neověřený zadní plášť bez domyšlených otvorů. 4 kontrol otvorů, 419 DMP paprsků, P90 0.149 m, max 3.410 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207531-rybnicka-2872-studie-v1.glb.gz",
+      "compressedSHA256": "29aa5494f068016bebd192699b870187b3f4bb184482dde2ae0d8b522caac2ed",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535963",
+        "iou": 0.92854
+      }
+    },
+    {
+      "modelId": "BP-20196920",
+      "file": "modely/BP-20196920-rybnicka-1766-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 1766, Frýdek-Místek (Frýdek)",
+      "so": "20196920",
+      "am": "20432941",
+      "bu": "BU.2440134",
+      "fingerprintSHA256": "61b02cf9e84cc470db8bccfe6cfab824b5642e562c62da2e0f17ab3f30a9ee89",
+      "bytes": 526168,
+      "pivotWGS84": [
+        18.352064837288072,
+        49.69649192415099
+      ],
+      "kotvaBpv": 330.218017578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35213275903786,
+            49.69642588227843
+          ],
+          [
+            18.35218490756554,
+            49.696506804600645
+          ],
+          [
+            18.352090182830967,
+            49.69653226865775
+          ],
+          [
+            18.351995596109674,
+            49.696557740242184
+          ],
+          [
+            18.35194533450538,
+            49.6964772826413
+          ],
+          [
+            18.352036812318275,
+            49.696452181336674
+          ],
+          [
+            18.35213275903786,
+            49.69642588227843
+          ]
+        ]
+      ],
+      "areaM2": 142.98209999974955,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1766 SO20196920: 06/2023 bePS4GI6Gk5MQ3P9I9uAqQ (49.6964393,18.3522764 h333 heading290°). Šedomodrý východní štít, dvě horní bílá okna a dolní pravé bílé okno s roletou, bílá špaleta, malé vodorovné horní okno částečně v záběru. Červenohnědé lemování střechy a svod, šedý blokový sokl, klimatizační jednotka pod dvojicí horních oken. Ostatní plocha neutrální. 06/2023 východní štít, tři hmotné ověřené okenní otvory, malé čtvrté pod střechou a dvě větrací perforace, bílá špaleta, klimatizační jednotka, červenohnědé lemování. Zadní a boční plochy bez odvozených otvorů; sklon střechy z DMP a neutrální materiál skryté krytiny. 6 kontrol otvorů, 573 DMP paprsků, P90 0.233 m, max 1.264 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20196920-rybnicka-1766-studie-v1.glb.gz",
+      "compressedSHA256": "82644b504917ddf06db9dd7ab8cbdf2c65ec0d4638f57310d1f648cc9cae00cc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535956",
+        "iou": 0.92391
+      }
+    }
+  ]
+}

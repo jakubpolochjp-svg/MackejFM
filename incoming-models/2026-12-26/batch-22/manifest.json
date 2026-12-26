@@ -1,0 +1,481 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025, 06/2023 + ČÚZK orthophoto",
+  "batch": 22,
+  "models": [
+    {
+      "modelId": "BP-27137660",
+      "file": "modely/BP-27137660-vřesova-3458-studie-v1.glb",
+      "version": 1,
+      "address": "Vřesová 3458, Frýdek-Místek (Frýdek)",
+      "so": "27137660",
+      "am": "27662276",
+      "bu": "BU.2313566",
+      "fingerprintSHA256": "d2b4ced425548932795e5d2ca8a3cb90a30d64c1746f6ff8618c3d5f413b2450",
+      "bytes": 692560,
+      "pivotWGS84": [
+        18.353533411274288,
+        49.698671260162904
+      ],
+      "kotvaBpv": 334.5972900390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.353486655019257,
+            49.69873032966377
+          ],
+          [
+            18.353467435215627,
+            49.69870391646118
+          ],
+          [
+            18.353440435783636,
+            49.69866678855013
+          ],
+          [
+            18.353484938338138,
+            49.69865200360962
+          ],
+          [
+            18.353482427161712,
+            49.698647804930346
+          ],
+          [
+            18.353512735314787,
+            49.698638374516975
+          ],
+          [
+            18.353505037699282,
+            49.698627032704366
+          ],
+          [
+            18.35356729045235,
+            49.69860735960598
+          ],
+          [
+            18.353625984593357,
+            49.698687197497186
+          ],
+          [
+            18.353486655019257,
+            49.69873032966377
+          ]
+        ]
+      ],
+      "areaM2": 98.62924999951227,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3458 SO27137660, Vřesová: 09/2025 zHILgAjjYZ1oe8ubkeSnhA (49.6984984,18.3533758 h338 heading31°). Krémová omítka, hnědá keramická sedlová střecha s výškovým posunem okapu podle půdorysu, dvě skutečná hnědá okna (malé čtvercové vlevo a dvojité vpravo), jedno střešní okno, dva skutečné komíny. Samostatnou nízkou vedlejší stavbu SO46459201 a otevřený přístřešek nepřimíchat; zadní neutrální. 09/2025 dvě skutečná okna, dvě komínové hlavice, střešní okno a doložený výškově posunutý okap. Ostatní plocha neutrální, samostatná vedlejší stavba nepřimíchána. 2 kontrol otvorů, 395 DMP paprsků, P90 0.427 m, max 1.391 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27137660-vřesova-3458-studie-v1.glb.gz",
+      "compressedSHA256": "76e3b3d7213a8af7fad54c863640f349c4d16b43eb8bcbcc19db7fd04527e1ad",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536049",
+        "iou": 0.91824
+      }
+    },
+    {
+      "modelId": "BP-27125343",
+      "file": "modely/BP-27125343-zatisi-3448-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3448, Frýdek-Místek (Frýdek)",
+      "so": "27125343",
+      "am": "27649644",
+      "bu": "BU.1798539",
+      "fingerprintSHA256": "c12068f62b8298481ad47477da6a34fddf084ca830c0d6755f7bd3b4b5d0fa1c",
+      "bytes": 713580,
+      "pivotWGS84": [
+        18.352852964124253,
+        49.698274297706135
+      ],
+      "kotvaBpv": 335.1296691894531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.352877431378417,
+            49.698224608964935
+          ],
+          [
+            18.352894630663897,
+            49.698223931538806
+          ],
+          [
+            18.352907724763575,
+            49.69823123929851
+          ],
+          [
+            18.35290912489583,
+            49.698242866138884
+          ],
+          [
+            18.352897259211538,
+            49.698251687396194
+          ],
+          [
+            18.352920277037015,
+            49.69828309211718
+          ],
+          [
+            18.352907237053987,
+            49.69828706640936
+          ],
+          [
+            18.35292812043916,
+            49.698315646657356
+          ],
+          [
+            18.35284641328595,
+            49.69834047456062
+          ],
+          [
+            18.352810361936037,
+            49.6982906667843
+          ],
+          [
+            18.35279775973428,
+            49.69829448469832
+          ],
+          [
+            18.352763119712982,
+            49.69824664947566
+          ],
+          [
+            18.352869743156596,
+            49.698214260171895
+          ],
+          [
+            18.352877431378417,
+            49.698224608964935
+          ]
+        ]
+      ],
+      "areaM2": 96.42040000076794,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3448 SO27125343, Zátiší: 09/2025 fINIPzEoo5kzO9S3m6rbVw (49.6981065,18.3528028 h338 heading11°), č.p. 3448 potvrzeno na gabionové zídce. Béžový jižní štít s dvěma skutečnými horními obloukovými okny, tmavá členitá polovalba, ověřený komplexní půdorys včetně arkýře; 79° týž snímek potvrzuje adresu a vegetací zakryté dolní části, otevřený prostor a vedlejší dům 3534 nezahrnout. Ostatní plocha neutrální. 09/2025 č.p. ověřeno; dvě horní oblouková okna, složitá polovalba a polygonální arkýř podle právní stopy. Dolní fasáda zakrytá, ostatní neutrální. 2 kontrol otvorů, 387 DMP paprsků, P90 0.486 m, max 1.306 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27125343-zatisi-3448-studie-v1.glb.gz",
+      "compressedSHA256": "7f134da190d2ea4be777b15c27b5c4036d5c90ca63007db1a1f48cc249e9c885",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535884",
+        "iou": 0.92488
+      }
+    },
+    {
+      "modelId": "BP-25345303",
+      "file": "modely/BP-25345303-zatisi-3432-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3432, Frýdek-Místek (Frýdek)",
+      "so": "25345303",
+      "am": "25836447",
+      "bu": "BU.1798733",
+      "fingerprintSHA256": "25f226e36a46a83790828c8ef25b29844f3883a07eec6de828570e7a796795b1",
+      "bytes": 732548,
+      "pivotWGS84": [
+        18.35282566346571,
+        49.69756395648835
+      ],
+      "kotvaBpv": 334.9416809082031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35275983669621,
+            49.69758064244989
+          ],
+          [
+            18.352735677669564,
+            49.697545204607245
+          ],
+          [
+            18.352872054739617,
+            49.69750335466067
+          ],
+          [
+            18.352925363470273,
+            49.697576490112965
+          ],
+          [
+            18.352769068237592,
+            49.697624913443235
+          ],
+          [
+            18.35274120861693,
+            49.697586925844945
+          ],
+          [
+            18.35275983669621,
+            49.69758064244989
+          ]
+        ]
+      ],
+      "areaM2": 105.99965000029648,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3432 SO25345303, Zátiší: 09/2025 fINIPzEoo5kzO9S3m6rbVw (49.6981065,18.3528028 h338 heading178°) vzdálený, jednoznačná nízká žlutá severní fasáda, tři skutečná okna, dvě dvojitá bílá a jedno úzké, šedá nízká valba. 06/2023 xTHXkBqGFwe4MPWEsIPPqg (49.6977379,18.3532778 h338 heading242°) potvrzuje tři otvory, krytý otevřený kout podepřený dřevem, dvě malé skutečné úzké svislé plochy pod přesahem. PV na jižním svahu podle ortofota. Fasáda sousedního 3434 ve druhém pohledu i ze 06/2023 c5oXvvi_G0us06F0BV7aOw (heading327°) téměř skryta. 09/2025 a 06/2023 dva průkazné pohledy, tři okna na severu, dílčí odkrytí bočního otvoru a přibližný krytý kout. PV podle ortofota; skryté plochy bez domýšlených otvorů. 5 kontrol otvorů, 424 DMP paprsků, P90 0.085 m, max 0.150 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-25345303-zatisi-3432-studie-v1.glb.gz",
+      "compressedSHA256": "42ac7ba06f1f8542341d20fea1bb9deb901b694bf2da7ceccde85e2efbca10f5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536022",
+        "iou": 0.91967
+      }
+    },
+    {
+      "modelId": "BP-20197136",
+      "file": "modely/BP-20197136-zatisi-1787-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 1787, Frýdek-Místek (Frýdek)",
+      "so": "20197136",
+      "am": "20433158",
+      "bu": "BU.2433214",
+      "fingerprintSHA256": "9f0b13badf9182ce2dc9f52f803a6020c8ef8454b2c7744e9928a113a01ba848",
+      "bytes": 721864,
+      "pivotWGS84": [
+        18.35348434398777,
+        49.697636723981425
+      ],
+      "kotvaBpv": 335.2987060546875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.353431956019985,
+            49.69765869534079
+          ],
+          [
+            18.353367074011935,
+            49.697592141744465
+          ],
+          [
+            18.353472707215314,
+            49.697549230507924
+          ],
+          [
+            18.35350730740665,
+            49.69758461124233
+          ],
+          [
+            18.35353773914339,
+            49.69761570206129
+          ],
+          [
+            18.353601530735894,
+            49.697681022507304
+          ],
+          [
+            18.35356551270027,
+            49.69769582328203
+          ],
+          [
+            18.35349611499357,
+            49.69772439699945
+          ],
+          [
+            18.353431956019985,
+            49.69765869534079
+          ]
+        ]
+      ],
+      "areaM2": 156.47104999947518,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1787 SO20197136, Zátiší: 09/2025 fINIPzEoo5kzO9S3m6rbVw (49.6981065,18.3528028 h338 heading136°) potvrzuje žlutou fasádu a dvě bílá dvojokna, tmavou sedlovou krytinu a PV na západním okapu. 06/2023 xTHXkBqGFwe4MPWEsIPPqg (49.6977379,18.3532778 h338 heading110°) č.p. 1787 přímo na fasádě, dva dolní okenní otvory, tmavé vstupní dveře v zapuštěném bílém středovém pásu a úzký suterénní otvor. Barevný šedý sokl, dřevěný pás neodvozován. Vegetací zakryté další části neutrální, DMP výrazné spodní odlehlé vzorky na okraji právní stopy explicitně. 09/2025 a 06/2023, č.p. potvrzeno na fasádě, čtyři skutečné otvory, černá sedlová střecha a PV, žlutá fasáda a bílý pás. Nativní DMP má nízké odlehlé hodnoty na okrajích (P90 1,395 m, max 7,222 m); přesné přechody nejsou zaměřeny. Studijní model, nelze tvrdit 1:1. 4 kontrol otvorů, 623 DMP paprsků, P90 1.395 m, max 7.222 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197136-zatisi-1787-studie-v1.glb.gz",
+      "compressedSHA256": "4da1800086c7e167d256f04ae692e49779f70fa45c9a9de206178f4ec2f3e22f",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535978",
+        "iou": 0.94494
+      }
+    },
+    {
+      "modelId": "BP-26230453",
+      "file": "modely/BP-26230453-zatisi-3519-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3519, Frýdek-Místek (Frýdek)",
+      "so": "26230453",
+      "am": "26743817",
+      "bu": "BU.2251363",
+      "fingerprintSHA256": "b998b1f192a238aa2e8d2cb4c15d03ffa37df9a8728e581d638bf5a694870a6a",
+      "bytes": 692796,
+      "pivotWGS84": [
+        18.35304884424859,
+        49.69715089527581
+      ],
+      "kotvaBpv": 334.2416687011719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35311420176738,
+            49.69714853506829
+          ],
+          [
+            18.35310785520881,
+            49.69715026106621
+          ],
+          [
+            18.353129386031046,
+            49.6971823960222
+          ],
+          [
+            18.353030867755102,
+            49.697210268806394
+          ],
+          [
+            18.353009475098073,
+            49.6971781414352
+          ],
+          [
+            18.35299811875214,
+            49.69718094514435
+          ],
+          [
+            18.352980236604793,
+            49.69715388356802
+          ],
+          [
+            18.352991363602055,
+            49.69715070630561
+          ],
+          [
+            18.35297009738919,
+            49.69711867611642
+          ],
+          [
+            18.353068292408278,
+            49.697091146527086
+          ],
+          [
+            18.35308968506549,
+            49.697123273888664
+          ],
+          [
+            18.353096181455026,
+            49.69712146590688
+          ],
+          [
+            18.35311420176738,
+            49.69714853506829
+          ]
+        ]
+      ],
+      "areaM2": 90.21869999991375,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3519 SO26230453, Zátiší: 06/2023 c5oXvvi_G0us06F0BV7aOw (49.6973985,18.3527834 h338 heading145°) oranžově lososová omítka, dva skutečné úzké horní otvory v severním štítu a dvě střešní okna na západním svahu, červená keramická sedlová střecha s nižším prodlouženým okapem nad vystupující stěnou. Druhý 06/2023 Xw424gIvKKxp1Kz9tYBvOA (49.6971912,18.3528455 h337 heading140°) potvrzuje červenou krytinu, plot zakrývá vše níže. Skryté plochy neutrální. 06/2023 dva pohledy, dva horní otvory, dvě střešní okna, červená sedlová krytina s prodlouženým okapem v místě vystupující stěny. Novější veřejný snímek nenalezen; skryté plochy neutrální. 2 kontrol otvorů, 359 DMP paprsků, P90 0.243 m, max 3.110 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26230453-zatisi-3519-studie-v1.glb.gz",
+      "compressedSHA256": "b5d2c0118ca83c3cf4a62885525cb97beec674f0f751f69dda2bb6bcfe007607",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535867",
+        "iou": 0.92251
+      }
+    },
+    {
+      "modelId": "BP-20207905",
+      "file": "modely/BP-20207905-rybnicka-2910-studie-v1.glb",
+      "version": 1,
+      "address": "Rybnická 2910, Frýdek-Místek (Frýdek)",
+      "so": "20207905",
+      "am": "20444010",
+      "bu": "BU.2422694",
+      "fingerprintSHA256": "5401cfaf011e9d2a8dd715d49530ff95e9429f6df3c7f32f91890add31cc719b",
+      "bytes": 676412,
+      "pivotWGS84": [
+        18.352621875555503,
+        49.69722679720182
+      ],
+      "kotvaBpv": 334.2328796386719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.352646973861862,
+            49.69712380775018
+          ],
+          [
+            18.352691441471247,
+            49.69717732734427
+          ],
+          [
+            18.352689990009985,
+            49.69717778883798
+          ],
+          [
+            18.35275897076366,
+            49.69726297598927
+          ],
+          [
+            18.352699458210008,
+            49.697282979901274
+          ],
+          [
+            18.35269339646613,
+            49.69727614945807
+          ],
+          [
+            18.352666209540722,
+            49.6972851198194
+          ],
+          [
+            18.352589117774087,
+            49.6973108331662
+          ],
+          [
+            18.35257549441863,
+            49.69729375109109
+          ],
+          [
+            18.352542812988784,
+            49.697304313836966
+          ],
+          [
+            18.352500653095944,
+            49.69725335751001
+          ],
+          [
+            18.352534233511893,
+            49.697242302871004
+          ],
+          [
+            18.352501348693536,
+            49.697202324125726
+          ],
+          [
+            18.352596541816897,
+            49.697169035227006
+          ],
+          [
+            18.352577259404917,
+            49.69714523509893
+          ],
+          [
+            18.352646973861862,
+            49.69712380775018
+          ]
+        ]
+      ],
+      "areaM2": 220.77100000012325,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2910 SO20207905, Rybnická: 06/2023 c5oXvvi_G0us06F0BV7aOw (49.6973985,18.3527834 h338 heading180–211°) severovýchodní bílá stěna s tmavohnědým širokým vodorovným dřevěným pásem a vysokou pultovou střechou, jedno skutečné tmavé úzké vysoké pole, jedno dvojokno, jedno vodorovné pole ze sklobetonových tvárnic, krytý prosklený vstup v nižší části. 06/2023 Xw424gIvKKxp1Kz9tYBvOA (49.6971912,18.3528455 h337 heading296°) potvrzuje členitý východní bok, jedno úzké horizontální okno a tři dvojitá okna, malé suterénní okno, skutečná tmavá široká vrata, dvě úzká pole sklobetonu na zalomené části. Šedý kamenný sokl. Polohy souhlasí s WFS/ortofotem; propojenou garáž SO46621024 a 2911 nezahrnovat do stejného GLB. Členění výšek v konstrukčně složitém plášti je aproximace. 06/2023 dva veřejné průkazné pohledy, deset doložených otvorů; tři dílčí střešní výšky, zakrytý zadní bok neutrální; přesný styk pultových objemů aproximovaný. Izolované DMP vysoké odchylky přiznány (P90 .222 m, max5.994 m). Samostatné sousední SO46621024 a 2911 mimo tento GLB. 10 kontrol otvorů, 883 DMP paprsků, P90 0.222 m, max 5.994 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207905-rybnicka-2910-studie-v1.glb.gz",
+      "compressedSHA256": "12fd269bbccf88c1bf8f07de6f4b7045b8358b0bfd09d741f4ac406ee6ca528e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535883",
+        "iou": 0.94471
+      }
+    }
+  ]
+}

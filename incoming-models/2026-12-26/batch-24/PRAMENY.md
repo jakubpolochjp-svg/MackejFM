@@ -1,0 +1,13 @@
+# Rybnická pokračování – ověřené veřejné pohledy 26. 12. 2026 11:56–11:58 UTC
+- 2872 SO20207531: 06/2023 0KW9FDI8GQkHPb8Ls2FyxQ (49.6964743,18.3535249 h333 heading228°). Světle zelená omítka, plochá střecha s tmavším zeleným lemem, čtyři skutečné horní otvory zleva: malé čtvercové, širší vodorovné, vysoké bílé dvojokno a malé čtvercové. Šedý kamenný sokl, komín s širokou krytkou. Vegetací zakrytá plocha bez domyšlených otvorů.
+- 2519 SO20204027: 06/2023 fFVx7cynoA89U66kyUnEZw (49.6963661,18.3539133 h332 heading229°). Šedý hrubý štít, lesklá tmavě šedá křížová krytina; tři reálné trojúhelníkové otvory (centrální ve špici, dvě menší protilehlé stranové), středové horní bílé dvojokno, dolní pravé bílé trojokno, kamenný sokl. Nezakryté plochy jsou odděleny od vegetací skryté části, rozmazaná oblast jiné nemovitosti nepoužita. DMP má rozsáhlý nesoulad, potřeba zkontrolovat ortofoto a skutečný roof envelope, jinak vyčlenit.
+- 1766 SO20196920: 06/2023 bePS4GI6Gk5MQ3P9I9uAqQ (49.6964393,18.3522764 h333 heading290°). Šedomodrý východní štít, dvě horní bílá okna a dolní pravé bílé okno s roletou, bílá špaleta, malé vodorovné horní okno částečně v záběru. Červenohnědé lemování střechy a svod, šedý blokový sokl, klimatizační jednotka pod dvojicí horních oken. Ostatní plocha neutrální.
+- 1766 upřesnění (26.12.2026 12:00 UTC): v dalším nakloněném pohledu patrné drobné čtvercové okno a dvojice malých tmavých větracích otvorů. Boční krytina nespecifikovaná.
+- 2519 neexportovat: rozporná plošná data DMP se skutečnou střechou na ortofotu a severním štítu; vyžaduje samostatné rozřešení.
+- 3491 Vřesová SO26710293: 06/2023 N5lDTKYJAjn2pCy-cRQcvQ (49.6993427,18.3517122, heading190°); krémová omítka, hnědočervená vlnitá krytina a dvě horní hnědé výplně na částečně viditelném štítu, ale živý plot zakrývá téměř celou spodní fasádu a polohové přiřazení různého střešního pole ke složitému zákonnému půdorysu ještě není prokázáno. Zatím odloženo.
+- 1779 Zátiší: adresa potvrzena 06/2023, dům ale téměř zakryt vegetací; neexportován.
+
+## Omezení exportu
+- 2872: 06/2023 severní pohled, čtyři skutečné horní otvory, plochá střecha s tmavě zeleným lemem, komín, kamenný sokl; nízký vzorek DMP max3.410 m, P90 0.149 m. Neověřený zadní plášť bez domyšlených otvorů.
+- 1766: 06/2023 východní štít, tři hmotné ověřené okenní otvory, malé čtvrté pod střechou a dvě větrací perforace, bílá špaleta, klimatizační jednotka, červenohnědé lemování. Zadní a boční plochy bez odvozených otvorů; sklon střechy z DMP a neutrální materiál skryté krytiny.
+Oba GLB evidováno jako pracovní studie. Žádné tvrzení o přesné shodě neověřených částí.
