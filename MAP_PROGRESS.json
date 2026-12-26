@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY504-TEST",
+  "stage": "CITY504-VERIFIED",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "test_only",
+  "status": "verified_city504",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1264,9 +1264,20 @@
     "webGL2ModelsPassed": 352,
     "webGL2CellsPassed": 91,
     "fallbackTargets": 352,
-    "mainPublished": false,
-    "visualComparisonPending": true,
-    "drivePending": true,
-    "eagerRuntimeMaterialsPending": true
+    "visualComparisonPending": false,
+    "drivePending": false,
+    "eagerRuntimeMaterialsPending": false,
+    "webGL2EagerNewPassed": 20,
+    "webGL2AllNewPassed": 372,
+    "webGL2ViewsPassed": 16,
+    "webGL2Errors": 0,
+    "driveDistanceM": 38.0499,
+    "driveStopped": true,
+    "qualityPerformanceChecked": true,
+    "qaReportSHA256": {
+      "stream": "65185bf65e15990f2c6f1332ba2704a8b368ed495220b8819a38847453b288dd",
+      "eager": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073",
+      "city": "5525cb4957d22641b840ef66d62db79d2a21ee76582abd2d3004f8a6818c5fda"
+    }
   }
 }

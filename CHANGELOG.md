@@ -1,4 +1,10 @@
 # Changelog
+## 26. 12. 2026 — CITY504
+- 372 nových modelů ze zálohy: 20 eager + 352 prostorově načítaných ve 91 buňkách, celkem 504 unikátních herních ID. Původních 132 zachováno.
+- 372/372 skutečné herní WebGL ověření, 1 494 funkčních zdrojových textur (969 unikátních), originální materiálové barvy, X/Z, LOD a fallback. 319 nových modelů je texturovaných, 53 používá materiálové barvy bez rastrových souborů. 245 detailních mapových a 121 vnějších ID, šest samostatných staveb; otevřené přístřešky průchozí.
+- Reálná kontrola 16 pohledů včetně režimu Výkon, jízda 38,05 m a zastavení prošly. Node 24/24, mosty, Blender, reprodukovatelné SHA/LOD/PNG a také spouštěč a kompletní přenosné balení prošly. FPS na hráčově zařízení nezměřeno.
+- Nové modely jsou pracovní studie z dostupných podkladů; technické začlenění neznamená zaměření všech skrytých fasád.
+
 ## 20. 12. 2026 — ZAMECKE-BLOK-01-TEST
 - Ruční import dvou vlastních GLB: BP-20194391 v5, BP-20194404 v3. Kontrola SHA-256, převod WGS84 → herní metry, transformace uzlů včetně nápisů, lineární barvy, normály a UV. Původní soubory GLB přiloženy pro reprodukovatelnost.
 - Přesná deduplikace atributů v rámci materiálové skupiny, uint16 indexy, seskupení podle textur, šest původních PNG 512×512, jeden sdílený Lambert materiál pro neotexturované plochy.
