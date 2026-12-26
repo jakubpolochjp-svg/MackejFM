@@ -246,6 +246,8 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         shots.update({'next-3446': [1603.1224949999798, -266.63729519981996, 1592.57321861647, -249.99496283810933, 5.6, 4.0], 'next-3915': [1603.1224949999798, -266.63729519981996, 1609.117019205622, -244.10584962854628, 4.6, 2.4], 'next-3520': [1554.4717499999786, -208.98989599947737, 1550.3888636778179, -193.48838582377257, 5.4, 3.3], 'next-3522': [1554.4717499999786, -208.98989599947737, 1563.102764783159, -220.53967559574434, 5.3, 3.4], 'next-3529': [1592.3216399998737, -194.2193487999417, 1615.1147911514727, -209.86543580820978, 5.7, 4.0], 'next-3822': [1592.3216399998737, -194.2193487999417, 1571.7914984107172, -181.0194010902082, 5.3, 3.8]})
     if '--zatisi-east2' in sys.argv:
         shots.update({'east2-3536': [1678.8872100000158, -233.95968399965827, 1665.5790010327596, -220.98691433124597, 4.7, 2.4], 'east2-3804': [1669.4788500000336, -237.94150319956282, 1649.4975135895656, -232.05943286061938, 5.1, 3.8], 'east2-3630': [1697.884305000037, -225.9515559993292, 1680.82932575701, -207.11032111114295, 4.9, 2.8], 'east2-1785': [1678.8872100000158, -233.95968399965827, 1674.2811328419627, -248.50356364120321, 5.4, 4.0], 'east2-3804-zapad': [1631.650604999879, -254.4471447996176, 1649.4975135895656, -232.05943286061938, 5.1, 3.8]})
+    if '--zatisi-jv' in sys.argv:
+        shots.update({'jv-3259': [1745.40951, -206.3872544, 1734.9357325948718, -193.02559273015908, 4.7, 3.8], 'jv-1784': [1763.367645, -267.7050456, 1750.7913444448825, -255.7399792081048, 5.1, 4.1], 'jv-1784-jih': [1745.40951, -232.45816, 1750.7913444448825, -255.7399792081048, 5.4, 4.1], 'jv-1783': [1782.155505, -260.3642616, 1807.692636750063, -266.5695597833524, 5.7, 4.5]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
@@ -326,6 +328,13 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         assert '--zatisi-east2' in sys.argv and '--zatisi-next' in sys.argv
         selection=('east2-3536', 'east2-3804', 'east2-3630', 'east2-1785', 'east2-3804-zapad', 'next-3915', 'next-3522', 'vykon')
         shots={k:shots[k] for k in selection}
+    if '--zatisi-jv-only' in sys.argv:
+        assert '--zatisi-jv' in sys.argv
+        shots={k:v for k,v in shots.items() if k.startswith('jv-')}
+    if '--zatisi-jv-release' in sys.argv:
+        assert '--zatisi-jv' in sys.argv and '--zatisi-east2' in sys.argv
+        selection=('jv-3259','jv-1784','jv-1784-jih','jv-1783','east2-3536','east2-1785','vykon')
+        shots={k:shots[k] for k in selection}
     detailedQA={}; cycled={}
     gcQA={}
     if '--qa-gc-before-shots' in sys.argv:
@@ -386,7 +395,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('east2-'):
             target={'east2-3536': 'OB.157535880', 'east2-3804': 'OB.671968764', 'east2-3630': 'OB.157536039', 'east2-1785': 'OB.421331924', 'east2-3804-zapad': 'OB.671968764'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
-        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-','east2-')) and not reference:
+        if name.startswith('jv-'):
+            target={'jv-3259': 'OB.157535885', 'jv-1784': 'OB.157535899', 'jv-1784-jih': 'OB.157535899', 'jv-1783': 'OB.157535907'}[name]
+            assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
+        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-','east2-','jv-')) and not reference:
             v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]
             assert v['gl'] and not v['glError'] and v['nearOk'] and v['farOk'] and v['activeBefore'] and v['parent'] and v['visible'] and v['groupsValid'] and v['colorFinite'] and v['uvFinite'],v
             assert v['fallbackCount'] and v['fallbackHidden'],v
