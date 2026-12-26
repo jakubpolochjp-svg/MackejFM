@@ -1,0 +1,900 @@
+{
+  "schema": 1,
+  "source": "2026-12-24 working backup v303",
+  "batch": 19,
+  "models": [
+    {
+      "modelId": "BP-20197373",
+      "file": "modely/BP-20197373-Na-Podlesi-1811-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podlesí 1811, Frýdek-Místek",
+      "so": "20197373",
+      "am": "20433395",
+      "bu": "BU.2448524",
+      "fingerprintSHA256": "bb4c7619e16d256ebd976816a91a52b115d663d465e13e72813a439de2317fb6",
+      "bytes": 438424,
+      "pivotWGS84": [
+        18.363628574997918,
+        49.694794446124355
+      ],
+      "kotvaBpv": 346.2063903808594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363720215012695,
+            49.69480809294243
+          ],
+          [
+            18.363688471590827,
+            49.694817898041954
+          ],
+          [
+            18.36369574491961,
+            49.694829306017134
+          ],
+          [
+            18.363698968410645,
+            49.69483444590809
+          ],
+          [
+            18.36367330864238,
+            49.69484133701088
+          ],
+          [
+            18.36365328081346,
+            49.694846642765505
+          ],
+          [
+            18.36364318893283,
+            49.69482912460209
+          ],
+          [
+            18.36357826703687,
+            49.69484694148641
+          ],
+          [
+            18.363559160372272,
+            49.69481963402195
+          ],
+          [
+            18.363530849054246,
+            49.694774405979615
+          ],
+          [
+            18.363673243984348,
+            49.69473639414947
+          ],
+          [
+            18.363720215012695,
+            49.69480809294243
+          ]
+        ]
+      ],
+      "areaM2": 104.71350000123493,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečné č.p. 1811, dvě vysoká trojdílná okna, reliéfní bílá omítka s hladkým polem, otlučený sokl, červený falcovaný plech, dva komíny a střešní poklop. Boční východní štít: skutečné horní dvojokno, dolní úzké okno a malý sklepní otvor. Pět reimport kontrol otvorů. 420 DMP paprsků bez miss, P90 .31059 m, max 7.49474 m smíšený okraj. Zadní nižší křídlo a křížení střechy podloženo ortofotem/DMP, rozměry a textura opotřebení přibližné; skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197373-Na-Podlesi-1811-studie-v1.glb.gz",
+      "compressedSHA256": "1a39bdda50eb2dc064191143d5af8846d58d896c3555e1489b0d2743b0480953",
+      "mapPreflight": {
+        "model": "BP-20197373",
+        "address": "Na Podlesí 1811, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20197381",
+      "file": "modely/BP-20197381-Na-Podlesi-1812-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podlesí 1812, Frýdek-Místek",
+      "so": "20197381",
+      "am": "20433409",
+      "bu": "BU.2442566",
+      "fingerprintSHA256": "990253168070959691170eb139260e77c92d511d3fb98d9ffa8e0511bc5a4b9c",
+      "bytes": 504788,
+      "pivotWGS84": [
+        18.36296918402324,
+        49.69498296083194
+      ],
+      "kotvaBpv": 344.23828125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36305558507722,
+            49.6949956098211
+          ],
+          [
+            18.363017715491818,
+            49.69500652174696
+          ],
+          [
+            18.363026241059103,
+            49.695018991144934
+          ],
+          [
+            18.363031163975474,
+            49.69502602909526
+          ],
+          [
+            18.362941939301418,
+            49.6950509916692
+          ],
+          [
+            18.362877204172047,
+            49.69495449497438
+          ],
+          [
+            18.363006416678633,
+            49.694918376049586
+          ],
+          [
+            18.363056886565843,
+            49.694995230196575
+          ],
+          [
+            18.36305558507722,
+            49.6949956098211
+          ]
+        ]
+      ],
+      "areaM2": 110.91490000020349,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: zelený dům, 4 skutečná hnědá trojdílná okna, boční 2 okna (nižší částečně zakryto), světlý komín, skutečná přilehlá terasa a dřevěné zábradlí. Dvě FVE plochy na ortofotu s 24 přibližnými moduly a 24 kontrolami. 444 DMP paprsků P90 .25294m max .99414m, 6 kontrol otvorů. Výstupek terasy ani jeden průnik s dalšími WFS objekty, jeho rozměry přibližné; zadní fasáda neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197381-Na-Podlesi-1812-studie-v1.glb.gz",
+      "compressedSHA256": "1537cf313f24396e7e135a73f30b38f09df58c6a30924b8ada294f66771849ca",
+      "mapPreflight": {
+        "model": "BP-20197381",
+        "address": "Na Podlesí 1812, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20197390",
+      "file": "modely/BP-20197390-Na-Podlesi-1813-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podlesí 1813, Frýdek-Místek",
+      "so": "20197390",
+      "am": "20433417",
+      "bu": "BU.2434177",
+      "fingerprintSHA256": "e77e7d782d94583cb1def80bab417694ed8e8d7c5734c2ff8bdd400be245e9b2",
+      "bytes": 396160,
+      "pivotWGS84": [
+        18.3624720126596,
+        49.69511263497923
+      ],
+      "kotvaBpv": 341.2632141113281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362475470177625,
+            49.6951569095971
+          ],
+          [
+            18.362429973885213,
+            49.695165507258906
+          ],
+          [
+            18.36237958672063,
+            49.69508802572656
+          ],
+          [
+            18.362510569625805,
+            49.69505326786929
+          ],
+          [
+            18.362560601147564,
+            49.69513027862968
+          ],
+          [
+            18.36251636430124,
+            49.69514201342758
+          ],
+          [
+            18.362527469422503,
+            49.69515922647343
+          ],
+          [
+            18.36248437485241,
+            49.69516967057374
+          ],
+          [
+            18.362475470177625,
+            49.6951569095971
+          ]
+        ]
+      ],
+      "areaM2": 102.4539499990642,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: dvě skutečná hnědá dvojokna, bílá omítka a římsa, červená krytina, skutečný široký valbový vikýř s dvojoknem, dvě střešní okna, satelit. Západní vysazený balkón s úzkým proskleným přístupem doložen 07/2023, aktuální vzhled nepotvrzen. Čtyři pravděpodobná zadní střešní pole pouze z ortofota, přibližně modelována jako střešní okna. Zadní křídlo, vikýř a balkon přibližné, skryté fasády neutrální. 413 DMP paprsků P90 0.45361m max 6.29844m, 4 kontroly otvorů.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197390-Na-Podlesi-1813-studie-v1.glb.gz",
+      "compressedSHA256": "f8f15c1d4a67413b92285aaa3c27061e5d5b4d3d68da8efce39be3af2087632e",
+      "mapPreflight": {
+        "model": "BP-20197390",
+        "address": "Na Podlesí 1813, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-148303366",
+      "file": "modely/BP-148303366-Na-Podlesi-3940-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podlesí 3940, Frýdek-Místek",
+      "so": "148303366",
+      "am": "86326961",
+      "bu": "BU.4321482",
+      "fingerprintSHA256": "db5b9f439d9833f948b0610084de6cea7a6c3790cf4129f18b077e1df078e441",
+      "bytes": 423200,
+      "pivotWGS84": [
+        18.362205290416274,
+        49.69489251628101
+      ],
+      "kotvaBpv": 341.7729187011719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362101973001554,
+            49.69487163885121
+          ],
+          [
+            18.36225763470602,
+            49.69483110961235
+          ],
+          [
+            18.362308506004805,
+            49.69491340012419
+          ],
+          [
+            18.362153120300082,
+            49.69495394461362
+          ],
+          [
+            18.362101973001554,
+            49.69487163885121
+          ]
+        ]
+      ],
+      "areaM2": 119.30160000058822,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečné č.p. 3940, bílá omítka a šedá patka, tmavý vstup a dvě malá průčelní okna, sedm doložených štítových oken, dřevěný štítový trám, tmavá krytina a komín. Dřevěný otevřený přístřešek přesahující evidovanou hranici prokazatelně viditelný, rozměry z DMP a ortofota; rozteč podpor přibližná. 475 DMP paprsků hlavní střechy P90 .13794m max .62150m; 150 samostatných paprsků přístřešku P90 .31994m max .59604m, bez miss. 10 kontrol otvorů. Skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-148303366-Na-Podlesi-3940-studie-v1.glb.gz",
+      "compressedSHA256": "9129297cd6c504a47fb34ca3a070df7a2b75af1970be672ae81f4e110b165086",
+      "mapPreflight": {
+        "model": "BP-148303366",
+        "address": "Na Podlesí 3940, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20210965",
+      "file": "modely/BP-20210965-Bruzovska-3252-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 3252, Frýdek-Místek",
+      "so": "20210965",
+      "am": "20447078",
+      "bu": "BU.2428777",
+      "fingerprintSHA256": "758d2511e0dc44f9a260f46fb953f972ba6ba698a250241a341243109028e98a",
+      "bytes": 676024,
+      "pivotWGS84": [
+        18.366526407865255,
+        49.69459122354802
+      ],
+      "kotvaBpv": 356.2414245605469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36658184151043,
+            49.694613603580166
+          ],
+          [
+            18.366594977245505,
+            49.69462912309223
+          ],
+          [
+            18.366504543240367,
+            49.69466124030748
+          ],
+          [
+            18.36650093799121,
+            49.69465689161949
+          ],
+          [
+            18.366491660350267,
+            49.694645915136604
+          ],
+          [
+            18.366476674978898,
+            49.6946509569656
+          ],
+          [
+            18.366474745943282,
+            49.694648685445564
+          ],
+          [
+            18.366422100162048,
+            49.69458633098082
+          ],
+          [
+            18.366535423924894,
+            49.694545094653435
+          ],
+          [
+            18.366522253144296,
+            49.69452984390044
+          ],
+          [
+            18.366572440548477,
+            49.694511937905794
+          ],
+          [
+            18.366617864237988,
+            49.6945656845244
+          ],
+          [
+            18.366573079183297,
+            49.694581631526795
+          ],
+          [
+            18.366595595581533,
+            49.69460840386875
+          ],
+          [
+            18.36658184151043,
+            49.694613603580166
+          ]
+        ]
+      ],
+      "areaM2": 121.44710000045598,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečné č.p. 3252, hrubá krémově bílá omítka, úzké horní dvojokno, hnědý prosklený vstup se stříškou, boční skutečná dvojitá vrata a dvě malá okna, jedno částečně doložené boční vodorovné okno. Doložené FVE a komín, dvě přední střešní okna, zadní dvojice z ortofota pouze. 12 přibližných modulů a 12 kontrol, 6 otvorů, 485 DMP paprsků P90 .22313m max1.63794m, bez miss. Skryté fasády neutrální, rozměry vizuální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210965-Bruzovska-3252-studie-v1.glb.gz",
+      "compressedSHA256": "2f2a11a930f5bb38670b8cdb04275c3a0bce0fe1028918837c15afa10b72d792",
+      "mapPreflight": {
+        "model": "BP-20210965",
+        "address": "Bruzovská 3252, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20188056",
+      "file": "modely/BP-20188056-Zatisi-292-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 292, Frýdek-Místek",
+      "so": "20188056",
+      "am": "20423748",
+      "bu": "BU.2448641",
+      "fingerprintSHA256": "4274251cc68bb33034257973ece76cfcb0e85664d41ee677950a3ecc125772b1",
+      "bytes": 1189636,
+      "pivotWGS84": [
+        18.36602378071381,
+        49.69473468712691
+      ],
+      "kotvaBpv": 354.0489501953125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.366048531397276,
+            49.694780920050356
+          ],
+          [
+            18.36602904233871,
+            49.69478742880075
+          ],
+          [
+            18.365995719464465,
+            49.69479868165939
+          ],
+          [
+            18.365927735153704,
+            49.69471211436867
+          ],
+          [
+            18.365956669105234,
+            49.69470251526948
+          ],
+          [
+            18.36598676639502,
+            49.6946925289186
+          ],
+          [
+            18.366052052050023,
+            49.69467085079791
+          ],
+          [
+            18.366119795393406,
+            49.69475713407674
+          ],
+          [
+            18.366048531397276,
+            49.694780920050356
+          ]
+        ]
+      ],
+      "areaM2": 108.62970000016503,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečný asymetrický štít Zátiší 292, tmavé zvětralé svislé dřevo, drsná krémově šedá omítka, dřevěná dvojitá garážová vrata a vstup se skleněnými tvárnicemi, úzké horní vodorovné okno, pravé menší okno a okenice, č.p. 292. Výrazný vnější kamenný komín má podle DMP korunu kolem Bpv361.9m, rozměry přibližné, zadní komín v ortofotu. 434 DMP paprsků P90 .60617m max7.91557m smíšený okraj bez miss, 4 kontroly otvorů. Skryté části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188056-Zatisi-292-studie-v1.glb.gz",
+      "compressedSHA256": "19debc8bb22a64da90dd19ac3c8532cd96df802b7408e62b64d93e2a8cfc906a",
+      "mapPreflight": {
+        "model": "BP-20188056",
+        "address": "Zátiší 292, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-26010097",
+      "file": "modely/BP-26010097-Zatisi-3498-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3498, Frýdek-Místek",
+      "so": "26010097",
+      "am": "26537176",
+      "bu": "BU.2274542",
+      "fingerprintSHA256": "53c917e27973ec9c77d5d171eec3e934c056a875a20f32c0a380c4af2e54b9a5",
+      "bytes": 438664,
+      "pivotWGS84": [
+        18.366042942446075,
+        49.695058711022796
+      ],
+      "kotvaBpv": 351.8592834472656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.366153453407016,
+            49.69499475752215
+          ],
+          [
+            18.36617566566325,
+            49.695023859247584
+          ],
+          [
+            18.366181920162834,
+            49.69502176659996
+          ],
+          [
+            18.366188807655508,
+            49.69503080717484
+          ],
+          [
+            18.366182564851403,
+            49.695032810234075
+          ],
+          [
+            18.366205018271977,
+            49.69506219589394
+          ],
+          [
+            18.366081292544628,
+            49.695101055901354
+          ],
+          [
+            18.366088217368144,
+            49.69510874506362
+          ],
+          [
+            18.365984186679594,
+            49.695141648915474
+          ],
+          [
+            18.365895260677657,
+            49.69502370366271
+          ],
+          [
+            18.36599942928673,
+            49.69499080747603
+          ],
+          [
+            18.366031570014727,
+            49.69503335775649
+          ],
+          [
+            18.366153453407016,
+            49.69499475752215
+          ]
+        ]
+      ],
+      "areaM2": 204.5705500007607,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečná světlá vila, dvě vysoké prosklené dveře ve štítu, dva vysoké zahradní otvory, vyvýšená terasa a čtyřřadé kovové zábradlí, zahradní patio. Křížení sedlové/valbové střechy z ortofota a DMP, 815 paprsků P90 .16296m max .92751m, 4 reimport kontroly otvorů. Terasa, sloupky, rozteč zábradlí přibližně; skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26010097-Zatisi-3498-studie-v1.glb.gz",
+      "compressedSHA256": "edf35154b00bb45483d3048aa53174aba8f6e26c439655413e87c7c6354e5314",
+      "mapPreflight": {
+        "model": "BP-26010097",
+        "address": "Zátiší 3498, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-26489686",
+      "file": "modely/BP-26489686-Nove-Dvory-Vrsavec-3445-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Vršavec 3445, Frýdek-Místek",
+      "so": "26489686",
+      "am": "27004139",
+      "bu": "BU.2338797",
+      "fingerprintSHA256": "6876ac59909a9c6e359b0acdf47b0213ee90ce07602f36a6f073c1ba699068d6",
+      "bytes": 346924,
+      "pivotWGS84": [
+        18.365612221665973,
+        49.69324772403245
+      ],
+      "kotvaBpv": 353.341552734375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365779321419637,
+            49.69326422886546
+          ],
+          [
+            18.36558617536052,
+            49.69332877973588
+          ],
+          [
+            18.365548223663367,
+            49.693280676520196
+          ],
+          [
+            18.365505768327775,
+            49.693294765987574
+          ],
+          [
+            18.365436651566213,
+            49.69320624110831
+          ],
+          [
+            18.365502834307378,
+            49.69318407128059
+          ],
+          [
+            18.365528273455276,
+            49.693216147691786
+          ],
+          [
+            18.365572905551186,
+            49.693201365735796
+          ],
+          [
+            18.365585705897285,
+            49.693217318139524
+          ],
+          [
+            18.36570919069568,
+            49.69317600938841
+          ],
+          [
+            18.365779321419637,
+            49.69326422886546
+          ]
+        ]
+      ],
+      "areaM2": 229.80919999955222,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "OMEZENÉ vzdálené snímky 09/2025: světlá omítka, jeden viditelný světlý garážový panel a malý tmavý otvor pod skutečným otevřeným zastřešeným stáním, tmavá střecha světlé podpěry. Dvě prokazatelné rozšířené střešní plochy z DMP/ortofota mimo evidovaný půdorys, dvě FV plochy 18 přibližných modulů / 18 kontrol. 919 hlavních DMP P90 .29021m max5.06338m, 84 přední přesah P90 .197814m a 56 zadní přesah P90 .359209m, bez miss. 2 kontroly otvorů; skryté fasády neutrální, zadní podpěry nedoloženy. Není kompletní 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26489686-Nove-Dvory-Vrsavec-3445-studie-v1.glb.gz",
+      "compressedSHA256": "7a6ea4736044195cde15b10bcf85df91341606b6d4044bf5965466aa87441db1",
+      "mapPreflight": {
+        "model": "BP-26489686",
+        "address": "Nové Dvory-Vršavec 3445, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20194102",
+      "file": "modely/BP-20194102-Bruzovska-1218-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 1218, Frýdek-Místek",
+      "so": "20194102",
+      "am": "20430116",
+      "bu": "BU.2440127",
+      "fingerprintSHA256": "4a978bae2cdaeafa572400b4661d8c315de71bcb57e1fdd8a7207702f818110d",
+      "bytes": 312640,
+      "pivotWGS84": [
+        18.365829667793967,
+        49.69439417122154
+      ],
+      "kotvaBpv": 353.6484680175781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36573137068599,
+            49.69436873344506
+          ],
+          [
+            18.365859125615206,
+            49.694328832008615
+          ],
+          [
+            18.365928113804046,
+            49.69441942472099
+          ],
+          [
+            18.36580004739082,
+            49.69445957982249
+          ],
+          [
+            18.36573137068599,
+            49.69436873344506
+          ]
+        ]
+      ],
+      "areaM2": 115.22770000062883,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 a 05/2024: bílá fasáda, červenohnědá střecha, skutečný levý a vodorovný otvor, hnědý vstup a schody. Pravé okno a sklepní okénko z listopadu 2022, aktuální vzhled zakrytý vegetací a neověřený. Schody aproximované, 460 DMP paprsků P90 .15790m max .89144m. 5 reimport kontrol (2 historické). Skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20194102-Bruzovska-1218-studie-v1.glb.gz",
+      "compressedSHA256": "06ae1f9b1836a1f3c668c5cb3b9dd72529a7347f7301f8311cc29e871334a4bd",
+      "mapPreflight": {
+        "model": "BP-20194102",
+        "address": "Bruzovská 1218, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20197411",
+      "file": "modely/BP-20197411-Bruzovska-1815-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 1815, Frýdek-Místek",
+      "so": "20197411",
+      "am": "20433433",
+      "bu": "BU.2446420",
+      "fingerprintSHA256": "6c0d0d7b346925fe532c92c8f02b651e835afd123ad858b305d7242476449e2b",
+      "bytes": 360448,
+      "pivotWGS84": [
+        18.366216055776082,
+        49.69446201444278
+      ],
+      "kotvaBpv": 354.77996826171875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.366241808678286,
+            49.69452788218877
+          ],
+          [
+            18.366224847886716,
+            49.694508633473546
+          ],
+          [
+            18.366191511303004,
+            49.69452105862962
+          ],
+          [
+            18.36615710752346,
+            49.69448199330042
+          ],
+          [
+            18.366119480081046,
+            49.694437788135815
+          ],
+          [
+            18.366234648185557,
+            49.694395209723886
+          ],
+          [
+            18.36630704932228,
+            49.69447777861188
+          ],
+          [
+            18.36628217917712,
+            49.69448714987887
+          ],
+          [
+            18.36626477357868,
+            49.69449368288597
+          ],
+          [
+            18.366275865445292,
+            49.694506744146565
+          ],
+          [
+            18.366281399684798,
+            49.69451336436523
+          ],
+          [
+            18.366241808678286,
+            49.69452788218877
+          ]
+        ]
+      ],
+      "areaM2": 110.08169999922393,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: světlá fasáda, šedý sokl, pravé okno a malé okno nízkého přístavku; květen 2024 tvar a hnědočervená krytina. Levý otvor z neolistěného historického snímku listopad 2022, současný vzhled zakrytý. 439 DMP paprsků P90 1.41339m max6.75863m, čelní střešní sklon významně nejednoznačný, výška je pracovní odhad. 3 kontroly (1 historická). Skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197411-Bruzovska-1815-studie-v1.glb.gz",
+      "compressedSHA256": "f3ee2febc74392dbfdb6cffd155dd64cfc926719a8107047745394469c777293",
+      "mapPreflight": {
+        "model": "BP-20197411",
+        "address": "Bruzovská 1815, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-48995533",
+      "file": "modely/BP-48995533-Pod-Vodojemem-obcanska-stavba-studie-v1.glb",
+      "version": 1,
+      "address": "Pod Vodojemem, občanská stavba bez č.p., Frýdek-Místek",
+      "so": "48995533",
+      "am": null,
+      "bu": "BU.986493",
+      "fingerprintSHA256": "0c2da1e0c5ca173aeba8ea6032c383a179e6773e56d2780033fb1172a05cdf52",
+      "bytes": 320412,
+      "pivotWGS84": [
+        18.367751776724177,
+        49.69568468002498
+      ],
+      "kotvaBpv": 359.23858642578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.367738866877755,
+            49.695725100929735
+          ],
+          [
+            18.36769471543919,
+            49.69574045157426
+          ],
+          [
+            18.367648362218834,
+            49.69568421823624
+          ],
+          [
+            18.367757640525085,
+            49.69564627748575
+          ],
+          [
+            18.367753988318693,
+            49.69564228719398
+          ],
+          [
+            18.367799349782228,
+            49.695626190908946
+          ],
+          [
+            18.367854880436326,
+            49.69569204155456
+          ],
+          [
+            18.367808680779202,
+            49.69570709928643
+          ],
+          [
+            18.36780634393886,
+            49.69570155707867
+          ],
+          [
+            18.36776787122902,
+            49.695714963853405
+          ],
+          [
+            18.367738866877755,
+            49.695725100929735
+          ]
+        ]
+      ],
+      "areaM2": 94.33084999985294,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 veřejně viditelné průčelí občanské stavby bez č.p.: žlutobéžová omítka, bílé úzké okno, čtyři modrá dělená okna, šedé dvojité dveře, stříška a schody. Střešní světlý pás z ortofota. 375 DMP paprsků P90 .10682m max3.91970m, bez miss, 6 kontrol otvorů. Skryté fasády neutrální, vnější model bez interiérů a bezpečnostních prvků.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-48995533-Pod-Vodojemem-obcanska-stavba-studie-v1.glb.gz",
+      "compressedSHA256": "42eb1ae88fc82004257721ef68fade2433d668958481fce59c0d0c8a3d6373d1",
+      "mapPreflight": {
+        "model": "BP-48995533",
+        "address": "Pod Vodojemem, občanská stavba bez č.p., Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "AUX-TOLSTEHO-KIOSEK-493688941-18351317",
+      "file": "modely/AUX-TOLSTEHO-KIOSEK-49.688941-18.351317-studie-v1.glb",
+      "version": 1,
+      "address": "Tolstého – samostatný obchodní kiosek u domu 269, Frýdek-Místek",
+      "so": null,
+      "am": null,
+      "bu": null,
+      "parentModelId": null,
+      "isAccessory": true,
+      "footprintType": "estimated_wall_projection_ortho_DMP_not_WFS",
+      "footprintSource": "Approximate wall projection digitized from ČÚZK orthophoto and DMP; no matching WFS legal geometry; 09/2025 panorama.",
+      "fingerprintSHA256": "7a86ae4d5238cfe7d7c8863fa43980cf243bf2f967d312c3dad1a693ae71d266",
+      "bytes": 123644,
+      "pivotWGS84": [
+        18.35131702004612,
+        49.68894153354075
+      ],
+      "kotvaBpv": 329.9677734375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351317994726553,
+            49.688993053505186
+          ],
+          [
+            18.351293223693073,
+            49.68896516468318
+          ],
+          [
+            18.35128818043176,
+            49.68896705004686
+          ],
+          [
+            18.351270605471054,
+            49.688947263001396
+          ],
+          [
+            18.351275648731033,
+            49.68894537763846
+          ],
+          [
+            18.351248801965927,
+            49.68891515175362
+          ],
+          [
+            18.351316045368044,
+            49.68889001357524
+          ],
+          [
+            18.351385238199203,
+            49.688967915287705
+          ],
+          [
+            18.351317994726553,
+            49.688993053505186
+          ]
+        ]
+      ],
+      "areaM2": 57.06679999851622,
+      "status": "pracovni_doplnek_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Samostatný kiosek, žádný právní RÚIAN identifikátor; půdorys přibližně digitalizovaný z ortofota/DMP. 09/2025 skutečná hnědá valbová střecha s čelním štítem, dřevěná atika, 6 vysokých prosklených polí; skrytý zadní líc neutrální. 230 DMP paprsků P90 .226m a 6 modelovaných otvorů. Není katastrálně přesný.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "AUX-TOLSTEHO-KIOSEK-49.688941-18.351317-studie-v1.glb.gz",
+      "compressedSHA256": "c1c2739a534a773d0f18ce610b0771a4c8c6a136c061f755773ff63f9b16daf3",
+      "mapPreflight": {
+        "model": "AUX-TOLSTEHO-KIOSEK-493688941-18351317",
+        "address": "Tolstého – samostatný obchodní kiosek u domu 269, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
