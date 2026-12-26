@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY532-TEST",
+  "stage": "CITY532-VERIFIED",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city532_pending_webgl",
+  "status": "city532_verified",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1260,18 +1260,18 @@
     "nearTriangles": 979323,
     "farTriangles": 879977,
     "sourceImages": 1656,
-    "sourceUniqueImages": 1070,
-    "webGL2ModelsPassed": 375,
-    "webGL2CellsPassed": 106,
-    "fallbackTargets": 375,
-    "visualComparisonPending": true,
-    "drivePending": true,
+    "sourceUniqueImages": 1093,
+    "webGL2ModelsPassed": 380,
+    "webGL2CellsPassed": 108,
+    "fallbackTargets": 380,
+    "visualComparisonPending": false,
+    "drivePending": false,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
     "webGL2AllNewPassed": 5,
-    "webGL2ViewsPassed": 71,
+    "webGL2ViewsPassed": 82,
     "webGL2Errors": 0,
-    "driveDistanceM": 41.19314054672525,
+    "driveDistanceM": 37.61722685790927,
     "driveStopped": true,
     "qualityPerformanceChecked": true,
     "qaReportSHA256": {
@@ -1310,9 +1310,29 @@
       "city527Cycles": "5b88bcf7a3b4e0bd9a03dab9cd453f9c63809e1010ff6ac0490328bbab12e4d2",
       "city527Fallback": "f464ccf4b93a08e5e1a76a75d95b84bf75ab42388e82314291b945a6517e3fab",
       "city522North2Reference": "b741ef4e60385a0c629a1836c38ef90fab780df3ec8b36f396aa9051183cccc6",
-      "city527Isolated": "9539d87442fac21b1a95ee3b1407d56112a090b5651c41ae3df71f0b51c22e17"
+      "city527Isolated": "9539d87442fac21b1a95ee3b1407d56112a090b5651c41ae3df71f0b51c22e17",
+      "city532Zatisi": "562b99e26bcd90a2bb2ad9967d3d073d590eadc1c602da309a933954d1be2e92",
+      "city532Targets": "d5bc63f311f360bafee61d804db608f931b88f7e5ac6fe6a1b35b070cd3ae0f2",
+      "city532Fallback": "b8540a186bd921cad19a952f4acc35ad69435a01ef8b4ed6cd0623e64d578171",
+      "city532Eager": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073",
+      "city532Isolated": "c87d3ed1c6b6f51c139805d2b833e28d94ad583b0e8a18f8cac19132c06a68a3",
+      "city527ZatisiReference": "df58212129ab6f88b3f74bb5f82f447a3b2ec6d8b5075311035295d92acd2196"
     },
-    "expectedFallbackTargets": 380
+    "expectedFallbackTargets": 380,
+    "qaViewport": {
+      "width": 480,
+      "height": 270,
+      "quality": 2,
+      "referenceWidth": 720,
+      "referenceHeight": 404,
+      "isolatedWidth": 720,
+      "isolatedHeight": 404,
+      "ordinary720CrashQuality": [
+        2,
+        1
+      ],
+      "ordinaryDirectCycleNotVerified": true
+    }
   },
   "latestIncrement": {
     "sources": [
@@ -1326,7 +1346,7 @@
       "BP-25298429"
     ],
     "candidateTotal": 532,
-    "status": "packed_pending_webgl",
+    "status": "verified_webgl",
     "previousRelease": "eb80bab2ad1ed0dd1577ce6f9a693ba3ac9c9ec7"
   }
 }

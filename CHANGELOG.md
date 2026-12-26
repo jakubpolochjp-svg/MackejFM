@@ -1,5 +1,8 @@
 # Changelog
 
+## 26. 12. 2026 – CITY532
+- Zátiší a okolí: 5 samostatných rodinných domů, 532 ID, dvě nové lazy buňky, 27 nových textur, izolovaně 5/5 modelů a skutečná automatická aktivace 5/5 při kvalitě 2 (testovací viewport 480×270), 10/10 běžných pohledů a Výkon, jízda 37,62 m. Node 24/24, SHA/PNG/LOD všech 380 lazy. Dva předchozí 720px softwarové testy skončily pádem stránky; produkční nastavení nezměněno. Pracovní exteriérové studie, nikoli zaměřené kopie.
+
 ## 26. 12. 2026 – CITY527
 - Horní sever II a Lískovec: pět samostatných rodinných domů, dvě nové lazy buňky, 527 ID. 25 nových textur, 5/5 nových modelů v izolované skutečné WebGL kontrole a automatické aktivaci, 8/8 běžných pohledů a Výkon při testovacím viewportu 720×404, jízda 41,19 m; Node 24/24, SHA/PNG/LOD všech 375 lazy. Dva předchozí 1080px softwarové Chromium testy skončily pádem stránky; produkční nastavení nezměněno. Pracovní exteriérové studie, nikoli zaměřené kopie.
 
