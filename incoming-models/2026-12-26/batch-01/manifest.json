@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR + 09/2025 street imagery",
+  "batch": 1,
+  "models": [
+    {
+      "modelId": "BP-20195613",
+      "file": "modely/BP-20195613-nad-rybnikem-1441-studie-v1.glb",
+      "version": 1,
+      "address": "Nad Rybníkem 1441, Frýdek-Místek",
+      "so": "20195613",
+      "am": "20431635",
+      "bu": "BU.2431296",
+      "fingerprintSHA256": "5a8debdf749814a0d0cdd55f05a892650e0476aa566d73e5a75a91d5c5b00249",
+      "bytes": 686244,
+      "pivotWGS84": [
+        18.349642278431833,
+        49.69416438353886
+      ],
+      "kotvaBpv": 324.6346435546875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349556500639146,
+            49.694183663149374
+          ],
+          [
+            18.34960543529019,
+            49.69417219186374
+          ],
+          [
+            18.3495901240657,
+            49.69414463954049
+          ],
+          [
+            18.349609357078773,
+            49.694140104436656
+          ],
+          [
+            18.349601513848246,
+            49.69412776167041
+          ],
+          [
+            18.349593785273445,
+            49.69411560568466
+          ],
+          [
+            18.349672859178252,
+            49.69409704182454
+          ],
+          [
+            18.349725604393274,
+            49.694190360485614
+          ],
+          [
+            18.349579514377808,
+            49.69422463329069
+          ],
+          [
+            18.349556500639146,
+            49.694183663149374
+          ]
+        ]
+      ],
+      "areaM2": 96.26254999998491,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: šedobílá stěna, tmavá střecha a jedno viditelné prosklené pole. Ostatní otvory, vstup a boky zakryté, neutrální. Blender 1 otvorů, 385 DMP paprsků, P90 0.129 m, max 0.256 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20195613-nad-rybnikem-1441-studie-v1.glb.gz",
+      "compressedSHA256": "d85be5c9c0d62fe48f5b12ddcb3a0eab3cb48cb10a09006fa134eee930e8b918",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275012",
+        "iou": 0.9079
+      }
+    },
+    {
+      "modelId": "BP-20201818",
+      "file": "modely/BP-20201818-nad-rybnikem-2298-studie-v1.glb",
+      "version": 1,
+      "address": "Nad Rybníkem 2298, Frýdek-Místek",
+      "so": "20201818",
+      "am": "20437927",
+      "bu": "BU.2029340",
+      "fingerprintSHA256": "74580387187926743dc2f7ec7d467227b2dc1f070376c5207816950475b7422b",
+      "bytes": 754756,
+      "pivotWGS84": [
+        18.350064182846822,
+        49.694377500852035
+      ],
+      "kotvaBpv": 324.0936279296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350001520881044,
+            49.694351283531866
+          ],
+          [
+            18.35008661554958,
+            49.69432285465036
+          ],
+          [
+            18.35012673662754,
+            49.69437234641268
+          ],
+          [
+            18.350149379522197,
+            49.694400212197685
+          ],
+          [
+            18.35014137335128,
+            49.6944029294161
+          ],
+          [
+            18.350063476975826,
+            49.6944294989654
+          ],
+          [
+            18.350039197704156,
+            49.69440244536802
+          ],
+          [
+            18.350009211992028,
+            49.69441261441092
+          ],
+          [
+            18.349989323466176,
+            49.694388148682876
+          ],
+          [
+            18.35000096988016,
+            49.69438418823572
+          ],
+          [
+            18.349980140688356,
+            49.69435840743465
+          ],
+          [
+            18.349982755560585,
+            49.694357558888264
+          ],
+          [
+            18.349998318412666,
+            49.694352370415295
+          ],
+          [
+            18.350001520881044,
+            49.694351283531866
+          ]
+        ]
+      ],
+      "areaM2": 81.79599999991115,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: bílý dvoupodlažní dům, 6 východních oken, 1 horní na jižním štítu, světlá asymetrická sedlová střecha a komín. Vstup, zakrytý spodní štít a další stěny neověřeny. Blender 7 otvorů, 328 DMP paprsků, P90 0.600 m, max 5.444 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201818-nad-rybnikem-2298-studie-v1.glb.gz",
+      "compressedSHA256": "d33a72bcee8c039a5f62a6511c91dae8495fe44af52d9f3be629162af304c2e6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275582",
+        "iou": 0.9133
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
