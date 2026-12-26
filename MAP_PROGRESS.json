@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY576-VERIFIED",
+  "stage": "CITY584-VERIFIED",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city576_verified",
+  "status": "city584_verified",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1247,31 +1247,31 @@
     "retainedOutsideBatch": 4,
     "excluded": "ROZPRACOVANE-KOSTEL (unfinished, outside placement manifest)"
   },
-  "integratedTotalAll": 576,
-  "integratedThisCycleAll": 7,
+  "integratedTotalAll": 584,
+  "integratedThisCycleAll": 8,
   "cityStream": {
     "schema": 1,
-    "models": 424,
-    "cells": 129,
+    "models": 432,
+    "cells": 133,
     "catalog": "fm-data/city-stream-catalog.js",
     "registry": "tools/city-stream-registry.json",
     "mapPlan": "tools/staged-map-plan.json",
-    "runtimeJSBytes": 322730975,
-    "nearTriangles": 1023273,
-    "farTriangles": 922752,
-    "sourceImages": 1893,
-    "sourceUniqueImages": 1283,
-    "webGL2ModelsPassed": 424,
-    "webGL2CellsPassed": 129,
-    "fallbackTargets": 424,
+    "runtimeJSBytes": 330460243,
+    "nearTriangles": 1030189,
+    "farTriangles": 929479,
+    "sourceImages": 1935,
+    "sourceUniqueImages": 1315,
+    "webGL2ModelsPassed": 432,
+    "webGL2CellsPassed": 133,
+    "fallbackTargets": 432,
     "visualComparisonPending": false,
     "drivePending": false,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
-    "webGL2AllNewPassed": 7,
-    "webGL2ViewsPassed": 171,
+    "webGL2AllNewPassed": 8,
+    "webGL2ViewsPassed": 182,
     "webGL2Errors": 0,
-    "driveDistanceM": 35.74385848924561,
+    "driveDistanceM": 36.55988743066927,
     "driveStopped": true,
     "qualityPerformanceChecked": true,
     "qaReportSHA256": {
@@ -1378,9 +1378,15 @@
       "city576FallbackQ1": "9991fec4b5b88686d290adcbff172a906406321380965b7719d2be8ee7a49cf1",
       "city576EagerQ1": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073",
       "city576Isolated": "622273d73a66f717e85978d33aba61c8d826a64cc944b7cf49e1abf66cadd2fe",
-      "city569LesuReference": "a26e3206a01aebe2d4367946f00b2f9758ee32543ed3aefccda1112eb02779ff"
+      "city569LesuReference": "a26e3206a01aebe2d4367946f00b2f9758ee32543ed3aefccda1112eb02779ff",
+      "city584Lesu2Q1": "c866dca7a6d520a829c6a1e4f07726e705aa15566e66ad72178795b47e31e73f",
+      "city584TargetsQ1": "7e2496e558bc6412ce1fd9b547f009217fb5cca5afefb1c8bbbae6c11382af5c",
+      "city584FallbackQ1": "cfdb598d2bbf983ba541f6cfd79bc9cbf29064d6219b1eaa9965efb681ccd99d",
+      "city584EagerQ1": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073",
+      "city584Isolated": "fbc6e92910919743c5e08ccd05cf80678434e4cce355d992992811f75c843c8e",
+      "city576Lesu2Reference": "4ea528f53883954b99a3c13df042308344ef4eb4b19cf401842b7a83ff2b476e"
     },
-    "expectedFallbackTargets": 424,
+    "expectedFallbackTargets": 432,
     "qaViewport": {
       "width": 480,
       "height": 270,
@@ -1393,26 +1399,27 @@
       "ordinaryQ2NotRepeated": true,
       "ordinaryDirectCycleNotVerified": true,
       "productionSettingsChanged": false,
-      "driveNotRepeated": true
+      "driveNotRepeated": false
     },
-    "driveCheckedThisIncrement": false,
-    "driveSourceRelease": "CITY569"
+    "driveCheckedThisIncrement": true,
+    "driveSourceRelease": "CITY584"
   },
   "latestIncrement": {
     "sources": [
-      "incoming-models/2026-12-26/batch-17/manifest.json"
+      "incoming-models/2026-12-26/batch-18/manifest.json"
     ],
     "models": [
-      "BP-20197331",
-      "BP-20200340",
-      "BP-20202687",
-      "BP-101986122",
-      "BP-20197497",
-      "BP-25536583",
-      "BP-20197403"
+      "BP-30075602",
+      "BP-26489651",
+      "BP-25476700",
+      "BP-26088282",
+      "BP-20197454",
+      "BP-20210973",
+      "BP-20197446",
+      "BP-20204043"
     ],
-    "candidateTotal": 576,
+    "candidateTotal": 584,
     "status": "verified_webgl",
-    "previousRelease": "8f4b91f8e268d9f1e54037f596767e3e68598e47"
+    "previousRelease": "41313d9350e2715170a597b4c3a289a920197fe1"
   }
 }
