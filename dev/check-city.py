@@ -102,8 +102,9 @@ if '--day-check' in sys.argv and '--night' in sys.argv:
                       'new Date(window.qaDay?"2026-12-22T13:00:00Z":"2026-12-22T21:16:00Z")')
 with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
-                                 args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
+    qa_args=['--enable-unsafe-swiftshader','--use-angle=swiftshader']
+    if '--qa-gc-before-shots' in sys.argv: qa_args.append('--js-flags=--expose-gc')
+    browser = pw.chromium.launch(executable_path=shutil.which('chromium'),args=qa_args)
     qa_viewport=({'width':480,'height':270} if '--qa-tiny-viewport' in sys.argv else
                  {'width':720,'height':404} if '--qa-small-viewport' in sys.argv else {'width':1080,'height':608})
     page = browser.new_page(viewport=qa_viewport, timezone_id='UTC')
@@ -278,6 +279,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         selection=('vresova-3451','vresova-3452','vresova-3452-vychod','vresova-3547','vresova-3555','zatisi-3590','zatisi-3752','zatisi-1778','zatisi-3433','north2-132','hrad-vez','vykon')
         shots={k:shots[k] for k in selection}
     detailedQA={}; cycled={}
+    gcQA={}
+    if '--qa-gc-before-shots' in sys.argv:
+        gcQA['startup']=page.evaluate('()=>{const before=performance.memory?.usedJSHeapSize;window.gc();return {before,after:performance.memory?.usedJSHeapSize}}')
+        print('diagnostic GC startup',gcQA['startup'],flush=True)
     planById={p['id']:p for p in json.loads((root/'tools/staged-map-plan.json').read_text())['models']}
     streamById={r['id']:r for r in json.loads((root/'tools/city-stream-registry.json').read_text())['models'].values()}
     for name, pose in shots.items():
@@ -288,6 +293,9 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
             page.evaluate('q=>squareRoute.setQuality(q)', 0 if name=='vykon' else 1)
         if '--entries' in sys.argv:
             page.evaluate("before=>squareRoute.entries(before)", name.endswith('-pred'))
+        if '--qa-gc-before-shots' in sys.argv:
+            gcQA[name]=page.evaluate('()=>{const before=performance.memory?.usedJSHeapSize;window.gc();return {before,after:performance.memory?.usedJSHeapSize}}')
+            (out/'gc-qa.json').write_text(json.dumps(gcQA,indent=2))
         page.evaluate('pose => {squareRoute.pose=pose}', pose)
         page.wait_for_function('x=>squareRoute.snapshot().position[0]===x', arg=pose[0])
         page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')

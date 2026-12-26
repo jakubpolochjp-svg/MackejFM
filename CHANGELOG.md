@@ -1,5 +1,8 @@
 # Changelog
 
+## 26. 12. 2026 – CITY536
+- Vřesová a Zátiší: čtyři samostatné rodinné domy, 536 ID, dvě nové lazy buňky, 20 textur, střešní triangulace 21 191 → 5 964 trojúhelníků beze změny P90. 4/4 izolovaně, 5/5 nových běžných pohledů při q1 bez nucené GC, 12/12 diagnostických pohledů včetně Výkonu při q2 s GC a 36,91 m jízda. Node 24/24 a SHA/PNG/LOD všech 384 lazy. První běžný q2 softwarový Chromium test spadl; produkční nastavení nezměněno. Zátiší 3547 a 3555 jsou studie podle 07/2023, nikoli zaměřené kopie.
+
 ## 26. 12. 2026 – CITY532
 - Zátiší a okolí: 5 samostatných rodinných domů, 532 ID, dvě nové lazy buňky, 27 nových textur, izolovaně 5/5 modelů a skutečná automatická aktivace 5/5 při kvalitě 2 (testovací viewport 480×270), 10/10 běžných pohledů a Výkon, jízda 37,62 m. Node 24/24, SHA/PNG/LOD všech 380 lazy. Dva předchozí 720px softwarové testy skončily pádem stránky; produkční nastavení nezměněno. Pracovní exteriérové studie, nikoli zaměřené kopie.
 
