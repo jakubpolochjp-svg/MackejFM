@@ -1,25 +1,33 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'Frydek-Mistek.html'),'utf8'),ctx=vm.createContext({window:{FM_DATA:{}},location:{hash:''}});
-const scripts=[...html.matchAll(/src="(fm-data\/square-block-\d\d\.js)\?v=prahy2"/g)].map(m=>m[1]);assert.equal(scripts.length,12);
+const rt=require('../fm-data/square-block-runtime.js');
+const scripts=[...html.matchAll(/src="(fm-data\/square-block-\d\d\.js)\?v=prahy2"/g)].map(m=>m[1]);
+const registry=JSON.parse(fs.readFileSync(path.join(root,'tools/square-import-registry.json'),'utf8'));
+const expected=Object.values(registry.models),maxBlock=Math.max(...expected.map(m=>m.block));
+assert.equal(scripts.length,maxBlock);
+assert.equal(new Set(scripts).size,scripts.length);
+assert.ok(html.includes('window.FMSquareBlock.selectModels(window.FM_DATA,location.hash,FM_ZAMECKA_ACTIVE),squareEntryGround'));
+assert.ok(html.includes('window.FMSquareBlock.selectLodData(window.FM_DATA)'));
 for(const f of scripts)vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
-const start=html.indexOf('[...(window.FM_DATA.squareBlock01'),end=html.indexOf(',squareEntryGround,',start);assert.ok(start>0&&end>start);
-ctx.FM_ZAMECKA_ACTIVE=new Map();
-const selection=html.slice(start,end);const registry=JSON.parse(fs.readFileSync(path.join(root,'tools/square-import-registry.json'),'utf8'));
-const expected=Object.values(registry.models);assert.equal(expected.length,132);
-for(let stage=1;stage<=12;stage++){
- ctx.location.hash=stage===12?'':'#squareblock='+stage;
- const list=vm.runInContext(selection,ctx);assert.equal(list.length,expected.filter(x=>x.block<=stage).length);
+const active=new Map(),data=ctx.window.FM_DATA;
+for(let stage=0;stage<=maxBlock;stage++){
+ const list=rt.selectModels(data,stage===maxBlock?'':'#squareblock='+stage,active);
+ assert.equal(list.length,expected.filter(x=>x.block<=stage).length);
  assert.equal(new Set(list.map(m=>m.id)).size,list.length);
  for(const m of list)assert.ok(expected.some(x=>x.id===m.id&&x.block<=stage));
 }
-const progress=JSON.parse(fs.readFileSync(path.join(root,'MAP_PROGRESS.json'),'utf8'));console.log('PASS actual HTML script assignment/order and fallback selections 1–12; unique 132 IDs');
-
+assert.equal(rt.selectModels(data,'#squareblock=12',active).length,132);
+const progress=JSON.parse(fs.readFileSync(path.join(root,'MAP_PROGRESS.json'),'utf8'));
+assert.equal(progress.integratedTotal,expected.length);
+const lodscripts=[...html.matchAll(/src="(fm-data\/square-block-lod(?:-\d\d)?\.js)\?v=prahy2"/g)].map(m=>m[1]);
+for(const f of lodscripts)vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
+assert.deepEqual(new Set(Object.keys(rt.selectLodData(data))),new Set(expected.map(m=>m.id)));
+console.log('PASS actual HTML script assignment/order and fallback selections; unique '+expected.length+' IDs and LODs');
 vm.runInContext(fs.readFileSync(path.join(root,'fm-data/zamecka-lod.js'),'utf8'),ctx);
-for (const {id} of Object.values(ctx.window.FM_DATA.zameckaLod)) ctx.FM_ZAMECKA_ACTIVE.set(id,true);
-const uploaded=vm.runInContext(selection,ctx);
-assert.equal(uploaded.length,128);
-assert.deepEqual(new Set([...uploaded.map(m=>m.id),...ctx.FM_ZAMECKA_ACTIVE.keys()]),
-                 new Set(expected.map(m=>m.id)));
+for (const {id} of Object.values(data.zameckaLod)) active.set(id,true);
+const uploaded=rt.selectModels(data,'',active);
+assert.equal(uploaded.length,expected.length-active.size);
+assert.deepEqual(new Set([...uploaded.map(m=>m.id),...active.keys()]),new Set(expected.map(m=>m.id)));
 
 // Hotel Afrika and INVA are intercepted by mkFilterBuildings before roofModel.
 const pair=['BU.29274595','BU.29274594'];

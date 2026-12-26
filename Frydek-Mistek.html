@@ -300,11 +300,19 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/square-block-10.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/square-block-11.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/square-block-12.js?v=prahy2"></script>
+<script defer charset="utf-8" src="fm-data/square-block-13.js?v=prahy2"></script>
+<script defer charset="utf-8" src="fm-data/square-block-14.js?v=prahy2"></script>
+<script defer charset="utf-8" src="fm-data/square-block-15.js?v=prahy2"></script>
+<script defer charset="utf-8" src="fm-data/square-block-16.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/square-block-lod.js?v=prahy2"></script>
+<script defer charset="utf-8" src="fm-data/square-block-lod-13.js?v=prahy2"></script>
+<script defer charset="utf-8" src="fm-data/square-block-lod-14.js?v=prahy2"></script>
+<script defer charset="utf-8" src="fm-data/square-block-lod-15.js?v=prahy2"></script>
+<script defer charset="utf-8" src="fm-data/square-block-lod-16.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=vylohy4"></script>
-<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=vylohy4"></script>
+<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=city152-test"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
 <script defer charset="utf-8" src="fm-data/octavia_estate.js?v=1"></script>
 <script defer charset="utf-8" src="fm-data/batch-car-exteriors.js?v=1"></script>
@@ -6054,9 +6062,9 @@ async function bootCity(){
   // Prepare all textures before hiding any existing model. Failure retains original.
   try{
     if(window.FMSquareBlock)FM_SQUARE_BLOCK=await window.FMSquareBlock.prepare(
-      THREE,[...(window.FM_DATA.squareBlock01||[]),...(/(?:[#&])squareblock=1(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock02||[])),...(/(?:[#&])squareblock=[12](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock03||[])),...(/(?:[#&])squareblock=[123](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock04||[])),...(/(?:[#&])squareblock=[1234](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock05||[])),...(/(?:[#&])squareblock=[12345](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock06||[])),...(/(?:[#&])squareblock=[123456](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock07||[])),...(/(?:[#&])squareblock=[1-7](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock08||[])),...(/(?:[#&])squareblock=[1-8](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock09||[])),...(/(?:[#&])squareblock=[1-9](?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock10||[])),...(/(?:[#&])squareblock=(?:[1-9]|10)(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock11||[])),...(/(?:[#&])squareblock=(?:[1-9]|1[01])(?:&|$)/.test(location.hash)?[]:(window.FM_DATA.squareBlock12||[]))].filter(m=>!FM_ZAMECKA_ACTIVE.has(m.id)),squareEntryGround,
+      THREE,window.FMSquareBlock.selectModels(window.FM_DATA,location.hash,FM_ZAMECKA_ACTIVE),squareEntryGround,
       !/(?:[#&])squareblock=0(?:&|$)/.test(location.hash),window.FMSquareBlock.loadImage,
-      /(?:[#&])squarelod=0(?:&|$)/.test(location.hash)?{}:(window.FM_DATA.squareBlockLod||{}),
+      /(?:[#&])squarelod=0(?:&|$)/.test(location.hash)?{}:window.FMSquareBlock.selectLodData(window.FM_DATA),
       {night:cityLook?lighting.squareDusk:null,lamps:squareLanterns().map(([u,v])=>{
         const [x,z]=local(u,v);return {x,z,y:groundMesh(x,z)+3.89};
       }),anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});

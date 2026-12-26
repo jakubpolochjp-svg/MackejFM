@@ -1,4 +1,10 @@
 # MAČKEJ F-M — 20. 12. 2026
+
+## 26. 12. 2026 – CITY152 TEST, pracovní import
+- Průběžný import 20 ze 372 nových podkladů (Bruzovská, Mánesova, Husova, Jeronýmova, Dr. Vančury). Zachováno 132 původních registrovaných ID, přidáno 20 unikátních přiřazení dle WGS84, IoU a SHA-256. Nové zdroje jsou z ověřeného gzip stagingu; staré LFS zdroje beze změny. Bloky 13–16 a oddělené LOD shardy; výška stávající funkcí groundMesh, původní kolizní index a fallback zachovány.
+- 89 015 blízkých / 78 605 vzdálených trojúhelníků (nové), 7 442,385 m² půdorysů. Všech 20 zdrojů má materiálové barvy bez rastrových obrázků; zachovány RGB, normály, UV a skupiny. Ostatní zdroje s texturami jsou zatím mimo tento blok.
+- bash dev/test.sh: 23 Node testů, mosty, zdrojový/packed SHA a unikátní ID, LOD ekvivalentní, Blender PASS; tools/import_square_manifest.py --repack PASS všech 152. Funkční WebGL celého města a skutečné FPS zatím neprohlášeny za ověřené. Tato větev je TEST, nikoli main.
+- 244 dříve přiřazených v detailní mapě; další Bruzovská 3198 přiřazena po podpoře glTF scale. Dalších 112 jednoznačných shod je v rozšířené OSM mapě, nikoli v původním world.js; další 15 vyžaduje zkontrolovat mapu a samostatné konstrukce. Pro zbývající velké dávky zavést načítání detailu podle vzdálenosti s přesným dosavadním fallbackem.
 ## Náměstí 5 · Dlažba a archiv
 - Na náměstí se do 42 metrů přidává detail kostek a změna normál. Maska rozlišuje hlavní plochu, chodníky a nepřímé světlo luceren. Okrajové pásy jsou součástí stávající textury. Terén a kolize zůstaly stejné.
 - bash dev/test.sh prošlo 22 testů. dev/check-city.py paving-after --fronts --paving --night --all --day-check ověřilo 23 pohledů. Ve 21 zůstaly počty volání a trojúhelníků stejné, dva záběry Radniční se lišily. Dopad na FPS na běžném PC nezměřen.

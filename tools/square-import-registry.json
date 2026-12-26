@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceManifest": "manifest-20-12.json",
-  "sourceModelCount": 132,
+  "sourceManifest": "manifest-26-12.json",
+  "sourceModelCount": 152,
   "models": {
     "BP-20194391": {
       "id": "BU.29274911",
@@ -1058,6 +1058,166 @@
       "packedSHA256": "f6224d87750ea20c7d5e280c99729a2848036050461dbec135a03010658dfb56",
       "areaM2": 609.7409000013431,
       "name": "Bruzovská 462, Frýdek-Místek"
+    },
+    "BP-20189249": {
+      "id": "BU.29274567",
+      "block": 13,
+      "sourceSHA256": "1dea4066e57e9c5a23e2781ff1168246e0938147bc676dad3c733c408cf72eb0",
+      "packedSHA256": "24c5539782a88f134937f7d41b3ad087a881a428b4aec6ae4ba83bff6839abbe",
+      "areaM2": 512.8845999999903,
+      "name": "Bruzovská 414/415, Frýdek-Místek"
+    },
+    "BP-20189290": {
+      "id": "BU.29274568",
+      "block": 13,
+      "sourceSHA256": "a123067af72633bce7b86b64507c3dba91c69d2aa8770dabae7bb3d05313e2ae",
+      "packedSHA256": "618938428479338ef66bb3ffdc818433f8c1ce76392310be66d43e2888185374",
+      "areaM2": 885.1129500030074,
+      "name": "Bruzovská 416/417/418/419, Frýdek-Místek"
+    },
+    "BP-20189320": {
+      "id": "BU.29274569",
+      "block": 13,
+      "sourceSHA256": "3c7fbeba08dcdca6131c2a928720a5c697f2760770ac05b99f3a032818d21023",
+      "packedSHA256": "44f7a9c475ff16b15597eea3a0d1ccde2ce3aa3c08b7f0ffae2587e97a89336a",
+      "areaM2": 662.5276499993633,
+      "name": "Bruzovská 420/421/422, Frýdek-Místek"
+    },
+    "BP-20189753": {
+      "id": "BU.29274597",
+      "block": 13,
+      "sourceSHA256": "e6322b5192413ab0f5ad4956aa5ca98c070911e2033e9f25d28c0cf2a5762d7e",
+      "packedSHA256": "a7a2fbc975bdcbeb8d6894325a1dd4189c8c83ff1c908505f782518b0410d399",
+      "areaM2": 271.3442500003148,
+      "name": "Mánesova 465, Frýdek-Místek"
+    },
+    "BP-20189761": {
+      "id": "BU.29274598",
+      "block": 13,
+      "sourceSHA256": "15771aafd93c196db1523cd91b8d870ff307893b3458b3a11ac752869d5857f9",
+      "packedSHA256": "723bcffe28bf5986ecf88fe7215be2f24574dadad4edc71862441374c1eab2fd",
+      "areaM2": 270.00899999798276,
+      "name": "Mánesova 466, Frýdek-Místek"
+    },
+    "BP-20189770": {
+      "id": "BU.29274599",
+      "block": 14,
+      "sourceSHA256": "7bfdc437c4955aeeac6e15783d92070e86e7fba9f954257c1ba04f973d261118",
+      "packedSHA256": "caa924a183df31d839060f6659b4f8ee81939267bf487caa0ee0f178381a650b",
+      "areaM2": 224.87935000029393,
+      "name": "Mánesova 467, Frýdek-Místek"
+    },
+    "BP-20189796": {
+      "id": "BU.29274600",
+      "block": 14,
+      "sourceSHA256": "bdd9ae4336ed3e5e4ac2272beee876233ce21268793adf081746ca2fe8c01727",
+      "packedSHA256": "8e2955ede71617081147b96883f7cf872ebea49d382229d3cb76c2fe500ea33d",
+      "areaM2": 535.834850000334,
+      "name": "Mánesova 468/469, Frýdek-Místek"
+    },
+    "BP-20189800": {
+      "id": "BU.29274601",
+      "block": 14,
+      "sourceSHA256": "c3886ec67da9ca0a6ecc53764c08be1c83c618161a4399cd038e0c5a12b48587",
+      "packedSHA256": "901179a2ab8cc32db10cbb59c7b47a97e230d074b25a0d2fa7ee1e7fde451990",
+      "areaM2": 284.514400000131,
+      "name": "Mánesova 470, Frýdek-Místek"
+    },
+    "BP-20189401": {
+      "id": "BU.29274572",
+      "block": 14,
+      "sourceSHA256": "f08a244de0d0c867cfae8c2d932551741e8219748930b4bf97caf7136c16232d",
+      "packedSHA256": "422721b0c176c8cf3d0e1eed078b5130877c337e526e2535122c23f2b18a6433",
+      "areaM2": 225.6910499986261,
+      "name": "Husova 430, Frýdek-Místek"
+    },
+    "BP-20189397": {
+      "id": "BU.29274571",
+      "block": 15,
+      "sourceSHA256": "2c1fcacbe31daff80a6b5c5639ed261a53faebb57f44760c8d3e662d470c165c",
+      "packedSHA256": "5ce3b8d816961ccb587923ecd60eccdc37165f55e88b798411afca3a0f7cb6bd",
+      "areaM2": 716.2526500029489,
+      "name": "Jeronýmova 427; Jeronýmova 428; Husova 429, Frýdek-Místek"
+    },
+    "BP-20189338": {
+      "id": "BU.29274570",
+      "block": 15,
+      "sourceSHA256": "a19b84650ea7c8095c0057f7390eb7c6b6bb7a0a26c1b79e86fc35845b691037",
+      "packedSHA256": "f0e00677f5176e10862833a3296130c408a965de9526adb4a50ab41d32e9511f",
+      "areaM2": 1068.9964000007603,
+      "name": "Jeronýmova 423/424/425/426, Frýdek-Místek"
+    },
+    "BP-20189044": {
+      "id": "BU.29274552",
+      "block": 15,
+      "sourceSHA256": "09fc592cb6198eab955fc33678040f078e30cdbd347bba29966794245fb6d9ec",
+      "packedSHA256": "1ae8f65831095af61e6c635e431de2fb0a36c70b521dc1bbbc08110a66284051",
+      "areaM2": 166.1301000006497,
+      "name": "Jeronýmova 394, Frýdek-Místek"
+    },
+    "BP-20189052": {
+      "id": "BU.29274553",
+      "block": 15,
+      "sourceSHA256": "21f4f3a8e814cba6024ff0a6af8c6dd52a2276930fa265e57b52f5c9abc94fcb",
+      "packedSHA256": "2863185209efea9ff896aeca9b81c34899f663d74a507716ddbafdaf38be32a1",
+      "areaM2": 161.58364999946207,
+      "name": "Jeronýmova 395, Frýdek-Místek"
+    },
+    "BP-20189061": {
+      "id": "BU.29274554",
+      "block": 15,
+      "sourceSHA256": "109d3c63b9ad9f875b7b88d05291d1cec0fea23ff1d04e4ec0dbe6fb7ae88f47",
+      "packedSHA256": "f65b2291494ecd615ccfbc29bcf4b8d247efe5ea43faacd79a46fb1d7e346cb6",
+      "areaM2": 165.55070000095293,
+      "name": "Jeronýmova 396, Frýdek-Místek"
+    },
+    "BP-20189079": {
+      "id": "BU.29274555",
+      "block": 15,
+      "sourceSHA256": "f850888f46f1f3c88b720e67dd39af1bf1e2332d4f751667f924f4d942134fed",
+      "packedSHA256": "8f515fdd9fcb75a158606410498da2024632376c6a8885cb920094dc08d56ea6",
+      "areaM2": 165.78184999991208,
+      "name": "Jeronýmova 397, Frýdek-Místek"
+    },
+    "BP-20189087": {
+      "id": "BU.29274556",
+      "block": 15,
+      "sourceSHA256": "afc2ee560ad9d75bb3468acf636d17d0d543b087fd92ff75d4eba7cbd29e72c2",
+      "packedSHA256": "65614a7a25db5cd5c84ba5cc5c5cd0bd1fd3a7a968902728b84dfb6b28b2d14c",
+      "areaM2": 167.7899500010535,
+      "name": "Jeronýmova 398, Frýdek-Místek"
+    },
+    "BP-20189095": {
+      "id": "BU.29274557",
+      "block": 15,
+      "sourceSHA256": "f2ae6b3b8e78522f9a2b6842fc258f7000b6371025dd3cdc79b80d2dc802b653",
+      "packedSHA256": "9440bbd9ec645392d9c6f1b6b0de295ddbc603177870ffdeca510378f2d73902",
+      "areaM2": 155.73890000022948,
+      "name": "Jeronýmova 399, Frýdek-Místek"
+    },
+    "BP-20189036": {
+      "id": "BU.29274551",
+      "block": 15,
+      "sourceSHA256": "cb899cf85b4820c7f65208061b91fb19838a269b16acd7f1f410055337cbdfef",
+      "packedSHA256": "f6b3b2a5df249b71e646d382d50052fa12cff2a2f6192df85565f62007fa21de",
+      "areaM2": 340.64735000097426,
+      "name": "Jeronýmova 393, Frýdek-Místek"
+    },
+    "BP-20189117": {
+      "id": "BU.29274559",
+      "block": 16,
+      "sourceSHA256": "d2bc33be7bacd7ed00d16514cef049c35fcaf30f17c1ebc1fe3faa30fa7114ad",
+      "packedSHA256": "34d3af48bb27bf1cb23c3c69a782f55dbc9d0b85a31531d2d2a475ee05612e2a",
+      "areaM2": 341.39300000015646,
+      "name": "Dr. Vančury 401, Frýdek-Místek"
+    },
+    "BP-20186363": {
+      "id": "BU.29274313",
+      "block": 16,
+      "sourceSHA256": "5af99cfd69c34f44382f19da0fdfddba06ba90839aae1ddc5fcbb369831d171c",
+      "packedSHA256": "b938aff95a977bfc3ef7f6147fbf4abc0d0bb2f43e1919183ebedcaa23adc2d8",
+      "areaM2": 119.72199999948498,
+      "name": "Dr. Vančury 114, Frýdek-Místek"
     }
   }
 }

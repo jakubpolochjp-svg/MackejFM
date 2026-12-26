@@ -356,6 +356,26 @@
     image.onload=()=>{clearTimeout(timer);resolve(image);};
     image.onerror=()=>{clearTimeout(timer);reject(Error('Image decode failed'));};image.src=url;
   });}
-  root.FMSquareBlock={decode,geometry,lodGeometry,prepare,loadImage,selectLOD,nightFront,applyAO,plasterTile,plasterUV,applyGlass,lightProfile,roofWeather};
+  // Source blocks are separate files. Exact historical #squareblock=N still
+  // hides later blocks; missing model data leaves the original city fallback.
+  function selectModels(data,hash='',active=new Map()){
+    const raw=/(?:[#&])squareblock=(\d+)(?:&|$)/.exec(hash);
+    const limit=raw?Number(raw[1]):Infinity;
+    const blocks=Object.keys(data).filter(k=>/^squareBlock\d+$/.test(k))
+      .sort((a,b)=>Number(a.slice(11))-Number(b.slice(11)));
+    return blocks.filter(k=>Number(k.slice(11))<=limit)
+      .flatMap(k=>Array.isArray(data[k])?data[k]:[]).filter(m=>!active.has(m.id));
+  }
+  function selectLodData(data){
+    const out={...data.squareBlockLod};
+    for(const k of Object.keys(data).filter(k=>/^squareBlockLod\d+$/.test(k)).sort()){
+      for(const [id,value] of Object.entries(data[k]||{})){
+        if(Object.prototype.hasOwnProperty.call(out,id))throw Error('Duplicate LOD '+id);
+        out[id]=value;
+      }
+    }
+    return out;
+  }
+  root.FMSquareBlock={decode,geometry,lodGeometry,prepare,loadImage,selectLOD,nightFront,applyAO,plasterTile,plasterUV,applyGlass,lightProfile,roofWeather,selectModels,selectLodData};
   if(typeof module!=='undefined')module.exports=root.FMSquareBlock;
 })(typeof window!=='undefined'?window:globalThis);

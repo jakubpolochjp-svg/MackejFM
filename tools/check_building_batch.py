@@ -10,8 +10,9 @@ from import_square_manifest import root, world, xy, pack
 
 
 def check(manifest, directory):
-    registry = json.loads((root / 'tools/square-import-registry.json').read_text())['models']
-    baseline = json.loads((root / 'square-block-source/manifest-20-12.json').read_text(encoding='utf-8-sig'))
+    reg = json.loads((root / 'tools/square-import-registry.json').read_text())
+    registry = reg['models']
+    baseline = json.loads((root / 'square-block-source' / reg['sourceManifest']).read_text(encoding='utf-8-sig'))
     known = {m['modelId']: m for m in baseline['models']}
     fields = ('pivotWGS84','footprintWGS84','kotvaBpv','areaM2','yaw','address')
     assigned = {v['id']: k for k, v in registry.items()}

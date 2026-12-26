@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "stage": "CITY132-TEST",
+  "stage": "CITY152-TEST",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
   "status": "test_only",
   "areas": [
@@ -1013,19 +1013,183 @@
           "limitations": "Samostatná hotelová část; aktuálně doložené čtyři řady lodžií, zelený obklad a část parteru. Úřední podlažnost v rozporu s obrazovým a DMP stavem, zadní fasáda neutrální, přesná shoda 1:1 neověřena."
         }
       ]
+    },
+    {
+      "id": "city-13",
+      "status": "integrated_pending_runtime_qa",
+      "models": [
+        {
+          "id": "BP-20189249",
+          "address": "Bruzovská 414/415, Frýdek-Místek",
+          "areaM2": 512.8845999999903,
+          "status": "integrated_unverified",
+          "limitations": "Jeden SO se dvěma adresami 414 a 415. Doložené viditelné části dvou křídel dle 09/2025; větve zakrývají zbytek fasád, východní fasáda a poloha dalších lodžií neověřeny. Pracovní studie, ne 1:1."
+        },
+        {
+          "id": "BP-20189290",
+          "address": "Bruzovská 416/417/418/419, Frýdek-Místek",
+          "areaM2": 885.1129500030074,
+          "status": "integrated_unverified",
+          "limitations": "Jeden SO se čtyřmi adresami. Fasáda 09/2025 přední viditelné části a zadní zelené lodžie; severní průčelí historické rozmístění 2011/2012, nynější výplně a skryté zadní části neověřeny. Pracovní studie."
+        },
+        {
+          "id": "BP-20189320",
+          "address": "Bruzovská 420/421/422, Frýdek-Místek",
+          "areaM2": 662.5276499993633,
+          "status": "integrated_unverified",
+          "limitations": "Samostatný právní bytový objekt 420/421/422; aktuální dvorní fasáda a SW štít z 09/2025, uliční průčelí jen částečně historicky 08/2011, nepokryté části neutrální. Otvory z perspektivy, ne zaměření. Dvě DMP střechy a tři zvýšené objemy. Nepřipraveno k automatickému importu."
+        },
+        {
+          "id": "BP-20189753",
+          "address": "Mánesova 465, Frýdek-Místek",
+          "areaM2": 271.3442500003148,
+          "status": "integrated_unverified",
+          "limitations": "Samostatný objekt, doložené šedé uliční průčelí, NW štít, tři šestipodlažní sloupce lodžií a vstup z 09/2025. Zadní a sdílená JV stěna neutrální; rozměry z perspektivy nejsou zaměřené. DMP střecha a zvýšený objem. Nepřipraveno k automatickému importu."
+        },
+        {
+          "id": "BP-20189761",
+          "address": "Mánesova 466, Frýdek-Místek",
+          "areaM2": 270.00899999798276,
+          "status": "integrated_unverified",
+          "limitations": "Samostatný objekt 466 s doloženým růžovošedým uličním průčelím šest řad lodžií; třídílné bílé výplně a tmavý vstup dle 09/2025. Zadní a obě sdílené stěny neutrální; rozměry apertur z perspektivy nejsou zaměřené. DMP a ověřená společná hrana 465. Neimportovat automaticky."
+        }
+      ]
+    },
+    {
+      "id": "city-14",
+      "status": "integrated_pending_runtime_qa",
+      "models": [
+        {
+          "id": "BP-20189770",
+          "address": "Mánesova 467, Frýdek-Místek",
+          "areaM2": 224.87935000029393,
+          "status": "integrated_unverified",
+          "limitations": "Samostatná 467, aktuální bílošedá fasáda po rekonstrukci 09/2025 se dvěma sloupci lodžií, dvěma různými okenními osami, soklem a vstupem. Dvorní a částečně zakrytá strana neutrální, přesné míry apertur z perspektivy nejsou zaměřené. DMP a ověřená společná hrana s č.466. Neimportovat automaticky."
+        },
+        {
+          "id": "BP-20189796",
+          "address": "Mánesova 468/469, Frýdek-Místek",
+          "areaM2": 535.834850000334,
+          "status": "integrated_unverified",
+          "limitations": "Dvě adresy 468/469, jedna právní stavba. Září 2025 doložená uliční fasáda se dvěma vstupy, šesti řadami oranžových lodžií a okny; rozměry z perspektivy. Zadní fasáda, zakryté části a detaily střechy neověřeny. Pracovní studie, neimportovat automaticky."
+        },
+        {
+          "id": "BP-20189800",
+          "address": "Mánesova 470, Frýdek-Místek",
+          "areaM2": 284.514400000131,
+          "status": "integrated_unverified",
+          "limitations": "Září 2025 doložená růžová uliční fasáda a tři horní štítové otvory; přístupové schodiště mimo WFS je přibližné. Neověřená zadní fasáda a zakryté části. Pracovní studie, neimportovat automaticky."
+        },
+        {
+          "id": "BP-20189401",
+          "address": "Husova 430, Frýdek-Místek",
+          "areaM2": 225.6910499986261,
+          "status": "integrated_unverified",
+          "limitations": "Uliční fasáda a slepý jižní štít doloženy 09/2025, dva šestipodlažní lodžiové pruhy; strom zakrývá levá spodní okna. Zadní fasáda a poloha vchodu neověřeny; studie, neimportovat automaticky."
+        }
+      ]
+    },
+    {
+      "id": "city-15",
+      "status": "integrated_pending_runtime_qa",
+      "models": [
+        {
+          "id": "BP-20189397",
+          "address": "Jeronýmova 427; Jeronýmova 428; Husova 429, Frýdek-Místek",
+          "areaM2": 716.2526500029489,
+          "status": "integrated_unverified",
+          "limitations": "Jeden právní objekt se třemi adresami Jeronýmova 427/428 a Husova 429. Dvě uliční fasády, tři vstupy a vnější schodiště doloženy 09/2025. Dvorní a další zakryté části nedoloženy; studie, neimportovat automaticky."
+        },
+        {
+          "id": "BP-20189338",
+          "address": "Jeronýmova 423/424/425/426, Frýdek-Místek",
+          "areaM2": 1068.9964000007603,
+          "status": "integrated_unverified",
+          "limitations": "Jedna právní stavba 423–426 se čtyřmi vstupy. 09/2025 dílčí současný vzhled, 04/2019 doložený historický rytmus zakrytých oken a vstupů; zadní fasáda a současné zakryté detaily neověřeny. Studie, neimportovat automaticky."
+        },
+        {
+          "id": "BP-20189044",
+          "address": "Jeronýmova 394, Frýdek-Místek",
+          "areaM2": 166.1301000006497,
+          "status": "integrated_unverified",
+          "limitations": "09/2025 tyrkysová a modrofialová uliční fasáda, schodiště a tři dekorativní garážová pole, pět dílčích zadních otvorů; skryté části nedoloženy. Studie, neimportovat automaticky."
+        },
+        {
+          "id": "BP-20189052",
+          "address": "Jeronýmova 395, Frýdek-Místek",
+          "areaM2": 161.58364999946207,
+          "status": "integrated_unverified",
+          "limitations": "Doložená pravá a část levé uliční fasády a pět dílčích zadních otvorů 09/2025, historické rozvržení zakrytých částí 04/2012. Zbytek nedoložený. Studie, neimportovat automaticky."
+        },
+        {
+          "id": "BP-20189061",
+          "address": "Jeronýmova 396, Frýdek-Místek",
+          "areaM2": 165.55070000095293,
+          "status": "integrated_unverified",
+          "limitations": "09/2025 korálovo-šedá uliční fasáda, schodiště a 11 horních zadních otvorů. Zakryté spodní části a detaily neověřeny. Studie, neimportovat automaticky."
+        },
+        {
+          "id": "BP-20189079",
+          "address": "Jeronýmova 397, Frýdek-Místek",
+          "areaM2": 165.78184999991208,
+          "status": "integrated_unverified",
+          "limitations": "Fasády dle 09/2025 částečně zakryté vegetací; neviděná pole neutrální, přesné rozměry otvorů a schodů nezaměřeny. Vnější studie bez interiéru."
+        },
+        {
+          "id": "BP-20189087",
+          "address": "Jeronýmova 398, Frýdek-Místek",
+          "areaM2": 167.7899500010535,
+          "status": "integrated_unverified",
+          "limitations": "Přední a zadní fasáda z 09/2025, nezakrytá místa; rozměry oken, lodžií a schodů přibližné; zakrytá zadní a spodní pole neutrální. Bez automatického importu."
+        },
+        {
+          "id": "BP-20189095",
+          "address": "Jeronýmova 399, Frýdek-Místek",
+          "areaM2": 155.73890000022948,
+          "status": "integrated_unverified",
+          "limitations": "Fasády z 09/2025, levé lodžie a několik dalších otvorů, zadní fasáda převážně doložená; stromy zakrývají zbylou přední část a štít. Rozměry detailů přibližné."
+        },
+        {
+          "id": "BP-20189036",
+          "address": "Jeronýmova 393, Frýdek-Místek",
+          "areaM2": 340.64735000097426,
+          "status": "integrated_unverified",
+          "limitations": "Fasády 09/2025 částečně doložené, zbytek zakrytý vegetací a neutrální. Tři severní horní otvory z 04/2012, současnost neověřena. Střešní a fasádní detaily přibližné."
+        }
+      ]
+    },
+    {
+      "id": "city-16",
+      "status": "integrated_pending_runtime_qa",
+      "models": [
+        {
+          "id": "BP-20189117",
+          "address": "Dr. Vančury 401, Frýdek-Místek",
+          "areaM2": 341.39300000015646,
+          "status": "integrated_unverified",
+          "limitations": "Průčelí 09/2025, dvě řady oken i přes záznam 1 podlaží. Ostatní fasády neutrální. Konflikt DMP na SZ okraji a u přístřešku popsán; pracovní model."
+        },
+        {
+          "id": "BP-20186363",
+          "address": "Dr. Vančury 114, Frýdek-Místek",
+          "areaM2": 119.72199999948498,
+          "status": "integrated_unverified",
+          "limitations": "09/2025 doložená moderní přední fasáda, zadní části skryté; střešní přechody a centrální prvek neověřené, úplné odchylky DMP popsány."
+        }
+      ]
     }
   ],
-  "sourceModels": 132,
-  "integratedThisCycle": 62,
+  "sourceModels": 152,
+  "integratedThisCycle": 20,
   "fpsVerified": false,
   "previousCandidateLibraryId": "libfile_9a74f5c92b7481919b9cc5d60a7ea6cb",
-  "integratedTotal": 132,
-  "integratedAreaM2": 41462.58071144793,
+  "integratedTotal": 152,
+  "integratedAreaM2": 48904.96536145456,
   "lod": {
     "enterM": 160,
     "exitM": 135,
-    "nearTriangles": 1983968,
-    "farTriangles": 1441152,
+    "nearTriangles": 2072983,
+    "farTriangles": 1519757,
     "qualityRangesM": [
       [
         58,

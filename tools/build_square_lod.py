@@ -38,14 +38,14 @@ def build_lod(m):
 
 def main():
  import argparse,hashlib,os,tempfile
- from import_square_manifest import packed_hash
+ from import_square_manifest import packed_hash,load_lod
  parser=argparse.ArgumentParser()
  parser.add_argument('--write',action='store_true',help='write only after validation; default dry run')
  args=parser.parse_args()
  reg=json.loads((root/'tools/square-import-registry.json').read_text())
  path=root/'fm-data/square-block-lod.js'
  prefix='window.FM_DATA.squareBlockLod='
- old=json.loads(path.read_text().removeprefix(prefix).rstrip(';\n'))
+ old=load_lod()
  cachepath=root/'tools/square-lod-cache.json'
  cache=json.loads(cachepath.read_text()) if cachepath.exists() else {}
  algorithm=hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
@@ -62,7 +62,16 @@ def main():
    out[key]=lod;nextcache[key]=dict(token,lod=packed_hash(lod))
  assert len(out)==len(reg['models'])
  if args.write:
-  for p,content in [(path,prefix+json.dumps(out,separators=(',',':'))+';\n'),(cachepath,json.dumps(nextcache,indent=2)+'\n')]:
+  shards={}
+  for entry in reg['models'].values():
+   n=entry['block'] if entry['block']>=13 else 0
+   shards.setdefault(n,{})[entry['id']]=out[entry['id']]
+  files=[]
+  for n,subset in sorted(shards.items()):
+   suffix=f'-{n:02}' if n else ''
+   symbol=f'{n:02}' if n else ''
+   files.append((path.with_name('square-block-lod'+suffix+'.js'),'window.FM_DATA.squareBlockLod'+symbol+'='+json.dumps(subset,separators=(',',':'))+';\n'))
+  for p,content in [*files,(cachepath,json.dumps(nextcache,indent=2)+'\n')]:
    with tempfile.NamedTemporaryFile(mode='w',dir=p.parent,delete=False) as f:f.write(content)
    os.replace(f.name,p)
  print('LOD:',len(out),'reused',reused,'rebuilt',len(out)-reused,'equivalent',out==old,'write',args.write)

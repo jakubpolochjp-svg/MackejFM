@@ -2,7 +2,7 @@
 Default verifies existing assets; --repack checks legacy equivalence without writing.
 New/changed model packing requires explicit approved registry entry and review.
 """
-import pathlib,json,struct,hashlib,base64,numpy as np
+import pathlib,json,struct,hashlib,base64,gzip,numpy as np
 root=pathlib.Path(__file__).resolve().parents[1]
 src=root/'square-block-source'
 world=json.loads(json.loads((root/'fm-data/world.js').read_text().split('JSON.parse(',1)[1].rsplit(')',1)[0]))
@@ -12,8 +12,38 @@ def xy(lon,lat):
 def contains(x,z,r):
  return sum((a[1]>z)!=(b[1]>z) and x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0] for a,b in zip(r,r[1:]+r[:1]))%2
 import argparse
-def pack(m,target_id,source):
- b=(source/pathlib.Path(m['file']).name).read_bytes();assert hashlib.sha256(b).hexdigest()==m['fingerprintSHA256'];assert m['yaw']==0
+def read_source(m,source):
+ # Keep existing LFS assets authoritative. Newly staged gzip is lossless,
+ # verified against both committed digests, not a substitute for LFS pointers.
+ file=source/pathlib.Path(m['file']).name
+ if file.is_file():
+  data=file.read_bytes()
+ else:
+  rel=pathlib.Path(m['stagedPath'])
+  assert not rel.is_absolute() and '..' not in rel.parts
+  stage=(root/rel).resolve()
+  assert stage.is_relative_to((root/'incoming-models').resolve()) and stage.name.endswith('.glb.gz')
+  compressed=stage.read_bytes()
+  assert hashlib.sha256(compressed).hexdigest()==m['compressedSHA256']
+  data=gzip.decompress(compressed)
+  assert len(data)==m['bytes']
+ assert hashlib.sha256(data).hexdigest()==m['fingerprintSHA256']
+ return data
+def load_lod():
+ base=root/'fm-data/square-block-lod.js'
+ paths=[base,*sorted(base.parent.glob('square-block-lod-[0-9][0-9].js'))]
+ result={}
+ for path in paths:
+  suffix='' if path==base else path.stem.rsplit('-',1)[1]
+  prefix='window.FM_DATA.squareBlockLod'+suffix+'='
+  text=path.read_text()
+  assert text.startswith(prefix),path
+  part=json.loads(text[len(prefix):].rstrip(';\n'))
+  assert not (set(result)&set(part)),path
+  result.update(part)
+ return result
+def pack(m,target_id,source,target_ring=None,min_overlap=.75):
+ b=read_source(m,source);assert m['yaw']==0
  size=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+size]);raw=b[28+size:]
  def view(i):
   v=j['bufferViews'][i];o=v.get('byteOffset',0);return raw[o:o+v['byteLength']]
@@ -26,11 +56,19 @@ def pack(m,target_id,source):
  for image in j.get('images',[]):
   assert image['mimeType']=='image/png';images.append('data:image/png;base64,'+base64.b64encode(view(image['bufferView'])).decode())
  for ni in j['scenes'][j.get('scene',0)]['nodes']:
-  node=j['nodes'][ni];assert not set(node)&{'matrix','scale','children'}
+  node=j['nodes'][ni];assert not set(node)&{'matrix','children'}
   x,y,z,w=node.get('rotation',[0,0,0,1]);R=np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
   for p in j['meshes'][node['mesh']]['primitives']:
    assert p.get('mode',4)==4
-   a=p['attributes'];pos=acc(a['POSITION'])@R.T+node.get('translation',[0,0,0]);norm=acc(a['NORMAL'])@R.T
+   a=p['attributes']
+   if 'scale' in node:
+    scale=np.array(node['scale'],dtype=float);assert np.all(np.abs(scale)>1e-12)
+    pos=(acc(a['POSITION'])*scale)@R.T+node.get('translation',[0,0,0])
+    norm=(acc(a['NORMAL'])/scale)@R.T
+    norm/=np.linalg.norm(norm,axis=1)[:,None]
+   else:
+    # Preserve the byte-identical legacy path for all original models.
+    pos=acc(a['POSITION'])@R.T+node.get('translation',[0,0,0]);norm=acc(a['NORMAL'])@R.T
    mat=j['materials'][p['material']];mode=mat.get('alphaMode','OPAQUE');assert mode in ('OPAQUE','BLEND','MASK')
    br=mat['pbrMetallicRoughness'];color=np.tile(br.get('baseColorFactor',[1,1,1,1])[:3],(len(pos),1))
    slot=0 if 'baseColorTexture' not in br else 1+j['textures'][br['baseColorTexture']['index']]['source']
@@ -40,6 +78,7 @@ def pack(m,target_id,source):
     if spec not in extra:extra.append(spec)
     slot=1+len(images)+extra.index(spec)
    i=acc(p['indices']).ravel();assert i.max()<len(pos)
+   if 'scale' in node and np.prod(scale)<0:i=i.reshape(-1,3)[:,[0,2,1]].ravel()
    parts.setdefault(slot,[]).append((np.column_stack([pos,norm,color,uv]).astype('<f4'),i))
  verts=[];indices=[];groups=[];off=0;start=0
  for slot,pp in sorted(parts.items()):
@@ -48,7 +87,9 @@ def pack(m,target_id,source):
   ix=np.concatenate(ix);unique,inv=np.unique(a,axis=0,return_inverse=True);ix=inv[ix]+off
   verts.append(unique);indices.append(ix);groups.append([start,len(ix),slot]);off+=len(unique);start+=len(ix)
  a=np.concatenate(verts);ix=np.concatenate(indices);assert off<2**32 and np.isfinite(a).all(); index_type='<u4' if off>65535 else '<u2'
- x,z=xy(*m['pivotWGS84']);id=target_id;old=next(b for b in world['buildings'] if b[0]==id);ring=old[2][0];new=[xy(*p) for p in m['footprintWGS84'][0]]
+ x,z=xy(*m['pivotWGS84']);id=target_id
+ ring=target_ring if target_ring is not None else next(b for b in world['buildings'] if b[0]==id)[2][0]
+ new=[xy(*p) for p in m['footprintWGS84'][0]]
  # grid overlap test on actual game coordinates
  bb=np.array(ring+new);xx,zz=np.meshgrid(np.arange(bb[:,0].min(),bb[:,0].max(),.2),np.arange(bb[:,1].min(),bb[:,1].max(),.2))
  def raster_mask(poly):
@@ -57,7 +98,7 @@ def pack(m,target_id,source):
    if a[1]!=b[1]:inside^=((a[1]>zz)!=(b[1]>zz)) & (xx<(b[0]-a[0])*(zz-a[1])/(b[1]-a[1])+a[0])
   return inside
  o=raster_mask(ring);n=raster_mask(new);both=int((o&n).sum());orig=int(o.sum());updated=int(n.sum())
- overlap=both/(orig+updated-both);assert overlap>.75,(id,overlap)
+ overlap=both/(orig+updated-both);assert overlap>min_overlap,(id,overlap)
  model=dict(id=id,modelId=m['modelId'],name=m['address'],x=x,z=z,bpv=m['kotvaBpv'],area=m['areaM2'],overlap=round(overlap,4),bounds=[a[:,:3].min(0).tolist(),a[:,:3].max(0).tolist()],p=enc(a[:,:3],'<f4'),n=enc(a[:,3:6],'<f4'),c=enc(a[:,6:9],'<f4'),uv=enc(a[:,9:],'<f4'),i=enc(ix,index_type),groups=groups,images=images,vertices=off,triangles=len(ix)//3)
  if index_type=='<u4':model['indexType']='u32'
  if extra:model['extraMaterials']=extra
@@ -79,13 +120,13 @@ def main():
    mid=m['modelId'];assert mid not in known
    entry=reg['models'][mid];sm=manifest[mid]
    assert entry['block']==block and entry['id']==m['id']
-   assert entry['sourceSHA256']==sm['fingerprintSHA256']==hashlib.sha256((src/pathlib.Path(sm['file']).name).read_bytes()).hexdigest()
+   assert entry['sourceSHA256']==sm['fingerprintSHA256']==hashlib.sha256(read_source(sm,src)).hexdigest()
    assert packed_hash(m)==entry['packedSHA256']
    if args.repack:assert packed_hash(pack(sm,entry['id'],src))==entry['packedSHA256'],mid
    known[mid]=entry;area+=m['area']
  assert set(known)==set(reg['models'])
  assert len(set(m['id'] for m in known.values()))==len(known)
- lod=json.loads((root/'fm-data/square-block-lod.js').read_text().split('=',1)[1].rstrip(';\n'))
+ lod=load_lod()
  assert set(lod)==set(m['id'] for m in known.values())
  progress=json.loads((root/'MAP_PROGRESS.json').read_text())
  assert len(known)==progress['integratedTotal'] and abs(area-progress['integratedAreaM2'])<1e-6
