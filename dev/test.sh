@@ -8,4 +8,5 @@ py=python3
 "$py" tools/import_square_manifest.py
 "$py" tools/build_square_lod.py
 "$py" tools/build_zamecka_lod.py
+if [[ -f fm-data/city-stream-catalog.js ]]; then "$py" tools/verify_staged_stream.py; fi
 blender -b --factory-startup --python-expr "import bpy; print('BLENDER_OK', bpy.app.version_string)"

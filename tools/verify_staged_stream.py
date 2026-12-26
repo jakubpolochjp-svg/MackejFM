@@ -1,0 +1,49 @@
+"""Verify every lazy payload, exact source hash, LOD and complete PNG decode."""
+import base64,gzip,hashlib,io,json,re,pathlib
+from collections import Counter
+from PIL import Image
+from import_square_manifest import root,src,packed_hash,read_source
+
+def sha(b):return hashlib.sha256(b).hexdigest()
+raw=(root/'fm-data/city-stream-catalog.js').read_text()
+catalog=json.loads(raw.split('=',1)[1].rstrip(';\n'))
+registry=json.loads((root/'tools/city-stream-registry.json').read_text())['models']
+eager=json.loads((root/'tools/square-import-registry.json').read_text())['models']
+plan=json.loads((root/'tools/staged-map-plan.json').read_text())['models']
+source={}
+for p in sorted((root/'incoming-models/2026-12-24').rglob('manifest.json')):
+    for m in json.loads(p.read_text())['models']:
+        m=dict(m,stagedPath=str((p.parent/m['stagedFile']).relative_to(root)))
+        assert m['modelId'] not in source;source[m['modelId']]=m
+seen,decoded=set(),set()
+counts=Counter()
+for cell in catalog['cells']:
+    b=(root/'fm-data'/cell['file']).read_bytes()
+    assert len(b)==cell['bytes'] and sha(b)==cell['sha256']
+    match=re.fullmatch(rb'window\.FMCityStream\.payload\("([^"]+)","([A-Za-z0-9+/=]+)"\);\n',b)
+    assert match and match[1].decode()==cell['name']
+    data=json.loads(gzip.decompress(base64.b64decode(match[2],validate=True)))
+    assert set(cell['ids'])=={m['id'] for m in data['models']}==set(data['lod'])
+    for m in data['models']:
+        mid=m['modelId'];reg=registry[mid];lod=data['lod'][m['id']]
+        assert mid not in seen and reg['cell']==cell['name'] and reg['id']==m['id']
+        seen.add(mid)
+        assert packed_hash(m)==reg['packedSHA256']
+        assert packed_hash(lod)==reg['lodSHA256']
+        assert sha(read_source(source[mid],src))==reg['sourceSHA256']
+        assert m['triangles']==reg['nearTriangles'] and lod['triangles']==reg['farTriangles']
+        assert m['vertices']==lod['vertices']==reg['vertices']
+        for image in m['images']:
+            assert image.startswith('data:image/png;base64,')
+            png=base64.b64decode(image.split(',',1)[1],validate=True);h=sha(png)
+            if h not in decoded:
+                with Image.open(io.BytesIO(png)) as im:
+                    assert im.format=='PNG' and im.width>0 and im.height>0;im.load()
+                decoded.add(h)
+            counts['images']+=1
+        counts.update(models=1,near=m['triangles'],far=lod['triangles'])
+    counts['cells']+=1
+assert seen==set(registry) and set(source)==set(registry)|(set(eager)&set(source))
+assert len(set(v['id'] for v in [*eager.values(),*registry.values()]))==504
+assert len(plan)==372 and counts['models']==352
+print('PASS exact staged source + packed + LOD hashes, PNG decode, unique IDs:',dict(counts),'unique textures',len(decoded))

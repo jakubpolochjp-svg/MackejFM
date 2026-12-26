@@ -19,6 +19,12 @@ marker = 'function polishMenuCamera(){'
 assert html.count(marker) == 1
 html = html.replace(marker, (HERE / 'square-route.js').read_text() + marker + '''
   window.squareRoute.setQuality=q=>polishSetQuality(q,true);
+  window.squareRoute.stream=()=>{const active=FM_CITY_STREAM?.active||new Map();
+    const wrong=[];for(const [id,m] of active){const l=m.fmSquareLOD;
+      if(!m.parent||!OUTER_CULL.some(e=>e.o===m)||m.geometry!==(l.active?l.far:l.near)||
+        [...(FM_CITY_STREAM.fallback.get(id)||[])].some(o=>o.visible))wrong.push(id);}
+    return {active:[...active.keys()],loading:FM_CITY_STREAM?.loading||0,wrong};
+  };
   window.squareRoute.fronts=()=>[...FM_SQUARE_BLOCK].filter(([id,m])=>m.name.includes('Zámecké nám.')).map(([id,m])=>{
     const {x,y,z}=m.position;
     return {id,name:m.name,y,lift:y-groundMesh(x,z),matrixY:m.matrixWorld.elements[13]};
@@ -60,6 +66,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
 
     page.on('console', lambda m: errors.append(m.text[:500]) if m.type=='error' and 'favicon' not in m.text and '404' not in m.text else None)
     quality='&q=0' if '--entries' in sys.argv else ''
+    if '--baseline' in sys.argv: quality+='&squareblock=12&citystream=0';count=132
     if '--fronts' in sys.argv:
         quality='&q=2'
     page.goto(f'http://127.0.0.1:{server.server_port}/Frydek-Mistek.html#squarebench=1&pilot=0{quality}',
@@ -116,7 +123,9 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         shots.update({'den-hotel':shots['hotel-detail'],'den-obchody':shots['obchody']})
     if '--day-check' in sys.argv and '--night' in sys.argv and '--paving' in sys.argv:
         shots.update({'den-kasna':shots['kasna'],'den-dlazba':shots['dlazba'],'den-radnicni':shots['radnicni']})
+    if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     for name, pose in shots.items():
+        if '--stream' in sys.argv and name=='vykon': page.evaluate('squareRoute.setQuality(0)')
         if name in ('den-hotel','den-kasna'):
             page.evaluate('()=>{window.qaDay=true;squareRoute.setQuality(2)}')
         if '--all' in sys.argv and '--fronts' in sys.argv and name in ('hrbitov','vykon'):
@@ -126,8 +135,22 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         page.evaluate('pose => {squareRoute.pose=pose}', pose)
         page.wait_for_function('x=>squareRoute.snapshot().position[0]===x', arg=pose[0])
         page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')
-        page.screenshot(path=out / (name+'.png'))
-        data[name]=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS()})')
+        if '--stream' in sys.argv:
+            page.wait_for_timeout(600)
+            page.wait_for_function('squareRoute.stream().loading===0')
+        data[name]=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS(),stream:squareRoute.stream()})')
+        try:
+            page.screenshot(path=out / (name+'.png'),timeout=30000)
+        except Exception as error:
+            data[name]['screenshotError']=str(error)
+            # Do not silently pass a missing view. A smaller diagnostic view
+            # is better than losing all numerical results to one GPU capture.
+            try:
+                page.set_viewport_size({'width':720,'height':404})
+                page.screenshot(path=out/(name+'-diagnostic.png'),timeout=30000)
+            except Exception as retry:
+                data[name]['screenshotRetryError']=str(retry)
+            finally:page.set_viewport_size({'width':1080,'height':608})
         (out/'city.json').write_text(json.dumps(dict(views=data,errors=errors),indent=2))
         print(name,data[name]['triangles'],data[name]['calls'], flush=True)
     if '--fronts' in sys.argv:
@@ -136,9 +159,17 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         print(page.locator('#squareVersion').text_content(),flush=True)
         assert fronts and all(abs(m['matrixY']-m['y'])<.001 for m in fronts)
         assert not page.evaluate('squareRoute.scan().blocked')
-    (out/'city.json').write_text(json.dumps(dict(views=data,errors=errors),indent=2))
+    drive=None
+    if '--drive' in sys.argv:
+        page.evaluate('squareRoute.pose=null;squareRoute.setQuality(0)')
+        page.evaluate('squareRoute.drive()')
+        page.wait_for_function('squareRoute.result',timeout=180000)
+        drive=page.evaluate('squareRoute.result')
+        assert drive['stopped'] and 25<=drive['travel']<=60,drive['travel']
+        assert all(abs(p['z']-(1054+(p['x']-1080)*.10))<1 for p in drive['steps'])
+    (out/'city.json').write_text(json.dumps(dict(views=data,errors=errors,drive=drive),indent=2))
     browser.close()
     server.shutdown()
     assert not errors, errors
     for v in data.values():
-        assert len(set(v['near']+v['far']))==count and not v['mismatch']
+        assert len(set(v['near']+v['far']))==count and not v['mismatch'] and not v.get('stream',{}).get('wrong')
