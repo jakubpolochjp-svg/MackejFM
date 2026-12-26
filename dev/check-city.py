@@ -104,7 +104,8 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     threading.Thread(target=server.serve_forever, daemon=True).start()
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
                                  args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
-    page = browser.new_page(viewport={'width':1080,'height':608}, timezone_id='UTC')
+    qa_viewport={'width':720,'height':404} if '--qa-small-viewport' in sys.argv else {'width':1080,'height':608}
+    page = browser.new_page(viewport=qa_viewport, timezone_id='UTC')
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('**/Frydek-Mistek.html', lambda r: r.fulfill(content_type='text/html; charset=utf-8', body=html))
@@ -244,6 +245,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     if '--horni-north2-only' in sys.argv:
         assert '--horni-north2' in sys.argv
         shots={k:v for k,v in shots.items() if k.startswith('north2-')}
+    if '--horni-north2-release' in sys.argv:
+        assert '--horni-north2' in sys.argv and '--hrad' in sys.argv and '--horni-north' in sys.argv
+        selection=('north2-3938','north2-3620','north2-1777','north2-3676','north2-132','hrad-1775','hrad-vez','horni-1771','vykon')
+        shots={k:shots[k] for k in selection}
     detailedQA={}; cycled={}
     planById={p['id']:p for p in json.loads((root/'tools/staged-map-plan.json').read_text())['models']}
     streamById={r['id']:r for r in json.loads((root/'tools/city-stream-registry.json').read_text())['models'].values()}
@@ -311,7 +316,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
                 page.screenshot(path=out/(name+'-diagnostic.png'),timeout=30000)
             except Exception as retry:
                 data[name]['screenshotRetryError']=str(retry)
-            finally:page.set_viewport_size({'width':1080,'height':608})
+            finally:page.set_viewport_size(qa_viewport)
         (out/'city.json').write_text(json.dumps(dict(views=data,errors=errors),indent=2))
         print(name,data[name]['triangles'],data[name]['calls'], flush=True)
     if '--fronts' in sys.argv:

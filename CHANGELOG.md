@@ -1,5 +1,8 @@
 # Changelog
 
+## 26. 12. 2026 – CITY527
+- Horní sever II a Lískovec: pět samostatných rodinných domů, dvě nové lazy buňky, 527 ID. 25 nových textur, 5/5 nových modelů v izolované skutečné WebGL kontrole a automatické aktivaci, 8/8 běžných pohledů a Výkon při testovacím viewportu 720×404, jízda 41,19 m; Node 24/24, SHA/PNG/LOD všech 375 lazy. Dva předchozí 1080px softwarové Chromium testy skončily pádem stránky; produkční nastavení nezměněno. Pracovní exteriérové studie, nikoli zaměřené kopie.
+
 ## 26. 12. 2026 – CITY522
 - Penzion Hrad: dva právně samostatné pracovní GLB včetně věže, dvě lazy buňky, 522 ID. 15 nových textur, 2/2 referenčních a 10/10 běžných herních pohledů, sedm cyklů unload/reload a jízda 36,53 m. Node 24/24, SHA/PNG/LOD všech 370 lazy. Exteriérové studie, nikoli zaměřené kopie.
 

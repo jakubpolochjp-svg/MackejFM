@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY527-TEST",
+  "stage": "CITY527-VERIFIED",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city527_pending_webgl",
+  "status": "city527_verified",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1260,18 +1260,18 @@
     "nearTriangles": 972596,
     "farTriangles": 873392,
     "sourceImages": 1629,
-    "sourceUniqueImages": 1050,
-    "webGL2ModelsPassed": 370,
-    "webGL2CellsPassed": 104,
-    "fallbackTargets": 370,
-    "visualComparisonPending": true,
-    "drivePending": true,
+    "sourceUniqueImages": 1070,
+    "webGL2ModelsPassed": 375,
+    "webGL2CellsPassed": 106,
+    "fallbackTargets": 375,
+    "visualComparisonPending": false,
+    "drivePending": false,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
-    "webGL2AllNewPassed": 2,
-    "webGL2ViewsPassed": 62,
+    "webGL2AllNewPassed": 5,
+    "webGL2ViewsPassed": 71,
     "webGL2Errors": 0,
-    "driveDistanceM": 36.52517688654575,
+    "driveDistanceM": 41.19314054672525,
     "driveStopped": true,
     "qualityPerformanceChecked": true,
     "qaReportSHA256": {
@@ -1304,7 +1304,13 @@
       "city522Targets": "c754390ffbc4ac363625c54ba94d7164dd4e40b4b12aa901cc20dd5cd2b95db7",
       "city522Cycles": "55d26d75c05588f93ac56681d5e61899f00fb728157808b1e3cdb500e9f335c4",
       "city522Fallback": "da6d8d85750b24319fe0aae7d0e722182a062b6e3967d615a3e9f4bea80d2274",
-      "city520HradReference": "62986fb70afe9bdccc32f575f47bfedb7d9ef48775620be6240c81ee0bb6f5e8"
+      "city520HradReference": "62986fb70afe9bdccc32f575f47bfedb7d9ef48775620be6240c81ee0bb6f5e8",
+      "city527North2": "63a75569e54f51d2893e3f87f3675eb845b27deecb4a8882b328d06630fd8cd8",
+      "city527Targets": "6af534c41b0f4fc48ccf0e00c9a0d3c994b1af04875af65918bf96b6e2a848a7",
+      "city527Cycles": "5b88bcf7a3b4e0bd9a03dab9cd453f9c63809e1010ff6ac0490328bbab12e4d2",
+      "city527Fallback": "f464ccf4b93a08e5e1a76a75d95b84bf75ab42388e82314291b945a6517e3fab",
+      "city522North2Reference": "b741ef4e60385a0c629a1836c38ef90fab780df3ec8b36f396aa9051183cccc6",
+      "city527Isolated": "9539d87442fac21b1a95ee3b1407d56112a090b5651c41ae3df71f0b51c22e17"
     },
     "expectedFallbackTargets": 375
   },
@@ -1320,7 +1326,7 @@
       "BP-20242212"
     ],
     "candidateTotal": 527,
-    "status": "packed_pending_webgl",
+    "status": "verified_webgl",
     "previousRelease": "9133d7b89cd33b8e823caea942a1d69cbab3da44"
   }
 }
