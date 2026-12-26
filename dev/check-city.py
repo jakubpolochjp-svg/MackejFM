@@ -151,6 +151,11 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     if '--nad-rybnikem' in sys.argv:
         shots.update({'nad-rybnikem-1441':[1293,147,1272.8903888567247,126.30780527398589,6,2.4],
                       'nad-rybnikem-2298':[1323,122,1303.3307923981422,102.6040452336352,6,3.8]})
+        if '--nad-all-five' in sys.argv:
+            shots.update({'nad-rybnikem-3019':[1434,66,1401.8477101569206,90.8637226781496,9,4.2],
+                          'nad-rybnikem-3297':[1439,148,1438.7056246179243,130.9944907676523,4,2],
+                          'nad-rybnikem-3851':[1276,77,1260.6957327441417,93.59022600084313,5,3.1]})
+
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
@@ -171,7 +176,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
             page.wait_for_function('squareRoute.stream().loading===0')
         data[name]=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS(),stream:squareRoute.stream()})')
         if name.startswith('nad-rybnikem-'):
-            target={'nad-rybnikem-1441':'BU.29275012','nad-rybnikem-2298':'BU.29275582'}[name]
+            target={'nad-rybnikem-1441':'BU.29275012','nad-rybnikem-2298':'BU.29275582','nad-rybnikem-3019':'BU.29276205','nad-rybnikem-3297':'BU.29931551','nad-rybnikem-3851':'BU.31385142'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
 
         try:

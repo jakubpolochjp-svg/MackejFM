@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY509-TEST",
+  "stage": "CITY509-VERIFIED",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city509_pending_normal_north_webgl",
+  "status": "verified_city509",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1261,23 +1261,28 @@
     "farTriangles": 846041,
     "sourceImages": 1520,
     "sourceUniqueImages": 991,
-    "webGL2ModelsPassed": 354,
-    "webGL2CellsPassed": 93,
-    "fallbackTargets": 354,
-    "visualComparisonPending": true,
-    "drivePending": true,
+    "webGL2ModelsPassed": 357,
+    "webGL2CellsPassed": 96,
+    "fallbackTargets": 357,
+    "visualComparisonPending": false,
+    "drivePending": false,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
-    "webGL2AllNewPassed": 372,
-    "webGL2ViewsPassed": 16,
+    "webGL2AllNewPassed": 5,
+    "webGL2ViewsPassed": 21,
     "webGL2Errors": 0,
-    "driveDistanceM": 38.0499,
+    "driveDistanceM": 35.12652597174103,
     "driveStopped": true,
     "qualityPerformanceChecked": true,
     "qaReportSHA256": {
       "stream": "65185bf65e15990f2c6f1332ba2704a8b368ed495220b8819a38847453b288dd",
       "eager": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073",
-      "city": "5525cb4957d22641b840ef66d62db79d2a21ee76582abd2d3004f8a6818c5fda"
+      "city": "5525cb4957d22641b840ef66d62db79d2a21ee76582abd2d3004f8a6818c5fda",
+      "northBatch01": "c728c730f4ae37f5e0f1e14f744de6e9ae99f96d322c1a6b91386a8917369100",
+      "northBatch02": "53c3318ecbdf2478c966f79dd769d3667c4f511ddc55820b56fe44bdb3894b53",
+      "city506Standard": "fbc1a1a857d953bbdf63d51c46004d23f7b3666a9dc350dae9914a459ea96248",
+      "city509North": "1ce829cd83171ea16d266db045cccf6e490d7ef1b77990101fde6f3c17297a6f",
+      "city504NorthReference": "e6295279f24deeaedc6f836909476ecd8692ce98e02947fe1c59aba0b8be1d3c"
     },
     "expectedFallbackTargets": 357
   },
@@ -1294,8 +1299,8 @@
       "BP-101005423"
     ],
     "candidateTotal": 509,
-    "status": "packed_pending_normal_webgl",
+    "status": "verified",
     "previousRelease": "a03fcb8925d087064be12da167e1afa02fe10c45",
-    "qaLimit": "CITY506: 15/15 standard views, both new individual WebGL2 cell tests passed; normal northern view crashed twice in SwiftShader, root cause not yet verified. No release."
+    "qaLimit": "Two earlier concurrent software Chromium runs crashed in normal northern view. Isolated reference CITY504 and candidate CITY509 passed all five new normal views including automatic stream, Výkon, drive; root cause of earlier crashes not established. 15 standard views CITY506 unchanged 3 later cells at least 843 m away. No user-device FPS measurement."
   }
 }

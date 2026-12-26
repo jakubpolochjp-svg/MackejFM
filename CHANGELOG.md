@@ -1,4 +1,8 @@
 # Changelog
+
+## 26. 12. 2026 – CITY509
+- Nad Rybníkem: 5 nových samostatných pracovních GLB a 5 lazy buněk (509 celkem), původní 504 nezměněny. 26 nových textur, skutečné WebGL render/LOD/fallback 5/5, běžné herní pohledy 5/5 a Výkon/jízda 35,13 m. Node 24/24, SHA/PNG/LOD všech 357 lazy. Nezdokumentované části neutrální.
+
 ## 26. 12. 2026 — CITY504
 - 372 nových modelů ze zálohy: 20 eager + 352 prostorově načítaných ve 91 buňkách, celkem 504 unikátních herních ID. Původních 132 zachováno.
 - 372/372 skutečné herní WebGL ověření, 1 494 funkčních zdrojových textur (969 unikátních), originální materiálové barvy, X/Z, LOD a fallback. 319 nových modelů je texturovaných, 53 používá materiálové barvy bez rastrových souborů. 245 detailních mapových a 121 vnějších ID, šest samostatných staveb; otevřené přístřešky průchozí.
