@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR + 09/2025 street imagery",
+  "batch": 7,
+  "models": [
+    {
+      "modelId": "BP-148274145",
+      "file": "modely/BP-148274145-horni-3938-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 3938, Frýdek-Místek (Frýdek)",
+      "so": "148274145",
+      "am": "86316117",
+      "bu": "BU.4322329",
+      "fingerprintSHA256": "8399d5d9cef85f94092da060491d824048d525a52279100d3a37ac8227db97d1",
+      "bytes": 784920,
+      "pivotWGS84": [
+        18.350851575137526,
+        49.698202370276206
+      ],
+      "kotvaBpv": 333.3483581542969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350708412484778,
+            49.69823521704161
+          ],
+          [
+            18.35079057265636,
+            49.69820906202934
+          ],
+          [
+            18.35076496063895,
+            49.69817516790804
+          ],
+          [
+            18.350927852578245,
+            49.698123140043315
+          ],
+          [
+            18.35098926643596,
+            49.69820448279795
+          ],
+          [
+            18.35093104454885,
+            49.69822311325406
+          ],
+          [
+            18.35092629374426,
+            49.698216896295925
+          ],
+          [
+            18.350897563251415,
+            49.69822596176336
+          ],
+          [
+            18.35090241699482,
+            49.698232455089254
+          ],
+          [
+            18.350744904642944,
+            49.69828270381048
+          ],
+          [
+            18.350708412484778,
+            49.69823521704161
+          ]
+        ]
+      ],
+      "areaM2": 169.12460000021383,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sep2025 bílý přízemní dům se dvěma navazujícími valbovými střechami, široká antracitová sekční garáž, zbytek fasád neověřený. 1 kontrol otvorů, 679 DMP paprsků, P90 0.196 m, max 3.785 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-148274145-horni-3938-studie-v1.glb.gz",
+      "compressedSHA256": "4c4c97d28b19a9643eaa7b2ce00fa1c97f176e1f8bc3bcdf9a75a1d984031b50",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1367617733",
+        "iou": 0.91626
+      }
+    },
+    {
+      "modelId": "BP-50884859",
+      "file": "modely/BP-50884859-horni-3620-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 3620, Frýdek-Místek (Frýdek)",
+      "so": "50884859",
+      "am": "40577295",
+      "bu": "BU.1783022",
+      "fingerprintSHA256": "c9aa6a82c37580c247688d776ea17ed4ac5a3218e04ba932a02c358f99b31b27",
+      "bytes": 718924,
+      "pivotWGS84": [
+        18.3509042851744,
+        49.69836943155835
+      ],
+      "kotvaBpv": 333.1685791015625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350917946341422,
+            49.69830937641668
+          ],
+          [
+            18.350957805833534,
+            49.69836408667503
+          ],
+          [
+            18.35097417509362,
+            49.69835912288292
+          ],
+          [
+            18.350998591201314,
+            49.698392590161355
+          ],
+          [
+            18.350881505845603,
+            49.698428372026484
+          ],
+          [
+            18.350817230393766,
+            49.69834019443187
+          ],
+          [
+            18.350917946341422,
+            49.69830937641668
+          ]
+        ]
+      ],
+      "areaM2": 92.5337000010768,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sep2025 broskvový dům, hnědá garáž, prosklený dřevěný vstup, uliční dvojokno a dvě podkrovní okna na jižním štítu; červené tašky, jedno střešní okno a komín, prodloužená vstupní krytina s orientačními proporcemi. 5 kontrol otvorů, 371 DMP paprsků, P90 0.124 m, max 0.956 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-50884859-horni-3620-studie-v1.glb.gz",
+      "compressedSHA256": "7a723ffcacfada684d0130526139ff7ace296831a4bac0b410e04faf7c371605",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.296951739",
+        "iou": 0.92356
+      }
+    },
+    {
+      "modelId": "BP-20197039",
+      "file": "modely/BP-20197039-horni-1777-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 1777, Frýdek-Místek (Frýdek)",
+      "so": "20197039",
+      "am": "20433051",
+      "bu": "BU.368808",
+      "fingerprintSHA256": "d42ce3a51905b70fb0ffbf5b03102c054449c2e2db6b2fcc3df7e1d670d49860",
+      "bytes": 792036,
+      "pivotWGS84": [
+        18.351046671813062,
+        49.69852672096607
+      ],
+      "kotvaBpv": 333.24462890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351001020742554,
+            49.69858555133854
+          ],
+          [
+            18.350939645543342,
+            49.69850709820842
+          ],
+          [
+            18.351053771969237,
+            49.69847160451746
+          ],
+          [
+            18.35107105534342,
+            49.69849367063553
+          ],
+          [
+            18.35111004950523,
+            49.6984816511752
+          ],
+          [
+            18.351159268966498,
+            49.69854562928878
+          ],
+          [
+            18.35111497426931,
+            49.69855988342991
+          ],
+          [
+            18.351108662378934,
+            49.69855177587293
+          ],
+          [
+            18.351001020742554,
+            49.69858555133854
+          ]
+        ]
+      ],
+      "areaM2": 114.33054999948945,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sep2025 korálovo-růžový dvojpodlažní uliční vzhled, dvě dvojokna nahoře se světlejším pásem, jedno spodní doložené jen částečně, boční horní otvor, nízký komín. VDP 3 podlaží; další spodní část nebyla přístupná ověření. 4 kontrol otvorů, 457 DMP paprsků, P90 0.101 m, max 7.126 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197039-horni-1777-studie-v1.glb.gz",
+      "compressedSHA256": "4904636ec96c10b4b858f43cea9da29f34ed72be419c4c02f112df9a0c9d75fd",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535915",
+        "iou": 0.91923
+      }
+    },
+    {
+      "modelId": "BP-51843269",
+      "file": "modely/BP-51843269-horni-3676-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 3676, Frýdek-Místek (Frýdek)",
+      "so": "51843269",
+      "am": "41496434",
+      "bu": "BU.844086",
+      "fingerprintSHA256": "c4b89572bb244a5cc9217022d04af98417f5c5484bf7ee196c22c63f22ff0974",
+      "bytes": 741876,
+      "pivotWGS84": [
+        18.351204662879912,
+        49.69872485997882
+      ],
+      "kotvaBpv": 333.00830078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35124760282225,
+            49.69869233884478
+          ],
+          [
+            18.351270449089444,
+            49.69872292239215
+          ],
+          [
+            18.351261440284993,
+            49.6987258552124
+          ],
+          [
+            18.35127665465256,
+            49.6987467245756
+          ],
+          [
+            18.35118195001755,
+            49.69877624972874
+          ],
+          [
+            18.351128478418072,
+            49.698704367736305
+          ],
+          [
+            18.35122305655455,
+            49.69867474543387
+          ],
+          [
+            18.351238455904635,
+            49.69869526405857
+          ],
+          [
+            18.35124760282225,
+            49.69869233884478
+          ]
+        ]
+      ],
+      "areaM2": 70.18600000023434,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sep2025 světle růžové průčelí, dvě malá uliční okna, jedna horní prosklená dveřní nika k dřevěnému balkonu, tmavě hnědá krytina, tři střešní okna a bílý komín. Nákladní auto zakrývá zbytek dolní fasády; skryté části jsou neutrální, nízký sousední přístřešek není připojen. 3 kontrol otvorů, 282 DMP paprsků, P90 0.234 m, max 1.321 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-51843269-horni-3676-studie-v1.glb.gz",
+      "compressedSHA256": "acd7187c3dbef4089f155b58aa1b9791e36ea5ef5171e7cf8a69e62f5b438a83",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536040",
+        "iou": 0.90602
+      }
+    },
+    {
+      "modelId": "BP-20242212",
+      "file": "modely/BP-20242212-horni-132-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 132, Frýdek-Místek (Lískovec)",
+      "so": "20242212",
+      "am": "20478321",
+      "bu": "BU.1816949",
+      "fingerprintSHA256": "5c3a6aeafdccb0ca2c51f46e3f2dfe02e33051d8d9f839d9af0cd571fcd4e95d",
+      "bytes": 652292,
+      "pivotWGS84": [
+        18.350870250039122,
+        49.69906586418816
+      ],
+      "kotvaBpv": 331.2502136230469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350905925413745,
+            49.69914102146073
+          ],
+          [
+            18.35090178841819,
+            49.69914286902079
+          ],
+          [
+            18.350857323750652,
+            49.69909783082191
+          ],
+          [
+            18.350813156253682,
+            49.699116423055386
+          ],
+          [
+            18.350774903234477,
+            49.69907813337817
+          ],
+          [
+            18.350819335223218,
+            49.699059645956524
+          ],
+          [
+            18.350775732006618,
+            49.69901546724566
+          ],
+          [
+            18.350779269622596,
+            49.699013947617324
+          ],
+          [
+            18.35085285460924,
+            49.6989831696092
+          ],
+          [
+            18.35085638049545,
+            49.69898173956568
+          ],
+          [
+            18.35098277188958,
+            49.69910870852992
+          ],
+          [
+            18.350978808192753,
+            49.69911029493632
+          ],
+          [
+            18.350905925413745,
+            49.69914102146073
+          ]
+        ]
+      ],
+      "areaM2": 136.0870499991579,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sep2025 skutečné číslo 132 na bílé dlouhé fasádě, stojatá drážka antracit, pět střešních oken, široká a úzká prosklená nika z ulice, dvě prosklené niky pod jižním přístřeškem. Otevřený střešní přesah na obou koncích z ortofota a panoramatu, bílé sloupky a orientační dřevěný trám, průchozí při zobrazení; vlastní stavba samostatná. Zadní fasáda nezjištěna. 4 kontrol otvorů, 544 DMP paprsků, P90 0.179 m, max 1.552 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20242212-horni-132-studie-v1.glb.gz",
+      "compressedSHA256": "d6eb03033ebb97aa327ed0b8d29c35e2cc4d997caf28aa7a3515b0a3c13308e0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.136625392",
+        "iou": 0.94127
+      }
+    }
+  ]
+}
