@@ -43,5 +43,17 @@ assert.equal(count,352);assert.equal(textures,1494);
  assert.equal(await api.forceLoad('a'),true);assert.equal(api.active.size,2);assert(!a.visible&&!b.visible);
  api.forceUnload('a');assert(a.visible&&b.visible);assert.equal(api.active.size,0);assert.equal(detached.length,2);assert(disposed>0);
  fail=true;assert.equal(await api.forceLoad('a'),false);assert(a.visible&&b.visible);assert.equal(api.active.size,0);
- console.log('PASS stream sources, geometry and textures, unique IDs, LODs, activation/unload and failed preparation fallback:',count,textures);
+ // The Codespaces launcher pins lazy assets to the release's Git blob URL;
+ // plain file/static serving keeps the original relative path.
+ const raw=Buffer.from(JSON.stringify({models:[{id:'A'},{id:'B'}],lod:{A:{},B:{}}}));
+ global.FM_CITY_STREAM_URLS={'city-stream/cell-100-100-00.js':'/build/test/fm-data/city-stream/cell-100-100-00.js'};
+ let requested;
+ global.document={createElement:()=>({remove(){}}),head:{appendChild(s){
+   requested=s.src;queueMicrotask(()=>{rt.payload('a',zlib.gzipSync(raw).toString('base64'));s.onload();});
+ }}};
+ const pinned=rt.create({cells:[{name:'a',file:'city-stream/cell-100-100-00.js',ids:['A','B']}],targets:[{id:'A'},{id:'B'}]},
+   {testMode:true,prepare:async()=>new Map([['A',mesh()],['B',mesh()]]),attach(){},detach(){}});
+ assert.equal(await pinned.forceLoad('a'),true);assert.equal(requested,global.FM_CITY_STREAM_URLS['city-stream/cell-100-100-00.js']);
+ pinned.forceUnload('a');delete global.document;delete global.FM_CITY_STREAM_URLS;
+ console.log('PASS stream sources, geometry and textures, unique IDs, LODs, activation/unload, failed preparation and pinned URLs:',count,textures);
 })().catch(err=>{console.error(err);process.exitCode=1;});

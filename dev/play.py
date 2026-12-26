@@ -1,5 +1,6 @@
 """Private Codespaces launcher. Fetch on navigation, never change the checkout."""
 import hashlib
+import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
@@ -35,7 +36,7 @@ class Builds:
         files = {}
         for line in git('ls-tree', '-r', rev, 'fm-data').decode().splitlines():
             info, name = line.split('\t', 1)
-            if not re.fullmatch(r'fm-data/[\w.-]+\.js', name) or not info.startswith('100'):
+            if not re.fullmatch(r'fm-data/(?:[\w.-]+\.js|city-stream/cell-\d{3}-\d{3}-\d{2}\.js)', name) or not info.startswith('100'):
                 continue
             oid = info.split()[-1]
             path = self.folder / oid
@@ -69,6 +70,32 @@ class Builds:
         # The module also contains documentation examples of fictitious URLs.
         head,marker,module = page.partition(b'<script type="module">')
         head,count = re.subn(rb"""(?<=["'])fm-data/[\w.-]+\.js""",pin,head)
+        # The city catalog names lazy classic scripts. Pin each to its
+        # exact revision, so existing sessions still work after an update.
+        catalog = files.get('fm-data/city-stream-catalog.js')
+        if catalog:
+            raw = catalog.read_text(encoding='utf-8')
+            prefix = 'window.FM_DATA.cityStream='
+            if not raw.startswith(prefix):
+                raise ValueError('Invalid city stream catalog')
+            cells = json.loads(raw[len(prefix):].rstrip(';\n'))['cells']
+            urls = {}
+            for c in cells:
+                name = c['file']
+                if not re.fullmatch(r'city-stream/cell-\d{3}-\d{3}-\d{2}\.js', name) or name in urls:
+                    raise ValueError('Invalid/duplicate city stream file')
+                full = 'fm-data/'+name
+                path = files.get(full)
+                if not path or path.stat().st_size != c['bytes']:
+                    raise ValueError('Missing city stream data: '+full)
+                with path.open('rb') as f:
+                    if hashlib.file_digest(f,'sha256').hexdigest()!=c['sha256']:
+                        raise ValueError('City stream checksum: '+full)
+                uri = '/build/'+path.name+'/'+full
+                self.assets[uri] = path
+                urls[name] = uri
+            # Catalog names are restricted to ASCII safe relative paths.
+            head += b'<script>window.FM_CITY_STREAM_URLS='+json.dumps(urls,separators=(',',':')).encode('ascii')+b';</script>\n'
         page = head+marker+module
         if count < 1:
             raise ValueError('No game scripts')

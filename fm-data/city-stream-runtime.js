@@ -19,7 +19,7 @@
       if(pending.has(cell.name))return reject(Error('Duplicate city stream request'));
       pending.set(cell.name,b=>{if(typeof b==='string'){received=true;value=b;}});
       const timer=setTimeout(()=>done(Error('City asset timeout: '+cell.name)),25000);
-      s.async=true;s.src='fm-data/'+cell.file;
+      s.async=true;s.src=root.FM_CITY_STREAM_URLS?.[cell.file]||'fm-data/'+cell.file;
       s.onerror=()=>done(Error('City asset load failed: '+cell.name));
       s.onload=()=>received?done(null,value):done(Error('Missing city payload: '+cell.name));
       doc.head.appendChild(s);
