@@ -235,6 +235,13 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
                       'east-3435-vychod':[1523.9451,-364.4254,1511.9037325229383,-389.1196362040863,5.6,3.7],
                       'east-3303':[1458.6998,-395.9129,1477.0945989056647,-408.17854932174606,5.1,3.3],
                       'east-3303-vychod':[1486.5353,-382.4771,1477.0945989056647,-408.17854932174606,5.3,3.4]})
+    if '--dale' in sys.argv:
+        shots.update({'dale-3608':[1578.663645,-338.766059,1576.214195214075,-322.74860214706484,4.6,2.4],
+                      'dale-3574':[1555.777665,-287.491795,1561.3974582016463,-299.2053778259961,5.0,3.8],
+                      'dale-3459':[1612.343265,-337.676064,1602.2146908625396,-350.79315314268484,6.1,4.6],
+                      'dale-3459-zapad':[1578.663645,-338.766059,1602.2146908625396,-350.79315314268484,6.0,4.7],
+                      'dale-3876':[1648.6,-309.4,1652.3439936523955,-326.84434889522424,4.7,2.9],
+                      'dale-3830':[1389.226605,-282.141921,1382.0912434517948,-269.23604887906674,4.5,2.7]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
@@ -294,6 +301,13 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         assert '--vresova-east' in sys.argv and '--vresova' in sys.argv and '--zatisi' in sys.argv
         selection=('east-3492','east-3453','east-3454','east-3435','east-3435-vychod','east-3303','east-3303-vychod','vresova-3451','vresova-3452','zatisi-3752','zatisi-3433','vykon')
         shots={k:shots[k] for k in selection}
+    if '--dale-only' in sys.argv:
+        assert '--dale' in sys.argv
+        shots={k:v for k,v in shots.items() if k.startswith('dale-')}
+    if '--dale-release' in sys.argv:
+        assert '--dale' in sys.argv and '--vresova-east' in sys.argv and '--vresova' in sys.argv
+        selection=('dale-3608','dale-3574','dale-3459','dale-3459-zapad','dale-3876','dale-3830','east-3454','east-3303-vychod','vresova-3555','vykon')
+        shots={k:shots[k] for k in selection}
     detailedQA={}; cycled={}
     gcQA={}
     if '--qa-gc-before-shots' in sys.argv:
@@ -345,7 +359,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('east-'):
             target={'east-3492':'OB.157536074','east-3453':'OB.157536037','east-3454':'OB.157536058','east-3435':'OB.157536033','east-3435-vychod':'OB.157536033','east-3303':'OB.157535900','east-3303-vychod':'OB.157535900'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
-        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-')) and not reference:
+        if name.startswith('dale-'):
+            target={'dale-3608':'OB.296951730','dale-3574':'OB.157535874','dale-3459':'OB.157536041','dale-3459-zapad':'OB.157536041','dale-3876':'OB.157536038','dale-3830':'OB.157535972'}[name]
+            assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
+        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-')) and not reference:
             v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]
             assert v['gl'] and not v['glError'] and v['nearOk'] and v['farOk'] and v['activeBefore'] and v['parent'] and v['visible'] and v['groupsValid'] and v['colorFinite'] and v['uvFinite'],v
             assert v['fallbackCount'] and v['fallbackHidden'],v
