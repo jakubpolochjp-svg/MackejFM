@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 37,
+  "models": [
+    {
+      "modelId": "BP-20209088",
+      "file": "modely/BP-20209088-jabloňova-3029-studie-v2.glb",
+      "version": 2,
+      "address": "Jabloňová 3029, Frýdek-Místek (Frýdek)",
+      "so": "20209088",
+      "am": "20445199",
+      "bu": "BU.2430921",
+      "fingerprintSHA256": "9cf4c6340432ce45026f9ec9c390953f47d374164edee57a130b65434da470c2",
+      "bytes": 1850996,
+      "pivotWGS84": [
+        18.36279250218521,
+        49.69005192367318
+      ],
+      "kotvaBpv": 336.7590026855469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362759763106265,
+            49.690124521532304
+          ],
+          [
+            18.36268963961524,
+            49.69001608803225
+          ],
+          [
+            18.36276160295749,
+            49.68999649346496
+          ],
+          [
+            18.36282506762014,
+            49.68997913863235
+          ],
+          [
+            18.362867407725055,
+            49.690044718604995
+          ],
+          [
+            18.36289542074078,
+            49.69008794558905
+          ],
+          [
+            18.362759763106265,
+            49.690124521532304
+          ]
+        ]
+      ],
+      "areaM2": 138.8280500003072,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3029: SO20209088 AM20445199 BU.2430921. ZqczSkNdDWfFCdaAPT37Jg (49.6902419,18.362856, směr 192°, 09/2025) přímé označení 3029 na fasádě. Druhý odlišný pohled gG0O3mJdk7CHOXgSzQ-rzw (49.690317,18.362594, 183.58°, 09/2025) doložil čtyři malá horní západní okna. Světlá omítka, plochá střecha, skutečný výrazný štíhlý kamenný komín přes celou výšku s kovovou stříškou, jeden horní třídílný bílý okenní otvor, skutečné odsazení spodní kamenné fasády se dveřmi a zčásti otevřenými dřevěnými vraty. Tmavá plocha reprezentuje stín bez domýšleného soukromého interiéru. Vlastní procedurální nepravidelná kamenná textura. Revize v2: třetí stanoviště drnLXmDo6ia3LcG1o5q1zw (49.6900914,18.3633769, 227°, 09/2025) nezávisle doložilo východní stěnu: horní široké bílé vícepolové a spodní dvojité bílé okno, dolní částečně zakryté sousedním přístřeškem. Nové dvě kontrolované apertury ve stejné stavbě. Zadní fasáda a vzdálená část východní fasády nedoloženy a zůstávají bez vymyšlených otvorů. Revize v2 doplňuje dvě viditelné východní apertury, jejich rozměry a počet dílčích polí aproximovány; dolní zakrývá sousední přístřešek. Hloubka krytého venkovního zápraží a přesná kamenná skladba jsou aproximace. DMP má 3 hraniční vzorky výšky terénu uvnitř okraje právního půdorysu (odchylky 7,005, 7,207 a 7,395 m); zachovaná plná střecha podle 556 ostatních vzorků a fotografií; bez tvrzení o přesné shodě hran. 10 kontrol otvorů, 559 DMP paprsků, P90 0.060 m, max 7.395 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209088-jabloňova-3029-studie-v2.glb.gz",
+      "compressedSHA256": "414e02157cbc4f35564b8313aa42306a2f5f9e47e410bcaed5e3447c095d7ee8",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730241",
+        "iou": 0.94061
+      },
+      "replacesPendingSHA256": "7ebbca983c555beafcd81bfcb0f11fcba2d46b7b8fd85c2b2818aafa24adac15"
+    },
+    {
+      "modelId": "BP-20208821",
+      "file": "modely/BP-20208821-jabloňova-3003-studie-v1.glb",
+      "version": 1,
+      "address": "Jabloňová 3003, Frýdek-Místek (Frýdek)",
+      "so": "20208821",
+      "am": "20444931",
+      "bu": "BU.2441997",
+      "fingerprintSHA256": "d49b639a87177dcb0474211af1c034a1ccb9f6716964a29ab7de5b2bb362d996",
+      "bytes": 1865232,
+      "pivotWGS84": [
+        18.362540471189465,
+        49.69014366200796
+      ],
+      "kotvaBpv": 337.88006591796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362591588734062,
+            49.69008739501887
+          ],
+          [
+            18.36264106764602,
+            49.69016753392108
+          ],
+          [
+            18.36255366314375,
+            49.69019034001896
+          ],
+          [
+            18.362549534247798,
+            49.690183616348115
+          ],
+          [
+            18.362490687204467,
+            49.690199690955495
+          ],
+          [
+            18.362438989611327,
+            49.690118437458445
+          ],
+          [
+            18.36250580392956,
+            49.69010099623248
+          ],
+          [
+            18.3625105296724,
+            49.69010847457145
+          ],
+          [
+            18.362591588734062,
+            49.69008739501887
+          ]
+        ]
+      ],
+      "areaM2": 111.09024999949114,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3003: SO20208821 AM20444931 BU.2441997. ZqczSkNdDWfFCdaAPT37Jg (49.6902419,18.362856, směr cca 229°, 09/2025) potvrdilo dřevěné průčelí a malé boční sklobetonové pole, 1YSsVOBze_ZsOIG0BlXGog (49.6902808,18.3627269, 252.57°, 09/2025) přímo označení 3003 na bráně, gG0O3mJdk7CHOXgSzQ-rzw (49.690317,18.362594, 183.58°, 09/2025) čelní pohled. Svislé tmavé dřevěné obložení horního patra s dvoudílným a jednoduchým bílým oknem, různobarevný nepravidelný kámen v přízemí, šedá sekční vrata, dřevěný vstup a jedno dvoudílné okno; pravý nižší šedý objem má jedno úzké okno. Východní strana s malým viditelným sklobetonovým polem. Dvě samostatně vyrovnané nízkosklonné střechy se skutečnou výškovou změnou, vysoká rovná čelní převýšená stěna doložena fotografií. Malý přístřešek na dřevo mimo právní půdorys není sloučen. Neověřená zadní a západní fasáda neutrální. Spodní sklobetonové pole je částečně zakryté; rozměry a materiálové detaily odhadnuty z datovaných pohledů. Přesná výška čelního převýšení a detail hřebene nízkosklonné střechy neověřeny; dvě plochy jsou fitované z nativního DMP. Přístřešek na dřevo je mimo právní objekt. 7 kontrol otvorů, 448 DMP paprsků, P90 0.215 m, max 1.092 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208821-jabloňova-3003-studie-v1.glb.gz",
+      "compressedSHA256": "fb694e94a353213ce53292d05a2238945ee91c0ab53903c3864c1d69a134c594",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730285",
+        "iou": 0.92032
+      }
+    }
+  ]
+}

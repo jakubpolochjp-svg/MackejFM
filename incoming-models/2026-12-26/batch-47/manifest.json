@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 47,
+  "models": [
+    {
+      "modelId": "BP-20206241",
+      "file": "modely/BP-20206241-okružni-2742-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2742, Frýdek-Místek (Frýdek)",
+      "so": "20206241",
+      "am": "20442351",
+      "bu": "BU.2437801",
+      "fingerprintSHA256": "8487c3e47fed6e9a1e3bb25a2f2acf5ad504e99e8cffe25e087caac255bf2e4b",
+      "bytes": 752232,
+      "pivotWGS84": [
+        18.365030403983667,
+        49.68692108674134
+      ],
+      "kotvaBpv": 312.5805969238281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365075472054237,
+            49.686938940705666
+          ],
+          [
+            18.365086006938114,
+            49.686947730735895
+          ],
+          [
+            18.36509604796201,
+            49.686956042466434
+          ],
+          [
+            18.365041531470332,
+            49.686983725288094
+          ],
+          [
+            18.364945348485627,
+            49.68690444946941
+          ],
+          [
+            18.36502998072026,
+            49.68686127769833
+          ],
+          [
+            18.365105576147926,
+            49.68692354128213
+          ],
+          [
+            18.365075472054237,
+            49.686938940705666
+          ]
+        ]
+      ],
+      "areaM2": 80.55789999967391,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2742: SO20206241 AM20442351 BU.2437801. 09/2025 veřejné panorama _q-bGv1up2yf-iHCma2eyw (49.6869798,18.3652235; 230°), YVP68Ck66ugXvetcui9hYg (49.6869205,18.3653336; 260°) a qT5tfF3RrqDQt_eHWUq0vQ (245°). Krémová fasáda, dvě skutečné rozdílné červené sedlové střešní hmoty, levá zelená dvojitá garáž s reliéfem šesti kovových kosočtverců, nad ní asymetrické šikmé trojdílné okno; pravý vystupující štít s pětiúhelníkovým prosklením. Dvě viditelná střední bílá okna, vyšší malé boční okno a vysoký prosklený vstup, schody a kovové zábradlí, krátká pravá stříška, tmavý svod a dvě skutečná boční sklepní větrání. Nativní DMP potvrzuje dvě střešní hmoty s posunutými hřebeny. Zadní a zakryté části neutrální, nejde o zaměřený interiér. Doložen čelní uliční vzhled a část jihovýchodního boku. Dvě střešní hmoty odvozeny z native DMP; přechod a detaily aproximované z viditelných snímků. Zadní a zakrytá část bez odhadu dalších otvorů. Maximální edge residual zahrnuje nízké smíšené terénní body. Skutečné tvarové šikmé okenní otvory a původní 3D reliéf garáže. 9 kontrol otvorů, 323 DMP paprsků, P90 0.182 m, max 6.543 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206241-okružni-2742-studie-v1.glb.gz",
+      "compressedSHA256": "dca07edac4513735a63eb196978ce495b9022a6e09bc8be198359dd6e424409b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730152",
+        "iou": 0.92048
+      }
+    }
+  ]
+}

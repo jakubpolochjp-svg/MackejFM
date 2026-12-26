@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 38,
+  "models": [
+    {
+      "modelId": "BP-20192894",
+      "file": "modely/BP-20192894-ticha-1086-studie-v1.glb",
+      "version": 1,
+      "address": "Tichá 1086, Frýdek-Místek (Frýdek)",
+      "so": "20192894",
+      "am": "20428898",
+      "bu": "BU.2086972",
+      "fingerprintSHA256": "f87cca85d6fb81984996df33623e37afe5ee408ad308c95c4800cec762a14db9",
+      "bytes": 946356,
+      "pivotWGS84": [
+        18.362202211578268,
+        49.68995661631935
+      ],
+      "kotvaBpv": 337.93719482421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362126159360905,
+            49.689924836140165
+          ],
+          [
+            18.362249023364292,
+            49.68989676124474
+          ],
+          [
+            18.362292685188578,
+            49.689978836341425
+          ],
+          [
+            18.362168751356432,
+            49.69000658178088
+          ],
+          [
+            18.362119755908587,
+            49.69001751319323
+          ],
+          [
+            18.36210996748014,
+            49.68999342452851
+          ],
+          [
+            18.36214075785381,
+            49.689986635486434
+          ],
+          [
+            18.362156509976327,
+            49.68998317035369
+          ],
+          [
+            18.362145942140184,
+            49.68996291881496
+          ],
+          [
+            18.362126159360905,
+            49.689924836140165
+          ]
+        ]
+      ],
+      "areaM2": 100.8410499989912,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1086: SO20192894, AM20428898, BU.2086972. Dva odlišné veřejné pohledy Google Street View 09/2025: 8SxFNr6g_2EEQcSpIvuNdg (49.6901738,18.361836, cca 135°) a VJIh2-bo_rO5dpby-MZiXg (49.6900631,18.3616274, 117.33°). Přiřazení podle WFS půdorysu, polohy a ortofota; číslo nebylo na snímcích čitelné. Bílá fasáda, červená prohnutá/přelomená sedlová střecha, dva komíny a anténa, skutečný nízký stavební výstupek pod balkonem s dvojitým oknem, na horní fasádě úzké balkonové dveře a dvojité okno, pod sousední částí balkonu dvojité okno, světlý rám s tmavými svislými příčkami zábradlí, menší červená stříška pod předním oknem; severní štít s dvěma malými otvory a malým trojúhelníkovým větráním tam, kde je doloženo. Balkon je pochozí geometrický prvek ze skutečného vnějšího vzhledu bez vnitřních prostor. Přesná geometrie zakřivení střechy je pracovní aproximace z polygonálních střešních ploch; nativní DMP profil má anomální vysoké/nízké vzorky v okolí hřebene, přechodu na balkon a jižní hranice, včetně dvou bodů odpovídajících terénu. P90 0,545 m, maximum 9,013 m; plná střecha ponechána podle fotografií a konzistentních vzorků. Rozměry zábradlí a stříšky odhadnuty z perspektivy. Zadní a nedoložené části štítů zůstávají neutrální, spodní fasáda zakryta zahradní vegetací. Žádné tvrzení o přesném kompletním vzhledu. 7 kontrol otvorů, 404 DMP paprsků, P90 0.545 m, max 9.013 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192894-ticha-1086-studie-v1.glb.gz",
+      "compressedSHA256": "0fd8bfc09d91d218e97cb4e310dca66e7abbde8b7b5fe358fe6e8d5fe802a524",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730259",
+        "iou": 0.89595
+      }
+    }
+  ]
+}

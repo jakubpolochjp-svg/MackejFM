@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 30,
+  "models": [
+    {
+      "modelId": "BP-20205716",
+      "file": "modely/BP-20205716-u-zavadilky-2688-studie-v1.glb",
+      "version": 1,
+      "address": "U Zavadilky 2688, Frýdek-Místek (Frýdek)",
+      "so": "20205716",
+      "am": "20441827",
+      "bu": "BU.2452270",
+      "fingerprintSHA256": "c29593d44eb505247892433c6542dbdd32e1dbd5fc929effab9fcca9e66d161e",
+      "bytes": 496852,
+      "pivotWGS84": [
+        18.363713134002726,
+        49.688356858201914
+      ],
+      "kotvaBpv": 323.70147705078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36383517351705,
+            49.688370426080915
+          ],
+          [
+            18.363660784064166,
+            49.68842246912111
+          ],
+          [
+            18.363590382911717,
+            49.688325750932584
+          ],
+          [
+            18.363594298537276,
+            49.68832452245057
+          ],
+          [
+            18.36359748879396,
+            49.688328848470114
+          ],
+          [
+            18.363662498011287,
+            49.68830923218331
+          ],
+          [
+            18.36367625618622,
+            49.688328485928714
+          ],
+          [
+            18.36378243442228,
+            49.688297146516696
+          ],
+          [
+            18.36383517351705,
+            49.688370426080915
+          ]
+        ]
+      ],
+      "areaM2": 138.14779999890686,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2688: CQB6eMatU9f7IQjwe3JLqA (49.6884483,18.3639488, heading approx 221–269): gray flat-roof mass with warm brown garage, one east-side tall white-framed window. e-JbfJh8EHNW89Rs0LvJ3g (49.6885494,18.3639142 heading approx 212) direct north side: narrow upper slit, white double window, brown garage and small basement opening. Trees cover western part of frontage; no invented openings. Pět pozitivně doložených otvorů v severní a východní fasádě, šedá omítka a tmavší sokl, hnědá garáž. Část průčelí krytá vegetací, neověřené otvory nezaneseny. 5 kontrol otvorů, 553 DMP paprsků, P90 0.341 m, max 3.707 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205716-u-zavadilky-2688-studie-v1.glb.gz",
+      "compressedSHA256": "a3b848b61ac7dd181fd6b6708a68bd173e90be12dd711c3441a8432faf442805",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730307",
+        "iou": 0.92487
+      }
+    },
+    {
+      "modelId": "BP-20205767",
+      "file": "modely/BP-20205767-u-zavadilky-2693-studie-v1.glb",
+      "version": 1,
+      "address": "U Zavadilky 2693, Frýdek-Místek (Frýdek)",
+      "so": "20205767",
+      "am": "20441878",
+      "bu": "BU.2428146",
+      "fingerprintSHA256": "2c080661f02f53b1f7b7b3db4d0529fd32083f15ec0dd7e0a698b5c226b2090b",
+      "bytes": 483952,
+      "pivotWGS84": [
+        18.363423875355082,
+        49.68851827361734
+      ],
+      "kotvaBpv": 324.3080139160156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363463172482135,
+            49.68857564858504
+          ],
+          [
+            18.363433920956602,
+            49.68858450760385
+          ],
+          [
+            18.36342510852677,
+            49.68857211260822
+          ],
+          [
+            18.36339426779792,
+            49.68858142565412
+          ],
+          [
+            18.363378169044648,
+            49.688558794873295
+          ],
+          [
+            18.363391205608487,
+            49.68855481940823
+          ],
+          [
+            18.363339084916824,
+            49.68848319778876
+          ],
+          [
+            18.363440304144707,
+            49.68845149583763
+          ],
+          [
+            18.36346421819136,
+            49.688484571927724
+          ],
+          [
+            18.363508959109144,
+            49.68854667442681
+          ],
+          [
+            18.363477507550265,
+            49.68855640507671
+          ],
+          [
+            18.3634542219558,
+            49.68856324600112
+          ],
+          [
+            18.363463172482135,
+            49.68857564858504
+          ]
+        ]
+      ],
+      "areaM2": 100.65709999991485,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2693: CQB6eMatU9f7IQjwe3JLqA (49.6884483,18.3639488 heading 269.15) yellow two-story flat-roof residence at west end of street, actual visible upper brown double and lower brown three-part glazing. Other portions shielded by trees; yellow on same continuous east plane, no additional apertures and other elevations neutral. Dvě skutečné hnědé okenní skupiny na žluté východní rovině. Většina fasády zakryta; zadní i boční části neutrální, jednotlivý výrazný odlehlý DMP vzorek přiznán. 2 kontrol otvorů, 402 DMP paprsků, P90 0.138 m, max 7.176 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205767-u-zavadilky-2693-studie-v1.glb.gz",
+      "compressedSHA256": "ca24214c38163706cd0ca27790d912d7cb4c1aa0f4683f7f5f8535d6ed2cd762",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730099",
+        "iou": 0.93509
+      }
+    },
+    {
+      "modelId": "BP-20205937",
+      "file": "modely/BP-20205937-u-zavadilky-2710-studie-v1.glb",
+      "version": 1,
+      "address": "U Zavadilky 2710, Frýdek-Místek (Frýdek)",
+      "so": "20205937",
+      "am": "20442041",
+      "bu": "BU.2430367",
+      "fingerprintSHA256": "6d3029d55ce547c3e0b42df507d8db12605cbfccf673aafac334bb75242d7b64",
+      "bytes": 683452,
+      "pivotWGS84": [
+        18.363575428616027,
+        49.68864596791048
+      ],
+      "kotvaBpv": 326.5997314453125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36365404663258,
+            49.68858162861671
+          ],
+          [
+            18.36369611735054,
+            49.6886439451819
+          ],
+          [
+            18.363470876949016,
+            49.68870835191516
+          ],
+          [
+            18.363442297848938,
+            49.68866626692568
+          ],
+          [
+            18.36351670237299,
+            49.68864500156232
+          ],
+          [
+            18.363512273895072,
+            49.68863844191784
+          ],
+          [
+            18.363558936424617,
+            49.68862512598681
+          ],
+          [
+            18.363549620695828,
+            49.68861125962967
+          ],
+          [
+            18.36365404663258,
+            49.68858162861671
+          ]
+        ]
+      ],
+      "areaM2": 114.0593000006937,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2710: e-JbfJh8EHNW89Rs0LvJ3g (49.6885494,18.3639142 heading 269.15) east gable of elongated pale house, large visible brown-framed horizontal three-part window and gray foundation. Wide dark eaves and gable profile. Heavy trees hide remainder; unseen sides neutral and no invented openings. Jediná průkazná trojdílná okenní skupina ve světlém východním štítu, šedý sokl a širší přesah střechy. Hustá vegetace brání pozitivnímu ověření ostatních otvorů; blok bez domyšlení. 1 kontrol otvorů, 456 DMP paprsků, P90 0.332 m, max 4.927 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205937-u-zavadilky-2710-studie-v1.glb.gz",
+      "compressedSHA256": "99c1b1cdd58f2a52f6d903638e00e17020bca90decc4d38d4b6958cad9c182bc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91729987",
+        "iou": 0.88997
+      }
+    }
+  ]
+}

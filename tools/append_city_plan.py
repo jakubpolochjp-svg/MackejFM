@@ -30,13 +30,17 @@ def append(path,write=False):
             q=polys[i]; a=p.intersection(q).area
             if a>0:candidates.append((a/(p.area+q.area-a),a/p.area,a/q.area,i))
         candidates.sort(reverse=True)
-        assert candidates and candidates[0][0]>.85,(mid,'uncertain overlap',candidates[:3])
+        assert candidates,(mid,'no overlap')
         assert len(candidates)==1 or candidates[1][0]<.75,(mid,'ambiguous map')
         iou,cov,rev,i=candidates[0];kind,target,ring=items[i]
         assert target not in assigned,(mid,'used map ID',target)
-        approved=m['mapPreflight'];assert approved['status']=='new' and approved['id']==target,(mid,approved,target)
+        approved=m['mapPreflight']
+        # Individually reviewed Okružní 2724: map entirely inside legal footprint;
+        # photographed vestibule/rear projection accounts for larger legal footprint.
+        reviewed=(mid=='BP-20206071' and target=='OB.91730789' and .74<iou<.76 and cov>.74 and rev>.98 and len(candidates)==1 and approved['status']=='review')
+        assert (iou>.85 and approved['status']=='new' or reviewed) and approved['id']==target,(mid,approved,target,candidates[:3])
         x,z=xy(*m['pivotWGS84'])
-        row=dict(modelId=mid,id=target,kind=kind,x=x,z=z,areaM2=m['areaM2'],iou=round(iou,5),sourceCoverage=round(cov,5),mapCoverage=round(rev,5),reviewedLowIoU=False,solid=False,ring=ring,manifest=str(path.relative_to(root)),fingerprintSHA256=fp)
+        row=dict(modelId=mid,id=target,kind=kind,x=x,z=z,areaM2=m['areaM2'],iou=round(iou,5),sourceCoverage=round(cov,5),mapCoverage=round(rev,5),reviewedLowIoU=reviewed,solid=False,ring=ring,manifest=str(path.relative_to(root)),fingerprintSHA256=fp)
         added.append(row);keys.add(mid);hashes.add(fp);assigned.add(target)
     assert added
     if write:pf.write_text(json.dumps({**prior,'models':rows+added},ensure_ascii=False,separators=(',',':'))+'\n')

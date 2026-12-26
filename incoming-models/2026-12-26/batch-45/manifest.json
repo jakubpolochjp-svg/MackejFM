@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 45,
+  "models": [
+    {
+      "modelId": "BP-20207409",
+      "file": "modely/BP-20207409-okružni-2859-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2859, Frýdek-Místek (Frýdek)",
+      "so": "20207409",
+      "am": "20443510",
+      "bu": "BU.2437794",
+      "fingerprintSHA256": "1423916c52a9c2320132c8cd02b04a2a08640c569e307ef1a962e142882b52f3",
+      "bytes": 585304,
+      "pivotWGS84": [
+        18.364653753380292,
+        49.68744970938274
+      ],
+      "kotvaBpv": 316.097900390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364610207209573,
+            49.68751133689236
+          ],
+          [
+            18.364589305702005,
+            49.687490337194546
+          ],
+          [
+            18.36461743511655,
+            49.68747834838399
+          ],
+          [
+            18.36457308094094,
+            49.68743458460404
+          ],
+          [
+            18.3646758740794,
+            49.68739186973795
+          ],
+          [
+            18.36474153241362,
+            49.68745674551014
+          ],
+          [
+            18.364610207209573,
+            49.68751133689236
+          ]
+        ]
+      ],
+      "areaM2": 82.83149999942304,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2859: SO20207409 AM20443510 BU.2437794. 09/2025 veřejné panorama J3wHEDbg30w2L23KSEXQeQ (49.6873998,18.3644732; 72°) a QvKLVXwE15vhOuhaN9fypQ (49.6873414,18.3645793; 25° a 78°). Výrazná krémová fasáda se skutečným průběžným balkonem téměř celé šířky a červenohnědým tenkým kovovým zábradlím, horní širší a užší skupiny oken a balkonové dveře, dvě spodní trojdílná okna, tmavý cihlový sokl se sklepním větráním a hnědými vraty, stříška nad vraty a krátký boční přístřešek. Ploché střešní plochy ve dvou reálných výškových hladinách. Neosvětlená zadní a boční okna ani slíbený interiér nejsou doplněny. Doložen průběžný balkon a uliční otvory, částečně boční přístřešek; ostatní boční/zadní plochy neutrální. Výška a profil detailů odvozeny z fotografie, dvě střešní hladiny z nativního DMP. Maximální odchylka na okrajovém smíšeném bodě. 7 kontrol otvorů, 332 DMP paprsků, P90 0.232 m, max 5.075 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207409-okružni-2859-studie-v1.glb.gz",
+      "compressedSHA256": "a5d0da749ac32ce1808b85d1b3cbe59ffea869d84a6bb276785027d5f92ccaa5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730657",
+        "iou": 0.8946
+      }
+    },
+    {
+      "modelId": "BP-20206968",
+      "file": "modely/BP-20206968-okružni-2814-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2814, Frýdek-Místek (Frýdek)",
+      "so": "20206968",
+      "am": "20443072",
+      "bu": "BU.2029160",
+      "fingerprintSHA256": "f86f49e3071a95d33969f2be078dc7993a18dde65a40b9a1aab04feb667ca24a",
+      "bytes": 647984,
+      "pivotWGS84": [
+        18.365233929345266,
+        49.68732507332616
+      ],
+      "kotvaBpv": 314.96112060546875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365232962278057,
+            49.68724851815956
+          ],
+          [
+            18.36524297999564,
+            49.687257009054136
+          ],
+          [
+            18.365244615919416,
+            49.68725619663665
+          ],
+          [
+            18.36534525206818,
+            49.68734185259618
+          ],
+          [
+            18.365226613415643,
+            49.687400480341466
+          ],
+          [
+            18.365126541398734,
+            49.687314765046885
+          ],
+          [
+            18.36517218587102,
+            49.68729218898458
+          ],
+          [
+            18.365162041767384,
+            49.68728360090668
+          ],
+          [
+            18.365232962278057,
+            49.68724851815956
+          ]
+        ]
+      ],
+      "areaM2": 136.2569499996477,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2814: SO20206968 AM20443072 BU.2029160. č.p. 2814 výslovně viditelné na brance, 09/2025 GFgQJ-Oc5XhCeXJHGBpG5Q (49.6871629,18.3649006; 15°), i2V1tsor9bj5NjQWnMnVtg (49.6870992,18.3650087; 31°). Modrošedý jemně vodorovný obklad, dvojité levé horní okno, široké pravé čtyřdílné prosklení, skutečná světlá garáž vlevo a otevřený krytý výklenek vpravo s dvojicí úzkých oken v pohledově doloženém zapuštěném obvodovém plášti. Tmavá šikmá střecha a komín. Model neobsahuje odhad interiéru garáží, schované boky/zadní strana neutrální. Doložená čelní fasáda a skutečný hlubší spodní venkovní výklenek s dvojicí malých oken; vegetace kryje část fasády i boky, nic nedoloženého doplněno. Nativní DMP u vnějších hran obsahuje jednotlivé terénní body, uvést skutečné maximum. Bez interiéru. 6 kontrol otvorů, 543 DMP paprsků, P90 0.173 m, max 8.966 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206968-okružni-2814-studie-v1.glb.gz",
+      "compressedSHA256": "dfc8fee02f632d1975b7586736e12eabffea5cbfc5e7e8832ec7b759653377be",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730366",
+        "iou": 0.92595
+      }
+    },
+    {
+      "modelId": "BP-20200293",
+      "file": "modely/BP-20200293-okružni-2136-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2136, Frýdek-Místek (Frýdek)",
+      "so": "20200293",
+      "am": "20436335",
+      "bu": "BU.2423087",
+      "fingerprintSHA256": "6e02390fd789fbcff0a07acbbe6c52ca40d9a2d11d8ec619063068e08ba40d98",
+      "bytes": 676560,
+      "pivotWGS84": [
+        18.365324828043867,
+        49.6870698531375
+      ],
+      "kotvaBpv": 313.8027038574219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36519462085545,
+            49.68707027890814
+          ],
+          [
+            18.365199563699345,
+            49.68706757289078
+          ],
+          [
+            18.365203470110178,
+            49.687070674977136
+          ],
+          [
+            18.365261066406273,
+            49.68703964229071
+          ],
+          [
+            18.36525714829811,
+            49.68703662979522
+          ],
+          [
+            18.365261941352266,
+            49.68703400577579
+          ],
+          [
+            18.365265847764334,
+            49.687037107860135
+          ],
+          [
+            18.365323743547396,
+            49.68700591114141
+          ],
+          [
+            18.36531982543811,
+            49.687002898647954
+          ],
+          [
+            18.365324768268376,
+            49.687000192625256
+          ],
+          [
+            18.365450845610162,
+            49.68709870600723
+          ],
+          [
+            18.365446052559825,
+            49.68710133003428
+          ],
+          [
+            18.365441628871068,
+            49.687097928836735
+          ],
+          [
+            18.36538602658434,
+            49.68712753724535
+          ],
+          [
+            18.365390703054096,
+            49.68713113279921
+          ],
+          [
+            18.365385472344293,
+            49.687133913237155
+          ],
+          [
+            18.365316315371704,
+            49.687079853845674
+          ],
+          [
+            18.365251541167062,
+            49.68711473299861
+          ],
+          [
+            18.36519462085545,
+            49.68707027890814
+          ]
+        ]
+      ],
+      "areaM2": 118.93815000133182,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2136: SO20200293 AM20436335 BU.2423087. 09/2025 _q-bGv1up2yf-iHCma2eyw (49.6869798,18.3652235; 42°) a YVP68Ck66ugXvetcui9hYg (49.6869205,18.3653336; 7°). Žluto-okrová horní fasáda s vodorovnou parapetní deskou a oddělenými dvěma ustoupenými poli po dvou dvojdílných hnědých oknech, šedý spodní plášť, hnědá garáž vlevo, dvě částečně doložená sklepní okna, štíhlá boční stříška. DMP nízké střešní plochy a legálně zakreslené pilíře. Zadní a skrytý bok neutrální. Doložená uliční fasáda včetně dvou ustoupených polí a dvou spodních oken (jedno zakryté částečně); boční stříška viditelná jen z ulice. Zadní a boční části neutrální. Fasádní horní parapet geometricky interpretován podle fotografie, nízké střešní plochy dle DMP s okrajovými výškovými odchylkami. 7 kontrol otvorů, 491 DMP paprsků, P90 0.102 m, max 4.691 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200293-okružni-2136-studie-v1.glb.gz",
+      "compressedSHA256": "ea0cb5c4aa64e39bcd69fad64fa6bf02dec763f9aff0f5cc4e87a059ba4844a1",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730577",
+        "iou": 0.9152
+      }
+    }
+  ]
+}

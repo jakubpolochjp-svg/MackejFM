@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 49,
+  "models": [
+    {
+      "modelId": "AUX-20207603-GARAGE",
+      "version": 1,
+      "address": "Připojená garáž Okružní 2879, Frýdek-Místek (Frýdek)",
+      "so": null,
+      "am": null,
+      "bu": null,
+      "auxiliaryOf": "BP-20207603",
+      "pivotWGS84": [
+        18.36567314555793,
+        49.68659496114037
+      ],
+      "kotvaBpv": 311.21197509765625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365626249862746,
+            49.686583610239424
+          ],
+          [
+            18.36566999396585,
+            49.68656255606124
+          ],
+          [
+            18.365720041253116,
+            49.68660631204132
+          ],
+          [
+            18.365676297150017,
+            49.686627366219504
+          ],
+          [
+            18.365626249862746,
+            49.686583610239424
+          ]
+        ]
+      ],
+      "areaM2": 23.8158,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Samostatné venkovní příslušenství domu Okružní 2879; nikoli samostatný právní objekt. Vlastní mapový polygon OB.91730786. Doloženo z 09/2025 panorama mrrFTwwlt8D7SIV6xQ5B4g (232°), NsCV_uWgLGyU7oswD-qgbA (262°), ortofoto a nativní DMP/DMR .5 m. Tmavá dvojitá vrata, nízká světlá jednostranně skloněná střecha s přesahem. Rozměry pláště aproximované z ortofota a DMP; neověřené boky neutrální. 1 kontrola otvoru, 95 DMP paprsků P90 .142m max .220m. Bez vnitřních prostor.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730786",
+        "iou": 0.86278
+      },
+      "file": "modely/AUX-20207603-GARAGE-studie-v1.glb",
+      "stagedFile": "AUX-20207603-GARAGE-studie-v1.glb.gz",
+      "fingerprintSHA256": "1fb75ecf8ff8258a4c1e522b21a72b321a137c5a6ab7e29ad7920394eba6ce5f",
+      "compressedSHA256": "205730fd6302f889ccda8c602e47c32f465a9742e43138efd1ea761dab0cc70d",
+      "bytes": 163676
+    }
+  ]
+}

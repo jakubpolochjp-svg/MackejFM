@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 28,
+  "models": [
+    {
+      "modelId": "BP-20197829",
+      "file": "modely/BP-20197829-na-vyhlidce-1856-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 1856, Frýdek-Místek (Frýdek)",
+      "so": "20197829",
+      "am": "20433841",
+      "bu": "BU.2451912",
+      "fingerprintSHA256": "cabd6acc5ab2ef6c1ce522712a1623719215df8c0bd280cd9b8286523e2120a8",
+      "bytes": 706632,
+      "pivotWGS84": [
+        18.365648360392704,
+        49.6884291389756
+      ],
+      "kotvaBpv": 320.18505859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365567253339066,
+            49.68841120554274
+          ],
+          [
+            18.36567294754425,
+            49.688368649162946
+          ],
+          [
+            18.365739451403858,
+            49.688437721312994
+          ],
+          [
+            18.365609049076408,
+            49.68849055995686
+          ],
+          [
+            18.365576452741806,
+            49.688458992399994
+          ],
+          [
+            18.365582086157396,
+            49.688456324307445
+          ],
+          [
+            18.36559601405907,
+            49.688449780870386
+          ],
+          [
+            18.365601635776653,
+            49.68844720236581
+          ],
+          [
+            18.365567253339066,
+            49.68841120554274
+          ]
+        ]
+      ],
+      "areaM2": 90.86634999977056,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1856: vsF856ZHZGES2PsthcbzuQ (49.6883517, 18.3655045; view rotated from heading 315 to approx 33 degrees). Red plate 1856 on fence, white gable, red tile, two lower brown double windows, upper central double and two narrow recesses (right may be blind, neutral dark recessed rendering), adjacent west entrance behind lower slope. Secondary oaffGPXzKzg4JqC3isQbLg (49.6881626,18.3659561; heading 334) shows right roof/eave and white side, no invented openings. Šest skutečných kontrol průčelí včetně vstupu v nižším křídle. Jedno úzké horní pole může být slepá nika. DMP v okraji svahu vykazuje odlehlé vzorky; zadní i skryté boční fasády neutrální. 6 kontrol otvorů, 364 DMP paprsků, P90 0.508 m, max 3.584 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197829-na-vyhlidce-1856-studie-v1.glb.gz",
+      "compressedSHA256": "1e9dd05fefc5701eb3777ce30a087be7181cea4c4ac3ac15503f2c70ccd04362",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730146",
+        "iou": 0.90695
+      }
+    },
+    {
+      "modelId": "BP-20197811",
+      "file": "modely/BP-20197811-na-vyhlidce-1855-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 1855, Frýdek-Místek (Frýdek)",
+      "so": "20197811",
+      "am": "20433832",
+      "bu": "BU.2413524",
+      "fingerprintSHA256": "32dcfbe9c67b7e473170fc0960bd6a041f9a1e34d873c123ce1d08db071dd7bf",
+      "bytes": 721120,
+      "pivotWGS84": [
+        18.365869468924558,
+        49.68834626877765
+      ],
+      "kotvaBpv": 319.2052307128906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36596606267693,
+            49.68835958034741
+          ],
+          [
+            18.36593023059746,
+            49.6883730411196
+          ],
+          [
+            18.365852825472594,
+            49.6884045196925
+          ],
+          [
+            18.365844705598967,
+            49.68839640384854
+          ],
+          [
+            18.365824814200632,
+            49.688403882879086
+          ],
+          [
+            18.365818372555474,
+            49.68839676156229
+          ],
+          [
+            18.36578005287064,
+            49.68835576619407
+          ],
+          [
+            18.365802088042596,
+            49.68834678079754
+          ],
+          [
+            18.365785506491285,
+            49.6883289061497
+          ],
+          [
+            18.365862160358073,
+            49.688298920282264
+          ],
+          [
+            18.36585877333773,
+            49.688295034682014
+          ],
+          [
+            18.36589891407816,
+            49.688279464657946
+          ],
+          [
+            18.365924317669954,
+            49.68830540347817
+          ],
+          [
+            18.36591844319515,
+            49.68830778764528
+          ],
+          [
+            18.36596665012482,
+            49.68835934193046
+          ],
+          [
+            18.36596606267693,
+            49.68835958034741
+          ]
+        ]
+      ],
+      "areaM2": 105.97854999998799,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1855: vsF856ZHZGES2PsthcbzuQ (49.6883517,18.3655045, heading approx 96), and oaffGPXzKzg4JqC3isQbLg (49.6881626,18.3659561 heading 334), two upper narrow dark-framed windows, lower narrow opening, white projected low bay with two visible windows and a visible upper side window. Asymmetric dark roof with extended western slope and elevated eastern low-pitched/flat section. Geometry based on native DMP with explicit residuals. Šest průkazných otvorů, šedobéžový štít, bílý skutečný předstupující arkýř, tmavé výplně. Složitá asymetrická střecha s nižším arkýřem aproximovaná podle snímků/DMP; přiznaná P90 cca 0,97 m a max 6,41 m. 6 kontrol otvorů, 426 DMP paprsků, P90 0.966 m, max 6.415 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197811-na-vyhlidce-1855-studie-v1.glb.gz",
+      "compressedSHA256": "f0cef67e8caa967c20b2a66068e36ca222ad35e0edc612c7bd28f037a8e240cc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730234",
+        "iou": 0.91195
+      }
+    },
+    {
+      "modelId": "BP-20206259",
+      "file": "modely/BP-20206259-na-vyhlidce-2743-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2743, Frýdek-Místek (Frýdek)",
+      "so": "20206259",
+      "am": "20442360",
+      "bu": "BU.2430359",
+      "fingerprintSHA256": "8a8f434af4d4df8a79e7680fb54c2bf5effc54cd50186364a5623eed917d06a1",
+      "bytes": 532156,
+      "pivotWGS84": [
+        18.364638177300115,
+        49.6885333537299
+      ],
+      "kotvaBpv": 323.73394775390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36449575380313,
+            49.68854767428959
+          ],
+          [
+            18.364576626273948,
+            49.688515214097045
+          ],
+          [
+            18.36457331894172,
+            49.688511783993015
+          ],
+          [
+            18.364699898133836,
+            49.688460540963035
+          ],
+          [
+            18.36476932892455,
+            49.688532752231204
+          ],
+          [
+            18.364642749620057,
+            49.68858399533494
+          ],
+          [
+            18.3646399361543,
+            49.68858104353319
+          ],
+          [
+            18.364608386653526,
+            49.68859365650662
+          ],
+          [
+            18.364587082110173,
+            49.688572544462616
+          ],
+          [
+            18.36454005042794,
+            49.68859188602095
+          ],
+          [
+            18.36449575380313,
+            49.68854767428959
+          ]
+        ]
+      ],
+      "areaM2": 149.20449999959428,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2743: jiUWa4O34LWdwK-ozZJv_A (49.6886341,18.3647567 heading 215) direct side north, house number 2743 legible, two stacked square and two narrow openings plus one narrow upper extension, low garage door, grey stone plinth, pink-grey plaster. FikWgnrr-bhLS32Ust1Htw (49.6885465,18.3649999 heading 235) shows east gable with two attic openings, three glazed groups at upper balcony and brown rail. Low west entry roof; stair dimensions not verified, not modeled as exact. Jedenáct potvrzených otvorů, severní strana s kamenným soklem, východní štít s dlouhým balkonem a hnědým zábradlím. Západní nízká střecha pod vstupem přibližná, rozměry schodišť neověřeny; výrazný odlehlý DMP vzorek přiznán. 11 kontrol otvorů, 597 DMP paprsků, P90 0.342 m, max 6.976 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206259-na-vyhlidce-2743-studie-v1.glb.gz",
+      "compressedSHA256": "8153b55d3dab2a56c5a476ab7d949074e260df125dd32f1f55c47a38e1cac0a2",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730116",
+        "iou": 0.91847
+      }
+    },
+    {
+      "modelId": "BP-20195371",
+      "file": "modely/BP-20195371-na-vyhlidce-1357-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 1357, Frýdek-Místek (Frýdek)",
+      "so": "20195371",
+      "am": "20431392",
+      "bu": "BU.1792972",
+      "fingerprintSHA256": "0a5d23c83aaaacdc0b6f4c7e774a5c25d3713ad9106be2cf5c48de06cf4a6cbf",
+      "bytes": 511764,
+      "pivotWGS84": [
+        18.363884303574686,
+        49.68875028504029
+      ],
+      "kotvaBpv": 326.87457275390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3638442133835,
+            49.688812427030335
+          ],
+          [
+            18.363806371973602,
+            49.68875819316505
+          ],
+          [
+            18.36381709318748,
+            49.68873893145339
+          ],
+          [
+            18.363830555736296,
+            49.68873488912103
+          ],
+          [
+            18.3638214247983,
+            49.68872067202134
+          ],
+          [
+            18.363837007805824,
+            49.688715302528486
+          ],
+          [
+            18.36383171793273,
+            49.68870788346767
+          ],
+          [
+            18.363911018630546,
+            49.68868427025083
+          ],
+          [
+            18.36397391926627,
+            49.688774530393445
+          ],
+          [
+            18.3638442133835,
+            49.688812427030335
+          ]
+        ]
+      ],
+      "areaM2": 102.98320000050626,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1357: sD1pvA1xkTsq0YOh3qbstQ (49.6888641,18.3639939 heading 212). Actual black number 1357 visible on pale beige north facade (Google label 2355 is nearest address, not target). Two upper white-framed openings, center middle double and two small recesses, three basement recesses in gray stone. Wide-eaved low pitched roof, single chimney. No unseen apertures invented. Osm potvrzených otvorů v uličním průčelí, z toho tři suterénní, béžová omítka a kamenitý sokl, široká střecha. Zadní a skryté strany neutrální. 8 kontrol otvorů, 412 DMP paprsků, P90 0.183 m, max 1.083 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20195371-na-vyhlidce-1357-studie-v1.glb.gz",
+      "compressedSHA256": "101aad7f70d194f6c9db5c0f3107a0293356e3a9199e2b2a117b356fc520b9ab",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730682",
+        "iou": 0.92237
+      }
+    }
+  ]
+}

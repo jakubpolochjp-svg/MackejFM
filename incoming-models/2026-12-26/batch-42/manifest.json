@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 42,
+  "models": [
+    {
+      "modelId": "BP-20207221",
+      "file": "modely/BP-20207221-okružni-2841-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2841, Frýdek-Místek (Frýdek)",
+      "so": "20207221",
+      "am": "20443331",
+      "bu": "BU.2430530",
+      "fingerprintSHA256": "70c65af9da887ef625882dde08231203a7efe1ee83a58f6b63a9f7febc685444",
+      "bytes": 1071588,
+      "pivotWGS84": [
+        18.364358266802423,
+        49.68797003993855
+      ],
+      "kotvaBpv": 320.4350280761719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364400058358495,
+            49.68801302544613
+          ],
+          [
+            18.364406190762224,
+            49.68801931777527
+          ],
+          [
+            18.36436073700914,
+            49.688038294803356
+          ],
+          [
+            18.36434246391672,
+            49.68802059764135
+          ],
+          [
+            18.364334365982835,
+            49.68802403254292
+          ],
+          [
+            18.364261463211562,
+            49.68795072778369
+          ],
+          [
+            18.36437445262654,
+            49.687903430300665
+          ],
+          [
+            18.364446941227232,
+            49.687976712222905
+          ],
+          [
+            18.36442023917215,
+            49.68798841852869
+          ],
+          [
+            18.36443245006165,
+            49.68799928581834
+          ],
+          [
+            18.364400058358495,
+            49.68801302544613
+          ]
+        ]
+      ],
+      "areaM2": 107.55434999903692,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2841: SO20207221 AM20443331 BU.2430530. Dříve špatně viditelný dům; 09/2025 veřejné panorama IGcFVJIMT7QtkHumdJOuKQ (49.6879174,18.3645312, 264° a 295°) potvrzuje východní uliční okapovou fasádu se šedozelenou hrubou omítkou, čtyřdílným i dvojdílným oranžovohnědým oknem, červenohnědými garážovými vraty v kamenném soklu, nízkou šedavou stříškou s kovovými příčkami, červeným svodem, jedním vodorovným střešním oknem, vyšším cihlovým komínem a menším střešním výstupem. OOpqWInH-8IkkF9CwM0XGw (49.6880313,18.364648, 264°, 09/2025) nezávisle ukazuje červenou krytinu, vyšší severní štít, komín a anténu nad vegetací. WFS a ortofoto přiřazují pohled k 2841, nikoli vzdálenému č.p. 2530 (které je jen popiskem Google). Právní severní projekce: nízký střešní přístavek a malá nízká plošina z nativního DMP/ortofota; přesné členění a vzhled nedoloženy. Bez interiéru. Spodní pravá část fasády i většina dalších stran zakryté vegetací, bez domyšlených otvorů. Garážová vrata doložena jen částečně vpravo, šedá stříška stylizována neprůhledným materiálem pro hru. DMP P90 .338 m, max 4.245 m při nesouladu u přechodu severní nízké projekce a hlavního štítu. Nízká plošina a severní přístavek aproximovány podle právní hranice, ortofota a rozdílných výškových hladin, přesný vzhled neověřen. 3 kontrol otvorů, 428 DMP paprsků, P90 0.338 m, max 4.245 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207221-okružni-2841-studie-v1.glb.gz",
+      "compressedSHA256": "c9a72d1cb3e67a70d75c0841d8c64f51dee424e51a32a17b464a8a9747e4e3d1",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730217",
+        "iou": 0.93343
+      }
+    }
+  ]
+}

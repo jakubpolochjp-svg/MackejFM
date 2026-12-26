@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 39,
+  "models": [
+    {
+      "modelId": "BP-20207344",
+      "file": "modely/BP-20207344-ticha-2853-studie-v1.glb",
+      "version": 1,
+      "address": "Tichá 2853, Frýdek-Místek (Frýdek)",
+      "so": "20207344",
+      "am": "20443455",
+      "bu": "BU.2098772",
+      "fingerprintSHA256": "fe11aa7a65e0622cb553f46b589b9ff35937a8df83ced9763c17eda6dbeee37e",
+      "bytes": 981204,
+      "pivotWGS84": [
+        18.362265550929184,
+        49.69020847490586
+      ],
+      "kotvaBpv": 338.45703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362165042476402,
+            49.690194691847836
+          ],
+          [
+            18.362157323133378,
+            49.690182447089
+          ],
+          [
+            18.362307478982885,
+            49.69014242795222
+          ],
+          [
+            18.362369395581844,
+            49.69024021434312
+          ],
+          [
+            18.362237435270877,
+            49.69027509811435
+          ],
+          [
+            18.362209572489846,
+            49.69022646529545
+          ],
+          [
+            18.362183776810785,
+            49.690233348487816
+          ],
+          [
+            18.362160148298077,
+            49.69019595672641
+          ],
+          [
+            18.362165042476402,
+            49.690194691847836
+          ]
+        ]
+      ],
+      "areaM2": 130.43664999955516,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2853: SO20207344 AM20443455 BU.2098772, na rohu Jabloňové a Tiché. Čtyři odlišné veřejné snímkovací polohy 09/2025: gG0O3mJdk7CHOXgSzQ-rzw (49.690317,18.362594, cca 255°), pRDWUxk6aMgIPnMYMWjP_g (49.6903481,18.3624567, 254°), CMCmXKNZHulq4gvRWuEJQQ (49.6903936,18.3623136, 195.59°) a 8SxFNr6g_2EEQcSpIvuNdg (49.6901738,18.361836, 83°). Přiřazení podle souřadnic, ortofota a právního půdorysu, č. p. nebylo samostatně viditelné. Bílá omítka a severní provětralá šedobílá fasáda s růžovým soklem, severní zkrácený štít se dvěma hnědými dvojokny, východní fasáda s dvojicí spodních oken, dvěma malými soklovými poli, skutečný vyvýšený vikýř s hnědým dvojoknem a jedno střešní okno. Západní vysunuté polovalbové křídlo s dvojoknem, vstupní stříška s viditelnými tmavými závěsy, jižní zkrácený štít se dvěma horními a jedním nižším dvojoknem, dvě komínové sestavy a anténa. Tři samostatně fitované střešní objemy v jediném zákonném stavebním GLB; žádné vymyšlené vnitřní prostory. Nedoložené části západní fasády ponechány neutrální, spodní otvory zčásti zakryty vegetací. Rozměry a hloubka vikýře, přesný profil polovaleb a menší stříšky jsou pracovní aproximace z perspektivy. DMP má několik vzorků na jižním okraji odpovídajících terénu/nižším plochám (odchylky 2,6–5,575 m); hlavní souvislé střešní plochy ponechány na základě odlišných datovaných pohledů a nativních střešních bodů. Výškové P90 0,259 m. Bez tvrzení o přesném kompletním vzhledu. 13 kontrol otvorů, 521 DMP paprsků, P90 0.259 m, max 5.575 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207344-ticha-2853-studie-v1.glb.gz",
+      "compressedSHA256": "6a1b757738edfe095cdd40e2eaec4c5a71af314b00fff814cf2fb907511162fc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730347",
+        "iou": 0.93145
+      }
+    }
+  ]
+}

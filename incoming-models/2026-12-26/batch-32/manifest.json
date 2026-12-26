@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 32,
+  "models": [
+    {
+      "modelId": "BP-20207972",
+      "file": "modely/BP-20207972-okružni-2917-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2917, Frýdek-Místek (Frýdek)",
+      "so": "20207972",
+      "am": "20444087",
+      "bu": "BU.2431465",
+      "fingerprintSHA256": "e4b30c9969878000538d61cd6b7d749e71258277faec6e5352637e184d91fc0d",
+      "bytes": 546040,
+      "pivotWGS84": [
+        18.36492990858356,
+        49.68807260781643
+      ],
+      "kotvaBpv": 320.2978820800781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364886562651105,
+            49.68813658110667
+          ],
+          [
+            18.36485461067306,
+            49.688105409642006
+          ],
+          [
+            18.36486568320215,
+            49.68809943122568
+          ],
+          [
+            18.364832125528594,
+            49.688065645022995
+          ],
+          [
+            18.364966838560626,
+            49.688009615341024
+          ],
+          [
+            18.365032069865887,
+            49.68807564040928
+          ],
+          [
+            18.364886562651105,
+            49.68813658110667
+          ]
+        ]
+      ],
+      "areaM2": 105.06940000038452,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2917: Y13A9uW33D6cWyNqVWjQxQ (49.6881842,18.3648075, heading approx 100–149), red number 2917 directly legible on gate. Distinct two-tone red and gray western facade: red recessed staircase face has two staggered upper white-framed square openings, small horizontal glass-block field over porch, three tall narrow glass-block strips behind red open railing, white glazed door, flat projecting canopy and red stair rails. Gray adjacent wing has two stacked double windows and white garage door. Two roof-height regions (lower covered porch, main flat roof) confirmed by DMP. Source porch details are approximate, no opaque reconstruction of hidden side or rear. Deset průkazných otvorů kontrolováno včetně skutečně ustoupené červené vstupní fasády se třemi luxferovými pásy, bílými dveřmi, prostorným krytým zápražím a červenými schody/zábradlím. Šedá část s dvojicí oken a garáží. Rozměry zábradlí a stříšky přibližné; odlehlý nízký DMP vzorek přiznán. Ostatní fasády neutrální. 10 kontrol otvorů, 420 DMP paprsků, P90 0.154 m, max 4.387 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207972-okružni-2917-studie-v1.glb.gz",
+      "compressedSHA256": "ca4aa0196dd5a93394842273b85325c6e940690218ea8f39be8ae75834347e19",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730053",
+        "iou": 0.90837
+      }
+    }
+  ]
+}

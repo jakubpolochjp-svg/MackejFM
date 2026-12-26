@@ -1,0 +1,14 @@
+# Na Vyhlídce / U Zavadilky — batch 29
+All sources visually inspected Sep 2025 Google Street View, native legal object boundaries, native DMP/DMR and orthophoto. Procedural materials from visual evidence, not photographic textures.
+- 2843: Tv97bade-RVZgzaX_CwX7Q (49.688805,18.3642515 heading 200) clearly labeled 2843 fence, horizontal upper timber section north. sD1pvA1xkTsq0YOh3qbstQ (49.6888641,18.3639939 heading 165) opposite road and uD_lSPnFdOVdIOeHKBGWaA (49.6887135,18.3640364, views heading approximately 102–165) show blue-gray west gable, two stacked brown framed openings in one vertical wood strip, shallow asymmetric roof, brown soffit, southern metal balcony. Glazing behind balcony not evidenced, no additional door invented.
+- 2819: uD_lSPnFdOVdIOeHKBGWaA (49.6887135,18.3640364 heading 165) peach low-pitched roof, west row of three narrow openings and white double; native legal northern projection visible with glass-block area. CQB6eMatU9f7IQjwe3JLqA (49.6884483,18.3639488, heading approx 100) shows south recessed loggia with white double and dark brown vertical rail, gray stone base. Back and obstructed areas neutral.
+- 2729: CQB6eMatU9f7IQjwe3JLqA (49.6884483,18.3639488 heading approx 100–161), actual red plate 2729 at left gate, gray rough plaster with larger tripartite window, narrow horizontal window, dark brown garage in stone base, recessed brown entry and visible stairs under shallow red canopy. Rear neutral.
+- SO50451588: LJkouUqsm_7F_G0XexW5vw (49.6891501,18.362947 heading 201.64 and nearby views) standalone garage, one wide horizontal wood-colored gate and peach walls, black-brown hipped roof. Label 3528 on garage relates to its associated residence, but this ancillary legal object has no number and is distinct from SO27125335 (house 3528 behind it). Registry and orthophoto geometry confirmed. No side/rear evidence beyond roof, left and right neutral.
+- 3301 and home 3528: obstructed from Na Vyhlídce; label on garage must not be assigned to residence geometry. Hold until independent source of actual house openings.
+
+## Omezení exportu
+- 2843: Dvě doložená okna v dřevěném svislém pásu a skutečný kovový balkon; severní horní dřevěný pás. Za balkonem nebyl ověřen otvor, další plochy bez domyšlení.
+- 2819: Šest skutečných kontrol (čtyři západní okenní skupiny, luxferová výplň, jižní lodžie s dvoudílným prosklením a dřevěným zábradlím); zadní stěny neutrální.
+- 2729: Čtyři skutečné kontroly západního čela, včetně hnědé garáže a vstupu se schodištěm; přesné rozměry schodů přibližné. Jednotlivý odlehlý DMP vzorek přiznán.
+- SO50451588: Samostatná vedlejší garáž bez čísla v RÚIAN. Číslo 3528 na fasádě je spojeno s odlišným obytným objektem za garáží, nezaměňovat. Jedny široké hnědé vrata, oranžová fasáda, valbová střecha, nedoložené stěny neutrální.
+Všechny exportované GLB evidovány jako pracovní studie. Žádné tvrzení o přesné shodě neověřených částí.

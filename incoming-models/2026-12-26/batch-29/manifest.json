@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 29,
+  "models": [
+    {
+      "modelId": "BP-20207247",
+      "file": "modely/BP-20207247-na-vyhlidce-2843-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2843, Frýdek-Místek (Frýdek)",
+      "so": "20207247",
+      "am": "20443358",
+      "bu": "BU.2430362",
+      "fingerprintSHA256": "5a7c00e6edd0e28d979b6c4f1d67aa664cfd113eb4aa6d7299abccd5e0e03655",
+      "bytes": 836500,
+      "pivotWGS84": [
+        18.36419291706208,
+        49.6886515320141
+      ],
+      "kotvaBpv": 325.6708679199219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36422221255795,
+            49.688590028028784
+          ],
+          [
+            18.36428567541575,
+            49.68868131143072
+          ],
+          [
+            18.36422769437651,
+            49.68869716368524
+          ],
+          [
+            18.364224171655938,
+            49.68869218779365
+          ],
+          [
+            18.36416145351041,
+            49.688711298702145
+          ],
+          [
+            18.364099727768274,
+            49.68862588552943
+          ],
+          [
+            18.36422221255795,
+            49.688590028028784
+          ]
+        ]
+      ],
+      "areaM2": 103.40409999974163,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2843: Tv97bade-RVZgzaX_CwX7Q (49.688805,18.3642515 heading 200) clearly labeled 2843 fence, horizontal upper timber section north. sD1pvA1xkTsq0YOh3qbstQ (49.6888641,18.3639939 heading 165) opposite road and uD_lSPnFdOVdIOeHKBGWaA (49.6887135,18.3640364, views heading approximately 102–165) show blue-gray west gable, two stacked brown framed openings in one vertical wood strip, shallow asymmetric roof, brown soffit, southern metal balcony. Glazing behind balcony not evidenced, no additional door invented. Dvě doložená okna v dřevěném svislém pásu a skutečný kovový balkon; severní horní dřevěný pás. Za balkonem nebyl ověřen otvor, další plochy bez domyšlení. 2 kontrol otvorů, 413 DMP paprsků, P90 0.130 m, max 1.250 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207247-na-vyhlidce-2843-studie-v1.glb.gz",
+      "compressedSHA256": "6fcd7fabb41057775b3e52b16cf00851bc9822bce99af0ed9527f0d7975224e2",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730522",
+        "iou": 0.92951
+      }
+    },
+    {
+      "modelId": "BP-20207018",
+      "file": "modely/BP-20207018-u-zavadilky-2819-studie-v1.glb",
+      "version": 1,
+      "address": "U Zavadilky 2819, Frýdek-Místek (Frýdek)",
+      "so": "20207018",
+      "am": "20443129",
+      "bu": "BU.2440429",
+      "fingerprintSHA256": "ba2bcc5b0e8dafbc303d1118295c769b65542933d58f22a21ffad9ea5f405988",
+      "bytes": 680100,
+      "pivotWGS84": [
+        18.36408998714575,
+        49.688512267907804
+      ],
+      "kotvaBpv": 324.9923095703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364057462035568,
+            49.68855760312281
+          ],
+          [
+            18.364051381450626,
+            49.68855943448421
+          ],
+          [
+            18.3640001585334,
+            49.688487321167095
+          ],
+          [
+            18.36403764372504,
+            49.688476117371614
+          ],
+          [
+            18.364087577923794,
+            49.688461176429094
+          ],
+          [
+            18.36412434922565,
+            49.688450113834904
+          ],
+          [
+            18.364173255012638,
+            49.688518670932645
+          ],
+          [
+            18.364175836768272,
+            49.688522331866395
+          ],
+          [
+            18.36413213290346,
+            49.688535359481854
+          ],
+          [
+            18.364146464793834,
+            49.68855554700575
+          ],
+          [
+            18.3641405340019,
+            49.688557296372615
+          ],
+          [
+            18.364072058385066,
+            49.688577895423876
+          ],
+          [
+            18.364057462035568,
+            49.68855760312281
+          ]
+        ]
+      ],
+      "areaM2": 101.98050000050644,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2819: uD_lSPnFdOVdIOeHKBGWaA (49.6887135,18.3640364 heading 165) peach low-pitched roof, west row of three narrow openings and white double; native legal northern projection visible with glass-block area. CQB6eMatU9f7IQjwe3JLqA (49.6884483,18.3639488, heading approx 100) shows south recessed loggia with white double and dark brown vertical rail, gray stone base. Back and obstructed areas neutral. Šest skutečných kontrol (čtyři západní okenní skupiny, luxferová výplň, jižní lodžie s dvoudílným prosklením a dřevěným zábradlím); zadní stěny neutrální. 6 kontrol otvorů, 409 DMP paprsků, P90 0.160 m, max 0.759 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207018-u-zavadilky-2819-studie-v1.glb.gz",
+      "compressedSHA256": "0fcdb86362be2d5845db11fcaa45b44398e6b47c664dda07a2325bec9caaf6c1",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730552",
+        "iou": 0.92757
+      }
+    },
+    {
+      "modelId": "BP-20206119",
+      "file": "modely/BP-20206119-u-zavadilky-2729-studie-v1.glb",
+      "version": 1,
+      "address": "U Zavadilky 2729, Frýdek-Místek (Frýdek)",
+      "so": "20206119",
+      "am": "20442220",
+      "bu": "BU.2430365",
+      "fingerprintSHA256": "e2ab960ef7bcb10b363597e9e8ed24b4cb648f06f131b6853ffbbe79020a471a",
+      "bytes": 498104,
+      "pivotWGS84": [
+        18.364135119990983,
+        49.68831573720063
+      ],
+      "kotvaBpv": 323.2722473144531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364040333312477,
+            49.688320254478825
+          ],
+          [
+            18.364058022618206,
+            49.6883147300361
+          ],
+          [
+            18.364037996110163,
+            49.68828809374348
+          ],
+          [
+            18.36416538091528,
+            49.68824772337639
+          ],
+          [
+            18.364236822193135,
+            49.688342874158806
+          ],
+          [
+            18.364109058026198,
+            49.68838295306713
+          ],
+          [
+            18.364072827177488,
+            49.68833449239629
+          ],
+          [
+            18.36405527595661,
+            49.68834002443098
+          ],
+          [
+            18.364040333312477,
+            49.688320254478825
+          ]
+        ]
+      ],
+      "areaM2": 123.69579999855937,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2729: CQB6eMatU9f7IQjwe3JLqA (49.6884483,18.3639488 heading approx 100–161), actual red plate 2729 at left gate, gray rough plaster with larger tripartite window, narrow horizontal window, dark brown garage in stone base, recessed brown entry and visible stairs under shallow red canopy. Rear neutral. Čtyři skutečné kontroly západního čela, včetně hnědé garáže a vstupu se schodištěm; přesné rozměry schodů přibližné. Jednotlivý odlehlý DMP vzorek přiznán. 4 kontrol otvorů, 495 DMP paprsků, P90 0.126 m, max 5.400 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206119-u-zavadilky-2729-studie-v1.glb.gz",
+      "compressedSHA256": "66bd61efb241fb46cfa1f4ca17e7782d8116c5ab886a893590b6fc421bcc2655",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730335",
+        "iou": 0.93022
+      }
+    },
+    {
+      "modelId": "BP-50451588",
+      "file": "modely/BP-50451588--SO50451588-studie-v1.glb",
+      "version": 1,
+      "address": "Samostatný objekt SO50451588, Frýdek-Místek (Frýdek)",
+      "so": "50451588",
+      "am": null,
+      "bu": "BU.1001780",
+      "fingerprintSHA256": "b94c63a78e35e2a25504f6e66b6fa4738aa00070b7c26adca3ca931602446505",
+      "bytes": 469588,
+      "pivotWGS84": [
+        18.36283059289531,
+        49.689058986507646
+      ],
+      "kotvaBpv": 327.45281982421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36280392328585,
+            49.68909424556562
+          ],
+          [
+            18.362775271815632,
+            49.68904313323479
+          ],
+          [
+            18.36285721143103,
+            49.68902381640774
+          ],
+          [
+            18.36288603616972,
+            49.68907466754391
+          ],
+          [
+            18.36280392328585,
+            49.68909424556562
+          ]
+        ]
+      ],
+      "areaM2": 38.04659999942003,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- SO50451588: LJkouUqsm_7F_G0XexW5vw (49.6891501,18.362947 heading 201.64 and nearby views) standalone garage, one wide horizontal wood-colored gate and peach walls, black-brown hipped roof. Label 3528 on garage relates to its associated residence, but this ancillary legal object has no number and is distinct from SO27125335 (house 3528 behind it). Registry and orthophoto geometry confirmed. No side/rear evidence beyond roof, left and right neutral. Samostatná vedlejší garáž bez čísla v RÚIAN. Číslo 3528 na fasádě je spojeno s odlišným obytným objektem za garáží, nezaměňovat. Jedny široké hnědé vrata, oranžová fasáda, valbová střecha, nedoložené stěny neutrální. 1 kontrol otvorů, 154 DMP paprsků, P90 0.146 m, max 0.229 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-50451588--SO50451588-studie-v1.glb.gz",
+      "compressedSHA256": "290d8cd82576fd94e293eba57cc0c2d5e1212f4211869c8a820bc0ee47bc8531",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730082",
+        "iou": 0.87282
+      }
+    }
+  ]
+}

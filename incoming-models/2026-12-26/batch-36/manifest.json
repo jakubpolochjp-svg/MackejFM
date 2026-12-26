@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 36,
+  "models": [
+    {
+      "modelId": "BP-26489716",
+      "file": "modely/BP-26489716-jabloňova-3477-studie-v1.glb",
+      "version": 1,
+      "address": "Jabloňová 3477, Frýdek-Místek (Frýdek)",
+      "so": "26489716",
+      "am": "27004163",
+      "bu": "BU.2291418",
+      "fingerprintSHA256": "e59938ad73706190631be1544c62472e414d5b401dbb3b99b819b9babe436603",
+      "bytes": 1122140,
+      "pivotWGS84": [
+        18.36334500926226,
+        49.689964657004936
+      ],
+      "kotvaBpv": 334.4990234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363305773937498,
+            49.69003858728385
+          ],
+          [
+            18.36324399831392,
+            49.68993331998206
+          ],
+          [
+            18.363386707272262,
+            49.689898123659546
+          ],
+          [
+            18.363413219271848,
+            49.68990598737329
+          ],
+          [
+            18.363439067664793,
+            49.68994981708082
+          ],
+          [
+            18.36339781986846,
+            49.689960001849165
+          ],
+          [
+            18.363426121352717,
+            49.69000847798233
+          ],
+          [
+            18.363362418085806,
+            49.690024466538524
+          ],
+          [
+            18.363305773937498,
+            49.69003858728385
+          ]
+        ]
+      ],
+      "areaM2": 136.7610000008229,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3477: SO26489716, AM27004163, právní půdorys 136,761 m². Dva nezávislé pohledy z Google Street View 09/2025: drnLXmDo6ia3LcG1o5q1zw (49.6900914,18.3633769, směr 190°; přímo čitelné číslo 3477) a LOOIjPapBgRh1VcqahqGKA (49.6900221,18.3636382, 253°). Skutečná růžovo-béžová fasáda, hlavní valbová střecha a východní křídlo, široký odsazený vikýř se dvěma okny a tmavými šikmými bočnicemi, dvě otevřené ploché segmentové arkády se zděným cihlovým pilířem, garážová vrata se vzorem kazet, viditelné dvě okna a vstup v zápraží. Druhý pohled doložil dvě okna na východním křídle, jedno malé okno na jeho severní stěně, čtyři střešní světlíky, cihlový komín s tmavou obloukovou stříškou, anténu a svod v koutě. ČÚZK DMP nativní 0,5 m: tři překrývající se střešní objemy a jeden samostatný právní GLB. Nejsou modelovány soukromé vnitřní prostory. Model je pracovní studie: hloubka otevřeného venkovního zápraží, přesný profil segmentových oblouků, umístění malých detailů a rozměry oken jsou odhady z perspektivních fotografií. Spodky oken východního křídla částečně zakrývá vegetace; zadní a nedoložené západní fasády neutrální. Samostatný přístřešek mimo právní půdorys není sloučen. DMP obálka bez střešních detailů P90 0,137 m, max. 0,401 m; po přidání doloženého komína, antény a světlíků max. 1,778 m. 10 kontrol otvorů, 548 DMP paprsků, P90 0.140 m, max 1.778 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26489716-jabloňova-3477-studie-v1.glb.gz",
+      "compressedSHA256": "69cb98f31f31834215f4724b62adb4383601d0483388f8296efdb04170d431d6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91729928",
+        "iou": 0.93094
+      }
+    }
+  ]
+}

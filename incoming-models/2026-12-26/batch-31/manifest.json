@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 31,
+  "models": [
+    {
+      "modelId": "BP-20205791",
+      "file": "modely/BP-20205791-okružni-2696-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2696, Frýdek-Místek (Frýdek)",
+      "so": "20205791",
+      "am": "20441908",
+      "bu": "BU.2440426",
+      "fingerprintSHA256": "6d6b0bc6ff7e6c29be6f4744d9495f96f4330f9daaff64b38644d5dc635730ca",
+      "bytes": 751016,
+      "pivotWGS84": [
+        18.364742209337752,
+        49.688345640128716
+      ],
+      "kotvaBpv": 322.58453369140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36476711508451,
+            49.68829405798937
+          ],
+          [
+            18.364824959490022,
+            49.68835381214462
+          ],
+          [
+            18.364719482273987,
+            49.68839683088331
+          ],
+          [
+            18.364703516805545,
+            49.68838169686979
+          ],
+          [
+            18.364657975130996,
+            49.68833849955023
+          ],
+          [
+            18.364697634112076,
+            49.68832236204793
+          ],
+          [
+            18.36476711508451,
+            49.68829405798937
+          ]
+        ]
+      ],
+      "areaM2": 71.78909999969622,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2696: wfi1sFE2ijwTgN_LSphONA (49.6884409,18.3650575, heading approx 243) and -40cxdRZ8YnnSiBLXsesVQ (49.6883363,18.3649531 heading approx 281) show yellow east façade, recessed upper three-part glazed loggia, mixed decorative metal/brown railing, lower tripartite window, upper and lower narrow left windows, garage and basement opening. Gray horizontal cladding north wall, two upper apertures, one middle and two small basement field glimpses. Closed garage is a conventional representation of the open gate observed; no interior content reproduced.  Jedenáct skutečných otvorů, žluté čelo a šedý vodorovný boční obklad; horní lodžie, výplně a garáž. Přesné zábradlí a otevřená vrata aproximovaná, neobsahuje skutečný interiér. Odlehlý DMP vzorek přiznán. 11 kontrol otvorů, 289 DMP paprsků, P90 0.160 m, max 7.569 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205791-okružni-2696-studie-v1.glb.gz",
+      "compressedSHA256": "84bd6662ddd6c783cd84b63b2c6ffaf977d788967c7fcbd1cf522d8cb9f9c689",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730609",
+        "iou": 0.91164
+      }
+    },
+    {
+      "modelId": "BP-20206011",
+      "file": "modely/BP-20206011-okružni-2718-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2718, Frýdek-Místek (Frýdek)",
+      "so": "20206011",
+      "am": "20442122",
+      "bu": "BU.2440423",
+      "fingerprintSHA256": "2cbca65c5ceb7e143ec500005419d560d20485bd90b43dc1f4e2781d97904313",
+      "bytes": 1031108,
+      "pivotWGS84": [
+        18.364618783078708,
+        49.68822284698511
+      ],
+      "kotvaBpv": 321.97467041015625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36467619969327,
+            49.6882372685996
+          ],
+          [
+            18.364639442946082,
+            49.6882524828101
+          ],
+          [
+            18.364652454533722,
+            49.68826574009751
+          ],
+          [
+            18.364611573885533,
+            49.68828271276046
+          ],
+          [
+            18.364539143077074,
+            49.68820898300671
+          ],
+          [
+            18.36463780229622,
+            49.688168116229754
+          ],
+          [
+            18.364697221594678,
+            49.68822858864239
+          ],
+          [
+            18.36467619969327,
+            49.6882372685996
+          ]
+        ]
+      ],
+      "areaM2": 73.47759999948708,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2718: -40cxdRZ8YnnSiBLXsesVQ (49.6883363,18.3649531 heading 230–281), Y13A9uW33D6cWyNqVWjQxQ (49.6881842,18.3648075 heading approx 284). Peach and orange two-tone east facade, upper left recessed glazed loggia with solid orange parapet, three other double windows, brown garage and basement glass block, north circular opening and sloped entrance canopy. Lower right colored inset approximate. Sedm kontrol, lososově oranžový objekt s hlubokou horní lodžií a plným parapetem, boční kruhový otvor a doložená šikmá stříška. Dolní barevné ustoupení a tvar stříšky přibližné, zadní fasáda neutrální. 7 kontrol otvorů, 296 DMP paprsků, P90 0.100 m, max 2.896 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206011-okružni-2718-studie-v1.glb.gz",
+      "compressedSHA256": "72123b9712510d0091f71bdc33a067b5cec7c6da710475f82210bb4317a24590",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730772",
+        "iou": 0.91552
+      }
+    },
+    {
+      "modelId": "BP-20205783",
+      "file": "modely/BP-20205783-okružni-2695-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2695, Frýdek-Místek (Frýdek)",
+      "so": "20205783",
+      "am": "20441894",
+      "bu": "BU.2452273",
+      "fingerprintSHA256": "4753f6c5557bc5a03375522b7eb4deb13ea60509f124024d93ca38adc8494733",
+      "bytes": 525276,
+      "pivotWGS84": [
+        18.36447577921303,
+        49.68810556182578
+      ],
+      "kotvaBpv": 321.4117126464844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36444543175946,
+            49.68816295779188
+          ],
+          [
+            18.364372226754835,
+            49.68809089976087
+          ],
+          [
+            18.36440640426912,
+            49.688076265736
+          ],
+          [
+            18.364409849649945,
+            49.688079703434795
+          ],
+          [
+            18.364421311622195,
+            49.688090980722606
+          ],
+          [
+            18.364451365260752,
+            49.68807810513793
+          ],
+          [
+            18.364516771250102,
+            49.68805011866935
+          ],
+          [
+            18.36457505729414,
+            49.688107551234864
+          ],
+          [
+            18.36444543175946,
+            49.68816295779188
+          ]
+        ]
+      ],
+      "areaM2": 91.42514999956634,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2695: Y13A9uW33D6cWyNqVWjQxQ (49.6881842,18.3648075 heading 230–284) shows four east white-frame openings, gray pebble dash and narrow ochre eave stripe, ladder on north side and a small basement window. OOpqWInH-8IkkF9CwM0XGw (49.6880313,18.364648 heading approx 300) confirms left basement double, right dark entrance under a low canopy, green tiled base. Low western wing approximate from DMP, no invented openings on hidden side. Sedm kontrol, hrubá šedobéžová omítka, zelený obklad soklu, severní střešní žebřík, čtyři uliční okna a nízký vstup. Nižší západní křídlo členěno podle nativních DMP výšek; skryté stěny a rozměry aproximovány. 7 kontrol otvorů, 365 DMP paprsků, P90 0.320 m, max 5.899 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205783-okružni-2695-studie-v1.glb.gz",
+      "compressedSHA256": "7051fb4e9a93ba71743655bdb47b8b64fae23e3c217d636e57b61a3a148af3c7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730286",
+        "iou": 0.90147
+      }
+    },
+    {
+      "modelId": "BP-20206691",
+      "file": "modely/BP-20206691-okružni-2787-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 2787, Frýdek-Místek (Frýdek)",
+      "so": "20206691",
+      "am": "20442807",
+      "bu": "BU.2430528",
+      "fingerprintSHA256": "56d5b34599edb1583f4c64237d6d66d1f58961626f955819c8d1c1195fab4bcb",
+      "bytes": 529396,
+      "pivotWGS84": [
+        18.365060729555232,
+        49.688208357300496
+      ],
+      "kotvaBpv": 320.9678649902344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365042099825608,
+            49.688275784042
+          ],
+          [
+            18.36500972396434,
+            49.688243596789896
+          ],
+          [
+            18.365024744906286,
+            49.688237203717925
+          ],
+          [
+            18.36496699884832,
+            49.68817989132434
+          ],
+          [
+            18.365057882716957,
+            49.68814211596043
+          ],
+          [
+            18.365101708995464,
+            49.688185670009936
+          ],
+          [
+            18.36511450650149,
+            49.68818032775424
+          ],
+          [
+            18.36516017028254,
+            49.68822578738603
+          ],
+          [
+            18.365042099825608,
+            49.688275784042
+          ]
+        ]
+      ],
+      "areaM2": 104.4943000006937,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2787: Y13A9uW33D6cWyNqVWjQxQ (49.6881842,18.3648075 heading 100) and wfi1sFE2ijwTgN_LSphONA (49.6884409,18.3650575 heading 170): cream stepped west façade, garage below upper double in left projection, entry canopy and steps, upper narrow opening, two small stacked and two stacked horizontal double recesses, four south-side visible windows and two basement apertures. Actual porch cover and supports approximate; unseen sides neutral. Čtrnáct průkazných otvorů na západní a jižní straně, krémová fasáda, stupňovité hlavní čelo a stříška vstupu. Schody a podpěry přibližné, zadní plochy bez domýšlených otvorů. 14 kontrol otvorů, 418 DMP paprsků, P90 0.085 m, max 0.298 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206691-okružni-2787-studie-v1.glb.gz",
+      "compressedSHA256": "1e9b0fc3b41bdad465c4555118d7261075dfb0902d06b1d20513c085b4b2bc6d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730418",
+        "iou": 0.92303
+      }
+    }
+  ]
+}

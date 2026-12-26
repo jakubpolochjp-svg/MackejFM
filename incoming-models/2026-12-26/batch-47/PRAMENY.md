@@ -1,0 +1,6 @@
+# Okružní 2742 – doložený detail
+- 2742: SO20206241 AM20442351 BU.2437801. 09/2025 veřejné panorama _q-bGv1up2yf-iHCma2eyw (49.6869798,18.3652235; 230°), YVP68Ck66ugXvetcui9hYg (49.6869205,18.3653336; 260°) a qT5tfF3RrqDQt_eHWUq0vQ (245°). Krémová fasáda, dvě skutečné rozdílné červené sedlové střešní hmoty, levá zelená dvojitá garáž s reliéfem šesti kovových kosočtverců, nad ní asymetrické šikmé trojdílné okno; pravý vystupující štít s pětiúhelníkovým prosklením. Dvě viditelná střední bílá okna, vyšší malé boční okno a vysoký prosklený vstup, schody a kovové zábradlí, krátká pravá stříška, tmavý svod a dvě skutečná boční sklepní větrání. Nativní DMP potvrzuje dvě střešní hmoty s posunutými hřebeny. Zadní a zakryté části neutrální, nejde o zaměřený interiér.
+
+## Omezení exportu
+- 2742: Doložen čelní uliční vzhled a část jihovýchodního boku. Dvě střešní hmoty odvozeny z native DMP; přechod a detaily aproximované z viditelných snímků. Zadní a zakrytá část bez odhadu dalších otvorů. Maximální edge residual zahrnuje nízké smíšené terénní body. Skutečné tvarové šikmé okenní otvory a původní 3D reliéf garáže.
+Všechny exportované GLB evidovány jako pracovní studie. Žádné tvrzení o přesné shodě neověřených částí.

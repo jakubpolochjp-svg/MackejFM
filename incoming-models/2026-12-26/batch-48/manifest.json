@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 48,
+  "models": [
+    {
+      "modelId": "BP-20197985",
+      "file": "modely/BP-20197985-okružni-1873-studie-v1.glb",
+      "version": 1,
+      "address": "Okružní 1873, Frýdek-Místek (Frýdek)",
+      "so": "20197985",
+      "am": "20434006",
+      "bu": "BU.1819149",
+      "fingerprintSHA256": "4a84feaa8a317b814eebfbad9faa610858515e6cf4439e482247bfbb6390dcfd",
+      "bytes": 730612,
+      "pivotWGS84": [
+        18.36581139580892,
+        49.68684454260668
+      ],
+      "kotvaBpv": 312.0250549316406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365844770291037,
+            49.6869118268647
+          ],
+          [
+            18.36580081359403,
+            49.68687034120424
+          ],
+          [
+            18.365783534749657,
+            49.68687805398622
+          ],
+          [
+            18.365768341147604,
+            49.68688470833701
+          ],
+          [
+            18.365773406234716,
+            49.68688958847283
+          ],
+          [
+            18.36578096406207,
+            49.68689668090974
+          ],
+          [
+            18.36576288007704,
+            49.686904168984306
+          ],
+          [
+            18.365749599561966,
+            49.68689297235954
+          ],
+          [
+            18.365730996056485,
+            49.686901243966894
+          ],
+          [
+            18.36567145337283,
+            49.686844915902164
+          ],
+          [
+            18.36573966061484,
+            49.68681356376527
+          ],
+          [
+            18.3657367770136,
+            49.68681114952158
+          ],
+          [
+            18.36583761801028,
+            49.68676525861272
+          ],
+          [
+            18.36587827903146,
+            49.68680322460264
+          ],
+          [
+            18.36588745655661,
+            49.686811759506945
+          ],
+          [
+            18.365941637034,
+            49.68686228868107
+          ],
+          [
+            18.36594559969715,
+            49.686866025453526
+          ],
+          [
+            18.365844770291037,
+            49.6869118268647
+          ]
+        ]
+      ],
+      "areaM2": 169.8987999998886,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1873: SO20197985 AM20434006 BU.1819149. Veřejné současné snímky 09/2025 Gp7mChBTNmzOytmg33N6ng (49.6868051,18.3655595; 65°), mrrFTwwlt8D7SIV6xQ5B4g (49.6866865,18.3657954; 6°), NsCV_uWgLGyU7oswD-qgbA (49.6866447,18.3659519; 335°). Ze západního šikmého záběru doložený bílý L-dům, dvě na sebe kolmé červenohnědé sedlové střešní hmoty, dvě nižší hnědá okna na levé uliční fasádě, vyšší hnědé štítové okno a vysoké prosklení pod ním, na západním štítu jedno horní a dvě menší spodní okna. Cihlový sokl, dva skutečné komíny, anténa. Roh Třešňové a východní část téměř celé kryje vegetace, ponecháno bez dalších oken. DMP spolehlivě dokládá oba hřebeny a velmi nízký právní výstupek na severní straně (zpracován neutrálně, bez domýšleného vstupu). Průkazný jihozápadní uliční vzhled a část západního boku. Východní nárožní i zadní fasáda zakrytá stromy, neobsahuje odhad oken. Dvě kolmé sedlové hmoty, nízký severní právní výstupek z DMP, přesná výška detailů přibližná. Bez interiéru. DMP výškové okrajové odchylky jsou skutečně vykázané. 7 kontrol otvorů, 682 DMP paprsků, P90 0.143 m, max 6.435 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197985-okružni-1873-studie-v1.glb.gz",
+      "compressedSHA256": "23c02a785dbc856e26062cb58a6bdeb0de60ddba303f7ce5bae958e47b773ebb",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730629",
+        "iou": 0.92602
+      }
+    }
+  ]
+}

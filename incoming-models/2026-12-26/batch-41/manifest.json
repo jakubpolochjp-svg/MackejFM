@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 41,
+  "models": [
+    {
+      "modelId": "BP-27125335",
+      "file": "modely/BP-27125335-na-vyhlidce-3528-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 3528, Frýdek-Místek (Frýdek)",
+      "so": "27125335",
+      "am": "27649636",
+      "bu": "BU.2230221",
+      "fingerprintSHA256": "eb4d27c46ba02c8345fe34f9775dd4bdf654526e1558bac98b1f9cc591215396",
+      "bytes": 694156,
+      "pivotWGS84": [
+        18.362938043401282,
+        49.6889369306701
+      ],
+      "kotvaBpv": 326.15191650390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36299529601617,
+            49.68890580432919
+          ],
+          [
+            18.363014839580273,
+            49.68891057815548
+          ],
+          [
+            18.363023247077255,
+            49.688923943473704
+          ],
+          [
+            18.363013150283177,
+            49.68893629160349
+          ],
+          [
+            18.363026608915554,
+            49.688961033101485
+          ],
+          [
+            18.362890732052765,
+            49.68899398770451
+          ],
+          [
+            18.36284471791676,
+            49.6889139490582
+          ],
+          [
+            18.362980594590343,
+            49.68888099450793
+          ],
+          [
+            18.36299529601617,
+            49.68890580432919
+          ]
+        ]
+      ],
+      "areaM2": 102.7240500006484,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3528: SO27125335 AM27649636, 09/2025 veřejné panoramatické pohledy dxYzgrXuo40oG0VtihdlHQ (49.6891173,18.3630788, 206°) a nVo22EPxha8IDJDNQ7YQpA (49.689082,18.3632103, 230°). Skutečná zadní samostatná rodinná stavba, nikoli zvlášť evidovaná garáž SO50451588 s číslem 3528 na uliční fasádě. Ortofoto a RÚIAN/WFS přiřazení jednoznačné. První průhled doložil světle okrovou severní fasádu, jedno užší hnědé dvojokno a jedno malé vodorovné okno, tmavou taškovou střechu s částečným zkrácením štítů a jedno střešní okno. Druhý potvrzuje masivní střešní tvar a komín. Právní půdorys s vysunutým východním výstupkem z WFS a DMP; garáž není součástí tohoto GLB. Většina objektu za vegetací; zřetelně doloženy pouze dvě severní apertury, komín a střešní okno, spodní část, ostatní strany a detail východního výstupku nejsou ověřeny a zůstávají neutrální. DMP P90 .116 m; max 7.257 m souvisí s hraničními nízkými body na východním výstupku. Přesná profilace výstupku neověřena. Samostatná dříve modelovaná garáž není duplikována. 2 kontrol otvorů, 411 DMP paprsků, P90 0.116 m, max 7.257 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27125335-na-vyhlidce-3528-studie-v1.glb.gz",
+      "compressedSHA256": "8b9f843a263b24d28b2a5bf80ed028841ef9c866cc6d5edf9ea0cfa72e4dd3fe",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91729988",
+        "iou": 0.91925
+      }
+    }
+  ]
+}

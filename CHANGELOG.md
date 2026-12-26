@@ -1,5 +1,9 @@
 # Changelog
 
+## 26. 12. 2026 – CITY684, souhrnná dávka 51 objektů
+- 50 právních pracovních GLB plus samostatná garáž na vlastním mapovém polygonu. 684 herních ID (152 eager + 532 lazy ve 164 buňkách), původní 633 ID/registry/payloady beze změny. Doložené zdroje, limity a kontroly v batch-27–49.
+- Node 24/24 a úplná SHA/LOD/PNG, běžná q1 8/8 shodných před/po, dalších 8/8 skutečných izolovaných fallback/detail pohledů, skutečné izolované q2 51/51 s fallback/LOD a 269 texturami, package+launcher prošly. Samostatná jízda 35.95 m se zastavením. Běžné q1 v jižním bloku B a FPS na cílovém zařízení neověřeny; produkční nastavení beze změny.
+
 ## 26. 12. 2026 – CITY633, větší dávka K Lesu / Borová / Zátiší / Vřesová / Rybnická / Na Vyhlídce
 - 49 nových samostatných pracovních GLB (46 domů a 3 samostatné garáže), 633 herních ID (152 eager + 481 lazy ve 151 buňkách), původní 584 ID/registry/payloady zachovány. Doložené zdroje, jednotlivá omezení a kontroly jsou v osmi manifestech batch-19–26.
 - 24/24 Node a plná SHA/LOD/PNG, matched reference 13/13, běžná q1 16/16, skutečné izolované q2 49/49 s fallback/LOD a 258 texturami, package+launcher prošly. Jízda 36.31 m se zastavením. Produkční nastavení beze změny, FPS na cílovém zařízení neověřeny.

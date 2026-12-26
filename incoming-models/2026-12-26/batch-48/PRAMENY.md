@@ -1,0 +1,6 @@
+# Okružní 1873 – nároží Třešňové
+- 1873: SO20197985 AM20434006 BU.1819149. Veřejné současné snímky 09/2025 Gp7mChBTNmzOytmg33N6ng (49.6868051,18.3655595; 65°), mrrFTwwlt8D7SIV6xQ5B4g (49.6866865,18.3657954; 6°), NsCV_uWgLGyU7oswD-qgbA (49.6866447,18.3659519; 335°). Ze západního šikmého záběru doložený bílý L-dům, dvě na sebe kolmé červenohnědé sedlové střešní hmoty, dvě nižší hnědá okna na levé uliční fasádě, vyšší hnědé štítové okno a vysoké prosklení pod ním, na západním štítu jedno horní a dvě menší spodní okna. Cihlový sokl, dva skutečné komíny, anténa. Roh Třešňové a východní část téměř celé kryje vegetace, ponecháno bez dalších oken. DMP spolehlivě dokládá oba hřebeny a velmi nízký právní výstupek na severní straně (zpracován neutrálně, bez domýšleného vstupu).
+
+## Omezení exportu
+- 1873: Průkazný jihozápadní uliční vzhled a část západního boku. Východní nárožní i zadní fasáda zakrytá stromy, neobsahuje odhad oken. Dvě kolmé sedlové hmoty, nízký severní právní výstupek z DMP, přesná výška detailů přibližná. Bez interiéru. DMP výškové okrajové odchylky jsou skutečně vykázané.
+Všechny exportované GLB evidovány jako pracovní studie. Žádné tvrzení o přesné shodě neověřených částí.

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": "Native WFS/DMP/DMR .5 m + ČÚZK orthophoto + official clinic exterior gallery 2023",
+  "batch": 33,
+  "models": [
+    {
+      "modelId": "BP-117584371",
+      "file": "modely/BP-117584371-na-vyhlidce-3902-studie-v1.glb",
+      "version": 1,
+      "address": "Niké Clinic, Na Vyhlídce 3902, Frýdek-Místek (Frýdek)",
+      "so": "117584371",
+      "am": "84248670",
+      "bu": "BU.206665",
+      "fingerprintSHA256": "6e05d9a421c6fe22e03a08dfe0f01474c8ad30523f1c980cbd09b5a68a5f1fd0",
+      "bytes": 850824,
+      "pivotWGS84": [
+        18.36523795757141,
+        49.68916832381045
+      ],
+      "kotvaBpv": 322.8363342285156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365162607826317,
+            49.6892755859131
+          ],
+          [
+            18.36505943285966,
+            49.689147562156975
+          ],
+          [
+            18.365306466932886,
+            49.68906323576664
+          ],
+          [
+            18.365343752585897,
+            49.68910895672335
+          ],
+          [
+            18.365365001874235,
+            49.689101732835425
+          ],
+          [
+            18.365394469530507,
+            49.68913809124382
+          ],
+          [
+            18.365372770863445,
+            49.68914556113912
+          ],
+          [
+            18.365410332826144,
+            49.68919129724918
+          ],
+          [
+            18.365162607826317,
+            49.6892755859131
+          ]
+        ]
+      ],
+      "areaM2": 332.17464999905405,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3902: official operator address https://www.nikeclinic.cz/kontakt/ and https://www.mojeoko.cz/galerie. Public exterior photograph in the operator gallery (path gallery-2023): https://www.mojeoko.cz/assets/images/gallery-2023/BA6C8913-1547-480B-BA41-4BC7CE2DDD88_th.jpg — dated context 2023 gallery, exact capture day not documented. Entrance facade matches east driveway/parking orientation in orthophoto and WFS. Photo shows two wide dark horizontal-louver glazing rows, golden horizontal wood bands, projecting low gray-white glazed lobby with number 3902, rooftop gray elevated mass and small window, public name sign. Native DMP distinguishes three heights: main roof, rooftop raised volume and lower projecting entrance. RÚIAN classifies civic building as 1 registered floor despite two exterior glazing rows; exterior only, no interior layout or details. The other three facades are not established by this source and remain neutral. Source photo not included, procedural materials and simplified lettering created independently. Niké Clinic. Sedm průkazných skupin otvorů (dvě dolní a tři horní široké prosklené plochy se žaluziemi, nízký prosklený vstup, drobné okno střešního nástavku). Dřevěné pásy, veřejný název a č.p. 3902, nízký vstup. Tři výškové roviny doložené DMP, lokální odlehlé vzorky výslovně přiznány. Věrnost uliční fasády podle veřejné vlastní fotografie z galerie 2023, aktuální vzhled ostatních stran nepotvrzen. Zadní a boční fasády záměrně neutrální, pouze vnější model bez interiéru. 7 kontrol otvorů, 1328 DMP paprsků, P90 0.218 m, max 7.662 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-117584371-na-vyhlidce-3902-studie-v1.glb.gz",
+      "compressedSHA256": "1155acd337a48212f604875dfc5b0aca731d6fadbc0325c9bc7810f9ddfa6429",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1137051327",
+        "iou": 0.95336
+      }
+    }
+  ]
+}

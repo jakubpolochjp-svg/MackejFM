@@ -1,0 +1,6 @@
+{
+  "message": "This archive is a replacement of batch 37, not an added batch. If prior batch 37 is already restored remove only the old BP-20209088 *v1.glb.gz and *v1.glb, use v2 manifest and preserve unchanged BP-20208821. Count 2 unique model IDs in batch, not 3.",
+  "replacesArchiveSHA256": "04bac2a796f44e8b2f4f230aad95e4b112c9b9fa46f742333a0375b8b55498bb",
+  "oldModelSHA256": "7ebbca983c555beafcd81bfcb0f11fcba2d46b7b8fd85c2b2818aafa24adac15",
+  "newModelSHA256": "9cf4c6340432ce45026f9ec9c390953f47d374164edee57a130b65434da470c2"
+}

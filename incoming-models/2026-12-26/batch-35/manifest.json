@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 35,
+  "models": [
+    {
+      "modelId": "BP-26489732",
+      "file": "modely/BP-26489732-jabloňova-3488-studie-v1.glb",
+      "version": 1,
+      "address": "Jabloňová 3488, Frýdek-Místek (Frýdek)",
+      "so": "26489732",
+      "am": "27004180",
+      "bu": "BU.2273627",
+      "fingerprintSHA256": "40ba53703f17a36dc83f47c346a0c442cc819f133a7327e9ffcc6b415155a464",
+      "bytes": 706392,
+      "pivotWGS84": [
+        18.36389498376808,
+        49.68983057572242
+      ],
+      "kotvaBpv": 331.0571594238281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363846869945114,
+            49.68989228613871
+          ],
+          [
+            18.36379512344502,
+            49.68980606790583
+          ],
+          [
+            18.363943245303926,
+            49.68976882243019
+          ],
+          [
+            18.363994692436016,
+            49.689855204596284
+          ],
+          [
+            18.363846869945114,
+            49.68989228613871
+          ]
+        ]
+      ],
+      "areaM2": 117.87290000010698,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3488: SO26489732, AM27004180; panoramata 09/2025 LOOIjPapBgRh1VcqahqGKA (49.6900221,18.3636382, 138.6°) a 07/2023 QW9w1Sd5225YOp5ZaIY34A (49.689926,18.3640282, 220°). Bílá uliční fasáda, šedý lem kolem hlavního proskleného pole, dvě úzká a jedno vodorovné okno, tři střešní okna, úzké okno západního štítu a balkon se zábradlím na východě. Asymetrická sedlová střecha z DMP. Samostatná konstrukce PV mimo právní půdorys není ve vlastním GLB domu. Otevření za balkonem není doloženo, nevytvořeno. Spodní část hlavního proskleného pole zakrývá oplocení; neověřené fasády neutrální. Kombinace obrazového zdroje 2023 a 2025 není dokladem aktuálnosti všech detailů. 5 kontrol otvorů, 470 DMP paprsků, P90 0.190 m, max 1.698 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26489732-jabloňova-3488-studie-v1.glb.gz",
+      "compressedSHA256": "7d9968e89eb387cc949464bba8ba209174c8dfe7483ef8e4314d56726fb159b0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730607",
+        "iou": 0.92315
+      }
+    },
+    {
+      "modelId": "BP-51202221",
+      "file": "modely/BP-51202221-jabloňova-3665-studie-v1.glb",
+      "version": 1,
+      "address": "Jabloňová 3665, Frýdek-Místek (Frýdek)",
+      "so": "51202221",
+      "am": "40888011",
+      "bu": "BU.859143",
+      "fingerprintSHA256": "9ca8d4fe9deb67ab3189e0a3fd6878fbe3f2c37624d28a6ea302b16d9e7e811c",
+      "bytes": 713860,
+      "pivotWGS84": [
+        18.36443325588659,
+        49.689653357330144
+      ],
+      "kotvaBpv": 328.0409240722656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364556730176567,
+            49.689665657395615
+          ],
+          [
+            18.36442754425754,
+            49.68970168848312
+          ],
+          [
+            18.364422277585685,
+            49.6896940902749
+          ],
+          [
+            18.364342310726805,
+            49.689716404052476
+          ],
+          [
+            18.364299561787696,
+            49.689652877560135
+          ],
+          [
+            18.36437979305263,
+            49.689630668578786
+          ],
+          [
+            18.364374664489652,
+            49.68962307795753
+          ],
+          [
+            18.36446057378687,
+            49.68959892518636
+          ],
+          [
+            18.36450373554449,
+            49.6895868601609
+          ],
+          [
+            18.364515472074913,
+            49.689604558948446
+          ],
+          [
+            18.364517686424108,
+            49.68960783875018
+          ],
+          [
+            18.36453599926605,
+            49.689612454428925
+          ],
+          [
+            18.364549870563046,
+            49.68963297748106
+          ],
+          [
+            18.364542767565773,
+            49.68964476840034
+          ],
+          [
+            18.364556730176567,
+            49.689665657395615
+          ]
+        ]
+      ],
+      "areaM2": 148.85790000114133,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3665: SO51202221, AM40888011; panorama 07/2023 Hxvo2yKw5PKqFQOCsalVEQ (49.689816,18.3644217, 202°), označení 3665 přímo na bráně. Krémová fasáda, hnědočervená krytina, tři střešní okna; tři uliční okna a vstup, samostatná nižší garážová část v jednom právním objektu. Dva samostatně fitované sedlové objemy z DMP. Podklad uličního vzhledu 07/2023, novější snímek v tomto místě nebyl doložen. Neověřené zadní a boční fasády neutrální; vyšší odchylky DMP u složené střechy/okrajů, přesná profilace není ověřena. 5 kontrol otvorů, 592 DMP paprsků, P90 0.603 m, max 2.967 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-51202221-jabloňova-3665-studie-v1.glb.gz",
+      "compressedSHA256": "7201ff874148cc86d6cdefcad75d390cf1de733338076e6ee06bcbb9d3acc906",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.209252724",
+        "iou": 0.91601
+      }
+    }
+  ]
+}

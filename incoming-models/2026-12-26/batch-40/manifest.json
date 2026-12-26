@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 40,
+  "models": [
+    {
+      "modelId": "BP-20200072",
+      "file": "modely/BP-20200072-na-vyhlidce-2114-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2114, Frýdek-Místek (Frýdek)",
+      "so": "20200072",
+      "am": "20436114",
+      "bu": "BU.2424217",
+      "fingerprintSHA256": "aa4854b0079657cef0d18a9c3e735e74c8a49bff2d51ad56b0eaffab40330e9d",
+      "bytes": 1047704,
+      "pivotWGS84": [
+        18.363102241770385,
+        49.689224032463656
+      ],
+      "kotvaBpv": 330.2467956542969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36302258851501,
+            49.6891994753275
+          ],
+          [
+            18.363138463672172,
+            49.689171647069344
+          ],
+          [
+            18.36318237897444,
+            49.689248592530596
+          ],
+          [
+            18.363064179486905,
+            49.68927611260909
+          ],
+          [
+            18.363049594922025,
+            49.68925040691406
+          ],
+          [
+            18.363051460330542,
+            49.689249968064075
+          ],
+          [
+            18.36302258851501,
+            49.6891994753275
+          ]
+        ]
+      ],
+      "areaM2": 81.39004999965782,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2114: SO20200072 AM20436114 BU.2424217. 09/2025 veřejné panoramatické pohledy BDooc5X5ri5dGQ_R5alFcg (49.6890468,18.3633422, 318°), nVo22EPxha8IDJDNQ7YQpA (49.689082,18.3632103, 318°), dxYzgrXuo40oG0VtihdlHQ (49.6891173,18.3630788, 8°) a v1GSMy4DgaYHvbiG6bLjuA (49.6891811,18.3628104, cca 68°). Aktuální datovaný stav během rekonstrukce: tmavá šikmá nová střešní krytina s diagonálním rastrem, dva světlé komíny, anténa a satelit, čelní krémová podkladní omítka, střední horní trojdílné okno, dva dolní trojdílné a dvě soklová okna, kamenný kvádrový sokl, široká zvýšená východní část střechy se dvěma horními okny a úzkým nižším otvorem a soklovým oknem, západní menší vikýř s dvojoknem a dvěma úzkými otvory níže včetně sklobetonu. 07/2023 UofsKa7t2191wlw-sK_efw (49.6891914,18.3627669, 30.13°) nezávisle potvrdil západní štíhlé otvory a tehdejší původní světlou omítku; stará střecha nenahrazuje novou. WFS umístění a sousední 2337 jsou jednoznačné; dočasné lešení nemodelováno. Stav čelní/východní omítky 09/2025 v rekonstrukci; západní podklad hrubý, dokončenou barvu nelze tvrdit. Dočasné lešení a stavební vybavení nemodelováno. Otevření a povrchy skryté lešením ponechány neutrální, severní strana nedoložena. DMP má hraniční vzorky výšky terénu na jižní hraně (max 6,542 m odchylky), složené střešní objemy odvozené z fotografie i konzistentních bodů; P90 .391 m. 13 kontrol otvorů, 326 DMP paprsků, P90 0.391 m, max 6.542 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200072-na-vyhlidce-2114-studie-v1.glb.gz",
+      "compressedSHA256": "d39513e06dce3fb80c1f41eb5bb107295165baa73aa4e4819a8beb332361d9c9",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730704",
+        "iou": 0.91561
+      }
+    },
+    {
+      "modelId": "BP-147749832",
+      "file": "modely/BP-147749832--SO147749832-studie-v1.glb",
+      "version": 1,
+      "address": "Samostatný objekt SO147749832, Frýdek-Místek (Frýdek)",
+      "so": "147749832",
+      "am": null,
+      "bu": "BU.4351714",
+      "fingerprintSHA256": "a3207694ffd9d8d9356ffcd45dc7129e070e049083e1465510b91557df900581",
+      "bytes": 765092,
+      "pivotWGS84": [
+        18.36309180747488,
+        49.68936994919521
+      ],
+      "kotvaBpv": 331.01953125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363041323121124,
+            49.68934036451309
+          ],
+          [
+            18.36310777576706,
+            49.68932461753465
+          ],
+          [
+            18.3631414039861,
+            49.689384485106316
+          ],
+          [
+            18.363102506496467,
+            49.6893937161611
+          ],
+          [
+            18.363116173596623,
+            49.68941792770279
+          ],
+          [
+            18.363084887529286,
+            49.68942532134954
+          ],
+          [
+            18.363070682086157,
+            49.689399907197405
+          ],
+          [
+            18.363074712501582,
+            49.689398865501246
+          ],
+          [
+            18.363041323121124,
+            49.68934036451309
+          ]
+        ]
+      ],
+      "areaM2": 42.97344999931638,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- SO147749832: samostatná příslušná stavba bez č. p./AM, BU.4351714, právní půdorys 42,973 m². Shodný 09/2025 pohled v1GSMy4DgaYHvbiG6bLjuA (49.6891811,18.3628104, 30.13° a cca 68°) potvrzuje bílý čelní štít, malé temné čtvercové okénko a tmavohnědá garážová vrata, částečně zakrytá dočasně uloženými stavebními balíky. WFS/ortofoto potvrzují správný objekt ve dvoře 2114 východně od 2337, nikoli odlišnou stavbu SO43465421 západně od něj. Tmavá šikmá střecha, úzká právní zadní část má stejnou odhadnutou střešní rovinu podle DMP. Bez duplikace domu či soukromého interiéru. Pouze veřejně viditelný čelní štít, část vrat zakrývá materiál; vrata reprezentována neutrálně zavřená. Zadní a boční fasády neutrální, přesný profil úzké zadní části není ověřen; DMP P90 .541 m, max 2,875 m. Vzhled je pracovní studie. 2 kontrol otvorů, 170 DMP paprsků, P90 0.541 m, max 2.875 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-147749832--SO147749832-studie-v1.glb.gz",
+      "compressedSHA256": "821a1a636457bc5a83f3503f71e7e41bf326b2220fa495fd0e5d8b4229ef58e7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1391023868",
+        "iou": 0.89853
+      }
+    }
+  ]
+}
