@@ -248,6 +248,8 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         shots.update({'east2-3536': [1678.8872100000158, -233.95968399965827, 1665.5790010327596, -220.98691433124597, 4.7, 2.4], 'east2-3804': [1669.4788500000336, -237.94150319956282, 1649.4975135895656, -232.05943286061938, 5.1, 3.8], 'east2-3630': [1697.884305000037, -225.9515559993292, 1680.82932575701, -207.11032111114295, 4.9, 2.8], 'east2-1785': [1678.8872100000158, -233.95968399965827, 1674.2811328419627, -248.50356364120321, 5.4, 4.0], 'east2-3804-zapad': [1631.650604999879, -254.4471447996176, 1649.4975135895656, -232.05943286061938, 5.1, 3.8]})
     if '--zatisi-jv' in sys.argv:
         shots.update({'jv-3259': [1745.40951, -206.3872544, 1734.9357325948718, -193.02559273015908, 4.7, 3.8], 'jv-1784': [1763.367645, -267.7050456, 1750.7913444448825, -255.7399792081048, 5.1, 4.1], 'jv-1784-jih': [1745.40951, -232.45816, 1750.7913444448825, -255.7399792081048, 5.4, 4.1], 'jv-1783': [1782.155505, -260.3642616, 1807.692636750063, -266.5695597833524, 5.7, 4.5]})
+    if '--zatisi-northjv' in sys.argv:
+        shots.update({'northjv-3908': [1655.142645, -384.4902456, 1666.87969675491, -367.60851116602225, 4.0, 2.4], 'northjv-3447': [1668.93051, -308.3574176, 1673.134719360054, -321.6127491253744, 5.1, 3.8], 'northjv-1780': [1750.524945, -399.127324, 1763.5287343050134, -405.7686758759813, 6.0, 4.7], 'northjv-3911': [1889.33433, -266.881988, 1869.8336424299437, -273.5698759970732, 4.6, 3.2], 'northjv-1782': [1899.40647, -285.3340496, 1875.9179942099365, -295.43590266549086, 5.0, 3.9]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
@@ -335,6 +337,13 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         assert '--zatisi-jv' in sys.argv and '--zatisi-east2' in sys.argv
         selection=('jv-3259','jv-1784','jv-1784-jih','jv-1783','east2-3536','east2-1785','vykon')
         shots={k:shots[k] for k in selection}
+    if '--zatisi-northjv-only' in sys.argv:
+        assert '--zatisi-northjv' in sys.argv
+        shots={k:v for k,v in shots.items() if k.startswith('northjv-')}
+    if '--zatisi-northjv-release' in sys.argv:
+        assert '--zatisi-northjv' in sys.argv and '--zatisi-jv' in sys.argv
+        selection=('northjv-3908','northjv-3447','northjv-1780','northjv-3911','northjv-1782','jv-3259','jv-1784','vykon')
+        shots={k:shots[k] for k in selection}
     detailedQA={}; cycled={}
     gcQA={}
     if '--qa-gc-before-shots' in sys.argv:
@@ -398,7 +407,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('jv-'):
             target={'jv-3259': 'OB.157535885', 'jv-1784': 'OB.157535899', 'jv-1784-jih': 'OB.157535899', 'jv-1783': 'OB.157535907'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
-        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-','east2-','jv-')) and not reference:
+        if name.startswith('northjv-'):
+            target={'northjv-3908': 'OB.1180263463', 'northjv-3447': 'OB.157535865', 'northjv-1780': 'OB.157536001', 'northjv-3911': 'OB.157535923', 'northjv-1782': 'OB.157535957'}[name]
+            assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
+        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-','east2-','jv-','northjv-')) and not reference:
             v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]
             assert v['gl'] and not v['glError'] and v['nearOk'] and v['farOk'] and v['activeBefore'] and v['parent'] and v['visible'] and v['groupsValid'] and v['colorFinite'] and v['uvFinite'],v
             assert v['fallbackCount'] and v['fallbackHidden'],v

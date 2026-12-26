@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025, 07/2023, historical 10/2011 where labeled + ČÚZK orthophoto",
+  "batch": 15,
+  "models": [
+    {
+      "modelId": "BP-119065673",
+      "file": "modely/BP-119065673-zatisi-3908-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3908, Frýdek-Místek (Frýdek)",
+      "so": "119065673",
+      "am": "84964774",
+      "bu": "BU.183767",
+      "fingerprintSHA256": "5acdb819d4f7f0d258567100dda47ed22b120ce0e9bf946b025d39c9e1f6c095",
+      "bytes": 659412,
+      "pivotWGS84": [
+        18.355102975708128,
+        49.69860511855777
+      ],
+      "kotvaBpv": 333.55999755859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354962271442357,
+            49.69858740210211
+          ],
+          [
+            18.35515650838348,
+            49.698519046938124
+          ],
+          [
+            18.355243387364965,
+            49.6986227221699
+          ],
+          [
+            18.355050093528092,
+            49.69869130985262
+          ],
+          [
+            18.354962271442357,
+            49.69858740210211
+          ]
+        ]
+      ],
+      "areaM2": 209.36279999958785,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3908 SO119065673: 09/2025 Google panorama Y3AY-H5dsE4L4mxQH-dWKg (49.6987569,18.3549403, h336, heading cca 147°). Titulek 3908 Zátiší plus přesný směr k WFS. Nová jednopodlažní hmota v době dokončování povrchu: surově šedá/šedobéžová omítka, široká nízká černá valba z falcovaného kovu s černým okapem, malý tmavý komín. Uliční stěna: vlevo široká grafitová sekční garáž, uprostřed černý vstup s krátkými vodorovnými proužky a úzkým proskleným bočním polem, vpravo jedno tmavé obdélníkové okno (dvě zasklená pole), vlevo na postranní stěně vidět několik úzkých otvorů, přesné rozložení nutno potvrdit druhým pohledem. Vpravo půlkrytá část pod prodlouženým okapem, WFS/ortho určí zda je v půdorysu. Nezakreslovat auta, volné tvárnice, plot ani rozostřené soukromé části, zadní fasáda zatím nedoložená. 2025 stav bez záruky dokončení 2026, aktuální vzhled může být změněn. Snímek 09/2025 během dokončování stavby, případný novější nátěr neověřen. Tři uliční otvory doložené, boční úzké otvory bez ověřeného počtu nepřidány; skryté části neutrální a rozměry detailů přibližné. 3 kontrol otvorů, 837 DMP paprsků, P90 0.182 m, max 0.524 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-119065673-zatisi-3908-studie-v1.glb.gz",
+      "compressedSHA256": "2e236f090b57fba59663867775be5cb2fcc870575e71825dabf5ebbebd0d9e2b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1180263463",
+        "iou": 0.94163
+      }
+    },
+    {
+      "modelId": "BP-27884881",
+      "file": "modely/BP-27884881-zatisi-3447-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3447, Frýdek-Místek (Frýdek)",
+      "so": "27884881",
+      "am": "28426916",
+      "bu": "BU.2342858",
+      "fingerprintSHA256": "eb9ab1ae38fc5429f8604dfc7ea14325ae1ff9a8497239efb12e4823943cb68f",
+      "bytes": 893352,
+      "pivotWGS84": [
+        18.355189670434672,
+        49.6981915769212
+      ],
+      "kotvaBpv": 335.65936279296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355204583188538,
+            49.698136580778275
+          ],
+          [
+            18.355208282874116,
+            49.69812956577331
+          ],
+          [
+            18.355230710284427,
+            49.69812294966363
+          ],
+          [
+            18.35525416840272,
+            49.698128661861816
+          ],
+          [
+            18.355264080462693,
+            49.69814328352688
+          ],
+          [
+            18.355259011336603,
+            49.69815013294578
+          ],
+          [
+            18.355298776803227,
+            49.6982077237222
+          ],
+          [
+            18.355124243049378,
+            49.69825839493656
+          ],
+          [
+            18.355079590793412,
+            49.69819349706188
+          ],
+          [
+            18.355128465285482,
+            49.698179313054
+          ],
+          [
+            18.355116659758092,
+            49.69816215091022
+          ],
+          [
+            18.355204583188538,
+            49.698136580778275
+          ]
+        ]
+      ],
+      "areaM2": 132.7471000001404,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3447 SO27884881: nejnovější v Google karuselu 07/2023 (druhý 10/2011). 2023 panorama 73gdTI12pSQj8oPDd8BV1Q, 49.6980724,18.3551314, heading 25°, mailbox skutečné č.p. 3447, krémový štít se dvěma horními hnědými dvojokny, společný hnědý dřevěný balkon s vertikálními laťkami, výrazné hnědé obložení podhledu a tmavohnědočervená krytina s poloviční valbičkou, pravoúhlý až mnohoúhelníkový přízemní výstupek vpravo s malou valbou a keramickou krytinou, vlevo oddělený otevřený přístřešek jen pokud ve WFS. Přízemí zakryté zelení. Historické 10/2011 panorama ofPobNl3TOYMDEfRw23e1A (49.6980647,18.3551481 h339 heading25°): stejný štít a balkon, dvě dřevěné podpěry pod balkonem, hnědé středové dveře s 1 oválným/horizontálním horním a svislým podlouhlým zasklením; po stranách dvě úzká vysoká okna, plus jedno hlavní a jedno úzké na čelním/boku pravého zkoseného výstupku, šedý sokl. Tato spodní pole jsou historická, současnost nepotvrzená, označit odděleně a hledat druhý pohled 2023. Nezakreslovat soukromé vybavení. 07/2023 potvrzený štít, balkon a barvy; přízemní otvory, podpěry a tvar výstupku podle historického 10/2011 pohledu, současný stav těchto zakrytých prvků nepotvrzen. Výstupek má samostatnou nízkou valbičku pod hlavní střechou, parametry aproximace. Zadní a levá plně zakryté části neutrální. Studie. 7 kontrol otvorů, 532 DMP paprsků, P90 0.247 m, max 2.186 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27884881-zatisi-3447-studie-v1.glb.gz",
+      "compressedSHA256": "a39b1dc2676189df29d38c7066b2f416fbcc15ee746e380edb73429a4f4112ba",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535865",
+        "iou": 0.91776
+      }
+    },
+    {
+      "modelId": "BP-20197063",
+      "file": "modely/BP-20197063-zatisi-1780-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 1780, Frýdek-Místek (Frýdek)",
+      "so": "20197063",
+      "am": "20433085",
+      "bu": "BU.2450825",
+      "fingerprintSHA256": "dcee86deebc4b19a56a9e6a9ac4cd4b43ddaad31608085985fe0a05b7e7f7382",
+      "bytes": 771376,
+      "pivotWGS84": [
+        18.35644253273468,
+        49.69894821152522
+      ],
+      "kotvaBpv": 337.01611328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356493340069374,
+            49.69889054713798
+          ],
+          [
+            18.35653444828534,
+            49.698976183199804
+          ],
+          [
+            18.35640228345158,
+            49.6990028394745
+          ],
+          [
+            18.35639134173248,
+            49.6989801306299
+          ],
+          [
+            18.356359889498567,
+            49.69898661139478
+          ],
+          [
+            18.356347976642,
+            49.69896069099058
+          ],
+          [
+            18.356361842774533,
+            49.69895784455974
+          ],
+          [
+            18.356378991074358,
+            49.698954366608135
+          ],
+          [
+            18.35637113179519,
+            49.69893787289795
+          ],
+          [
+            18.35636093435014,
+            49.69891691940635
+          ],
+          [
+            18.356493340069374,
+            49.69889054713798
+          ]
+        ]
+      ],
+      "areaM2": 106.90145000005334,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1780: 09/2025 pano 4oCWM4rjMX4VpA8i2jFRgQ (49.6988885,18.3562623, h339, heading 62–93°), location exact to WFS. Orange two-storey plastered building with bold cobalt-blue continuous belt wrapping visible south/west faces across upper/lower transition. Small projecting stair/entrance mass: narrow horizontal upper window in blue band and brown glazed lower door; west side two narrow brown vertical windows on separate levels, lower thin blue accent. On long street facade 2 upper and 2 lower windows (first upper brown with 3 panes, second upper white 2 pane; lower first white 3 pane, second 2 pane), prominent blue belt and small lower blue accent at second window. Gray rough base on west/projection and reddish base on main long wall. Red-brown tile roof and visible brown soffits, brown gutters. Ortho supports roof PV on south-west slope; use approximate segmentation and not assert current module count. Other faces neutral. No private vehicles or yard equipment. 09/2025 uliční a západní viditelné plochy, výrazný modrý horizontální pás; osm otvorů, fotovoltaická plocha z ortofota s aproximovaným počtem modulů. Přesná velikost a současné zakryté detaily nepotvrzeny. 8 kontrol otvorů, 429 DMP paprsků, P90 0.131 m, max 1.345 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197063-zatisi-1780-studie-v1.glb.gz",
+      "compressedSHA256": "42990a1d5d30fa858d9725b3945f4be0ec17d65ad614f4ddf1b928d0aafae0c8",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536001",
+        "iou": 0.90858
+      }
+    },
+    {
+      "modelId": "BP-46613315",
+      "file": "modely/BP-46613315-zatisi-3911-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3911, Frýdek-Místek (Frýdek)",
+      "so": "46613315",
+      "am": "84991445",
+      "bu": "BU.182841",
+      "fingerprintSHA256": "ff4d5cde29be4ba314a475a222d948ba0d9e435facdfd169a7919e74981c7d0d",
+      "bytes": 1030420,
+      "pivotWGS84": [
+        18.357915920191218,
+        49.697759629914856
+      ],
+      "kotvaBpv": 333.25933837890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35791689296313,
+            49.69781568928363
+          ],
+          [
+            18.35784429981605,
+            49.69773039727844
+          ],
+          [
+            18.35791530996328,
+            49.697705428871444
+          ],
+          [
+            18.35791751052837,
+            49.69770455735834
+          ],
+          [
+            18.35794850886529,
+            49.69774091149085
+          ],
+          [
+            18.35797506454003,
+            49.69777187802427
+          ],
+          [
+            18.35797988645985,
+            49.697777557168486
+          ],
+          [
+            18.357968504411055,
+            49.6977816231852
+          ],
+          [
+            18.35797896280886,
+            49.697794199293774
+          ],
+          [
+            18.35791689296313,
+            49.69781568928363
+          ]
+        ]
+      ],
+      "areaM2": 63.84929999968234,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3911: 07/2023 pano kL_IBozx5_5iTCZqw3DuTg (49.6976995,18.3581862, h335, heading292°), actual number 3911 on white facade. White asymmetric end/gable with charcoal roof and natural reddish wood fascia, small square upper window, big horizontal dark opening with horizontal slats and one narrow right window embedded in charcoal textured stone belt; far right end dark cladding strip. Left visible covered open terrace with two white supports/low wall; only model if included in legal polygon and ortho. Ortho shows actual PV on one slope; hidden/opening details not invented. Carousel 2023, 2012, 2011; later appearance unsupported. 1782 nearby legally distinct. 07/2023 nejnovější dostupná fasáda; asymetrický štít/černý obklad, fotovoltaika z ortofota s přibližnou segmentací, část přístřešku naznačena pouze v právním objemu; spodní vstup a skrytá část neuvedeny. Lokální DMP výškové propady (P90 1,145 m, max 5,299 m) nepovažovat za přesnou shodu, profil střechy je fotodokumentovaná pracovní aproximace. 4 kontrol otvorů, 252 DMP paprsků, P90 1.145 m, max 5.299 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-46613315-zatisi-3911-studie-v1.glb.gz",
+      "compressedSHA256": "9dee472b0e4d37aba4e4aca00fda4b9968661f3c8be5a3ed95e68b3bb3295611",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535923",
+        "iou": 0.92952
+      }
+    },
+    {
+      "modelId": "BP-20197080",
+      "file": "modely/BP-20197080-zatisi-1782-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 1782, Frýdek-Místek (Frýdek)",
+      "so": "20197080",
+      "am": "20433107",
+      "bu": "BU.2439924",
+      "fingerprintSHA256": "541cd68ed0ffd912910ab4a6980c52e02b535b10509c5a01bd0ba432d931a9b2",
+      "bytes": 716896,
+      "pivotWGS84": [
+        18.358000249361073,
+        49.69795622443223
+      ],
+      "kotvaBpv": 334.9316711425781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35795418792691,
+            49.69791880053367
+          ],
+          [
+            18.358072184441014,
+            49.69788450578813
+          ],
+          [
+            18.358124714590584,
+            49.69795940021407
+          ],
+          [
+            18.358070047161586,
+            49.69797534212325
+          ],
+          [
+            18.358030711031734,
+            49.697986803579994
+          ],
+          [
+            18.35804919556492,
+            49.69801353640427
+          ],
+          [
+            18.35799232747316,
+            49.69803034979248
+          ],
+          [
+            18.357973601867315,
+            49.69800333300216
+          ],
+          [
+            18.357926018271012,
+            49.69801722821601
+          ],
+          [
+            18.357873500072767,
+            49.697942244114365
+          ],
+          [
+            18.357936691167836,
+            49.69792388370058
+          ],
+          [
+            18.35795418792691,
+            49.69791880053367
+          ]
+        ]
+      ],
+      "areaM2": 158.61345000098254,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1782: 07/2023 pano 18u822MJ8RM0a6-04cM8-Q (49.6978654,18.3583258, heading 295–300°) shows roof/low attached mass, facade mostly obscured by greenery. Alternative kL_IBozx5_5iTCZqw3DuTg (49.6976995,18.3581862), heading 335–340°, shows actual gray weathered long side with two positively visible white windows, dark gray gable with two small dark upper apertures (narrow), satellite and brown-red tile, brick chimney, low light gray attached gable/mass and partial door; footprint/ortho confirms main and extension. Lower/hidden sides neutral; no detailed inside or private equipment. Partial 2023 study; no certainty regarding exact lower detail.  Částečná 07/2023 studie, dvě skutečná boční okna a dvě úzká štítová odvětrání; zadní a spodní zakryté části neutrální, nízká přístavba z právního půdorysu a DMP. DMP okrajové extrémy (max přes 11 m) ve vzorcích pod stromy, příčina vegetace pravděpodobná, neprokázaná. Tvar přístavby a přesné rozměry aproximace. 4 kontrol otvorů, 633 DMP paprsků, P90 0.863 m, max 11.210 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197080-zatisi-1782-studie-v1.glb.gz",
+      "compressedSHA256": "739033062cfbb8fa5f45991bcfeea899f4421f2152eb49414d6c1d9b930c3a69",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535957",
+        "iou": 0.92676
+      }
+    }
+  ]
+}
