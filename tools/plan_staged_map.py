@@ -65,4 +65,10 @@ def plan():
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('--write',action='store_true');args=a.parse_args()
     rows=plan();print(Counter(v['kind'] for v in rows))
-    if args.write:(root/'tools/staged-map-plan.json').write_text(json.dumps({'schema':1,'models':rows},ensure_ascii=False,separators=(',',':'))+'\n')
+    if args.write:
+        path=root/'tools/staged-map-plan.json'
+        if path.exists():
+            existing=json.loads(path.read_text())['models']
+            assert len(existing)<=372,'Legacy migration plan is sealed; use append_city_plan.py for new manifests'
+        path.write_text(json.dumps({'schema':1,'models':rows},ensure_ascii=False,separators=(',',':'))+'\n')
+

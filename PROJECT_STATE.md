@@ -1,5 +1,10 @@
 # MAČKEJ F-M — 20. 12. 2026
 
+## 26. 12. 2026 – CITY506, testovací inkrement Nad Rybníkem
+- Dvě samostatné částečné studie 1441 (SO20195613) a 2298 (SO20201818), podklady ČÚZK a veřejné panoramatické snímky 09/2025. Samostatné mapové ID BU.29275012 a BU.29275582, IoU 0,90794 / 0,91334, 8 ověřených otvorů a 713 paprsků střech. Nedoložené fasády neutrální, nejde o zaměřené kopie.
+- Zdrojové GLB, jejich přesná WGS84 poloha, Bpv a reprodukovatelné textury/QA u incoming-models/2026-12-26/batch-01. Katalog doplněn o dva nové samostatné lazy payloady; všech 504 starších ID, 91 buněk a SHA beze změny. Nové dvě buňky, 1 416 blízkých/vzdálených trojúhelníků a 10 PNG. Celkový kandidát 506 modelů, 354 lazy/93 buněk, 1 504 PNG.
+- Pro nové dávky použít tools/append_city_plan.py MANIFEST --write, potom tools/build_staged_stream.py --append --write. Oba příkazy odmítají duplicitní skutečné zdroje/mapová ID; staré buňky se nepřebalují. V plném ověření všech 354 payloadů prošlo přesné SHA zdroje, packed a LOD i dekódování 978 unikátních PNG. WebGL a jízdní zkouška kandidáta ještě probíhají. Main zůstává CITY504.
+
 ## 26. 12. 2026 – CITY504, ověřený integrační kandidát
 - Z dodané zálohy doplněno všech 372 samostatných modelů; 132 původních registrovaných zůstalo beze změny. Výsledných 504 ID je složeno ze 152 původně/eager načítaných a 352 detailů načítaných po 91 prostorových buňkách. Starý údaj integratedTotal v MAP_PROGRESS je počet eager registru; integratedTotalAll je skutečný součet. Přesná mapa přiřazení: 245 detailních BU, 121 vnějších OB, šest samostatných konstrukcí. Dvě nově indexované pevné stavby, čtyři otevřené přístřešky a PRIM zůstávají průchozí.
 - Všechny 352 lazy modely prošly jednotlivě reálným WebGL2 renderem v herní scéně, dekódováním všech 1 494 textur, kontrolou barev, shodou X/Z, LOD a skrytím/obnovením přesně vyčleněného fallbacku. 319 modelů má rastrové textury, 33 pouze originální materiálové barvy. 969 unikátních PNG plně dekódováno; všechny zdrojové, packed a LOD SHA-256 ověřeny. 91/91 buněk a 352/352 modelů, nula chyb; 352/352 fallbacků. Zdrojové GLB jsou pracovní studie, nikoli potvrzené 1:1 kompletní fasády.

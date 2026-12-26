@@ -6,8 +6,16 @@ const catalogCtx={window:{FM_DATA:{}}};vm.runInNewContext(fs.readFileSync(path.j
 const catalog=catalogCtx.window.FM_DATA.cityStream;
 const reg=JSON.parse(fs.readFileSync(path.join(root,'tools/city-stream-registry.json'),'utf8'));
 const eager=JSON.parse(fs.readFileSync(path.join(root,'tools/square-import-registry.json'),'utf8'));
-assert.equal(catalog.targets.length,352);assert.equal(catalog.cells.length,91);
-assert.equal(Object.keys(reg.models).length,352);assert.equal(new Set([...Object.values(reg.models),...Object.values(eager.models)].map(m=>m.id)).size,504);
+const all=[...Object.values(reg.models),...Object.values(eager.models)];
+assert.equal(catalog.targets.length,Object.keys(reg.models).length);
+assert.equal(catalog.cells.length,reg.totals.cells);
+assert(catalog.targets.length>=352&&catalog.cells.length>=91&&all.length>=504);
+assert.equal(Object.keys(reg.models).length,reg.totals.models);
+assert.equal(new Set(all.map(m=>m.id)).size,all.length);
+assert.equal(new Set(catalog.cells.map(c=>c.name)).size,catalog.cells.length);
+assert.deepEqual(new Set(catalog.targets.map(t=>t.id)),new Set(Object.values(reg.models).map(m=>m.id)));
+assert.deepEqual(new Set(catalog.cells.flatMap(c=>c.ids)),new Set(catalog.targets.map(t=>t.id)));
+assert.equal(catalog.cells.flatMap(c=>c.ids).length,catalog.targets.length);
 const registered=new Map(Object.entries(reg.models).map(([k,v])=>[v.id,[k,v]]));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 let count=0,textures=0;
@@ -29,7 +37,7 @@ for(const cell of catalog.cells){
   count++;textures+=m.images.length;
  }
 }
-assert.equal(count,352);assert.equal(textures,1494);
+assert.equal(count,reg.totals.models);assert.equal(textures,reg.totals.textures);assert(textures>=1494);
 (async()=>{
  const catalog={cells:[{name:'a',ids:['A','B'],x:0,z:0}],targets:[{id:'A'},{id:'B'}]};
  let fail=false;let attached=[],detached=[],disposed=0;
