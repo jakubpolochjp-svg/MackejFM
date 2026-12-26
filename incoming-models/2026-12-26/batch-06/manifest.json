@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR + 09/2025 and 06/2023 street imagery",
+  "batch": 6,
+  "models": [
+    {
+      "modelId": "BP-20197012",
+      "file": "modely/BP-20197012-penzion-hrad-1775-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 1775 – Penzion Hrad, severní část, Frýdek-Místek",
+      "so": "20197012",
+      "am": "20433034",
+      "bu": "BU.2288962",
+      "fingerprintSHA256": "114cd1e3113b80c2e5432cea69a801d6ff3f1e1e94f7bc81ec26b33813922e18",
+      "bytes": 1396524,
+      "pivotWGS84": [
+        18.35014953798181,
+        49.69766683449633
+      ],
+      "kotvaBpv": 333.4171142578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350101200276796,
+            49.69777389492285
+          ],
+          [
+            18.349976968388276,
+            49.69764641190885
+          ],
+          [
+            18.350198543299857,
+            49.697560531174354
+          ],
+          [
+            18.350322216548236,
+            49.697685907817956
+          ],
+          [
+            18.350101200276796,
+            49.69777389492285
+          ]
+        ]
+      ],
+      "areaM2": 310.9664499992505,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: uliční západní hrubé kamenné průčelí, čtyři úzké otvory, klenutý dřevěný vstup a nepravidelný okraj zdiva; severní horní dřevěné obložení, viditelný nízký vstup, nízká červená krytina a dva komíny z pozorování a DMP. 6 kontrol otvorů, 1245 DMP paprsků, P90 0,185 m, max 2,847 m. Skryté plochy neutrální, nejde o zaměřenou kopii. Oddělený právní objekt 310,966 m2.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197012-penzion-hrad-1775-studie-v1.glb.gz",
+      "compressedSHA256": "e07fdfa0d6b49797e523e30b0259b06fcdae2b17e1d3e86a46a9621e3d42b08d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535922",
+        "iou": 0.99383
+      }
+    },
+    {
+      "modelId": "BP-46460004",
+      "file": "modely/BP-46460004-penzion-hrad-46460004-studie-v1.glb",
+      "version": 1,
+      "address": "Horní – Penzion Hrad, věžová část bez č.p., Frýdek-Místek",
+      "so": "46460004",
+      "am": null,
+      "bu": "BU.982915",
+      "fingerprintSHA256": "ad5768a06f3517350e2add319711bffa77b24878af434e19cf9e0be6303d1ffd",
+      "bytes": 1852560,
+      "pivotWGS84": [
+        18.350018664851724,
+        49.697521341043185
+      ],
+      "kotvaBpv": 333.1224365234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350052960777603,
+            49.697566409664276
+          ],
+          [
+            18.34999251773475,
+            49.697585007546365
+          ],
+          [
+            18.34999779216061,
+            49.69759359944643
+          ],
+          [
+            18.34999929188414,
+            49.69759702065642
+          ],
+          [
+            18.34999914336308,
+            49.697601343656025
+          ],
+          [
+            18.349997072970517,
+            49.69760547058134
+          ],
+          [
+            18.34999315106397,
+            49.69760886390968
+          ],
+          [
+            18.34998752748375,
+            49.697611441659944
+          ],
+          [
+            18.349981389227533,
+            49.69761263757227
+          ],
+          [
+            18.349974724569428,
+            49.69761254123347
+          ],
+          [
+            18.349968362194808,
+            49.69761119828128
+          ],
+          [
+            18.34996313078894,
+            49.697608654353196
+          ],
+          [
+            18.349959283127465,
+            49.69760510383616
+          ],
+          [
+            18.34995634623602,
+            49.69760097184696
+          ],
+          [
+            18.349955164443738,
+            49.69759937280352
+          ],
+          [
+            18.349938642888468,
+            49.69760550108665
+          ],
+          [
+            18.349928021141004,
+            49.697609066832925
+          ],
+          [
+            18.349840658699634,
+            49.69752512125492
+          ],
+          [
+            18.349848209347925,
+            49.697511009596056
+          ],
+          [
+            18.350051016215254,
+            49.69745585751304
+          ],
+          [
+            18.350048584875122,
+            49.69745211429899
+          ],
+          [
+            18.35012900857991,
+            49.69742965394787
+          ],
+          [
+            18.3501942576069,
+            49.69752844295408
+          ],
+          [
+            18.35011405396789,
+            49.697550283845715
+          ],
+          [
+            18.350052960777603,
+            49.697566409664276
+          ]
+        ]
+      ],
+      "areaM2": 268.2934500006377,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: věžový bílý dřík, dva západní obdélníkové a dva severní úzké otvory, horní dřevěná galerie s obloukovým výstupkem, doložené dřevěné podpěry, tmavá střecha a vrchol 359,19 m Bpv odvozený z DMP. Bílé křídlo a kamenný sokl se západními otvory. 06/2023: jižní křídlo z Rybnické, tři horní otvory, menší spodní a širší klenuté prosklení. 16 kontrol otvorů, 1075 DMP paprsků, P90 .945 m, max 11,166 m poblíž prudkých výškových skoků; 5 zón, DMP hranice věže aproximována. Koplanární překryvy svislých ploch odstraněny, přímá kontrola 0. Neznámé detaily a skryté části neutrální. Oddělený právní objekt 268,293 m2, právní půdorysy nejsou ve styku (mezera 2,948 m), nepropojovat vymyšlenou hmotou.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-46460004-penzion-hrad-46460004-studie-v1.glb.gz",
+      "compressedSHA256": "fa57d794bac215d6fc8fa6639d6102e86ffc39c4ac2ff1d5b5c4d81c58329906",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535993",
+        "iou": 0.99493
+      }
+    }
+  ],
+  "status": "pracovni_neovereno_1_1"
+}

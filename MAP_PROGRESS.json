@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY520-VERIFIED",
+  "stage": "CITY522-TEST",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city520_verified",
+  "status": "city522_pending_webgl",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1247,25 +1247,25 @@
     "retainedOutsideBatch": 4,
     "excluded": "ROZPRACOVANE-KOSTEL (unfinished, outside placement manifest)"
   },
-  "integratedTotalAll": 520,
-  "integratedThisCycleAll": 4,
+  "integratedTotalAll": 522,
+  "integratedThisCycleAll": 2,
   "cityStream": {
     "schema": 1,
-    "models": 368,
-    "cells": 102,
+    "models": 370,
+    "cells": 104,
     "catalog": "fm-data/city-stream-catalog.js",
     "registry": "tools/city-stream-registry.json",
     "mapPlan": "tools/staged-map-plan.json",
-    "runtimeJSBytes": 265780730,
-    "nearTriangles": 962768,
-    "farTriangles": 863574,
-    "sourceImages": 1589,
+    "runtimeJSBytes": 269678996,
+    "nearTriangles": 968589,
+    "farTriangles": 869391,
+    "sourceImages": 1604,
     "sourceUniqueImages": 1038,
     "webGL2ModelsPassed": 368,
     "webGL2CellsPassed": 102,
     "fallbackTargets": 368,
-    "visualComparisonPending": false,
-    "drivePending": false,
+    "visualComparisonPending": true,
+    "drivePending": true,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
     "webGL2AllNewPassed": 4,
@@ -1301,20 +1301,18 @@
       "city520ClearTarget": "6746586e92eba68a46ec7dd91be8a409f62e99028311a533d6193cf9b778d2e8",
       "city520ClearCycle": "b213550052d9eafba52d6a883978ddf9b26e173472ac47f76eff85a32808c4ac"
     },
-    "expectedFallbackTargets": 368
+    "expectedFallbackTargets": 370
   },
   "latestIncrement": {
     "sources": [
-      "incoming-models/2026-12-26/batch-05/manifest.json"
+      "incoming-models/2026-12-26/batch-06/manifest.json"
     ],
     "models": [
-      "BP-20196911",
-      "BP-20196997",
-      "BP-20196989",
-      "BP-20196971"
+      "BP-20197012",
+      "BP-46460004"
     ],
-    "candidateTotal": 520,
-    "status": "verified_webgl",
-    "previousRelease": "f7c9b3afb538d373fe5f4fa8b868c56524e12355"
+    "candidateTotal": 522,
+    "status": "packed_pending_webgl",
+    "previousRelease": "1b45cdbf85ed7f141cd4a2a88150841be5055631"
   }
 }

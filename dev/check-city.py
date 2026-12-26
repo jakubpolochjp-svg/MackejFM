@@ -201,6 +201,9 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
                       'horni-1773':[1217,-188,1247.81488337818,-172.48563692674142,7,5],
                       'horni-1772':[1250,-233,1275.8375001564655,-219.2468857219076,4.5,3.8],
                       'horni-1771':[1299,-237,1302.6901629669017,-220.46115843144662,5.5,3.5]})
+    if '--hrad' in sys.argv:
+        shots.update({'hrad-1775':[1279,-276,1309.4891653875566,-263.2488000196246,6.7,4.7],
+                      'hrad-vez':[1271,-237,1300.0466690518535,-247.06643618684407,8,13]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
@@ -226,6 +229,12 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     if '--horni-1771-only' in sys.argv:
         assert '--horni-north' in sys.argv
         shots={k:v for k,v in shots.items() if k=='horni-1771'}
+    if '--hrad-only' in sys.argv:
+        assert '--hrad' in sys.argv
+        shots={k:v for k,v in shots.items() if k.startswith('hrad-')}
+    if '--hrad-affected' in sys.argv:
+        assert '--hrad' in sys.argv and '--horni-north' in sys.argv and '--horni-and-nad' in sys.argv
+        shots={k:v for k,v in shots.items() if k not in ('nad-rybnikem-1441','nad-rybnikem-2298','nad-rybnikem-3297')}
     detailedQA={}; cycled={}
     planById={p['id']:p for p in json.loads((root/'tools/staged-map-plan.json').read_text())['models']}
     streamById={r['id']:r for r in json.loads((root/'tools/city-stream-registry.json').read_text())['models'].values()}
@@ -255,7 +264,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('horni-'):
             target={'horni-2329':'OB.157535952','horni-ev82':'OB.157536012','horni-1765':'OB.157536028','horni-1773':'OB.157536048','horni-1772':'OB.157535934','horni-1771':'OB.157536056'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
-        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-')) and not reference:
+        if name.startswith('hrad-'):
+            target={'hrad-1775':'OB.157535922','hrad-vez':'OB.157535993'}[name]
+            assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
+        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-')) and not reference:
             v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]
             assert v['gl'] and not v['glError'] and v['nearOk'] and v['farOk'] and v['activeBefore'] and v['parent'] and v['visible'] and v['groupsValid'] and v['colorFinite'] and v['uvFinite'],v
             assert v['fallbackCount'] and v['fallbackHidden'],v
