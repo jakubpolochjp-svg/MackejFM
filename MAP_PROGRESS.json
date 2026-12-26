@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "stage": "CITY152-TEST",
+  "stage": "CITY504-TEST",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
   "status": "test_only",
   "areas": [
@@ -1246,5 +1246,27 @@
     ],
     "retainedOutsideBatch": 4,
     "excluded": "ROZPRACOVANE-KOSTEL (unfinished, outside placement manifest)"
+  },
+  "integratedTotalAll": 504,
+  "integratedThisCycleAll": 372,
+  "cityStream": {
+    "schema": 1,
+    "models": 352,
+    "cells": 91,
+    "catalog": "fm-data/city-stream-catalog.js",
+    "registry": "tools/city-stream-registry.json",
+    "mapPlan": "tools/staged-map-plan.json",
+    "runtimeJSBytes": 247623477,
+    "nearTriangles": 941675,
+    "farTriangles": 842959,
+    "sourceImages": 1494,
+    "sourceUniqueImages": 969,
+    "webGL2ModelsPassed": 352,
+    "webGL2CellsPassed": 91,
+    "fallbackTargets": 352,
+    "mainPublished": false,
+    "visualComparisonPending": true,
+    "drivePending": true,
+    "eagerRuntimeMaterialsPending": true
   }
 }

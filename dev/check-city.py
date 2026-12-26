@@ -19,6 +19,21 @@ marker = 'function polishMenuCamera(){'
 assert html.count(marker) == 1
 html = html.replace(marker, (HERE / 'square-route.js').read_text() + marker + '''
   window.squareRoute.setQuality=q=>polishSetQuality(q,true);
+  window.squareRoute.eagerQA=(ids)=>ids.map(id=>{
+    const mesh=FM_SQUARE_BLOCK.get(id),lod=mesh?.fmSquareLOD;
+    if(!mesh||!lod)throw Error('Missing eager model '+id);
+    const g=lod.near,mats=Array.isArray(mesh.material)?mesh.material:[mesh.material],p=mesh.position;
+    const d=Math.max(10,Math.min(78,g.boundingSphere.radius*1.65+8)),eye=Math.max(2.2,Math.min(18,g.boundingSphere.radius*.44));
+    camera.position.set(p.x+d,groundMesh(p.x+d,p.z+d)+eye,p.z+d);
+    camera.lookAt(p.x,p.y+g.boundingSphere.center.y,p.z);camera.updateMatrixWorld();OUTER_CULL_AT=-Infinity;outerCull();
+    window.FMSquareBlock.selectLOD(mesh,0,2);renderer.render(scene,camera);
+    const near=mesh.geometry===lod.near,glError=renderer.getContext().getError();
+    window.FMSquareBlock.selectLOD(mesh,300*300,0);const far=mesh.geometry===lod.far;
+    window.FMSquareBlock.selectLOD(mesh,0,2);
+    return {id,x:p.x,y:p.y,z:p.z,near,far,parent:mesh.parent===scene,visible:mesh.visible,glError,
+      finite:g.attributes.color.array.every(v=>Number.isFinite(v)&&v>=0&&v<=1.00001),
+      groups:g.groups.every(v=>v.materialIndex<mats.length),triangles:g.index.count/3};
+  });
   window.squareRoute.stream=()=>{const active=FM_CITY_STREAM?.active||new Map();
     const wrong=[];for(const [id,m] of active){const l=m.fmSquareLOD;
       if(!m.parent||!OUTER_CULL.some(e=>e.o===m)||m.geometry!==(l.active?l.far:l.near)||
@@ -159,6 +174,13 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         print(page.locator('#squareVersion').text_content(),flush=True)
         assert fronts and all(abs(m['matrixY']-m['y'])<.001 for m in fronts)
         assert not page.evaluate('squareRoute.scan().blocked')
+    eagerQA=None
+    if '--stream' in sys.argv:
+        r=json.loads((root/'tools/square-import-registry.json').read_text())['models']
+        ids=[v['id'] for v in r.values() if v['block']>=13]
+        eagerQA=page.evaluate('ids=>squareRoute.eagerQA(ids)',ids)
+        (out/'eager-qa.json').write_text(json.dumps(eagerQA,indent=2))
+        assert len(eagerQA)==20 and all(m['near'] and m['far'] and m['parent'] and m['visible'] and m['finite'] and m['groups'] and not m['glError'] for m in eagerQA),eagerQA
     drive=None
     if '--drive' in sys.argv:
         page.evaluate('squareRoute.pose=null;squareRoute.setQuality(0)')
