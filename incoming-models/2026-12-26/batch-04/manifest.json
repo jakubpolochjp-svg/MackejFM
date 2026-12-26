@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR + 09/2025 street imagery",
+  "batch": 4,
+  "models": [
+    {
+      "modelId": "BP-20202121",
+      "file": "modely/BP-20202121-horni-2329-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 2329, Frýdek-Místek",
+      "so": "20202121",
+      "am": "20438231",
+      "bu": "BU.2434325",
+      "fingerprintSHA256": "f4271c67ca85dafda93a5749d5999a84568063f08518096a3782aa2988866d1d",
+      "bytes": 733976,
+      "pivotWGS84": [
+        18.347761611059255,
+        49.6954329952101
+      ],
+      "kotvaBpv": 319.5962829589844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347715920263955,
+            49.695467079032476
+          ],
+          [
+            18.34769056973235,
+            49.69546414839766
+          ],
+          [
+            18.34771305887089,
+            49.69538056819765
+          ],
+          [
+            18.34783686682076,
+            49.69539433720407
+          ],
+          [
+            18.34781475702022,
+            49.69547820901435
+          ],
+          [
+            18.34778227178932,
+            49.695474524392544
+          ],
+          [
+            18.347756230710925,
+            49.69547155572767
+          ],
+          [
+            18.34775322182515,
+            49.695482849574276
+          ],
+          [
+            18.34775079413192,
+            49.695491829377524
+          ],
+          [
+            18.347710495398843,
+            49.69548726309359
+          ],
+          [
+            18.347715920263955,
+            49.695467079032476
+          ]
+        ]
+      ],
+      "areaM2": 92.54675000126008,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: západní hrubá béžovošedá omítka, hnědé rámy, dva skutečné okenní otvory, dva soklové větrací otvory, dvojokno ve vikýři, kamenný sokl, světle šedá krytina s vikýřem a komínem; nízký přístavek a viditelné zábradlí. Neznámé strany neutrální. DMP hřeben a roviny aproximovány; P90 1,187 m, max 5,640 m; okrajové a vegetační výšky se liší.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202121-horni-2329-studie-v1.glb.gz",
+      "compressedSHA256": "46dd4adb0aa6a9eba4f039a4d8cbe4334491ab52a88c9d8c35987f3c12282806",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535952",
+        "iou": 0.89807
+      }
+    },
+    {
+      "modelId": "BP-40324851",
+      "file": "modely/BP-40324851-horni-82-studie-v1.glb",
+      "version": 1,
+      "address": "Horní ev. 82, Frýdek-Místek",
+      "so": "40324851",
+      "am": "82427577",
+      "bu": "BU.4322327",
+      "fingerprintSHA256": "50dcb06a6ad5b78c71424488d19f3b078fca112da0703c64a7f55087b2b07e8c",
+      "bytes": 693428,
+      "pivotWGS84": [
+        18.347953384200547,
+        49.6958277130633
+      ],
+      "kotvaBpv": 324.2099914550781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347886371165533,
+            49.69581412236192
+          ],
+          [
+            18.347902225294032,
+            49.695807777147024
+          ],
+          [
+            18.347963787705673,
+            49.6957827452884
+          ],
+          [
+            18.34797653233015,
+            49.69579589958887
+          ],
+          [
+            18.348019921693844,
+            49.69584060932564
+          ],
+          [
+            18.347944021650626,
+            49.69587315278328
+          ],
+          [
+            18.347886371165533,
+            49.69581412236192
+          ]
+        ]
+      ],
+      "areaM2": 50.51490000030026,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: šedý severní štít, dvě horní úzká okna, jeden malý spodní otvor, tmavě šedá krytina, černý komínový průduch. Skryté plochy bez nových otvorů, západní střešní rovina aproximována dle pozorovaného symetrického štítu a ortofota; v DMP je západní část zčásti na úrovni terénu, východní fit P90 0,109 m, celé Blender/DMP P90 5,260 m, max 6,301 m; nikoli přesně zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-40324851-horni-82-studie-v1.glb.gz",
+      "compressedSHA256": "c142e719dcd545e7160eb97a4393d43e4c4c571f7162cb55e66f951723d78f4a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536012",
+        "iou": 0.90546
+      }
+    }
+  ],
+  "status": "pracovni_neovereno_1_1"
+}

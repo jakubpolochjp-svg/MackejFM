@@ -1,5 +1,8 @@
 # Changelog
 
+## 26. 12. 2026 – CITY516
+- Horní: dvě nové samostatné pracovní GLB, jedna lazy buňka, celkem 516 ID. 10 nových textur, 7/7 severních pohledů, šest cyklů unload/reload, nová vnější ID obě funkční. Výkon a jízda 41,18 m, Node 24/24 a SHA/PNG/LOD všech 364 lazy. Dvě nejasné stavby evidovány, odloženy.
+
 ## 26. 12. 2026 – CITY514
 - Purkyně: 5 samostatných pracovních GLB a 3 lazy buňky, celkem 514 ID. 37 nových textur, 10/10 běžných severních pohledů, pět nových modelů a tři unload/reload cykly ověřeny v reálné scéně. Výkon a jízda 38,29 m; Node 24/24, SHA/PNG/LOD všech 362 lazy. Starých 509 beze změny, skryté fasády neutrální.
 
