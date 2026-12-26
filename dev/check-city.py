@@ -196,6 +196,11 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     if '--horni' in sys.argv:
         shots.update({'horni-2329':[1117,-14,1137.2002379251921,-14.792259247559286,5,4.0],
                       'horni-ev82':[1161,-76,1151.0366700694367,-58.69435775236997,4.8,3.8]})
+    if '--horni-north' in sys.argv:
+        shots.update({'horni-1765':[1208,-137,1235.3021421543376,-148.9105058354993,6.5,4.5],
+                      'horni-1773':[1217,-188,1247.81488337818,-172.48563692674142,7,5],
+                      'horni-1772':[1250,-233,1275.8375001564655,-219.2468857219076,4.5,3.8],
+                      'horni-1771':[1313,-244,1302.6901629669017,-220.46115843144662,5.5,3.5]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
@@ -212,6 +217,12 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     if '--horni-and-nad' in sys.argv:
         assert '--horni' in sys.argv and '--nad-all-five' in sys.argv
         shots={k:v for k,v in shots.items() if k.startswith(('horni-','nad-rybnikem-')) or k=='vykon'}
+    if '--horni-north-only' in sys.argv:
+        assert '--horni-north' in sys.argv
+        shots={k:v for k,v in shots.items() if k in ('horni-1765','horni-1773','horni-1772','horni-1771','vykon')}
+    if '--horni-north-affected' in sys.argv:
+        assert '--horni-north' in sys.argv and '--horni-and-nad' in sys.argv
+        shots={k:v for k,v in shots.items() if k!='nad-rybnikem-3297'}
     detailedQA={}; cycled={}
     planById={p['id']:p for p in json.loads((root/'tools/staged-map-plan.json').read_text())['models']}
     streamById={r['id']:r for r in json.loads((root/'tools/city-stream-registry.json').read_text())['models'].values()}
@@ -239,7 +250,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
 
 
         if name.startswith('horni-'):
-            target={'horni-2329':'OB.157535952','horni-ev82':'OB.157536012'}[name]
+            target={'horni-2329':'OB.157535952','horni-ev82':'OB.157536012','horni-1765':'OB.157536028','horni-1773':'OB.157536048','horni-1772':'OB.157535934','horni-1771':'OB.157536056'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
         if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-')) and not reference:
             v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]

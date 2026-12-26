@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY516-VERIFIED",
+  "stage": "CITY520-TEST",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city516_verified",
+  "status": "city520_pending_webgl",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1247,25 +1247,25 @@
     "retainedOutsideBatch": 4,
     "excluded": "ROZPRACOVANE-KOSTEL (unfinished, outside placement manifest)"
   },
-  "integratedTotalAll": 516,
-  "integratedThisCycleAll": 2,
+  "integratedTotalAll": 520,
+  "integratedThisCycleAll": 4,
   "cityStream": {
     "schema": 1,
-    "models": 364,
-    "cells": 100,
+    "models": 368,
+    "cells": 102,
     "catalog": "fm-data/city-stream-catalog.js",
     "registry": "tools/city-stream-registry.json",
     "mapPlan": "tools/staged-map-plan.json",
-    "runtimeJSBytes": 261668212,
-    "nearTriangles": 958537,
-    "farTriangles": 859653,
-    "sourceImages": 1567,
-    "sourceUniqueImages": 1019,
+    "runtimeJSBytes": 265780730,
+    "nearTriangles": 962768,
+    "farTriangles": 863574,
+    "sourceImages": 1589,
+    "sourceUniqueImages": 1038,
     "webGL2ModelsPassed": 364,
     "webGL2CellsPassed": 100,
     "fallbackTargets": 364,
-    "visualComparisonPending": false,
-    "drivePending": false,
+    "visualComparisonPending": true,
+    "drivePending": true,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
     "webGL2AllNewPassed": 2,
@@ -1294,18 +1294,20 @@
       "city516Cycles": "4484e0579b00772fc32a4fbe6886b61d7b277a462b09bdf153fb39bd519bf51b",
       "city516Fallback": "edd1a6a5c761fe9c9c4b3cb6b0bb01c4608cb1c77a32af28d13d04df677ca592"
     },
-    "expectedFallbackTargets": 364
+    "expectedFallbackTargets": 368
   },
   "latestIncrement": {
     "sources": [
-      "incoming-models/2026-12-26/batch-04/manifest.json"
+      "incoming-models/2026-12-26/batch-05/manifest.json"
     ],
     "models": [
-      "BP-20202121",
-      "BP-40324851"
+      "BP-20196911",
+      "BP-20196997",
+      "BP-20196989",
+      "BP-20196971"
     ],
-    "candidateTotal": 516,
-    "status": "verified_webgl",
-    "previousRelease": "bee6bb61f050f52b7506f6cb5853d8a66dd28726"
+    "candidateTotal": 520,
+    "status": "packed_pending_webgl",
+    "previousRelease": "f7c9b3afb538d373fe5f4fa8b868c56524e12355"
   }
 }

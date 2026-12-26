@@ -1,0 +1,7 @@
+# Horní, 26. 12. 2026 – pracovní dávka 05
+- 1765: 09/2025 Google Street View, QzqJGz9ydsArI0RyLoGh_A (49.6966988,18.3489424, heading140, silně zakryto), AtV89TvzB8ip6YcqPLQDwA (49.6965872,18.3488238, heading přibližně 96–118, viditelný jižní štít a část západní strany, cihla a jedno střešní okno). Není doložen celý objekt.
+- 1773: 09/2025 Google Street View PdR7I4yVy-6sLMKW_dbEwA (49.6969244,18.3491772, heading140/89), dva skutečné barevné sektory jednoho právního objektu, zelená severní a okrová jižní, 12 okenních polí (jedno sdílí vstup), skutečný vstup a 5 soklových otvorů. Ostatní fasády neověřeny.
+- 1772: 09/2025 Google Street View 2Fg-MXVrRpDYK1ZGhAFVQw (49.6973038,18.3495602, heading140/84), adresní tabulka 1772, tři dvojokna, tři soklové otvory, krytina a komín. Blízká samostatná garáž nepatří do této studie.
+- 1771: 06/2023 eVCgtldIyDOpwx7mLlspOg (49.6974174,18.3500898, heading188), pohled ze sousední Rybnické jednoznačně na severní stranu podle WFS. Dva horní a dva částečně patrné dolní otvory. Starší zdroj, aktuální fasádní barva může být jiná. 2025 z Horní není severní fasáda přístupná kvůli zástavbě.
+- 1775: WFS 310,966 m², oddělený obdélník s červenou krytinou severně od sousedního výrazného objektu Penzionu Hrad; bod v mapách otevřel 2018 vnitřní snímek, nepoužit pro exteriér. Neimportovat, ověřit oddělený veřejný vnější pohled od silnice před modelováním.
+- ČÚZK WFS, DMP/DMR nativní 0,5 m, ortofoto a vlastní procedurální textury. Nedoložené plochy bez vymyšlených otvorů. Pracovní modely, nikoli zaměřené kopie.

@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR + 09/2025 and 06/2023 street imagery",
+  "batch": 5,
+  "models": [
+    {
+      "modelId": "BP-20196911",
+      "file": "modely/BP-20196911-horni-1765-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 1765, Frýdek-Místek",
+      "so": "20196911",
+      "am": "20432933",
+      "bu": "BU.2432394",
+      "fingerprintSHA256": "a70805dd4d43115835d6cc5d8c7043fbd05ca0159b4e1c8fbb74345034023fa7",
+      "bytes": 724744,
+      "pivotWGS84": [
+        18.349121304811565,
+        49.69663883429688
+      ],
+      "kotvaBpv": 329.5547790527344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34914987837226,
+            49.69673741971851
+          ],
+          [
+            18.349088540992902,
+            49.696659779437695
+          ],
+          [
+            18.349055086578268,
+            49.69667093028702
+          ],
+          [
+            18.349035194984534,
+            49.696647547072416
+          ],
+          [
+            18.349069548422275,
+            49.69663590435043
+          ],
+          [
+            18.34901424111582,
+            49.696568521790944
+          ],
+          [
+            18.349099457455093,
+            49.69653919777119
+          ],
+          [
+            18.349151752473844,
+            49.696605151105814
+          ],
+          [
+            18.34921394337548,
+            49.696677334151715
+          ],
+          [
+            18.349209865160123,
+            49.69667873371821
+          ],
+          [
+            18.349229565224235,
+            49.69670995661977
+          ],
+          [
+            18.34914987837226,
+            49.69673741971851
+          ]
+        ]
+      ],
+      "areaM2": 154.3840999965323,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: na jižním štítu a viditelné části západní fasády neomítnuté smíšené cihly, světlý vodorovný pás, horní dvojokno a vysoké dolní okno, tmavý vstup pod západní krytinou, jedna střešní výplň a vnější stříbrný komínový průduch. Vegetace zakrývá většinu severní fasády a přístavku; neutrální povrchy. DMP v zeleni odchylky P90 1,612 m max 7,032 m; 617 paprsků, 3 fasádní otvory.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20196911-horni-1765-studie-v1.glb.gz",
+      "compressedSHA256": "39aba0ecc13f012e2dfa6667af8e99424e5876855804449ea59ddb9029692644",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536028",
+        "iou": 0.9499
+      }
+    },
+    {
+      "modelId": "BP-20196997",
+      "file": "modely/BP-20196997-horni-1773-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 1773, Frýdek-Místek",
+      "so": "20196997",
+      "am": "20433018",
+      "bu": "BU.2431914",
+      "fingerprintSHA256": "02b57509d68daad8aa49ae37b3a3c7293026c81f40afbec2a48388967099e3dd",
+      "bytes": 1107188,
+      "pivotWGS84": [
+        18.349294731578354,
+        49.6968507951245
+      ],
+      "kotvaBpv": 330.1033630371094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34934972640318,
+            49.69682918577735
+          ],
+          [
+            18.349366198247637,
+            49.696824498575864
+          ],
+          [
+            18.349389060783732,
+            49.69684750395561
+          ],
+          [
+            18.349373424101564,
+            49.696854312518646
+          ],
+          [
+            18.349441342105436,
+            49.69692419408168
+          ],
+          [
+            18.349320081708427,
+            49.696973820668305
+          ],
+          [
+            18.349318820476725,
+            49.69697176607562
+          ],
+          [
+            18.349316308384566,
+            49.69697289097484
+          ],
+          [
+            18.34923076714001,
+            49.69687929994035
+          ],
+          [
+            18.349141713414376,
+            49.696791290265374
+          ],
+          [
+            18.349284666278233,
+            49.69673428654552
+          ],
+          [
+            18.349293907926135,
+            49.69674445049896
+          ],
+          [
+            18.349315003917873,
+            49.69673631844675
+          ],
+          [
+            18.349351393394222,
+            49.696772881972045
+          ],
+          [
+            18.34931110238374,
+            49.69678843869363
+          ],
+          [
+            18.34934972640318,
+            49.69682918577735
+          ]
+        ]
+      ],
+      "areaM2": 271.1223499986809,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: jeden právní objekt se dvěma barevnými poli, severní půlka zelená a jižní okrová. Po třech osách v obou podlažích, na zelené vpravo dveře se skleněnou mříží vedle okna; 5 soklových otvorů. 18 kontrol otvorů, 1084 paprsků DMP, P90 0,474 m, max 2,863 m. Zadní a boční fasády neutrální. Přední střešní sklon a druhá nižší zadní přístavba z DMP, není zaměřeno.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20196997-horni-1773-studie-v1.glb.gz",
+      "compressedSHA256": "112e89704f039f1c1c1f3b2e634ce9d814ef0cb5d84eced9b5ed211a81f6f1d7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536048",
+        "iou": 0.95509
+      }
+    },
+    {
+      "modelId": "BP-20196989",
+      "file": "modely/BP-20196989-horni-1772-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 1772, Frýdek-Místek",
+      "so": "20196989",
+      "am": "20433000",
+      "bu": "BU.2448512",
+      "fingerprintSHA256": "18630d5c1fd8600217905edfcd216103dd09eb37f8dadea7fd88cca23698a23c",
+      "bytes": 738324,
+      "pivotWGS84": [
+        18.349683125435295,
+        49.69727121921278
+      ],
+      "kotvaBpv": 332.1427001953125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349658421941072,
+            49.697331731367704
+          ],
+          [
+            18.349584832639263,
+            49.697255221333364
+          ],
+          [
+            18.349692446314528,
+            49.69721314429041
+          ],
+          [
+            18.349714733278084,
+            49.69723629834996
+          ],
+          [
+            18.349726479382635,
+            49.69724858531398
+          ],
+          [
+            18.349740397542654,
+            49.697243216013405
+          ],
+          [
+            18.349753728067345,
+            49.69723808504635
+          ],
+          [
+            18.349784512933315,
+            49.69726964760581
+          ],
+          [
+            18.349757320264168,
+            49.69728078259663
+          ],
+          [
+            18.349765700859997,
+            49.69729008698067
+          ],
+          [
+            18.349658421941072,
+            49.697331731367704
+          ]
+        ]
+      ],
+      "areaM2": 100.61775000183843,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: potvrzený štítek 1772, hrubá světle šedá omítka, pískový sokl, tři bílá dvojokna k ulici a tři soklové zapuštěné větrací otvory, hnědá krytina s komínem; sousední garáž je samostatný objekt, neslučovat. Skryté fasády neutrální. 6 kontrol otvorů, 399 paprsků DMP P90 0,296 m max 2,608 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20196989-horni-1772-studie-v1.glb.gz",
+      "compressedSHA256": "4791ca741a83f60b7546963a64f30d4ff7a8f437fbd3ee593987ab2b7c3585e6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535934",
+        "iou": 0.91396
+      }
+    },
+    {
+      "modelId": "BP-20196971",
+      "file": "modely/BP-20196971-horni-1771-studie-v1.glb",
+      "version": 1,
+      "address": "Horní 1771, Frýdek-Místek",
+      "so": "20196971",
+      "am": "20432992",
+      "bu": "BU.2434087",
+      "fingerprintSHA256": "b9a9804e06dfc7314aa9df51a11bd04959316fa33e9f717651f2ecd12d8524ab",
+      "bytes": 739024,
+      "pivotWGS84": [
+        18.350055303714026,
+        49.697282136575126
+      ],
+      "kotvaBpv": 332.3199768066406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349968553940826,
+            49.6972728354502
+          ],
+          [
+            18.34999085528403,
+            49.69726612314707
+          ],
+          [
+            18.34998063355842,
+            49.69725175457536
+          ],
+          [
+            18.350029578954647,
+            49.697237035165045
+          ],
+          [
+            18.350035464432747,
+            49.69724520955389
+          ],
+          [
+            18.350093671182233,
+            49.69722775177606
+          ],
+          [
+            18.35014686736525,
+            49.6973027774471
+          ],
+          [
+            18.350038554148348,
+            49.69733425912017
+          ],
+          [
+            18.35003160153185,
+            49.69732467246936
+          ],
+          [
+            18.350010025913328,
+            49.6973311540499
+          ],
+          [
+            18.350004025768254,
+            49.69732279287963
+          ],
+          [
+            18.349968553940826,
+            49.6972728354502
+          ]
+        ]
+      ],
+      "areaM2": 94.45494999992661,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "06/2023: severní fasáda z Rybnické, světlá omítka s červenohnědým cihlovým soklem, dvě malé skutečné horní výplně a dvě nižší pole zčásti zakrytá, hnědočervená krytina a dvě hmoty eaves. Dokládá vzhled 2023, aktuálnější průhled ze silnice nedostupný; ostatní strany neutrální. 4 kontroly otvorů, 378 DMP paprsků P90 0,367 m max 2,488 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20196971-horni-1771-studie-v1.glb.gz",
+      "compressedSHA256": "44dfb1d2272f9234b97ff7ebf0b3643d5cb33b7d03803242b609951049ef83f6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536056",
+        "iou": 0.91824
+      }
+    }
+  ],
+  "status": "pracovni_neovereno_1_1"
+}
