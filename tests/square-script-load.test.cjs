@@ -45,5 +45,5 @@ assert.deepEqual(cull.map(x=>x.o.id),pair);
 assert.deepEqual(colliders,['MK.INVA463','MK.AFRIKA462']);
 const prepareAt=html.indexOf('FM_SQUARE_BLOCK=await window.FMSquareBlock.prepare(');
 const hotelAt=html.indexOf('try{mkAfrika();}');
-assert(prepareAt>0&&hotelAt>prepareAt&&hotelAt<html.indexOf('for(const building of buildings)roofModel(building);'));
+assert(prepareAt>0&&hotelAt>prepareAt&&hotelAt<html.indexOf('for(const building of buildings)cityCapture(building[0],()=>roofModel(building));'));
 assert.equal(html.split('try{mkAfrika();}').length,2);

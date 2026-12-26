@@ -313,6 +313,8 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=vylohy4"></script>
 <script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=city152-test"></script>
+<script defer charset="utf-8" src="fm-data/city-stream-runtime.js?v=city-stream-test"></script>
+<script defer charset="utf-8" src="fm-data/city-stream-catalog.js?v=city-stream-test"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
 <script defer charset="utf-8" src="fm-data/octavia_estate.js?v=1"></script>
 <script defer charset="utf-8" src="fm-data/batch-car-exteriors.js?v=1"></script>
@@ -742,12 +744,48 @@ function arrFlush(){
     for(const e of pool)if(e.p)outerChunkBatch(Array.from(e.p),Array.from(e.uv),e.material);
   }
 }
+// Tagged fallback batches remain independently hideable for a lazy model.
+var FM_CITY_STREAM=null, FM_STREAM_CAPTURE=null;
+function cityFallbackTag(id,o){
+  if(FM_CITY_STREAM?.registerFallback(id,o))o.userData.tag=o.userData.tag||'city-fallback';
+}
+function cityCaptureStart(id){
+  if(!FM_CITY_STREAM?.targets.has(id))return null;
+  const token={id,previous:FM_STREAM_CAPTURE,children:new Set(scene.children)};
+  FM_STREAM_CAPTURE=id;return token;
+}
+function cityCaptureEnd(token){
+  if(!token)return;
+  FM_STREAM_CAPTURE=token.previous;
+  for(const o of scene.children)if(!token.children.has(o))cityFallbackTag(token.id,o);
+}
+function cityCapture(id,fn){
+  const token=cityCaptureStart(id);
+  try{return fn();}finally{cityCaptureEnd(token);}
+}
+function cityFallbackGeometry(id,p,uv,material){
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.computeVertexNormals();g.computeBoundingSphere();
+  const o=new THREE.Mesh(g,material);o.matrixAutoUpdate=false;o.updateMatrix();
+  scene.add(o);cityFallbackTag(id,o);
+  OUTER_CULL.push({o,c:g.boundingSphere.center,r:g.boundingSphere.radius});
+}
 function batch(material) {
-  const p=[],uv=[];
+  const p=[],uv=[],cityParts=new Map();
   return {
-    tri(a,b,c,u,v,w){p.push(...a,...b,...c);uv.push(...u,...v,...w);},
+    tri(a,b,c,u,v,w){
+      if(FM_STREAM_CAPTURE){
+        let t=cityParts.get(FM_STREAM_CAPTURE);
+        if(!t){t={p:[],uv:[]};cityParts.set(FM_STREAM_CAPTURE,t);}
+        t.p.push(...a,...b,...c);t.uv.push(...u,...v,...w);
+      }else{p.push(...a,...b,...c);uv.push(...u,...v,...w);}
+    },
     quad(a,b,c,d,u=[0,0],v=[1,0],w=[1,1],q=[0,1]){this.tri(a,b,c,u,v,w);this.tri(a,c,d,u,w,q);},
     render(){
+      for(const [id,t] of cityParts)cityFallbackGeometry(id,t.p,t.uv,material);
+      cityParts.clear();
       if(!p.length)return;
       if(arrEligible(material))ARR.pool.push({material,p:new Float32Array(p),uv:new Float32Array(uv)});
       else outerChunkBatch(p,uv,material);
@@ -6037,6 +6075,42 @@ function fmPaintLoading(n,label){
     frameA=requestAnimationFrame(()=>{frameB=requestAnimationFrame(finish);});
   });
 }
+function cityStreamInit(){
+  if(!window.FMCityStream||!window.FM_DATA.cityStream||
+      /(?:[#&])(?:squareblock=\d+|citystream=0)(?:&|$)/.test(location.hash))return;
+  FM_CITY_STREAM=window.FMCityStream.create(window.FM_DATA.cityStream,{
+    testMode:/(?:[#&])citystreamqa=1(?:&|$)/.test(location.hash),
+    prepare:data=>window.FMSquareBlock.prepare(THREE,data.models,squareEntryGround,true,
+      window.FMSquareBlock.loadImage,data.lod,{anisotropy:Math.min(4,renderer.capabilities.getMaxAnisotropy()),
+        uint32:renderer.capabilities.isWebGL2||renderer.extensions.has('OES_element_index_uint')}),
+    attach:(id,mesh)=>{
+      mesh.userData.cityStreamId=id;scene.add(mesh);
+      const sphere=mesh.geometry.boundingSphere;
+      OUTER_CULL.push({o:mesh,c:sphere.center.clone().add(mesh.position),r:sphere.radius+2});
+    },
+    detach:mesh=>{
+      scene.remove(mesh);
+      const i=OUTER_CULL.findIndex(e=>e.o===mesh);if(i>=0)OUTER_CULL.splice(i,1);
+    },invalidate:()=>{OUTER_CULL_AT=-Infinity;POL.shadowKick=true;}
+  });
+  // Small unrepresented structures: retain a neutral distant proxy. The
+  // two solid volumes gain an exact registered footprint; open roofs do not.
+  for(const t of window.FM_DATA.cityStream.targets)if(t.kind==='standalone'){
+    if(t.solid)indexBuilding([t.id,t.id,[t.ring],0,0,true]);
+    const g=new THREE.BufferGeometry(),p=[],n=t.ring.length;
+    const ring=t.ring,base=Math.min(...ring.map(v=>groundMesh(...v))),top=base+t.height;
+    const low=t.solid?base-.15:top-.18;
+    const tri=(a,b,c)=>p.push(...a,...b,...c);
+    const P=(i,y)=>[ring[i][0],y,ring[i][1]];
+    const faces=THREE.ShapeUtils.triangulateShape(ring.map(v=>new THREE.Vector2(...v)),[]);
+    for(const [a,b,c] of faces)tri(P(a,top),P(c,top),P(b,top));
+    for(let i=0;i<n;i++){const j=(i+1)%n;tri(P(i,low),P(j,low),P(j,top));tri(P(i,low),P(j,top),P(i,top));}
+    g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();g.computeBoundingSphere();
+    const o=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:'#aaa59d',side:THREE.DoubleSide}));
+    o.matrixAutoUpdate=false;o.updateMatrix();scene.add(o);cityFallbackTag(t.id,o);
+    OUTER_CULL.push({o,c:g.boundingSphere.center,r:g.boundingSphere.radius});
+  }
+}
 async function bootCity(){
   await fmPaintLoading(2,'Vytvářím terén a ulice…');
   console.info('Místek phantom buildings removed',mkFilterBuildings());
@@ -6044,6 +6118,7 @@ async function bootCity(){
   streetWorld();
   buildM8BridgeEdges();
   await fmPaintLoading(3,'Spojuji části města…');
+  cityStreamInit();
   polGuard('outer',outerWorld);
   polGuard('fryda-user-foot',frUserRepairFoot);
   polGuard('fryda-north-foot-access',buildFrNorthFootAccess);
@@ -6073,7 +6148,7 @@ async function bootCity(){
   if(badge)badge.textContent='Náměstí 5 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
   // Decide between imported and legacy hotel models only after texture preparation.
   try{mkAfrika();}catch(e){console.warn('mkAfrika',e);}
-  for(const building of buildings)roofModel(building);
+  for(const building of buildings)cityCapture(building[0],()=>roofModel(building));
   for(const layer of [...tileRoofs,castleCopper,roofMembrane,roofMetal,roofLead,roofBrick,...MK_WALL_LAYERS,...MK_ROOF_LAYERS,...archWalls,...polAccentLayers(),...bareWalls,...plasterWalls.values(),...landmarkWalls.values(),...Object.values(wallAccents)])layer.render();
   const oldPustkyTree=trees.find(t=>Math.hypot(t[0]-1160.61,t[1]-983.16)<.15);
   if(oldPustkyTree){[oldPustkyTree[0],oldPustkyTree[1]]=pusPoint(48.2,21.3);}
@@ -13726,7 +13801,7 @@ function batchStaticFurniture(){
   scene.traverse(object=>{
     if(!object.isMesh||object.isInstancedMesh||object===sky||signals.has(object)||
        Array.isArray(object.material)||object.material.transparent||object.userData.tag)return;
-    for(let parent=object;parent;parent=parent.parent)if(protectedRoots.has(parent))return;
+    for(let parent=object;parent;parent=parent.parent)if(protectedRoots.has(parent)||parent.userData.cityFallback)return;
     const geometry=object.geometry;
     if(!geometry.attributes.position||!geometry.attributes.normal)return;
     if(geometry.attributes.color||geometry.attributes.fmRGB||object.material.isShaderMaterial)return;
@@ -22656,8 +22731,9 @@ function fmPribMedian(O,B,M){
 function outerBuilder(){
   const chunks=new Map();
   const get=(key,x,z)=>{
-    const ck=Math.floor(x/OUTER_CHUNK)+','+Math.floor(z/OUTER_CHUNK)+'|'+key;
-    let c=chunks.get(ck);if(!c){c={key,p:[],uv:[],c:[]};chunks.set(ck,c);}return c;
+    const owner=FM_STREAM_CAPTURE;
+    const ck=Math.floor(x/OUTER_CHUNK)+','+Math.floor(z/OUTER_CHUNK)+'|'+key+(owner?'|'+owner:'');
+    let c=chunks.get(ck);if(!c){c={key,owner,p:[],uv:[],c:[]};chunks.set(ck,c);}return c;
   };
   const col=new THREE.Color();
   return {
@@ -22677,7 +22753,7 @@ function outerBuilder(){
         g.computeVertexNormals();g.computeBoundingSphere();
         const m=new THREE.Mesh(g,materials[t.key]);m.userData.tag='outer:'+t.key;m.matrixAutoUpdate=false;m.updateMatrix();
         if(opts.order!=null)m.renderOrder=opts.order;
-        scene.add(m);made++;OUTER_CULL.push({o:m,c:g.boundingSphere.center,r:g.boundingSphere.radius});
+        scene.add(m);if(t.owner)cityFallbackTag(t.owner,m);made++;OUTER_CULL.push({o:m,c:g.boundingSphere.center,r:g.boundingSphere.radius});
       }
       console.info('OUTERRENDER',Object.keys(materials).join('/'),'chunks',chunks.size,'made',made,'firstColors',[...chunks.values()][0]?.c.length);
     }
@@ -29563,6 +29639,8 @@ function outerWorld(){
   for(const rec of O.b){const f=sqFrontage(rec[5])||OUTER_FIX[rec[5]]||(rec[5]===47636591?TRZNI24_ROOF:null);if(f){if(f.h!=null)rec[1]=f.h*10;if(f.pitched!=null)rec[2]=f.pitched;}}   // photo-verified height/roof corrections
   const KAP111=kap111Roof(O.b),ZUS113=zus113Profile(O.b.find(v=>v[5]===ZUS112_TRACT));
   for(const [fr,h10,pitched,tint,name,id] of O.b){
+    const cityToken=cityCaptureStart('OB.'+id);
+    try{
     if(id<=-910000000&&id> -910001000)continue; // rendered and collision-indexed by rivieraBuild
     if(id===47669065||id===47669066||id===47682099||id===47682091||id===47682094||id===47518589)continue; // real walkable entrance pavilions
     const ring=outerRing(fr);if(ring.length<3)continue;
@@ -29716,6 +29794,7 @@ function outerWorld(){
         const plaster={'north117':'#b8a78a','clinic':'#817c71','clinicNeighbor':'#a39880','zusShort':'#bea9a0','zusLong':'#bea9a0'}[pol75Face(id,a,b)?.kind];
         BB.quad(plaster?'pl':'fa',cx,cz,[a[0],eave,a[1]],[b[0],eave,b[1]],[b[0],y,b[1]],[a[0],y,a[1]],[0,0],[1,0],[1,.36],[0,.36],plaster||wallColor);}
     }
+    }finally{cityCaptureEnd(cityToken);}
   }
   if(KAP111)kap111Draw(BB,KAP111);
   rivieraBuild();
@@ -29763,6 +29842,7 @@ const FM167_RANGE={
 var OUTER_CULL_AT=0, FM167_VIEW_LAST=null;
 function outerCull(){
  const now=performance.now(),p=camera.position,q=POL.quality, mode=!!state.mode,old=FM167_VIEW_LAST;
+ FM_CITY_STREAM?.update(camera,q,now);
  const reset=!old||old.mode!==mode||old.q!==q||OUTER_CULL_AT===-Infinity;
  const delta=old?Math.max(Math.abs(p.x-old.x),Math.abs(p.y-old.y),Math.abs(p.z-old.z)):Infinity;
  if(!reset&&(now-OUTER_CULL_AT<100||delta<6))return;
@@ -29774,6 +29854,7 @@ function outerCull(){
  scene.fog.density=mode?.00013:FM167_RANGE.fog[q]*FM167_RANGE.world[q]/far;
  const crown=FM167_RANGE.trees[q]+lift*95,trunk=FM167_RANGE.trunks[q]+lift*25;
  for(const e of OUTER_CULL){
+  if(e.o.userData.cityFallback&&FM_CITY_STREAM?.isActive(e.o.userData.cityFallback)){e.o.visible=false;continue;}
   if(e.o.fmSquareLOD){const x=e.c.x-p.x,y=e.c.y-p.y,z=e.c.z-p.z;window.FMSquareBlock.selectLOD(e.o,x*x+y*y+z*z,q);}
   if(mode){e.o.visible=e.tree!=='trunk';continue;}
   const limit=e.tree==='crown'?crown:e.tree==='trunk'?trunk:e.far?Math.min(far,e.far):far;
@@ -33371,7 +33452,7 @@ function mkFuelStation(brandKey,label,x0,z0,idx){
       for(const dx of [-1.4,1.4]){box(.55,1.5,.45,px+dx,.95,pz,B.pump||B.a);box(.5,.3,.4,px+dx,1.8,pz,B.pump2||'#2a2e31');}}
     for(const sd of [1,-1]){const l=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.3),lm);l.position.set(0,H,sd*(W/2+.13));if(sd<0)l.rotation.y=Math.PI;l.scale.set(1.1,.62,1);g.add(l);
       const e=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.3),lm);e.position.set(sd*(L/2+.13),H,0);e.rotation.y=sd*Math.PI/2;e.scale.set(1.1,.62,1);g.add(e);}
-    mkRegister(g,can.x,can.z,120);anchor=[can.x,can.z];
+    mkRegister(g,can.x,can.z,120);if(typeof cd==='number')cityFallbackTag('OB.'+cd,g);anchor=[can.x,can.z];
     // price pylon at the canopy end nearer to a road
     const ux=Math.sin(can.ang),uz=Math.cos(can.ang),ends=[1,-1].map(sd=>[can.x+ux*sd*(L/2+5),can.z+uz*sd*(L/2+5)]);
     const pp=ends.sort((a,b)=>mkRoadDist(...a)-mkRoadDist(...b))[0];mkFuelPylon(pp[0],pp[1],can.ang,B,lm);
@@ -35429,9 +35510,9 @@ function churchesInit(){
   for(const [id,o] of [['BU.30297015',{plinth:'#cdb995',cornice:'#e6dcc7',pil:'#e9e1cf',pilEvery:4.6}],
                         ['BU.30747080',{plinth:'#8f8a80',cornice:'#c9b48e',pil:'#8b4331',pilEvery:4.4,pilW:.7}],
                         ['BU.30223729',{plinth:'#b9ad98',cornice:'#ddd6c6',pil:'#e8e3d6'}],
-                        ['BU.30746426',{plinth:'#9d8f78',cornice:'#d8ccb0',pil:'#e0d0aa'}]])try{chWallDress(id,o);}catch(e){console.warn('Churches: dress '+id,e);}
-  for(const [n,f] of [['svatojanska',chSvatojanska],['basilicaTowers',chBasilicaTowers],['evangelical',chEvangelical],['mistek',chMistek]])try{f();}catch(e){console.warn('Churches: '+n,e);}
-  for(const [id,H] of [['BU.30297015',22.75],['BU.30223729',0],['BU.30746426',0],['BU.30747080',0]])try{chChurchWindows(id,H);}catch(e){console.warn('Churches: windows '+id,e);}
+                        ['BU.30746426',{plinth:'#9d8f78',cornice:'#d8ccb0',pil:'#e0d0aa'}]])try{cityCapture(id,()=>chWallDress(id,o));}catch(e){console.warn('Churches: dress '+id,e);}
+  for(const [n,f] of [['svatojanska',chSvatojanska],['basilicaTowers',chBasilicaTowers],['evangelical',chEvangelical],['mistek',chMistek]])try{cityCapture(n==='svatojanska'?'BU.30223729':n==='evangelical'?'BU.30747080':'',f);}catch(e){console.warn('Churches: '+n,e);}
+  for(const [id,H] of [['BU.30297015',22.75],['BU.30223729',0],['BU.30746426',0],['BU.30747080',0]])try{cityCapture(id,()=>chChurchWindows(id,H));}catch(e){console.warn('Churches: windows '+id,e);}
   for(const [n,f] of [['jost',chJost],['basilica',chBasilica],['castle',chCastle]])try{f();}catch(e){console.warn('Churches: '+n,e);}
 }
 // ================= FRÝDECKÝ ZÁMEK · clock tower, entrance, west towers (from the user's photos) =================
