@@ -17,3 +17,5 @@ Zjištěno 26. 12. 2026 z veřejné komunikace; právní WFS / ADR listopad 2026
 
 
 Pozn.: 3459 oddělený fit střechy se schodem v y=5,15; konkrétní roviny v source-qa.json.gz. 3830 samostatná jižní dlaždice. 4 rendery každého objektu.
+
+3876: následná kontrola skutečného uličního snímku potvrdila nižší pravou střechu. Fit s třetí hranicí ukončení hlavního sedla snížil P90 0,410 na 0,168 m; bez změny právní stopy a pivotu. Doložený nižší okraj je přibližný.
