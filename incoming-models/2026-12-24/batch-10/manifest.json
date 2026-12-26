@@ -1,0 +1,1480 @@
+{
+  "schema": 1,
+  "source": "2026-12-24 working backup v303",
+  "batch": 10,
+  "models": [
+    {
+      "modelId": "BP-20201613",
+      "file": "modely/BP-20201613-lubojackeho-2278-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 2278, Frýdek-Místek",
+      "so": "20201613",
+      "am": "20437722",
+      "bu": "BU.2443555",
+      "fingerprintSHA256": "04eea77c00e722b5f6a8ec586980bf748dd1fc205ac11381d0d8bed7071c0aee",
+      "bytes": 1005056,
+      "pivotWGS84": [
+        18.35080066534246,
+        49.69157190340992
+      ],
+      "kotvaBpv": 335.8107604980469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350722748600248,
+            49.69163140798655
+          ],
+          [
+            18.35070837164682,
+            49.69160309512667
+          ],
+          [
+            18.350747179431867,
+            49.69159458488513
+          ],
+          [
+            18.350719578585885,
+            49.691541902691306
+          ],
+          [
+            18.35085220462582,
+            49.69151266235698
+          ],
+          [
+            18.3508956222282,
+            49.69159328547427
+          ],
+          [
+            18.350722748600248,
+            49.69163140798655
+          ]
+        ]
+      ],
+      "areaM2": 106.22759999916889,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 aktuální bílé štíty a červená střecha, 07/2023 doložená dvě jižní a tři východní okna a dvě sklepní štěrbiny; část aktuální fasády krytá vegetací. Výrazná nejistota některých střešních výšek, pracovní neúplná studie. Skryté líce neutrální. 7 kontrol otvorů, 424 DMP paprsků, P90 1.362 m, max 7.662 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201613-lubojackeho-2278-studie-v1.glb.gz",
+      "compressedSHA256": "49a23355baaee0e55e29eb65a47229f9d8c9697ef663c0cde083cfcd6c68702a",
+      "mapPreflight": {
+        "model": "BP-20201613",
+        "address": "Lubojackého 2278, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275568",
+        "iou": 0.9035,
+        "triangles": 2292
+      }
+    },
+    {
+      "modelId": "BP-27776239",
+      "file": "modely/BP-27776239-lubojackeho-3558-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 3558, Frýdek-Místek",
+      "so": "27776239",
+      "am": "28317271",
+      "bu": "BU.2249807",
+      "fingerprintSHA256": "bdf0dd0590af2c2115a9e9c2b35fe956eec9cae1913a9a7189bed1665c35ef38",
+      "bytes": 1055364,
+      "pivotWGS84": [
+        18.350113027959456,
+        49.69145239628527
+      ],
+      "kotvaBpv": 335.0350646972656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350141066611773,
+            49.69137099160356
+          ],
+          [
+            18.350208229349818,
+            49.69148910636309
+          ],
+          [
+            18.350110445100825,
+            49.6915125049718
+          ],
+          [
+            18.350107111195758,
+            49.691506095261225
+          ],
+          [
+            18.350094316393477,
+            49.691509270567714
+          ],
+          [
+            18.350097673746617,
+            49.69151550110399
+          ],
+          [
+            18.350052288071034,
+            49.691526446058
+          ],
+          [
+            18.35002038875345,
+            49.691471541769445
+          ],
+          [
+            18.350066464870316,
+            49.691460634858736
+          ],
+          [
+            18.3500702482322,
+            49.69146679862721
+          ],
+          [
+            18.350083145947654,
+            49.691463899691485
+          ],
+          [
+            18.350043823226635,
+            49.691394510169076
+          ],
+          [
+            18.350141066611773,
+            49.69137099160356
+          ]
+        ]
+      ],
+      "areaM2": 132.80700000026263,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 bílá severní fasáda s předsazeným horním objemem, dvě horní dvojitá okna, dolní vysoké okno, vstup a menší okno; dvě actual boční okna nad připojenou garáží. Skrytý zadní líc neutrální, nízký přístavek přibližný. 8 kontrol otvorů, 532 DMP paprsků, P90 0.139 m, max 3.831 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27776239-lubojackeho-3558-studie-v1.glb.gz",
+      "compressedSHA256": "6be35b8ae39ba9830c50fd3b6087c922f6a60b94d086d427707a75b00ec883f4",
+      "mapPreflight": {
+        "model": "BP-27776239",
+        "address": "Lubojackého 3558, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29946438",
+        "iou": 0.9264,
+        "triangles": 3505
+      }
+    },
+    {
+      "modelId": "BP-151078866",
+      "file": "modely/BP-151078866-lubojackeho-3965-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 3965, Frýdek-Místek",
+      "so": "151078866",
+      "am": "87032554",
+      "bu": "BU.4411217",
+      "fingerprintSHA256": "6b02875acf0dc197ac067d4e270d7b8859c6c33967dbe7ffa62b0fb47d807d16",
+      "bytes": 790456,
+      "pivotWGS84": [
+        18.349502107803776,
+        49.69161174976788
+      ],
+      "kotvaBpv": 334.5147399902344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349429041292353,
+            49.6915698074602
+          ],
+          [
+            18.349515332633906,
+            49.69154920518826
+          ],
+          [
+            18.349575702666545,
+            49.69165332100204
+          ],
+          [
+            18.349488133113887,
+            49.691674123617766
+          ],
+          [
+            18.349486654446693,
+            49.69167160587204
+          ],
+          [
+            18.349436134953446,
+            49.69158256015348
+          ],
+          [
+            18.349435208680337,
+            49.69158007283481
+          ],
+          [
+            18.349429041292353,
+            49.6915698074602
+          ]
+        ]
+      ],
+      "areaM2": 82.67614999949001,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 po dokončení (VDP 30.04.2025): bílá hmota, antracitový stojatý šev, dvě vysoká okna, vlevo vstup s bočním sklem a vpravo garáž. Zadní fasáda neutrální; výšky úzkých střešních pásů odvozeny z fotografie. 4 kontrol otvorů, 330 DMP paprsků, P90 0.761 m, max 6.436 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-151078866-lubojackeho-3965-studie-v1.glb.gz",
+      "compressedSHA256": "7a5877e93aaceee3b3bf955c9a89a374fd686fb278c6349710932e2406bef5dd",
+      "mapPreflight": {
+        "model": "BP-151078866",
+        "address": "Lubojackého 3965, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.31602147",
+        "iou": 0.9297,
+        "triangles": 928
+      }
+    },
+    {
+      "modelId": "BP-151078998",
+      "file": "modely/BP-151078998-lubojackeho-3966-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 3966, Frýdek-Místek",
+      "so": "151078998",
+      "am": "87032708",
+      "bu": "BU.4411219",
+      "fingerprintSHA256": "341b93ea0c5c480b0adba804688d4eebdd964e6e0352f5e2134d82b5135244c5",
+      "bytes": 784280,
+      "pivotWGS84": [
+        18.349588296379682,
+        49.69159099485042
+      ],
+      "kotvaBpv": 334.5185546875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349515332633906,
+            49.69154920518826
+          ],
+          [
+            18.349601335983294,
+            49.69152867722658
+          ],
+          [
+            18.349660968782892,
+            49.69163311331227
+          ],
+          [
+            18.349575702666545,
+            49.69165332100204
+          ],
+          [
+            18.349515332633906,
+            49.69154920518826
+          ]
+        ]
+      ],
+      "areaM2": 81.46845000004396,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 bílá hmota a antracitový stojatý šev, dvě horní okna, garáž vlevo a vstup vpravo. Samostatný objekt; zadní fasáda neutrální, část střešních výšek odhadnuta z fotografie. 4 kontrol otvorů, 326 DMP paprsků, P90 0.738 m, max 6.468 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-151078998-lubojackeho-3966-studie-v1.glb.gz",
+      "compressedSHA256": "b13bf191e2da9b9de0a46fddc4003fffecdb2e65e269c05ba6dc0befc9304fb3",
+      "mapPreflight": {
+        "model": "BP-151078998",
+        "address": "Lubojackého 3966, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.31602151",
+        "iou": 0.9296,
+        "triangles": 846
+      }
+    },
+    {
+      "modelId": "BP-151079234",
+      "file": "modely/BP-151079234-lubojackeho-3967-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 3967, Frýdek-Místek",
+      "so": "151079234",
+      "am": "87032741",
+      "bu": "BU.4411228",
+      "fingerprintSHA256": "093059e69005fb4a03ca9e3d613d716d487bf20c7765e9de92001c065302c7bb",
+      "bytes": 824376,
+      "pivotWGS84": [
+        18.34967612940694,
+        49.69157010608344
+      ],
+      "kotvaBpv": 334.4960632324219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349601335983294,
+            49.69152867722658
+          ],
+          [
+            18.34968691324425,
+            49.69150821596904
+          ],
+          [
+            18.349691646327575,
+            49.69150712317916
+          ],
+          [
+            18.349750691726488,
+            49.69161179755497
+          ],
+          [
+            18.349660968782892,
+            49.69163311331227
+          ],
+          [
+            18.349601335983294,
+            49.69152867722658
+          ]
+        ]
+      ],
+      "areaM2": 85.7503499998711,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 dvě vysoká okna s reálnými venkovními žaluziemi, vstup vlevo a garáž vpravo, dva východní skutečné otvory, bílé/antracitové materiály. Zadní fasáda neutrální; výšky nízkých pásů odvozeny z fotografie. 6 kontrol otvorů, 344 DMP paprsků, P90 0.820 m, max 6.876 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-151079234-lubojackeho-3967-studie-v1.glb.gz",
+      "compressedSHA256": "1495754fd3d44e464516a74dfc6535a7c8fca8de20f89c292d268d2af5e8b9c2",
+      "mapPreflight": {
+        "model": "BP-151079234",
+        "address": "Lubojackého 3967, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.31602159",
+        "iou": 0.9302,
+        "triangles": 1394
+      }
+    },
+    {
+      "modelId": "BP-155933264",
+      "file": "modely/BP-155933264-lubojackeho-3980-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 3980, Frýdek-Místek",
+      "so": "155933264",
+      "am": "88344479",
+      "bu": "BU.4516184",
+      "fingerprintSHA256": "c0db558e945c447ae3ed7afeae52e2ab767a52d04ed1d5c9706c8a94a7bde55c",
+      "bytes": 782956,
+      "pivotWGS84": [
+        18.349382161127423,
+        49.6916464549739
+      ],
+      "kotvaBpv": 334.7336120605469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349486654446693,
+            49.69167160587204
+          ],
+          [
+            18.349488133113887,
+            49.691674123617766
+          ],
+          [
+            18.349341183997755,
+            49.69170970191781
+          ],
+          [
+            18.3493274083667,
+            49.69168530199576
+          ],
+          [
+            18.34930319043196,
+            49.691690735441284
+          ],
+          [
+            18.349278893572276,
+            49.69164788977669
+          ],
+          [
+            18.349303158393628,
+            49.69164209798719
+          ],
+          [
+            18.34928824807932,
+            49.69161574065647
+          ],
+          [
+            18.349411220099462,
+            49.69158587986565
+          ],
+          [
+            18.349435208680337,
+            49.69158007283481
+          ],
+          [
+            18.349436134953446,
+            49.69158256015348
+          ],
+          [
+            18.349486654446693,
+            49.69167160587204
+          ]
+        ]
+      ],
+      "areaM2": 135.26135000074282,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "HISTORICKÁ studie stavu 09/2025 před oficiálním dokončením 04.03.2026. Dvě dolní dvojitá okna, široký tmavý vikýř, tři světlíky, střecha. Aktuální vzhled po dokončení neověřen, zadní/boční líce neutrální. 3 kontrol otvorů, 542 DMP paprsků, P90 0.576 m, max 6.321 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-155933264-lubojackeho-3980-studie-v1.glb.gz",
+      "compressedSHA256": "25ba852bd171ba29e8025ae339b951af3331947f02f8a3e69bca82fb12df95e1",
+      "mapPreflight": {
+        "model": "BP-155933264",
+        "address": "Lubojackého 3980, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.31797487",
+        "iou": 0.9237,
+        "triangles": 814
+      }
+    },
+    {
+      "modelId": "BP-20205848",
+      "file": "modely/BP-20205848-lubojackeho-2701-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 2701, Frýdek-Místek",
+      "so": "20205848",
+      "am": "20441959",
+      "bu": "BU.2423824",
+      "fingerprintSHA256": "0d9f65cc14ddde2e9cfbd56ec4286edd86a006b8b321794d942da361685d4372",
+      "bytes": 831216,
+      "pivotWGS84": [
+        18.35126184354349,
+        49.69119979224585
+      ],
+      "kotvaBpv": 335.5730895996094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35126355430732,
+            49.69125288617821
+          ],
+          [
+            18.351257550696726,
+            49.69124136667497
+          ],
+          [
+            18.351228611893564,
+            49.69124780378417
+          ],
+          [
+            18.351220735242695,
+            49.69124953561657
+          ],
+          [
+            18.351179800571774,
+            49.69117013215145
+          ],
+          [
+            18.35125170387257,
+            49.69115424054923
+          ],
+          [
+            18.351267595237363,
+            49.69115078448444
+          ],
+          [
+            18.351299965512545,
+            49.69114363400515
+          ],
+          [
+            18.351340912076967,
+            49.691222947841254
+          ],
+          [
+            18.351299663267813,
+            49.691232045698605
+          ],
+          [
+            18.351308107162687,
+            49.69124830146435
+          ],
+          [
+            18.351265994579343,
+            49.69125762244374
+          ],
+          [
+            18.35126355430732,
+            49.69125288617821
+          ]
+        ]
+      ],
+      "areaM2": 91.37305000034394,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 a 07/2023 výslovně neúplná studie, přední líc silně zakryt vegetací; omezeně doložený žlutý líc, jeden částečný dolní otvor a dva drobné boční horní otvory, vstup. Skryté líce neutrální. 4 kontrol otvorů, 368 DMP paprsků, P90 0.090 m, max 6.861 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205848-lubojackeho-2701-studie-v1.glb.gz",
+      "compressedSHA256": "a947bc459cb44ff7027f804e7faf2899b1ad936a5f1aa64982bf37b9f71c8408",
+      "mapPreflight": {
+        "model": "BP-20205848",
+        "address": "Lubojackého 2701, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275921",
+        "iou": 0.916,
+        "triangles": 490
+      }
+    },
+    {
+      "modelId": "BP-20205856",
+      "file": "modely/BP-20205856-lubojackeho-2702-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 2702, Frýdek-Místek",
+      "so": "20205856",
+      "am": "20441967",
+      "bu": "BU.2108597",
+      "fingerprintSHA256": "b7a05af6fe052b7ebec78484060b8da465939ddd4e9ff031ff1103aa4fe05220",
+      "bytes": 888716,
+      "pivotWGS84": [
+        18.35104204471604,
+        49.691272771759394
+      ],
+      "kotvaBpv": 335.6240234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351029395394907,
+            49.69131930593817
+          ],
+          [
+            18.351012825198666,
+            49.69132263435764
+          ],
+          [
+            18.35101044356294,
+            49.691317450149796
+          ],
+          [
+            18.35098129882787,
+            49.69132333446313
+          ],
+          [
+            18.350983680460825,
+            49.69132851867156
+          ],
+          [
+            18.350979972715926,
+            49.69132921681241
+          ],
+          [
+            18.35097744126354,
+            49.6913241145862
+          ],
+          [
+            18.35094357608098,
+            49.69125340178595
+          ],
+          [
+            18.351106859781147,
+            49.69122052582305
+          ],
+          [
+            18.351140725174776,
+            49.691291238576525
+          ],
+          [
+            18.351143106822907,
+            49.691296422781775
+          ],
+          [
+            18.35113924926327,
+            49.69129720291019
+          ],
+          [
+            18.3511367295189,
+            49.691292011099954
+          ],
+          [
+            18.351026875660963,
+            49.691314114125575
+          ],
+          [
+            18.351029395394907,
+            49.69131930593817
+          ]
+        ]
+      ],
+      "areaM2": 102.65430000128981,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 tyrkysové průčelí, dvě horní a dvě dolní pásová okna, západní vstup se stříškou a viditelným žebříkem. Střed krytý smrkem, zadní/východní líce neutrální. 5 kontrol otvorů, 411 DMP paprsků, P90 0.103 m, max 0.270 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20205856-lubojackeho-2702-studie-v1.glb.gz",
+      "compressedSHA256": "6c8da4adf368accc082bbafe436b6434afb552d17faf39b639b691882129103e",
+      "mapPreflight": {
+        "model": "BP-20205856",
+        "address": "Lubojackého 2702, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275922",
+        "iou": 0.9051,
+        "triangles": 1262
+      }
+    },
+    {
+      "modelId": "BP-20202458",
+      "file": "modely/BP-20202458-lubojackeho-2362-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 2362, Frýdek-Místek",
+      "so": "20202458",
+      "am": "20438567",
+      "bu": "BU.1814789",
+      "fingerprintSHA256": "f81db6ba1686065809817a2bfbac0352c3fcb42b2bbf38937ac71af2fa249e7a",
+      "bytes": 1193256,
+      "pivotWGS84": [
+        18.349569086348893,
+        49.69190263461897
+      ],
+      "kotvaBpv": 334.6739196777344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349466772263476,
+            49.69185007469662
+          ],
+          [
+            18.349592315210874,
+            49.69181864087697
+          ],
+          [
+            18.349671173848918,
+            49.691954724962045
+          ],
+          [
+            18.349546480035777,
+            49.69198710798553
+          ],
+          [
+            18.34951343451644,
+            49.69193033575517
+          ],
+          [
+            18.349499920595118,
+            49.6919071233109
+          ],
+          [
+            18.349466772263476,
+            49.69185007469662
+          ]
+        ]
+      ],
+      "areaM2": 157.4358500011731,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 béžová západní fasáda s 2+1 velkými okny ve dvou řadách, malé vodorovné, schodišťové okno, šest sklepních, skutečný hnědý vstup a horní střešní pás se šesti otvory. Východ a koncové líce neutrální; střešní konce přibližné. 24 kontrol otvorů, 627 DMP paprsků, P90 0.624 m, max 2.402 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202458-lubojackeho-2362-studie-v1.glb.gz",
+      "compressedSHA256": "537ce3f80c71311e0e2b12db3157c942ad93b207bb39401113f14425fbec99bb",
+      "mapPreflight": {
+        "model": "BP-20202458",
+        "address": "Lubojackého 2362, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275641",
+        "iou": 0.947,
+        "triangles": 2968
+      }
+    },
+    {
+      "modelId": "BP-20202466",
+      "file": "modely/BP-20202466-lubojackeho-2363-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 2363, Frýdek-Místek",
+      "so": "20202466",
+      "am": "20438575",
+      "bu": "BU.2440500",
+      "fingerprintSHA256": "c316c5917bb8f81a071c306964831923e7d41ec1736c8002d421914c3ba787c4",
+      "bytes": 1198840,
+      "pivotWGS84": [
+        18.349648892525487,
+        49.69203943051707
+      ],
+      "kotvaBpv": 334.58514404296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349751537676067,
+            49.692092064898944
+          ],
+          [
+            18.34962609705734,
+            49.692123775255695
+          ],
+          [
+            18.349591458022577,
+            49.692064298526134
+          ],
+          [
+            18.349578276242152,
+            49.692041736023505
+          ],
+          [
+            18.349546480035777,
+            49.69198710798553
+          ],
+          [
+            18.349671173848918,
+            49.691954724962045
+          ],
+          [
+            18.349751537676067,
+            49.692092064898944
+          ]
+        ]
+      ],
+      "areaM2": 158.0825499999337,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 béžová západní fasáda, 2+2 velká okna ve dvou řadách, malá vodorovná, schodišťové okno, šest sklepních, hnědý vstup a horní pás se šesti otvory. Východ a koncové líce neutrální; střešní konce přibližné. 26 kontrol otvorů, 634 DMP paprsků, P90 0.688 m, max 6.460 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202466-lubojackeho-2363-studie-v1.glb.gz",
+      "compressedSHA256": "f21fafdc305869fe35d6ace86ca85509d2652ba9a576aa81167f8137e410b658",
+      "mapPreflight": {
+        "model": "BP-20202466",
+        "address": "Lubojackého 2363, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275642",
+        "iou": 0.9481,
+        "triangles": 3047
+      }
+    },
+    {
+      "modelId": "BP-20186941",
+      "file": "modely/BP-20186941-lubojackeho-179-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 179, Frýdek-Místek",
+      "so": "20186941",
+      "am": "20422636",
+      "bu": "BU.2436987",
+      "fingerprintSHA256": "05ff8ed3e51bbb63127738b6294ac23fa0b0e378e7027a09b2706b3aebb99d58",
+      "bytes": 1115348,
+      "pivotWGS84": [
+        18.348417412211113,
+        49.69188774898507
+      ],
+      "kotvaBpv": 333.3937072753906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34848176670183,
+            49.691833710963635
+          ],
+          [
+            18.348530083323297,
+            49.69190982268618
+          ],
+          [
+            18.34836747935645,
+            49.691950222089666
+          ],
+          [
+            18.34833385937029,
+            49.6918935982639
+          ],
+          [
+            18.348322006998576,
+            49.69187363535597
+          ],
+          [
+            18.34830922577571,
+            49.69185226777326
+          ],
+          [
+            18.348333617182277,
+            49.69184657337994
+          ],
+          [
+            18.348361451936647,
+            49.69184007612008
+          ],
+          [
+            18.348382549804104,
+            49.691835102599136
+          ],
+          [
+            18.348393585332214,
+            49.69185493026503
+          ],
+          [
+            18.34848176670183,
+            49.691833710963635
+          ]
+        ]
+      ],
+      "areaM2": 128.07489999919198,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: béžová omítka, pravý kamenný líc, dvojitá okna, dvě vyšší výplně, obloukový vstup a dřevěné dveře, tři světlíky a dva komíny. Zadní líce neutrální. 6 kontrol otvorů, 515 DMP paprsků, P90 0.547 m, max 2.226 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186941-lubojackeho-179-studie-v1.glb.gz",
+      "compressedSHA256": "546648717b2a60707e0b1880e74596ab730892e3ca92e8d4e2d561f39e8b5f78",
+      "mapPreflight": {
+        "model": "BP-20186941",
+        "address": "Lubojackého 179, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274365",
+        "iou": 0.9246,
+        "triangles": 1602
+      }
+    },
+    {
+      "modelId": "BP-20206178",
+      "file": "modely/BP-20206178-lubojackeho-2735-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 2735, Frýdek-Místek",
+      "so": "20206178",
+      "am": "20442289",
+      "bu": "BU.2439748",
+      "fingerprintSHA256": "45623988e4575110fc406e4c9832d17ad378e31f907a68b3b7ffc8efd8ac353f",
+      "bytes": 999484,
+      "pivotWGS84": [
+        18.348153961523888,
+        49.6919549138965
+      ],
+      "kotvaBpv": 332.8058166503906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34826203399524,
+            49.69197581394758
+          ],
+          [
+            18.34814176477875,
+            49.6920105146652
+          ],
+          [
+            18.348113549821463,
+            49.69196997938165
+          ],
+          [
+            18.348048338100064,
+            49.691987862055086
+          ],
+          [
+            18.348015348800555,
+            49.69193704779941
+          ],
+          [
+            18.348080848391266,
+            49.69191909077411
+          ],
+          [
+            18.3480908520485,
+            49.69193723742295
+          ],
+          [
+            18.3482109712965,
+            49.69190261873568
+          ],
+          [
+            18.34823463317799,
+            49.69193649658393
+          ],
+          [
+            18.34827079961935,
+            49.69192585646963
+          ],
+          [
+            18.348287315940066,
+            49.691949505200945
+          ],
+          [
+            18.348251011386935,
+            49.69196013771192
+          ],
+          [
+            18.34826203399524,
+            49.69197581394758
+          ]
+        ]
+      ],
+      "areaM2": 124.16565000033006,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: šedý dvoupodlažní dům, šest dokumentovaných oken, nízká pravá garáž a dřevěná terasa. Výška garáže aproximovaná podle snímku; DMP zde zkreslen stromem, značný nesoulad. Zadní líce neutrální; NEÚPLNÉ ověření střechy. 7 kontrol otvorů, 497 DMP paprsků, P90 2.016 m, max 4.066 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206178-lubojackeho-2735-studie-v1.glb.gz",
+      "compressedSHA256": "dcecbf8f18b59839ef0ffaf1274eebe7f26834d70116244a1ea9c8c0fad73012",
+      "mapPreflight": {
+        "model": "BP-20206178",
+        "address": "Lubojackého 2735, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275950",
+        "iou": 0.8973,
+        "triangles": 1490
+      }
+    },
+    {
+      "modelId": "BP-20186924",
+      "file": "modely/BP-20186924-lubojackeho-177-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 177, Frýdek-Místek",
+      "so": "20186924",
+      "am": "20422610",
+      "bu": "BU.2432414",
+      "fingerprintSHA256": "0fd9c7969b1c94dcd339e0427909d900e2ba113c01abedb47c36f5121db96b1f",
+      "bytes": 942524,
+      "pivotWGS84": [
+        18.347904373420963,
+        49.692017135760096
+      ],
+      "kotvaBpv": 332.4967956542969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347901349527376,
+            49.69194935492447
+          ],
+          [
+            18.34791372689681,
+            49.691966369108954
+          ],
+          [
+            18.34795807261,
+            49.691952750870264
+          ],
+          [
+            18.34800371211302,
+            49.692040806610734
+          ],
+          [
+            18.347853658331964,
+            49.6920883936096
+          ],
+          [
+            18.34780749276802,
+            49.69199904554822
+          ],
+          [
+            18.34786720412803,
+            49.691980679482846
+          ],
+          [
+            18.347856807058783,
+            49.69196341346843
+          ],
+          [
+            18.347901349527376,
+            49.69194935492447
+          ]
+        ]
+      ],
+      "areaM2": 131.86034999997355,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: broskvové průčelí, dvě okna a čtyři větrací otvory, dvě boční okna, světlá plechová střecha a komín. Zadní líce neutrální. 8 kontrol otvorů, 526 DMP paprsků, P90 0.140 m, max 1.094 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186924-lubojackeho-177-studie-v1.glb.gz",
+      "compressedSHA256": "c24bca414c847ec486cf3978c69e3a7ac173cfcad14f0e412499fe48ff8c19da",
+      "mapPreflight": {
+        "model": "BP-20186924",
+        "address": "Lubojackého 177, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274363",
+        "iou": 0.926,
+        "triangles": 2085
+      }
+    },
+    {
+      "modelId": "BP-20186894",
+      "file": "modely/BP-20186894-lubojackeho-174-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 174, Frýdek-Místek",
+      "so": "20186894",
+      "am": "20422580",
+      "bu": "BU.2008498",
+      "fingerprintSHA256": "b7c15fefdb72ad99f6889421f6b7766f066035555dcfaad6346c20f7e452ab49",
+      "bytes": 922324,
+      "pivotWGS84": [
+        18.347702261757387,
+        49.69208626161571
+      ],
+      "kotvaBpv": 332.1365966796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347649642102898,
+            49.692151865951274
+          ],
+          [
+            18.347611081326363,
+            49.69206392937848
+          ],
+          [
+            18.34774139478393,
+            49.69202157136207
+          ],
+          [
+            18.347803577409508,
+            49.69210332002136
+          ],
+          [
+            18.347649642102898,
+            49.692151865951274
+          ]
+        ]
+      ],
+      "areaM2": 115.14015000034124,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: hrubé šedé průčelí se třemi okny a vodorovným pásem, dvě boční okna, tmavá střecha a komíny. Společná WFS hrana s dosud nemodelovaným 173 bez přesahu. Zadní líce neutrální. 5 kontrol otvorů, 461 DMP paprsků, P90 0.222 m, max 3.605 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186894-lubojackeho-174-studie-v1.glb.gz",
+      "compressedSHA256": "65a1de17be4d1c98ec2bc0136667a3be00d1d32e03f9232905f231b35229ed41",
+      "mapPreflight": {
+        "model": "BP-20186894",
+        "address": "Lubojackého 174, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274360",
+        "iou": 0.9223,
+        "triangles": 804
+      }
+    },
+    {
+      "modelId": "BP-20186886",
+      "file": "modely/BP-20186886-lubojackeho-173-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 173, Frýdek-Místek",
+      "so": "20186886",
+      "am": "20422571",
+      "bu": "BU.843506",
+      "fingerprintSHA256": "56ca1f6f8c2547b4bfff7814c5420beac979083b18a6dfc36294c4faa222c75c",
+      "bytes": 869828,
+      "pivotWGS84": [
+        18.34755618544524,
+        49.692123683289545
+      ],
+      "kotvaBpv": 331.9920349121094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347544867205585,
+            49.692058656817224
+          ],
+          [
+            18.347560595133654,
+            49.692079825926236
+          ],
+          [
+            18.347611081326363,
+            49.69206392937848
+          ],
+          [
+            18.347649642102898,
+            49.692151865951274
+          ],
+          [
+            18.3475210792421,
+            49.6921935984783
+          ],
+          [
+            18.34746106228227,
+            49.692111247113885
+          ],
+          [
+            18.347504441563284,
+            49.692097575782206
+          ],
+          [
+            18.3474872819947,
+            49.69207353054671
+          ],
+          [
+            18.347543100699905,
+            49.692056213415874
+          ],
+          [
+            18.347544867205585,
+            49.692058656817224
+          ]
+        ]
+      ],
+      "areaM2": 125.9334000007293,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: růžové průčelí se dvěma okny, boční dvě úzká okna a dvě soklové větrací výplně, červenohnědá střecha se dvěma světlíky. Přesná společná WFS hrana s 174, 96 kontrol paprsky. Zadní líc neutrální. 6 kontrol otvorů, 505 DMP paprsků, P90 0.160 m, max 0.901 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186886-lubojackeho-173-studie-v1.glb.gz",
+      "compressedSHA256": "d954ef8ac7615a8547db1a4d80662aa62a3bae105cbffe6ddd96713c0268fb41",
+      "mapPreflight": {
+        "model": "BP-20186886",
+        "address": "Lubojackého 173, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274359",
+        "iou": 0.9298,
+        "triangles": 1026
+      }
+    },
+    {
+      "modelId": "BP-20186851",
+      "file": "modely/BP-20186851-lubojackeho-170-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 170, Frýdek-Místek",
+      "so": "20186851",
+      "am": "20422547",
+      "bu": "BU.2450828",
+      "fingerprintSHA256": "dcf136606f8ea480234003334da52ab97248c3daf4a76f68429417dd765e54f3",
+      "bytes": 981440,
+      "pivotWGS84": [
+        18.347363208536034,
+        49.69218734066074
+      ],
+      "kotvaBpv": 331.48077392578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34735863503818,
+            49.69213077840029
+          ],
+          [
+            18.34736674451442,
+            49.69214214348068
+          ],
+          [
+            18.34738532431083,
+            49.69213621927768
+          ],
+          [
+            18.347400863278736,
+            49.692131210320206
+          ],
+          [
+            18.34746284873281,
+            49.69221339948365
+          ],
+          [
+            18.347334217833524,
+            49.69225458667377
+          ],
+          [
+            18.347272476210208,
+            49.69217159876941
+          ],
+          [
+            18.347302214800674,
+            49.69216331174748
+          ],
+          [
+            18.3472865664049,
+            49.69214259814896
+          ],
+          [
+            18.347352659439714,
+            49.69212223789988
+          ],
+          [
+            18.34735863503818,
+            49.69213077840029
+          ]
+        ]
+      ],
+      "areaM2": 118.05059999981313,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: skutečný přední příčný štít, tři dvojitá okna, soklový větrák, světlé pásy, dva světlíky a plechová střecha. Max-min fit DMP, okrajová odchylka výrazná; zadní líce neutrální. 4 kontrol otvorů, 470 DMP paprsků, P90 0.354 m, max 7.462 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186851-lubojackeho-170-studie-v1.glb.gz",
+      "compressedSHA256": "9b851af6316c0ac9338a09fd0fb69812fe8c48fe026b9db5a9c180a98223f74f",
+      "mapPreflight": {
+        "model": "BP-20186851",
+        "address": "Lubojackého 170, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274356",
+        "iou": 0.9351,
+        "triangles": 1517
+      }
+    },
+    {
+      "modelId": "BP-20206399",
+      "file": "modely/BP-20206399-lubojackeho-2757-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 2757, Frýdek-Místek",
+      "so": "20206399",
+      "am": "20442505",
+      "bu": "BU.2435741",
+      "fingerprintSHA256": "e5471ac794065624e6dd0f670f3cf0516552af8b696f724ef677e9f2f6dbc67d",
+      "bytes": 1056324,
+      "pivotWGS84": [
+        18.347032295083988,
+        49.6922386695035
+      ],
+      "kotvaBpv": 330.93341064453125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347113669384687,
+            49.69221166436683
+          ],
+          [
+            18.34714622177842,
+            49.692257311535194
+          ],
+          [
+            18.3470542501491,
+            49.692284095985066
+          ],
+          [
+            18.34706294450071,
+            49.69229630541779
+          ],
+          [
+            18.347003658484294,
+            49.692314604314916
+          ],
+          [
+            18.34692706142119,
+            49.69220697598256
+          ],
+          [
+            18.347055687205632,
+            49.69216795454604
+          ],
+          [
+            18.347091519758155,
+            49.69221829415428
+          ],
+          [
+            18.347113669384687,
+            49.69221166436683
+          ]
+        ]
+      ],
+      "areaM2": 136.67369999957737,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 dva pohledy: 4 okna v pravém šedém líci, vlevo skutečná prostorová lodžie, trojdílná okna, vstup s postranní výplní a malé horizontální okno. Zadní líce neutrální, přístřešek mimo WFS není zahrnut. 7 kontrol otvorů, 548 DMP paprsků, P90 0.200 m, max 6.158 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206399-lubojackeho-2757-studie-v1.glb.gz",
+      "compressedSHA256": "f223a19b139c9a64c9ce1f37f53308ca7a6c8f9feb5d3a1150b58a053bd70d3c",
+      "mapPreflight": {
+        "model": "BP-20206399",
+        "address": "Lubojackého 2757, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275972",
+        "iou": 0.9343,
+        "triangles": 760
+      }
+    },
+    {
+      "modelId": "BP-20186801",
+      "file": "modely/BP-20186801-lubojackeho-165-studie-v2.glb",
+      "version": 2,
+      "address": "Lubojackého 165, Frýdek-Místek",
+      "so": "20186801",
+      "am": "20422491",
+      "bu": "BU.2431740",
+      "fingerprintSHA256": "5f81369105ca55f7efc1f48d0e3e139ece8de9fb332a12b4ccc84a517ac975d0",
+      "bytes": 1196432,
+      "pivotWGS84": [
+        18.346703091355604,
+        49.692401447814504
+      ],
+      "kotvaBpv": 329.8603210449219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.346595978162746,
+            49.69238571083529
+          ],
+          [
+            18.346780719314587,
+            49.69233561537896
+          ],
+          [
+            18.34681214798619,
+            49.692388780334745
+          ],
+          [
+            18.346749550060455,
+            49.69240581380838
+          ],
+          [
+            18.346768711526327,
+            49.69243475185075
+          ],
+          [
+            18.346653059767924,
+            49.692472412611
+          ],
+          [
+            18.346595978162746,
+            49.69238571083529
+          ]
+        ]
+      ],
+      "areaM2": 126.41794999921694,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "V2: odstraněný přesah na přesné společné WFS hraně s K Hájku 166 (14.447093m), 96 reimportových stěnových kontrol. Původní fasády, otvory a souřadnice beze změny. 09/2025 severní břečťan jako procedurální studie, západní tmavé dřevo 4 trojitá+2 užší okna, nízká připojená garáž; zakryté části nezaměřené. 7 otvorů, 507 DMP P90 .188 m, max6.817 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186801-lubojackeho-165-studie-v2.glb.gz",
+      "compressedSHA256": "4d6bb79825320368cc8b5e03ae79633647e46af8f17ad1384f43c2587b8fee44",
+      "mapPreflight": {
+        "model": "BP-20186801",
+        "address": "Lubojackého 165, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274352",
+        "iou": 0.9148,
+        "triangles": 564
+      }
+    },
+    {
+      "modelId": "BP-20186789",
+      "file": "modely/BP-20186789-lubojackeho-163-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 163, Frýdek-Místek",
+      "so": "20186789",
+      "am": "20422474",
+      "bu": "BU.2428253",
+      "fingerprintSHA256": "4cb077aff26e5dc47370207fc77534f9bd13ee96aa4f0e1aee11086ac3f31b9e",
+      "bytes": 845616,
+      "pivotWGS84": [
+        18.34729835371584,
+        49.69246507123105
+      ],
+      "kotvaBpv": 330.6096496582031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.34727021833285,
+            49.692523474764556
+          ],
+          [
+            18.347267315581586,
+            49.692524397618946
+          ],
+          [
+            18.347220229368876,
+            49.6924633318566
+          ],
+          [
+            18.34723949980033,
+            49.69245744572496
+          ],
+          [
+            18.34722306966217,
+            49.69243632811537
+          ],
+          [
+            18.347323778494808,
+            49.69240443048542
+          ],
+          [
+            18.3473858670764,
+            49.69248689605044
+          ],
+          [
+            18.347378322280125,
+            49.69248927756172
+          ],
+          [
+            18.34727021833285,
+            49.692523474764556
+          ]
+        ]
+      ],
+      "areaM2": 93.59370000089984,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 žlutý čelní štít s valbičkou, tři bílá okna, zapuštěný vstup a schody. NEÚPLNÉ ověření: značný rozpor DMP terénových návratů a WFS u východní strany, ponechán publikovaný obrys a doložený typ střechy. Zadek neutrální. 4 kontrol otvorů, 374 DMP paprsků, P90 4.343 m, max 6.274 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186789-lubojackeho-163-studie-v1.glb.gz",
+      "compressedSHA256": "560ce24b8b2eeaf98393d7b7438859fee82002fefe015b2d9a704ce30eea7d93",
+      "mapPreflight": {
+        "model": "BP-20186789",
+        "address": "Lubojackého 163, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29274350",
+        "iou": 0.9252,
+        "triangles": 625
+      }
+    },
+    {
+      "modelId": "BP-20200391",
+      "file": "modely/BP-20200391-lubojackeho-2153-studie-v1.glb",
+      "version": 1,
+      "address": "Lubojackého 2153, Frýdek-Místek",
+      "so": "20200391",
+      "am": "20436432",
+      "bu": "BU.2432389",
+      "fingerprintSHA256": "bc7582415d607232cd54f46b75a409e8162fd44bdc1b7fa08e6cf86e155865b2",
+      "bytes": 858840,
+      "pivotWGS84": [
+        18.347559404780544,
+        49.692378239715644
+      ],
+      "kotvaBpv": 331.1829833984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.347595596150306,
+            49.69231924863762
+          ],
+          [
+            18.34765187737444,
+            49.692395077732066
+          ],
+          [
+            18.347535803017323,
+            49.69243172346868
+          ],
+          [
+            18.347523011362696,
+            49.69241468641983
+          ],
+          [
+            18.347491036953908,
+            49.69242411357748
+          ],
+          [
+            18.347470858798232,
+            49.69239656339132
+          ],
+          [
+            18.347480269243135,
+            49.69239374327197
+          ],
+          [
+            18.347501901688144,
+            49.69238681421347
+          ],
+          [
+            18.34748494518192,
+            49.692364404375276
+          ],
+          [
+            18.34747889915482,
+            49.69235640140457
+          ],
+          [
+            18.347595596150306,
+            49.69231924863762
+          ]
+        ]
+      ],
+      "areaM2": 95.90344999916852,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 bílý dům s červenou příčnou střechou, dvě přední a dvě východní okenní pole, částečně doložený západní vstup. Stromy zakrývají další části, zadní líce neutrální. 5 kontrol otvorů, 382 DMP paprsků, P90 0.482 m, max 1.410 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200391-lubojackeho-2153-studie-v1.glb.gz",
+      "compressedSHA256": "f3015f6df9ac687ecd1e6d4681974664445c58d2465f323ebe03179848f46a6c",
+      "mapPreflight": {
+        "model": "BP-20200391",
+        "address": "Lubojackého 2153, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29275448",
+        "iou": 0.911,
+        "triangles": 788
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
