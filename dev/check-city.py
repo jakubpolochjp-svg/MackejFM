@@ -105,7 +105,8 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     qa_args=['--enable-unsafe-swiftshader','--use-angle=swiftshader']
     if '--qa-gc-before-shots' in sys.argv: qa_args.append('--js-flags=--expose-gc')
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'),args=qa_args)
-    qa_viewport=({'width':480,'height':270} if '--qa-tiny-viewport' in sys.argv else
+    qa_viewport=({'width':320,'height':180} if '--qa-mini-viewport' in sys.argv else
+                 {'width':480,'height':270} if '--qa-tiny-viewport' in sys.argv else
                  {'width':720,'height':404} if '--qa-small-viewport' in sys.argv else {'width':1080,'height':608})
     page = browser.new_page(viewport=qa_viewport, timezone_id='UTC')
     errors = []

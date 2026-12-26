@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY541-TEST",
+  "stage": "CITY541-VERIFIED",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city541_pending_webgl",
+  "status": "city541_verified",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1247,7 +1247,7 @@
     "retainedOutsideBatch": 4,
     "excluded": "ROZPRACOVANE-KOSTEL (unfinished, outside placement manifest)"
   },
-  "integratedTotalAll": 532,
+  "integratedTotalAll": 541,
   "integratedThisCycleAll": 5,
   "cityStream": {
     "schema": 1,
@@ -1261,17 +1261,17 @@
     "farTriangles": 891353,
     "sourceImages": 1704,
     "sourceUniqueImages": 1132,
-    "webGL2ModelsPassed": 384,
-    "webGL2CellsPassed": 110,
-    "fallbackTargets": 384,
-    "visualComparisonPending": true,
-    "drivePending": true,
+    "webGL2ModelsPassed": 389,
+    "webGL2CellsPassed": 113,
+    "fallbackTargets": 389,
+    "visualComparisonPending": false,
+    "drivePending": false,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
-    "webGL2AllNewPassed": 0,
-    "webGL2ViewsPassed": 99,
+    "webGL2AllNewPassed": 5,
+    "webGL2ViewsPassed": 111,
     "webGL2Errors": 0,
-    "driveDistanceM": 36.907830457129684,
+    "driveDistanceM": 39.29313456640127,
     "driveStopped": true,
     "qualityPerformanceChecked": true,
     "qaReportSHA256": {
@@ -1325,22 +1325,34 @@
       "city536Isolated": "90ac4b356a99f19d430009f5eacd8e962e6f5140f9ccd048f6c173b6a06a7888",
       "city536VresovaQ1": "ce4460b0d2ef578ab6eff2d7d3c63a32c86f982170635383820c0ebde5f6da28",
       "city536TargetsQ1": "8167b90b653e4f5c913f9df7c067406b33454652642ea097a7f8055b5576d28a",
-      "city536EagerQ1": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073"
+      "city536EagerQ1": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073",
+      "city541EastQ1": "bc0ea0756bb9fe93aa882ffcbd42c5e20f976f6b6833abbb217400529107ccb7",
+      "city541TargetsQ1": "5e3aea90c8f690e8c029a0bb6e18923259f4f336016e92cff5263568f0496d5f",
+      "city541FallbackQ1": "f134d60cd3f6f22075df8f92ce976095c3cdd7ec38a1a7e56586c1fbbeceeae3",
+      "city541EagerQ1": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073",
+      "city541Isolated": "e547886897d0a36f4853ef787f311182c4f68d5de04acfc74071d67c6538160b",
+      "city541Q2DiagnosticLog": "8a8c83b37a21a8845af86d5a85738b8e12f93c7521593f415152cda4507232db",
+      "city541Q2MiniLog": "788c643d3720d23cfd06b32c899c8875a0b8d3b5051ebb75c7cfab236935de7f"
     },
     "expectedFallbackTargets": 389,
     "qaViewport": {
       "width": 480,
       "height": 270,
-      "quality": 2,
+      "quality": 1,
+      "ordinaryQ1Passed": true,
       "isolatedWidth": 720,
       "isolatedHeight": 404,
-      "ordinary480CrashQuality": [
-        2
+      "isolatedQuality": 2,
+      "isolatedQ2Passed": true,
+      "ordinaryQ2DiagnosticGcCrashBeforeNewCells": true,
+      "ordinaryQ2MiniViewport": [
+        320,
+        180
       ],
-      "diagnosticGcBeforeShots": true,
+      "ordinaryQ2MiniCrashBeforeNewCells": true,
+      "ordinaryQ2Passed": false,
       "ordinaryDirectCycleNotVerified": true,
-      "ordinaryQ1Pending": false,
-      "ordinaryQ1Passed": true
+      "productionSettingsChanged": false
     }
   },
   "latestIncrement": {
@@ -1355,7 +1367,7 @@
       "BP-25085875"
     ],
     "candidateTotal": 541,
-    "status": "packed_pending_webgl",
+    "status": "verified_webgl",
     "previousRelease": "bf5481c90678ffd0f9b7e75d58a3555296f128d7"
   }
 }
