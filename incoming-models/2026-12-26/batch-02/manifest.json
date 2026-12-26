@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR + 09/2025 street imagery",
+  "batch": 2,
+  "models": [
+    {
+      "modelId": "BP-20208987",
+      "file": "modely/BP-20208987-nad-rybnikem-3019-studie-v1.glb",
+      "version": 1,
+      "address": "Nad Rybníkem 3019, Frýdek-Místek",
+      "so": "20208987",
+      "am": "20445091",
+      "bu": "BU.2098778",
+      "fingerprintSHA256": "30d84293ed3d731406ed097abd5ccf65068f5c89f96d485405999c3c7f4cfd28",
+      "bytes": 1011304,
+      "pivotWGS84": [
+        18.351429628692404,
+        49.694483056510485
+      ],
+      "kotvaBpv": 326.82000732421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35122519213753,
+            49.694577662154614
+          ],
+          [
+            18.3511954328682,
+            49.694526575833954
+          ],
+          [
+            18.351185436686375,
+            49.694509422538765
+          ],
+          [
+            18.351125689058623,
+            49.694406876306076
+          ],
+          [
+            18.35112024433294,
+            49.69440702765035
+          ],
+          [
+            18.351072176349053,
+            49.69432046411944
+          ],
+          [
+            18.351103906687495,
+            49.69427357586611
+          ],
+          [
+            18.35123481738784,
+            49.69424261607281
+          ],
+          [
+            18.351309943024322,
+            49.694262724092106
+          ],
+          [
+            18.351368586016385,
+            49.69436520939921
+          ],
+          [
+            18.351332660672256,
+            49.69441439323654
+          ],
+          [
+            18.351334792301472,
+            49.69441830039401
+          ],
+          [
+            18.351322872349446,
+            49.694421163111286
+          ],
+          [
+            18.3513611908191,
+            49.694488691920085
+          ],
+          [
+            18.35137311078518,
+            49.69448582919895
+          ],
+          [
+            18.351402455896338,
+            49.69453689266116
+          ],
+          [
+            18.35151218892641,
+            49.69451045107997
+          ],
+          [
+            18.3516308335001,
+            49.69448287589661
+          ],
+          [
+            18.351703422849575,
+            49.694466028983555
+          ],
+          [
+            18.351807570164333,
+            49.69444081354537
+          ],
+          [
+            18.351886000109136,
+            49.69442185182448
+          ],
+          [
+            18.351930354230337,
+            49.69448790806656
+          ],
+          [
+            18.351956310588513,
+            49.694526603346596
+          ],
+          [
+            18.351834660370212,
+            49.69455482545957
+          ],
+          [
+            18.351787650186463,
+            49.694565411066826
+          ],
+          [
+            18.351768878417435,
+            49.694569610990335
+          ],
+          [
+            18.3516809346338,
+            49.6945911167214
+          ],
+          [
+            18.351648597321518,
+            49.69459799853914
+          ],
+          [
+            18.35154645341403,
+            49.69462278277328
+          ],
+          [
+            18.351419249891627,
+            49.694653044757665
+          ],
+          [
+            18.351316920754634,
+            49.69467817953647
+          ],
+          [
+            18.35128745096648,
+            49.69468440706251
+          ],
+          [
+            18.351241447705075,
+            49.69460544666504
+          ],
+          [
+            18.35122519213753,
+            49.694577662154614
+          ]
+        ]
+      ],
+      "areaM2": 1177.364299993962,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: veřejná severní fasáda krémová, hnědé rámy, vodorovný dřevěný pás a zelenotyrkysový spodek; 14 pozorovaných fasádních polí, čtyři výškové zóny DMP. Další stěny neutrální. Bez vnitřků, přístupových a bezpečnostních detailů. Blender 14 otvorů, 4709 DMP paprsků, P90 0.414 m, max 8.147 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208987-nad-rybnikem-3019-studie-v1.glb.gz",
+      "compressedSHA256": "9b402cc3b3a7eaa176a6ce7ed2531198a8ddbaf23d78d440cfc75a5ba2a13994",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276205",
+        "iou": 0.962
+      }
+    },
+    {
+      "modelId": "BP-27615073",
+      "file": "modely/BP-27615073-nad-rybnikem-3297-studie-v1.glb",
+      "version": 1,
+      "address": "Nad Rybníkem 3297, Frýdek-Místek",
+      "so": "27615073",
+      "am": "28153812",
+      "bu": "BU.1820822",
+      "fingerprintSHA256": "9242564ecbfc1a954a4b3d631a98b4ca6dfc4584aa150927a241021afaee9a7d",
+      "bytes": 531612,
+      "pivotWGS84": [
+        18.351940479897685,
+        49.694122246180974
+      ],
+      "kotvaBpv": 328.03973388671875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351965093211998,
+            49.694073576796484
+          ],
+          [
+            18.351975435283133,
+            49.69407107830762
+          ],
+          [
+            18.351997343581097,
+            49.69411306979262
+          ],
+          [
+            18.35201839430406,
+            49.694147795428705
+          ],
+          [
+            18.35190467415763,
+            49.69417176207585
+          ],
+          [
+            18.35186320331514,
+            49.69409855569177
+          ],
+          [
+            18.35187167970459,
+            49.69409649588372
+          ],
+          [
+            18.351965093211998,
+            49.694073576796484
+          ]
+        ]
+      ],
+      "areaM2": 76.1870499998331,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: nízká bílá fasáda s dvěma šedými obdélníkovými poli a nízkým soklem, ostatní strany neutrální; nízká střecha s DMP okrajovými/vegetačními návraty. Blender 2 otvorů, 303 DMP paprsků, P90 0.219 m, max 8.032 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27615073-nad-rybnikem-3297-studie-v1.glb.gz",
+      "compressedSHA256": "f83bb531f024ba515c9d8abdea48ef72d83a9190cb3c58bd8d6fadbdadc16e7e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29931551",
+        "iou": 0.91
+      }
+    },
+    {
+      "modelId": "BP-101005423",
+      "file": "modely/BP-101005423-nad-rybnikem-3851-studie-v1.glb",
+      "version": 1,
+      "address": "Nad Rybníkem 3851, Frýdek-Místek",
+      "so": "101005423",
+      "am": "80609716",
+      "bu": "BU.335656",
+      "fingerprintSHA256": "a6c362a83abf9c782c30264b0a3b36d690409dc89888b291807be2dbaabeb12d",
+      "bytes": 533508,
+      "pivotWGS84": [
+        18.349473260329095,
+        49.69445854288642
+      ],
+      "kotvaBpv": 320.7860107421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349426541472443,
+            49.69453039906423
+          ],
+          [
+            18.34939105065794,
+            49.694417908685125
+          ],
+          [
+            18.34953755430262,
+            49.6943985473154
+          ],
+          [
+            18.34956262388193,
+            49.69447482157955
+          ],
+          [
+            18.349492640893658,
+            49.694484501889676
+          ],
+          [
+            18.349504146402513,
+            49.69451987534283
+          ],
+          [
+            18.349426541472443,
+            49.69453039906423
+          ]
+        ]
+      ],
+      "areaM2": 117.29724999977043,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: žlutookrová hlavní hmota, hnědočervená střecha, nižší severní část s dřevěným vzhledem a jedním viditelným tmavým polem. Neviditelné otvory zůstávají neutrální, přesný spoj střech nejistý. Blender 1 otvorů, 467 DMP paprsků, P90 0.223 m, max 4.155 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-101005423-nad-rybnikem-3851-studie-v1.glb.gz",
+      "compressedSHA256": "c7c12684bbcbd68959c643f84aabe891a090eaf25d71d8ec2053692e28a55a42",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.31385142",
+        "iou": 0.9163
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
