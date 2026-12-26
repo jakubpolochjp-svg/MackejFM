@@ -1,5 +1,8 @@
 # Changelog
 
+## 26. 12. 2026 – CITY514
+- Purkyně: 5 samostatných pracovních GLB a 3 lazy buňky, celkem 514 ID. 37 nových textur, 10/10 běžných severních pohledů, pět nových modelů a tři unload/reload cykly ověřeny v reálné scéně. Výkon a jízda 38,29 m; Node 24/24, SHA/PNG/LOD všech 362 lazy. Starých 509 beze změny, skryté fasády neutrální.
+
 ## 26. 12. 2026 – CITY509
 - Nad Rybníkem: 5 nových samostatných pracovních GLB a 5 lazy buněk (509 celkem), původní 504 nezměněny. 26 nových textur, skutečné WebGL render/LOD/fallback 5/5, běžné herní pohledy 5/5 a Výkon/jízda 35,13 m. Node 24/24, SHA/PNG/LOD všech 357 lazy. Nezdokumentované části neutrální.
 

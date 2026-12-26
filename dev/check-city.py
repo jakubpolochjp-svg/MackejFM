@@ -51,6 +51,18 @@ html = html.replace(marker, (HERE / 'square-route.js').read_text() + marker + ''
       fallbackHidden:[...(FM_CITY_STREAM.fallback.get(id)||[])].every(o=>!o.visible),
       gl:renderer.capabilities.isWebGL2,glError:renderer.getContext().getError()};
   };
+  window.squareRoute.cycleCell=async id=>{
+    const c=[...FM_CITY_STREAM.cells.values()].find(c=>c.ids.includes(id));
+    if(!c||!FM_CITY_STREAM.isActive(id))throw Error('Missing active cell for fallback test '+id);
+    FM_CITY_STREAM.forceUnload(c.name);
+    const restored=c.ids.map(id=>({id,active:FM_CITY_STREAM.isActive(id),
+      count:FM_CITY_STREAM.fallback.get(id)?.size||0,
+      visible:[...(FM_CITY_STREAM.fallback.get(id)||[])].every(o=>o.visible)}));
+    const ok=await FM_CITY_STREAM.forceLoad(c.name);
+    const reload=c.ids.map(id=>({id,active:FM_CITY_STREAM.isActive(id),
+      hidden:[...(FM_CITY_STREAM.fallback.get(id)||[])].every(o=>!o.visible)}));
+    return {name:c.name,restored,reload,ok};
+  };
   window.squareRoute.fallbackQA=(ids)=>ids.map(id=>({id,active:FM_CITY_STREAM.isActive(id),count:FM_CITY_STREAM.fallback.get(id)?.size||0,
     restored:[...(FM_CITY_STREAM.fallback.get(id)||[])].every(o=>o.visible)}));
   window.squareRoute.stream=()=>{const active=FM_CITY_STREAM?.active||new Map();
@@ -188,7 +200,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     if '--purkyne-only' in sys.argv:
         assert '--purkyne' in sys.argv
         shots={k:v for k,v in shots.items() if k.startswith('purkyne-') or k=='vykon'}
-    detailedQA={}
+    if '--north-all' in sys.argv:
+        assert '--purkyne' in sys.argv and '--nad-all-five' in sys.argv
+        shots={k:v for k,v in shots.items() if k.startswith(('purkyne-','nad-rybnikem-')) or k=='vykon'}
+    detailedQA={}; cycled={}
     planById={p['id']:p for p in json.loads((root/'tools/staged-map-plan.json').read_text())['models']}
     streamById={r['id']:r for r in json.loads((root/'tools/city-stream-registry.json').read_text())['models'].values()}
     for name, pose in shots.items():
@@ -223,9 +238,17 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
             assert len(v['textures'])>=r['images'] and all(t['w']>0 and t['h']>0 and t['loaded'] and t['space']=='srgb' for t in v['textures']),v
             detailedQA[target]=v
             (out/'target-qa.json').write_text(json.dumps(detailedQA,indent=2))
+            if '--cycle-target-cells' in sys.argv and r['cell'] not in cycled:
+                q=page.evaluate('id=>squareRoute.cycleCell(id)',target)
+                assert q['ok'] and all(z['count']>0 and not z['active'] and z['visible'] for z in q['restored']) and all(z['active'] and z['hidden'] for z in q['reload']),q
+                cycled[r['cell']]=q
+                (out/'cycle-qa.json').write_text(json.dumps(cycled,indent=2))
+
         if '--target-qa' in sys.argv and name=='vykon' and detailedQA:
             restored=page.evaluate('ids=>squareRoute.fallbackQA(ids)',list(detailedQA))
-            assert all(v['count']>0 and not v['active'] and v['restored'] for v in restored),restored
+            # Far camera invokes ordinary outer distance culling, so restored fallback meshes may correctly remain invisible.
+            # The explicit cell cycle above proves visibility restoration at the unloading transition before outer culling.
+            assert all(v['count']>0 and not v['active'] for v in restored),restored
             (out/'fallback-qa.json').write_text(json.dumps(restored,indent=2))
         try:
             page.screenshot(path=out / (name+'.png'),timeout=30000)

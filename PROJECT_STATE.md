@@ -1,8 +1,11 @@
 # MAČKEJ F-M — 20. 12. 2026
 
-## 26. 12. 2026 – CITY514 TEST, Purkyně
-- Pět dalších samostatných pracovních exteriérových studií 1796,2985,2986,2987,2988. Oficiální WFS/DMR/DMP, panoramata 09/2025, odvrácené strany neutrální. Čtyři bytové domy mají přesné tři společné právní hrany, 288 párových Blender kontrol a 48 párů střešních výšek. Samostatný rodinný domek 1796 má viditelný průnik střech aproximovaný z DMP, zakryté otvory neodvozeny.
-- Nových pět modelů a tři lazy buňky, 12 602 trojúhelníků a 37 PNG. Kandidát celkem 514 ID; 362 lazy v 99 buňkách, 152 eager, původní 509 beze změny. Zdrojová složka incoming-models/2026-12-26/batch-03. Skutečné herní QA zatím probíhá; main zůstává CITY509.
+## 26. 12. 2026 – CITY514, ověřený inkrement Purkyně
+- Pět samostatných pracovních exteriérových studií 1796, 2985–2988, WFS/DMR/DMP a datovaná veřejná panoramata 09/2025. Čtyři bytové domy: 96 kontrol otvorů, 3 společné právní hrany, 288 párových Blender kontrol (max. 2,36 µm), 48 párů střešních výšek (max. 0,115 m); celkem 3 864 DMP kontrol. U 1796 žádné zakryté fasádní otvory nebyly odvozeny, střecha aproximovaná. Odvrácené strany neutrální, nejde o zaměřené kopie.
+- 5 nových samostatných detailů, 3 lazy buňky, 12 602 trojúhelníků a 37 PNG. Celkem 514 ID; 362 lazy v 99 buňkách, 152 eager, původní 509 beze změny. Zdroj incoming-models/2026-12-26/batch-03. 24/24 Node testů, SHA/LOD a 1 557 PNG (1 011 unikátních), mosty a Blender prošly.
+- 10/10 skutečných běžných herních severních pohledů (pět starších i pět nových), všech deset automaticky načteno, správné X/Z, UV, sRGB, LOD a fallback, bez page/WebGL chyb. Pět nových pohledů znovu prošlo v izolovaném testu včetně režimu Výkon, jízdy 38,29 m se zastavením a přímého unload/reload všech tří buněk: 5/5 původních fallbacků obnovených a při reloadu skrytých. Původní diagnostický předpoklad viditelnosti vzdálených fallbacků byl chybný (culling je mimo dosah správně skryje); test nyní ověřuje obnovení před cullingem. Kontaktní screenshoty vizuálně zkontrolovány. Dřívějších 15 standardních pohledů leží nejméně 632 m od nových buněk (dosah 360 m). FPS na cílovém zařízení nezměřeno.
+
+- Balicí kontrola: 153 JS, 299 122 984 B; ZIP CRC a launcher (nová/stará revize a poškozená data) prošly. Balíček se uživateli neposílá.
 
 ## 26. 12. 2026 – CITY509, ověřený inkrement Nad Rybníkem
 - Pět samostatných pracovních exteriérových studií 1441, 2298, 3019, 3297, 3851. Skutečné WFS hranice, DMR/DMP a datovaná veřejná panoramata 09/2025; barvy a textury původní. 25 ověřených fasádních polí, 6 192 kontrolních DMP paprsků, bez nedoložených vnitřků. Zakryté fasády neutrální, nejde o zaměřené kopie.
