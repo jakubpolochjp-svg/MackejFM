@@ -1,0 +1,457 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + 09/2025 and 06/2023 dated public street imagery + ČÚZK orthophoto",
+  "batch": 12,
+  "models": [
+    {
+      "modelId": "BP-25572032",
+      "file": "modely/BP-25572032-zatisi-3446-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3446, Frýdek-Místek (Frýdek)",
+      "so": "25572032",
+      "am": "26068991",
+      "bu": "BU.2280305",
+      "fingerprintSHA256": "7f1b09d7690f5a71a45f988741f6cf429f8ead1ced5f01e6b1bfeecbc4a99e93",
+      "bytes": 716872,
+      "pivotWGS84": [
+        18.354073086883112,
+        49.69754767103178
+      ],
+      "kotvaBpv": 335.0224609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354079485634415,
+            49.6975004255765
+          ],
+          [
+            18.354104249138054,
+            49.69749402849258
+          ],
+          [
+            18.354155809401245,
+            49.697577353551345
+          ],
+          [
+            18.354045052281048,
+            49.69760626803099
+          ],
+          [
+            18.353993365778827,
+            49.6975228457351
+          ],
+          [
+            18.354017841357045,
+            49.697516523053885
+          ],
+          [
+            18.354028457788708,
+            49.69750023388342
+          ],
+          [
+            18.35405453464221,
+            49.697493367698314
+          ],
+          [
+            18.354079485634415,
+            49.6975004255765
+          ]
+        ]
+      ],
+      "areaM2": 90.86494999949355,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "přímo č.p. 3446 na světle žlutém omítaném průčelí, tmavě červenohnědá keramická sedlová střecha s horní polovalbou, velké přesahy a tmavé svody. Dvě horní bílá okna s bílým příčným dělením (3 vodorovné řádky a 2 sloupce), dole jsou nad živým plotem zřetelně vidět 3 bílá pole (levé širší, prostřední úzké, pravé širší); spodní výšky jen aproximace, nezjišťovat zakryté vstupy. Dům vpravo s červenou valbou odlišit právním půdorysem, neslučovat. 5 kontrol otvorů, 360 DMP paprsků, P90 0.132 m, max 0.656 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-25572032-zatisi-3446-studie-v1.glb.gz",
+      "compressedSHA256": "3f967ca0182e43878c18cfbe8a8e8f9cc7860910b93a7faeda0adcbe31d67e09",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536051",
+        "iou": 0.92909
+      }
+    },
+    {
+      "modelId": "BP-120145260",
+      "file": "modely/BP-120145260-zatisi-3915-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3915, Frýdek-Místek (Frýdek)",
+      "so": "120145260",
+      "am": "85279552",
+      "bu": "BU.175240",
+      "fingerprintSHA256": "d3cbcc1f63b638ff50674abacf3bbc6f1b04b92a16b74969530d4f059117e25a",
+      "bytes": 686720,
+      "pivotWGS84": [
+        18.354302384188575,
+        49.69749472280829
+      ],
+      "kotvaBpv": 334.7137756347656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354205907136308,
+            49.69744746902585
+          ],
+          [
+            18.35431590793711,
+            49.69741688860994
+          ],
+          [
+            18.35435448476351,
+            49.69747504603171
+          ],
+          [
+            18.354398877607455,
+            49.69754191513114
+          ],
+          [
+            18.354288864861505,
+            49.697572585211454
+          ],
+          [
+            18.354205907136308,
+            49.69744746902585
+          ]
+        ]
+      ],
+      "areaM2": 130.7804999994114,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 stejné pano `wRhESmoZv5OFYT84yXLgOA` heading159 a 195, přímo označeno 3915 Zátiší. Bílá nízká moderní hmota s mělkou tmavě šedou pultovou střechou, viditelné hnědé konce krokví pod přesahy, tmavé žlaby a svod, komín, na uliční stěně dvě skutečná tmavá okenní pole se zavřenými černými žaluziemi, v pravém boku malé tmavé horizontální okno. Vchod neviditelný; další plochy neutrální. 3 kontrol otvorů, 523 DMP paprsků, P90 0.194 m, max 4.541 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-120145260-zatisi-3915-studie-v1.glb.gz",
+      "compressedSHA256": "1034ee37f5b9e55002c46604d3a33eec76c0e708fbaba30e5c7ba4a49cb74a01",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1233641910",
+        "iou": 0.94832
+      }
+    },
+    {
+      "modelId": "BP-26838117",
+      "file": "modely/BP-26838117-zatisi-3520-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3520, Frýdek-Místek (Frýdek)",
+      "so": "26838117",
+      "am": "27358453",
+      "bu": "BU.2248163",
+      "fingerprintSHA256": "bfc95742806effd8e3ee1d0def5e36a6932e2627163ba2364434d470ca0792f0",
+      "bytes": 710544,
+      "pivotWGS84": [
+        18.353488411138986,
+        49.69703962801036
+      ],
+      "kotvaBpv": 333.7647399902344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35357981754746,
+            49.69706011039395
+          ],
+          [
+            18.353455408045292,
+            49.69709449886782
+          ],
+          [
+            18.353441333335894,
+            49.697073421829494
+          ],
+          [
+            18.353414406326767,
+            49.697069774099674
+          ],
+          [
+            18.3534036714077,
+            49.69705294135345
+          ],
+          [
+            18.353418187742015,
+            49.697037678986206
+          ],
+          [
+            18.35340491830276,
+            49.69701682673102
+          ],
+          [
+            18.35352929248547,
+            49.696982707072486
+          ],
+          [
+            18.35357981754746,
+            49.69706011039395
+          ]
+        ]
+      ],
+      "areaM2": 96.58690000092611,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "06/2023 pano `yRETYD0XdTrR62qGj9cdjg` (49.697179,18.353545 h337 heading195); carousel 06/2023 a 10/2011. Žlutá fasáda, lesklá velmi tmavá keramická polovalbová/sedlová krytina, tři uliční střešní okna, dva červené cihelné komíny, tmavý trojúhelný přístřešek nad levým vstupem (samotné dveře zakryté), dva skutečné bílé okenní otvory (malý uprostřed, větší vpravo). Levý plášť zakrytý, nepředpokládat další otvory. Sousední cihlový 3822 oddělen. 2 kontrol otvorů, 387 DMP paprsků, P90 0.634 m, max 6.398 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26838117-zatisi-3520-studie-v1.glb.gz",
+      "compressedSHA256": "015582e0e0ccd47b9faf7a2bcb2c14876d4e7b45e9effe36a085fceb2780f4e4",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536067",
+        "iou": 0.91031
+      }
+    },
+    {
+      "modelId": "BP-30075653",
+      "file": "modely/BP-30075653-zatisi-3522-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3522, Frýdek-Místek (Frýdek)",
+      "so": "30075653",
+      "am": "30724414",
+      "bu": "BU.2086689",
+      "fingerprintSHA256": "8b78dff610fe746c35dcee8d1913d0e3902fc992fdc85dd95c54da500fb4344c",
+      "bytes": 903188,
+      "pivotWGS84": [
+        18.35366462598452,
+        49.69728284251237
+      ],
+      "kotvaBpv": 334.33355712890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35370463704264,
+            49.697220375916544
+          ],
+          [
+            18.3537195196698,
+            49.697240595056115
+          ],
+          [
+            18.353728366503415,
+            49.697237833619155
+          ],
+          [
+            18.35375246333208,
+            49.697270560830574
+          ],
+          [
+            18.353744929834335,
+            49.6972728531608
+          ],
+          [
+            18.353759938888338,
+            49.69729316948399
+          ],
+          [
+            18.353664627486268,
+            49.69732311418124
+          ],
+          [
+            18.353671454413515,
+            49.6973326034254
+          ],
+          [
+            18.353618396715085,
+            49.69734899283595
+          ],
+          [
+            18.353569503425106,
+            49.69728250728023
+          ],
+          [
+            18.353616652293248,
+            49.69726768754783
+          ],
+          [
+            18.353605018261614,
+            49.69725134673463
+          ],
+          [
+            18.35370463704264,
+            49.697220375916544
+          ]
+        ]
+      ],
+      "areaM2": 106.96994999970775,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "06/2023 stejné pano `yRETYD0XdTrR62qGj9cdjg` heading35, přímo č.p. 3522 na fasádě. Béžový dům s červenohnědou sedlovou krytinou, dřevěnými přesahy/krokvemi, dva horní vysoké úzké otvory s jednotlivými vodorovnými dřevěnými francouzskými zábradlími, pravé spodní okno, vlevo spodní plocha zakrytá jehličnanem; nižší pultová garážová část vlevo s hnědými dvojkřídlými vraty a skutečný komín. Carousel pouze 06/2023, 10/2011. 4 kontrol otvorů, 427 DMP paprsků, P90 0.393 m, max 3.164 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075653-zatisi-3522-studie-v1.glb.gz",
+      "compressedSHA256": "8e380986ea8e8582036aae00b8eb9fa77d292fba4dc21d7d5a96416f17f17a50",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535871",
+        "iou": 0.91363
+      }
+    },
+    {
+      "modelId": "BP-30075670",
+      "file": "modely/BP-30075670-zatisi-3529-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3529, Frýdek-Místek (Frýdek)",
+      "so": "30075670",
+      "am": "30724431",
+      "bu": "BU.2086687",
+      "fingerprintSHA256": "f4fc9bdb47786b5606e999bbd0177acd214ccbec0044bac869a078da7d5888ae",
+      "bytes": 755956,
+      "pivotWGS84": [
+        18.354385513390874,
+        49.69718687186047
+      ],
+      "kotvaBpv": 334.1052551269531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354282526445036,
+            49.697247760478874
+          ],
+          [
+            18.354238837996085,
+            49.697185080763475
+          ],
+          [
+            18.35431203977469,
+            49.69716357369399
+          ],
+          [
+            18.354309343617416,
+            49.6971597257789
+          ],
+          [
+            18.354315252357466,
+            49.697158156087646
+          ],
+          [
+            18.35432441058498,
+            49.69717002940405
+          ],
+          [
+            18.35436756053183,
+            49.69715706465227
+          ],
+          [
+            18.354358978186887,
+            49.69714504256848
+          ],
+          [
+            18.354462037393265,
+            49.69711435072145
+          ],
+          [
+            18.354521308788115,
+            49.697198280460746
+          ],
+          [
+            18.354368397171694,
+            49.69724319245458
+          ],
+          [
+            18.354356130920152,
+            49.697226365773325
+          ],
+          [
+            18.354282526445036,
+            49.697247760478874
+          ]
+        ]
+      ],
+      "areaM2": 163.51454999914858,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "06/2023 pano `2wHEA6-kn826SsHE1R3QuA` (49.6970462,18.3540696 h336 heading60), datum carousel 06/2023 a 10/2011 pouze. Béžový dům s hnědou keramickou křížovou sedlovou krytinou, levý nižší garážový štít a hnědá garáž, střední skutečný hnědý vstup v ustoupení, na pravé fasádě tři úzké vertikální otvory částečně zakryté zelení (vymodelovat pouze potvrzené), vystouplý štítový vikýř se dvěma horními okny a dvojicí střešních oken vlevo, komín. Poloha/bearing souhlasí; číslo nečitelné. Nízká bílá stavba vlevo samostatná. 7 kontrol otvorů, 655 DMP paprsků, P90 0.361 m, max 2.152 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075670-zatisi-3529-studie-v1.glb.gz",
+      "compressedSHA256": "d12bf45ec522d3e5e00681f94bb5dcf78599ca82b8bddc6ed8879657035a44da",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535859",
+        "iou": 0.9201
+      }
+    },
+    {
+      "modelId": "BP-97266566",
+      "file": "modely/BP-97266566-zatisi-3822-studie-v1.glb",
+      "version": 1,
+      "address": "Zátiší 3822, Frýdek-Místek (Frýdek)",
+      "so": "97266566",
+      "am": "79372261",
+      "bu": "BU.382248",
+      "fingerprintSHA256": "93f4ed21dde09fe957e39fa8746a7a66a2f6b7fff8f9389145ad13dfed7f7cd6",
+      "bytes": 836212,
+      "pivotWGS84": [
+        18.353785051953025,
+        49.69692752104843
+      ],
+      "kotvaBpv": 332.4825439453125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.353623606277175,
+            49.69688169459549
+          ],
+          [
+            18.353726431007985,
+            49.69685279514198
+          ],
+          [
+            18.353746092160225,
+            49.69688221032139
+          ],
+          [
+            18.353892457515368,
+            49.69684054816247
+          ],
+          [
+            18.3539614414778,
+            49.69694486399299
+          ],
+          [
+            18.353858813402955,
+            49.69697332331602
+          ],
+          [
+            18.3538644232573,
+            49.696981482308594
+          ],
+          [
+            18.353717275659946,
+            49.69702274047013
+          ],
+          [
+            18.353711977209535,
+            49.69701432791188
+          ],
+          [
+            18.353699134336228,
+            49.697017861957775
+          ],
+          [
+            18.35363033329388,
+            49.69691427787854
+          ],
+          [
+            18.353642888200245,
+            49.69691081822374
+          ],
+          [
+            18.353623606277175,
+            49.69688169459549
+          ]
+        ]
+      ],
+      "areaM2": 298.9325499999104,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "06/2023 stejné pano `2wHEA6-kn826SsHE1R3QuA` heading237, carousel 06/2023 a 10/2011. Pano přímo označeno 3822. Velká jednopodlažní právní hmota, hlavní červená cihlová fasáda a tmavá šedá nízká sedlová krytina s plechovými/panelovými vodorovnými řadami, skutečný komín a malý anténní/satelitní detail. V uliční cihlové stěně dlouhý pás: 2+2 horizontální skutečná prosklená pole se širokou šedou neprůhlednou střední vložkou. Levý bok 2 štíhlé vertikální tmavé otvory a malý štítový vent. Vpravo bílý nízký rovný fasádní předsazený díl: dvoukřídlé prosklení/vstup a široká šedá vrata; ověřit WFS, jestli tvoří stejnou stavbu, a oddělené výškové roviny. Sousední žlutý 3520 nemíchat. 7 kontrol otvorů, 1195 DMP paprsků, P90 0.162 m, max 4.817 m. Výšky, zakryté části, okrajové anomálie DMP a detailní rozměry aproximace; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-97266566-zatisi-3822-studie-v1.glb.gz",
+      "compressedSHA256": "d0eca9a960e6412b133988244544414fbb2480cfea634971149983ead5cfb738",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.938094974",
+        "iou": 0.94932
+      }
+    }
+  ]
+}

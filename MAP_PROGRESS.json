@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY546-VERIFIED",
+  "stage": "CITY552-CANDIDATE",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city546_verified",
+  "status": "city552_pending_game_qa",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1247,28 +1247,28 @@
     "retainedOutsideBatch": 4,
     "excluded": "ROZPRACOVANE-KOSTEL (unfinished, outside placement manifest)"
   },
-  "integratedTotalAll": 546,
-  "integratedThisCycleAll": 5,
+  "integratedTotalAll": 552,
+  "integratedThisCycleAll": 6,
   "cityStream": {
     "schema": 1,
-    "models": 394,
-    "cells": 115,
+    "models": 400,
+    "cells": 116,
     "catalog": "fm-data/city-stream-catalog.js",
     "registry": "tools/city-stream-registry.json",
     "mapPlan": "tools/staged-map-plan.json",
-    "runtimeJSBytes": 292827653,
-    "nearTriangles": 996899,
-    "farTriangles": 896833,
-    "sourceImages": 1730,
+    "runtimeJSBytes": 298616408,
+    "nearTriangles": 1002138,
+    "farTriangles": 902046,
+    "sourceImages": 1762,
     "sourceUniqueImages": 1153,
     "webGL2ModelsPassed": 394,
     "webGL2CellsPassed": 115,
     "fallbackTargets": 394,
-    "visualComparisonPending": false,
+    "visualComparisonPending": true,
     "drivePending": false,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
-    "webGL2AllNewPassed": 5,
+    "webGL2AllNewPassed": 0,
     "webGL2ViewsPassed": 121,
     "webGL2Errors": 0,
     "driveDistanceM": 39.29313456640127,
@@ -1342,7 +1342,7 @@
       "city546Q1R2Log": "7683cd36ec31a1cadf88242fc25675311f637157c3fceb86f121250545d16d4d",
       "city546IsolatedR2": "fb8cf684a0d64dc83ad3228b6d1aa5a6e9b3d9a1ce030dae8f5afdabe6844bd6"
     },
-    "expectedFallbackTargets": 394,
+    "expectedFallbackTargets": 400,
     "qaViewport": {
       "width": 480,
       "height": 270,
@@ -1364,17 +1364,18 @@
   },
   "latestIncrement": {
     "sources": [
-      "incoming-models/2026-12-26/batch-11/manifest.json"
+      "incoming-models/2026-12-26/batch-12/manifest.json"
     ],
     "models": [
-      "BP-99348161",
-      "BP-27675211",
-      "BP-51523639",
-      "BP-25710826",
-      "BP-42276501"
+      "BP-25572032",
+      "BP-120145260",
+      "BP-26838117",
+      "BP-30075653",
+      "BP-30075670",
+      "BP-97266566"
     ],
-    "candidateTotal": 546,
-    "status": "verified_webgl",
-    "previousRelease": "d167e1117245413f085e0b284bc416456eaf4d83"
+    "candidateTotal": 552,
+    "status": "candidate_pending_webgl",
+    "previousRelease": "c3502aa7cc84fccc1f65d04a8d4da7c3fbd99e65"
   }
 }
