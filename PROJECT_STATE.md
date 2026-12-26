@@ -1,5 +1,11 @@
 # MAČKEJ F-M — 20. 12. 2026
 
+## 26. 12. 2026 – CITY509, testovací inkrement Nad Rybníkem
+- Navíc tři samostatné pracovní studie 3019, 3297, 3851; půdorysy, DMR/DMP a datované veřejné fotografie. Přesná mapa BU.29276205 / BU.29931551 / BU.31385142. Všechny samostatné GLB jsou se zdroji, texturami, numerickým QA a náhledy v incoming-models/2026-12-26/batch-02; zakryté části jsou neutrální a nejde o zaměřené kopie.
+- Tři nezávislé nové buňky, 1 666 trojúhelníků a 16 PNG; všech 354 dosavadních lazy položek a katalog 93 buněk identické. Kandidát celkem 509 ID (152 eager a 357 lazy v 96 buňkách). Úplná data/SHA/LOD a 1 520 PNG (991 unikátních), 24/24 Node testů, mosty a Blender prošly. Nejde o potvrzenou integraci v main.
+- Kandidát CITY506: 2/2 individuální reálné WebGL2 kontroly modelů (10 srgb textur, poloha, LOD a fallback), 15/15 standardních snímků bez chyb. Při automatickém načítání nových severních pohledů software Chromium/SwiftShader dvakrát ukončil renderer (Target crashed). Příčina neověřená; main/development zůstávají CITY504. Porovnat původní katalog CITY504 na stejném místě, otestovat kvalitu a omezení paměti/načítání; nevydávat, dokud skutečná jízda a běžné načtení neprojdou.
+- dev/check-city.py NAME --stream --drive --nad-rybnikem --nad-only umožňuje znovu zkontrolovat severní ulici a Výkon bez opakování 15 už zachycených pohledů. --catalog-reference=/absolutni/soubor.js používá přesně referenční katalog, --qa-quality=0/1/2 nastaví kvalitu diagnostiky. Testovací nástroje nemění skutečný herní renderer.
+
 ## 26. 12. 2026 – CITY506, testovací inkrement Nad Rybníkem
 - Dvě samostatné částečné studie 1441 (SO20195613) a 2298 (SO20201818), podklady ČÚZK a veřejné panoramatické snímky 09/2025. Samostatné mapové ID BU.29275012 a BU.29275582, IoU 0,90794 / 0,91334, 8 ověřených otvorů a 713 paprsků střech. Nedoložené fasády neutrální, nejde o zaměřené kopie.
 - Zdrojové GLB, jejich přesná WGS84 poloha, Bpv a reprodukovatelné textury/QA u incoming-models/2026-12-26/batch-01. Katalog doplněn o dva nové samostatné lazy payloady; všech 504 starších ID, 91 buněk a SHA beze změny. Nové dvě buňky, 1 416 blízkých/vzdálených trojúhelníků a 10 PNG. Celkový kandidát 506 modelů, 354 lazy/93 buněk, 1 504 PNG.

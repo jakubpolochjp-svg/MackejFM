@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY506-TEST",
+  "stage": "CITY509-TEST",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city506_candidate_pending_webgl",
+  "status": "city509_pending_normal_north_webgl",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1247,22 +1247,22 @@
     "retainedOutsideBatch": 4,
     "excluded": "ROZPRACOVANE-KOSTEL (unfinished, outside placement manifest)"
   },
-  "integratedTotalAll": 506,
-  "integratedThisCycleAll": 2,
+  "integratedTotalAll": 509,
+  "integratedThisCycleAll": 5,
   "cityStream": {
     "schema": 1,
-    "models": 354,
-    "cells": 93,
+    "models": 357,
+    "cells": 96,
     "catalog": "fm-data/city-stream-catalog.js",
     "registry": "tools/city-stream-registry.json",
     "mapPlan": "tools/staged-map-plan.json",
-    "runtimeJSBytes": 249448163,
-    "nearTriangles": 943091,
-    "farTriangles": 844375,
-    "sourceImages": 1504,
-    "sourceUniqueImages": 978,
-    "webGL2ModelsPassed": 352,
-    "webGL2CellsPassed": 91,
+    "runtimeJSBytes": 252085472,
+    "nearTriangles": 944757,
+    "farTriangles": 846041,
+    "sourceImages": 1520,
+    "sourceUniqueImages": 991,
+    "webGL2ModelsPassed": 354,
+    "webGL2CellsPassed": 93,
     "fallbackTargets": 354,
     "visualComparisonPending": true,
     "drivePending": true,
@@ -1278,16 +1278,24 @@
       "stream": "65185bf65e15990f2c6f1332ba2704a8b368ed495220b8819a38847453b288dd",
       "eager": "6e30d0f674fedb3977b7313b7773b5455f5929202f1d020a683f9f8a3c780073",
       "city": "5525cb4957d22641b840ef66d62db79d2a21ee76582abd2d3004f8a6818c5fda"
-    }
+    },
+    "expectedFallbackTargets": 357
   },
   "latestIncrement": {
-    "source": "incoming-models/2026-12-26/batch-01/manifest.json",
+    "sources": [
+      "incoming-models/2026-12-26/batch-01/manifest.json",
+      "incoming-models/2026-12-26/batch-02/manifest.json"
+    ],
     "models": [
       "BP-20195613",
-      "BP-20201818"
+      "BP-20201818",
+      "BP-20208987",
+      "BP-27615073",
+      "BP-101005423"
     ],
-    "candidateTotal": 506,
-    "status": "packed_pending_webgl",
-    "previousRelease": "a03fcb8925d087064be12da167e1afa02fe10c45"
+    "candidateTotal": 509,
+    "status": "packed_pending_normal_webgl",
+    "previousRelease": "a03fcb8925d087064be12da167e1afa02fe10c45",
+    "qaLimit": "CITY506: 15/15 standard views, both new individual WebGL2 cell tests passed; normal northern view crashed twice in SwiftShader, root cause not yet verified. No release."
   }
 }

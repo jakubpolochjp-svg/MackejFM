@@ -77,10 +77,20 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('**/Frydek-Mistek.html', lambda r: r.fulfill(content_type='text/html; charset=utf-8', body=html))
+    reference=next((v.split('=',1)[1] for v in sys.argv if v.startswith('--catalog-reference=')),None)
+    if reference:
+        catalog_body=Path(reference).read_text(encoding='utf-8')
+        assert catalog_body.startswith('window.FM_DATA.cityStream=')
+        page.route('**/fm-data/city-stream-catalog.js*',lambda r:r.fulfill(content_type='application/javascript',body=catalog_body))
+
     page.set_default_timeout(480000)
 
     page.on('console', lambda m: errors.append(m.text[:500]) if m.type=='error' and 'favicon' not in m.text and '404' not in m.text else None)
     quality='&q=0' if '--entries' in sys.argv else ''
+    requested_quality=next((v.split('=',1)[1] for v in sys.argv if v.startswith('--qa-quality=')),None)
+    if requested_quality is not None:
+        assert requested_quality in ('0','1','2')
+        quality='&q='+requested_quality
     if '--baseline' in sys.argv: quality+='&squareblock=12&citystream=0';count=132
     if '--fronts' in sys.argv:
         quality='&q=2'
@@ -138,7 +148,13 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         shots.update({'den-hotel':shots['hotel-detail'],'den-obchody':shots['obchody']})
     if '--day-check' in sys.argv and '--night' in sys.argv and '--paving' in sys.argv:
         shots.update({'den-kasna':shots['kasna'],'den-dlazba':shots['dlazba'],'den-radnicni':shots['radnicni']})
+    if '--nad-rybnikem' in sys.argv:
+        shots.update({'nad-rybnikem-1441':[1293,147,1272.8903888567247,126.30780527398589,6,2.4],
+                      'nad-rybnikem-2298':[1323,122,1303.3307923981422,102.6040452336352,6,3.8]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
+    if '--nad-only' in sys.argv:
+        assert '--nad-rybnikem' in sys.argv
+        shots={k:v for k,v in shots.items() if k.startswith('nad-rybnikem-') or k=='vykon'}
     for name, pose in shots.items():
         if '--stream' in sys.argv and name=='vykon': page.evaluate('squareRoute.setQuality(0)')
         if name in ('den-hotel','den-kasna'):
@@ -154,6 +170,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
             page.wait_for_timeout(600)
             page.wait_for_function('squareRoute.stream().loading===0')
         data[name]=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS(),stream:squareRoute.stream()})')
+        if name.startswith('nad-rybnikem-'):
+            target={'nad-rybnikem-1441':'BU.29275012','nad-rybnikem-2298':'BU.29275582'}[name]
+            assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
+
         try:
             page.screenshot(path=out / (name+'.png'),timeout=30000)
         except Exception as error:
