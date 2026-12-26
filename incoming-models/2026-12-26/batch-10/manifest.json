@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR + 09/2025 street imagery + ČÚZK orthophoto",
+  "batch": 10,
+  "models": [
+    {
+      "modelId": "BP-30075599",
+      "file": "modely/BP-30075599-vresova-3492-studie-v1.glb",
+      "version": 1,
+      "address": "Vřesová 3492, Frýdek-Místek (Frýdek)",
+      "so": "30075599",
+      "am": "30724350",
+      "bu": "BU.2088252",
+      "fingerprintSHA256": "dce83a7139531556a60ff67a5e599b637675641bf3b64e7795aac0d11b0773fd",
+      "bytes": 793576,
+      "pivotWGS84": [
+        18.352460907797607,
+        49.69864594993494
+      ],
+      "kotvaBpv": 334.04437255859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3525312803698,
+            49.6986448965457
+          ],
+          [
+            18.352542549458786,
+            49.69865977364645
+          ],
+          [
+            18.352418525083674,
+            49.69869968665974
+          ],
+          [
+            18.352409264077114,
+            49.6986875368361
+          ],
+          [
+            18.35236936244733,
+            49.69863526114702
+          ],
+          [
+            18.352493374978764,
+            49.69859543777236
+          ],
+          [
+            18.352504793884254,
+            49.69861023289309
+          ],
+          [
+            18.352532384728292,
+            49.69861093965308
+          ],
+          [
+            18.352547258122346,
+            49.69863016586658
+          ],
+          [
+            18.3525312803698,
+            49.6986448965457
+          ]
+        ]
+      ],
+      "areaM2": 85.7083000005805,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: světle béžový dům, červená sedlová krytina s 3 uličními střešními okny a dvěma dalšími doloženými ortofotem, zadní příčný štít podle DMP/ortofota, 2 komíny, krytý východní balkon se svislým dřevěným zábradlím a satelitem, skutečný dolní dvojokno v bay a uliční dvojokno, vstupní dřevěná stříška. Garáž vedle neztotožněna jako právní objekt. 4 kontrol otvorů, 342 DMP paprsků, P90 0.207 m, max 0.880 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075599-vresova-3492-studie-v1.glb.gz",
+      "compressedSHA256": "c110dad98f0ca5d919f282f94d539e0e466dc6e014b6a90b4064f074e1867194",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536074",
+        "iou": 0.90615
+      }
+    },
+    {
+      "modelId": "BP-26185024",
+      "file": "modely/BP-26185024-vresova-3453-studie-v1.glb",
+      "version": 1,
+      "address": "Vřesová 3453, Frýdek-Místek (Frýdek)",
+      "so": "26185024",
+      "am": "26696380",
+      "bu": "BU.2306385",
+      "fingerprintSHA256": "4104f026ef2c53ac244912f58df2fc3a2c7ceef363f96a2c02db046f8af60c83",
+      "bytes": 773716,
+      "pivotWGS84": [
+        18.353080170673152,
+        49.69843874141505
+      ],
+      "kotvaBpv": 335.2017822265625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35312812943853,
+            49.6983541771053
+          ],
+          [
+            18.353201820025696,
+            49.69845442119929
+          ],
+          [
+            18.352998994862546,
+            49.69851715727195
+          ],
+          [
+            18.352953417619222,
+            49.6984550949725
+          ],
+          [
+            18.353047809172416,
+            49.698425821944525
+          ],
+          [
+            18.3530198342064,
+            49.69838764764919
+          ],
+          [
+            18.35312812943853,
+            49.6983541771053
+          ]
+        ]
+      ],
+      "areaM2": 164.718900001375,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: béžová omítka a červenohnědá L-valba, skutečný komín, 8 dokumentovaných skupin střešních oken (jedno uliční a 7 ortofoto; rozměry přibližné), ustoupený vstup na třech dřevěných stojkách s diagonálním ztužením, prosklené mřížkové dveře, dvě úzká a dvě široká dvojokna. 5 kontrol otvorů, 660 DMP paprsků, P90 0.136 m, max 1.198 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26185024-vresova-3453-studie-v1.glb.gz",
+      "compressedSHA256": "d6a9ed9ee0b799abffe3cb3bf8e253dc31012c7e0c9193a72a3a9d3da978d8fc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536037",
+        "iou": 0.92704
+      }
+    },
+    {
+      "modelId": "BP-26124289",
+      "file": "modely/BP-26124289-vresova-3454-studie-v1.glb",
+      "version": 1,
+      "address": "Vřesová 3454, Frýdek-Místek (Frýdek)",
+      "so": "26124289",
+      "am": "26633361",
+      "bu": "BU.2314750",
+      "fingerprintSHA256": "7c9e94c6e445c09f33cf2456c249c303d03084c9672bb85258e4872d522aa2b8",
+      "bytes": 979488,
+      "pivotWGS84": [
+        18.353390216160292,
+        49.69834528614
+      ],
+      "kotvaBpv": 334.99212646484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.353244483504028,
+            49.69833991841971
+          ],
+          [
+            18.35338861616351,
+            49.69829515607434
+          ],
+          [
+            18.353383094944935,
+            49.69828844566644
+          ],
+          [
+            18.353464872060627,
+            49.6982630798648
+          ],
+          [
+            18.35352874283699,
+            49.69834906789029
+          ],
+          [
+            18.353508721678978,
+            49.698355364972734
+          ],
+          [
+            18.353515319367222,
+            49.698364480667905
+          ],
+          [
+            18.353442780075426,
+            49.69838728707074
+          ],
+          [
+            18.353438946349264,
+            49.69838256443144
+          ],
+          [
+            18.353305746554156,
+            49.698423507229975
+          ],
+          [
+            18.353244483504028,
+            49.69833991841971
+          ]
+        ]
+      ],
+      "areaM2": 194.43509999732487,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: moderní bílá nízká stavba s mělkou šedou kovovou střechou, vodorovný dřevěný pás pod eaves, šedý sokl, dřevěné dveře s úzkým prosklením/stupni, úzké a široké okno, částečně doložený levý otvor, dřevěná garáž. DMP východní okraj vykazuje skok téměř k terénu, fotograficky potvrzena souvislá krytina, hlavní rovina fitována mimo anomálii. 5 kontrol otvorů, 776 DMP paprsků, P90 0.073 m, max 3.801 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26124289-vresova-3454-studie-v1.glb.gz",
+      "compressedSHA256": "2cacf8c4e4cc5a5808d10fdc677cb37e38e9b2ed95b64432fc6e5f06a3ddb44f",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536058",
+        "iou": 0.929
+      }
+    },
+    {
+      "modelId": "BP-25629816",
+      "file": "modely/BP-25629816-vresova-3435-studie-v1.glb",
+      "version": 1,
+      "address": "Vřesová 3435, Frýdek-Místek (Frýdek)",
+      "so": "25629816",
+      "am": "26128519",
+      "bu": "BU.2312280",
+      "fingerprintSHA256": "d46299a3a2f99489f7dd1080304e0ae84f2f470428d767d09dea1351cab02443",
+      "bytes": 751640,
+      "pivotWGS84": [
+        18.352955006687775,
+        49.69879852222726
+      ],
+      "kotvaBpv": 334.28375244140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35297444630687,
+            49.698755824555654
+          ],
+          [
+            18.353009701842748,
+            49.69874260612833
+          ],
+          [
+            18.35307300097206,
+            49.69881701316554
+          ],
+          [
+            18.352922342929908,
+            49.69887016858141
+          ],
+          [
+            18.352840149150893,
+            49.698773246030946
+          ],
+          [
+            18.352955081039276,
+            49.69873265161855
+          ],
+          [
+            18.35297444630687,
+            49.698755824555654
+          ]
+        ]
+      ],
+      "areaM2": 143.68860000069253,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: krémová fasáda, červená křížová střecha s polovalbami podle dvou úhlů a DMP, bílá sekční garáž, dvě horní uliční okna, částečný dolní otvor, boční horní balkon s hnědými vodorovnými lištami. Lokální DMP na západě vykazuje nízké hodnoty, část stromů zakrývá fasády. 5 kontrol otvorů, 572 DMP paprsků, P90 0.400 m, max 3.399 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-25629816-vresova-3435-studie-v1.glb.gz",
+      "compressedSHA256": "f9cf482a19d21912de18cb0d39c0457362b2293748f17f753170f68644927ff2",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536033",
+        "iou": 0.93908
+      }
+    },
+    {
+      "modelId": "BP-25085875",
+      "file": "modely/BP-25085875-vresova-3303-studie-v1.glb",
+      "version": 1,
+      "address": "Vřesová 3303, Frýdek-Místek (Frýdek)",
+      "so": "25085875",
+      "am": "25565184",
+      "bu": "BU.2423068",
+      "fingerprintSHA256": "d856ebe264e86d347309a5f2e6f5b76c654058c54399fab4d070d70b7b797886",
+      "bytes": 822280,
+      "pivotWGS84": [
+        18.352472551613385,
+        49.6989698783475
+      ],
+      "kotvaBpv": 333.6373596191406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35238868943134,
+            49.69897767502476
+          ],
+          [
+            18.35241937973443,
+            49.698967453815726
+          ],
+          [
+            18.35238759319539,
+            49.69892013651509
+          ],
+          [
+            18.352483535347346,
+            49.69889284412148
+          ],
+          [
+            18.352566446818617,
+            49.699017237155864
+          ],
+          [
+            18.352470586526337,
+            49.69904390250544
+          ],
+          [
+            18.352440428768702,
+            49.69899902093654
+          ],
+          [
+            18.352413528807585,
+            49.699007916854676
+          ],
+          [
+            18.35238868943134,
+            49.69897767502476
+          ]
+        ]
+      ],
+      "areaM2": 122.33755000028759,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: bílý moderní dvoupodlažní dům s mělkou kovovou střechou s hlavním jedním sklonem dle DMP, široký přesah, doložené dřevěné obložení, horní nárožní prosklení ve dvou stěnách a další 3 horní pole, dvě dolní doložená pole, příslušná nižší dokumentovaná stříška přibližně. Velký sousední otevřený přístřešek mimo právní stopu není sloučen. 7 kontrol otvorů, 489 DMP paprsků, P90 0.060 m, max 1.101 m. Skryté plochy neutrální; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-25085875-vresova-3303-studie-v1.glb.gz",
+      "compressedSHA256": "bac998fe522ef62a13d8e34a1b2a1eb9500f58ac705b8444eaca6178ac9f9092",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535900",
+        "iou": 0.93985
+      }
+    }
+  ]
+}
