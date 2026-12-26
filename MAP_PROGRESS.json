@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY520-TEST",
+  "stage": "CITY520-VERIFIED",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "city520_pending_webgl",
+  "status": "city520_verified",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1261,17 +1261,17 @@
     "farTriangles": 863574,
     "sourceImages": 1589,
     "sourceUniqueImages": 1038,
-    "webGL2ModelsPassed": 364,
-    "webGL2CellsPassed": 100,
-    "fallbackTargets": 364,
-    "visualComparisonPending": true,
-    "drivePending": true,
+    "webGL2ModelsPassed": 368,
+    "webGL2CellsPassed": 102,
+    "fallbackTargets": 368,
+    "visualComparisonPending": false,
+    "drivePending": false,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
-    "webGL2AllNewPassed": 2,
-    "webGL2ViewsPassed": 39,
+    "webGL2AllNewPassed": 4,
+    "webGL2ViewsPassed": 51,
     "webGL2Errors": 0,
-    "driveDistanceM": 41.18173538537685,
+    "driveDistanceM": 40.71663884848171,
     "driveStopped": true,
     "qualityPerformanceChecked": true,
     "qaReportSHA256": {
@@ -1292,7 +1292,14 @@
       "city516North": "76289ef7f02470fd9a805cf5d2d3a03714cef5e1dba7a695bf028006baaf9fce",
       "city516Targets": "39706952350ccd6a7da972b494d1e816def0783ed4b78c7650e3274c59e2d844",
       "city516Cycles": "4484e0579b00772fc32a4fbe6886b61d7b277a462b09bdf153fb39bd519bf51b",
-      "city516Fallback": "edd1a6a5c761fe9c9c4b3cb6b0bb01c4608cb1c77a32af28d13d04df677ca592"
+      "city516Fallback": "edd1a6a5c761fe9c9c4b3cb6b0bb01c4608cb1c77a32af28d13d04df677ca592",
+      "city520North": "3ef1155ca35e1bb29de5954ecf346affec9e6a86447287db8b8a4a36d593bd3b",
+      "city520Targets": "fe5d794e4c85ed06b9d38cf77ca38c84bc566d30e864889bae444f8efd6b509e",
+      "city520Cycles": "5e7a77ccbe70e70c00abffa45272fa93788ba0c05430d424d55da787fa561a13",
+      "city520Fallback": "a0904c8dd280885635c1c12b50984d952d5790bd2741808cf20e2a77a5d1cce1",
+      "city520Clear1771": "e883a3d334fc20fd4bb4ba0bcaf5240643c1812b260047ecbbdf6adc3229b3d2",
+      "city520ClearTarget": "6746586e92eba68a46ec7dd91be8a409f62e99028311a533d6193cf9b778d2e8",
+      "city520ClearCycle": "b213550052d9eafba52d6a883978ddf9b26e173472ac47f76eff85a32808c4ac"
     },
     "expectedFallbackTargets": 368
   },
@@ -1307,7 +1314,7 @@
       "BP-20196971"
     ],
     "candidateTotal": 520,
-    "status": "packed_pending_webgl",
+    "status": "verified_webgl",
     "previousRelease": "f7c9b3afb538d373fe5f4fa8b868c56524e12355"
   }
 }

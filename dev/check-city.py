@@ -200,7 +200,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         shots.update({'horni-1765':[1208,-137,1235.3021421543376,-148.9105058354993,6.5,4.5],
                       'horni-1773':[1217,-188,1247.81488337818,-172.48563692674142,7,5],
                       'horni-1772':[1250,-233,1275.8375001564655,-219.2468857219076,4.5,3.8],
-                      'horni-1771':[1313,-244,1302.6901629669017,-220.46115843144662,5.5,3.5]})
+                      'horni-1771':[1299,-237,1302.6901629669017,-220.46115843144662,5.5,3.5]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
@@ -223,6 +223,9 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     if '--horni-north-affected' in sys.argv:
         assert '--horni-north' in sys.argv and '--horni-and-nad' in sys.argv
         shots={k:v for k,v in shots.items() if k!='nad-rybnikem-3297'}
+    if '--horni-1771-only' in sys.argv:
+        assert '--horni-north' in sys.argv
+        shots={k:v for k,v in shots.items() if k=='horni-1771'}
     detailedQA={}; cycled={}
     planById={p['id']:p for p in json.loads((root/'tools/staged-map-plan.json').read_text())['models']}
     streamById={r['id']:r for r in json.loads((root/'tools/city-stream-registry.json').read_text())['models'].values()}
