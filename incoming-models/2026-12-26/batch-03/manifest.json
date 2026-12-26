@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR + 09/2025 street imagery",
+  "batch": 3,
+  "models": [
+    {
+      "modelId": "BP-20208642",
+      "file": "modely/BP-20208642-purkyne-2985-studie-v1.glb",
+      "version": 1,
+      "address": "J. E. Purkyně 2985, Frýdek-Místek",
+      "so": "20208642",
+      "am": "20444753",
+      "bu": "BU.2439279",
+      "fingerprintSHA256": "1fc8964a60f90bc10e9c42116abb647eb3a439afab81be1908793a62eb1368ba",
+      "bytes": 1584044,
+      "pivotWGS84": [
+        18.350965625904625,
+        49.692024320390175
+      ],
+      "kotvaBpv": 336.2018127441406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351000782035594,
+            49.69192806627709
+          ],
+          [
+            18.351047518602496,
+            49.6920120302196
+          ],
+          [
+            18.35108670255469,
+            49.69208249443197
+          ],
+          [
+            18.3509316186737,
+            49.692121777466795
+          ],
+          [
+            18.350899975904593,
+            49.69206490251172
+          ],
+          [
+            18.350888607090383,
+            49.692044425158755
+          ],
+          [
+            18.350844231548773,
+            49.69196474188408
+          ],
+          [
+            18.351000782035594,
+            49.69192806627709
+          ]
+        ]
+      ],
+      "areaM2": 221.1403500009328,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: korálově červená východní fasáda se šedým středním pruhem; 4 řady tří skutečných lodžií, světlé panely, 2 okenní osy. Ostatní strany neutrální. Blender 24 kontrol otvorů, 886 DMP paprsků, P90 0.153 m, max 14.705 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208642-purkyne-2985-studie-v1.glb.gz",
+      "compressedSHA256": "30a11591d15d53f3f926494d916843b2a315f5213bb752f7dd57087746fbe8da",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276179",
+        "iou": 0.9527
+      }
+    },
+    {
+      "modelId": "BP-20208651",
+      "file": "modely/BP-20208651-purkyne-2986-studie-v1.glb",
+      "version": 1,
+      "address": "J. E. Purkyně 2986, Frýdek-Místek",
+      "so": "20208651",
+      "am": "20444761",
+      "bu": "BU.1798234",
+      "fingerprintSHA256": "3ecb4b52ca0e2fb60ad97205d81319b05e5748797be47850e54686e9b5381d1a",
+      "bytes": 1424440,
+      "pivotWGS84": [
+        18.351052018872327,
+        49.69217879723548
+      ],
+      "kotvaBpv": 336.2221984863281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351135112318765,
+            49.69216961838023
+          ],
+          [
+            18.351172726544803,
+            49.692237198880036
+          ],
+          [
+            18.35116411234582,
+            49.69223925103345
+          ],
+          [
+            18.351016175206873,
+            49.69227387471426
+          ],
+          [
+            18.350984417589157,
+            49.69221681300606
+          ],
+          [
+            18.350973839548537,
+            49.69219773270953
+          ],
+          [
+            18.3509316186737,
+            49.692121777466795
+          ],
+          [
+            18.35108670255469,
+            49.69208249443197
+          ],
+          [
+            18.351120133104498,
+            49.69214271616165
+          ],
+          [
+            18.351135112318765,
+            49.69216961838023
+          ]
+        ]
+      ],
+      "areaM2": 217.81359999987762,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: tlumená červená, růžové lodžie, šedobílá zábradlí, hnědý spodní pás. 4 řady 3 lodžií a 2 okenní osy. Spodní části zčásti zakryté, zadní fasáda neověřena. Blender 24 kontrol otvorů, 871 DMP paprsků, P90 0.181 m, max 0.385 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208651-purkyne-2986-studie-v1.glb.gz",
+      "compressedSHA256": "3e02d8cce01d0cbb3aaebd9ec5d7899458ae6cc2fb08e58838d38d6c61e965ad",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276180",
+        "iou": 0.9522
+      }
+    },
+    {
+      "modelId": "BP-20208669",
+      "file": "modely/BP-20208669-purkyne-2987-studie-v1.glb",
+      "version": 1,
+      "address": "J. E. Purkyně 2987, Frýdek-Místek",
+      "so": "20208669",
+      "am": "20444770",
+      "bu": "BU.2432555",
+      "fingerprintSHA256": "6f6dabf459bdffc7d257bcc96bdf3a05e7c131483b472a30692c490bee26344e",
+      "bytes": 1424424,
+      "pivotWGS84": [
+        18.35112996529733,
+        49.69233637785205
+      ],
+      "kotvaBpv": 336.2383117675781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35121501876202,
+            49.69233174592457
+          ],
+          [
+            18.351251198760078,
+            49.69239753297535
+          ],
+          [
+            18.3510954781495,
+            49.692433171889284
+          ],
+          [
+            18.351064363941827,
+            49.69237650658148
+          ],
+          [
+            18.351052892056906,
+            49.692355752880175
+          ],
+          [
+            18.351008850782094,
+            49.69227563695239
+          ],
+          [
+            18.351016175206873,
+            49.69227387471426
+          ],
+          [
+            18.35116411234582,
+            49.69223925103345
+          ],
+          [
+            18.3512000629003,
+            49.69230466454338
+          ],
+          [
+            18.35121501876202,
+            49.69233174592457
+          ]
+        ]
+      ],
+      "areaM2": 222.15210000041407,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: tmavá červená plocha, žluté lodžie, bílé panely v červených rámech. 4 řady 3 lodžií, 2 okenní osy; zadní fasáda neověřena. Blender 24 kontrol otvorů, 887 DMP paprsků, P90 0.149 m, max 14.816 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208669-purkyne-2987-studie-v1.glb.gz",
+      "compressedSHA256": "f581197e3f620b0896600733c292991b8578c673803347a3be98e0d059130aa2",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276181",
+        "iou": 0.9533
+      }
+    },
+    {
+      "modelId": "BP-20208677",
+      "file": "modely/BP-20208677-purkyne-2988-studie-v1.glb",
+      "version": 1,
+      "address": "J. E. Purkyně 2988, Frýdek-Místek",
+      "so": "20208677",
+      "am": "20444788",
+      "bu": "BU.2439275",
+      "fingerprintSHA256": "037fbe1026930b6edb63c4ca089fd36c04c1958d0fa252eec60ad515acb6fdc6",
+      "bytes": 1495676,
+      "pivotWGS84": [
+        18.3512156061419,
+        49.692492260651925
+      ],
+      "kotvaBpv": 336.1910400390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351180203844063,
+            49.69258717314673
+          ],
+          [
+            18.351147737040094,
+            49.69252808733412
+          ],
+          [
+            18.351137273522713,
+            49.69250919383474
+          ],
+          [
+            18.3510954781495,
+            49.692433171889284
+          ],
+          [
+            18.351251198760078,
+            49.69239753297535
+          ],
+          [
+            18.351284124218054,
+            49.692457365880685
+          ],
+          [
+            18.351300856028942,
+            49.692487883659254
+          ],
+          [
+            18.35133569556922,
+            49.69255116056232
+          ],
+          [
+            18.351180203844063,
+            49.69258717314673
+          ]
+        ]
+      ],
+      "areaM2": 216.38894999865443,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: hrubá šedá omítka, krémové lodžie s jantarovými panely, zelené rámy, růžový spodní pás a horní průsvitné stříšky. Zadní fasáda neutrální. Blender 24 kontrol otvorů, 866 DMP paprsků, P90 0.179 m, max 14.895 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208677-purkyne-2988-studie-v1.glb.gz",
+      "compressedSHA256": "817b11bddce164f5b4405c284f7e8ddf3fbf0096989f1ec85c537c92a62819c0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276182",
+        "iou": 0.952
+      }
+    },
+    {
+      "modelId": "BP-20197225",
+      "file": "modely/BP-20197225-purkyne-1796-studie-v1.glb",
+      "version": 1,
+      "address": "J. E. Purkyně 1796, Frýdek-Místek",
+      "so": "20197225",
+      "am": "20433247",
+      "bu": "BU.2431299",
+      "fingerprintSHA256": "1ecaa361f131ab82d11dc0786b7f2a5f344dec5e50981106154963eff13eb864",
+      "bytes": 547168,
+      "pivotWGS84": [
+        18.351842122512004,
+        49.692827385253544
+      ],
+      "kotvaBpv": 335.6065979003906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.351798269872578,
+            49.6928651967815
+          ],
+          [
+            18.351779049281625,
+            49.69286964265783
+          ],
+          [
+            18.351765164056715,
+            49.69284713197817
+          ],
+          [
+            18.351784384640165,
+            49.69284268610404
+          ],
+          [
+            18.351759131537506,
+            49.69280393919048
+          ],
+          [
+            18.351877735226314,
+            49.69277239148373
+          ],
+          [
+            18.351928676812005,
+            49.69285081154477
+          ],
+          [
+            18.351828153585828,
+            49.69287812135044
+          ],
+          [
+            18.351817282027316,
+            49.692861280822505
+          ],
+          [
+            18.351798269872578,
+            49.6928651967815
+          ]
+        ]
+      ],
+      "areaM2": 88.95720000055735,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025: lososovočervená stěna, tmavá strmá střecha, doložené střešní okno a komín. Ostatní otvory zakryté vegetací, neodvozeny; průnik střech aproximovaný z DMP. Blender 0 kontrol otvorů, 354 DMP paprsků, P90 0.723 m, max 2.165 m; pracovní studie, nikoli zaměřená kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197225-purkyne-1796-studie-v1.glb.gz",
+      "compressedSHA256": "7fcabb1f0391e826572b545bdd0ea33c9e469835b4c72103fc4f14fa0c87263d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275164",
+        "iou": 0.9087
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}

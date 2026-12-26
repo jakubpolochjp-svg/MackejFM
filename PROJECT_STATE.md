@@ -1,5 +1,9 @@
 # MAČKEJ F-M — 20. 12. 2026
 
+## 26. 12. 2026 – CITY514 TEST, Purkyně
+- Pět dalších samostatných pracovních exteriérových studií 1796,2985,2986,2987,2988. Oficiální WFS/DMR/DMP, panoramata 09/2025, odvrácené strany neutrální. Čtyři bytové domy mají přesné tři společné právní hrany, 288 párových Blender kontrol a 48 párů střešních výšek. Samostatný rodinný domek 1796 má viditelný průnik střech aproximovaný z DMP, zakryté otvory neodvozeny.
+- Nových pět modelů a tři lazy buňky, 12 602 trojúhelníků a 37 PNG. Kandidát celkem 514 ID; 362 lazy v 99 buňkách, 152 eager, původní 509 beze změny. Zdrojová složka incoming-models/2026-12-26/batch-03. Skutečné herní QA zatím probíhá; main zůstává CITY509.
+
 ## 26. 12. 2026 – CITY509, ověřený inkrement Nad Rybníkem
 - Pět samostatných pracovních exteriérových studií 1441, 2298, 3019, 3297, 3851. Skutečné WFS hranice, DMR/DMP a datovaná veřejná panoramata 09/2025; barvy a textury původní. 25 ověřených fasádních polí, 6 192 kontrolních DMP paprsků, bez nedoložených vnitřků. Zakryté fasády neutrální, nejde o zaměřené kopie.
 - Mapová ID BU.29275012, BU.29275582, BU.29276205, BU.29931551, BU.31385142; přesné WGS84/Bpv a regenerovatelný source u incoming-models/2026-12-26/batch-01 a batch-02. Přidáno pět unikátních buněk bez náhrady předchozích 91, zachováno všech 504 starších ID, 152 eager a 357 lazy v 96 buňkách, 509 ve hře. Nové zdroje 3 082 blízkých/vzdálených trojúhelníků a 26 PNG.

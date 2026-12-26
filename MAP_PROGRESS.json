@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "stage": "CITY509-VERIFIED",
+  "stage": "CITY514-TEST",
   "baseLibraryId": "libfile_bfeea23dac5081918565d39d3b62c24a",
-  "status": "verified_city509",
+  "status": "city514_pending_webgl",
   "areas": [
     {
       "id": "zamecke-01",
@@ -1247,25 +1247,25 @@
     "retainedOutsideBatch": 4,
     "excluded": "ROZPRACOVANE-KOSTEL (unfinished, outside placement manifest)"
   },
-  "integratedTotalAll": 509,
+  "integratedTotalAll": 514,
   "integratedThisCycleAll": 5,
   "cityStream": {
     "schema": 1,
-    "models": 357,
-    "cells": 96,
+    "models": 362,
+    "cells": 99,
     "catalog": "fm-data/city-stream-catalog.js",
     "registry": "tools/city-stream-registry.json",
     "mapPlan": "tools/staged-map-plan.json",
-    "runtimeJSBytes": 252085472,
-    "nearTriangles": 944757,
-    "farTriangles": 846041,
-    "sourceImages": 1520,
+    "runtimeJSBytes": 259852397,
+    "nearTriangles": 957359,
+    "farTriangles": 858643,
+    "sourceImages": 1557,
     "sourceUniqueImages": 991,
     "webGL2ModelsPassed": 357,
     "webGL2CellsPassed": 96,
     "fallbackTargets": 357,
-    "visualComparisonPending": false,
-    "drivePending": false,
+    "visualComparisonPending": true,
+    "drivePending": true,
     "eagerRuntimeMaterialsPending": false,
     "webGL2EagerNewPassed": 20,
     "webGL2AllNewPassed": 5,
@@ -1284,23 +1284,21 @@
       "city509North": "1ce829cd83171ea16d266db045cccf6e490d7ef1b77990101fde6f3c17297a6f",
       "city504NorthReference": "e6295279f24deeaedc6f836909476ecd8692ce98e02947fe1c59aba0b8be1d3c"
     },
-    "expectedFallbackTargets": 357
+    "expectedFallbackTargets": 362
   },
   "latestIncrement": {
     "sources": [
-      "incoming-models/2026-12-26/batch-01/manifest.json",
-      "incoming-models/2026-12-26/batch-02/manifest.json"
+      "incoming-models/2026-12-26/batch-03/manifest.json"
     ],
     "models": [
-      "BP-20195613",
-      "BP-20201818",
-      "BP-20208987",
-      "BP-27615073",
-      "BP-101005423"
+      "BP-20208642",
+      "BP-20208651",
+      "BP-20208669",
+      "BP-20208677",
+      "BP-20197225"
     ],
-    "candidateTotal": 509,
-    "status": "verified",
-    "previousRelease": "a03fcb8925d087064be12da167e1afa02fe10c45",
-    "qaLimit": "Two earlier concurrent software Chromium runs crashed in normal northern view. Isolated reference CITY504 and candidate CITY509 passed all five new normal views including automatic stream, Výkon, drive; root cause of earlier crashes not established. 15 standard views CITY506 unchanged 3 later cells at least 843 m away. No user-device FPS measurement."
+    "candidateTotal": 514,
+    "status": "packed_pending_webgl",
+    "previousRelease": "7f9a1b15bd3fd403c2ea079e8c2369c9481f8a1a"
   }
 }

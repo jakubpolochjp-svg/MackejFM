@@ -34,6 +34,25 @@ html = html.replace(marker, (HERE / 'square-route.js').read_text() + marker + ''
       finite:g.attributes.color.array.every(v=>Number.isFinite(v)&&v>=0&&v<=1.00001),
       groups:g.groups.every(v=>v.materialIndex<mats.length),triangles:g.index.count/3};
   });
+  window.squareRoute.targetQA=(id)=>{
+    const m=FM_CITY_STREAM.active.get(id),l=m?.fmSquareLOD;
+    if(!m||!l)throw Error('Missing detailed model '+id);
+    const near=l.near,mats=Array.isArray(m.material)?m.material:[m.material],p=m.position;
+    const activeBefore=m.geometry===l.near||m.geometry===l.far;
+    window.FMSquareBlock.selectLOD(m,0,2);const nearOk=m.geometry===l.near;
+    window.FMSquareBlock.selectLOD(m,300*300,0);const farOk=m.geometry===l.far;
+    window.FMSquareBlock.selectLOD(m,0,2);
+    return {id,x:p.x,y:p.y,z:p.z,nearOk,farOk,activeBefore,parent:m.parent===scene,visible:m.visible,
+      colorFinite:near.attributes.color.array.every(v=>Number.isFinite(v)&&v>=0&&v<=1.00001),
+      uvFinite:near.attributes.uv.array.every(Number.isFinite),
+      groupsValid:near.groups.every(g=>g.materialIndex<mats.length),triangles:near.index.count/3,lodTriangles:l.far.index.count/3,
+      textures:mats.filter(mat=>mat.map).map(mat=>({w:mat.map.image?.width||0,h:mat.map.image?.height||0,loaded:mat.map.image?.complete!==false,space:mat.map.colorSpace})),
+      fallbackCount:FM_CITY_STREAM.fallback.get(id)?.size||0,
+      fallbackHidden:[...(FM_CITY_STREAM.fallback.get(id)||[])].every(o=>!o.visible),
+      gl:renderer.capabilities.isWebGL2,glError:renderer.getContext().getError()};
+  };
+  window.squareRoute.fallbackQA=(ids)=>ids.map(id=>({id,active:FM_CITY_STREAM.isActive(id),count:FM_CITY_STREAM.fallback.get(id)?.size||0,
+    restored:[...(FM_CITY_STREAM.fallback.get(id)||[])].every(o=>o.visible)}));
   window.squareRoute.stream=()=>{const active=FM_CITY_STREAM?.active||new Map();
     const wrong=[];for(const [id,m] of active){const l=m.fmSquareLOD;
       if(!m.parent||!OUTER_CULL.some(e=>e.o===m)||m.geometry!==(l.active?l.far:l.near)||
@@ -156,10 +175,22 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
                           'nad-rybnikem-3297':[1439,148,1438.7056246179243,130.9944907676523,4,2],
                           'nad-rybnikem-3851':[1276,77,1260.6957327441417,93.59022600084313,5,3.1]})
 
+    if '--purkyne' in sys.argv:
+        shots.update({'purkyne-2985':[1397,368,1368.3699090186076,364.3341889235462,8,7.5],
+                      'purkyne-2986':[1403,352,1374.6031616383366,347.1526562815644,8,7.5],
+                      'purkyne-2987':[1409,334,1380.2269962022008,329.6259097838237,8,7.5],
+                      'purkyne-2988':[1415,316,1386.405983137972,312.2880012506877,8,7.5],
+                      'purkyne-1796':[1408,280,1431.6091392410094,275.01410256016703,5,4.2]})
     if '--stream' in sys.argv and 'centrum' in shots: shots['vykon']=shots['centrum']
     if '--nad-only' in sys.argv:
         assert '--nad-rybnikem' in sys.argv
         shots={k:v for k,v in shots.items() if k.startswith('nad-rybnikem-') or k=='vykon'}
+    if '--purkyne-only' in sys.argv:
+        assert '--purkyne' in sys.argv
+        shots={k:v for k,v in shots.items() if k.startswith('purkyne-') or k=='vykon'}
+    detailedQA={}
+    planById={p['id']:p for p in json.loads((root/'tools/staged-map-plan.json').read_text())['models']}
+    streamById={r['id']:r for r in json.loads((root/'tools/city-stream-registry.json').read_text())['models'].values()}
     for name, pose in shots.items():
         if '--stream' in sys.argv and name=='vykon': page.evaluate('squareRoute.setQuality(0)')
         if name in ('den-hotel','den-kasna'):
@@ -178,7 +209,24 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('nad-rybnikem-'):
             target={'nad-rybnikem-1441':'BU.29275012','nad-rybnikem-2298':'BU.29275582','nad-rybnikem-3019':'BU.29276205','nad-rybnikem-3297':'BU.29931551','nad-rybnikem-3851':'BU.31385142'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
+        if name.startswith('purkyne-'):
+            target={'purkyne-2985':'BU.29276179','purkyne-2986':'BU.29276180','purkyne-2987':'BU.29276181','purkyne-2988':'BU.29276182','purkyne-1796':'BU.29275164'}[name]
+            assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
 
+
+        if '--target-qa' in sys.argv and (name.startswith('purkyne-') or name.startswith('nad-rybnikem-')) and not reference:
+            v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]
+            assert v['gl'] and not v['glError'] and v['nearOk'] and v['farOk'] and v['activeBefore'] and v['parent'] and v['visible'] and v['groupsValid'] and v['colorFinite'] and v['uvFinite'],v
+            assert v['fallbackCount'] and v['fallbackHidden'],v
+            assert abs(v['x']-p['x'])<1e-5 and abs(v['z']-p['z'])<1e-5,v
+            assert v['triangles']==r['nearTriangles'] and v['lodTriangles']==r['farTriangles'],v
+            assert len(v['textures'])>=r['images'] and all(t['w']>0 and t['h']>0 and t['loaded'] and t['space']=='srgb' for t in v['textures']),v
+            detailedQA[target]=v
+            (out/'target-qa.json').write_text(json.dumps(detailedQA,indent=2))
+        if '--target-qa' in sys.argv and name=='vykon' and detailedQA:
+            restored=page.evaluate('ids=>squareRoute.fallbackQA(ids)',list(detailedQA))
+            assert all(v['count']>0 and not v['active'] and v['restored'] for v in restored),restored
+            (out/'fallback-qa.json').write_text(json.dumps(restored,indent=2))
         try:
             page.screenshot(path=out / (name+'.png'),timeout=30000)
         except Exception as error:
