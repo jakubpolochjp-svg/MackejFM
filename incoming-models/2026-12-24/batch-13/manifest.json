@@ -1,0 +1,1806 @@
+{
+  "schema": 1,
+  "source": "2026-12-24 working backup v303",
+  "batch": 13,
+  "models": [
+    {
+      "modelId": "BP-20208740",
+      "file": "modely/BP-20208740-nad-rybnikem-2995-studie-v1.glb",
+      "version": 1,
+      "address": "Nad Rybníkem 2995, Frýdek-Místek",
+      "so": "20208740",
+      "am": "20444851",
+      "bu": "BU.2456642",
+      "fingerprintSHA256": "1f76fcbca32ef774cf12917ec19df4be49bcfe81e5c0e7025f4ae7a142db54a9",
+      "bytes": 804252,
+      "pivotWGS84": [
+        18.350810942924248,
+        49.693969910340904
+      ],
+      "kotvaBpv": 329.16986083984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350819954398492,
+            49.69402522851287
+          ],
+          [
+            18.35070370513616,
+            49.6940525738218
+          ],
+          [
+            18.35067776812097,
+            49.69400629968265
+          ],
+          [
+            18.350642387693583,
+            49.69394290261257
+          ],
+          [
+            18.350715587626897,
+            49.69392563879447
+          ],
+          [
+            18.350721238336604,
+            49.693935604906635
+          ],
+          [
+            18.35093221164612,
+            49.693885954890575
+          ],
+          [
+            18.35095950126632,
+            49.69393464950728
+          ],
+          [
+            18.350944437607364,
+            49.69393815115941
+          ],
+          [
+            18.35097180159302,
+            49.693989466619946
+          ],
+          [
+            18.35085755630244,
+            49.69401638102912
+          ],
+          [
+            18.350866358809853,
+            49.694032024906846
+          ],
+          [
+            18.350828756895574,
+            49.694040872393394
+          ],
+          [
+            18.350819954398492,
+            49.69402522851287
+          ]
+        ]
+      ],
+      "areaM2": 262.21600000042235,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 bílé vodorovné obložení, 6×4 oken, 3 skutečné středové schodišťové výplně, nízký světlý vstupní přístavek a schody, viditelné spodní garáže. Samostatný model, zadní líc NEOVĚŘENÝ, okrajové DMP návraty. 33 kontrol otvorů, 1050 DMP paprsků, P90 0.211 m, max 13.462 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208740-nad-rybnikem-2995-studie-v1.glb.gz",
+      "compressedSHA256": "af9009c433102426f339578f2e158418c00c6897acf3ffde658a8b5d1b0bf9b5",
+      "mapPreflight": {
+        "model": "BP-20208740",
+        "address": "Nad Rybníkem 2995, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29276184",
+        "iou": 0.9355,
+        "triangles": 2070
+      }
+    },
+    {
+      "modelId": "BP-20208758",
+      "file": "modely/BP-20208758-nad-rybnikem-2996-studie-v1.glb",
+      "version": 1,
+      "address": "Nad Rybníkem 2996, Frýdek-Místek",
+      "so": "20208758",
+      "am": "20444869",
+      "bu": "BU.2456647",
+      "fingerprintSHA256": "0a9c5eebdc4b7671f93a64b785baded1a138ad3d98f2b492fa7e457012e99b7e",
+      "bytes": 806352,
+      "pivotWGS84": [
+        18.350510239145997,
+        49.693987220579615
+      ],
+      "kotvaBpv": 328.9110412597656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.350413328185557,
+            49.69394580795637
+          ],
+          [
+            18.35041724729437,
+            49.693953061965715
+          ],
+          [
+            18.350543086864327,
+            49.69392471113882
+          ],
+          [
+            18.350539408773546,
+            49.69391774110676
+          ],
+          [
+            18.35061837648251,
+            49.69389998289416
+          ],
+          [
+            18.350642387693583,
+            49.69394290261257
+          ],
+          [
+            18.35067776812097,
+            49.69400629968265
+          ],
+          [
+            18.35055722586879,
+            49.69403349866444
+          ],
+          [
+            18.350565375525886,
+            49.69404775312201
+          ],
+          [
+            18.35052495283705,
+            49.69405689633568
+          ],
+          [
+            18.35051681491466,
+            49.69404255228806
+          ],
+          [
+            18.350398000084322,
+            49.694069304850174
+          ],
+          [
+            18.350340659676053,
+            49.69396219853068
+          ],
+          [
+            18.350413328185557,
+            49.69394580795637
+          ]
+        ]
+      ],
+      "areaM2": 265.28814999980386,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 oranžová fasáda s krémovým středem, 6×4 oken, 3 středové výplně, tmavý nízký vstupní přístavek se schody, viditelné hnědé garážové výplně. Nízká střecha vstupu dle snímku aproximovaná, DMP smíšené návraty. Zadní líc NEOVĚŘENÝ. Samostatný objekt. 33 kontrol otvorů, 1064 DMP paprsků, P90 0.294 m, max 11.020 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208758-nad-rybnikem-2996-studie-v1.glb.gz",
+      "compressedSHA256": "9d58b5d73f6257c1d112ec46d97b658ee5134c8de51422f0aef5342d7960ae8b",
+      "mapPreflight": {
+        "model": "BP-20208758",
+        "address": "Nad Rybníkem 2996, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29276185",
+        "iou": 0.9374,
+        "triangles": 2090
+      }
+    },
+    {
+      "modelId": "BP-20208766",
+      "file": "modely/BP-20208766-nad-rybnikem-2997-2998-studie-v1.glb",
+      "version": 1,
+      "address": "Nad Rybníkem 2997/2998, Frýdek-Místek",
+      "so": "20208766",
+      "am": "20444877",
+      "bu": "BU.1953381",
+      "fingerprintSHA256": "b5bf1390252fefb9a55ebb51900d63f7ae9f2b922525a6a3db2e46c0819e8249",
+      "bytes": 1458292,
+      "pivotWGS84": [
+        18.350110420911022,
+        49.69376055159868
+      ],
+      "kotvaBpv": 328.977294921875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35007100606232,
+            49.69384908370232
+          ],
+          [
+            18.3499782899279,
+            49.69370619139019
+          ],
+          [
+            18.349961081764288,
+            49.693711198998464
+          ],
+          [
+            18.349945072160654,
+            49.69368685664455
+          ],
+          [
+            18.349962406695067,
+            49.69368194623214
+          ],
+          [
+            18.34991452778703,
+            49.69360883718161
+          ],
+          [
+            18.350100972973994,
+            49.69356379311772
+          ],
+          [
+            18.350130432138183,
+            49.693609720024035
+          ],
+          [
+            18.35010817024063,
+            49.69361508094469
+          ],
+          [
+            18.35015416815764,
+            49.693695124478744
+          ],
+          [
+            18.350173700599758,
+            49.69369042531968
+          ],
+          [
+            18.35023067150094,
+            49.69378334483836
+          ],
+          [
+            18.350219280601202,
+            49.693786417042325
+          ],
+          [
+            18.3502695418164,
+            49.69386471017898
+          ],
+          [
+            18.350281370491995,
+            49.69386148161348
+          ],
+          [
+            18.350312343955117,
+            49.693909657439
+          ],
+          [
+            18.350140566650268,
+            49.69395740462694
+          ],
+          [
+            18.35008706008236,
+            49.693874150341294
+          ],
+          [
+            18.35006522149668,
+            49.69388052713787
+          ],
+          [
+            18.350048811801656,
+            49.693854989741126
+          ],
+          [
+            18.35007100606232,
+            49.69384908370232
+          ]
+        ]
+      ],
+      "areaM2": 558.2490499987034,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jeden SO se 2 adresami; 09/2025 západní růžová a šedá fasáda, dvě 6×4 okenní sestavy s úzkými schodišti a nízkými vstupy; 04/2012 dokládá geometrické členění 4 východních prostorových lodžiových řad, současné východní odstíny NEOVĚŘENÉ. 2 hlavní DMP střešní plochy a dva nízké vstupy, okrajové návraty. 98 kontrol otvorů, 2235 DMP paprsků, P90 0.243 m, max 15.186 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "addressAliases": [
+        {
+          "cp": 2997,
+          "am": "20444877"
+        },
+        {
+          "cp": 2998,
+          "am": "20444885"
+        }
+      ],
+      "stagedFile": "BP-20208766-nad-rybnikem-2997-2998-studie-v1.glb.gz",
+      "compressedSHA256": "c2202845e61e0e3f4166e3ffd34625a38de0de35739db3f66a726efa699ba5e0",
+      "mapPreflight": {
+        "model": "BP-20208766",
+        "address": "Nad Rybníkem 2997/2998, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29276186",
+        "iou": 0.9704,
+        "triangles": 11344
+      }
+    },
+    {
+      "modelId": "BP-20208804",
+      "file": "modely/BP-20208804-nad-rybnikem-2999-3001-studie-v1.glb",
+      "version": 1,
+      "address": "Nad Rybníkem 2999/3000/3001, Frýdek-Místek",
+      "so": "20208804",
+      "am": "20444893",
+      "bu": "BU.1804262",
+      "fingerprintSHA256": "896dc4a5f96f1448f07efd285ad19e006f40eb5330a995022eccf7224baccbcd",
+      "bytes": 2011772,
+      "pivotWGS84": [
+        18.34941969464324,
+        49.693708887173685
+      ],
+      "kotvaBpv": 327.9140319824219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.349527906236965,
+            49.69379850734789
+          ],
+          [
+            18.3495501237162,
+            49.693840245752504
+          ],
+          [
+            18.34953866501485,
+            49.693842772760384
+          ],
+          [
+            18.349572876599144,
+            49.693903398879726
+          ],
+          [
+            18.349448499642588,
+            49.69393119762476
+          ],
+          [
+            18.349454341605384,
+            49.693942888775794
+          ],
+          [
+            18.349416798135778,
+            49.693951287874036
+          ],
+          [
+            18.349410380312676,
+            49.69393974546766
+          ],
+          [
+            18.349297749849757,
+            49.69396494268409
+          ],
+          [
+            18.349239123479133,
+            49.693852802021276
+          ],
+          [
+            18.349302025906734,
+            49.69383876163712
+          ],
+          [
+            18.34930694151383,
+            49.69384796547868
+          ],
+          [
+            18.349366988033513,
+            49.693834489615455
+          ],
+          [
+            18.349459694749648,
+            49.6938137893803
+          ],
+          [
+            18.349412388522005,
+            49.69372780830364
+          ],
+          [
+            18.349388733733917,
+            49.69373318260528
+          ],
+          [
+            18.349379978654934,
+            49.693717180264656
+          ],
+          [
+            18.34937717103768,
+            49.69371206279474
+          ],
+          [
+            18.349400699440306,
+            49.69370659130123
+          ],
+          [
+            18.34935856176666,
+            49.69363000842514
+          ],
+          [
+            18.349325267145698,
+            49.69363782942043
+          ],
+          [
+            18.34928344752515,
+            49.69356306868668
+          ],
+          [
+            18.349257662627444,
+            49.69356877679134
+          ],
+          [
+            18.349245606249507,
+            49.693547178601726
+          ],
+          [
+            18.349271517513237,
+            49.69354156769399
+          ],
+          [
+            18.34922856329482,
+            49.69346484953529
+          ],
+          [
+            18.349301187156584,
+            49.69344773534374
+          ],
+          [
+            18.349297347721492,
+            49.69344093683815
+          ],
+          [
+            18.34937166916295,
+            49.693421479819854
+          ],
+          [
+            18.349421200352015,
+            49.69350108671602
+          ],
+          [
+            18.34943190445119,
+            49.69352026433753
+          ],
+          [
+            18.349450275759132,
+            49.69355312854606
+          ],
+          [
+            18.349460318191827,
+            49.69355079423928
+          ],
+          [
+            18.349487582720023,
+            49.69359966838377
+          ],
+          [
+            18.34952877782676,
+            49.69358993645043
+          ],
+          [
+            18.34955484903478,
+            49.69363730111492
+          ],
+          [
+            18.349544230724735,
+            49.693639784176966
+          ],
+          [
+            18.349574576616657,
+            49.693694873631905
+          ],
+          [
+            18.349583011254808,
+            49.69371013644011
+          ],
+          [
+            18.34958815620294,
+            49.69371971383255
+          ],
+          [
+            18.34959977642866,
+            49.69371701525209
+          ],
+          [
+            18.34963179529257,
+            49.693775264756056
+          ],
+          [
+            18.349527906236965,
+            49.69379850734789
+          ]
+        ]
+      ],
+      "areaM2": 800.5869000053499,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jeden SO se 3 adresami, 09/2025 východní béžová stěna, čtyři skutečné prostorové lodžiové řady a hnědá žebrovaná zábradlí, potvrzené okenní osy a střední vstup. Tři střešní výšky podle DMP. Zadní a severní vstup, další neviditelné části NEOVĚŘENÉ. 40 kontrol otvorů, 3204 DMP paprsků, P90 0.219 m, max 14.272 m; nejde o zaměřenou kopii.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "addressAliases": [
+        {
+          "cp": 2999,
+          "am": "20444893"
+        },
+        {
+          "cp": 3000,
+          "am": "20444907"
+        },
+        {
+          "cp": 3001,
+          "am": "20444915"
+        }
+      ],
+      "stagedFile": "BP-20208804-nad-rybnikem-2999-3001-studie-v1.glb.gz",
+      "compressedSHA256": "501ad539be4088ed686202cdd2e97b5d76ba00e7f24aaa24f4949ac640c22609",
+      "mapPreflight": {
+        "model": "BP-20208804",
+        "address": "Nad Rybníkem 2999/3000/3001, Frýdek-Místek",
+        "status": "new",
+        "id": "BU.29276187",
+        "iou": 0.9607,
+        "triangles": 14158
+      }
+    },
+    {
+      "modelId": "BP-20188544",
+      "file": "modely/BP-20188544-Strelnicni-344-studie-v1.glb",
+      "version": 1,
+      "address": "Střelniční 344, Frýdek-Místek",
+      "so": "20188544",
+      "am": "20424248",
+      "bu": "BU.2423290",
+      "fingerprintSHA256": "4d5aa6039c40dda3ddb7ae861858c56f1145bfe77ae615fee732cea1c7c5a8d3",
+      "bytes": 255356,
+      "pivotWGS84": [
+        18.361187018899457,
+        49.687511717837346
+      ],
+      "kotvaBpv": 328.72296142578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361297427928033,
+            49.68745744410709
+          ],
+          [
+            18.361316147070994,
+            49.68744935997359
+          ],
+          [
+            18.36135260875246,
+            49.68748538237286
+          ],
+          [
+            18.3612881893696,
+            49.6875143237132
+          ],
+          [
+            18.361241487374823,
+            49.68753539651052
+          ],
+          [
+            18.361249009540696,
+            49.687542758004945
+          ],
+          [
+            18.361209080865777,
+            49.68756095488227
+          ],
+          [
+            18.36120117955123,
+            49.6875533018404
+          ],
+          [
+            18.361089748938294,
+            49.687602486757385
+          ],
+          [
+            18.361052114796337,
+            49.687565858407005
+          ],
+          [
+            18.361067943525548,
+            49.687558607921176
+          ],
+          [
+            18.361035561382106,
+            49.68752542648705
+          ],
+          [
+            18.361132085339253,
+            49.687482820967965
+          ],
+          [
+            18.36117546852075,
+            49.68746373128951
+          ],
+          [
+            18.361262396277148,
+            49.68742538030015
+          ],
+          [
+            18.361297427928033,
+            49.68745744410709
+          ]
+        ]
+      ],
+      "areaM2": 203.03520000120625,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie dle panoramat 09/2025; zadní a boční fasády nedoložené, neutrální. Rozměry otvorů, střešní doplňky, sklon čepice a barevnost aproximovány; nikoli kompletní 1:1. v1: odlišná vstupní předsíň s nízkou zelenošedou stříškou, dvě okenní řady, střední věž s rovinnou čepicí, čtyři viditelné sklepní otvory, široké komíny, čtyři přibližná střešní okna.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20188544-Strelnicni-344-studie-v1.glb.gz",
+      "compressedSHA256": "3180e5bd42cd7eb95ddeb4bd884823ae7290abdc2e6be30cbc7c217d9cba21ed",
+      "mapPreflight": {
+        "model": "BP-20188544",
+        "address": "Střelniční 344, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20204680",
+      "file": "modely/BP-20204680-Na-Vyhlidce-2585-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2585, Frýdek-Místek",
+      "so": "20204680",
+      "am": "20440791",
+      "bu": "BU.2450836",
+      "fingerprintSHA256": "86f3bb1acc6447b09d9c9a97e703900d4ba0ae69bd636d6b0f9a397d272ae257",
+      "bytes": 389888,
+      "pivotWGS84": [
+        18.361169332948702,
+        49.689939472462264
+      ],
+      "kotvaBpv": 337.15570068359375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36121726719121,
+            49.68989155741406
+          ],
+          [
+            18.361256300240807,
+            49.68995262512486
+          ],
+          [
+            18.361260480538494,
+            49.68995150149572
+          ],
+          [
+            18.361273957340714,
+            49.68997290563447
+          ],
+          [
+            18.361269926840023,
+            49.68997394726861
+          ],
+          [
+            18.361221755078045,
+            49.689987089172845
+          ],
+          [
+            18.361220446714718,
+            49.68998539305702
+          ],
+          [
+            18.361190033027796,
+            49.68999355605667
+          ],
+          [
+            18.361179112101155,
+            49.6899770747378
+          ],
+          [
+            18.361127406020408,
+            49.68999065389445
+          ],
+          [
+            18.36108666452312,
+            49.68992669500129
+          ],
+          [
+            18.361067600990243,
+            49.6898969529936
+          ],
+          [
+            18.36112916556386,
+            49.68988030666168
+          ],
+          [
+            18.36114821742301,
+            49.68991013824794
+          ],
+          [
+            18.36121726719121,
+            49.68989155741406
+          ]
+        ]
+      ],
+      "areaM2": 110.00250000064261,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025: pět doložených otvorů, schody a stříška; skryté fasády neutrální, výškový rozdíl střešních částí a rozměry detailů přibližné.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204680-Na-Vyhlidce-2585-studie-v1.glb.gz",
+      "compressedSHA256": "0ebcc3e17f362303bff6fe55aa7a19311b6aea6c4019f909a3e4f3a880f632ce",
+      "mapPreflight": {
+        "model": "BP-20204680",
+        "address": "Na Vyhlídce 2585, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20210493",
+      "file": "modely/BP-20210493-Bruzovska-3198-studie-v1.glb",
+      "version": 1,
+      "address": "Bruzovská 3198, Frýdek-Místek",
+      "so": "20210493",
+      "am": "20446608",
+      "bu": "BU.2428269",
+      "fingerprintSHA256": "09a6ee6804883245fbc43ef4f6878fcc6dd7728833c2f9fabf95fd25ef59fd4b",
+      "bytes": 528192,
+      "pivotWGS84": [
+        18.35993110777104,
+        49.6902806762073
+      ],
+      "kotvaBpv": 343.21575927734375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359849208605606,
+            49.69024285428741
+          ],
+          [
+            18.35989937870652,
+            49.69020058760324
+          ],
+          [
+            18.360058423881668,
+            49.690279895808175
+          ],
+          [
+            18.359962430344503,
+            49.69036096881418
+          ],
+          [
+            18.359803881293757,
+            49.69028105614788
+          ],
+          [
+            18.359849208605606,
+            49.69024285428741
+          ]
+        ]
+      ],
+      "areaM2": 164.10820000129752,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025: devět doložených otvorů, schodiště, oblouková stříška; střešní roviny z DMP. Rozměry architektury přibližné, skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210493-Bruzovska-3198-studie-v1.glb.gz",
+      "compressedSHA256": "0ebce1fdb8f8afd44abb6f511cc7b342be1c39c734b4b38864ef8616b7135775",
+      "mapPreflight": {
+        "model": "BP-20210493",
+        "address": "Bruzovská 3198, Frýdek-Místek",
+        "status": "review",
+        "id": "BU.29276315",
+        "iou": 0.9267,
+        "reason": "AssertionError"
+      }
+    },
+    {
+      "modelId": "BP-20197799",
+      "file": "modely/BP-20197799-Na-Vyhlidce-1853-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 1853, Frýdek-Místek",
+      "so": "20197799",
+      "am": "20433816",
+      "bu": "BU.2428981",
+      "fingerprintSHA256": "0b6636d4abb0a037476ea831b69c583953931e5c483a5fc7d1a4b5179d5337f0",
+      "bytes": 460600,
+      "pivotWGS84": [
+        18.361386665433525,
+        49.690194425685874
+      ],
+      "kotvaBpv": 337.673583984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361309044886582,
+            49.69017596198819
+          ],
+          [
+            18.361306280698873,
+            49.69017156909985
+          ],
+          [
+            18.361422416600785,
+            49.69014177159644
+          ],
+          [
+            18.361466660158047,
+            49.69021512654361
+          ],
+          [
+            18.361413802331214,
+            49.690229003437395
+          ],
+          [
+            18.361416910593853,
+            49.69023395663231
+          ],
+          [
+            18.36138061250929,
+            49.69024351055528
+          ],
+          [
+            18.36137750424969,
+            49.690238557359386
+          ],
+          [
+            18.361357985955898,
+            49.69024316879871
+          ],
+          [
+            18.361350671556778,
+            49.69024592474914
+          ],
+          [
+            18.361309044886582,
+            49.69017596198819
+          ]
+        ]
+      ],
+      "areaM2": 81.00744999968447,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025: šest doložených oken, tmavý štít a přístřešek; dvoje střešní roviny z DMP, zakryté části neutrální a detaily přibližné.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197799-Na-Vyhlidce-1853-studie-v1.glb.gz",
+      "compressedSHA256": "b339d201860baa67efe1d0cc5838c4cbc6c28eda69f879141297d76decf39f6d",
+      "mapPreflight": {
+        "model": "BP-20197799",
+        "address": "Na Vyhlídce 1853, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20206101",
+      "file": "modely/BP-20206101-Na-Vyhlidce-2727-studie-v1.glb",
+      "version": 1,
+      "address": "Na Vyhlídce 2727, Frýdek-Místek",
+      "so": "20206101",
+      "am": "20442211",
+      "bu": "BU.2450839",
+      "fingerprintSHA256": "eabdecf12c5546fab38281721bbd9281fbe693f9b16ed26722381fe5be3652a4",
+      "bytes": 373868,
+      "pivotWGS84": [
+        18.361380471210612,
+        49.689873748789466
+      ],
+      "kotvaBpv": 335.52679443359375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36142424751995,
+            49.6898498815839
+          ],
+          [
+            18.361440750989967,
+            49.68984492391449
+          ],
+          [
+            18.361467414461075,
+            49.68988888920776
+          ],
+          [
+            18.361485909776782,
+            49.68988358988848
+          ],
+          [
+            18.36148823862423,
+            49.689887056517314
+          ],
+          [
+            18.361447343886425,
+            49.689898793975104
+          ],
+          [
+            18.36145456214805,
+            49.68990848474863
+          ],
+          [
+            18.361368479973954,
+            49.689931813835145
+          ],
+          [
+            18.361364334851867,
+            49.6899273450188
+          ],
+          [
+            18.361348798006677,
+            49.689932355827814
+          ],
+          [
+            18.36128927110234,
+            49.68984291125422
+          ],
+          [
+            18.36139952671983,
+            49.68981233933031
+          ],
+          [
+            18.36142424751995,
+            49.6898498815839
+          ]
+        ]
+      ],
+      "areaM2": 104.25729999912437,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025: doložené fasády včetně lodžie, kamenného komína, dvou vstupů a otevřených schodů. Rozměry detailů přibližné; skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206101-Na-Vyhlidce-2727-studie-v1.glb.gz",
+      "compressedSHA256": "775f3f12d4421b73af31b92fef182ea434e4cd0d809fe1ea7e09a7ca386cbc36",
+      "mapPreflight": {
+        "model": "BP-20206101",
+        "address": "Na Vyhlídce 2727, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20208812",
+      "file": "modely/BP-20208812-Jablonova-3002-studie-v2.glb",
+      "version": 2,
+      "address": "Jabloňová 3002, Frýdek-Místek",
+      "so": "20208812",
+      "am": "20444923",
+      "bu": "BU.2439387",
+      "fingerprintSHA256": "d3c09e623d98d928f30c0ee772b34ec0dc613feff48167f580621432bf885338",
+      "bytes": 232336,
+      "pivotWGS84": [
+        18.3613902225252,
+        49.690463389424416
+      ],
+      "kotvaBpv": 340.16241455078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3614400552249,
+            49.69039322535269
+          ],
+          [
+            18.36150568030444,
+            49.69048923106757
+          ],
+          [
+            18.361352985494026,
+            49.69053163616504
+          ],
+          [
+            18.361324788661907,
+            49.69048875957813
+          ],
+          [
+            18.361298854625336,
+            49.6904956349826
+          ],
+          [
+            18.361268975018508,
+            49.690448605414154
+          ],
+          [
+            18.36129390725205,
+            49.69044194563067
+          ],
+          [
+            18.36129113134648,
+            49.690437642330956
+          ],
+          [
+            18.3614400552249,
+            49.69039322535269
+          ]
+        ]
+      ],
+      "areaM2": 148.4144500012044,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025: doložena severní, jižní a východní část, dvě široké lodžie a 11 dalších otvorů, včetně šesti nových severních; skryté fasády neutrální, přesné členění/rozměry přibližné.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208812-Jablonova-3002-studie-v2.glb.gz",
+      "compressedSHA256": "377e18063af9d3bc61e71c9c5d97218e26485de2a7a0943c51c4c8d932a48e6d",
+      "mapPreflight": {
+        "model": "BP-20208812",
+        "address": "Jabloňová 3002, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20207581",
+      "file": "modely/BP-20207581-Jablonova-2877-studie-v1.glb",
+      "version": 1,
+      "address": "Jabloňová 2877, Frýdek-Místek",
+      "so": "20207581",
+      "am": "20443692",
+      "bu": "BU.2430779",
+      "fingerprintSHA256": "042a4aeabdd7d2948db677c1013aae8b0c4ab064cc8f24257452857c077e59de",
+      "bytes": 378376,
+      "pivotWGS84": [
+        18.361724712922648,
+        49.69037630921637
+      ],
+      "kotvaBpv": 339.71807861328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36173455230773,
+            49.6904322457638
+          ],
+          [
+            18.361729218096002,
+            49.69042410231267
+          ],
+          [
+            18.361651739242717,
+            49.69044438560855
+          ],
+          [
+            18.361606914718674,
+            49.69037334485432
+          ],
+          [
+            18.361649155656128,
+            49.690361952033264
+          ],
+          [
+            18.36164498005482,
+            49.69035558668466
+          ],
+          [
+            18.36167766427997,
+            49.690346014451485
+          ],
+          [
+            18.361663496722617,
+            49.690324572400414
+          ],
+          [
+            18.361734435741322,
+            49.69030537325907
+          ],
+          [
+            18.361747844970992,
+            49.6903262322161
+          ],
+          [
+            18.36179283838412,
+            49.69031399812621
+          ],
+          [
+            18.361843825920552,
+            49.6903932278108
+          ],
+          [
+            18.36179701379751,
+            49.69040554239601
+          ],
+          [
+            18.36180185180862,
+            49.69041429018645
+          ],
+          [
+            18.36173455230773,
+            49.6904322457638
+          ]
+        ]
+      ],
+      "areaM2": 158.06530000071507,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025: doložená jižní a východní část, 11 ověřených otvorů, lodžie, střecha ze čtyř rovin a nízká terasa, skryté plochy neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207581-Jablonova-2877-studie-v1.glb.gz",
+      "compressedSHA256": "b83c1d34e14447e723aabec355d4e4e577cce846035665a84fa97673d0145c9f",
+      "mapPreflight": {
+        "model": "BP-20207581",
+        "address": "Jabloňová 2877, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20207191",
+      "file": "modely/BP-20207191-Jablonova-2837-studie-v1.glb",
+      "version": 1,
+      "address": "Jabloňová 2837, Frýdek-Místek",
+      "so": "20207191",
+      "am": "20443307",
+      "bu": "BU.2439388",
+      "fingerprintSHA256": "8c31348e561639296aac1dc3ab3851fe05d85f486836acc4ae821a09d29ef506",
+      "bytes": 316044,
+      "pivotWGS84": [
+        18.361067653132988,
+        49.690540199734485
+      ],
+      "kotvaBpv": 341.8483581542969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361009584010148,
+            49.690588007960464
+          ],
+          [
+            18.360963983244993,
+            49.69051439774052
+          ],
+          [
+            18.361115316074454,
+            49.690473903348966
+          ],
+          [
+            18.361169420296513,
+            49.69055907959212
+          ],
+          [
+            18.361095913030173,
+            49.69057876883187
+          ],
+          [
+            18.361106499348523,
+            49.69059568290996
+          ],
+          [
+            18.361048662471656,
+            49.69061253424548
+          ],
+          [
+            18.361031613971914,
+            49.69058227142757
+          ],
+          [
+            18.361009584010148,
+            49.690588007960464
+          ]
+        ]
+      ],
+      "areaM2": 128.63174999924377,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025: doložené růžové průčelí a boční okna, šest otvorů včetně dvojitých vrat, stříška a schody přibližné, skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207191-Jablonova-2837-studie-v1.glb.gz",
+      "compressedSHA256": "fff132181493fe035d85a5d64e55afb05d656f77ada9efcb81d740791af63d39",
+      "mapPreflight": {
+        "model": "BP-20207191",
+        "address": "Jabloňová 2837, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-94160180",
+      "file": "modely/BP-94160180-Jablonova-vedlejsi-stavba-studie-v1.glb",
+      "version": 1,
+      "address": "Vedlejší stavba bez č.p./č.e., Frýdek-Místek (SO94160180)",
+      "so": "94160180",
+      "am": null,
+      "bu": "BU.441940",
+      "fingerprintSHA256": "5dc45f18da50044f2982fe6e8cd6d1491948fb73b2d2115fe6d67f5d5230d0b4",
+      "bytes": 252688,
+      "pivotWGS84": [
+        18.361592322654758,
+        49.69048664086331
+      ],
+      "kotvaBpv": 340.92034912109375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361659708720445,
+            49.690500496877284
+          ],
+          [
+            18.361557817105695,
+            49.69052665645336
+          ],
+          [
+            18.361524936626758,
+            49.69047278481039
+          ],
+          [
+            18.361626828147944,
+            49.69044662526256
+          ],
+          [
+            18.361659708720445,
+            49.690500496877284
+          ]
+        ]
+      ],
+      "areaM2": 50.954000000143424,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Samostatná vedlejší stavba bez č.p./č.e.; září 2025 doložená vrata a malé okno, valbová střecha z DMP, prosklený spoj k 3002 mimo jasný půdorys není modelován.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-94160180-Jablonova-vedlejsi-stavba-studie-v1.glb.gz",
+      "compressedSHA256": "08bbf344170997d73265c3cf1ec9a37655f1407657e44382988e20b96eab4ba3",
+      "mapPreflight": {
+        "model": "BP-94160180",
+        "address": "Vedlejší stavba bez č.p./č.e., Frýdek-Místek (SO94160180)",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20208928",
+      "file": "modely/BP-20208928-Jablonova-3013-studie-v1.glb",
+      "version": 1,
+      "address": "Jabloňová 3013, Frýdek-Místek",
+      "so": "20208928",
+      "am": "20445032",
+      "bu": "BU.2455847",
+      "fingerprintSHA256": "c8ee17902bee32a9b8f173c7df6c7265efc4b19e9d36a27a87e13cbce03af939",
+      "bytes": 334392,
+      "pivotWGS84": [
+        18.361591553048154,
+        49.69070464265314
+      ],
+      "kotvaBpv": 342.2034606933594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361467510145463,
+            49.69069304171968
+          ],
+          [
+            18.361474370408008,
+            49.69070334442217
+          ],
+          [
+            18.361578156011067,
+            49.69067440160791
+          ],
+          [
+            18.361558413112597,
+            49.690644532138876
+          ],
+          [
+            18.361642137098244,
+            49.69062116343165
+          ],
+          [
+            18.361708490792783,
+            49.69072117924783
+          ],
+          [
+            18.36162505456614,
+            49.69074447359853
+          ],
+          [
+            18.361622725668248,
+            49.69074100697379
+          ],
+          [
+            18.36160490882568,
+            49.69074643386501
+          ],
+          [
+            18.361613971629232,
+            49.69076010600302
+          ],
+          [
+            18.36159232083542,
+            49.69076613418823
+          ],
+          [
+            18.36159103584594,
+            49.69076425890024
+          ],
+          [
+            18.36154523445075,
+            49.69077735083261
+          ],
+          [
+            18.3615376392134,
+            49.69076628587095
+          ],
+          [
+            18.36151351672047,
+            49.690771005130706
+          ],
+          [
+            18.361462489507137,
+            49.69069420938781
+          ],
+          [
+            18.361467510145463,
+            49.69069304171968
+          ]
+        ]
+      ],
+      "areaM2": 157.5136499995424,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025 pouze průčelí, široké dřevěné okno a balkon se schody; nízký východní pruh dle DMP, jeho přesná konstrukce neověřena; skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208928-Jablonova-3013-studie-v1.glb.gz",
+      "compressedSHA256": "40cb27a961162cfbf3bb5c4e1a1513c19f9d049cdd3fa80da0238e1cb77f1132",
+      "mapPreflight": {
+        "model": "BP-20208928",
+        "address": "Jabloňová 3013, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20208936",
+      "file": "modely/BP-20208936-Jablonova-3014-studie-v1.glb",
+      "version": 1,
+      "address": "Jabloňová 3014, Frýdek-Místek",
+      "so": "20208936",
+      "am": "20445041",
+      "bu": "BU.2455844",
+      "fingerprintSHA256": "1c27be80ae9c4e76ce5ec606feabddecf3df139882ee645f20902a8eb750c2d3",
+      "bytes": 373764,
+      "pivotWGS84": [
+        18.361824875371802,
+        49.690811903641496
+      ],
+      "kotvaBpv": 342.2831726074219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361784345209095,
+            49.69087730020089
+          ],
+          [
+            18.3617214646086,
+            49.69078370140587
+          ],
+          [
+            18.3618027474821,
+            49.69076092022059
+          ],
+          [
+            18.36180717592518,
+            49.690767479924126
+          ],
+          [
+            18.361870712136717,
+            49.69074958807999
+          ],
+          [
+            18.361928888315635,
+            49.69083661191266
+          ],
+          [
+            18.361784345209095,
+            49.69087730020089
+          ]
+        ]
+      ],
+      "areaM2": 125.1588500009384,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025 žluté průčelí, tři okenní pole a vrata/vstup; členění nízkých a skrytých částí a rozměry přibližné.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208936-Jablonova-3014-studie-v1.glb.gz",
+      "compressedSHA256": "9762d20db5bb4e4fcf1bd235f04d0ee71e5d4b05c3f93bdcf5b59c87988e7051",
+      "mapPreflight": {
+        "model": "BP-20208936",
+        "address": "Jabloňová 3014, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20208910",
+      "file": "modely/BP-20208910-Ticha-3012-studie-v1.glb",
+      "version": 1,
+      "address": "Tichá 3012, Frýdek-Místek",
+      "so": "20208910",
+      "am": "20445024",
+      "bu": "BU.2108829",
+      "fingerprintSHA256": "80bb040d26fe8a8eaca7ce21af4c1570af05d706136eea3d9345c0588ae4b46c",
+      "bytes": 487252,
+      "pivotWGS84": [
+        18.36214679069905,
+        49.69055671153231
+      ],
+      "kotvaBpv": 340.36053466796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362164471049503,
+            49.69059303420799
+          ],
+          [
+            18.362172307485203,
+            49.69060438307898
+          ],
+          [
+            18.362175703743045,
+            49.69060926184809
+          ],
+          [
+            18.3621382516139,
+            49.6906201962774
+          ],
+          [
+            18.36212688083385,
+            49.69060396104172
+          ],
+          [
+            18.3620905802794,
+            49.69061459783771
+          ],
+          [
+            18.36203874951234,
+            49.690541818641705
+          ],
+          [
+            18.36220290803173,
+            49.69049363644388
+          ],
+          [
+            18.362253989996358,
+            49.69056682555164
+          ],
+          [
+            18.362204537612588,
+            49.69058125095078
+          ],
+          [
+            18.362164471049503,
+            49.69059303420799
+          ]
+        ]
+      ],
+      "areaM2": 121.61400000069989,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025 doložená jižní a oba viditelné štíty, červený sokl a skutečná prohlubeň lodžie se čtyřmi prosklenými poli; rozměry lodžie odhadnuté, zadní část neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208910-Ticha-3012-studie-v1.glb.gz",
+      "compressedSHA256": "20e1d3aa3652fd7104a46842ee41bbe207a0d3efcb411df99a7e5d6be72b5d82",
+      "mapPreflight": {
+        "model": "BP-20208910",
+        "address": "Tichá 3012, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20208901",
+      "file": "modely/BP-20208901-Ticha-3011-studie-v1.glb",
+      "version": 1,
+      "address": "Tichá 3011, Frýdek-Místek",
+      "so": "20208901",
+      "am": "20445016",
+      "bu": "BU.2452380",
+      "fingerprintSHA256": "dacb69c281873d781bf8c174ae8429a74b6b33dc6dfdf7ab97c17fb848f99a8b",
+      "bytes": 481260,
+      "pivotWGS84": [
+        18.3623208556712,
+        49.6906678504652
+      ],
+      "kotvaBpv": 340.3658447265625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362216735279535,
+            49.69069976434572
+          ],
+          [
+            18.362183271170238,
+            49.6906492896652
+          ],
+          [
+            18.362357201967512,
+            49.6906008323906
+          ],
+          [
+            18.362387649122127,
+            49.69064671979994
+          ],
+          [
+            18.362441787422718,
+            49.690631559373514
+          ],
+          [
+            18.362471867193705,
+            49.690677065631164
+          ],
+          [
+            18.36226033425244,
+            49.69073653953957
+          ],
+          [
+            18.362232904247538,
+            49.69069523932475
+          ],
+          [
+            18.362216735279535,
+            49.69069976434572
+          ]
+        ]
+      ],
+      "areaM2": 168.57909999979893,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025 východní štít, dvojice horních oken a dva malé štítové, nízká oranžová terasa s tmavým zábradlím a dvěma doloženými poli, částečně zakryté; skryté fasády neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208901-Ticha-3011-studie-v1.glb.gz",
+      "compressedSHA256": "a390ce116dc7f187de8db8c1c180d6b2f98576f1b321aaa8df9a7aa589e3ed67",
+      "mapPreflight": {
+        "model": "BP-20208901",
+        "address": "Tichá 3011, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20210612",
+      "file": "modely/BP-20210612-Ticha-3213-studie-v1.glb",
+      "version": 1,
+      "address": "Tichá 3213, Frýdek-Místek",
+      "so": "20210612",
+      "am": "20446721",
+      "bu": "BU.2424212",
+      "fingerprintSHA256": "2d2b2fe82e8a4af6eb0ce7347352d51da50c84da6009f3753b40e323dfcbc111",
+      "bytes": 523520,
+      "pivotWGS84": [
+        18.362650626210424,
+        49.69041211473891
+      ],
+      "kotvaBpv": 338.5497131347656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362571218521815,
+            49.69043502130365
+          ],
+          [
+            18.36254834798164,
+            49.690398212704714
+          ],
+          [
+            18.362720187427303,
+            49.69035297856797
+          ],
+          [
+            18.362722792575145,
+            49.69035646035395
+          ],
+          [
+            18.36270176468738,
+            49.69036198157811
+          ],
+          [
+            18.362741518565237,
+            49.69042606593065
+          ],
+          [
+            18.362817108080304,
+            49.69040639993835
+          ],
+          [
+            18.362819013377884,
+            49.69040885070053
+          ],
+          [
+            18.362646574638628,
+            49.69045441297016
+          ],
+          [
+            18.36260206580996,
+            49.690466132629986
+          ],
+          [
+            18.362580695607107,
+            49.69043274509492
+          ],
+          [
+            18.362571218521815,
+            49.69043502130365
+          ]
+        ]
+      ],
+      "areaM2": 99.07200000174635,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025 doložená čelní fasáda a krajní štít, 7 kontrol otvorů, schodiště s dvěma kovovými nájezdy, tři uliční střešní okna. Zadní fasáda neutrální, přesné detaily a výšky schodů přibližné.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210612-Ticha-3213-studie-v1.glb.gz",
+      "compressedSHA256": "8fc2fe25396836c8afea99a07171496eb43dd2b68721912c430b2624bcfd456c",
+      "mapPreflight": {
+        "model": "BP-20210612",
+        "address": "Tichá 3213, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20210621",
+      "file": "modely/BP-20210621-Ticha-3214-studie-v1.glb",
+      "version": 1,
+      "address": "Tichá 3214, Frýdek-Místek",
+      "so": "20210621",
+      "am": "20446730",
+      "bu": "BU.2433718",
+      "fingerprintSHA256": "4b4a85eff3f15d41c9e250b04573f0b390e1b661940ccd1e611ae5f172e1750d",
+      "bytes": 417192,
+      "pivotWGS84": [
+        18.362748264708674,
+        49.690466855387264
+      ],
+      "kotvaBpv": 338.011962890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362698745471242,
+            49.690519270147014
+          ],
+          [
+            18.362678112466643,
+            49.69048556223295
+          ],
+          [
+            18.36266843877133,
+            49.69048827880104
+          ],
+          [
+            18.362646574638628,
+            49.69045441297016
+          ],
+          [
+            18.362819013377884,
+            49.69040885070053
+          ],
+          [
+            18.362819977728133,
+            49.690409986493
+          ],
+          [
+            18.362798961529982,
+            49.69041541814595
+          ],
+          [
+            18.362837910403876,
+            49.69047927773959
+          ],
+          [
+            18.36291337356681,
+            49.69045951450576
+          ],
+          [
+            18.36291540526604,
+            49.690462062445924
+          ],
+          [
+            18.36274369201605,
+            49.6905073940473
+          ],
+          [
+            18.362698745471242,
+            49.690519270147014
+          ]
+        ]
+      ],
+      "areaM2": 94.34155000030296,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025 průčelí, tmavý vstup, vrata a okna, tři uliční střešní okna a schodiště. Zadní a skrytá část neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210621-Ticha-3214-studie-v1.glb.gz",
+      "compressedSHA256": "0afbf467696aa29dfb531a370d657766247936dc732e76bc59d8efc59b685cb3",
+      "mapPreflight": {
+        "model": "BP-20210621",
+        "address": "Tichá 3214, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    },
+    {
+      "modelId": "BP-20210639",
+      "file": "modely/BP-20210639-Ticha-3215-studie-v1.glb",
+      "version": 1,
+      "address": "Tichá 3215, Frýdek-Místek",
+      "so": "20210639",
+      "am": "20446748",
+      "bu": "BU.2433167",
+      "fingerprintSHA256": "522acace39dff639b946beaca5d23314240aa74c235f88ddd70e92ea5d4935cc",
+      "bytes": 421396,
+      "pivotWGS84": [
+        18.36284536791152,
+        49.69052048192657
+      ],
+      "kotvaBpv": 338.1011962890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36274369201605,
+            49.6905073940473
+          ],
+          [
+            18.36291540526604,
+            49.690462062445924
+          ],
+          [
+            18.362917322271898,
+            49.69046442361784
+          ],
+          [
+            18.362895479804244,
+            49.69046872708745
+          ],
+          [
+            18.362934314151662,
+            49.690532399879
+          ],
+          [
+            18.363009892050844,
+            49.690512823351526
+          ],
+          [
+            18.363011958860422,
+            49.69051510252415
+          ],
+          [
+            18.362842740629794,
+            49.6905615639726
+          ],
+          [
+            18.362796148605483,
+            49.69057325942706
+          ],
+          [
+            18.36277497482822,
+            49.69053943157764
+          ],
+          [
+            18.362765762222445,
+            49.69054181257308
+          ],
+          [
+            18.36274369201605,
+            49.6905073940473
+          ]
+        ]
+      ],
+      "areaM2": 95.8286000007065,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Září 2025 průčelí, dřevěný vstup, vrata, horní štítové okno a tři střešní okna, přibližné schodiště a zábradlí. Zadní část neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210639-Ticha-3215-studie-v1.glb.gz",
+      "compressedSHA256": "1453751705995a762d49d5b2a6746bf3a61b0100aa8276574b45ec0567189caf",
+      "mapPreflight": {
+        "model": "BP-20210639",
+        "address": "Tichá 3215, Frýdek-Místek",
+        "status": "review",
+        "reason": "no matching world footprint"
+      }
+    }
+  ],
+  "status": "staged_not_integrated"
+}
