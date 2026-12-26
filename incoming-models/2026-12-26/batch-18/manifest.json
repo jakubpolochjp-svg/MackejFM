@@ -1,0 +1,671 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 06/2023 + ČÚZK orthophoto",
+  "batch": 18,
+  "models": [
+    {
+      "modelId": "BP-30075602",
+      "file": "modely/BP-30075602-k-lesu-3495-studie-v1.glb",
+      "version": 1,
+      "address": "K Lesu 3495, Frýdek-Místek (Frýdek)",
+      "so": "30075602",
+      "am": "30724368",
+      "bu": "BU.2088251",
+      "fingerprintSHA256": "7f4e40881a510f28765faa7ae6984a603f222af8610156070b5555fb7552f5a0",
+      "bytes": 844952,
+      "pivotWGS84": [
+        18.36143714125532,
+        49.697571707965764
+      ],
+      "kotvaBpv": 346.8006591796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36137954318526,
+            49.697607362145476
+          ],
+          [
+            18.361364034613388,
+            49.69758765114773
+          ],
+          [
+            18.361356927476997,
+            49.697589877156595
+          ],
+          [
+            18.361330671483408,
+            49.69758428308738
+          ],
+          [
+            18.361319755813263,
+            49.69756987755079
+          ],
+          [
+            18.361326959065284,
+            49.69755520485272
+          ],
+          [
+            18.361336278401236,
+            49.69755201768024
+          ],
+          [
+            18.361349502443503,
+            49.69754769169099
+          ],
+          [
+            18.361365353307153,
+            49.697515808975496
+          ],
+          [
+            18.361377758212065,
+            49.697491135818986
+          ],
+          [
+            18.36141604891952,
+            49.6974993765749
+          ],
+          [
+            18.361419909199295,
+            49.69749218979063
+          ],
+          [
+            18.361448478139035,
+            49.6974822106786
+          ],
+          [
+            18.36146143523263,
+            49.69748418622166
+          ],
+          [
+            18.36147310938547,
+            49.69749917483092
+          ],
+          [
+            18.36147986059894,
+            49.69750712543083
+          ],
+          [
+            18.36152189886552,
+            49.69756014661961
+          ],
+          [
+            18.361495715328502,
+            49.69756890340903
+          ],
+          [
+            18.361545766663458,
+            49.69763192964552
+          ],
+          [
+            18.36144179313745,
+            49.697666457223136
+          ],
+          [
+            18.36139298494209,
+            49.69760349927797
+          ],
+          [
+            18.36137954318526,
+            49.697607362145476
+          ]
+        ]
+      ],
+      "areaM2": 182.46149999969893,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3495 SO30075602: 06/2023 pano nquKpz914gAzMpYjwbSQGQ (49.6977079,18.3611710 h350 heading129°), skutečné č.p. 3495 na brance, právní pivot ~24m JV. Žlutý dům s hnědou složitou keramickou střechou, bílou podbitou fascií, levým dvojitým garážovým křídlem (dvě skutečná světlá vrata částečně zakrytá auty), jedním střešním oknem, pravoúhlým výrazným štítovým výstupkem s mělkým spodním vícehranným arkýřem a bílým vyklenutým balkonem; dvě horní bílé dveřní/okenní plochy, tři uliční svislé dolní prosklené plochy, nižší vstup v levé úžlabní části, vpravo krytá terasa/sloupky. Druhý 06/2023 ZuDbDKYwDVUUXtYXgFIlhw (49.6972492,18.3614531 h349 heading0°) potvrzuje jižní fasádu se štítovým výstupkem, dvěma horními otvory, bílým balkonem, dvěma spodními úzkými okny a širokou prosklenou předsazenou zimní zahradou, dvě střešní okna nad ní a na bočním štítu dvojice horních obdélníkových oken a jedno malé nižší okno; rozměry aproximovat s vlastním WFS, neslučovat zvláštní přístřešky. Dvě veřejné perspektivy, složité střechy, skutečné otvory, balkon a garáže. Přesná velikost a konstrukce balkonu/zimní zahrady aproximována; DMP max 8,766 m, skryté části neutrální. 15 kontrol otvorů, 729 DMP paprsků, P90 0.220 m, max 8.766 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075602-k-lesu-3495-studie-v1.glb.gz",
+      "compressedSHA256": "39cb7555f378ba6292a4ef61d750f291ead6313c784eac2669df90c447d1a563",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535889",
+        "iou": 0.94508
+      }
+    },
+    {
+      "modelId": "BP-26489651",
+      "file": "modely/BP-26489651-k-lesu-3427-studie-v1.glb",
+      "version": 1,
+      "address": "K Lesu 3427, Frýdek-Místek (Frýdek)",
+      "so": "26489651",
+      "am": "27004104",
+      "bu": "BU.2438653",
+      "fingerprintSHA256": "d3620e3b6eb89db3b1544f9a65ee96bd7e0287798a4cd39619b66a4d79ebe3e0",
+      "bytes": 885488,
+      "pivotWGS84": [
+        18.361372382393714,
+        49.697065973515336
+      ],
+      "kotvaBpv": 344.34271240234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36134765744486,
+            49.69714127686513
+          ],
+          [
+            18.361258036671884,
+            49.69701805612655
+          ],
+          [
+            18.361335418360337,
+            49.69699433839691
+          ],
+          [
+            18.361364751984024,
+            49.697034931122076
+          ],
+          [
+            18.361402443055752,
+            49.69704349986636
+          ],
+          [
+            18.36146458528857,
+            49.69702462886582
+          ],
+          [
+            18.36150088554662,
+            49.69707471793588
+          ],
+          [
+            18.361413493995745,
+            49.69710158499009
+          ],
+          [
+            18.3614247513486,
+            49.697117633479785
+          ],
+          [
+            18.36134765744486,
+            49.69714127686513
+          ]
+        ]
+      ],
+      "areaM2": 138.68120000190476,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3427 SO26489651: 06/2023 ZuDbDKYwDVUUXtYXgFIlhw (49.6972492,18.3614531 h349 heading196°). Právní pozice ~21m JZ, černá keramická členitá valba odpovídá orto. Nízká fasáda s vodorovným krémovým pruhem pod okapem, zbytek světle hnědé lícové cihly, vlevo skutečná světlá dřevěná sekční garáž, dvě skutečná úzká vysoká tmavá okna v pravé polovině, dvojice střešních oken na levé střešní rovině. Zadní a ostatní zakryté části neutrální. Valba, krémový pás a cihlová fasáda, tři otvory a střešní okna; zadní části neutrální. 3 kontrol otvorů, 554 DMP paprsků, P90 0.269 m, max 0.987 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26489651-k-lesu-3427-studie-v1.glb.gz",
+      "compressedSHA256": "c9efc42aa2c8eb10848d6af2d311790fe916a323a7bf8ac11ca37bf78162bea8",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536072",
+        "iou": 0.92982
+      }
+    },
+    {
+      "modelId": "BP-25476700",
+      "file": "modely/BP-25476700-k-lesu-3304-studie-v1.glb",
+      "version": 1,
+      "address": "K Lesu 3304, Frýdek-Místek (Frýdek)",
+      "so": "25476700",
+      "am": "25970003",
+      "bu": "BU.2445108",
+      "fingerprintSHA256": "e76a221d624e3880dd427ed1bcbdb1e850ef6878c91eef77ecaa6c4624a8ecef",
+      "bytes": 760352,
+      "pivotWGS84": [
+        18.36186694634816,
+        49.69739832733013
+      ],
+      "kotvaBpv": 346.39178466796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361905942552283,
+            49.69749544773084
+          ],
+          [
+            18.361856529972684,
+            49.697434983261914
+          ],
+          [
+            18.361826970925918,
+            49.69744508850393
+          ],
+          [
+            18.361784457217702,
+            49.69739357523805
+          ],
+          [
+            18.36176573675206,
+            49.697389929436035
+          ],
+          [
+            18.361756241939542,
+            49.69737848946327
+          ],
+          [
+            18.361761427143612,
+            49.697365420213465
+          ],
+          [
+            18.361748109602047,
+            49.697349168284305
+          ],
+          [
+            18.361873925492915,
+            49.697306096145404
+          ],
+          [
+            18.361906324029214,
+            49.697345593929526
+          ],
+          [
+            18.361891601892196,
+            49.69735073994226
+          ],
+          [
+            18.361987374492063,
+            49.6974673503782
+          ],
+          [
+            18.361905942552283,
+            49.69749544773084
+          ]
+        ]
+      ],
+      "areaM2": 168.56140000064812,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3304 SO25476700: 06/2023 z33waP1DVCZCQCaSs9ylpg (49.6971708,18.3617105 h348 heading24°), právní pivot ~28 m SSV. Bílá horní fasáda, polovalbový čelní štít s výraznými bílými fasciemi, dlouhý skutečný balkon s bílým svislým kovovým zábradlím, dvě bílé vysoké prosklené plochy nahoře; celé přízemí zakrývá živý plot. Střecha z ortofota složitá, fotovoltaické pole (segmentace přibližná). Neodvozovat spodní dveře/okna. Dvě doložené horní prosklené plochy a balkon, střešní PV z ortofota; zakryté přízemí bez domýšlených otvorů. 2 kontrol otvorů, 674 DMP paprsků, P90 0.250 m, max 2.028 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-25476700-k-lesu-3304-studie-v1.glb.gz",
+      "compressedSHA256": "f49875b048211411b2c2cbb2fa1acd44427b94755f15f0a7c980d1427feddf10",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535872",
+        "iou": 0.95027
+      }
+    },
+    {
+      "modelId": "BP-26088282",
+      "file": "modely/BP-26088282-k-lesu-3497-studie-v1.glb",
+      "version": 1,
+      "address": "K Lesu 3497, Frýdek-Místek (Frýdek)",
+      "so": "26088282",
+      "am": "26596580",
+      "bu": "BU.2237651",
+      "fingerprintSHA256": "b1469c5d97e4079986ceb0b34892a9b1cc5b040d707c06f97de8091058dae37f",
+      "bytes": 699008,
+      "pivotWGS84": [
+        18.36185399645564,
+        49.69690543878662
+      ],
+      "kotvaBpv": 343.71624755859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3618476370886,
+            49.69684185282859
+          ],
+          [
+            18.361859229273268,
+            49.696857468521216
+          ],
+          [
+            18.36194994892032,
+            49.69682961110522
+          ],
+          [
+            18.362008490619225,
+            49.69691069906288
+          ],
+          [
+            18.36200343424843,
+            49.69691213551757
+          ],
+          [
+            18.36199929081663,
+            49.69690658408651
+          ],
+          [
+            18.36191354784068,
+            49.696932549556045
+          ],
+          [
+            18.36192391108567,
+            49.696946924672346
+          ],
+          [
+            18.361787924869013,
+            49.696987994032575
+          ],
+          [
+            18.361766601514887,
+            49.696958489107466
+          ],
+          [
+            18.3617484009014,
+            49.696954059784446
+          ],
+          [
+            18.36173466211733,
+            49.6969357093591
+          ],
+          [
+            18.361741387600386,
+            49.69692362709915
+          ],
+          [
+            18.36171180091593,
+            49.69688284010566
+          ],
+          [
+            18.361783329889054,
+            49.696861326853856
+          ],
+          [
+            18.361787920405423,
+            49.69686771495634
+          ],
+          [
+            18.36184615762771,
+            49.69684998258367
+          ],
+          [
+            18.361841843332943,
+            49.696843609668015
+          ],
+          [
+            18.3618476370886,
+            49.69684185282859
+          ]
+        ]
+      ],
+      "areaM2": 206.592050000287,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3497 SO26088282: 06/2023 J90n5wtabr_JS9z5OSCxKg (49.6968290,18.3621009 h345 heading296°), právní pivot ~20m SZ. Viditelný krémově žlutý polovalbový štít, hnědý dřevěný podbitý přesah a jedno skutečné tmavé horní okno. Druhý rFR8VZrXRqsd_egQVPzdZg (49.6967423,18.3620674 h344 heading319°) vegetace a částečně rozmazání, žádné další kladné prvky. Neobcházet rozmazání; částečná studie jen skutečně viděného prvku, zbytek neutrální. Ortho červená komplexní střecha a střešní okna, spodní zakrytá veranda neodvozována. Částečná pracovní studie: jeden potvrzený horní otvor, skrytá nebo rozmazaná část neodvozována. 1 kontrol otvorů, 829 DMP paprsků, P90 0.191 m, max 0.833 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26088282-k-lesu-3497-studie-v1.glb.gz",
+      "compressedSHA256": "a96595633d536a2ad7ec2502ff921f98b5fc29f578bcaea1f46d6326ead7f2f4",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535892",
+        "iou": 0.92983
+      }
+    },
+    {
+      "modelId": "BP-20197454",
+      "file": "modely/BP-20197454-k-lesu-1819-studie-v1.glb",
+      "version": 1,
+      "address": "K Lesu 1819, Frýdek-Místek (Frýdek)",
+      "so": "20197454",
+      "am": "20433476",
+      "bu": "BU.2435646",
+      "fingerprintSHA256": "e82f531a84b699a12ae611fbfa1cf0455f9504fbf7060be5db3f0638d9fab93b",
+      "bytes": 863396,
+      "pivotWGS84": [
+        18.362485917567977,
+        49.697773512072224
+      ],
+      "kotvaBpv": 349.1497497558594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36250853169841,
+            49.697699017820554
+          ],
+          [
+            18.36253289437775,
+            49.69772868961167
+          ],
+          [
+            18.362545868152925,
+            49.69774438114412
+          ],
+          [
+            18.36259351443077,
+            49.69780240214552
+          ],
+          [
+            18.362460014911566,
+            49.69784784993599
+          ],
+          [
+            18.36238028313059,
+            49.697743671346416
+          ],
+          [
+            18.36250853169841,
+            49.697699017820554
+          ]
+        ]
+      ],
+      "areaM2": 138.76604999889048,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1819 SO20197454: 06/2023 74bjeC_bcowA29pLkkg6rA (49.6979027,18.3622799 h353 heading134°), právní poloha ~21m JV. Nízký bílý historizující dům, orientace k veřejné cestě, sedlová/polovalbová červenohnědá zvětralá střecha se zeleným plechovým spodním pásem, dva komíny a anténa, dva skutečně viditelné hnědé spodní obdélníkové otvory (před spodními částmi živý plot). Zadní neutrální, přesný typ střešní krytiny aproximace. Dvě skutečná hnědá okna, zelený okapní pás; DMP okrajový extrém přes 5 m, zadní plochy neutrální. 2 kontrol otvorů, 555 DMP paprsků, P90 0.166 m, max 5.487 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197454-k-lesu-1819-studie-v1.glb.gz",
+      "compressedSHA256": "5f860ebdab4d47f4e291e1c314164adc3912db406c5599295a5a2ee2e038698d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536000",
+        "iou": 0.93851
+      }
+    },
+    {
+      "modelId": "BP-20210973",
+      "file": "modely/BP-20210973-k-lesu-3254-studie-v1.glb",
+      "version": 1,
+      "address": "K Lesu 3254, Frýdek-Místek (Frýdek)",
+      "so": "20210973",
+      "am": "20447086",
+      "bu": "BU.2448651",
+      "fingerprintSHA256": "d55acab6c8997bfb7bcf9ba935704cbcc631c5873a6196c7ad91b0ebec9adafd",
+      "bytes": 716028,
+      "pivotWGS84": [
+        18.36231506770337,
+        49.697283544261104
+      ],
+      "kotvaBpv": 345.57672119140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362298570783416,
+            49.6973139184084
+          ],
+          [
+            18.362295080461884,
+            49.697315080031295
+          ],
+          [
+            18.362251641683457,
+            49.697259997072436
+          ],
+          [
+            18.362327045176148,
+            49.6972354481074
+          ],
+          [
+            18.36237041612438,
+            49.69728998591727
+          ],
+          [
+            18.362361534657975,
+            49.6972930167704
+          ],
+          [
+            18.362346697876983,
+            49.697297976071994
+          ],
+          [
+            18.3623636300554,
+            49.69731956980697
+          ],
+          [
+            18.36231562935763,
+            49.69733560933024
+          ],
+          [
+            18.362298570783416,
+            49.6973139184084
+          ]
+        ]
+      ],
+      "areaM2": 52.35054999957436,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 3254 SO20210973: 06/2023 AQpgLFWrjGWH3Nru7hVK1w (49.6970447,18.3620894 h347 heading32°), právní pivot ~31m SSV, malý úzký růžovobéžový sedlový štít, jedno malé horní tmavě hnědé okno, dvě přízemní skutečná hnědá dvojokna, uprostřed spodní vodorovný suterénní otvor a dva drobné čtvercové větrací otvory níže; hnědá krytina s červeným lemem, tmavý sokl. Zadní neutrální. Tři doložená okna a tři malé suterénní/ventilační otvory. DMP max přes 6 m, střešní fit nejistý, skryté plochy neutrální. 6 kontrol otvorů, 208 DMP paprsků, P90 0.743 m, max 6.170 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210973-k-lesu-3254-studie-v1.glb.gz",
+      "compressedSHA256": "5f91e82c79ad988db4a5a1ef3de5d7f8701b48e3ab7e1b6d473559b9ef0b2089",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157535992",
+        "iou": 0.91289
+      }
+    },
+    {
+      "modelId": "BP-20197446",
+      "file": "modely/BP-20197446-k-lesu-1818-studie-v1.glb",
+      "version": 1,
+      "address": "K Lesu 1818, Frýdek-Místek (Frýdek)",
+      "so": "20197446",
+      "am": "20433468",
+      "bu": "BU.2434904",
+      "fingerprintSHA256": "5eace71faf92dbca2619321dc6e04c45acb444c45a995f48132c4a7b64b30ef1",
+      "bytes": 665224,
+      "pivotWGS84": [
+        18.36238828413316,
+        49.69683767126539
+      ],
+      "kotvaBpv": 341.6597900390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36244857168958,
+            49.696788623865835
+          ],
+          [
+            18.362482465600326,
+            49.69678047116377
+          ],
+          [
+            18.362499999389165,
+            49.6968113015827
+          ],
+          [
+            18.362494287584514,
+            49.69681243133608
+          ],
+          [
+            18.36249917316811,
+            49.69682082071979
+          ],
+          [
+            18.36251200631968,
+            49.69684291099097
+          ],
+          [
+            18.36243272456655,
+            49.696862013433076
+          ],
+          [
+            18.36229770105469,
+            49.696894654491416
+          ],
+          [
+            18.362261884603683,
+            49.69683340357424
+          ],
+          [
+            18.36239989028488,
+            49.69680029486236
+          ],
+          [
+            18.36244857168958,
+            49.696788623865835
+          ]
+        ]
+      ],
+      "areaM2": 121.54675000061938,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 1818 SO20197446: 06/2023 SVj-2eW5n6dDkyytd2UCXg (49.6969344,18.3624850 h345 heading213°), právní pivot ~13m JZ. Šedá hrubě omítnutá nízká stavba, stará červená falcovaná/obdélníková plechová krytina, anténa a střešní žebřík, šedozelený okap, tmavý cihlový sokl. Dvě doložená hnědá okna uprostřed (malé svislé a středně široké horizontální s bílým nepravidelně opraveným parapetem). Levý nízký přístavek zkontrolovat proti právní stopě, skryté otvory neodvozovat. Dvě skutečná okna, červená plechová krytina; nízká východní právní část odpovídá téměř terénním návratům DMP, její skutečná podoba neověřena. Max odchylka přes 7 m a zadní plochy neutrální. 2 kontrol otvorů, 488 DMP paprsků, P90 0.209 m, max 7.040 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20197446-k-lesu-1818-studie-v1.glb.gz",
+      "compressedSHA256": "7c1ccecc0fa8ba5f1bc08a89a88b5248acb8ed993960366736205b39ca39b393",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536003",
+        "iou": 0.89362
+      }
+    },
+    {
+      "modelId": "BP-20204043",
+      "file": "modely/BP-20204043-k-lesu-2521-studie-v1.glb",
+      "version": 1,
+      "address": "K Lesu 2521, Frýdek-Místek (Frýdek)",
+      "so": "20204043",
+      "am": "20440154",
+      "bu": "BU.2451702",
+      "fingerprintSHA256": "b539f05f7f65223a62ec250a2466758fb15a283b143e814e5034bb382e0ef411",
+      "bytes": 727112,
+      "pivotWGS84": [
+        18.361047462892156,
+        49.697847493263914
+      ],
+      "kotvaBpv": 347.1374206542969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361057400750823,
+            49.69789030428987
+          ],
+          [
+            18.36106673633028,
+            49.69790083324917
+          ],
+          [
+            18.36103166851164,
+            49.69791370333928
+          ],
+          [
+            18.361022482760163,
+            49.69790309238234
+          ],
+          [
+            18.360957997668542,
+            49.69782916642095
+          ],
+          [
+            18.361072693579928,
+            49.69778710786153
+          ],
+          [
+            18.361137167081676,
+            49.69786112334894
+          ],
+          [
+            18.361057400750823,
+            49.69789030428987
+          ]
+        ]
+      ],
+      "areaM2": 93.72809999903924,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "- 2521 mimo původní numerickou dlaždici: 06/2023 nquKpz914gAzMpYjwbSQGQ (49.6977079,18.3611710 heading0°), světlezelený štítový dům na levé straně cesty, právní pivot 18.3610475,49.6978475, ~18m SSZ. Tři bílá uliční okna (horní dvoj a dvě spodní dvoj), malý trojúhelníkový otvor, boční skutečné okno a vikýř s dvojoknem, šedá krytina, komín, satelit; samostatný WFS/DMP v navazující severní dlaždici získán a použit. Pět doložených otvorů, vikýř s dvojoknem přibližný, zadní fasáda neutrální. 5 kontrol otvorů, 375 DMP paprsků, P90 0.460 m, max 1.875 m.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204043-k-lesu-2521-studie-v1.glb.gz",
+      "compressedSHA256": "3004e92a869d15a743cb6ef808fead7dd059d3a2be3310ac2a34cb55d79766a0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.157536009",
+        "iou": 0.92482
+      }
+    }
+  ]
+}

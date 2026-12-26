@@ -248,6 +248,8 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         shots.update({'east2-3536': [1678.8872100000158, -233.95968399965827, 1665.5790010327596, -220.98691433124597, 4.7, 2.4], 'east2-3804': [1669.4788500000336, -237.94150319956282, 1649.4975135895656, -232.05943286061938, 5.1, 3.8], 'east2-3630': [1697.884305000037, -225.9515559993292, 1680.82932575701, -207.11032111114295, 4.9, 2.8], 'east2-1785': [1678.8872100000158, -233.95968399965827, 1674.2811328419627, -248.50356364120321, 5.4, 4.0], 'east2-3804-zapad': [1631.650604999879, -254.4471447996176, 1649.4975135895656, -232.05943286061938, 5.1, 3.8]})
     if '--zatisi-jv' in sys.argv:
         shots.update({'jv-3259': [1745.40951, -206.3872544, 1734.9357325948718, -193.02559273015908, 4.7, 3.8], 'jv-1784': [1763.367645, -267.7050456, 1750.7913444448825, -255.7399792081048, 5.1, 4.1], 'jv-1784-jih': [1745.40951, -232.45816, 1750.7913444448825, -255.7399792081048, 5.4, 4.1], 'jv-1783': [1782.155505, -260.3642616, 1807.692636750063, -266.5695597833524, 5.7, 4.5]})
+    if '--lesu2' in sys.argv:
+        shots.update({'lesu2-3495': [2104.6876499998602, -267.81626959937233, 2123.8897415712127, -252.66844678380576, 5.5, 4.0], 'lesu2-3427': [2125.0411649998405, -216.79782079983772, 2119.2173897064317, -196.41863826940096, 4.7, 3.0], 'lesu2-3304': [2143.612575000014, -208.07785919988333, 2154.9001790198085, -233.38435896571738, 5.3, 4.1], 'lesu2-3497': [2171.779935000055, -170.06149599976567, 2153.9658442743553, -178.56332360292475, 4.9, 3.6], 'lesu2-1819': [2184.694785000002, -289.4827047996743, 2199.5589525294627, -275.1139067207352, 4.3, 3.1], 'lesu2-3254': [2170.950209999843, -194.05251279957264, 2187.2321347981374, -220.6177268967137, 5.0, 3.4], 'lesu2-1818': [2199.4927499999108, -181.78450560004103, 2192.514700207492, -171.02594882162074, 4.2, 3.0], 'lesu2-2521': [2104.6876499998602, -267.81626959937233, 2095.7744476689904, -283.3423907852759, 4.6, 3.5]})
     if '--lesu' in sys.argv:
         shots.update({'lesu-1807': [1995.3443249998597, -97.73252879934667, 2011.4153546742482, -83.9850839080229, 4.7, 3.8], 'lesu-2147': [2100.0556200000715, -259.21865439926705, 2087.043940571892, -269.17731981326006, 5.2, 5.0], 'lesu-2385': [2095.0484099999994, -249.88696079927655, 2079.1408099834043, -255.22864780988056, 5.1, 4.2], 'lesu-3857': [2086.8160949999187, -231.35704239927472, 2070.316948017036, -239.54657473822667, 4.5, 3.5], 'lesu-1823': [2067.1335749998334, -198.8128999998824, 2052.960128597697, -211.16717287524602, 4.6, 4.0], 'lesu-3429': [2049.3702449998755, -175.81177679978904, 2071.315043176018, -160.62001798389602, 4.5, 3.4], 'lesu-1814': [2035.5679500000672, -159.29501279960425, 2055.177993880257, -143.17167106971365, 4.6, 3.5]})
     if '--zatisi-east3' in sys.argv:
@@ -341,6 +343,11 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         assert '--zatisi-jv' in sys.argv and '--zatisi-east2' in sys.argv
         selection=('jv-3259','jv-1784','jv-1784-jih','jv-1783','east2-3536','east2-1785','vykon')
         shots={k:shots[k] for k in selection}
+    if '--lesu2-only' in sys.argv:
+        shots={k:v for k,v in shots.items() if k.startswith('lesu2-')}
+    if '--lesu2-release' in sys.argv:
+        selection=('lesu2-3495', 'lesu2-3427', 'lesu2-3304', 'lesu2-3497', 'lesu2-1819', 'lesu2-3254', 'lesu2-1818', 'lesu2-2521', 'lesu-2147', 'lesu-2385', 'vykon')
+        shots={k:shots[k] for k in selection}
     if '--lesu-only' in sys.argv:
         assert '--lesu' in sys.argv
         shots={k:v for k,v in shots.items() if k.startswith('lesu-')}
@@ -425,6 +432,9 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('jv-'):
             target={'jv-3259': 'OB.157535885', 'jv-1784': 'OB.157535899', 'jv-1784-jih': 'OB.157535899', 'jv-1783': 'OB.157535907'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
+        if name.startswith('lesu2-'):
+            target={'lesu2-3495': 'OB.157535889', 'lesu2-3427': 'OB.157536072', 'lesu2-3304': 'OB.157535872', 'lesu2-3497': 'OB.157535892', 'lesu2-1819': 'OB.157536000', 'lesu2-3254': 'OB.157535992', 'lesu2-1818': 'OB.157536003', 'lesu2-2521': 'OB.157536009'}[name]
+            assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
         if name.startswith('lesu-'):
             target={'lesu-1807':'OB.92377811','lesu-2147':'OB.157535928','lesu-2385':'OB.157536010','lesu-3857':'OB.938094972','lesu-1823':'OB.157535961','lesu-3429':'OB.92377792','lesu-1814':'OB.92377827'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
@@ -434,7 +444,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('northjv-'):
             target={'northjv-3908': 'OB.1180263463', 'northjv-3447': 'OB.157535865', 'northjv-1780': 'OB.157536001', 'northjv-3911': 'OB.157535923', 'northjv-1782': 'OB.157535957'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
-        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-','east2-','jv-','northjv-','east3-','lesu-')) and not reference:
+        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-','east2-','jv-','northjv-','east3-','lesu-','lesu2-')) and not reference:
             v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]
             assert v['gl'] and not v['glError'] and v['nearOk'] and v['farOk'] and v['activeBefore'] and v['parent'] and v['visible'] and v['groupsValid'] and v['colorFinite'] and v['uvFinite'],v
             assert v['fallbackCount'] and v['fallbackHidden'],v
