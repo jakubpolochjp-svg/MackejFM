@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public exterior photos 03/2024 and 06/2019 + ČÚZK orthophoto",
+  "batch": 55,
+  "models": [
+    {
+      "modelId": "BP-27852563",
+      "file": "modely/BP-27852563-tesco-slezska-3505-exterior-v1.glb",
+      "version": 1,
+      "address": "Slezská 3505, Tesco, Frýdek-Místek (Frýdek)",
+      "so": "27852563",
+      "am": "28394321",
+      "bu": "BU.2237361",
+      "fingerprintSHA256": "56505d22b317cfa6383784dd2af89aaa13e024d94edfdfd7a4b3f9634cdea154",
+      "bytes": 1524784,
+      "pivotWGS84": [
+        18.361612785047235,
+        49.677738433859446
+      ],
+      "kotvaBpv": 300.52618408203125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361682062123304,
+            49.67788203550224
+          ],
+          [
+            18.361410271591367,
+            49.67793376982867
+          ],
+          [
+            18.361271230112017,
+            49.67762600972337
+          ],
+          [
+            18.361799611575925,
+            49.6775260365448
+          ],
+          [
+            18.361937160798515,
+            49.67783353333446
+          ],
+          [
+            18.361824800536706,
+            49.677854875146174
+          ],
+          [
+            18.36185270966779,
+            49.677915873111786
+          ],
+          [
+            18.361827891480043,
+            49.677920644072664
+          ],
+          [
+            18.361709395449353,
+            49.67794318230906
+          ],
+          [
+            18.361708204396866,
+            49.677940590300445
+          ],
+          [
+            18.361692928989967,
+            49.67790636424588
+          ],
+          [
+            18.361682062123304,
+            49.67788203550224
+          ]
+        ]
+      ],
+      "areaM2": 1490.1896499997724,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 3505 (Tesco): veřejná fotografie 13. 3. 2024, Google Maps CIHM0ogKEICAgID9lITHmgE; veřejné fotografie prodejny 06/2019, detail průčelí a rohu CIHM0ogKEICAgID8yNmdiwE; aktuální identita: https://www.itesco.cz/prodejny/fr%C3%BDdek-m%C3%ADstek/slezsk%C3%A1-3505. Modrobílé svislé opláštění, červená římsa, dvě známé skupiny zasklení, dva přibližně procedurálně kreslené nápisy TESCO a pět modrých pruhů. Členění a rozměry z fotografií jsou odhady, nikoli geodetické měření. Nezdokumentované severní a východní fasády neutrální, interiér a ostatní neověřené detaily se nemodelují. Fotografie jižní strany je starší, případná změna exteriéru 2026 není potvrzena. Hlavní střecha a nižší severní přístavek z DMP; 8 ověřených raycastů ve dvou skupinách skel, 5961 DMP paprsků, P90 0.160 m, max 1.810 m, pět zkontrolovaných renderů.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27852563-tesco-slezska-3505-exterior-v1.glb.gz",
+      "compressedSHA256": "425b62fe63b4efce23751cc1ec09166c31aed75d7520a4926c45aaa967e7723d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91392314",
+        "iou": 0.97911
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panoramas 09/2025 + ČÚZK orthophoto",
+  "batch": 93,
+  "models": [
+    {
+      "modelId": "BP-20201443",
+      "file": "modely/BP-20201443-slavickova-2260-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 2260, Frýdek-Místek (Frýdek)",
+      "so": "20201443",
+      "am": "20437552",
+      "bu": "BU.2443567",
+      "fingerprintSHA256": "b22a413361bf41d3a4a1493f41a85eff2f6132eaf307b1186ba2fc09fb295c27",
+      "bytes": 790428,
+      "pivotWGS84": [
+        18.37120380604202,
+        49.67789377038278
+      ],
+      "kotvaBpv": 306.04779052734375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371270728159175,
+            49.67791115924107
+          ],
+          [
+            18.371271158169666,
+            49.67792065715039
+          ],
+          [
+            18.371271660415612,
+            49.67792853486118
+          ],
+          [
+            18.371244607646798,
+            49.6779291246457
+          ],
+          [
+            18.371244829353323,
+            49.67795088258657
+          ],
+          [
+            18.371183808996836,
+            49.677951772655234
+          ],
+          [
+            18.371183262169335,
+            49.677943170644035
+          ],
+          [
+            18.371183275990763,
+            49.6779419983948
+          ],
+          [
+            18.371182550782205,
+            49.67793049918312
+          ],
+          [
+            18.371137650807373,
+            49.67793146236496
+          ],
+          [
+            18.371133938100176,
+            49.67784797489605
+          ],
+          [
+            18.371266878036113,
+            49.6778447179767
+          ],
+          [
+            18.371270728159175,
+            49.67791115924107
+          ]
+        ]
+      ],
+      "areaM2": 100.38950000004856,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slavíčkova 2260, Frýdek-Místek, samostatný právní objekt SO20201443. Google Street View září 2025 Vkg1H_PyOsvGMI2ZNQQ2UA (49.6778618,18.3710132,93°) a PFthpj-MmDr-L65cIcdCuw (49.6777677,18.3710075,50°): bílý vodorovný plášť, šedý spodní pás, tmavá křížová sedlová střecha s červenohnědým lemováním, západní štít s jednou horní a dvěma dolními bílými skupinami, drobný soklový otvor a půlkruhový tmavý horní ornament. Jižní štít s dalším půlkruhovým ornamentem jen částečně doložen nad zelení. Nižší severní přístavba z právního obrysu/DMP, bez vymyšlených fasádních otvorů; skryté části neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, výšky nativní DMP .5 m, kombinovaná analytická střešní silueta, přibližný veřejně viditelný přesah střechy 0.20 m. 7 paprsků otvorů po Blender reimportu, 399 nativních DMP paprsků bez miss, P90 0.602m/max 7.593m s nízkými okrajovými návraty a zjednodušenou střešní siluetou. Pět samostatných renderů a nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201443-slavickova-2260-studie-v1.glb.gz",
+      "compressedSHA256": "b41c946c59d40bc7e1ddd9a7435468240d701f420fc6e15b26890c8ef63b7bfa",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708496",
+        "iou": 0.90346
+      }
+    }
+  ]
+}

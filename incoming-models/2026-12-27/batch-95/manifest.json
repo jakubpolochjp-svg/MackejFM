@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 95,
+  "models": [
+    {
+      "modelId": "BP-20209703",
+      "file": "modely/BP-20209703-dobrovskeho-3095-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 3095, Frýdek-Místek (Frýdek)",
+      "so": "20209703",
+      "am": "20445814",
+      "bu": "BU.1953365",
+      "fingerprintSHA256": "5f0657f5735638e6389e403b09821011ed2d5b2b58270869e803999707051c32",
+      "bytes": 1409380,
+      "pivotWGS84": [
+        18.367429472765984,
+        49.679382331556226
+      ],
+      "kotvaBpv": 304.3437194824219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.367242786139,
+            49.67932986744287
+          ],
+          [
+            18.36729468147344,
+            49.67932432729057
+          ],
+          [
+            18.367300023785422,
+            49.679345193664574
+          ],
+          [
+            18.36741890311482,
+            49.67933250606025
+          ],
+          [
+            18.367535802704396,
+            49.67932007049289
+          ],
+          [
+            18.3675304486052,
+            49.67929929371906
+          ],
+          [
+            18.36758176823238,
+            49.6792939022756
+          ],
+          [
+            18.367586984287104,
+            49.6793146714614
+          ],
+          [
+            18.36770699137116,
+            49.67930186507127
+          ],
+          [
+            18.367732058115617,
+            49.67940069252157
+          ],
+          [
+            18.3676118871354,
+            49.67941475318957
+          ],
+          [
+            18.367617278568446,
+            49.6794341785314
+          ],
+          [
+            18.36761318113831,
+            49.67943467526361
+          ],
+          [
+            18.36756545551451,
+            49.679438098631095
+          ],
+          [
+            18.36756056738589,
+            49.679420144646265
+          ],
+          [
+            18.367444933538682,
+            49.679432469332
+          ],
+          [
+            18.36732662961995,
+            49.67944500812791
+          ],
+          [
+            18.36733157167441,
+            49.6794646794932
+          ],
+          [
+            18.36728077348002,
+            49.67946820462171
+          ],
+          [
+            18.367276299649383,
+            49.679450273383104
+          ],
+          [
+            18.367150483860698,
+            49.679461767643474
+          ],
+          [
+            18.36712644093629,
+            49.67936362788388
+          ],
+          [
+            18.367248128429637,
+            49.679350733819234
+          ],
+          [
+            18.367242786139,
+            49.67932986744287
+          ]
+        ]
+      ],
+      "areaM2": 510.72430000106016,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dobrovského 3095, Frýdek-Místek, samostatný právní objekt SO20209703. Dobrovského 3095: veřejná panoramata září 2025 6UQMPnjf648IWVdo044rEw a OrNGDb9_gUa7-f6e5FVYgA, severní strana osm podlaží, čtyři spodní lososově oranžová, čtyři horní šedobílá, dva oranžové svislé pásy schodišť, dvě malé hnědé stříšky, tmavá soklová páska. Východní široký slepý štít s oranžovými pásy, zadní strana neutrální. DMP potvrzuje dvě vyšší střešní hmoty; nízké výběžky právní stopy nejsou vysoká hmota. Část stromem zakrytých oken neodhadujeme. Rozměry otvorů z panoramat jsou přibližné. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 211 paprsků otvorů po Blender reimportu, 2043 nativních DMP paprsků bez miss, P90 0.186m/max 24.906m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209703-dobrovskeho-3095-studie-v1.glb.gz",
+      "compressedSHA256": "75f5459071c9fc55fce1aa152d0817e69a7308cd4b8fcd7a6d32591d15c464b5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708380",
+        "iou": 0.95788
+      }
+    },
+    {
+      "modelId": "BP-20210922",
+      "file": "modely/BP-20210922-hlavni-3246-studie-v1.glb",
+      "version": 1,
+      "address": "Hlavní třída 3246, Frýdek-Místek (Frýdek)",
+      "so": "20210922",
+      "am": "20447035",
+      "bu": "BU.2424252",
+      "fingerprintSHA256": "b7eaebcce8a51beaf53d269b67fb665f494294ce9e735f06ca39dee88263abb0",
+      "bytes": 673928,
+      "pivotWGS84": [
+        18.368530539483533,
+        49.67937631658025
+      ],
+      "kotvaBpv": 304.2517395019531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.368436043484444,
+            49.679434134717226
+          ],
+          [
+            18.368441092015036,
+            49.67931656954137
+          ],
+          [
+            18.368623931848997,
+            49.67931777103507
+          ],
+          [
+            18.368620550039957,
+            49.679436420300384
+          ],
+          [
+            18.368436043484444,
+            49.679434134717226
+          ]
+        ]
+      ],
+      "areaM2": 174.19049999960248,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Hlavní třída 3246, Frýdek-Místek, samostatný právní objekt SO20210922. Hlavní třída 3246: veřejné panorama září 2025 MT7qEtI138NVAOku4LmWTA a červenec 2023 Ks7yV6P4PF273fKp9Gkqnw, pouze jednoduchý vnější nízký světlý komerční hranol se šedomodrým horním pásem a červeným barevným polem. Nejde o detailní kopii provozu, bez čerpacího vybavení, přístupu, zabezpečení a interiérů. Částečně zakrytá plocha bez domyšlených otvorů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 0 paprsků otvorů po Blender reimportu, 696 nativních DMP paprsků bez miss, P90 0.363m/max 1.258m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210922-hlavni-3246-studie-v1.glb.gz",
+      "compressedSHA256": "91ba6c1688f5dbfff3ae86719cdb9823ee58d73d49c5a12a7fa928b3b740ba0a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708593",
+        "iou": 0.91881
+      }
+    },
+    {
+      "modelId": "BP-30075840",
+      "file": "modely/BP-30075840-slavickova-3599-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 3599, Frýdek-Místek (Frýdek)",
+      "so": "30075840",
+      "am": "30724601",
+      "bu": "BU.2090189",
+      "fingerprintSHA256": "e5058da2139c235d9235148cb57760647625f4d7b3c8dc82255290e5503f2b21",
+      "bytes": 900992,
+      "pivotWGS84": [
+        18.371223709422612,
+        49.67818303473588
+      ],
+      "kotvaBpv": 306.0709533691406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371137351998982,
+            49.67811181853278
+          ],
+          [
+            18.371265418994767,
+            49.67811181300899
+          ],
+          [
+            18.371265458789622,
+            49.67816162291946
+          ],
+          [
+            18.37132010301399,
+            49.67816164590826
+          ],
+          [
+            18.37132015418992,
+            49.67824655644515
+          ],
+          [
+            18.37115397717567,
+            49.67824663486889
+          ],
+          [
+            18.37115404050535,
+            49.67819710131079
+          ],
+          [
+            18.37113744745467,
+            49.67819745337221
+          ],
+          [
+            18.371137351998982,
+            49.67811181853278
+          ]
+        ]
+      ],
+      "areaM2": 169.2500000012151,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slavíčkova 3599, Frýdek-Místek, samostatný právní objekt SO30075840. Slavíčkova 3599: veřejná panoramata září 2025 V9_DiyhUo1wvh4v1Mkjr7w a u36BJLUqge9tRyQRVE7mxg. Červená omítka, západní široká bílá vrata a malé okno, dva horní bílé rámy v lomeném vikýři, severní dvě úzká spodní a dvě horní okna. Tmavá složená valbová střecha s bočním křídlem a vikýři podle nativní DMP, její P90 0.421 m je u členité hmoty výslovně přiznaná odchylka; zadní a východní stěny neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 8 paprsků otvorů po Blender reimportu, 677 nativních DMP paprsků bez miss, P90 0.421m/max 1.389m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075840-slavickova-3599-studie-v1.glb.gz",
+      "compressedSHA256": "e9354125cd5c3fa0f096457989ead8cb8c0668963d123320d55b91f7698b2b7a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708528",
+        "iou": 0.92523
+      }
+    }
+  ]
+}

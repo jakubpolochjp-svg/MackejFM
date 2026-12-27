@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 94,
+  "models": [
+    {
+      "modelId": "BP-20198761",
+      "file": "modely/BP-20198761-dobrovskeho-1951-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 1951, Frýdek-Místek (Frýdek)",
+      "so": "20198761",
+      "am": "20434791",
+      "bu": "BU.2433666",
+      "fingerprintSHA256": "32d4aa24033ee1b2c7868909ee5197a91342c9e01e82e6b65b4f8ed6460c86b8",
+      "bytes": 1143700,
+      "pivotWGS84": [
+        18.367658652739664,
+        49.68005221424772
+      ],
+      "kotvaBpv": 303.79034423828125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36759310193639,
+            49.680019085648524
+          ],
+          [
+            18.367711166097724,
+            49.680006262644
+          ],
+          [
+            18.367726137263947,
+            49.68007909005424
+          ],
+          [
+            18.36765832390471,
+            49.68008619214338
+          ],
+          [
+            18.367661997337862,
+            49.680101733352934
+          ],
+          [
+            18.367628782086896,
+            49.68010478098258
+          ],
+          [
+            18.367627845641493,
+            49.68010130072872
+          ],
+          [
+            18.367613517240613,
+            49.680102408373436
+          ],
+          [
+            18.36759310193639,
+            49.680019085648524
+          ]
+        ]
+      ],
+      "areaM2": 75.0478499998266,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dobrovského 1951, Frýdek-Místek, samostatný právní objekt SO20198761. Veřejné panorama 09/2025 ccZ21I36ADjFW-H85RJQKQ a gSUZqej0mQpDrDYdGOn1Vg: bílá nízká prodejna potravin, valbová tmavá střecha, komín, dvě tmavě orámované skupiny oken s příčkou, žlutobílý nápis POTRAVINY / VEČERKA PAVLÍK, východní široký otvor. Zadní stěny jsou neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přibližný přesah střechy mimo právní obrys stěn. 5 paprsků otvorů po Blender reimportu, 297 nativních DMP paprsků bez miss, P90 0.270m/max 2.926m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198761-dobrovskeho-1951-studie-v1.glb.gz",
+      "compressedSHA256": "f44ae3964a5863a5cbb98e461b84a911e102171d8b7f6c00979bb3e8e2d85090",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730336",
+        "iou": 0.90032
+      }
+    },
+    {
+      "modelId": "BP-20210809",
+      "file": "modely/BP-20210809-dobrovskeho-3233-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 3233, Frýdek-Místek (Frýdek)",
+      "so": "20210809",
+      "am": "20446918",
+      "bu": "BU.2359641",
+      "fingerprintSHA256": "565d2739ac0881edb20d6c0dec18016042f9b41abae933392edaddee6cbb58d3",
+      "bytes": 1013168,
+      "pivotWGS84": [
+        18.369369292282165,
+        49.67993138117681
+      ],
+      "kotvaBpv": 304.694580078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36929268817893,
+            49.67989733921918
+          ],
+          [
+            18.369306769466814,
+            49.67988746534332
+          ],
+          [
+            18.3693649980272,
+            49.679885610686455
+          ],
+          [
+            18.36938999257093,
+            49.679884817991386
+          ],
+          [
+            18.369405405813634,
+            49.679893514725265
+          ],
+          [
+            18.369405621336295,
+            49.67989506049889
+          ],
+          [
+            18.369407796386415,
+            49.67991782807647
+          ],
+          [
+            18.36945402262253,
+            49.67991630667815
+          ],
+          [
+            18.369458079230025,
+            49.679970487932515
+          ],
+          [
+            18.369408803769275,
+            49.679971932084904
+          ],
+          [
+            18.369408089254666,
+            49.67996674964321
+          ],
+          [
+            18.369298628817546,
+            49.67997012143668
+          ],
+          [
+            18.36929268817893,
+            49.67989733921918
+          ]
+        ]
+      ],
+      "areaM2": 93.91064999946074,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dobrovského 3233, Frýdek-Místek, samostatný právní objekt SO20210809. Veřejné panorama 09/2025 rmUibxUcYK4Ya0C_3zdEXg a rCg7rL2t_IIDSs4fHFknkw: dřevěná nízká prodejna PIVNÍ SVĚT, světlé spáry mezi tmavými trámy, široké přední prosklení, bílé boční křídlo a valbová tmavá střecha. Nápis zjednodušený, skryté stěny bez vymyšlených otvorů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přibližný přesah střechy mimo právní obrys stěn. 7 paprsků otvorů po Blender reimportu, 378 nativních DMP paprsků bez miss, P90 0.227m/max 3.499m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210809-dobrovskeho-3233-studie-v1.glb.gz",
+      "compressedSHA256": "e171e7a930cffe86f079a9760049cf18558c58af1c008f7cbc5350df01f452ef",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291003",
+        "iou": 0.89639
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 92,
+  "models": [
+    {
+      "modelId": "BP-20201427",
+      "file": "modely/BP-20201427-slavickova-2258-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 2258, Frýdek-Místek (Frýdek)",
+      "so": "20201427",
+      "am": "20437536",
+      "bu": "BU.2430972",
+      "fingerprintSHA256": "39f6e01cf44e578081cd943a0725d6f239bce079daf6d5371ecdb8c05ab6e1c8",
+      "bytes": 784608,
+      "pivotWGS84": [
+        18.370770812074273,
+        49.677278364811286
+      ],
+      "kotvaBpv": 305.6521301269531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37071617324809,
+            49.67727480162796
+          ],
+          [
+            18.370715536392638,
+            49.6772594273022
+          ],
+          [
+            18.37071466182437,
+            49.677236280014554
+          ],
+          [
+            18.370841338555373,
+            49.67723412341016
+          ],
+          [
+            18.370844500619416,
+            49.677316497923236
+          ],
+          [
+            18.370717835361074,
+            49.67731856494165
+          ],
+          [
+            18.370717649622172,
+            49.67731359201018
+          ],
+          [
+            18.37068421135563,
+            49.677314101662226
+          ],
+          [
+            18.370682735007843,
+            49.67727531127957
+          ],
+          [
+            18.370697785721273,
+            49.67727505506056
+          ],
+          [
+            18.37071617324809,
+            49.67727480162796
+          ]
+        ]
+      ],
+      "areaM2": 94.18739999905219,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slavíčkova 2258, Frýdek-Místek, samostatný právní objekt SO20201427. Google Street View září 2025 Ksuy5udvtHQERPUv4k6sAg (49.6772938,18.3709861,270°) a 1RFIR_rxk-8rsqCUFadkdA (49.6772001,18.3709848,314°): broskvový štít, tři hnědé hlavní skupiny oken a dva malé štítové otvory, šedý kamenný sokl, úzké boční okno a částečně doložené soklové otvory. Hnědá sedlová střecha s komínem; západní nižší přístavba z právního obrysu a DMP, její fasáda i severní bok ponechány neutrální. Přesná fasádní geometrie je odhad z veřejných perspektiv. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přibližný veřejně viditelný přesah střechy 0.20 m mimo právní obrys stěn. 14 paprsků otvorů po Blender reimportu, 376 nativních DMP paprsků bez miss, P90 0.260m/max 4.093m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201427-slavickova-2258-studie-v1.glb.gz",
+      "compressedSHA256": "38fe49e644e39fa942778dfe7971e09babf0dda83ba3790f81717af03d35389e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708446",
+        "iou": 0.89574
+      }
+    },
+    {
+      "modelId": "BP-20201435",
+      "file": "modely/BP-20201435-slavickova-2259-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 2259, Frýdek-Místek (Frýdek)",
+      "so": "20201435",
+      "am": "20437544",
+      "bu": "BU.2103215",
+      "fingerprintSHA256": "af148f8cc7919ea49c203c5f3b537e371986c979b84363303b47968768fbed7a",
+      "bytes": 938320,
+      "pivotWGS84": [
+        18.37081226226471,
+        49.67809237211084
+      ],
+      "kotvaBpv": 305.8000793457031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.370741668784248,
+            49.67804741006702
+          ],
+          [
+            18.370878348654966,
+            49.67804426871066
+          ],
+          [
+            18.370882132970998,
+            49.67813786605707
+          ],
+          [
+            18.370744729622995,
+            49.67814015561866
+          ],
+          [
+            18.37074619968362,
+            49.678129949965324
+          ],
+          [
+            18.370742744160566,
+            49.678067951661134
+          ],
+          [
+            18.370741668784248,
+            49.67804741006702
+          ]
+        ]
+      ],
+      "areaM2": 101.91404999911317,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slavíčkova 2259, Frýdek-Místek, samostatný právní objekt SO20201435. Google Street View září 2025 hR_ZOT0ZEtDUHhhFL5eVvw (49.6780443,18.3710076,270°) a V9_DiyhUo1wvh4v1Mkjr7w (49.6781344,18.3710046,248°): šedobéžové hrubé průčelí, dvě řady bílých skupin oken s úzkými okrovými dekorativními pásky, dva drobné boční štítové otvory, jeden horní otvor a dva soklové otvory. Jižní bok částečně zobrazen se dvěma okenními skupinami. Sedlová tmavá střecha, neviděný zadní a severní plášť neutrální. Pásy jsou stylizovanou aproximací doloženého motivu. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přibližný veřejně viditelný přesah střechy 0.20 m mimo právní obrys stěn. 18 paprsků otvorů po Blender reimportu, 408 nativních DMP paprsků bez miss, P90 0.201m/max 4.637m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201435-slavickova-2259-studie-v1.glb.gz",
+      "compressedSHA256": "f26581df9a61d8ff9ebd15e1fd0f5fed296324fcb5ff9f2664f640404cee9dae",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708417",
+        "iou": 0.91722
+      }
+    },
+    {
+      "modelId": "BP-51219549",
+      "file": "modely/BP-51219549-slavickova-3603-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 3603, Frýdek-Místek (Frýdek)",
+      "so": "51219549",
+      "am": "40907325",
+      "bu": "BU.854234",
+      "fingerprintSHA256": "0eadad5832201a64ff113f385974133b9192db97e1e664bea911017c1b1d4887",
+      "bytes": 782332,
+      "pivotWGS84": [
+        18.37082275916274,
+        49.67786780829762
+      ],
+      "kotvaBpv": 305.59185791015625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.370776139685862,
+            49.677903579315405
+          ],
+          [
+            18.37077237631239,
+            49.67783434558542
+          ],
+          [
+            18.370869334090578,
+            49.67783191025936
+          ],
+          [
+            18.370873062548196,
+            49.677901412755354
+          ],
+          [
+            18.370776139685862,
+            49.677903579315405
+          ]
+        ]
+      ],
+      "areaM2": 54.049150000308664,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slavíčkova 3603, Frýdek-Místek, samostatný právní objekt SO51219549. Google Street View září 2025 Vkg1H_PyOsvGMI2ZNQQ2UA (49.6778618,18.3710132,270°): výrazně žlutozelené průčelí s dvěma bílými horními okny a drobnou hnědou sedlovou stříškou nad viditelným bílým otvorem. Střecha s krátkým seříznutým čelem podle DMP a panoramatu; drobný korekční čelní šikmý díl podle fotografie. Levá spodní část zakrytá živým plotem, ostatní nedoložené boky bez odhadovaných otvorů. V9_DiyhUo1wvh4v1Mkjr7w ukazuje okolní hmoty, nikoli celý plášť tohoto objektu. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přibližný veřejně viditelný přesah střechy 0.20 m mimo právní obrys stěn. 5 paprsků otvorů po Blender reimportu, 218 nativních DMP paprsků bez miss, P90 0.135m/max 0.408m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-51219549-slavickova-3603-studie-v1.glb.gz",
+      "compressedSHA256": "13e473462f84d85b157039a40c18fdf404100086b650e445c73d30c1fa1a12fe",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708587",
+        "iou": 0.87872
+      }
+    }
+  ]
+}

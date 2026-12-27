@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 84,
+  "models": [
+    {
+      "modelId": "BP-20192193",
+      "file": "modely/BP-20192193-dobrovskeho-corner-724-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 724, Frýdek-Místek (Frýdek)",
+      "so": "20192193",
+      "am": "20428197",
+      "bu": "BU.2433299",
+      "fingerprintSHA256": "436059e4b6db1fdae692bd4afac6060078d87b00c6f3ca0dc3c17e2bf768b8e8",
+      "bytes": 1249248,
+      "pivotWGS84": [
+        18.36626055811441,
+        49.68038394925388
+      ],
+      "kotvaBpv": 303.4961853027344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.366318788779896,
+            49.6804366785751
+          ],
+          [
+            18.36619402799044,
+            49.680420889689806
+          ],
+          [
+            18.366199656383305,
+            49.68039800940666
+          ],
+          [
+            18.366163625052355,
+            49.68039386380132
+          ],
+          [
+            18.366172587324815,
+            49.680361421688524
+          ],
+          [
+            18.36619169470704,
+            49.680364186108136
+          ],
+          [
+            18.366207397157588,
+            49.68036640248562
+          ],
+          [
+            18.366211062914694,
+            49.68035216683698
+          ],
+          [
+            18.3662161322787,
+            49.680332504178956
+          ],
+          [
+            18.36634344823495,
+            49.68034789207428
+          ],
+          [
+            18.366318788779896,
+            49.6804366785751
+          ]
+        ]
+      ],
+      "areaM2": 102.04289999991548,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dobrovského 724, Google Street View září 2025 PLs02QdiDgFT2aCwnkNqcA (49.6802929,18.3661234,55°), číslo přímo na přístavku; nb1V3xAn8SF7IiC-84G8Mg (49.680415,18.3664041,275°) z východu. Krémově žlutý plášť, tmavá sedlová střecha a vyšší střední střešní část, dva střešní světlíky, zděný komín, dřevěné rámy oken, nízký samostatný plášť předsazené vstupní verandy s valbovou stříškou; východní a jižní běžné otvory, západní vodorovné otvory. Bez vymyšlených otvorů v zakrytých plochách. Samostatný právní objekt SO20192193. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, výšky přímé DMP .5 m, společný styk obou staveb 9.173576 m, 72 stěnových paprsků bez miss a max odchylka 0.00000016 m, 20 párových střešních paprsků max rozdíl 0.0034 m. Dům má vlastní GLB a pivot. 15 paprsků otvorů, 405 nativních DMP paprsků bez miss, P90 0.736m/max 8.194m včetně nízkých okrajových návratů; šest samostatných renderů a čtyři společné. Nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; neviděné části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192193-dobrovskeho-corner-724-studie-v1.glb.gz",
+      "compressedSHA256": "f76ed189ccaf0824ec6d7a1b4961389cd13f8fdfa0e9a10afbe390d4b34033c6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730364",
+        "iou": 0.89464
+      }
+    },
+    {
+      "modelId": "BP-20202326",
+      "file": "modely/BP-20202326-dobrovskeho-corner-2349-studie-v1.glb",
+      "version": 1,
+      "address": "Jana Čapka 2349, Frýdek-Místek (Frýdek)",
+      "so": "20202326",
+      "am": "20438435",
+      "bu": "BU.2103214",
+      "fingerprintSHA256": "cacb69481de5ae863310c3d50370d6e801b411688f2537a228122ef9e79096cf",
+      "bytes": 784560,
+      "pivotWGS84": [
+        18.366244951559477,
+        49.68047034547838
+      ],
+      "kotvaBpv": 303.51312255859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36619402799044,
+            49.680420889689806
+          ],
+          [
+            18.366318788779896,
+            49.6804366785751
+          ],
+          [
+            18.366294706675635,
+            49.680518909876504
+          ],
+          [
+            18.366173196371015,
+            49.680505916325515
+          ],
+          [
+            18.36619402799044,
+            49.680420889689806
+          ]
+        ]
+      ],
+      "areaM2": 85.2523000004033,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jana Čapka 2349, Google Street View září 2025 bOL_5PNnwePZcV5pMF6vUQ (49.6805101,18.3663786,270°; čp. na bráně), nb1V3xAn8SF7IiC-84G8Mg (49.680415,18.3664041,275°), PLs02QdiDgFT2aCwnkNqcA od jihozápadu. Světle zelený plášť, světlé rámy oken, tmavá drážkovaná střecha, viditelné dvě větší spodní skupiny, malá spodní a horní okna a vyšší střední střešní část. Západní dolní část zakrytá, neutrální. Samostatný právní objekt SO20202326. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, výšky přímé DMP .5 m, společný styk obou staveb 9.173576 m, 72 stěnových paprsků bez miss a max odchylka 0.00000016 m, 20 párových střešních paprsků max rozdíl 0.0034 m. Dům má vlastní GLB a pivot. 8 paprsků otvorů, 342 nativních DMP paprsků bez miss, P90 0.471m/max 7.687m včetně nízkých okrajových návratů; šest samostatných renderů a čtyři společné. Nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; neviděné části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202326-dobrovskeho-corner-2349-studie-v1.glb.gz",
+      "compressedSHA256": "b72a1db840892a62b0e5aab21fa9396d15d21cd3c6f21f46c60e0f7d3741f29a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730247",
+        "iou": 0.89179
+      }
+    }
+  ]
+}

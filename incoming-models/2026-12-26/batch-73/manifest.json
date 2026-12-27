@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 73,
+  "models": [
+    {
+      "modelId": "BP-20207654",
+      "file": "modely/BP-20207654-bavlnarska-2884-studie-v1.glb",
+      "version": 1,
+      "address": "Bavlnářská 2884, Frýdek-Místek (Frýdek)",
+      "so": "20207654",
+      "am": "20443765",
+      "bu": "BU.2411331",
+      "fingerprintSHA256": "52f290c886562be63ed469b41185b909cdd82371229fcfe1a775291bd2476fed",
+      "bytes": 1512468,
+      "pivotWGS84": [
+        18.36240539086364,
+        49.676160521659256
+      ],
+      "kotvaBpv": 300.1254577636719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36234906574216,
+            49.676263763725665
+          ],
+          [
+            18.362325754779583,
+            49.67618352848131
+          ],
+          [
+            18.36231758823973,
+            49.67615555850993
+          ],
+          [
+            18.362294939593752,
+            49.67607770571442
+          ],
+          [
+            18.36246168247213,
+            49.67605727887241
+          ],
+          [
+            18.362488557426552,
+            49.67614962074319
+          ],
+          [
+            18.36249337784467,
+            49.67616594718184
+          ],
+          [
+            18.3625158092263,
+            49.67624333680678
+          ],
+          [
+            18.36234906574216,
+            49.676263763725665
+          ]
+        ]
+      ],
+      "areaM2": 257.94380000054525,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Bavlnářská 2884, veřejná panoramata 09/2025 DpVXi6uCaRrKMOd5cXjFhg, RiqQGImdK9htnQ8afoAvJg, -VP1Lj2CMjtWWeOjE48M3w (západ a částečný jih). Právně samostatná budova SO20207654. Šest obytných řad, 30 hlavních oken, zelené krajní pásy, šedý střed a zelený jižní štít. Viditelné malé sušáky (nikoli lodžie), dvě garážová pole, šest soklových oken a běžný veřejný přístřešek; skrytá zadní a boční místa neutrální. Střešní nástavba dle nativního DMP. 39 kontrol geometrie Blender reimportem, 1032 nativních DMP paprsků bez miss, P90 0.135m/max 20.035m krajní nízký návrat; pět renderů ověřeno, nulový svislý koplanární překryv. Přesná právní návaznost na souseda; pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207654-bavlnarska-2884-studie-v1.glb.gz",
+      "compressedSHA256": "7bfc16176a11de01a0b4ebc747fdd17a479a58484f1ee56aa947007f5565f7fa",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708375",
+        "iou": 0.94889
+      }
+    },
+    {
+      "modelId": "BP-20207662",
+      "file": "modely/BP-20207662-bavlnarska-2885-studie-v1.glb",
+      "version": 1,
+      "address": "Bavlnářská 2885, Frýdek-Místek (Frýdek)",
+      "so": "20207662",
+      "am": "20443773",
+      "bu": "BU.2411328",
+      "fingerprintSHA256": "14e4d0ea9083d9250ae16f8a86d662c7339e8ce22606aa4c0515ef406a620249",
+      "bytes": 1519376,
+      "pivotWGS84": [
+        18.362461872908334,
+        49.67634913220415
+      ],
+      "kotvaBpv": 300.2305908203125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36257149017432,
+            49.67643453315441
+          ],
+          [
+            18.362456042241668,
+            49.67644866747213
+          ],
+          [
+            18.362404608010994,
+            49.67645495256069
+          ],
+          [
+            18.36239586808729,
+            49.67642604874854
+          ],
+          [
+            18.362381685306058,
+            49.67637600194793
+          ],
+          [
+            18.36237230658727,
+            49.67634453649691
+          ],
+          [
+            18.36235818234892,
+            49.676294041746466
+          ],
+          [
+            18.36234906574216,
+            49.676263763725665
+          ],
+          [
+            18.3625158092263,
+            49.67624333680678
+          ],
+          [
+            18.36254260482238,
+            49.676335223120745
+          ],
+          [
+            18.362567050113935,
+            49.676332236197176
+          ],
+          [
+            18.362573503918753,
+            49.676354156621585
+          ],
+          [
+            18.362549058616743,
+            49.676357143546504
+          ],
+          [
+            18.36257149017432,
+            49.67643453315441
+          ]
+        ]
+      ],
+      "areaM2": 269.7368000012551,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Bavlnářská 2885, veřejná panoramata 09/2025 DpVXi6uCaRrKMOd5cXjFhg, RiqQGImdK9htnQ8afoAvJg, -VP1Lj2CMjtWWeOjE48M3w (západ a částečný jih). Právně samostatná budova SO20207662. Šest obytných řad, 27 doložených hlavních oken, šedé krajní a zelené středové pásy. Horní severozápad zakrytý stromem, ponechán neutrální. Nízký východní výstupek pouze dle WFS/DMP. Viditelné malé sušáky (nikoli lodžie), dvě garážová pole, šest soklových oken a běžný veřejný přístřešek; skrytá zadní a boční místa neutrální. Střešní nástavba dle nativního DMP. 36 kontrol geometrie Blender reimportem, 1079 nativních DMP paprsků bez miss, P90 0.109m/max 19.541m krajní nízký návrat; pět renderů ověřeno, nulový svislý koplanární překryv. Přesná právní návaznost na souseda; pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207662-bavlnarska-2885-studie-v1.glb.gz",
+      "compressedSHA256": "cbe42f38340d88b2570bd779743b9a06c67d45f3188fe087b1c695e0a86f7071",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708391",
+        "iou": 0.95133
+      }
+    }
+  ]
+}

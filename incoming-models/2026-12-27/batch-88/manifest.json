@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panoramas 09/2025 + ČÚZK orthophoto",
+  "batch": 88,
+  "models": [
+    {
+      "modelId": "BP-20210159",
+      "file": "modely/BP-20210159-m-chasaka-3144-inva-studie-v2.glb",
+      "version": 2,
+      "address": "M. Chasáka 3144, Frýdek-Místek (Frýdek)",
+      "so": "20210159",
+      "am": "20446268",
+      "bu": "BU.2437527",
+      "fingerprintSHA256": "40157f7490ae1a4b14652d140b3aa9ce47bfb6aeea9a9746e4c21959ba68a49b",
+      "bytes": 1567836,
+      "pivotWGS84": [
+        18.36253040064347,
+        49.6783247516888
+      ],
+      "kotvaBpv": 301.2257385253906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362412485039712,
+            49.67844545997391
+          ],
+          [
+            18.36227238015033,
+            49.67807763858782
+          ],
+          [
+            18.362331371988333,
+            49.678067798828096
+          ],
+          [
+            18.362646256023087,
+            49.67801509335643
+          ],
+          [
+            18.362647896406664,
+            49.67801743936277
+          ],
+          [
+            18.362743798740798,
+            49.67826056494763
+          ],
+          [
+            18.362727303920252,
+            49.67826335749526
+          ],
+          [
+            18.362747723791248,
+            49.67831356664811
+          ],
+          [
+            18.36277951907588,
+            49.67839273420334
+          ],
+          [
+            18.362704860444172,
+            49.678405412281144
+          ],
+          [
+            18.362732408395303,
+            49.678474510987684
+          ],
+          [
+            18.3626561396743,
+            49.678486739581544
+          ],
+          [
+            18.362679517450907,
+            49.6785419839261
+          ],
+          [
+            18.36260317841783,
+            49.67855475001936
+          ],
+          [
+            18.362643299830204,
+            49.6786574748912
+          ],
+          [
+            18.362495928565828,
+            49.678681764859995
+          ],
+          [
+            18.36244423695593,
+            49.67868893826382
+          ],
+          [
+            18.362383066768498,
+            49.67852911184479
+          ],
+          [
+            18.3623524070036,
+            49.678457225180274
+          ],
+          [
+            18.36237866453005,
+            49.678452082082146
+          ],
+          [
+            18.362412485039712,
+            49.67844545997391
+          ]
+        ]
+      ],
+      "areaM2": 1704.7130499994728,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "M. Chasáka 3144, Frýdek-Místek, samostatný právní objekt SO20210159, obchodní dům INVA a OCTAGON. Dlouhá žlutookrová dvoupodlažní hmota s hnědou keramickou spodní fasádou, západní řadou oken, otevřenou horní terasou u jižního nároží, severním přístřeškem na sloupech a zvýšeným chodníkem. Google Street View září 2025 PScWum8vHvLzw-22jxqG2w (5°), FMJ7rQ958BcKRU4nns2SGw (49.6782816,18.3621482,93°), rhuXNappgG7olviOvfGvgg (92°), R2nCegGohx4aRVrWYmyFRw (49.6778517,18.3624484,350°), Ia3TW5I8dy3zpGIdqW4fVg (49.678805,18.3624176,163°). INVA oficiální seznam prodejen https://www.potravinyinva.cz/prodejny. Nápisy pouze zjednodušené, žádné kopírování reklamního plakátu. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, výšky nativní DMP .5 m, dvě ploché střešní výškové zóny. 31 paprsků otvorů po Blender reimportu, 6817 nativních DMP paprsků bez miss, P90 0.234m/max 8.876m při nízkých okrajových návratech. Šest samostatných renderů a nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; neviděný zadní a východní plášť neutrální, pouze veřejný exteriér. Chodník a sloupy přibližně podle veřejných pohledů. Revize v2: při opakovaném čtení veřejných panoramat R2nCegGohx4aRVrWYmyFRw (září 2025, 350°, 5°) a PScWum8vHvLzw-22jxqG2w (září 2025, 5°) potvrzena otevřená jižní část horní terasy, střední pilíř a zábradlí, POTRAVINY a SVAROG GYM, velký černý billboard s bílými prvky a červeným spodním pásem, západní horní banner. Doplněna přibližná veřejná architektonická geometrie a stylizovaný grafický náznak dle datovaných pohledů; nejde o fototexturu nebo potvrzení přesné dnešní reklamy. Půdorys, ID, kotva a střešní výšky beze změny. 31/31 paprsků otvorů, 6817/6817 DMP bez miss, P90 0,234 m, nulový svislý koplanární překryv.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210159-m-chasaka-3144-inva-studie-v2.glb.gz",
+      "compressedSHA256": "154d45c502ee013ef161d19e3229c1d3bbad7860287807b3395a50ca20c77000",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708507",
+        "iou": 0.97909
+      }
+    }
+  ]
+}

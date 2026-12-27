@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 86,
+  "models": [
+    {
+      "modelId": "BP-20192754",
+      "file": "modely/BP-20192754-na-vesele-781-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 781, Frýdek-Místek (Frýdek)",
+      "so": "20192754",
+      "am": "20428758",
+      "bu": "BU.2449189",
+      "fingerprintSHA256": "42810a610620817d5dbfcdcfe5c5e7d8ee75abcf22591ea2958adc8ba162bd2b",
+      "bytes": 976228,
+      "pivotWGS84": [
+        18.36374612930047,
+        49.67609968156369
+      ],
+      "kotvaBpv": 300.7120361328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363720229930863,
+            49.6761390223835
+          ],
+          [
+            18.363718671993208,
+            49.676152020405176
+          ],
+          [
+            18.363676391753174,
+            49.67614996654656
+          ],
+          [
+            18.363687704271165,
+            49.67605160372252
+          ],
+          [
+            18.36381910059141,
+            49.67605801571573
+          ],
+          [
+            18.363809208192407,
+            49.67614337293868
+          ],
+          [
+            18.363720229930863,
+            49.6761390223835
+          ]
+        ]
+      ],
+      "areaM2": 94.95354999973885,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Na Veselé 781, Frýdek-Místek, samostatný právní objekt SO20192754. Google Street View září 2025 pdMTsPAF6bp2tetOUHvfOw (49.6762958,18.3637351,180°), YEoLVcR_sV2FRkz1uyw61g (49.6763268,18.3638658,223°). Vysoký světlý šedozelený štít, strmá tmavě hnědočervená střecha, tři odlišné bílé horní okenní skupiny, malý štítový větrací otvor, částečně doložené dva dolní otvory a jedna skupina na východním boku. Nízká předsazená hmota na severozápadě podle WFS/DMP; zakryté části dole a vzadu ponechány neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, výšky přímé DMP .5 m, tvar střechy podle nativních dat a datované fotografie. 8 paprsků otvorů po Blender reimportu, 383 nativních DMP paprsků bez miss, P90 0.605m/max 8.941m s okrajovými nízkými návraty. Pět samostatných renderů a nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; neviděné části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192754-na-vesele-781-studie-v1.glb.gz",
+      "compressedSHA256": "fd015621d3beddeb285fbb3f8bd385e216cbacfda1e05fde666be3ffef30ed87",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708584",
+        "iou": 0.90815
+      }
+    },
+    {
+      "modelId": "BP-20199341",
+      "file": "modely/BP-20199341-na-vesele-2010-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 2010, Frýdek-Místek (Frýdek)",
+      "so": "20199341",
+      "am": "20435371",
+      "bu": "BU.2428232",
+      "fingerprintSHA256": "2ade45817557b8f44ff372084527678ebe691ff7784f676cbb81de7a5b36bc12",
+      "bytes": 863020,
+      "pivotWGS84": [
+        18.364078494252066,
+        49.67613667247949
+      ],
+      "kotvaBpv": 300.0750427246094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364171977593074,
+            49.67611251624939
+          ],
+          [
+            18.36413047779425,
+            49.67619288746445
+          ],
+          [
+            18.364073986665442,
+            49.676180397647826
+          ],
+          [
+            18.364071272325273,
+            49.676179887494165
+          ],
+          [
+            18.363995184142816,
+            49.676163071899055
+          ],
+          [
+            18.363992619556537,
+            49.67616247974432
+          ],
+          [
+            18.363984914102016,
+            49.676160792868956
+          ],
+          [
+            18.36402669022342,
+            49.67608043688369
+          ],
+          [
+            18.364171977593074,
+            49.67611251624939
+          ]
+        ]
+      ],
+      "areaM2": 104.55539999985376,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Na Veselé 2010, Frýdek-Místek, samostatný právní objekt SO20199341. Google Street View září 2025 glNfHVnrqLcRUtPhFATjyw (49.6763577,18.3639971,180°), 5VTSYrWeunOAOFvCWvX0BQ (49.6764111,18.3642811,211°). Nízký dům se světlým vodorovným obložením, široká částečně viditelná prosklená skupina na severu, dvě bílé skupiny na východním štítu a hnědý dřevěný trojúhelník, tmavá sedlová střecha se zděným komínem. Západní a jižní plášť bez ověřených otvorů; žádné vymyšlené detaily. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, výšky přímé DMP .5 m, tvar střechy podle nativních dat a datované fotografie. 3 paprsků otvorů po Blender reimportu, 418 nativních DMP paprsků bez miss, P90 0.466m/max 5.083m s okrajovými nízkými návraty. Pět samostatných renderů a nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; neviděné části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199341-na-vesele-2010-studie-v1.glb.gz",
+      "compressedSHA256": "4937d485eeb8334c25a679c12f92265534a84cb96b70fd8d92c8416a177e7ef3",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708397",
+        "iou": 0.9096
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 57,
+  "models": [
+    {
+      "modelId": "BP-20192380",
+      "file": "modely/BP-20192380-jana-capka-743-studie-v1.glb",
+      "version": 1,
+      "address": "Jana Čapka 743, Frýdek-Místek (Frýdek)",
+      "so": "20192380",
+      "am": "20428383",
+      "bu": "BU.1814682",
+      "fingerprintSHA256": "0f728ced946370f193126eed5e4a5a1110a9697fe1031b6318e456b68e04b66e",
+      "bytes": 825124,
+      "pivotWGS84": [
+        18.365965026950605,
+        49.67710431156004
+      ],
+      "kotvaBpv": 304.1805419921875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.366055679603342,
+            49.67713822956649
+          ],
+          [
+            18.366052198922052,
+            49.677124413246815
+          ],
+          [
+            18.36604022779573,
+            49.67712664275644
+          ],
+          [
+            18.366051830960174,
+            49.67717411083925
+          ],
+          [
+            18.36588677268435,
+            49.67719120668262
+          ],
+          [
+            18.36585356012707,
+            49.6770557477487
+          ],
+          [
+            18.365862879394044,
+            49.67704507116908
+          ],
+          [
+            18.365876949286534,
+            49.67704061099443
+          ],
+          [
+            18.36605258588257,
+            49.677021299369635
+          ],
+          [
+            18.366077734918104,
+            49.67712265854029
+          ],
+          [
+            18.366066723015688,
+            49.677122865434356
+          ],
+          [
+            18.36607020370093,
+            49.67713668175359
+          ],
+          [
+            18.366055679603342,
+            49.67713822956649
+          ]
+        ]
+      ],
+      "areaM2": 233.1335000005502,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jana Čapka 743: Google Street View 09/2025 Y6NJdjHAq28O2M73wu42NA z veřejné křižovatky Jana Čapka a hlavní komunikace [18.3657999,49.6770554], přibližně směr 55–96°. SO20192380. Krémová historická nárožní fasáda, tmavý cihlový sokl, hnědé rámy, římsa, temné horní opláštění a viditelné vikýře. 15 otvorů (včetně rohu a podkroví) odpovídá 09/2025 panoramatu, velikosti jsou pracovní odhad. Pozorované nápisy CHANCE, RE/MAX Expres, RADEGAST, UBYTOVÁNÍ jsou procedurálně zjednodušené textové značky na čtyřech lehkých plochách, nikoli převzatá fototextura nebo potvrzení dnešního provozu; bez telefonních údajů. Střešní hmoty z nativního DMP, 933 raycastů, bez miss, P90 0.400 m, max 12.717 m na okraji. Neviditelné boční a zadní části neutrální, přesný tvar vikýřů a mansardy pracovní. Pět zkontrolovaných renderů.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192380-jana-capka-743-studie-v1.glb.gz",
+      "compressedSHA256": "4c14d4dd7f435dbccb1097f14f67195d7b1f977767768e284435ef0e2db29a93",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708537",
+        "iou": 0.94852
+      }
+    }
+  ]
+}

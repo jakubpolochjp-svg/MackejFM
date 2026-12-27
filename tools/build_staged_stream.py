@@ -1,3 +1,4 @@
+import re
 """Pack only approved, absent staged city models into lazy, spatially clustered scripts.
 
 Script injection (instead of fetch) supports the existing file:// entry point.
@@ -10,6 +11,7 @@ from import_square_manifest import root,src,pack,packed_hash
 from build_square_lod import build_lod
 
 def dumps(x):return json.dumps(x,ensure_ascii=False,separators=(',',':'))
+def owned(v):return [v['id'],*v.get('fallbackIds',[])]
 def make(write,append=False):
     plan=json.loads((root/'tools/staged-map-plan.json').read_text())['models']
     registry=json.loads((root/'tools/square-import-registry.json').read_text())['models']
@@ -22,22 +24,29 @@ def make(write,append=False):
         old_registry=json.loads((root/'tools/city-stream-registry.json').read_text())
     known=old_registry['models']
     assert not set(registry)&set(known)
-    used={v['id'] for v in [*registry.values(),*known.values()]}
-    assert len(used)==len(registry)+len(known)
+    used={i for v in [*registry.values(),*known.values()] for i in owned(v)}
+    assert len(used)==sum(len(owned(v)) for v in [*registry.values(),*known.values()])
     manifests={}
     groups=defaultdict(list)
     for p in plan:
         if p['modelId'] in registry or p['modelId'] in known:
             r=registry.get(p['modelId']) or known[p['modelId']]
-            assert r['sourceSHA256']==p['fingerprintSHA256'] and r['id']==p['id'],p['modelId']
+            assert r['sourceSHA256']==p['fingerprintSHA256'] and owned(r)==owned(p),p['modelId']
             continue
-        assert p['id'] not in used,p['id']
-        used.add(p['id'])
+        assert not (set(owned(p))&used),p['id']
+        used.update(owned(p))
         f=root/p['manifest']
         if f not in manifests:manifests[f]={m['modelId']:m for m in json.loads(f.read_text())['models']}
         m=dict(manifests[f][p['modelId']]);m['stagedPath']=str((f.parent/m['stagedFile']).relative_to(root))
         assert m['fingerprintSHA256']==p['fingerprintSHA256']
-        packed=pack(m,p['id'],src,target_ring=p['ring'],min_overlap=.60 if p['reviewedLowIoU'] else .75)
+        if p.get('reviewedComposite'):
+            # Exact vector union in append_city_plan must exceed .95. The independent .2m
+            # raster estimator is allowed only a documented <.006 discretization difference.
+            assert p['iou']>.95
+            packed=pack(m,p['id'],src,target_rings=p['rings'],min_overlap=max(.94,p['iou']-.006))
+            assert abs(packed['overlap']-p['iou'])<=.006,(p['id'],'raster/vector discrepancy',packed['overlap'],p['iou'])
+        else:
+            packed=pack(m,p['id'],src,target_ring=p['ring'],min_overlap=.60 if p['reviewedLowIoU'] else .75)
         lod=build_lod(packed)
         groups[(math.floor(p['x']/128),math.floor(p['z']/128))].append((p,m,packed,lod))
     total=Counter();catalog=[];details={};dest=root/'fm-data/city-stream'
@@ -68,6 +77,7 @@ def make(write,append=False):
                 details[p['modelId']]=dict(id=p['id'],cell=name,kind=p['kind'],sourceSHA256=m['fingerprintSHA256'],packedSHA256=packed_hash(obj),
                     lodSHA256=hashlib.sha256(dumps(lod).encode()).hexdigest(),nearTriangles=obj['triangles'],farTriangles=lod['triangles'],
                     vertices=obj['vertices'],images=len(obj['images']),address=m['address'],areaM2=m['areaM2'],bounds=obj['bounds'])
+                if p.get('fallbackIds'):details[p['modelId']]['fallbackIds']=p['fallbackIds']
             catalog.append(dict(name=name,file=path,x=sum(p['x'] for p,m,obj,lod in chunk)/len(chunk),z=sum(p['z'] for p,m,obj,lod in chunk)/len(chunk),
                 ids=ids,bytes=len(js.encode()),sha256=hashlib.sha256(js.encode()).hexdigest()))
             total.update(models=len(chunk),cells=1,bytes=len(js.encode()),raw=len(raw),near=sum(obj['triangles'] for p,m,obj,lod in chunk),far=sum(lod['triangles'] for p,m,obj,lod in chunk),textures=sum(len(obj['images']) for p,m,obj,lod in chunk))
@@ -75,11 +85,23 @@ def make(write,append=False):
                 file=dest/(name+'.js')
                 assert not file.exists() or not append,name
                 file.write_text(js)
-    rows=[dict(id=p['id'],kind=p['kind'],solid=p['solid'],ring=p['ring'] if p['kind']=='standalone' else None,height=max(0.35,details[p['modelId']]['bounds'][1][1]) if p['kind']=='standalone' else None) for p in plan if p['modelId'] in details]
+    rows=[dict(id=p['id'],kind=p['kind'],solid=p['solid'],ring=p['ring'] if p['kind']=='standalone' else None,height=max(0.35,details[p['modelId']]['bounds'][1][1]) if p['kind']=='standalone' else None,**({'fallbackIds':p['fallbackIds']} if p.get('fallbackIds') else {})) for p in plan if p['modelId'] in details]
+    # Only new registry rows opt into exact map-ID ownership for separately built
+    # legacy survey/retail overlays. Earlier cells and their fallback behavior stay intact.
+    survey_sources=(root/'fm-data/tgm_survey.js',root/'fm-data/survey_streets.js')
+    survey_ids=set(re.findall(r'"id"\s*:\s*"(OB\.\d+|BU\.\d+)"',''.join(f.read_text() for f in survey_sources)))
+    html=(root/'Frydek-Mistek.html').read_text()
+    boz=html.split('const BOZ=[',1)[1].split('function bozInit()',1)[0]
+    boz_ids={'OB.'+n for n in re.findall(r'\bosm:(\d+)',boz)}
+    legacy_ids=survey_ids|boz_ids|{'OB.91708537'}
+    for t in rows:
+        captures=[id for id in owned(t) if id in legacy_ids]
+        if captures:t['legacyOverlayIds']=captures
+
     assert len(details)==len(rows)==len({p['modelId'] for p in plan}-set(registry)-set(known))
     assert len(details)+len(known)==len({p['modelId'] for p in plan}-set(registry))
     assert len({p['modelId'] for p in plan})==len(plan)
-    assert len({p['id'] for p in plan})==len(plan)
+    assert len({i for p in plan for i in owned(p)})==sum(len(owned(p)) for p in plan)
     assert not (set(known)&set(details))
     assert details,'no new model to pack'
     if append:

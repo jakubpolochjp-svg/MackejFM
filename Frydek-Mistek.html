@@ -22931,6 +22931,7 @@ function slezskaVerifiedFacade(O){
   const info=[];
   for(const [id,style] of Object.entries(colors)){
     const src=byId.get(Number(id));if(!src)continue;
+    const facadeToken=cityLegacyOverlayOwner('OB.'+id)?cityCaptureStart('OB.'+id):null;try{
     const ring=outerRing(src[0]);let signed=0;for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length];signed+=a[0]*b[1]-b[0]*a[1];}
     if(signed<0)ring.reverse();
     const cx=ring.reduce((s,p)=>s+p[0],0)/ring.length,cz=ring.reduce((s,p)=>s+p[1],0)/ring.length;
@@ -22979,7 +22980,7 @@ function slezskaVerifiedFacade(O){
       }
     }
     info.push({id,ring,cx,cz,base,eave,h});
-  }
+  }finally{cityCaptureEnd(facadeToken);}}
   BB.render({pl:new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,depthWrite:true})});
   return info;
 }
@@ -23100,7 +23101,8 @@ function slezskaVerifiedDetails(O){
     const face=streetFace(gust,'Jana Čapka');
     if(face){const dx=face.b[0]-face.a[0],dz=face.b[1]-face.a[1],len=Math.hypot(dx,dz)||1,nx=dz/len,nz=-dx/len;
       const board=sign('U Gustlíčka',Math.min(7,len*.65),1.1,'#e9dfc6','#654339');
-      board.position.set(face.mid[0]+nx*.28,gust.base+4.2,face.mid[1]+nz*.28);board.rotation.y=Math.atan2(nx,nz);group.add(board);
+      board.position.set(face.mid[0]+nx*.28,gust.base+4.2,face.mid[1]+nz*.28);board.rotation.y=Math.atan2(nx,nz);
+      if(cityLegacyOverlayOwner('OB.91708537')){const owned=new THREE.Group();owned.add(board);scene.add(owned);cityFallbackTag('OB.91708537',owned);OUTER_CULL.push({o:owned,c:new THREE.Vector3(gust.cx,groundMesh(gust.cx,gust.cz),gust.cz),r:40});}else group.add(board);
     }
   }
   const zs2=byId.get(91708529);
@@ -36637,6 +36639,18 @@ function tgmBusinesses(){
 // signs redrawn after the photos (lightbox / cut letters / panel / blade / window vinyl / awning). Everything is batched into one
 // InstancedMesh per colour.
 const T3={box:new Map(),tri:new Map(),cyl:new Map(),glass:[]};
+// The older street/retail survey generated a second skin separate from the
+// map masses. Only catalog-approved owners are split out, keeping all other
+// facades in the original shared batches without duplicated visible skins.
+function cityLegacyOverlayOwner(id){return !!FM_CITY_STREAM?.legacyOverlayIds?.has(id);}
+function t3OwnerScope(id,fn){
+ if(!cityLegacyOverlayOwner(id))return fn();
+ const token=cityCaptureStart(id),shared={box:T3.box,tri:T3.tri,cyl:T3.cyl,glass:T3.glass};
+ T3.box=new Map();T3.tri=new Map();T3.cyl=new Map();T3.glass=[];
+ try{const result=fn();t3Flush();return result;}
+ finally{Object.assign(T3,shared);cityCaptureEnd(token);}
+}
+
 function t3Box(col,cx,cy,cz,ry,sx,sy,sz){(T3.box.get(col)||T3.box.set(col,[]).get(col)).push([cx,cy,cz,ry,sx,sy,sz]);}
 // perf (v39): one InstancedMesh per 64 m tile with per-instance colour (was one per colour, never culled: ~190 draw calls
 // everywhere); tiles get a bounding sphere -> frustum culling + distance culling via OUTER_CULL. Same colours (instanceColor
@@ -36664,7 +36678,7 @@ function t3Flush(){
     for(const [x0,lit] of [[0,0],[128,1]]){const gr=q.createLinearGradient(0,0,0,128);gr.addColorStop(0,lit?'#8fa6b2':'#7d93a0');gr.addColorStop(.45,lit?'#4d6270':'#2f414c');gr.addColorStop(1,lit?'#3a3a33':'#1a242b');q.fillStyle=gr;q.fillRect(x0,0,128,128);
       q.fillStyle='rgba(255,255,255,.18)';q.beginPath();q.moveTo(x0+20,0);q.lineTo(x0+62,0);q.lineTo(x0+18,128);q.lineTo(x0,128);q.lineTo(x0,70);q.fill();
       if(lit){q.fillStyle='rgba(255,226,170,.35)';q.fillRect(x0+6,70,116,40);for(let k=0;k<7;k++){q.fillStyle=['#a5553f','#3f6a52','#c9a64e','#e7e1d1','#4c628a'][k%5];q.fillRect(x0+12+k*16,80+(k%3)*4,10,22-(k%3)*4);}}}
-    const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:texture(c),emissive:'#141c22',side:THREE.DoubleSide}));scene.add(m);SH.groups.push(m);T3.glass.length=0;}
+    const mat=T3.glassMat??=new THREE.MeshLambertMaterial({map:texture(c),emissive:'#141c22',side:THREE.DoubleSide});const m=new THREE.Mesh(g,mat);scene.add(m);SH.groups.push(m);T3.glass.length=0;}
   T3.box.clear();T3.tri.clear();return n;
 }
 // triangular / segmental pediment as a prism (front + back + slopes), local frame: centre (cx,cy,cz), along u (ux,uz), out n (nx,nz)
@@ -36831,19 +36845,19 @@ function streetBells(){
 }
 function tgm3dInit(){
   if(typeof TGM_SURVEY==='undefined')return 0;const bySpec=new Map(TGM_SURVEY.map(s=>[s.id,s]));let n=0;
-  for(const b of data.buildings){const sp=bySpec.get(b[0]);if(!sp)continue;const r=b[2][0];
+  for(const b of data.buildings){const sp=bySpec.get(b[0]);if(!sp)continue;t3OwnerScope(sp.id,()=>{const r=b[2][0];
     for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length],L=Math.hypot(c[0]-a[0],c[1]-a[1]);if(L<1.5)continue;
       if(!(sp.edges||[]).includes(i))continue;
       const ux=(c[0]-a[0])/L,uz=(c[1]-a[1])/L;let nx=uz,nz=-ux;const mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2;if(mkInPoly(r,mx+nx*.6,mz+nz*.6)){nx=-nx;nz=-nz;}
       const e=(sqCollect.list||[]).find(q=>'BU.'+q.id===b[0]&&Math.abs(q.a[0]-a[0])<.01&&Math.abs(q.a[1]-a[1])<.01);if(!e)continue;
       const y0=e.y0,y1=e.y1;
-      t3Facade(sp,{a,c,L,ux,uz,nx,nz,i},y0,y1);n++;}}
-  try{const O=outerData();if(O){for(const src of O.b){const sp=bySpec.get('OB.'+src[5]);if(!sp)continue;const r=outerRing(src[0]);
+      t3Facade(sp,{a,c,L,ux,uz,nx,nz,i},y0,y1);n++;}});}
+  try{const O=outerData();if(O){for(const src of O.b){const sp=bySpec.get('OB.'+src[5]);if(!sp)continue;t3OwnerScope(sp.id,()=>{const r=outerRing(src[0]);
     let lo=1e9,hi=-1e9;for(const p of r){const y=groundMesh(p[0],p[1]);lo=Math.min(lo,y);hi=Math.max(hi,y);}
     const y0=lo-.28,y1=hi+src[1]/10-(src[2]?1.2:0);
     for(let i=0;i<r.length;i++){if(!(sp.edges||[]).includes(i))continue;const a=r[i],c=r[(i+1)%r.length],L=Math.hypot(c[0]-a[0],c[1]-a[1]);if(L<1.5)continue;
       const ux=(c[0]-a[0])/L,uz=(c[1]-a[1])/L;let nx=uz,nz=-ux;const mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2;if(mkInPoly(r,mx+nx*.6,mz+nz*.6)){nx=-nx;nz=-nz;}
-      t3Facade(sp,{a,c,L,ux,uz,nx,nz,i},y0,y1);n++;}}}}catch(e){console.warn('outer t3',e);}
+      t3Facade(sp,{a,c,L,ux,uz,nx,nz,i},y0,y1);n++;}});}}}catch(e){console.warn('outer t3',e);}
   const inst=t3Flush();console.info('Místek TGM 3D façades',n,'pieces',inst);return n;
 }
 // ================= J. Božana / Slezská (Frýdek): Tesco, pavilon INVA · SVAROG GYM · OCTAGON, Kovárna / ESO / Eden, trafika =========
@@ -36942,7 +36956,7 @@ const BOZ=[
 ];
 function bozInit(){
   const O=outerData();if(!O)return 0;let n=0;
-  for(const B of BOZ){const rec=O.b.find(r=>r[5]===B.osm);if(!rec)continue;const ring=outerRing(rec[0]);
+  for(const B of BOZ){const rec=O.b.find(r=>r[5]===B.osm);if(!rec)continue;t3OwnerScope('OB.'+B.osm,()=>{const ring=outerRing(rec[0]);
     let gy=1e9;for(const p of ring)gy=Math.min(gy,groundMesh(p[0],p[1]));
     const edges=[];for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<3)continue;
       const ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L;let nx=uz,nz=-ux;if(mkInPoly(ring,(a[0]+b[0])/2+nx*.6,(a[1]+b[1])/2+nz*.6)){nx=-nx;nz=-nz;}edges.push({a,c:b,L,ux,uz,nx,nz,i});}
@@ -36974,7 +36988,7 @@ function bozInit(){
       const tr=s.draw==='tesco'||s.draw==='eso'||s.draw==='disc'||!!s.trans;
       const m=new THREE.Mesh(new THREE.PlaneGeometry(s.w,s.h),new THREE.MeshBasicMaterial({map:texture(c),transparent:tr,alphaTest:tr?.05:0,side:THREE.DoubleSide}));
       m.position.set(E.a[0]+E.ux*u+E.nx*off,gy+s.y,E.a[1]+E.uz*u+E.nz*off);m.rotation.y=ry;scene.add(m);SH.groups.push(m);n++;}
-  }
+  });}
   t3Flush();return n;
 }
 function t3Glass(E,u,v,o,w,h,shop,gy){T3.glass.push([E.a[0]+E.ux*u+E.nx*o,gy+v,E.a[1]+E.uz*u+E.nz*o,E.ux,E.uz,w,h,shop]);}

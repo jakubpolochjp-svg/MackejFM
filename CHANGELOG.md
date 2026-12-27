@@ -1,5 +1,8 @@
 # Changelog
 
+## 27. 12. 2026 – CITY732, Slezská, Jana Čapka, Dobrovského a okolí
+- 48 samostatných pracovních exteriérových studií; 732 herních ID (152 eager + 580 lazy v 188 buňkách). Původních 684 ID a 164 payloadů zachováno přesně. 24 nových buněk; skutečné WebGL 48/48, 495 sRGB materiálových map, LOD / pozice / fallback / kolize beze změny. Vizuální porovnání 6 shodných běžných q1 kamer (4 jasně viditelné, 3505 zastíněná kamera, 3201 částečně zakrytá stromy) a 10 izolovaných pohledů; 3144 a 3291 po vizuálním nálezu opraveny dle datovaných panoramat a znovu technicky i herně ověřeny. Šest přesně vlastněných starých fasád; Node 26/26, statické testy, balení a launcher prošly. Jízda 41,59 m se zastavením a kontrolou trajektorie. Opakované rendererové pády diagnostických běhů jsou evidované, finální jednotlivé kontroly prošly; FPS cílového zařízení neověřeny. 27 starších detailních panelů ponecháno kvůli neověřeným zadním fasádám; 2. ZŠ zatím samostatná pracovní hmotová studie mimo hru. Zdroje a limity v manifestech.
+
 ## 26. 12. 2026 – CITY684, souhrnná dávka 51 objektů
 - 50 právních pracovních GLB plus samostatná garáž na vlastním mapovém polygonu. 684 herních ID (152 eager + 532 lazy ve 164 buňkách), původní 633 ID/registry/payloady beze změny. Doložené zdroje, limity a kontroly v batch-27–49.
 - Node 24/24 a úplná SHA/LOD/PNG, běžná q1 8/8 shodných před/po, dalších 8/8 skutečných izolovaných fallback/detail pohledů, skutečné izolované q2 51/51 s fallback/LOD a 269 texturami, package+launcher prošly. Samostatná jízda 35.95 m se zastavením. Běžné q1 v jižním bloku B a FPS na cílovém zařízení neověřeny; produkční nastavení beze změny.

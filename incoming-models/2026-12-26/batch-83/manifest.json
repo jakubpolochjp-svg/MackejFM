@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 83,
+  "models": [
+    {
+      "modelId": "BP-20192711",
+      "file": "modely/BP-20192711-na-vesele-777-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 777, Frýdek-Místek (Frýdek)",
+      "so": "20192711",
+      "am": "20428715",
+      "bu": "BU.2448527",
+      "fingerprintSHA256": "c42db3ae121c82e0b29d982ae953896f46cd800ae0b8bb5c86d6e80600126cc2",
+      "bytes": 820620,
+      "pivotWGS84": [
+        18.36268738857487,
+        49.67589046571386
+      ],
+      "kotvaBpv": 299.6856384277344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36275491941728,
+            49.67590403759589
+          ],
+          [
+            18.36277334165909,
+            49.675908840357756
+          ],
+          [
+            18.362778044912456,
+            49.675910091535826
+          ],
+          [
+            18.36276901316506,
+            49.67593134089707
+          ],
+          [
+            18.362746582665313,
+            49.67592848330507
+          ],
+          [
+            18.36273705949456,
+            49.675948171692085
+          ],
+          [
+            18.362728111618086,
+            49.675946416410945
+          ],
+          [
+            18.36265965710695,
+            49.67593290709824
+          ],
+          [
+            18.362661748935782,
+            49.67592860073946
+          ],
+          [
+            18.362592524628553,
+            49.67591459789282
+          ],
+          [
+            18.362629014583288,
+            49.67583214694809
+          ],
+          [
+            18.362775963950828,
+            49.67586107116934
+          ],
+          [
+            18.362764407477922,
+            49.67588461797441
+          ],
+          [
+            18.36275491941728,
+            49.67590403759589
+          ]
+        ]
+      ],
+      "areaM2": 113.01829999998286,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Na Veselé 777, Frýdek-Místek, samostatný právní objekt SO20192711. Google Street View září 2025 Q2AFBZiVPF3I93TtAbe9fQ (49.6760434,18.362667,180°), na fasádě je přímo č.p. 777; 4jCXXDDRZQPYAKlokTvESg (49.6759767,18.3623918,180°) od západu. Světlá fasáda, antracitový sokl, asymetricky vysoké tmavé schodišťové okno se třemi poli, dvě malá nad sebou, suterénní průhled, nízká boční terasa s viditelným zábradlím a dveřmi. Valbová střecha podle fotografie a DMP; dva zděné komíny jsou na fotce, model zatím umísťuje pouze jeden doložený výškovým shlukem DMP. Exteriérová pracovní studie: obrys, poloha a nativní střešní výšky podle RÚIAN/WFS a DMP .5 m; okna, barvy a proporce podle datované fotografie, ne podle zaměření. Neviděné zadní a boční fasády neutrální, žádné interiéry ani vymyšlené otvory. 5 kontroly skutečných otvorů po Blender reimportu, 454 nativních DMP paprsků bez miss, P90 0.574m/max 4.184m včetně okrajových anomálií, pět renderů, nulový svislý koplanární překryv. Pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192711-na-vesele-777-studie-v1.glb.gz",
+      "compressedSHA256": "1a314e7d9bf18efdea2956573dedafd78035189ee9995c0da0c6c687edca9dbb",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708450",
+        "iou": 0.91141
+      }
+    }
+  ]
+}

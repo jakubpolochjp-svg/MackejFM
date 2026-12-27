@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 74,
+  "models": [
+    {
+      "modelId": "BP-20207751",
+      "file": "modely/BP-20207751-dr-petra-2894-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. Petra 2894, Frýdek-Místek (Frýdek)",
+      "so": "20207751",
+      "am": "20443862",
+      "bu": "BU.2432951",
+      "fingerprintSHA256": "c9e4c871be4a2e070cee8c9d8c591f08fcc0729bf20dadbce0245ab6752a60b5",
+      "bytes": 1385016,
+      "pivotWGS84": [
+        18.365263168961206,
+        49.67633896711061
+      ],
+      "kotvaBpv": 302.21771240234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365321882393484,
+            49.676241506500936
+          ],
+          [
+            18.365344304285497,
+            49.676320067820846
+          ],
+          [
+            18.365350232748337,
+            49.676340695897125
+          ],
+          [
+            18.365372048566968,
+            49.67641750948119
+          ],
+          [
+            18.36520371202352,
+            49.676435236134665
+          ],
+          [
+            18.365157532249977,
+            49.6762734381456
+          ],
+          [
+            18.365154197091908,
+            49.67626170511359
+          ],
+          [
+            18.3652700345813,
+            49.67624777008193
+          ],
+          [
+            18.365321882393484,
+            49.676241506500936
+          ]
+        ]
+      ],
+      "areaM2": 243.3360000021602,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dr. Petra 2894, Frýdek-Místek, samostatný právní objekt SO20207751. Veřejné Google Street View: 2025-09 uzbbA3oVrp-He6hzw1WDSg, GhO0ZKb-fDWehuVhKqzjhw, pohled východní fasády; oranžový horní levý pravoúhlý akcent, tmavě šedý schodišťový pás a čtyři garážová pole. Čtyři obytné řady, 24 hlavních oken, tři posunuté schodišťové otvory, běžný veřejný přístřešek, viditelné garáže. Orientace, obrysy a výšky podle WFS/DMP; skrytá zadní a boční místa neutrální, barvy a okna aproximace fotografie. 32 kontrol geometrie Blender reimportem, 973 nativních DMP paprsků bez miss, P90 0.112m/max 1.242m zahrnuje okrajové nízké návraty; pět renderů ověřeno, nulový svislý koplanární překryv. Pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207751-dr-petra-2894-studie-v1.glb.gz",
+      "compressedSHA256": "d3ccf01a7286ce985147ec6af50fd86d8c211ed50ef75fb7ed67c0d28353e201",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.299919332",
+        "iou": 0.95427
+      }
+    },
+    {
+      "modelId": "BP-20207760",
+      "file": "modely/BP-20207760-dr-petra-2895-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. Petra 2895, Frýdek-Místek (Frýdek)",
+      "so": "20207760",
+      "am": "20443871",
+      "bu": "BU.2444025",
+      "fingerprintSHA256": "ea7c78c13842f9c6e6fe1851faa91ff1c0663db505b161e1d274776ff8e0f216",
+      "bytes": 1372740,
+      "pivotWGS84": [
+        18.36516246429758,
+        49.67617066623691
+      ],
+      "kotvaBpv": 302.1996765136719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365220313658842,
+            49.676073686363004
+          ],
+          [
+            18.36524217592981,
+            49.67615014162297
+          ],
+          [
+            18.365249028836807,
+            49.67617433957426
+          ],
+          [
+            18.3652700345813,
+            49.67624777008193
+          ],
+          [
+            18.365154197091908,
+            49.67626170511359
+          ],
+          [
+            18.36510461661219,
+            49.67626764209184
+          ],
+          [
+            18.365054896252797,
+            49.67609355830277
+          ],
+          [
+            18.365220313658842,
+            49.676073686363004
+          ]
+        ]
+      ],
+      "areaM2": 239.1071999997276,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dr. Petra 2895, Frýdek-Místek, samostatný právní objekt SO20207760. Veřejné Google Street View: 2025-09 GhO0ZKb-fDWehuVhKqzjhw, uzbbA3oVrp-He6hzw1WDSg, východ, oranžový dolní pravý a levý akcent; dvě viditelná garážová pole, částečně zakryto stromem. Čtyři obytné řady, 24 hlavních oken, tři posunuté schodišťové otvory, běžný veřejný přístřešek, viditelné garáže. Orientace, obrysy a výšky podle WFS/DMP; skrytá zadní a boční místa neutrální, barvy a okna aproximace fotografie. 30 kontrol geometrie Blender reimportem, 958 nativních DMP paprsků bez miss, P90 0.150m/max 13.390m zahrnuje okrajové nízké návraty; pět renderů ověřeno, nulový svislý koplanární překryv. Pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207760-dr-petra-2895-studie-v1.glb.gz",
+      "compressedSHA256": "21efe518a368753a93ec2d6e9c2b16aad82ac61bc2ef76b2b3ada259062e9f89",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.299919323",
+        "iou": 0.94982
+      }
+    },
+    {
+      "modelId": "BP-20207778",
+      "file": "modely/BP-20207778-dr-petra-2896-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. Petra 2896, Frýdek-Místek (Frýdek)",
+      "so": "20207778",
+      "am": "20443889",
+      "bu": "BU.2444022",
+      "fingerprintSHA256": "289834cc6b599fc055503f91db255d29776b766685a8e587c8bc24e594012d21",
+      "bytes": 1357948,
+      "pivotWGS84": [
+        18.36582877001601,
+        49.675997095620126
+      ],
+      "kotvaBpv": 302.2657470703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365724370808408,
+            49.67591804010707
+          ],
+          [
+            18.36588797642606,
+            49.67590032349257
+          ],
+          [
+            18.365933162550064,
+            49.67607614268488
+          ],
+          [
+            18.365883514451575,
+            49.67608153486862
+          ],
+          [
+            18.365769556366097,
+            49.67609385936255
+          ],
+          [
+            18.36574982260715,
+            49.67601707007226
+          ],
+          [
+            18.365743648063624,
+            49.675992999677966
+          ],
+          [
+            18.365724370808408,
+            49.67591804010707
+          ]
+        ]
+      ],
+      "areaM2": 237.344900000563,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dr. Petra 2896, Frýdek-Místek, samostatný právní objekt SO20207778. Veřejné Google Street View: 2025-09 nsoHgCF5Q4QSYYFZ3Yx6Nw, GhO0ZKb-fDWehuVhKqzjhw, západ; světle šedý plášť, žluté akcenty a tři viditelná garážová pole; průhledy skrz stromy pouze, 3 neověřené obytné otvory vynechány. Čtyři obytné řady, 21 hlavních oken, tři posunuté schodišťové otvory, běžný veřejný přístřešek, viditelné garáže. Orientace, obrysy a výšky podle WFS/DMP; skrytá zadní a boční místa neutrální, barvy a okna aproximace fotografie. 28 kontrol geometrie Blender reimportem, 948 nativních DMP paprsků bez miss, P90 0.166m/max 11.806m zahrnuje okrajové nízké návraty; pět renderů ověřeno, nulový svislý koplanární překryv. Pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207778-dr-petra-2896-studie-v1.glb.gz",
+      "compressedSHA256": "77738e05b6ff5ce1c060b5c8bac1543fd7ea83461a4977ce84f654a3b6a2d704",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708523",
+        "iou": 0.95014
+      }
+    },
+    {
+      "modelId": "BP-20207786",
+      "file": "modely/BP-20207786-dr-petra-2897-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. Petra 2897, Frýdek-Místek (Frýdek)",
+      "so": "20207786",
+      "am": "20443897",
+      "bu": "BU.2444018",
+      "fingerprintSHA256": "9eaba9ce6e1a86b2f56e38e2422aa6435572ba20149f814989f7efc6d2d0a65e",
+      "bytes": 1385400,
+      "pivotWGS84": [
+        18.365824963228793,
+        49.67617842558994
+      ],
+      "kotvaBpv": 302.2186279296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365769556366097,
+            49.67609385936255
+          ],
+          [
+            18.365883514451575,
+            49.67608153486862
+          ],
+          [
+            18.365887839969403,
+            49.67609846552801
+          ],
+          [
+            18.36592879201588,
+            49.67625771999464
+          ],
+          [
+            18.365766451124284,
+            49.67627532577817
+          ],
+          [
+            18.365745689773895,
+            49.676194690272844
+          ],
+          [
+            18.365739880349793,
+            49.67617208366163
+          ],
+          [
+            18.365721174123028,
+            49.67609914058931
+          ],
+          [
+            18.365769556366097,
+            49.67609385936255
+          ]
+        ]
+      ],
+      "areaM2": 236.03839999887998,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dr. Petra 2897, Frýdek-Místek, samostatný právní objekt SO20207786. Veřejné Google Street View: 2025-09 GhO0ZKb-fDWehuVhKqzjhw, uzbbA3oVrp-He6hzw1WDSg, západ; žlutý dolní pravý a menší levý akcent, šedé geometrické plochy, čtyři garážová pole. Čtyři obytné řady, 24 hlavních oken, tři posunuté schodišťové otvory, běžný veřejný přístřešek, viditelné garáže. Orientace, obrysy a výšky podle WFS/DMP; skrytá zadní a boční místa neutrální, barvy a okna aproximace fotografie. 32 kontrol geometrie Blender reimportem, 943 nativních DMP paprsků bez miss, P90 0.167m/max 12.419m zahrnuje okrajové nízké návraty; pět renderů ověřeno, nulový svislý koplanární překryv. Pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207786-dr-petra-2897-studie-v1.glb.gz",
+      "compressedSHA256": "a683b7db155b890ced9bd722bbd6560d46b6babb476fb7ee7221edc0c1ce3b5f",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708611",
+        "iou": 0.93825
+      }
+    }
+  ]
+}

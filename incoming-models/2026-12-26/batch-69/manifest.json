@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 69,
+  "models": [
+    {
+      "modelId": "BP-20207671",
+      "file": "modely/BP-20207671-bavlnarska-2886-studie-v1.glb",
+      "version": 1,
+      "address": "Bavlnářská 2886, Frýdek-Místek (Frýdek)",
+      "so": "20207671",
+      "am": "20443781",
+      "bu": "BU.2411326",
+      "fingerprintSHA256": "d98b57ed368fd9905f90f87994665132154f4d71c7087761d5a0b7614ce10390",
+      "bytes": 1268284,
+      "pivotWGS84": [
+        18.36256694468076,
+        49.67653294242316
+      ],
+      "kotvaBpv": 300.1855163574219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362677932000036,
+            49.676617151406624
+          ],
+          [
+            18.36251089950806,
+            49.67663765296178
+          ],
+          [
+            18.36248820586522,
+            49.67655907591587
+          ],
+          [
+            18.362478691315406,
+            49.67652652022391
+          ],
+          [
+            18.362456042241668,
+            49.67644866747213
+          ],
+          [
+            18.36257149017432,
+            49.67643453315441
+          ],
+          [
+            18.36262292436205,
+            49.6764282479926
+          ],
+          [
+            18.36264899953077,
+            49.67651819976359
+          ],
+          [
+            18.362654961986916,
+            49.67653855921001
+          ],
+          [
+            18.362677932000036,
+            49.676617151406624
+          ]
+        ]
+      ],
+      "areaM2": 262.10059999871186,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Bavlnářská 2886, veřejná panoramata 09/2025 oCAbh22JqvwaWOkxhltfWw, gjnSNHjvNqRjMRPM1-0mVg, g4Z3w_-cobbe_aA1b9Azow (západ a severní štít); RÚIAN 9 podlaží, fotografie 8 obytných řad nad soklem. https://regiony.penize.cz/18-d20207671-stavebni-objekt-frydek-20207671-frydek-mistek. Samostatný zákonný objekt SO20207671, 8 obytných řad, tři skutečné banky prostorových lodžií (24), předsazené světlezelené parapety a šedé plochy, dvě osy oken (16), čtyři aproximované soklové skupiny a běžný veřejně viděný vstup. Charakteristický přibližný zelený lomený vzor na severním štítu a DMP střešní nástavba; zakrytá zadní a spodní místa zůstávají neutrální. 45 kontrol skutečné geometrie Blender raycastem, 1049 nativních DMP paprsků, bez miss P90 .198m/max24.846m okrajový nízký návrat, 5 renderů ověřeno, nula svislých koplanárních překryvů. Pracovní model, ne přesné zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207671-bavlnarska-2886-studie-v1.glb.gz",
+      "compressedSHA256": "b40136ddd5b472e2a987504533719f2944fc22ced9ae7e426b8643b217ab2fd4",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708364",
+        "iou": 0.95801
+      }
+    }
+  ]
+}

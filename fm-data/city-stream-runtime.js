@@ -46,22 +46,39 @@
   }
   function create(catalog,hooks){
     const cells=new Map((catalog?.cells||[]).map(c=>[c.name,{...c,state:'idle',retry:0,meshes:new Map()}]));
-    const targets=new Set((catalog?.targets||[]).map(t=>t.id)),active=new Map(),fallback=new Map();
-    if(new Set([...cells.values()].flatMap(c=>c.ids)).size!==targets.size||
-      [...cells.values()].flatMap(c=>c.ids).length!==targets.size)throw Error('Non-unique city catalog IDs');
-    for(const c of cells.values())for(const id of c.ids)if(!targets.has(id))throw Error('Unknown city map ID');
+    // Primary IDs own exactly one packed model/LOD. A documented legal composite
+    // can cover multiple original map masses without loading duplicate models.
+    const rows=catalog?.targets||[],primaryTargets=new Set(rows.map(t=>t.id));
+    if(primaryTargets.size!==rows.length)throw Error('Non-unique city model IDs');
+    const ownerByMapId=new Map(),fallbackIdsByOwner=new Map(),legacyOverlayIds=new Set(),active=new Map(),fallback=new Map();
+    for(const t of rows){
+      const ids=[t.id,...(t.fallbackIds||[])];
+      if(ids.some(id=>typeof id!=='string'||!id.length)||new Set(ids).size!==ids.length)
+        throw Error('Invalid city fallback IDs: '+t.id);
+      for(const id of ids){
+        if(ownerByMapId.has(id)||(id!==t.id&&primaryTargets.has(id)))throw Error('Overlapping city fallback ownership: '+id);
+        ownerByMapId.set(id,t.id);
+      }
+      fallbackIdsByOwner.set(t.id,ids);
+      for(const id of t.legacyOverlayIds||[]){if(!ids.includes(id)||legacyOverlayIds.has(id))throw Error('Invalid legacy overlay ownership: '+id);legacyOverlayIds.add(id);}
+    }
+    const targets=new Set(ownerByMapId.keys()); // used by existing map capture/cull hooks
+    if(new Set([...cells.values()].flatMap(c=>c.ids)).size!==primaryTargets.size||
+      [...cells.values()].flatMap(c=>c.ids).length!==primaryTargets.size)throw Error('Non-unique city catalog IDs');
+    for(const c of cells.values())for(const id of c.ids)if(!primaryTargets.has(id))throw Error('Unknown primary city map ID');
     const enable=hooks.enabled!==false;
     let loading=0,last=0,desired=new Set();
-    const isActive=id=>active.has(id);
+    const isActive=id=>active.has(ownerByMapId.get(id));
+    const mapIdsFor=id=>[...(fallbackIdsByOwner.get(ownerByMapId.get(id))||[])];
     function registerFallback(id,obj){
       if(!targets.has(id)||!obj)return false;
       if(!fallback.has(id))fallback.set(id,new Set());
       fallback.get(id).add(obj);obj.userData.cityFallback=id;
-      if(active.has(id))obj.visible=false;
+      if(isActive(id))obj.visible=false;
       return true;
     }
     function setFallback(id,visible){
-      for(const obj of fallback.get(id)||[])obj.visible=visible;
+      for(const mapId of fallbackIdsByOwner.get(id)||[])for(const obj of fallback.get(mapId)||[])obj.visible=visible;
     }
     function unload(cell){
       if(cell.state!=='ready')return;
@@ -110,7 +127,7 @@
       for(const c of cells.values())if(c.state==='ready'&&!desired.has(c.name))unload(c);
       for(const {c} of near)if(loading<2&&c.state==='idle'&&Date.now()>=c.retry)void load(c);
     }
-    return {targets,active,fallback,cells,registerFallback,isActive,update,
+    return {targets,primaryTargets,ownerByMapId,legacyOverlayIds,active,fallback,cells,registerFallback,isActive,mapIdsFor,update,
       forceLoad:async name=>{const c=cells.get(name);if(!c)throw Error('Unknown city cell');desired.add(name);await load(c);return c.state==='ready';},
       forceUnload:name=>{const c=cells.get(name);if(c)unload(c);},
       get loading(){return loading;}};

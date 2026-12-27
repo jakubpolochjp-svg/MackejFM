@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panoramas 09/2025 + ČÚZK orthophoto",
+  "batch": 91,
+  "models": [
+    {
+      "modelId": "BP-20199074",
+      "file": "modely/BP-20199074-slezska-1982-verejny-exterier-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1982, Frýdek-Místek (Frýdek)",
+      "so": "20199074",
+      "am": "20435100",
+      "bu": "BU.2435831",
+      "fingerprintSHA256": "aba39fb86a392461d2f3952b516e7bf179550d4fb0cf9d7b706561891f3ffb0d",
+      "bytes": 601204,
+      "pivotWGS84": [
+        18.367578748972914,
+        49.677182390821976
+      ],
+      "kotvaBpv": 304.56610107421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36744675061638,
+            49.677098633904095
+          ],
+          [
+            18.36744368920931,
+            49.67707094498413
+          ],
+          [
+            18.367571834750496,
+            49.67706499266878
+          ],
+          [
+            18.367574746480134,
+            49.67709276358914
+          ],
+          [
+            18.367615735567302,
+            49.67709086507444
+          ],
+          [
+            18.367617117374856,
+            49.67710158835096
+          ],
+          [
+            18.36772828451499,
+            49.67709894387819
+          ],
+          [
+            18.36773342565554,
+            49.67720127851024
+          ],
+          [
+            18.36773468041567,
+            49.677246012187474
+          ],
+          [
+            18.36773586663487,
+            49.67728487703177
+          ],
+          [
+            18.36758249288434,
+            49.67728808992049
+          ],
+          [
+            18.36747579501392,
+            49.67729377703382
+          ],
+          [
+            18.367474698821415,
+            49.67728406199839
+          ],
+          [
+            18.36745357123616,
+            49.67728506668618
+          ],
+          [
+            18.367451177321318,
+            49.677262918586386
+          ],
+          [
+            18.367472431266915,
+            49.67726201107438
+          ],
+          [
+            18.36746468720774,
+            49.67718921965133
+          ],
+          [
+            18.367416149299125,
+            49.67719142519162
+          ],
+          [
+            18.367405761515922,
+            49.67710053235963
+          ],
+          [
+            18.36744675061638,
+            49.677098633904095
+          ]
+        ]
+      ],
+      "areaM2": 479.3721999989767,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 1982, Frýdek-Místek, samostatný právní objekt SO20199074. Historická obřadní síň upravená na modlitebnu Adventistů; identita potvrzena oficiálním https://sbory.casd.cz/frydek-mistek/kontakty a https://www-cns.mkcr.cz/cns_internet/CNS/Detail_cpo.aspx?id_subj=31. Veřejný exteriér bílé historické hmoty s klasicistním trojúhelníkovým průčelím a kruhovým ornamentem, jednoduchý červenohnědý sokl a kombinované hnědé střechy. Google Street View září 2025 e-iWAVa9hsXPnbynzHo4SA (49.6767827,18.3675083,0°) a Dp3KFIKiuBNTvFx3J7aj-w (49.6772707,18.3680358,252°), ČÚZK ortofoto. Pouze široká architektonická veřejná silueta bez rekonstrukce dispozice, vstupů, zabezpečení, areálu či interiéru. Orientační veřejná exteriérová studie, nikoliv plně detailní budova. Půdorys a pivot RÚIAN/WFS, výškový obal nativní DMP .5 m. 1916 nativních DMP paprsků po Blender reimportu bez miss, P90 0.805m/max 7.525m s nízkými návraty na okrajích. Pět samostatných renderů a nulový svislý koplanární překryv. Žádné paprsky otvorů, protože nebyly detailně modelovány. Přesná měřická shoda fasády nepotvrzena; pouze veřejná architektonická hmota.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199074-slezska-1982-verejny-exterier-studie-v1.glb.gz",
+      "compressedSHA256": "5d31e7d1de799b19063fd91ab29f4a7bdd715cf20c0d36b64d0ed58cc4b98ed6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91709060",
+        "iou": 0.95488
+      }
+    }
+  ]
+}

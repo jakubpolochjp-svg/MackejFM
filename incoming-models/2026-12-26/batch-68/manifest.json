@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 08/2025 + ČÚZK orthophoto",
+  "batch": 68,
+  "models": [
+    {
+      "modelId": "BP-20210515",
+      "file": "modely/BP-20210515-slezska-3201-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 3201, obchodní dům, Frýdek-Místek (Frýdek)",
+      "so": "20210515",
+      "am": "20446624",
+      "bu": "BU.1819684",
+      "fingerprintSHA256": "4574fec166f089c37636b4329bbf77b65b8ab52ee3d863e5a67ae072bc468715",
+      "bytes": 1376280,
+      "pivotWGS84": [
+        18.362837520893287,
+        49.67711633665712
+      ],
+      "kotvaBpv": 302.0073547363281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363023994427895,
+            49.67717964925941
+          ],
+          [
+            18.362692307810512,
+            49.67721518969436
+          ],
+          [
+            18.36265103776265,
+            49.67705311891696
+          ],
+          [
+            18.3629826086588,
+            49.677017391829736
+          ],
+          [
+            18.363023994427895,
+            49.67717964925941
+          ]
+        ]
+      ],
+      "areaM2": 443.52095000269793,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 3201 obchodní dům, 08/2025 veřejná panorama A5ek8dSYuJ8EManriGyt6g, _F4PBMVGBLtM39InOp0gVQ, r7CMiGPUwpDwchHiEvtywA, 38754kXbrHcJg5h4f7Pr0Q. Veřejné nápisy OBCHODNÍ DŮM, PCHOS a PIVNICE NEVADA z datovaných pohledů (současné názvy provozů mohou být jiné; https://bejkgril.cz/section%3Amenu-580 potvrzuje adresu nové nabídky). Jedna skutečná obchodní budova, čtyři samostatně fitované DMP střešní panely, tmavá šindelová textura, skutečné dvojřadé horní zasklení ve čtyřech širokých skupinách a prosklená část západu; dolní ustoupená veřejná provozní fasáda pod sloupy a tyrkysový dolní pás na západě, východ bílý a neviditelný zadní neutrální. Tři textové nápisy aproximované (nikoli kopie log). 12 kontrol skutečné geometrie prosklených skupin, 1775 nativních DMP paprsků, bez miss P90 .482m/max2.159m, 6 renderů ověřeno; odstraněny tři mikropřekryvy střešních úžlabí, finálně 0 svislých koplanárních překryvů. Pracovní vnější studie s rozpoznatelnými prvky, ne zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210515-slezska-3201-studie-v1.glb.gz",
+      "compressedSHA256": "c8ae5742d4dbd398c207832eeb1d6205f8beb1f8a8b553a4304b6213037968ae",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708432",
+        "iou": 0.95169
+      }
+    }
+  ]
+}

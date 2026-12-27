@@ -5,6 +5,7 @@ from PIL import Image
 from import_square_manifest import root,src,packed_hash,read_source
 
 def sha(b):return hashlib.sha256(b).hexdigest()
+def owned(v):return [v['id'],*v.get('fallbackIds',[])]
 raw=(root/'fm-data/city-stream-catalog.js').read_text()
 catalog=json.loads(raw.split('=',1)[1].rstrip(';\n'))
 reg_doc=json.loads((root/'tools/city-stream-registry.json').read_text());registry=reg_doc['models']
@@ -19,9 +20,14 @@ assert len(plan)==len({p['modelId'] for p in plan})==len({p['id'] for p in plan}
 assert {p['modelId'] for p in plan}==set(source)
 assert {p['id'] for p in plan}=={(registry.get(p['modelId']) or eager[p['modelId']])['id'] for p in plan}
 assert not (set(registry)&set(eager))
+assert all(owned(p)==owned(registry.get(p['modelId']) or eager[p['modelId']]) for p in plan)
+assert len({i for p in plan for i in owned(p)})==sum(len(owned(p)) for p in plan)
 assert len(catalog['cells'])==len({c['name'] for c in catalog['cells']})==reg_doc['totals']['cells']
 assert len(catalog['targets'])==len({p['id'] for p in catalog['targets']})==len(registry)
 assert {p['id'] for p in catalog['targets']}=={r['id'] for r in registry.values()}
+assert {t['id']:owned(t) for t in catalog['targets']}=={r['id']:owned(r) for r in registry.values()}
+assert all(len(set(t.get('legacyOverlayIds',[])))==len(t.get('legacyOverlayIds',[])) and set(t.get('legacyOverlayIds',[]))<=set(owned(t)) for t in catalog['targets'])
+assert len({i for r in [*eager.values(),*registry.values()] for i in owned(r)})==sum(len(owned(r)) for r in [*eager.values(),*registry.values()])
 seen,decoded=set(),set()
 counts=Counter()
 for cell in catalog['cells']:

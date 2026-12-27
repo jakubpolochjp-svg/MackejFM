@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 90,
+  "models": [
+    {
+      "modelId": "BP-20199015",
+      "file": "modely/BP-20199015-slavickova-1976-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 1976, Frýdek-Místek (Frýdek)",
+      "so": "20199015",
+      "am": "20435045",
+      "bu": "BU.2434321",
+      "fingerprintSHA256": "b3b1a779246cf43fa3b2afe42eaaa12e494f5c06257b685bdfc05a48ee484175",
+      "bytes": 1163508,
+      "pivotWGS84": [
+        18.371159547504103,
+        49.67694676772355
+      ],
+      "kotvaBpv": 306.2027282714844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37109208461477,
+            49.6768840801755
+          ],
+          [
+            18.371216493059976,
+            49.676882249811605
+          ],
+          [
+            18.3712196910635,
+            49.67694089539808
+          ],
+          [
+            18.37117814046441,
+            49.67694177177773
+          ],
+          [
+            18.371180562378605,
+            49.676979711748565
+          ],
+          [
+            18.37126602233313,
+            49.676977998265755
+          ],
+          [
+            18.37126720191402,
+            49.67700413992365
+          ],
+          [
+            18.37109864060357,
+            49.677007606125294
+          ],
+          [
+            18.371096638018297,
+            49.67698457736588
+          ],
+          [
+            18.37109301348913,
+            49.67690894483366
+          ],
+          [
+            18.37109208461477,
+            49.6768840801755
+          ]
+        ]
+      ],
+      "areaM2": 120.30009999885175,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slavíčkova 1976, Frýdek-Místek, samostatný právní objekt SO20199015. Google Street View září 2025 E-Ntz5LuEKcdYwKMJ0Xang (49.6770151,18.3709771,93°) a CgZwjNFdHLqakybIMeRgeg (49.6768314,18.3709672,47°): západní průčelí tmavého dřevěného domu, svislé obložení dole a vodorovné ve výrazném trojúhelníkovém vikýři, červené lemování, tmavá valbová střecha s jedním zděným komínem, tři bílá spodní okna a jednou horní dvoukřídlé okno. Částečně doložený jižní bok; současný zadní a východní plášť bez ověřených otvorů. Nápis u panoramatu 2346 je pozice snímku, přiřazení hmoty SO dle WFS/DMP a ortofota, nikoli hlavičky. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přibližný veřejně viditelný přesah střechy 0.20 m mimo právní obrys stěn. 6 paprsků otvorů po Blender reimportu, 482 nativních DMP paprsků bez miss, P90 0.352m/max 1.073m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199015-slavickova-1976-studie-v1.glb.gz",
+      "compressedSHA256": "ff0df2395b5ef9eb594a29a3c1a3b1a83404d5858f9a0a0a262723f9a4f47bfc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708533",
+        "iou": 0.88488
+      }
+    },
+    {
+      "modelId": "BP-20210795",
+      "file": "modely/BP-20210795-slavickova-3232-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 3232, Frýdek-Místek (Frýdek)",
+      "so": "20210795",
+      "am": "20446900",
+      "bu": "BU.2424251",
+      "fingerprintSHA256": "22d0dd492d1c571e924ae99849402d2656e69a812b79ab0391b32d6c404e21fc",
+      "bytes": 814224,
+      "pivotWGS84": [
+        18.370587187215328,
+        49.67693111834446
+      ],
+      "kotvaBpv": 305.56793212890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.370634108353805,
+            49.676997795658835
+          ],
+          [
+            18.370661712857675,
+            49.67699723634453
+          ],
+          [
+            18.370661947475494,
+            49.677000768257656
+          ],
+          [
+            18.370523339801554,
+            49.677002720545104
+          ],
+          [
+            18.370519628537632,
+            49.676866988996146
+          ],
+          [
+            18.370581878413354,
+            49.676866257105516
+          ],
+          [
+            18.370658338837202,
+            49.676865313065434
+          ],
+          [
+            18.37066145046904,
+            49.676955534984984
+          ],
+          [
+            18.370632753198063,
+            49.67695594405259
+          ],
+          [
+            18.370634108353805,
+            49.676997795658835
+          ]
+        ]
+      ],
+      "areaM2": 141.87324999982212,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slavíčkova 3232, Frýdek-Místek, samostatný právní objekt SO20210795. Google Street View září 2025 E-Ntz5LuEKcdYwKMJ0Xang (49.6770151,18.3709771,252°), CgZwjNFdHLqakybIMeRgeg (288°, zakryto zelení): bílý přízemní dům s mělkou tmavou sedlovou střechou, úzkým oknem a vysokým členěným prosklením ve štítu a zapuštěnou tmavou skupinou pod střechou při severovýchodním výřezu. Přesná šířka není měřená, pouze veřejný exteriér; žádné vymyšlené zahradní nebo zadní otvory. Ortofoto potvrzuje právní tvar výřezu a střešní hmotu. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přibližný veřejně viditelný přesah střechy 0.20 m mimo právní obrys stěn. 3 paprsků otvorů po Blender reimportu, 568 nativních DMP paprsků bez miss, P90 0.334m/max 1.982m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210795-slavickova-3232-studie-v1.glb.gz",
+      "compressedSHA256": "2e70692797ba0fd6a58943e13e4a1895de79ca49e43752c8ef50bd7a11d07709",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708460",
+        "iou": 0.9173
+      }
+    }
+  ]
+}

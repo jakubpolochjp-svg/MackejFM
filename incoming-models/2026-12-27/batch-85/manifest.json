@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 85,
+  "models": [
+    {
+      "modelId": "BP-20192215",
+      "file": "modely/BP-20192215-dobrovskeho-726-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 726, Frýdek-Místek (Frýdek)",
+      "so": "20192215",
+      "am": "20428219",
+      "bu": "BU.2428246",
+      "fingerprintSHA256": "c207986cfc29f423f36ae4bd5f2447c59134492b36d2f7e6451cdc0a20362daf",
+      "bytes": 994952,
+      "pivotWGS84": [
+        18.3655628403482,
+        49.680600183918955
+      ],
+      "kotvaBpv": 302.7998962402344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36564228162005,
+            49.68064538300182
+          ],
+          [
+            18.36559376026579,
+            49.68066554503897
+          ],
+          [
+            18.36557421403705,
+            49.68064696582803
+          ],
+          [
+            18.36553822372289,
+            49.68066168075819
+          ],
+          [
+            18.36553774161246,
+            49.68066111287074
+          ],
+          [
+            18.365493027621145,
+            49.68061588552628
+          ],
+          [
+            18.365458040008203,
+            49.68058030613726
+          ],
+          [
+            18.365457064096468,
+            49.68057925995084
+          ],
+          [
+            18.365522272482444,
+            49.68055270628785
+          ],
+          [
+            18.365523122020615,
+            49.680553655296414
+          ],
+          [
+            18.365580060567027,
+            49.680530797771084
+          ],
+          [
+            18.3656602911776,
+            49.68061181395297
+          ],
+          [
+            18.365658229580028,
+            49.680612693203315
+          ],
+          [
+            18.365623102811426,
+            49.68062718491958
+          ],
+          [
+            18.36563473646975,
+            49.680638200946476
+          ],
+          [
+            18.36564228162005,
+            49.68064538300182
+          ]
+        ]
+      ],
+      "areaM2": 122.73209999986597,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dobrovského 726, Frýdek-Místek, samostatný právní objekt SO20192215. Google Street View září 2025 Wng5yfGie22R0M6k9bgypQ (49.6805384,18.3655226,20°), qHKCpcg6K1cUfJ7Ibfvolw (49.680591,18.3653924,64°), adnbWMIXKuV2Fzhf_rskAQ (49.6804372,18.3657684,321°). Šedobéžová hrubá omítka, světlý sokl, bílá okna, červenohnědá střecha s polovalbou a křížovou hmotou, tmavě hnědý šindelový pás bočního štítu a viditelný horní otvor, dva komíny, tři uliční/štítové pohledy. Nízká zadní hmotová projekce dle DMP; sousední garáž mimo právní obrys nebyla přičleněna. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, výšky přímé DMP .5 m; střešní křížové hmoty fitované ze skutečných povrchových návratů, ortofoto použito pro siluetu a rozdělení přístaveb, nikoliv fasádní vzor. 13 paprsků otvorů po Blender reimportu, 490 nativních DMP paprsků bez miss, P90 0.437m/max 7.651m včetně nízkých okrajových návratů. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; neviděné části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192215-dobrovskeho-726-studie-v1.glb.gz",
+      "compressedSHA256": "1436bdf7a26730e1ea2bb9e7b481e3dc53a7c73726fc620cbca474ae890e4880",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730736",
+        "iou": 0.92929
+      }
+    },
+    {
+      "modelId": "BP-20192223",
+      "file": "modely/BP-20192223-dobrovskeho-727-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 727, Frýdek-Místek (Frýdek)",
+      "so": "20192223",
+      "am": "20428227",
+      "bu": "BU.2431476",
+      "fingerprintSHA256": "436bcb34e5270ff0d83968b102660a46e3f61497c94e3f8b8733aac663d48be3",
+      "bytes": 1154996,
+      "pivotWGS84": [
+        18.36533858385816,
+        49.68068320322028
+      ],
+      "kotvaBpv": 302.6320495605469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36535780769333,
+            49.68062162775711
+          ],
+          [
+            18.36539231209438,
+            49.68060764330238
+          ],
+          [
+            18.36543837649438,
+            49.68065637372117
+          ],
+          [
+            18.36540447112614,
+            49.680670030185425
+          ],
+          [
+            18.36543116708123,
+            49.68069775486735
+          ],
+          [
+            18.36536722446556,
+            49.680724197594735
+          ],
+          [
+            18.36535400301553,
+            49.68072960671383
+          ],
+          [
+            18.365364613946944,
+            49.68073993493671
+          ],
+          [
+            18.365366589162075,
+            49.68074184813256
+          ],
+          [
+            18.365329931759856,
+            49.680756345878784
+          ],
+          [
+            18.365318267590716,
+            49.68074343327276
+          ],
+          [
+            18.365314029692414,
+            49.68074500499465
+          ],
+          [
+            18.3653056935106,
+            49.680736425962415
+          ],
+          [
+            18.365278260714003,
+            49.68074737024495
+          ],
+          [
+            18.365237186076254,
+            49.68070622278944
+          ],
+          [
+            18.36524433738629,
+            49.680703638179494
+          ],
+          [
+            18.365265629853365,
+            49.68069605593687
+          ],
+          [
+            18.36524813138052,
+            49.680677769675604
+          ],
+          [
+            18.365240174344038,
+            49.68066948217115
+          ],
+          [
+            18.36535780769333,
+            49.68062162775711
+          ]
+        ]
+      ],
+      "areaM2": 136.13349999967414,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dobrovského 727, Frýdek-Místek, samostatný právní objekt SO20192223. Google Street View září 2025 o3UZWjMnrIoPiyg8BTHhGQ (49.6806654,18.3651804,43° a otočení na ulici, viditelná tabulka 727). Žlutá omítka, hnědě rámovaná uliční okna, šedý sokl, křížová sedlová červenohnědá střecha, viditelné malé kruhové štítové větrání a střešní okno, nízký západní přístavek s tmavou plochou stříškou a viditelnými hnědými dveřmi, tři horní štítová okna, nízká východní část. Zadní a další neviděná místa neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, výšky přímé DMP .5 m; střešní křížové hmoty fitované ze skutečných povrchových návratů, ortofoto použito pro siluetu a rozdělení přístaveb, nikoliv fasádní vzor. 10 paprsků otvorů po Blender reimportu, 542 nativních DMP paprsků bez miss, P90 0.775m/max 7.302m včetně nízkých okrajových návratů. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; neviděné části neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192223-dobrovskeho-727-studie-v1.glb.gz",
+      "compressedSHA256": "4d8cbb3f8d3e6292b2c4127c8ef32f3401ae16b88c1d0ab417a8baacae7cf658",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730767",
+        "iou": 0.92247
+      }
+    }
+  ]
+}

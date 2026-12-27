@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + specific public street panoramas 09/2025 + orthophoto, genuine adjacent legal objects",
+  "batch": 63,
+  "models": [
+    {
+      "modelId": "BP-24792993",
+      "file": "modely/BP-24792993-slezska-3224-provozovna-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 3224, Frýdek-Místek (Frýdek)",
+      "so": "24792993",
+      "am": "25260421",
+      "bu": "BU.2438145",
+      "fingerprintSHA256": "a221528bafd96c4d9445215b342b7c308c7c3165d2111117c21a002f72b504db",
+      "bytes": 683308,
+      "pivotWGS84": [
+        18.36355246436271,
+        49.67698834118977
+      ],
+      "kotvaBpv": 301.7976379394531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36348070989173,
+            49.67698098457113
+          ],
+          [
+            18.363546612482008,
+            49.67697251679582
+          ],
+          [
+            18.363544281631413,
+            49.676964809137466
+          ],
+          [
+            18.363571535126805,
+            49.6769616154569
+          ],
+          [
+            18.363573727923175,
+            49.67696931552427
+          ],
+          [
+            18.363627923704286,
+            49.6769631817298
+          ],
+          [
+            18.36362992227087,
+            49.676970239491396
+          ],
+          [
+            18.363607150433072,
+            49.67699235765701
+          ],
+          [
+            18.363609696622706,
+            49.67700161110047
+          ],
+          [
+            18.363490117610752,
+            49.67701542913622
+          ],
+          [
+            18.36348070989173,
+            49.67698098457113
+          ]
+        ]
+      ],
+      "areaM2": 40.273150001004716,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 3224: Google Street View 09/2025 U3IM1QJTWM8DONp6oAjI9g; skutečná poloha dle WFS. TEKPAC veřejně viditelný štítek Stavební technika, potvrzený https://www.stroje-stavba.cz/informace/strojestavba/kontaktujte-nas; tři doložené prosklené skupiny. Samostatný zákonný objekt přiléhající ke garážím 3223, béžová omítka, červené rámy a oplechování, tmavá zakřivená střecha s lokálním oblým přístřeškem. WFS styk s okolními stavbami zachován; ověřené střešní výšky na skutečné geometrii sousedního GLB. Neviditelné části neutrální. 3 Blender kontrol otvorů, 160 nativních DMP paprsků, bez miss, P90 0.462 m/max 1.138 m; pět ověřených renderů, pracovní studie nikoli přesný model 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-24792993-slezska-3224-provozovna-studie-v1.glb.gz",
+      "compressedSHA256": "8b993b9b6db3e0ac7ae4739ca54e0a29585a01b290d3cb7a42caee9dc2399f83",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708547",
+        "iou": 0.8718
+      }
+    },
+    {
+      "modelId": "BP-24793001",
+      "file": "modely/BP-24793001-slezska-3225-provozovna-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 3225, Frýdek-Místek (Frýdek)",
+      "so": "24793001",
+      "am": "25260430",
+      "bu": "BU.2456651",
+      "fingerprintSHA256": "82ee18ed78a8d5289ddafc79b7904c023af8e36fbe596b57a912dd0f458e0e57",
+      "bytes": 688464,
+      "pivotWGS84": [
+        18.363700601905332,
+        49.67697214482777
+      ],
+      "kotvaBpv": 301.8155212402344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363609696622706,
+            49.67700161110047
+          ],
+          [
+            18.363607150433072,
+            49.67699235765701
+          ],
+          [
+            18.36362992227087,
+            49.676970239491396
+          ],
+          [
+            18.363627923704286,
+            49.6769631817298
+          ],
+          [
+            18.363709936883673,
+            49.67695379496959
+          ],
+          [
+            18.363707882125023,
+            49.67694610249503
+          ],
+          [
+            18.363734894572723,
+            49.67694262482848
+          ],
+          [
+            18.363737075697067,
+            49.67695041448196
+          ],
+          [
+            18.363791432888075,
+            49.67694410902381
+          ],
+          [
+            18.363793419780688,
+            49.676951256371716
+          ],
+          [
+            18.36377064802511,
+            49.67697337456907
+          ],
+          [
+            18.363773182547806,
+            49.67698271759818
+          ],
+          [
+            18.363609696622706,
+            49.67700161110047
+          ]
+        ]
+      ],
+      "areaM2": 49.44865000056181,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 3225: Google Street View 09/2025 zUOnIk1yyZBLKb5gKkxnBg; skutečná poloha dle WFS. Tři viditelné prosklené skupiny. Jméno provozovny dostupné v katalogu není doložené čitelným štítkem, proto se neuvádí. Samostatný zákonný objekt přiléhající ke garážím 3223, béžová omítka, červené rámy a oplechování, tmavá zakřivená střecha s lokálním oblým přístřeškem. WFS styk s okolními stavbami zachován; ověřené střešní výšky na skutečné geometrii sousedního GLB. Neviditelné části neutrální. 3 Blender kontrol otvorů, 201 nativních DMP paprsků, bez miss, P90 0.390 m/max 0.813 m; pět ověřených renderů, pracovní studie nikoli přesný model 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-24793001-slezska-3225-provozovna-studie-v1.glb.gz",
+      "compressedSHA256": "551a3efe13baf121a1a3838708b51d0112940cf2ae291f92451d80f615460331",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708477",
+        "iou": 0.86453
+      }
+    },
+    {
+      "modelId": "BP-24793019",
+      "file": "modely/BP-24793019-slezska-3226-provozovna-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 3226, Frýdek-Místek (Frýdek)",
+      "so": "24793019",
+      "am": "25260448",
+      "bu": "BU.2438143",
+      "fingerprintSHA256": "41f4d336337b5e1977775eb2ededbf2eb22bfd1a488331708cae134330737894",
+      "bytes": 695284,
+      "pivotWGS84": [
+        18.363863975440466,
+        49.67695321574348
+      ],
+      "kotvaBpv": 301.8433532714844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363773182547806,
+            49.67698271759818
+          ],
+          [
+            18.36377064802511,
+            49.67697337456907
+          ],
+          [
+            18.363793419780688,
+            49.676951256371716
+          ],
+          [
+            18.363791432888075,
+            49.67694410902381
+          ],
+          [
+            18.363874147991744,
+            49.67693467051028
+          ],
+          [
+            18.36387196684647,
+            49.67692688085936
+          ],
+          [
+            18.363898506615364,
+            49.676923828330764
+          ],
+          [
+            18.363900699461027,
+            49.67693152839203
+          ],
+          [
+            18.36395491855165,
+            49.676925215267985
+          ],
+          [
+            18.36395690546717,
+            49.67693236261317
+          ],
+          [
+            18.363934133793755,
+            49.67695448084229
+          ],
+          [
+            18.36393668004272,
+            49.67696373427865
+          ],
+          [
+            18.363773182547806,
+            49.67698271759818
+          ]
+        ]
+      ],
+      "areaM2": 49.48069999896987,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 3226: Google Street View 09/2025 zUOnIk1yyZBLKb5gKkxnBg; skutečná poloha dle WFS. FM HUB doložený veřejný štítek, https://www.voronmasterclass.cz/; zelenavá levá výloha a tmavě červené rámy, tři doložené skupiny. Samostatný zákonný objekt přiléhající ke garážím 3223, béžová omítka, červené rámy a oplechování, tmavá zakřivená střecha s lokálním oblým přístřeškem. WFS styk s okolními stavbami zachován; ověřené střešní výšky na skutečné geometrii sousedního GLB. Neviditelné části neutrální. 3 Blender kontrol otvorů, 198 nativních DMP paprsků, bez miss, P90 0.632 m/max 3.828 m; pět ověřených renderů, pracovní studie nikoli přesný model 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-24793019-slezska-3226-provozovna-studie-v1.glb.gz",
+      "compressedSHA256": "2c52569cabd892b3cec3caef3d8734ad157006542923dbcf1d3e972e86123368",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708462",
+        "iou": 0.86439
+      }
+    }
+  ]
+}

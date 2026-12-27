@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panoramas 09/2025 + ČÚZK orthophoto",
+  "batch": 87,
+  "models": [
+    {
+      "modelId": "BP-25129309",
+      "file": "modely/BP-25129309-m-chasaka-3291-trafika-studie-v2.glb",
+      "version": 2,
+      "address": "M. Chasáka 3291, Frýdek-Místek (Frýdek)",
+      "so": "25129309",
+      "am": "25610368",
+      "bu": "BU.2103212",
+      "fingerprintSHA256": "80092609fc3ab0dc7b92aa3195fcc9401571d1d30173cf2e043f20c3d6c8da44",
+      "bytes": 1671892,
+      "pivotWGS84": [
+        18.36187082077644,
+        49.67805527444443
+      ],
+      "kotvaBpv": 300.4201965332031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361928474427042,
+            49.678061884941485
+          ],
+          [
+            18.36191397098319,
+            49.67806433572292
+          ],
+          [
+            18.36192321637092,
+            49.678088304567765
+          ],
+          [
+            18.361842906823128,
+            49.67810166388112
+          ],
+          [
+            18.361833523410684,
+            49.678077687437515
+          ],
+          [
+            18.361825237465712,
+            49.67805701971166
+          ],
+          [
+            18.361811974354335,
+            49.67802335550622
+          ],
+          [
+            18.36189228378323,
+            49.678009996213945
+          ],
+          [
+            18.361902104794787,
+            49.678033816252736
+          ],
+          [
+            18.36191660823026,
+            49.678031365472776
+          ],
+          [
+            18.361928474427042,
+            49.678061884941485
+          ]
+        ]
+      ],
+      "areaM2": 57.71664999981041,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "M. Chasáka 3291, Frýdek-Místek, samostatný právní objekt SO25129309. Trafika s nízkou valbovou střechou, půlválcovým předsazeným štítem, žlutým omítkovým pláštěm, tmavým soklem, širokou clonou a viditelnými výlohami. Google Street View září 2025 kG6Rsr1hgjMWoGeZxltOVQ (49.6780064,18.3616519,92°), MDro9PkPsEVVJ7V4oPhG4w (49.6779356,18.3619245,345°), YeYHlg1m-XLAnXn2li5lcA (250°). Písmo TRAFIKA je pouze obecný nápis; reklamní grafika stylizována do barevných polí. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, výšky nativní DMP .5 m, mělký půdorysný přesah střechy dle panoramat cca 0.43 m (neměřeno); právní obrys stěn zachován. 7 paprsků otvorů po Blender reimportu, 233 nativních DMP paprsků bez miss, P90 0.077m/max 0.294m. Pět samostatných renderů a nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; neviděný zadní a severní plášť neutrální, pouze veřejný exteriér. Revize v2: opakované čtení veřejného panoramatu MDro9PkPsEVVJ7V4oPhG4w (září 2025, 345°) potvrzuje pět různorodých světlých a modrožlutých plakátových ploch na jižní fasádě, nápis TRAFIKA. Doplněny geometrické rámy, abstraktní barevné plochy bez log, značek nebo fototextury. Právní půdorys, kotva, ID, tvar střechy a skryté plochy beze změny. 9/9 paprsků otvorů, 233/233 DMP bez miss, P90 0,077 m, nulový svislý koplanární překryv.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-25129309-m-chasaka-3291-trafika-studie-v2.glb.gz",
+      "compressedSHA256": "ebddf202f50e20537ea7bd17529138aa73c8b5b70ce6d43f3fad42e43718b021",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.216987790",
+        "iou": 0.90096
+      }
+    }
+  ]
+}

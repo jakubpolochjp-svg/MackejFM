@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 58,
+  "models": [
+    {
+      "modelId": "BP-20210213",
+      "file": "modely/BP-20210213-slezska-3150-silezia-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 3150, Centrum služeb Silezia, Frýdek-Místek (Frýdek)",
+      "so": "20210213",
+      "am": "20446322",
+      "bu": "BU.2456193",
+      "fingerprintSHA256": "cf9f949a9b31b665afa9a2175deec95681073456e8b2697cbbbc3ed4e6091cff",
+      "bytes": 683584,
+      "pivotWGS84": [
+        18.36393669132407,
+        49.677415808192315
+      ],
+      "kotvaBpv": 301.4221496582031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36413823924259,
+            49.67726563344728
+          ],
+          [
+            18.364141972124738,
+            49.677279644182136
+          ],
+          [
+            18.36415042082538,
+            49.677310787580836
+          ],
+          [
+            18.364207270960662,
+            49.677523973322565
+          ],
+          [
+            18.36412301288235,
+            49.67753350776218
+          ],
+          [
+            18.363776369919695,
+            49.67757283097703
+          ],
+          [
+            18.36373689825148,
+            49.67742358243817
+          ],
+          [
+            18.363717275183543,
+            49.6774258421937
+          ],
+          [
+            18.36365447011771,
+            49.6774329464464
+          ],
+          [
+            18.363624486555356,
+            49.67732392165319
+          ],
+          [
+            18.36413823924259,
+            49.67726563344728
+          ]
+        ]
+      ],
+      "areaM2": 994.8623499994252,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 3150, Centrum služeb Silezia: 08/2025 veřejné panorama vyZ1wOCgDJ_WaY_ZSIBcdQ z hlavní ulice a 09/2025 6ORsjKy3ZDGjiAlHQgULNw z J. Božana. Identita centra potvrzena https://www.generaliceska.cz/pobocka-detail/-/pobocka/frydek-mistek-slezska-3150 a https://fyziobeskyd.cz/. Veřejná celková hmota služeb: šest výškových zón z DMP, nízký šedý severní pás a terakotové vyšší bloky, tmavé široké zasklení a dvanáct abstraktních fasádních pásů. Nejde o přesné otvory ani interiér; neveřejné a skryté části jsou neutrální a konkrétní vstupy a vnitřní prostory nejsou modelovány. 3980 nativních raycastů střechy, 0 miss, P90 0.449 m/max7.182 m, střecha a půdorys ověřeny, 5 zkontrolovaných renderů. Pracovní hmotová studie s rozpoznatelnými barvami, ne hotová vizuální kopie.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210213-slezska-3150-silezia-studie-v1.glb.gz",
+      "compressedSHA256": "3083a65b6e99313a0db45d32619523c45a16dea0d469ebba4422d681afd3ac6e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708424",
+        "iou": 0.9666
+      }
+    }
+  ]
+}

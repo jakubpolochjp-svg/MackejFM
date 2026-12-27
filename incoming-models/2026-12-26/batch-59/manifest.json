@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + two public street panoramas 08/2025 + ČÚZK orthophoto",
+  "batch": 59,
+  "models": [
+    {
+      "modelId": "BP-20192436",
+      "file": "modely/BP-20192436-slezska-748-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 748, Frýdek-Místek (Frýdek)",
+      "so": "20192436",
+      "am": "20428430",
+      "bu": "BU.2420978",
+      "fingerprintSHA256": "c682ccb3515e3f22284e16a2198fdeb0c9eeaa10030545fcf348313083109c41",
+      "bytes": 932968,
+      "pivotWGS84": [
+        18.365264917992253,
+        49.67716077528358
+      ],
+      "kotvaBpv": 303.5517578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365277167645722,
+            49.67710500587435
+          ],
+          [
+            18.365277441495834,
+            49.677106103711175
+          ],
+          [
+            18.365382816737625,
+            49.67709457106052
+          ],
+          [
+            18.36540699312221,
+            49.67719271886689
+          ],
+          [
+            18.365322010468567,
+            49.677202484995135
+          ],
+          [
+            18.365325970758434,
+            49.677217951885666
+          ],
+          [
+            18.36523754825673,
+            49.677227438654505
+          ],
+          [
+            18.365232886003582,
+            49.67721202340799
+          ],
+          [
+            18.365145879169276,
+            49.67722131722442
+          ],
+          [
+            18.365138621070276,
+            49.677192765872036
+          ],
+          [
+            18.365125989014746,
+            49.677142534132734
+          ],
+          [
+            18.36512102468898,
+            49.677123041831905
+          ],
+          [
+            18.36522470821477,
+            49.677111687028145
+          ],
+          [
+            18.365224319694825,
+            49.67711040242417
+          ],
+          [
+            18.365277167645722,
+            49.67710500587435
+          ]
+        ]
+      ],
+      "areaM2": 224.08494999961837,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 748: Google Street View 08/2025 uqP7Mhv0ajoBLVSMmvFkrA (jižní pohled z veřejné komunikace) a SN7tLQ-GsAgorhyBp_XJLQ (jihovýchodní pohled od silnice). SO20192436. Veřejná fasáda krémově šedá, šest přízemních oken, sedm v patře, střední vystouplý štít a okno, tmavý kamenný portál s přístřeškem a schody, dva svody a dva boční balkony s odlišným zábradlím. Východní štít je skutečný trojúhelníkový, nikoli valbový. 18 fyzicky kontrolovaných otvorů a čtyři další přibližné skupiny zasklení dvou vikýřů. Rozměry fasád odhadnuty z 08/2025 snímků, ne zaměření. Východní balkony z později získaného záběru; západní a severní části bez doložených otvorů. Pracovní střešní obal podle DMP a skutečného tvaru štítu a okapu; 898 Blender paprsků, bez miss, P90 0.787 m, max 11.463 m okraj terén/střecha; pět ověřených renderů, bez svislého koplanárního překryvu. Není prohlášeno za dokončený dům 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192436-slezska-748-studie-v1.glb.gz",
+      "compressedSHA256": "de1772adb9de396687a3f27a851fed01562e80a9393a8e9a1a551a9a880bd75a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708436",
+        "iou": 0.937
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 82,
+  "models": [
+    {
+      "modelId": "BP-20204434",
+      "file": "modely/BP-20204434-na-vesele-2560-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 2560, Frýdek-Místek (Frýdek)",
+      "so": "20204434",
+      "am": "20440545",
+      "bu": "BU.2431904",
+      "fingerprintSHA256": "5faf325765f9e4dea1248f837dfd9901dd15f2571dd1d2b49725d2380da28f1d",
+      "bytes": 927624,
+      "pivotWGS84": [
+        18.361592219213392,
+        49.67584207054466
+      ],
+      "kotvaBpv": 299.0708923339844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36148741578153,
+            49.67577486979106
+          ],
+          [
+            18.361573068276833,
+            49.67576848197859
+          ],
+          [
+            18.36157952612811,
+            49.67580420828558
+          ],
+          [
+            18.361676433645407,
+            49.675796815217744
+          ],
+          [
+            18.36169423977614,
+            49.67589470418655
+          ],
+          [
+            18.361529769256975,
+            49.67590731444188
+          ],
+          [
+            18.3615132410421,
+            49.675809225016614
+          ],
+          [
+            18.361494126280235,
+            49.67581079046654
+          ],
+          [
+            18.36148741578153,
+            49.67577486979106
+          ]
+        ]
+      ],
+      "areaM2": 155.48764999943012,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Na Veselé 2560, Frýdek-Místek, samostatný právní objekt SO20204434. Google Street View září 2025 kJreb9IPudRNvJsJxEH3WQ (49.6759975,18.3617301,190°) a hBpqYPjzvE_8Kt6K_fxMUw (49.6759828,18.3618564,190°). Nízký šedobéžový dům, plochá mírně skloněná střecha, dvě hnědě rámované uliční skupiny oken, kamenný sokl a dvě suterénní okna, zapuštěná krytá veranda se schody, šedý svislý pás; na viditelném východním boku další skupina oken. Exteriérová pracovní studie: obrys, poloha a nativní střešní výšky podle RÚIAN/WFS a DMP .5 m; okna, barvy a proporce podle datované fotografie, ne podle zaměření. Neviděné zadní a boční fasády neutrální, žádné interiéry ani vymyšlené otvory. 5 kontroly skutečných otvorů po Blender reimportu, 621 nativních DMP paprsků bez miss, P90 0.286m/max 4.234m včetně okrajových anomálií, pět renderů, nulový svislý koplanární překryv. Pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204434-na-vesele-2560-studie-v1.glb.gz",
+      "compressedSHA256": "b5a08c406b523d0530319fd760528d7f07ad75dfde76a3dbb52742c062cf607a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708454",
+        "iou": 0.92349
+      }
+    },
+    {
+      "modelId": "BP-20207352",
+      "file": "modely/BP-20207352-na-vesele-2854-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 2854, Frýdek-Místek (Frýdek)",
+      "so": "20207352",
+      "am": "20443463",
+      "bu": "BU.2445382",
+      "fingerprintSHA256": "c042e9a9fd52ebcc3613a98c2675a0c3ec30c67cb70b4034cdd382cc0a418cd2",
+      "bytes": 1095296,
+      "pivotWGS84": [
+        18.361863746828753,
+        49.67583139020593
+      ],
+      "kotvaBpv": 299.43548583984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36185072437386,
+            49.675781406251076
+          ],
+          [
+            18.361851955151096,
+            49.675786887886524
+          ],
+          [
+            18.361935482981476,
+            49.67577866854593
+          ],
+          [
+            18.361956869695327,
+            49.67587043809005
+          ],
+          [
+            18.361901490905773,
+            49.675876054834866
+          ],
+          [
+            18.361860774021235,
+            49.67588013185491
+          ],
+          [
+            18.361795394403828,
+            49.6758867324985
+          ],
+          [
+            18.361770924027013,
+            49.67578450681606
+          ],
+          [
+            18.36177500951411,
+            49.67578409987709
+          ],
+          [
+            18.3617763666378,
+            49.675789678694905
+          ],
+          [
+            18.36185072437386,
+            49.675781406251076
+          ]
+        ]
+      ],
+      "areaM2": 125.64995000047635,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Na Veselé 2854, Frýdek-Místek, samostatný právní objekt SO20207352. Google Street View září 2025 hBpqYPjzvE_8Kt6K_fxMUw (49.6759828,18.3618564,190°) a kJreb9IPudRNvJsJxEH3WQ (od západu). Béžový dům s asymetrickou střechou, jedno dvojité okno s hnědým rámem, stříška nad viditelným uličním vchodem, ustoupený krytý balkon s vodorovným hnědým zábradlím a garážovým polem pod ním. Exteriérová pracovní studie: obrys, poloha a nativní střešní výšky podle RÚIAN/WFS a DMP .5 m; okna, barvy a proporce podle datované fotografie, ne podle zaměření. Neviděné zadní a boční fasády neutrální, žádné interiéry ani vymyšlené otvory. 4 kontroly skutečných otvorů po Blender reimportu, 502 nativních DMP paprsků bez miss, P90 0.269m/max 6.708m včetně okrajových anomálií, pět renderů, nulový svislý koplanární překryv. Pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207352-na-vesele-2854-studie-v1.glb.gz",
+      "compressedSHA256": "71bc805725879344ce03cd7c89544ad3e17e08635cdbfe06cf8c4bfac2f51612",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708487",
+        "iou": 0.91874
+      }
+    },
+    {
+      "modelId": "BP-20186762",
+      "file": "modely/BP-20186762-na-vesele-161-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 161, Frýdek-Místek (Frýdek)",
+      "so": "20186762",
+      "am": "20422458",
+      "bu": "BU.2451145",
+      "fingerprintSHA256": "9af41072fa672fc5fe8755296b41e14531f2442abaf419313bf675cd066dcb95",
+      "bytes": 1099032,
+      "pivotWGS84": [
+        18.36214295158357,
+        49.67577253860467
+      ],
+      "kotvaBpv": 299.47320556640625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362151781838794,
+            49.6757205433995
+          ],
+          [
+            18.362233772252985,
+            49.67572622533284
+          ],
+          [
+            18.36222247548755,
+            49.675794631894306
+          ],
+          [
+            18.36220180236081,
+            49.675793224321716
+          ],
+          [
+            18.3621961937318,
+            49.67582765536907
+          ],
+          [
+            18.362055094602663,
+            49.675817820471636
+          ],
+          [
+            18.362070554266733,
+            49.67572392660356
+          ],
+          [
+            18.362150197748647,
+            49.67572947952792
+          ],
+          [
+            18.362151781838794,
+            49.6757205433995
+          ]
+        ]
+      ],
+      "areaM2": 123.48660000047069,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Na Veselé 161, Frýdek-Místek, samostatný právní objekt SO20186762. Google Street View září 2025 Lfadtjl2sYsZXJwz91ZCCA (dotaz 49.67595,18.36215,180°) a vzdálený boční veřejný pohled hBpqYPjzvE_8Kt6K_fxMUw. Dvě výškové hmoty s plochými střechami, světle šedobéžový plášť, částečně zakrytá plocha horního okna, ustoupený balkon, hnědé svislé zábradlí a viditelné garážové pole. Stromem zakryté části ponechány neutrální. Exteriérová pracovní studie: obrys, poloha a nativní střešní výšky podle RÚIAN/WFS a DMP .5 m; okna, barvy a proporce podle datované fotografie, ne podle zaměření. Neviděné zadní a boční fasády neutrální, žádné interiéry ani vymyšlené otvory. 4 kontroly skutečných otvorů po Blender reimportu, 491 nativních DMP paprsků bez miss, P90 0.147m/max 1.085m včetně okrajových anomálií, pět renderů, nulový svislý koplanární překryv. Pracovní model, nikoli zaměření 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186762-na-vesele-161-studie-v1.glb.gz",
+      "compressedSHA256": "8070f5c91e6ba08088f8c5585984b8a273fe7c9b8ea7e64b1bafbfa67c168275",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708510",
+        "iou": 0.91663
+      }
+    }
+  ]
+}
