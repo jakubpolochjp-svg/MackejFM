@@ -371,7 +371,7 @@
   }
   function selectLOD(mesh,distanceSquared,quality=2){
     const l=mesh.fmSquareLOD;if(!l)return false;
-    const limit=l.active?[58,80,135][quality]:[75,100,160][quality];
+    const limit=l.active?[42,60,95][quality]:[55,78,120][quality];
     const far=distanceSquared>limit*limit;
     if(far!==l.active){mesh.geometry=far?l.far:l.near;l.active=far;}
     return far;

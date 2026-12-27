@@ -1,4 +1,9 @@
 # MAČKEJ F-M — 20. 12. 2026
+## CITY732 · uliční zeleň, schodiště a semafory
+- Statické skupiny zeleně a schodišť mají prostorové hranice po 240 m. Měření před rozdělením ukázalo 122 080 trojúhelníků stejné skupiny zeleně ve všech čtyřech sledovaných pohledech. Semafory posílají k vykreslení jen rozsvícené instance. Vzdálené procedurální fasády využívají jemnější mipmapy a méně výpočtů za 100 m.
+- Přechod budov na vzdálenou geometrii ve vzdálenostech 55/78/120 m pro jednotlivé kvality, zpět při 42/60/95 m. Zdrojové modely, mapa, fyzika a kolize beze změn.
+- dev/check-city.py se stejnou kamerou a časem při 1080 × 608 proti 0c8a088. Centrum 1 434 453 → 1 229 291 trojúhelníků, 361 → 363 volání. Afrika 1 523 220 → 1 366 240, 411 → 422 volání. V obou případech stejné aktivní modely. Skutečné FPS na PC nezměřené.
+- Jednotlivě prošly testy street-instances, city-look a city-distance. Kompletní původní běh 15 scén prošel. U finálních změn po výpadku prostředí zbývá opakovat bash dev/test.sh a .venv/bin/python dev/check-city.py final --qa-gc-before-shots --drive. Ověřeno prvních pět záběrů. Předběžná jízda na meziverzi není závěrečný test.
 ## CITY732 · vzdálené fasády a průběžné načítání
 - Textury neprůhledných fasád používají plynulý posun úrovně mipmap mezi 24 a 135 m, sdružené plochy mezi 28 a 145 m. Geometrie a kolize zůstávají stejné. Na zemi se podle kvality omezí dosah na 250/350/500 m. Ve výšce zůstává původní maximální dosah.
 - Načítání zahájí nejvýše jednu novou buňku za aktualizaci. Při konkurenci o místo zvýhodní již načtenou oblast o 20 m. Neaktuální data vyřadí před tvorbou geometrie. Dekódování využívá Uint8Array.fromBase64, kde je dostupné.

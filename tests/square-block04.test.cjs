@@ -33,10 +33,10 @@ vm.runInContext('{'+html.slice(start,end)+'\nwindow.THREE=THREE;}',ctx);const T=
  for(const m of models){
    const mesh=meshes.get(m.id),g=mesh.geometry,l=mesh.fmSquareLOD;
    assert.equal(g,l.near);assert.equal(mesh.position.y,40);assert.equal(mesh.position.x,m.x);assert.equal(mesh.position.z,m.z);
-   assert.equal(rt.selectLOD(mesh,159*159),false);assert.equal(mesh.geometry,g);
-   assert.equal(rt.selectLOD(mesh,161*161),true);assert.equal(mesh.geometry,l.far);
-   assert.equal(rt.selectLOD(mesh,150*150),true);assert.equal(mesh.geometry,l.far);
-   assert.equal(rt.selectLOD(mesh,134*134),false);assert.equal(mesh.geometry,g);
+   assert.equal(rt.selectLOD(mesh,119*119),false);assert.equal(mesh.geometry,g);
+   assert.equal(rt.selectLOD(mesh,121*121),true);assert.equal(mesh.geometry,l.far);
+   assert.equal(rt.selectLOD(mesh,110*110),true);assert.equal(mesh.geometry,l.far);
+   assert.equal(rt.selectLOD(mesh,94*94),false);assert.equal(mesh.geometry,g);
    assert.equal(mesh.castShadow,false);assert.equal(mesh.receiveShadow,false);
  }
  const noLod=await rt.prepare(T,second,()=>40,true,async()=>({width:512,height:512}),{});assert.equal(noLod.size,2);

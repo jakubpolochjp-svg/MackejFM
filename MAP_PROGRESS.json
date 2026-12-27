@@ -1186,22 +1186,22 @@
   "integratedTotal": 152,
   "integratedAreaM2": 48904.96536145456,
   "lod": {
-    "enterM": 160,
-    "exitM": 135,
+    "enterM": 120,
+    "exitM": 95,
     "nearTriangles": 2072983,
     "farTriangles": 1519757,
     "qualityRangesM": [
       [
-        58,
-        75
+        42,
+        55
       ],
       [
-        80,
-        100
+        60,
+        78
       ],
       [
-        135,
-        160
+        95,
+        120
       ]
     ]
   },

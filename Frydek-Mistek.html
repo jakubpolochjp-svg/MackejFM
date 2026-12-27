@@ -312,7 +312,7 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=vylohy4"></script>
-<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=distance1"></script>
+<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=distance2"></script>
 <script defer charset="utf-8" src="fm-data/city-stream-runtime.js?v=distance1"></script>
 <script defer charset="utf-8" src="fm-data/city-stream-catalog.js?v=city-stream-test"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
@@ -10578,6 +10578,35 @@ function buildTrafficFurniture(features,navigable){
   for(const layer of [back,galvanized,dark,glass,silver,...lamps,...signLayers.values()])layer.render();
 }
 
+// These batches are built once with world-space instance transforms. Keep
+// their meshes and tint intact, but give each neighbourhood a cullable bound.
+function streetInstanceTiles(source){
+  const groups=new Map(),matrix=new THREE.Object3D().matrix,color=new THREE.Color();
+  for(let i=0;i<source.count;i++){
+    source.getMatrixAt(i,matrix);
+    const e=matrix.elements,key=Math.floor(e[12]/240)+','+Math.floor(e[14]/240);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(i);
+  }
+  for(const rows of groups.values()){
+    const mesh=new THREE.InstancedMesh(source.geometry,source.material,rows.length);
+    rows.forEach((row,i)=>{
+      source.getMatrixAt(row,matrix);
+      mesh.setMatrixAt(i,matrix);
+      if(source.instanceColor){
+        source.getColorAt(row,color);
+        mesh.setColorAt(i,color);
+      }
+    });
+    mesh.castShadow=source.castShadow;
+    mesh.receiveShadow=source.receiveShadow;
+    mesh.computeBoundingSphere();
+    mesh.boundingSphere.radius+=.25; // include shader wind sway
+    const {center,radius}=mesh.boundingSphere;
+    scene.add(mesh);
+    OUTER_CULL.push({o:mesh,c:center,r:radius});
+  }
+}
 function buildStreetPlanting({onFootway},islands,navigable){
   const shrubs=[],trunks=[];
   const open=(x,z,radius)=>navigable(x,z)&&!roadAt(x,z,r=>!r.bridge,radius)&&!onFootway(x,z,radius)
@@ -10623,8 +10652,8 @@ function buildStreetPlanting({onFootway},islands,navigable){
     instance(stem,i,x,mid,z,1,span,1);
     instance(foliage,shrubs.length+i,x,y+h*.77,z,h*.31,h*.41,h*.29,palette[i%4]);
   });
-  scene.add(foliage);
-  if(trunks.length)scene.add(stem);
+  streetInstanceTiles(foliage);
+  streetInstanceTiles(stem);
 }
 
 function buildStreetBarriers(navigable){
@@ -12065,18 +12094,48 @@ const signalMaterials=[0xff332d,0xffb122,0x36f581].map(color=>
 const signalGeometry=new THREE.SphereGeometry(.084,12,6);
 const npcTint=new THREE.Color();
 // All bulbs of one colour share one InstancedMesh (3 draw calls instead of one per bulb).
-// A bulb keeps the old `visible` API; hiding it collapses its instance matrix.
+// Keep lit bulbs in a dense prefix. Hiding one swaps in the last active
+// slot instead of sending zero-scale spheres through the vertex shader.
 const signalInstances=[];
 function signalBulb(colour,x,y,z){
-  let mesh=signalInstances[colour];
-  if(!mesh){mesh=signalInstances[colour]=new THREE.InstancedMesh(signalGeometry,signalMaterials[colour],512);mesh.count=0;mesh.frustumCulled=false;scene.add(mesh);}
-  if(mesh.count>=512){const m=new THREE.Mesh(signalGeometry,signalMaterials[colour]);m.userData.tag='traffic170-lens';m.position.set(x,y,z);scene.add(m);return m;}
-  const index=mesh.count++,o=new THREE.Object3D();
-  o.position.set(x,y,z);o.updateMatrix();const shown=o.matrix.clone();
-  o.scale.set(0,0,0);o.updateMatrix();const hidden=o.matrix.clone();
-  mesh.setMatrixAt(index,shown);mesh.instanceMatrix.needsUpdate=true;
-  let visible=true;
-  return {get visible(){return visible;},set visible(v){v=Boolean(v);if(v===visible)return;visible=v;mesh.setMatrixAt(index,v?shown:hidden);mesh.instanceMatrix.needsUpdate=true;}};
+  let group=signalInstances[colour];
+  if(!group){
+    const mesh=new THREE.InstancedMesh(signalGeometry,signalMaterials[colour],512);
+    mesh.count=0;mesh.frustumCulled=false;scene.add(mesh);
+    group=signalInstances[colour]={mesh,slots:[],allocated:0};
+  }
+  const {mesh,slots}=group;
+  if(group.allocated>=512){
+    const m=new THREE.Mesh(signalGeometry,signalMaterials[colour]);
+    m.userData.tag='traffic170-lens';m.position.set(x,y,z);scene.add(m);return m;
+  }
+  group.allocated++;
+  const o=new THREE.Object3D();
+  o.position.set(x,y,z);o.updateMatrix();
+  const entry={index:-1,matrix:o.matrix};
+  const bulb={
+    get visible(){return entry.index>=0;},
+    set visible(v){
+      if(Boolean(v)===(entry.index>=0))return;
+      if(v){
+        entry.index=slots.length;
+        slots.push(entry);
+        mesh.setMatrixAt(entry.index,entry.matrix);
+      }else{
+        const last=slots.pop();
+        if(last!==entry){
+          last.index=entry.index;
+          slots[last.index]=last;
+          mesh.setMatrixAt(last.index,last.matrix);
+        }
+        entry.index=-1;
+      }
+      mesh.count=slots.length;
+      mesh.instanceMatrix.needsUpdate=true;
+    }
+  };
+  bulb.visible=true;
+  return bulb;
 }
 function addCitySignal(x,y,z,nx,nz,px,pz,road,overhead=null){
   const sets=signalMaterials.map((mat,i)=>[signalBulb(i,x+nx*.15,y+3-i*.23,z+nz*.15),
@@ -18663,8 +18722,11 @@ function polishFacadeMaterials(){
     const cells=m.map.userData.facade;
     m.onBeforeCompile=shader=>{
       shader.uniforms.polNight=POL.uNight;
-      shader.fragmentShader=('uniform float polNight;\nfloat wxH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat wxN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wxH(i),wxH(i+vec2(1,0)),f.x),mix(wxH(i+vec2(0,1)),wxH(i+vec2(1,1)),f.x),f.y);}\n'+shader.fragmentShader).replace('#include <map_fragment>',`#include <map_fragment>
+      shader.fragmentShader=('uniform float polNight;\nfloat wxH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat wxN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wxH(i),wxH(i+vec2(1,0)),f.x),mix(wxH(i+vec2(0,1)),wxH(i+vec2(1,1)),f.x),f.y);}\n'+shader.fragmentShader).replace('#include <map_fragment>',`
 #ifdef USE_MAP
+  float facadeDepth=1./gl_FragCoord.w;
+  vec4 sampledDiffuseColor=texture2D(map,vMapUv,1.35*smoothstep(24.,135.,facadeDepth));
+  diffuseColor*=sampledDiffuseColor;
 {
   vec2 cell=floor(vMapUv*vec2(${cells}.,1.));
   float hsh=fract(sin(dot(cell,vec2(41.3,289.1)))*43758.5453);
@@ -18676,7 +18738,11 @@ function polishFacadeMaterials(){
   float fy=vMapUv.y,fx=vMapUv.x,ch=wxH(vec2(floor(fx),floor(fy)));
   float dirt=smoothstep(.8,.0,fy)*.30;
   float streak=step(.66,fract(ch*5.3))*smoothstep(.0,.35,fract(fx))*smoothstep(1.,.65,fract(fx))*(1.-fract(fy))*.12;
-  float blot=wxN(vec2(fx*.22,fy*.16)+ch*.0)*.6+wxN(vec2(fx*.9,fy*.7))*.4;
+  float blot=.5;
+  if(facadeDepth<100.){
+    float detail=wxN(vec2(fx*.22,fy*.16))*.6+wxN(vec2(fx*.9,fy*.7))*.4;
+    blot=mix(detail,.5,smoothstep(50.,100.,facadeDepth));
+  }
   diffuseColor.rgb*=mix(vec3(1.),vec3(.84,.79,.72),clamp(dirt*2.,0.,1.))*(1.-dirt*.5-streak)*(.90+.14*blot);
 }
 #endif`);
@@ -32834,7 +32900,7 @@ function mkSteps(){
   }
   const inst=(arr,col,bottom)=>{if(!arr.length)return;const m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:col}),arr.length);
     const o=new THREE.Object3D();arr.forEach((q,i)=>{const [x,y,z,yaw,sx,sy,sz,pitch]=q;o.position.set(x,bottom?y+sy/2:y+sy/2,z);o.rotation.set(0,0,0);o.rotation.y=yaw;if(pitch)o.rotateX(-pitch);o.scale.set(sx,sy,sz);o.updateMatrix();m.setMatrixAt(i,o.matrix);});
-    m.instanceMatrix.needsUpdate=true;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m);};
+    m.castShadow=m.receiveShadow=true;streetInstanceTiles(m);};
   inst(treads,'#a9a8a1',true);inst(cheeks,'#8f8e88',true);inst(posts,'#5d6266',true);
   inst(rails.map(([x,y,z,yaw,sx,sy,sz,p])=>[x,y-sy/2,z,yaw,sx,sy,sz,p]),'#5d6266',true);
   return list.length;
