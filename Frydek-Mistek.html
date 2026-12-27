@@ -312,8 +312,8 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=vylohy4"></script>
-<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=city152-test"></script>
-<script defer charset="utf-8" src="fm-data/city-stream-runtime.js?v=city-stream-test"></script>
+<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=distance1"></script>
+<script defer charset="utf-8" src="fm-data/city-stream-runtime.js?v=distance1"></script>
 <script defer charset="utf-8" src="fm-data/city-stream-catalog.js?v=city-stream-test"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
 <script defer charset="utf-8" src="fm-data/octavia_estate.js?v=1"></script>
@@ -651,7 +651,7 @@ function texture(img,repeat=false) {
 // Eligible layers are pooled here and turned (arrFlush, end of boot) into ONE texture array (WebGL2 sampler2DArray,
 // each source canvas = 1 layer, flat colours = solid layers) and merged into spatial tiles of ARR_TILE m.
 // Hardware repeat + mipmaps per layer -> same sampling as the separate textures (no atlas bleeding), same Lambert shading.
-var ARR={pool:[],flushed:false},ARR_TILE=448;
+var ARR={pool:[],flushed:false},ARR_TILE=288;
 function arrEligible(m){
   if(ARR.flushed||!renderer.capabilities.isWebGL2||/noarr/.test(location.hash)||!m||m.type!=='MeshLambertMaterial')return false;   // #noarr = old separate layers
   const own=k=>Object.prototype.hasOwnProperty.call(m,k);
@@ -714,7 +714,7 @@ function arrFlush(){
         // is constant per triangle, so the interpolated value is exact up to float error and is rounded
         s.vertexShader='attribute float aLayer;\nvarying float vLayer;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvLayer=aLayer;');
         s.fragmentShader='uniform highp sampler2DArray arrMap;\nvarying float vLayer;\n'+s.fragmentShader.replace('#include <map_fragment>',
-          '#ifdef USE_MAP\nvec4 sampledDiffuseColor=texture(arrMap,vec3(vMapUv,floor(vLayer+.5)));\ndiffuseColor*=sampledDiffuseColor;\n#endif');
+          '#ifdef USE_MAP\nvec4 sampledDiffuseColor=texture(arrMap,vec3(vMapUv,floor(vLayer+.5)),1.2*smoothstep(28.,145.,1./gl_FragCoord.w));\ndiffuseColor*=sampledDiffuseColor;\n#endif');
       };
       m.customProgramCacheKey=()=>'arr-layers';m.userData.arrLayers=n;mats.push(m);
     }
@@ -29839,7 +29839,7 @@ function outerWorld(){
 
 // Render cutoffs only; terrain samples, collisions and map data stay resident.
 const FM167_RANGE={
- world:[320,455,680],trees:[145,215,320],trunks:[80,110,165],fog:[.00645,.00455,.0031]
+ world:[250,350,500],trees:[130,185,275],trunks:[65,95,140],fog:[.0084,.006,.0042]
 };
 var OUTER_CULL_AT=0, FM167_VIEW_LAST=null;
 function outerCull(){
@@ -29850,7 +29850,7 @@ function outerCull(){
  if(!reset&&(now-OUTER_CULL_AT<100||delta<6))return;
  OUTER_CULL_AT=now;FM167_VIEW_LAST={x:p.x,y:p.y,z:p.z,q,mode};
  const lift=mode?0:Math.min(1,Math.max(0,(p.y-groundMesh(p.x,p.z)-18)/140));
- const far=FM167_RANGE.world[q]+lift*[230,320,400][q];
+ const far=FM167_RANGE.world[q]+lift*[300,425,580][q];
  const farClip=mode?3650:Math.round((far*1.14+110)/25)*25;
  if(camera.far!==farClip){camera.far=farClip;camera.updateProjectionMatrix();}
  scene.fog.density=mode?.00013:FM167_RANGE.fog[q]*FM167_RANGE.world[q]/far;
@@ -29872,9 +29872,9 @@ function outerCull(){
 }
 
 // split the old merged layers into spatial chunks so the GPU can skip what is not visible
-// one tile per layer over the old 2.1 km area (keeps distance culling from the outer world; finer tiles cost ~2x draw calls)
+// Split only dense layers (10k+ triangles). Sparse materials keep coarse batching.
 function outerChunkBatch(p,uv,material){
-  const S=2200,groups=new Map();
+  const S=p.length>=90000?640:2200,groups=new Map();
   for(let i=0;i<p.length;i+=9){
     const k=Math.floor((p[i]+p[i+3]+p[i+6])/3/S)+','+Math.floor((p[i+2]+p[i+5]+p[i+8])/3/S);
     let g=groups.get(k);if(!g){g={p:[],uv:[]};groups.set(k,g);}

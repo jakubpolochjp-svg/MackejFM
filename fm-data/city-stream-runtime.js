@@ -27,7 +27,8 @@
   }
   async function decodePayload(encoded){
     if(typeof DecompressionStream!=='function')throw Error('Gzip asset decompression unsupported');
-    const data=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+    // Standalone tools can load the stream module without the building runtime.
+    const data=root.FMSquareBlock?.decodeBytes?.(encoded)??Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
     const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
     return JSON.parse(await new Response(stream).text());
   }
@@ -100,6 +101,7 @@
           cell.ids.some(id=>!ids.includes(id)||!data.lod?.[id]))throw Error('City payload IDs: '+cell.name);
         // Existing runtime validates indices, finite position, image decoding
         // and material groups before any fallback is hidden.
+        if(!desired.has(cell.name)&&!hooks.testMode){cell.state='idle';return;}
         models=await hooks.prepare(data);
         if(models.size!==ids.length||ids.some(id=>!models.get(id)?.fmSquareLOD))throw Error('City model or LOD incomplete: '+cell.name);
         if(!desired.has(cell.name)&&!hooks.testMode){dispose(models.values());cell.state='idle';return;}
@@ -118,14 +120,25 @@
     function update(camera,quality=2,now=performance.now()){
       if(!enable||hooks.testMode||now-last<180)return;
       last=now;
-      const p=camera.position,maxCells=[5,8,12][quality]??8,reach=[165,220,300][quality]??220;
-      const near=[...cells.values()].map(c=>({c,d:Math.hypot(c.x-p.x,c.z-p.z)}))
-        .filter(({c,d})=>d<=reach+(c.state==='ready'?60:0))
-        .sort((a,b)=>a.d-b.d||a.c.name.localeCompare(b.c.name)).slice(0,maxCells);
+      const p=camera.position,maxCells=[5,8,12][quality]??8,reach=[140,185,245][quality]??185;
+      // Retain a small margin around the last selection. Without this, driving
+      // along a tile boundary repeatedly destroys and uploads the same meshes.
+      const near=[];
+      for(const c of cells.values()){
+        const dx=c.x-p.x,dz=c.z-p.z,dist2=dx*dx+dz*dz;
+        const keep=desired.has(c.name)&&c.state!=='idle';
+        const radius=keep?reach+40:reach;
+        if(dist2<=radius*radius)near.push({c,d:Math.sqrt(dist2)-(keep?20:0)});
+      }
+      near.sort((a,b)=>a.d-b.d||a.c.name.localeCompare(b.c.name));
+      if(near.length>maxCells)near.length=maxCells;
       // The visible world keeps its ordinary geometry at larger view distances.
       desired=new Set(near.map(({c})=>c.name));
       for(const c of cells.values())if(c.state==='ready'&&!desired.has(c.name))unload(c);
-      for(const {c} of near)if(loading<2&&c.state==='idle'&&Date.now()>=c.retry)void load(c);
+      for(const {c} of near)if(loading<2&&c.state==='idle'&&Date.now()>=c.retry){
+        void load(c);
+        break; // stagger heavy geometry and image decoding across updates
+      }
     }
     return {targets,primaryTargets,ownerByMapId,legacyOverlayIds,active,fallback,cells,registerFallback,isActive,mapIdsFor,update,
       forceLoad:async name=>{const c=cells.get(name);if(!c)throw Error('Unknown city cell');desired.add(name);await load(c);return c.state==='ready';},

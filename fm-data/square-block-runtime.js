@@ -1,7 +1,31 @@
 /* MAČKEJ F-M, visual-only pilot. No collision, road or object-data mutation. */
 (function(root){
   'use strict';
-  function decode(s,C){return new C(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);}
+  function decodeBytes(encoded){
+    if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(encoded);
+    const raw=atob(encoded),bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    return bytes;
+  }
+  function decode(s,C){return new C(decodeBytes(s).buffer);}
+  // Keep the original close-up map. A positive mip bias suppresses distant
+  // window and roof shimmer in one texture lookup, without blurring the HUD.
+  const filtered=new WeakSet();
+  function filterFacade(material){
+    if(!material.map||material.transparent||material.alphaTest||filtered.has(material))return;
+    filtered.add(material);
+    const prior=material.onBeforeCompile,key=material.customProgramCacheKey?.()||'';
+    material.onBeforeCompile=function(shader,renderer){
+      prior?.call(this,shader,renderer);
+      shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+        #ifdef USE_MAP
+          float fmMip=1.35*smoothstep(24.,135.,1./gl_FragCoord.w);
+          diffuseColor*=texture2D(map,vMapUv,fmMip);
+        #endif
+      `);
+    };
+    material.customProgramCacheKey=()=>key+'-city-mip-1';
+  }
   function geometry(THREE,m){
     const g=new THREE.BufferGeometry();
     for(const [name,field,size] of [['position','p',3],['normal','n',3],['color','c',3],['uv','uv',2]])
@@ -330,6 +354,7 @@
           const map=e.image>=0?images[e.image]:null;
           materials.push(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,map,opacity:e.opacity,transparent:e.alphaMode==='BLEND',alphaTest:e.alphaMode==='MASK'?e.cutoff:0,depthWrite:e.alphaMode!=='BLEND'}));
         }
+        for(const mat of materials)filterFacade(mat);
         const mesh=new THREE.Mesh(g,materials);mesh.name='Square block: '+m.name;
         mesh.position.set(m.x,y,m.z);mesh.castShadow=!!(glassOK&&options.shadow);mesh.receiveShadow=!!(glassOK&&options.shadow);
         mesh.matrixAutoUpdate=false;mesh.updateMatrix();
@@ -376,6 +401,6 @@
     }
     return out;
   }
-  root.FMSquareBlock={decode,geometry,lodGeometry,prepare,loadImage,selectLOD,nightFront,applyAO,plasterTile,plasterUV,applyGlass,lightProfile,roofWeather,selectModels,selectLodData};
+  root.FMSquareBlock={decodeBytes,filterFacade,decode,geometry,lodGeometry,prepare,loadImage,selectLOD,nightFront,applyAO,plasterTile,plasterUV,applyGlass,lightProfile,roofWeather,selectModels,selectLodData};
   if(typeof module!=='undefined')module.exports=root.FMSquareBlock;
 })(typeof window!=='undefined'?window:globalThis);
