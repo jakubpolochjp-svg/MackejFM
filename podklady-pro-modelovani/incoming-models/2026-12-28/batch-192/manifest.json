@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + public panorama 09/2025",
+  "batch": 192,
+  "models": [
+    {
+      "modelId": "BP-27615235",
+      "file": "modely/BP-27615235-m-chasaka-3417-studie-v1.glb",
+      "version": 1,
+      "address": "M. Chasáka 3417, Frýdek-Místek (Frýdek)",
+      "so": "27615235",
+      "am": "28153987",
+      "bu": "BU.2453028",
+      "fingerprintSHA256": "e60eb09ce45b085255affe116939a71a5ab6ef0d946ac076c66edca9c227d6b8",
+      "bytes": 599576,
+      "pivotWGS84": [
+        18.362756663616114,
+        49.67858878727389
+      ],
+      "kotvaBpv": 300.3966979980469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36289481577289,
+            49.678564018283616
+          ],
+          [
+            18.362882741186006,
+            49.67856597111209
+          ],
+          [
+            18.36289213690087,
+            49.67858985787649
+          ],
+          [
+            18.36290436125452,
+            49.67858782304919
+          ],
+          [
+            18.362915130653693,
+            49.67861503370167
+          ],
+          [
+            18.362902906293748,
+            49.678617068529995
+          ],
+          [
+            18.362906191865164,
+            49.67862491892339
+          ],
+          [
+            18.362720547117107,
+            49.67865585727265
+          ],
+          [
+            18.362707033376953,
+            49.67865818211389
+          ],
+          [
+            18.362647476958607,
+            49.678668081285
+          ],
+          [
+            18.362643299830204,
+            49.6786574748912
+          ],
+          [
+            18.36260317841783,
+            49.67855475001936
+          ],
+          [
+            18.362679517450907,
+            49.6785419839261
+          ],
+          [
+            18.36269216768828,
+            49.678539882306325
+          ],
+          [
+            18.362689020219218,
+            49.678532039498016
+          ],
+          [
+            18.362726970919216,
+            49.678525734631556
+          ],
+          [
+            18.362730118393895,
+            49.6785335774388
+          ],
+          [
+            18.36277063610732,
+            49.67852678208034
+          ],
+          [
+            18.362767488626634,
+            49.67851893927416
+          ],
+          [
+            18.362793640853546,
+            49.678514602384176
+          ],
+          [
+            18.362796788338102,
+            49.67852244518968
+          ],
+          [
+            18.362861052695926,
+            49.67851163179654
+          ],
+          [
+            18.362876675515892,
+            49.67855065904446
+          ],
+          [
+            18.362888761797848,
+            49.678548616627594
+          ],
+          [
+            18.36289481577289,
+            49.678564018283616
+          ]
+        ]
+      ],
+      "areaM2": 259.0834999999699,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejné architektonické hmoty M. Chasáka 3417, Frýdek-Místek (Frýdek). Veřejné současné září 2025 panorama rV-gS-vK-9FV_2a4tyBp-Q [49.6784973,18.3629362] h0 a h zhruba 300: šedobéžová hrubá struktura nízké stavby, plochá tmavá střecha, široké hnědé keramické obkladové plochy na doložených vystouplých částech. Zobrazeno jako plné neutrální architektonické plochy, žádné provozní vybavení, přístupové, zabezpečovací, vnitřní nebo jiné funkční detaily. Neověřená část neutrální. Půdorys dle WFS ČÚZK a nativní střešní rovina z DMP/DMR .5m: 1038 paprsků, bez miss, P90 0,194m/max 5,936m (okrajové návraty), 930 robustních vnitřních vyšších bodů s P90 0,094m. 214 trojúhelníků, šest offline renderů, bez překryvu. Žádné otvory nebyly modelovány. Originální procedurální omítka a tmavohnědá keramika. Nejde o ověřenou shodu 1:1 ani model integrovaný ve hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27615235-m-chasaka-3417-studie-v1.glb.gz",
+      "compressedSHA256": "e5b46669daf69d6943f3cdaa91539f6db1db783dbf18ad25ea2c5f67b9e243c1",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708561",
+        "iou": 0.95263
+      },
+      "addressAliases": [
+        "3417"
+      ]
+    }
+  ]
+}

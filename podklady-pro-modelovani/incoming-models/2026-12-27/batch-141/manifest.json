@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 141,
+  "models": [
+    {
+      "modelId": "BP-20209878",
+      "file": "modely/BP-20209878-pekarska-panel-3115-studie-v1.glb",
+      "version": 1,
+      "address": "Josefa Kavky 3115, Frýdek-Místek (Frýdek)",
+      "so": "20209878",
+      "am": "20445989",
+      "bu": "BU.2429166",
+      "fingerprintSHA256": "cd4886b8c6145925dcb9d4932196f14725049e9df9dab2c7c71e5e3abe1ac42a",
+      "bytes": 2123656,
+      "pivotWGS84": [
+        18.358040286758428,
+        49.679979713335776
+      ],
+      "kotvaBpv": 298.7859191894531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3579683990704,
+            49.680067557361355
+          ],
+          [
+            18.357847625699783,
+            49.679984033542986
+          ],
+          [
+            18.357923282914406,
+            49.67993820766647
+          ],
+          [
+            18.35791767633568,
+            49.67993428985628
+          ],
+          [
+            18.357955735404133,
+            49.679911209119815
+          ],
+          [
+            18.357967074921163,
+            49.67991914192189
+          ],
+          [
+            18.358050290835795,
+            49.679868678856614
+          ],
+          [
+            18.358233336016404,
+            49.679994970265334
+          ],
+          [
+            18.35810686331976,
+            49.680072108270075
+          ],
+          [
+            18.358074084775954,
+            49.68004946093362
+          ],
+          [
+            18.358085872498624,
+            49.68004225928947
+          ],
+          [
+            18.358050290685078,
+            49.68001765304489
+          ],
+          [
+            18.358038203415514,
+            49.68002501866873
+          ],
+          [
+            18.358060767881437,
+            49.68004069748104
+          ],
+          [
+            18.358023457632328,
+            49.68006336829274
+          ],
+          [
+            18.358000893167812,
+            49.68004768947337
+          ],
+          [
+            18.3579683990704,
+            49.680067557361355
+          ]
+        ]
+      ],
+      "areaM2": 339.15164999988195,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Šedý koncový zalomený dům Josefa Kavky 3115, jeden samostatný SO20209878; východní fasáda z Pekařské dva prostorové balkonové pásy nad běžnými okny, tři užší osy oken, střídavé červené obdélníkové lemování; jižní fasáda ze Josefa Kavky jedna balkonová osa, světlé šedé horní pole a tmavší sokl, úzký pás 14 vodorovných párových oken a dvě osy napravo. Východ hScihCbJ2_Vf1WPPBz9C4Q h290 (09/2025), jih gvxEVh2AmG1Kl8CIVslzqA h50 a FzJex7tRpoIMZF-ickjP4A h120. Západní přesná styčná právní hrana se samostatným SO20209851 #3113 12.738575 m, severní se SO20209886 #3116 12.526743 m. Nízký veřejný přístřeškový obrys na jihu a vedlejší neutrální nízký zadní výstupek; obě výšky 3 m předběžně. Nativní DMP .5 m jeden zvýšený střešní blok, 1358 paprsků bez miss, P90 0.349/max27.076m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.283/max3.838m. 21 balkonů, 234 geometrických Blender reimport kontrol, šest renderů a čtyři společné. Hloubka balkonů .92m je aproximace uvnitř právního půdorysu, barevné plochy a dělení generické, ne zaměření. Západní dvorní a další nedoložené plochy neutrální, přesné styčné štíty neutrální; žádné osobní detaily ani interiéry, funkční přístupové nebo bezpečnostní prvky. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209878-pekarska-panel-3115-studie-v1.glb.gz",
+      "compressedSHA256": "fb5729b37e1d1c3ff10dfc9746d432058df8c2c5976c794e96c332cd72ab4ff1",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276268",
+        "iou": 0.94552
+      },
+      "addressAliases": [
+        "3115"
+      ]
+    },
+    {
+      "modelId": "BP-20209886",
+      "file": "modely/BP-20209886-pekarska-panel-3116-studie-v1.glb",
+      "version": 1,
+      "address": "Pekařská 3116, Frýdek-Místek (Frýdek)",
+      "so": "20209886",
+      "am": "20445997",
+      "bu": "BU.2429163",
+      "fingerprintSHA256": "4d1ae35de12ad7533c714a7e66d5b34961e96b1be0617eef7d57423fe7b52b7d",
+      "bytes": 2027512,
+      "pivotWGS84": [
+        18.358282710465325,
+        49.68010040835804
+      ],
+      "kotvaBpv": 298.7760009765625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358177774399753,
+            49.680121126341675
+          ],
+          [
+            18.35810686331976,
+            49.680072108270075
+          ],
+          [
+            18.358233336016404,
+            49.679994970265334
+          ],
+          [
+            18.358300685646302,
+            49.68004144625527
+          ],
+          [
+            18.358324560564544,
+            49.68002687893637
+          ],
+          [
+            18.35832927096633,
+            49.680030206019666
+          ],
+          [
+            18.35835358348318,
+            49.68001548230746
+          ],
+          [
+            18.3583887512475,
+            49.68004006567002
+          ],
+          [
+            18.35836445043623,
+            49.680054699800834
+          ],
+          [
+            18.358436325792898,
+            49.68010485355032
+          ],
+          [
+            18.35841169029594,
+            49.680119920440426
+          ],
+          [
+            18.358438104241404,
+            49.68013806678656
+          ],
+          [
+            18.358313646384232,
+            49.68021468424069
+          ],
+          [
+            18.358212712849202,
+            49.68014533620851
+          ],
+          [
+            18.358200487506352,
+            49.68015269425199
+          ],
+          [
+            18.358165537350153,
+            49.6801285739701
+          ],
+          [
+            18.358177774399753,
+            49.680121126341675
+          ]
+        ]
+      ],
+      "areaM2": 313.1247499986389,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Broskvový dům Pekařská 3116, samostatný SO20209886, tři fyzicky vystouplé balkonové osy (21) s generickými dělenými světle šedými kovovými poli a teple hnědým rámem, krémové boky, bílá dělená okna, hnědý sokl a nízká veřejná přístřešková silueta. Zdroje září 2025 hScihCbJ2_Vf1WPPBz9C4Q h330 a avUH55vye7p9up5rph6d2w h275; WFS druhý nízký západní výstupek neutrální. Přesná styčná hrana s #3115 12.526743 m a #3117 12.381252 m. Zeleno-růžový dům Josefa Kavky je prokazatelně odlišný SO20209851 #3113, NE zadní fasáda 3116; chybný zkušební západní model odstraněn před exportem a nárokem v registru. Nativní DMP .5 m jeden zvýšený střešní blok, 1257 paprsků bez miss, P90 0.289/max27.436m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.241/max2.136m. 21 balkonů, 169 geometrických Blender reimport kontrol, šest renderů a čtyři společné. Hloubka balkonů .92m je aproximace uvnitř právního půdorysu, barevné plochy a dělení generické, ne zaměření. Západní dvorní a další nedoložené plochy neutrální, přesné styčné štíty neutrální; žádné osobní detaily ani interiéry, funkční přístupové nebo bezpečnostní prvky. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209886-pekarska-panel-3116-studie-v1.glb.gz",
+      "compressedSHA256": "7c6e183b7576283c037be9fd0d17d8b0c5dd1b62c4c6e65806d7c54528a68c16",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276269",
+        "iou": 0.94624
+      },
+      "addressAliases": [
+        "3116"
+      ]
+    },
+    {
+      "modelId": "BP-20209894",
+      "file": "modely/BP-20209894-pekarska-panel-3117-studie-v1.glb",
+      "version": 1,
+      "address": "Pekařská 3117, Frýdek-Místek (Frýdek)",
+      "so": "20209894",
+      "am": "20446004",
+      "bu": "BU.2429162",
+      "fingerprintSHA256": "67c77c887b6b12b1ec942d40a2e2103d0a75a0f07d24b081e4799d33434e30a9",
+      "bytes": 1815724,
+      "pivotWGS84": [
+        18.358504138921543,
+        49.68025113260027
+      ],
+      "kotvaBpv": 298.7984924316406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358586731799218,
+            49.680177645169856
+          ],
+          [
+            18.358621773435512,
+            49.68020213127544
+          ],
+          [
+            18.358597622387492,
+            49.68021668346143
+          ],
+          [
+            18.358669877298148,
+            49.6802671286176
+          ],
+          [
+            18.358645173965165,
+            49.680281650428334
+          ],
+          [
+            18.358673160527427,
+            49.68030159765291
+          ],
+          [
+            18.358546828220124,
+            49.68037766106074
+          ],
+          [
+            18.358446357469855,
+            49.68030689501203
+          ],
+          [
+            18.35843425848196,
+            49.680314350264446
+          ],
+          [
+            18.358399319803926,
+            49.680290140465864
+          ],
+          [
+            18.35841140708411,
+            49.68028277480554
+          ],
+          [
+            18.358313646384232,
+            49.68021468424069
+          ],
+          [
+            18.358438104241404,
+            49.68013806678656
+          ],
+          [
+            18.35846527636346,
+            49.68015679623627
+          ],
+          [
+            18.35848991186235,
+            49.68014172933513
+          ],
+          [
+            18.358562292912747,
+            49.680192271744644
+          ],
+          [
+            18.358586731799218,
+            49.680177645169856
+          ]
+        ]
+      ],
+      "areaM2": 367.35675000067704,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Červenofialový koncový dům Pekařská 3117, samostatný SO20209894; východ tři prostorové fialové balkonové osy (21), červené hlavní plochy, samostatný fialový pás bílých oken na obou koncích, světlý sokl, nízký veřejný přístřeškový obrys, široký skutečně viditelný červený severní štít. Zdroje září 2025 avUH55vye7p9up5rph6d2w h275, Qp0PQyY7HCLqT-VHQ_QlKQ h300 a hScihCbJ2_Vf1WPPBz9C4Q h330. Druhý nízký západní výstupek neutrální dle DMP. Žádné převzetí béžového domu Josefa Kavky #3112, který je prokazatelně jiný SO. Právní styčná hrana s #3116 12.381252 m. Nativní DMP .5 m jeden zvýšený střešní blok, 1464 paprsků bez miss, P90 0.346/max27.598m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.252/max2.079m. 21 balkonů, 201 geometrických Blender reimport kontrol, šest renderů a čtyři společné. Hloubka balkonů .92m je aproximace uvnitř právního půdorysu, barevné plochy a dělení generické, ne zaměření. Západní dvorní a další nedoložené plochy neutrální, přesné styčné štíty neutrální; žádné osobní detaily ani interiéry, funkční přístupové nebo bezpečnostní prvky. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209894-pekarska-panel-3117-studie-v1.glb.gz",
+      "compressedSHA256": "f36bfb4a66a0cbf779e51eb450d4e6edd4d6e69a6c546aed31543e7c1327cd17",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276270",
+        "iou": 0.9532
+      },
+      "addressAliases": [
+        "3117"
+      ]
+    }
+  ],
+  "pairQA": {
+    "3115-3116": {
+      "sharedLegalEdgeM": 12.526743391512309,
+      "wallChecks": 108,
+      "wallProjectionAreas": {
+        "3115": 321.29173938885594,
+        "3116": 320.2737269976509
+      },
+      "differentWallHeightsAreaM2": 1.2665399330422766,
+      "maxWallPlaneDistanceM": 7.076739190788518e-07,
+      "roofChecks": 36,
+      "minRoofSeamHeightDifferenceM": 0.05277388228033786,
+      "maxRoofSeamHeightDifferenceM": 0.12959149927241853,
+      "roofProjectionOverlapM2": 0.0,
+      "gamePlanarPivotSeamEstimateMaxM": 0.004974138706629006,
+      "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+    },
+    "3116-3117": {
+      "sharedLegalEdgeM": 12.381251956070251,
+      "wallChecks": 108,
+      "wallProjectionAreas": {
+        "3116": 317.32036928489856,
+        "3117": 317.32293507016357
+      },
+      "differentWallHeightsAreaM2": 0.5596716300959101,
+      "maxWallPlaneDistanceM": 1.2496163589401154e-06,
+      "roofChecks": 36,
+      "minRoofSeamHeightDifferenceM": 0.020723411631337285,
+      "maxRoofSeamHeightDifferenceM": 0.024686648769453257,
+      "roofProjectionOverlapM2": 2.417029162171346e-06,
+      "gamePlanarPivotSeamEstimateMaxM": 0.004497941633793015,
+      "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+    }
+  }
+}

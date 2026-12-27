@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 173,
+  "models": [
+    {
+      "modelId": "BP-53930568",
+      "file": "modely/BP-53930568-mikolase-alse-3689-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 3689, Frýdek-Místek (Frýdek)",
+      "so": "53930568",
+      "am": "42161011",
+      "bu": "BU.702182",
+      "fingerprintSHA256": "62fc283f21ddb7125e6f75901bf264c1c7c1241c1424c15a21472c8b48582609",
+      "bytes": 1057740,
+      "pivotWGS84": [
+        18.372388112200476,
+        49.684019363620266
+      ],
+      "kotvaBpv": 311.47998046875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372438572998067,
+            49.68397971503065
+          ],
+          [
+            18.372444247374712,
+            49.68400871999951
+          ],
+          [
+            18.37245436432361,
+            49.684007921905256
+          ],
+          [
+            18.3724614589334,
+            49.68404629863332
+          ],
+          [
+            18.37232680726171,
+            49.68405722375567
+          ],
+          [
+            18.37231986251705,
+            49.68401876500966
+          ],
+          [
+            18.372329714994038,
+            49.6840178621764
+          ],
+          [
+            18.372324454921447,
+            49.683988879942035
+          ],
+          [
+            18.372438572998067,
+            49.68397971503065
+          ]
+        ]
+      ],
+      "areaM2": 69.17964999998014,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 3689. Street View 09/2025 _ZYX3uqK3mdVFUuJz5nfGw [49.6839957,18.3725601] h285, číslo doloženo, červené spárované fasádní panely, šedý hlavní šikmo navazující plochý objem a vystupující bílá horní hmota s tmavým rohovým zasklením; široká spodní neprůhledná fasádní skleněná plocha, doložené jedno horní úzké horizontální šedé okno. Zadní a zakryté plochy ponechány neutrální, bez plotu, dvora a vstupních detailů. Nativní WFS a DMP .5m: 278 střešních paprsků bez miss, P90 0.185/max 0.482m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 194 trojúhelníků, šest renderů, bez koplanárního překryvu. 6 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-53930568-mikolase-alse-3689-studie-v1.glb.gz",
+      "compressedSHA256": "3e74bf6972faac07142b89cf898e9b5d3f133991c20e90abe0f705109c25c9f6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.292337497",
+        "iou": 0.88319
+      },
+      "addressAliases": [
+        "3689"
+      ]
+    },
+    {
+      "modelId": "BP-97254827",
+      "file": "modely/BP-97254827-mikolase-alse-3690-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 3690, Frýdek-Místek (Frýdek)",
+      "so": "97254827",
+      "am": "79368859",
+      "bu": "BU.387892",
+      "fingerprintSHA256": "0293cce94bf14c4b604169721f953cc2d819d83cfd2ccf71cfbeb70f34ef79b0",
+      "bytes": 1061688,
+      "pivotWGS84": [
+        18.37244446813965,
+        49.68410993166689
+      ],
+      "kotvaBpv": 311.7219543457031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372380781695075,
+            49.68407949617592
+          ],
+          [
+            18.37249475020866,
+            49.68407041321942
+          ],
+          [
+            18.372500424629056,
+            49.68409941818437
+          ],
+          [
+            18.37251097919911,
+            49.68409846364522
+          ],
+          [
+            18.37251765962722,
+            49.68413681762889
+          ],
+          [
+            18.37238343364303,
+            49.68414767596616
+          ],
+          [
+            18.37237607460226,
+            49.684109194485174
+          ],
+          [
+            18.37238617989033,
+            49.68410848598653
+          ],
+          [
+            18.372380781695075,
+            49.68407949617592
+          ]
+        ]
+      ],
+      "areaM2": 68.95704999987373,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 3690. Street View 09/2025 _ZYX3uqK3mdVFUuJz5nfGw [49.6839957,18.3725601] h332.61 a G5vgG3DPbM8bhsWSjJ-Wbg [49.6840829,18.3726169] h332.61: pořadí přímo severně od 3689, samostatný WFS obrys, tlumené růžové spárované panely, světle šedobéžová horní předsazená hmota, bílé rámy, dvě šedá horizontální okenní pole a široká spodní neprůhledná skleněná plocha. Zadní a zakryté plochy neutrální. Nativní WFS a DMP .5m: 273 střešních paprsků bez miss, P90 0.139/max 3.429m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 220 trojúhelníků, šest renderů, bez koplanárního překryvu. 7 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-97254827-mikolase-alse-3690-studie-v1.glb.gz",
+      "compressedSHA256": "6d726313d27123d2b275a19f4e9c7d814e3b60881fae5827c741b67961465fe5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.777484199",
+        "iou": 0.89217
+      },
+      "addressAliases": [
+        "3690"
+      ]
+    },
+    {
+      "modelId": "BP-54671132",
+      "file": "modely/BP-54671132-mikolase-alse-3687-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 3687, Frýdek-Místek (Frýdek)",
+      "so": "54671132",
+      "am": "42769434",
+      "bu": "BU.681027",
+      "fingerprintSHA256": "d60b6ad9c54255005b104cd4a79258de00cdfdaafdf665e2b3aaddfaad79e8e0",
+      "bytes": 1068856,
+      "pivotWGS84": [
+        18.372501843272122,
+        49.68421407359477
+      ],
+      "kotvaBpv": 311.8216552734375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372439519595446,
+            49.68423800823614
+          ],
+          [
+            18.372432160497056,
+            49.68419952676025
+          ],
+          [
+            18.372442403882676,
+            49.68419882583666
+          ],
+          [
+            18.372436982279204,
+            49.68417001520927
+          ],
+          [
+            18.372551100753295,
+            49.684160850187965
+          ],
+          [
+            18.37255693666195,
+            49.68418968354932
+          ],
+          [
+            18.372566903883957,
+            49.68418896745532
+          ],
+          [
+            18.37257413668812,
+            49.68422735175322
+          ],
+          [
+            18.372564295856158,
+            49.68422816501731
+          ],
+          [
+            18.37256968460089,
+            49.68425616175056
+          ],
+          [
+            18.372444746825423,
+            49.68426617657475
+          ],
+          [
+            18.372439519595446,
+            49.68423800823614
+          ]
+        ]
+      ],
+      "areaM2": 97.59269999911706,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 3687. Street View 09/2025 G5vgG3DPbM8bhsWSjJ-Wbg [49.6840829,18.3726169] h332.61, koncový dům řady, samostatný právní půdorys i severní nízká nástavba potvrzená DMP a ortofotem; bílá horní vysunutá stěna, růžové spodní panely, bílá okenní pole, šedá horizontální okna. Nízká severní hmota má vlastní nativní střešní rovinu, neurčené fasády neutrální. Bez zahrad či detailů vstupu. Nativní WFS a DMP .5m: 391 střešních paprsků bez miss, P90 0.179/max 6.477m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 255 trojúhelníků, šest renderů, bez koplanárního překryvu. 7 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-54671132-mikolase-alse-3687-studie-v1.glb.gz",
+      "compressedSHA256": "fd305e48d6b044a9e86b9e1dd2322c623e09466b3bf87af68abe9d10337af9d7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220782",
+        "iou": 0.9036
+      },
+      "addressAliases": [
+        "3687"
+      ]
+    },
+    {
+      "modelId": "BP-151072744",
+      "file": "modely/BP-151072744-mikolase-alse-3696-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 3696, Frýdek-Místek (Frýdek)",
+      "so": "151072744",
+      "am": "87031167",
+      "bu": "BU.4408038",
+      "fingerprintSHA256": "6971dbe0989df74306d751d3c37b85d64f2e77aed06b6147dca21861551492ae",
+      "bytes": 747684,
+      "pivotWGS84": [
+        18.372795666078456,
+        49.68411995732663
+      ],
+      "kotvaBpv": 311.56976318359375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372719963553845,
+            49.68409766413258
+          ],
+          [
+            18.372847997005284,
+            49.684087367813596
+          ],
+          [
+            18.37285331370394,
+            49.68411698473031
+          ],
+          [
+            18.372867516751466,
+            49.684115779274734
+          ],
+          [
+            18.372872781358026,
+            49.68414259616914
+          ],
+          [
+            18.372751642179306,
+            49.68415227842504
+          ],
+          [
+            18.372748350234037,
+            49.68413486359968
+          ],
+          [
+            18.372727402531055,
+            49.68413660111985
+          ],
+          [
+            18.372719963553845,
+            49.68409766413258
+          ]
+        ]
+      ],
+      "areaM2": 58.80219999933238,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 3696. Street View 09/2025 G5vgG3DPbM8bhsWSjJ-Wbg [49.6840829,18.3726169] h94.67, číslo přímo viditelné; bílý dvoupodlažní dům, tmavá téměř plochá střecha, široké horní tmavé třídílné okno a spodní dvoudílné, dřevěný fasádní pás na odsazené severní části; bez funkčních vstupů a detailů, neuviděné zbylé fasády neutrální. Nativní WFS a DMP .5m: 235 střešních paprsků bez miss, P90 0.057/max 6.892m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 146 trojúhelníků, šest renderů, bez koplanárního překryvu. 5 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-151072744-mikolase-alse-3696-studie-v1.glb.gz",
+      "compressedSHA256": "796b98982a610243a88bec2660ea00c04a2a49d3825302cedebf5adddae432de",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1391023873",
+        "iou": 0.86326
+      },
+      "addressAliases": [
+        "3696"
+      ]
+    },
+    {
+      "modelId": "BP-151073368",
+      "file": "modely/BP-151073368-mikolase-alse-3697-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 3697, Frýdek-Místek (Frýdek)",
+      "so": "151073368",
+      "am": "87031264",
+      "bu": "BU.4408043",
+      "fingerprintSHA256": "6375f934794b3d4d1767abb0bfe3d8ff97405b9bca16b9ba751c6eacc8dd1537",
+      "bytes": 747596,
+      "pivotWGS84": [
+        18.372745656979216,
+        49.68403971069719
+      ],
+      "kotvaBpv": 311.2211608886719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372822901068368,
+            49.68406225950025
+          ],
+          [
+            18.37270175039484,
+            49.684072031294185
+          ],
+          [
+            18.372698458472698,
+            49.68405461646686
+          ],
+          [
+            18.372677246324987,
+            49.68405624922906
+          ],
+          [
+            18.372669933797198,
+            49.68401740940656
+          ],
+          [
+            18.37279781728994,
+            49.684007195152745
+          ],
+          [
+            18.37280342179029,
+            49.68403673764193
+          ],
+          [
+            18.372817636497736,
+            49.68403544260267
+          ],
+          [
+            18.372822901068368,
+            49.68406225950025
+          ]
+        ]
+      ],
+      "areaM2": 58.766699999901014,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 3697. Street View 09/2025 G5vgG3DPbM8bhsWSjJ-Wbg [49.6840829,18.3726169] h142.2, číslo přímo viditelné; bílý dvoupodlažní objekt s plochým pláštěm, široké horní tmavé okno složené z výrazného středového a dvou užších bočních polí, široké spodní dvojdílné okno a dřevěný fasádní pás na odsazené severní části. Právní obrys a nativní střecha samostatně, zadní/boční plochy neutrální, bez detailů vstupu. Nativní WFS a DMP .5m: 236 střešních paprsků bez miss, P90 0.038/max 6.785m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 146 trojúhelníků, šest renderů, bez koplanárního překryvu. 5 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-151073368-mikolase-alse-3697-studie-v1.glb.gz",
+      "compressedSHA256": "4bde3e73e29f185288de3ea92cc91aec6a1a490d77aa4ccfc615f4af490fa0f9",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1391023872",
+        "iou": 0.87059
+      },
+      "addressAliases": [
+        "3697"
+      ]
+    }
+  ]
+}

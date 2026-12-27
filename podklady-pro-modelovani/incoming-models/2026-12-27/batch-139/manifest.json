@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 139,
+  "models": [
+    {
+      "modelId": "BP-20209941",
+      "file": "modely/BP-20209941-pekarska-panel-3123-studie-v1.glb",
+      "version": 1,
+      "address": "Pekařská 3123/3124, Frýdek-Místek (Frýdek)",
+      "so": "20209941",
+      "am": "20446055",
+      "bu": "BU.2428506",
+      "fingerprintSHA256": "606343a7e52142a2d10f25548de8fc5c3c969d7bfab86cb730e21404445e0cca",
+      "bytes": 2385048,
+      "pivotWGS84": [
+        18.358461976036274,
+        49.67922681196711
+      ],
+      "kotvaBpv": 299.0029296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35842109658945,
+            49.67915936972871
+          ],
+          [
+            18.358499953300246,
+            49.67911245635109
+          ],
+          [
+            18.35847742424165,
+            49.67909650885117
+          ],
+          [
+            18.358515561933064,
+            49.679073883466415
+          ],
+          [
+            18.358537952930067,
+            49.67908982336284
+          ],
+          [
+            18.35861650987873,
+            49.67904307389046
+          ],
+          [
+            18.358638786243567,
+            49.67905882699435
+          ],
+          [
+            18.35866683072792,
+            49.67904214299183
+          ],
+          [
+            18.35878309871018,
+            49.679122891656895
+          ],
+          [
+            18.35867826866629,
+            49.679186603177605
+          ],
+          [
+            18.358684151347536,
+            49.67919053614498
+          ],
+          [
+            18.35864609317562,
+            49.67921361712274
+          ],
+          [
+            18.358640348558495,
+            49.679209691749676
+          ],
+          [
+            18.35842978883552,
+            49.67933760639066
+          ],
+          [
+            18.358435521744056,
+            49.67934162136242
+          ],
+          [
+            18.3583976131103,
+            49.67936462026645
+          ],
+          [
+            18.358391880202156,
+            49.679360605292906
+          ],
+          [
+            18.358285228474518,
+            49.679425479539795
+          ],
+          [
+            18.35816154266899,
+            49.67934296873956
+          ],
+          [
+            18.358189887019293,
+            49.6793261208689
+          ],
+          [
+            18.358167484319395,
+            49.679310270495975
+          ],
+          [
+            18.358246479576852,
+            49.679263364887554
+          ],
+          [
+            18.358224203244152,
+            49.679247611710316
+          ],
+          [
+            18.358262514353893,
+            49.679224725239834
+          ],
+          [
+            18.358284790688412,
+            49.679240478409966
+          ],
+          [
+            18.35836365936557,
+            49.67919347553653
+          ],
+          [
+            18.35838631478891,
+            49.67920952024278
+          ],
+          [
+            18.358443625658737,
+            49.67917531723904
+          ],
+          [
+            18.35842109658945,
+            49.67915936972871
+          ]
+        ]
+      ],
+      "areaM2": 732.8982499998043,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie Pekařská 3123/3124 (dva adresní aliasy jediného SO20209941). Zdroje veřejná panoramata září 2025 BNA6fWXB30BNpkxuaPJsbg h50 a h10, XSNc3ocH0gFOcMdat_09uQ h50. Dva teple zlaté/okrové moduly se šesti prostorovými balkonovými osami, 42 balkonů v sedmi zvýšených řadách nad bílými přízemními okny, světle béžové plochy, hnědý hladký sokl, generické prosklené/otevřené/opaque pole, světlé tenké horní přístřeškové pásy. Prostorová hloubka 0.92m je aproximace uvnitř právního půdorysu, nikoli zaměření. Dvě nízké právní přístřeškové špičky u veřejné fasády a dvě neutrální nízké zadní projekce dle nízkých nativních DMP návratů, výška 3m je předběžná. Zadní a oba dosud nedoložené styčné štíty neutrální. Nativní DMP .5m dvě zvýšené střešní hmoty; žádný interiér, osobní obsah, funkční přístupové ani bezpečnostní detaily. 376 Blender kontrol otvorů/balkonů; 2936 nativních střešních paprsků bez miss, P90 .338/max26.763m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 .278/max3.403m. Šest samostatných renderů a čtyři s revidovaným 3125; nulový koplanární překryv, přesný půdorys; společná právní hrana 12.291135m, 108 kontrol zdi a 36 střechy, rozdíl střech .465–.543m. Studie bez potvrzení fasád 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209941-pekarska-panel-3123-studie-v1.glb.gz",
+      "compressedSHA256": "18339946b42af066c38206bc32a2fba1ca3898e7b00a0e3379adda684c470f05",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276272",
+        "iou": 0.94788
+      },
+      "addressAliases": [
+        "3123",
+        "3124"
+      ]
+    }
+  ],
+  "adjacentQA": {
+    "sharedLegalEdgeM": 12.291135016784386,
+    "wallChecks": 108,
+    "wallProjectionAreas": {
+      "3123": 313.1793412985211,
+      "3125": 312.2834911137188
+    },
+    "differentWallHeightsAreaM2": 13.28734207486702,
+    "maxWallPlaneDistanceM": 1.1722682570220158e-06,
+    "roofChecks": 36,
+    "minRoofSeamHeightDifferenceM": 0.4653584716144046,
+    "maxRoofSeamHeightDifferenceM": 0.5427826288390953,
+    "roofProjectionOverlapM2": 9.703525759242181e-06,
+    "gamePlanarPivotSeamEstimateMaxM": 0.011286174519335303,
+    "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+  },
+  "neighborModelId": "BP-20209975",
+  "neighborFingerprintSHA256": "b43b1c506f9445770099ac56bdf78a614671c7238430b231afc2e02472aef1c6"
+}

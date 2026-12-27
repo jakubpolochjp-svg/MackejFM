@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 165,
+  "models": [
+    {
+      "modelId": "BP-20198540",
+      "file": "modely/BP-20198540-mikolase-alse-1929-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 1929, Frýdek-Místek (Frýdek)",
+      "so": "20198540",
+      "am": "20434561",
+      "bu": "BU.2435651",
+      "fingerprintSHA256": "545d4395710e5bded7bf66a7030fb146368ff6187ae8a92cdc8747464e17f3c5",
+      "bytes": 1006576,
+      "pivotWGS84": [
+        18.36850592110972,
+        49.684023465419855
+      ],
+      "kotvaBpv": 306.5657043457031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36843623730326,
+            49.68404867702527
+          ],
+          [
+            18.368417134161405,
+            49.684054395055554
+          ],
+          [
+            18.368394829622233,
+            49.68406120047092
+          ],
+          [
+            18.368371290017095,
+            49.68401885212006
+          ],
+          [
+            18.368416224870433,
+            49.684009139143704
+          ],
+          [
+            18.368410847895674,
+            49.683999189020234
+          ],
+          [
+            18.368463589663094,
+            49.68398719791593
+          ],
+          [
+            18.368482931665117,
+            49.68398284647209
+          ],
+          [
+            18.368581104236338,
+            49.68396053792372
+          ],
+          [
+            18.36862709084921,
+            49.68404508427246
+          ],
+          [
+            18.368552854026795,
+            49.68406194026734
+          ],
+          [
+            18.368552062817223,
+            49.68406054333554
+          ],
+          [
+            18.368454819320007,
+            49.684084256376245
+          ],
+          [
+            18.36844859706903,
+            49.68407119195545
+          ],
+          [
+            18.36843623730326,
+            49.68404867702527
+          ]
+        ]
+      ],
+      "areaM2": 146.0276999997288,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 1929, SO20198540. Veřejné panoramatické snímky 09/2025: fyZWNfAdr6y3dCefLDpLkA [49.6842184,18.3683015] h180 a yorFjX8Lp-DFSdWycQfP9g [49.6841884,18.3684407] h180. Bílá omítka s mělkými pravoúhlými poli, tmavě cihlový sokl, dva skutečné křížící se červené sedlové pláště; severní horní štítové a nižší okno, západní viditelná okna a nízká přístavba. Dva běžné komínové prvky doložené veřejnou fotografií, přibližné rozměry. Moderní ortofoto a DMP potvrzují křížové střechy. Viditelné plochy podle veřejné fasády, neznámé neutrální. Nejsou obsaženy vnitřky, přístupy ani soukromé detaily. Nativní WFS a DMP .5m: 586 střešních paprsků bez miss, P90 0.316/max 6.631m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 367 trojúhelníků, šest renderů, bez koplanárního překryvu. 11 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198540-mikolase-alse-1929-studie-v1.glb.gz",
+      "compressedSHA256": "46b4e033823ea3040d2a214c24ecf56bd81f8557c3c01f5140373855f0d5a9d9",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220788",
+        "iou": 0.91521
+      },
+      "addressAliases": [
+        "1929"
+      ]
+    }
+  ]
+}

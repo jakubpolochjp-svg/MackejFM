@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 167,
+  "models": [
+    {
+      "modelId": "BP-20198566",
+      "file": "modely/BP-20198566-mikolase-alse-1931-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 1931, Frýdek-Místek (Frýdek)",
+      "so": "20198566",
+      "am": "20434588",
+      "bu": "BU.690691",
+      "fingerprintSHA256": "5a6fbf409f26ea5af26bb34d49a9182f587273b92dd4a0dfcb7b3c70e75dd9c4",
+      "bytes": 875372,
+      "pivotWGS84": [
+        18.369079946075175,
+        49.684187394527825
+      ],
+      "kotvaBpv": 307.3640441894531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369005810716892,
+            49.684195097330665
+          ],
+          [
+            18.36899222401216,
+            49.684170259302505
+          ],
+          [
+            18.369131891258927,
+            49.68413795789281
+          ],
+          [
+            18.369166762339177,
+            49.68420538111368
+          ],
+          [
+            18.369028512970537,
+            49.68423640697874
+          ],
+          [
+            18.369005810716892,
+            49.684195097330665
+          ]
+        ]
+      ],
+      "areaM2": 83.53974999888223,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 1931. Veřejný Street View 09/2025: _sq-Sg7r2o4ib29g_b25Lw [49.6840391,18.369109] h5, ZJOzLy5wJ4UxuS8SK2hDCQ [49.6840975,18.3688446] h50. Olivově žlutozelená omítka, tmavě vínovohnědá tašková střecha s doloženým nižším západním pláštěm, dvě přibližná střešní okenní pole, tři uliční okenní skupiny a malé západní okno; stromem kryté detaily ponechány neutrální. Vedlejší samostatná garáž nepatří do této studie. Bez dvora, přístupu či soukromých detailů. Nativní WFS a DMP .5m: 334 střešních paprsků bez miss, P90 0.301/max 3.609m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 178 trojúhelníků, šest renderů, bez koplanárního překryvu. 5 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198566-mikolase-alse-1931-studie-v1.glb.gz",
+      "compressedSHA256": "6e8d33f61ddf673e884153ec741f90eac1d97597ee77cdb7065f87b26dab5328",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220629",
+        "iou": 0.90223
+      },
+      "addressAliases": [
+        "1931"
+      ]
+    }
+  ]
+}

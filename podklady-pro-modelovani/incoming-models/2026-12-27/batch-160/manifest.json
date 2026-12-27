@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 160,
+  "models": [
+    {
+      "modelId": "BP-20191227",
+      "file": "modely/BP-20191227-lysohorskeho-house-622-studie-v1.glb",
+      "version": 1,
+      "address": "Ó. Lysohorského 622, Frýdek-Místek (Frýdek)",
+      "so": "20191227",
+      "am": "20427221",
+      "bu": "BU.2034778",
+      "fingerprintSHA256": "96c979477f3a5b9e60bfce6bf67ee1a70775d498036bd38be73696fab8b02d1f",
+      "bytes": 766428,
+      "pivotWGS84": [
+        18.36240266114426,
+        49.68178486227127
+      ],
+      "kotvaBpv": 300.73779296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36235092751038,
+            49.68173537164085
+          ],
+          [
+            18.36241603176544,
+            49.68174265087801
+          ],
+          [
+            18.36241586330285,
+            49.68174607043813
+          ],
+          [
+            18.36247530193446,
+            49.6817498799956
+          ],
+          [
+            18.362474709890225,
+            49.68175228371162
+          ],
+          [
+            18.362461626455826,
+            49.68181093710745
+          ],
+          [
+            18.362456665458076,
+            49.68183295168048
+          ],
+          [
+            18.362433471730153,
+            49.68183059361629
+          ],
+          [
+            18.362330802477544,
+            49.68182025634617
+          ],
+          [
+            18.362349263657375,
+            49.68173852851315
+          ],
+          [
+            18.36235092751038,
+            49.68173537164085
+          ]
+        ]
+      ],
+      "areaM2": 86.08959999939185,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Ó. Lysohorského 622, samostatný SO20191227. Dva doložené veřejné pohledy 09/2025: xZ1Gzah3L_NqTvgpaGdaUA [49.681591,18.3622581] h0 a m8xepyzVTA6IUFyvJvIlsg [49.681603,18.3623987] h330. Jižní průčelí částečně zakryté listím, ale světlá krémově béžová omítka, hnědý sokl, dva tmavě hnědé okenní pásy s členěním a nízká světlá trojdílná okenní plocha na levém soklu a červená krytina (trojúhelník vedlejšího štítu a hlavní střecha). ČÚZK půdorys a ortofoto ukazují hlavní E-W sedlovou střechu s jižním křížovým štítem, nativní DMP .5m robustně fituje složený tvar. Zadní a ostatní nedoložené stěny neutrální, bez vnitřku či domýšlených otvorů. Šířka a poloha okna přibližná dle veřejného pohledu. Samostatná garáž nebo jiné objekty se nepřipojují. Nativní WFS a DMP .5m: složená sedlová střecha, 349 střešních paprsků bez miss, P90 0.427/max6.132m (vysoké odchylky jsou smíšené okrajové/terénní vzorky; vnitřní vzorky střechy P90 .348m). 173 trojúhelníků, šest renderů, bez koplanárního překryvu. Osm reimportovaných okenních paprsků. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191227-lysohorskeho-house-622-studie-v1.glb.gz",
+      "compressedSHA256": "e72edd25dfed706d81047b8d6eee59cf5a2ab90f8861cc39f3a5b4fca2d8d59c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730606",
+        "iou": 0.89914
+      },
+      "addressAliases": [
+        "622"
+      ]
+    }
+  ]
+}
