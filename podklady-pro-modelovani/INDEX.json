@@ -1,0 +1,50 @@
+[
+  {
+    "address": "Novodvorská 3421, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-27615278",
+    "mapId": "BU.29931571",
+    "fallbackIds": [],
+    "sha256": "6303a46e328e09a119f83ee944fffee42abf66d485c256c98a7644494c56197a",
+    "gzipSHA256": "7aee231050855dc8360b777f419b10acb5f746d2ceee74ef1a261fbc7223bd7c",
+    "path": "incoming-models/2026-12-27/batch-147/BP-27615278-novodvorska-low-exterior-3421-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-27/batch-147/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": null
+  },
+  {
+    "address": "Novodvorská 3422, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-27615286",
+    "mapId": "OB.91708441",
+    "fallbackIds": [],
+    "sha256": "6eb291611dea65af1e2e6cb25eb54bd9c395ea3ae4c8a493ebf9486f2b1676e5",
+    "gzipSHA256": "46d6b0993ba5cf35bcbf6117599ed73374ae9ba7cea8d5f0bf21f68f5753a3eb",
+    "path": "incoming-models/2026-12-27/batch-158/BP-27615286-novodvorska-low-exterior-3422-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-27/batch-158/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": null
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3725, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-78335744",
+    "mapId": "OB.305347073",
+    "fallbackIds": [],
+    "sha256": "74ea1048ac1793b3797b85aac86dc04148b02545f4a9cde6770c0e9ea782f587",
+    "gzipSHA256": "baa90caac27287a0aa608120cd2d0cb06951ad74e51dd7064d269a5c7e44c150",
+    "path": "incoming-models/2026-12-27/batch-187/BP-78335744-ttc-park-3725-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-27/batch-187/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": null
+  },
+  {
+    "address": "Dobrovského 3680, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-51914255",
+    "mapId": "OB.200034929",
+    "fallbackIds": [],
+    "sha256": "235b2c0f1709f81e07069418ee624aec1f16dc16666a9a75baf0fc2855e31b00",
+    "gzipSHA256": "bbef1cb2b57abdb234c5dd5b2775998fdf94c3e25bdb260c0fb0c571c72d29d6",
+    "path": "incoming-models/2026-12-27/batch-188/BP-51914255-parada-shopping-3680-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-27/batch-188/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_ACTUAL_WEBGL_Q1_Q2_LEGACY_SHOPS_PARADA"
+  }
+]

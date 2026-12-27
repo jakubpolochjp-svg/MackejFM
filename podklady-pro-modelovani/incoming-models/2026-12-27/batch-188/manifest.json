@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panoramas 07/2023 + current official retail websites",
+  "batch": 188,
+  "models": [
+    {
+      "modelId": "BP-51914255",
+      "file": "modely/BP-51914255-parada-shopping-3680-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 3680, Frýdek-Místek (Frýdek)",
+      "so": "51914255",
+      "am": "41544641",
+      "bu": "BU.841561",
+      "fingerprintSHA256": "235b2c0f1709f81e07069418ee624aec1f16dc16666a9a75baf0fc2855e31b00",
+      "bytes": 1926044,
+      "pivotWGS84": [
+        18.37030364465724,
+        49.680353862039674
+      ],
+      "kotvaBpv": 305.745849609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369753787427385,
+            49.680847266955084
+          ],
+          [
+            18.369697469029557,
+            49.680785433143534
+          ],
+          [
+            18.3695542112351,
+            49.68084000513525
+          ],
+          [
+            18.36953828615515,
+            49.68082243764686
+          ],
+          [
+            18.36932398210186,
+            49.68058590036876
+          ],
+          [
+            18.36933372714358,
+            49.680512265332766
+          ],
+          [
+            18.369606652651374,
+            49.680408150192285
+          ],
+          [
+            18.369607616960785,
+            49.68040928593357
+          ],
+          [
+            18.36961141711253,
+            49.6804078704859
+          ],
+          [
+            18.369740745831336,
+            49.68055068175447
+          ],
+          [
+            18.370269608510732,
+            49.68034900531926
+          ],
+          [
+            18.370651975989684,
+            49.68020325605502
+          ],
+          [
+            18.370478439541202,
+            49.68001236104591
+          ],
+          [
+            18.370288026795258,
+            49.67980267304245
+          ],
+          [
+            18.37029197663335,
+            49.67980117556527
+          ],
+          [
+            18.370290885938353,
+            49.67979994265719
+          ],
+          [
+            18.37048583390086,
+            49.67972538009922
+          ],
+          [
+            18.370590489031883,
+            49.67971939732658
+          ],
+          [
+            18.370673014056692,
+            49.67971463542547
+          ],
+          [
+            18.37081524986662,
+            49.67987150851578
+          ],
+          [
+            18.37087651664224,
+            49.679939117638554
+          ],
+          [
+            18.370828543011434,
+            49.67995723644305
+          ],
+          [
+            18.37111719817231,
+            49.68027518174421
+          ],
+          [
+            18.371021491485852,
+            49.68031170345925
+          ],
+          [
+            18.371056223720018,
+            49.68035033481367
+          ],
+          [
+            18.370479055343292,
+            49.68057056623554
+          ],
+          [
+            18.369753787427385,
+            49.680847266955084
+          ]
+        ]
+      ],
+      "areaM2": 5492.121800005421,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Paráda Shopping, Dobrovského 3680, Frýdek-Místek. Veřejný Street View 07/2023 G3C--UM-T3ry4VNAi3bjng [49.6802456,18.3702839] h280–180: oranžová fasáda s vodorovnými žlutými dekory, charakteristická členitá bílá plachtová stříška, hluboké prosklené obchodní plochy. Novější blízký snímek nebyl dostupný. Provozovny aktuálně potvrzuje veřejný vlastník https://www.zdrinvestments.cz/portfolio/retail-park-frydek-mistek a jejich vlastní weby https://cz.hecht.cz/prodejny/frydek-mistek, https://www.superzoo.cz/frydek-mistek/, https://www.dm.cz/store/p0fk, https://www.action.com/cs-cz/prodejny/frydek-mistek/ a https://pepco.cz/shop/pepco-frydek-mistek-dobrovskeho-3680?id=7c1cccef-d257-4787-9fd2-8e6c6ca98b52. Šest vlastních jednoduchých textových tabulí HECHT, ACTION, super zoo, dm, PEPCO, DATART. Rozmístění přibližné dle snímku, dm lehce posunutý kvůli právnímu zlomu. Neověřená či přestěhovaná USNU a starší MARTES/ORION/NKD nápisy nejsou modelovány. 86 neprůhledných výkladních polí, dvě zapuštěné úrovně v obrysu a 33 prostorových plachtových modulů. Nativní střecha a devět obecných zvýšených hmot odvozených z DMP, ne přesné technické vybavení. Neověřené ostatní fasády neutrální, bez detailů interiérů či provozu. CITY732 má SHOPS PARÁDA; povinná přímá vizuální Q1/Q2 kontrola proti stávajícímu modelu a zachování staršího vzhledu či vyřazení při zhoršení před skutečnou publikací. Nativní WFS a DMP .5m: 21965 střešních paprsků bez miss, P90 0.323/max 6.821m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 2373 trojúhelníků, osm renderů, bez koplanárního překryvu. 92 kontrol doložených vizuálních povrchů po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-51914255-parada-shopping-3680-studie-v1.glb.gz",
+      "compressedSHA256": "bbef1cb2b57abdb234c5dd5b2775998fdf94c3e25bdb260c0fb0c571c72d29d6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.200034929",
+        "iou": 0.98144
+      },
+      "addressAliases": [
+        "3680"
+      ],
+      "releaseGate": "BLOCKED_ACTUAL_WEBGL_Q1_Q2_LEGACY_SHOPS_PARADA"
+    }
+  ]
+}

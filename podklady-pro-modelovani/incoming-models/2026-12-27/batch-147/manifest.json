@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 147,
+  "models": [
+    {
+      "modelId": "BP-27615278",
+      "file": "modely/BP-27615278-novodvorska-low-exterior-3421-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3421, Frýdek-Místek (Frýdek)",
+      "so": "27615278",
+      "am": "28154029",
+      "bu": "BU.2453023",
+      "fingerprintSHA256": "6303a46e328e09a119f83ee944fffee42abf66d485c256c98a7644494c56197a",
+      "bytes": 585832,
+      "pivotWGS84": [
+        18.35961188570097,
+        49.67965366511971
+      ],
+      "kotvaBpv": 299.4887390136719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359459784196115,
+            49.67971117020272
+          ],
+          [
+            18.359450439901835,
+            49.67971670173663
+          ],
+          [
+            18.359423211520838,
+            49.67969733779663
+          ],
+          [
+            18.359432417749183,
+            49.67969179866961
+          ],
+          [
+            18.359423893089307,
+            49.67968573528966
+          ],
+          [
+            18.35968085687724,
+            49.67953258002466
+          ],
+          [
+            18.359803064242755,
+            49.679618977945296
+          ],
+          [
+            18.359738052244204,
+            49.679659976550546
+          ],
+          [
+            18.359703502218416,
+            49.679678558749295
+          ],
+          [
+            18.359677114510013,
+            49.67969533413556
+          ],
+          [
+            18.359656340897484,
+            49.679707455559765
+          ],
+          [
+            18.359625736182103,
+            49.679726705934016
+          ],
+          [
+            18.359592863870553,
+            49.67974628272201
+          ],
+          [
+            18.359546570715064,
+            49.67977279097438
+          ],
+          [
+            18.3595069916536,
+            49.679744716934835
+          ],
+          [
+            18.35949778542381,
+            49.67975025606761
+          ],
+          [
+            18.35948111515119,
+            49.6797384208686
+          ],
+          [
+            18.35949032138065,
+            49.67973288173711
+          ],
+          [
+            18.359459784196115,
+            49.67971117020272
+          ]
+        ]
+      ],
+      "areaM2": 335.6256999992796,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie pouze veřejného vnějšího objemu. Novodvorská 3421 samostatný SO27615278, veřejný nízký vnější objem. Září 2025 veřejné panoramatické pohledy QSeY8wED47y-Jsg8I_tLdQ h300 a pSpZjDtDOxkNB-WW5a2t3A h350, zobrazující jednoduchou šedomodrou vnější plochu, široký oranžový horní pás a tmavou valbovou střechu. Přesná právní stopa a nativní čtyřrovinná střecha. Neověřený sever a západ neutrální. Účel, provoz a vnitřní vybavení nejisté, žádná technická zařízení, provozní informace, otvory, vstupy ani bezpečnostní detaily se nemodelují. Nativní WFS a DMP .5m: čtyřrovinná valbová střecha, 1345 střešních paprsků bez miss, P90 0.095/max0.241m. 150 trojúhelníků, šest renderů, bez koplanárního překryvu. Žádné aperture kontroly, neboť otvor nebyl doložen a nevytvářel se. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27615278-novodvorska-low-exterior-3421-studie-v1.glb.gz",
+      "compressedSHA256": "7aee231050855dc8360b777f419b10acb5f746d2ceee74ef1a261fbc7223bd7c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29931571",
+        "iou": 0.93763
+      },
+      "addressAliases": [
+        "3421"
+      ]
+    }
+  ]
+}
