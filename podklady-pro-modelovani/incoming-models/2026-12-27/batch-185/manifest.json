@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panoramas 09/2025",
+  "batch": 185,
+  "models": [
+    {
+      "modelId": "BP-83501606",
+      "file": "modely/BP-83501606-spojovaci-3762-studie-v1.glb",
+      "version": 1,
+      "address": "Spojovací 3762, Frýdek-Místek (Frýdek)",
+      "so": "83501606",
+      "am": "75224445",
+      "bu": "BU.555354",
+      "fingerprintSHA256": "5d51876ecd947f93069fe2de8ac3cb32a32eb135dfde62a5bbb107d3b545fb3f",
+      "bytes": 982796,
+      "pivotWGS84": [
+        18.37326707744883,
+        49.684864377109115
+      ],
+      "kotvaBpv": 311.95159912109375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.373167889894383,
+            49.68484436946288
+          ],
+          [
+            18.373324618784203,
+            49.68480812712049
+          ],
+          [
+            18.373366257046612,
+            49.68488449208189
+          ],
+          [
+            18.37320941322581,
+            49.68492054772087
+          ],
+          [
+            18.373167889894383,
+            49.68484436946288
+          ]
+        ]
+      ],
+      "areaM2": 108.04379999941453,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Spojovací 3762. Přiřazení WFS a ortofotem, Street View září 2025 UgApPeGZh8sSXKlTntKz0Q [49.6850964,18.3732016] h190, MCdHVEwLhTXU7aFtVZ9cqw [49.6852759,18.3733352] h190. Světlá krémová omítka, tmavá sedlová skládaná střecha, tři hnědá malá severní okna a matné hnědé pole, dvě malá západní štítová okna. Osm přibližných fotovoltaických polí odvozeno z ortofota, nikoli přesný počet. Samostatný přístřešek mimo právní obrys nepřidán. Zakryté fasády neutrální. Nativní WFS a DMP .5m: 432 střešních paprsků bez miss, P90 0.488/max 0.930m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 264 trojúhelníků, šest renderů, bez koplanárního překryvu. 5 kontrol doložených vizuálních povrchů po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-83501606-spojovaci-3762-studie-v1.glb.gz",
+      "compressedSHA256": "755bdf2c00cb39015483be29747f47643f1ef8ae0ef04a318edf17b8bc5a6c5c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.457338124",
+        "iou": 0.92025
+      },
+      "addressAliases": [
+        "3762"
+      ]
+    },
+    {
+      "modelId": "BP-20192819",
+      "file": "modely/BP-20192819-nove-dvory-hliny-1078-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Hlíny 1078, Frýdek-Místek (Frýdek)",
+      "so": "20192819",
+      "am": "20428812",
+      "bu": "BU.2444239",
+      "fingerprintSHA256": "68ed630273edc403523ee15c72a10191dbdc28772561ae6e1e6804f53544f32b",
+      "bytes": 790096,
+      "pivotWGS84": [
+        18.374543015208683,
+        49.684924695765154
+      ],
+      "kotvaBpv": 313.2943115234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374595760982142,
+            49.68483232234443
+          ],
+          [
+            18.374648805039318,
+            49.68489695101808
+          ],
+          [
+            18.374602236294542,
+            49.684912802620396
+          ],
+          [
+            18.37463384541061,
+            49.68495090018916
+          ],
+          [
+            18.374484418174365,
+            49.68500261348356
+          ],
+          [
+            18.3744222113801,
+            49.68492719559692
+          ],
+          [
+            18.37456798786277,
+            49.684876815974704
+          ],
+          [
+            18.37454565641575,
+            49.68484969427651
+          ],
+          [
+            18.374595760982142,
+            49.68483232234443
+          ]
+        ]
+      ],
+      "areaM2": 148.05030000053287,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Nové Dvory-Hlíny 1078. WFS a ortofoto korespondují s nízkou krémovou stavbou viditelnou z veřejné ulice v září 2025: 5USiNFB4_4ZJBhIcfntP_A [49.6850847,18.3745066] h120, u5fyJeOczeiQi-MA8_IkAQ [49.6850315,18.3747736] h262. Asymetrická sedlová hnědá střecha s nižším posunutým právním křídlem, čtyři nativní střešní roviny, viditelná hnědě rámovaná uliční okna a matný hnědý obdélník. Částečně zakrytá, neznámé části neutrální. Bez zahrady a provozních detailů. Nativní WFS a DMP .5m: 593 střešních paprsků bez miss, P90 0.184/max 2.390m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 223 trojúhelníků, šest renderů, bez koplanárního překryvu. 3 kontrol doložených vizuálních povrchů po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192819-nove-dvory-hliny-1078-studie-v1.glb.gz",
+      "compressedSHA256": "0b5badba0cdf8ffa8573399b4be1eee462b08fc6c6edf0c54ff4e7542d8337d9",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220223",
+        "iou": 0.92151
+      },
+      "addressAliases": [
+        "1078"
+      ]
+    }
+  ]
+}

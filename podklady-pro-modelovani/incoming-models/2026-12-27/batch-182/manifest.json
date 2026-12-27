@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panoramas 09/2025",
+  "batch": 182,
+  "models": [
+    {
+      "modelId": "BP-26489520",
+      "file": "modely/BP-26489520-jiriho-mahena-3266-studie-v1.glb",
+      "version": 1,
+      "address": "Jiřího Mahena 3266, Frýdek-Místek (Frýdek)",
+      "so": "26489520",
+      "am": "27003973",
+      "bu": "BU.2415895",
+      "fingerprintSHA256": "b4e17c5786b1696ccfe0775a8b84887ad5d40b6ff8a74d2b73caa41d5c42712b",
+      "bytes": 1015700,
+      "pivotWGS84": [
+        18.372070216046385,
+        49.684920804366605
+      ],
+      "kotvaBpv": 310.8437805175781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372028899276454,
+            49.68500011587213
+          ],
+          [
+            18.37194758977033,
+            49.684867524038346
+          ],
+          [
+            18.372069625085828,
+            49.68483605578765
+          ],
+          [
+            18.372102869103372,
+            49.68489039526469
+          ],
+          [
+            18.372116702921343,
+            49.684913351537446
+          ],
+          [
+            18.37218056986003,
+            49.684897097021526
+          ],
+          [
+            18.37221506634689,
+            49.684952497753365
+          ],
+          [
+            18.372028899276454,
+            49.68500011587213
+          ]
+        ]
+      ],
+      "areaM2": 183.3701000004516,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Jiřího Mahena 3266. Veřejný Street View 09/2025 0-7crIbBR-ygLAhi-c6sPg [49.6849297,18.3718261] h95.13 a oblique h52.11/136.67. Lososová omítka, tmavá skládaná valbová L-střecha (dva nativně fitované průsečíkové objemy), dvě prostorové malé sedlové vikýře s hnědým obkladem a dvojdílným zasklením; níže viditelné okno s mřížkou 3×3 a tmavohnědé neprůhledné pole. Vegetací zakryté detaily a soukromé doplňky vynechány, zadní a boční plochy ponechány neutrální. Ortofotografie a nativní DMP jsou podkladem pro střešní geometrii, nikoliv certifikací fasády. Nativní WFS a DMP .5m: 728 střešních paprsků bez miss, P90 0.239/max 0.866m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 772 trojúhelníků, šest renderů, bez koplanárního překryvu. 13 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26489520-jiriho-mahena-3266-studie-v1.glb.gz",
+      "compressedSHA256": "70a0e72bc574d8b7ed9d20a29d5a2a3aeead81d656098fca00392b64b737673c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220129",
+        "iou": 0.94076
+      },
+      "addressAliases": [
+        "3266"
+      ]
+    }
+  ]
+}
