@@ -2118,5 +2118,29 @@
     "manifest": "incoming-models/2026-12-28/batch-193/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_UNDATED_FACADE_SOURCE_AND_ORIENTATION_REVIEW"
+  },
+  {
+    "address": "Slezská 761, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192568",
+    "mapId": "BU.29274764",
+    "fallbackIds": [],
+    "sha256": "3d6b2c2369a77832a6156899bbe83603f6f310298d3a7c0454ba46099529cd57",
+    "gzipSHA256": "11a02bb297512769eb425d662429b472e28c62c2374248b4b71d969d83584c12",
+    "path": "incoming-models/2026-12-28/batch-194/BP-20192568-slezska-simon-fm-761-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-194/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_SIMON761_NATIVE_ROOF_FRONTAGE_AND_REAR_REVIEW"
+  },
+  {
+    "address": "Slezská 1079, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192827",
+    "mapId": "BU.29274787",
+    "fallbackIds": [],
+    "sha256": "4987f042aec90e2baecde1e62a950cead1e6753f89200a39bc8a4fd58e1288ca",
+    "gzipSHA256": "ad51698eeec2760c9d0c2ce17d77b1f4a1b25bbda658e74166cb8349c6937108",
+    "path": "incoming-models/2026-12-28/batch-195/BP-20192827-slezska-krivy-pes-1079-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-195/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_KRIVY_PES_REAR_2019_AND_DMP_OUTLIER_REVIEW"
   }
 ]
