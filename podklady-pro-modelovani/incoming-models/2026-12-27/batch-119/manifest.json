@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 119,
+  "models": [
+    {
+      "modelId": "BP-20191481",
+      "file": "modely/BP-20191481-tgm-historic-650-studie-v1.glb",
+      "version": 1,
+      "address": "T. G. Masaryka 650, Frýdek-Místek (Frýdek)",
+      "so": "20191481",
+      "am": "20427484",
+      "bu": "BU.2436519",
+      "fingerprintSHA256": "6dd6de3cf8c73fb13250494949416f0eae8a8fc790a8c28cfc47511b4c2ed957",
+      "bytes": 1656688,
+      "pivotWGS84": [
+        18.357224841480832,
+        49.67942158845136
+      ],
+      "kotvaBpv": 298.16351318359375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357285387186202,
+            49.67933093959881
+          ],
+          [
+            18.357284327066747,
+            49.679331603121724
+          ],
+          [
+            18.357346234791585,
+            49.67937182493763
+          ],
+          [
+            18.35733083935483,
+            49.67939705499754
+          ],
+          [
+            18.35731841156579,
+            49.67941766602928
+          ],
+          [
+            18.357349290624974,
+            49.67942504998756
+          ],
+          [
+            18.357327590045212,
+            49.6794602196118
+          ],
+          [
+            18.3572975066693,
+            49.679452067340826
+          ],
+          [
+            18.35727836878422,
+            49.67948358820769
+          ],
+          [
+            18.35728684437343,
+            49.67948576905048
+          ],
+          [
+            18.357280679738963,
+            49.6794946335509
+          ],
+          [
+            18.35727303253525,
+            49.67949249829467
+          ],
+          [
+            18.35724557897534,
+            49.67953763785513
+          ],
+          [
+            18.35708909995456,
+            49.679485805001924
+          ],
+          [
+            18.357113571789476,
+            49.67944645674526
+          ],
+          [
+            18.3571689751568,
+            49.67935557335017
+          ],
+          [
+            18.35719544563976,
+            49.67931263552591
+          ],
+          [
+            18.357245002354226,
+            49.67930372268144
+          ],
+          [
+            18.357285387186202,
+            49.67933093959881
+          ]
+        ]
+      ],
+      "areaM2": 282.3476999989,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "T. G. Masaryka 650, Frýdek-Místek, samostatný právní objekt SO20191481. T. G. Masaryka 650, Frýdek-Místek, historický nárožní objekt s veřejnými komerčními plochami. Panoramata 09/2025 lid5dt4QxiNuYZVqzpF7Pw h140, j3sacvmaTqnlDuN0RJzVLw h65/h102, gxJy66Oer37DivAL4EHr7A h330/h50. Světle smetanová a okrová omítka, bílé zdobené nárožní části, 8 uličních os a jedna zkosená nárožní osa, části jižního průčelí, kamenný sokl, profilované meziřímsy, bílé šambrány s jednoduchou stylizovanou ornamentikou a nízká okrasná atika. Veřejná typografická označení Lidové reality a hypoteční centrum podle snímku, pouze neprůhledné vizuální obchodní plochy bez funkčních vstupů a interiéru. Nativní DMP .5 m valbová obálka na přesném právním půdorysu. Zadní právní přístavek má převážně terénní návraty, proto pouze nízká neutrální plocha bez domyšlené budovy. Sousední SO20193041 (1101 COOP) bez plošné právní kolize; neznámé zadní a společná severní stěna neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 49 paprsků otvorů po Blender reimportu, 1128 nativních DMP paprsků bez miss, P90 0.168m/max 9.581m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191481-tgm-historic-650-studie-v1.glb.gz",
+      "compressedSHA256": "8c8d71eeb1a57463791f900346c9444ea9fce2da8b78a18d8d2cf20002f51849",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274727",
+        "iou": 0.93921
+      }
+    }
+  ]
+}

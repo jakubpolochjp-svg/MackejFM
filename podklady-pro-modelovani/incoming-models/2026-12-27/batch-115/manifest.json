@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 115,
+  "models": [
+    {
+      "modelId": "BP-20191260",
+      "file": "modely/BP-20191260-sadova-626-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 626, Frýdek-Místek (Frýdek)",
+      "so": "20191260",
+      "am": "20427263",
+      "bu": "BU.2436008",
+      "fingerprintSHA256": "c1997818671ba028d26c67d57d56a1d8f8bbe1762e8b2e2314eb5f8b1f1d52c2",
+      "bytes": 1167168,
+      "pivotWGS84": [
+        18.361549404786956,
+        49.682135087474514
+      ],
+      "kotvaBpv": 300.88787841796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361634352998223,
+            49.6821132027563
+          ],
+          [
+            18.361641600144942,
+            49.68218867450876
+          ],
+          [
+            18.36148503968258,
+            49.682194863196976
+          ],
+          [
+            18.361473403089153,
+            49.682063566961745
+          ],
+          [
+            18.361538655166914,
+            49.6820611999452
+          ],
+          [
+            18.361541039668985,
+            49.682081272401504
+          ],
+          [
+            18.361586612936076,
+            49.68207944737409
+          ],
+          [
+            18.361589102653614,
+            49.682114684632644
+          ],
+          [
+            18.361634352998223,
+            49.6821132027563
+          ]
+        ]
+      ],
+      "areaM2": 137.51745000011078,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 626, Frýdek-Místek, samostatný právní objekt SO20191260. Sadová 626, veřejné pohledy 09/2025 an_APEH5XcqqGDo3PIYmdw h180, juSduKWgBbHm9H1GlmSmKQ h140, číslo 626 přímo vizuálně potvrzeno. Bílá omítka, tři individuální prostorové tyrkysové štítové vikýře pod tmavým taškovým přesahem, neprůhledné zasklení s křížovou příčkou a trojúhelníkovou horní výplní, tři velké zelené uliční dvojité třířadé okenní skupiny, tři soklové štěrbiny, západní štít s doloženým členěným oknem a nižším oknem, malý architektonický stříškový prvek podle veřejného pohledu a dvě doložené střešní siluety komínů. Křížená nativní DMP .5m střešní obálka na skutečném samostatném právním půdorysu. Neověřený zadní a východní exteriér neutrální, bez osobních předmětů, přístupových, provozních či bezpečnostních detailů. Rozměry doplňků odhadnuty z datovaných fotografií, ne měřicky potvrzeny. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 20 paprsků otvorů po Blender reimportu, 551 nativních DMP paprsků bez miss, P90 0.412m/max 5.038m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191260-sadova-626-studie-v1.glb.gz",
+      "compressedSHA256": "3f3440a6007a02c13b6b8d8f619cac47d5bf123b5c77057d2e4ce92f8fa14602",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730002",
+        "iou": 0.92137
+      }
+    }
+  ]
+}

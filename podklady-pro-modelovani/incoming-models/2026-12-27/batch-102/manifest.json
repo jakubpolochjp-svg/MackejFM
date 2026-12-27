@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 102,
+  "models": [
+    {
+      "modelId": "BP-20192070",
+      "file": "modely/BP-20192070-jiriho-z-podebrad-712-studie-v1.glb",
+      "version": 1,
+      "address": "Jiřího z Poděbrad 712, Frýdek-Místek (Frýdek)",
+      "so": "20192070",
+      "am": "20428073",
+      "bu": "BU.1942904",
+      "fingerprintSHA256": "8d41eb722e8593eac6c90af716a6cd7862dcb43f0bd16d8b8f4e7e67ae747437",
+      "bytes": 933356,
+      "pivotWGS84": [
+        18.365618240445542,
+        49.681289139710735
+      ],
+      "kotvaBpv": 302.6947937011719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365545832207523,
+            49.68131609957695
+          ],
+          [
+            18.365564159234776,
+            49.68123535671459
+          ],
+          [
+            18.3656974094415,
+            49.68124791320146
+          ],
+          [
+            18.365679129404462,
+            49.68132829772701
+          ],
+          [
+            18.365659237769243,
+            49.681326211999504
+          ],
+          [
+            18.365628658471383,
+            49.68132290728441
+          ],
+          [
+            18.365626005748346,
+            49.68133683766878
+          ],
+          [
+            18.365622772832022,
+            49.681353082195734
+          ],
+          [
+            18.365564511438926,
+            49.68134771474539
+          ],
+          [
+            18.365572386314987,
+            49.68131828078139
+          ],
+          [
+            18.365545832207523,
+            49.68131609957695
+          ]
+        ]
+      ],
+      "areaM2": 101.57990000117853,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jiřího z Poděbrad 712, Frýdek-Místek, samostatný právní objekt SO20192070. Jiřího z Poděbrad 712: veřejná panoramata září 2025 ovz-da9Fu2jVqE6eOKlnUQ h354 a yhjZVDeU0yuV7m54-JNwkA h314. Stará světlá omítka, tmavý sokl, dvě spodní dvojitá okna, vyšší pravý štít s tmavými svislými dřevěnými prkny a jedním dvojoknem, dva tmavé vodorovné dřevěné pásy a jedno užší viditelné východní horní okno. Starší hnědá členitá střecha s nižším zadním právním návratem. Vegetací a skladovanými předměty zakryté části nedoplňujeme. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 7 paprsků otvorů po Blender reimportu, 409 nativních DMP paprsků bez miss, P90 0.213m/max 7.636m s nízkými okrajovými návraty. Pět samostatných renderů (u 713 šest), nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192070-jiriho-z-podebrad-712-studie-v1.glb.gz",
+      "compressedSHA256": "676837981c0c9829d51696bb9a436a276c46d80b3c3ad1d7b77ab25b843beddb",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730783",
+        "iou": 0.90282
+      }
+    },
+    {
+      "modelId": "BP-20192088",
+      "file": "modely/BP-20192088-jiriho-z-podebrad-713-studie-v1.glb",
+      "version": 1,
+      "address": "Jiřího z Poděbrad 713, Frýdek-Místek (Frýdek)",
+      "so": "20192088",
+      "am": "20428081",
+      "bu": "BU.2434544",
+      "fingerprintSHA256": "04ae3b8dfa6ea321fd11c33174a05fd8d95786e7338e8da807dadfecd70c3afd",
+      "bytes": 1044668,
+      "pivotWGS84": [
+        18.36534167325353,
+        49.68125985532123
+      ],
+      "kotvaBpv": 302.6682434082031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365279172017086,
+            49.68128475133809
+          ],
+          [
+            18.365245211173217,
+            49.68128071927855
+          ],
+          [
+            18.365255266012454,
+            49.68123245643702
+          ],
+          [
+            18.365261582171225,
+            49.681233074270494
+          ],
+          [
+            18.365286144760404,
+            49.68123559724836
+          ],
+          [
+            18.365290023620535,
+            49.68121866636987
+          ],
+          [
+            18.365291963049597,
+            49.68121020093054
+          ],
+          [
+            18.365429240554477,
+            49.68122279860678
+          ],
+          [
+            18.365410646971252,
+            49.681309843043024
+          ],
+          [
+            18.3653131781016,
+            49.68130015509238
+          ],
+          [
+            18.365311238672728,
+            49.68130862053176
+          ],
+          [
+            18.365299584524656,
+            49.68130734839914
+          ],
+          [
+            18.3653015005659,
+            49.681299062138265
+          ],
+          [
+            18.36527555723741,
+            49.68129646328008
+          ],
+          [
+            18.365279172017086,
+            49.68128475133809
+          ]
+        ]
+      ],
+      "areaM2": 110.21820000026992,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jiřího z Poděbrad 713, Frýdek-Místek, samostatný právní objekt SO20192088. Jiřího z Poděbrad 713: veřejná panoramata září 2025 MeVQAVHD_fJ2uHHC1Cs6bA h312 a yYAPo_r2N-dzWjk_LjLupw h45. Okrová uliční a východní omítka, bílé rámy dvou spodních oken, bílá vyšší hmota gabled vikýře s jedním neprůhledným oknem, užší horní okno východního štítu a bílé západní horní dvojokno nad nižším právním návratem. Tmavá střecha a veřejně viditelné obecné tmavě modré fotovoltaické plochy bez technických detailů. Složitý tvar střechy pravděpodobný a přibližný, po zpracování obdélníkového vikýře P90 0.721 m všech vzorků. Ostatní plochy neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 8 paprsků otvorů po Blender reimportu, 442 nativních DMP paprsků bez miss, P90 0.721m/max 5.336m s nízkými okrajovými návraty. Pět samostatných renderů (u 713 šest), nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192088-jiriho-z-podebrad-713-studie-v1.glb.gz",
+      "compressedSHA256": "7b3f612565123a527d88301ffe4ac1959c2198d15bf6dba87088dc8c84f717c2",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91729955",
+        "iou": 0.89975
+      }
+    },
+    {
+      "modelId": "BP-20192118",
+      "file": "modely/BP-20192118-jiriho-z-podebrad-716-studie-v1.glb",
+      "version": 1,
+      "address": "Jiřího z Poděbrad 716, Frýdek-Místek (Frýdek)",
+      "so": "20192118",
+      "am": "20428111",
+      "bu": "BU.2429945",
+      "fingerprintSHA256": "4d064abbc3bd97cf7011809b6923a533848e25e07eb5aadfa97bae06346e4a39",
+      "bytes": 846156,
+      "pivotWGS84": [
+        18.364584446208042,
+        49.68118842737381
+      ],
+      "kotvaBpv": 302.3031921386719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36451235591877,
+            49.68123493483918
+          ],
+          [
+            18.364534320387424,
+            49.68113805998984
+          ],
+          [
+            18.364661092472442,
+            49.68115017137353
+          ],
+          [
+            18.364643250665218,
+            49.681229316675406
+          ],
+          [
+            18.364599589895032,
+            49.68122502195703
+          ],
+          [
+            18.36458228659509,
+            49.681223349007794
+          ],
+          [
+            18.364580454873504,
+            49.68123524917755
+          ],
+          [
+            18.364579556556542,
+            49.681241064878776
+          ],
+          [
+            18.36451235591877,
+            49.68123493483918
+          ]
+        ]
+      ],
+      "areaM2": 91.86160000021077,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jiřího z Poděbrad 716, Frýdek-Místek, samostatný právní objekt SO20192118. Jiřího z Poděbrad 716: veřejná panoramata září 2025 JHhGiQtQvKACz5lPatjWwg h354 a eRqNAvhV0qAkQKTMAQQMtw h301. Nízká šedobéžová omítka, dvě bílá dělená okna s vodorovnou příčkou, teplá hnědá horní páska, obyčejná hnědá střecha s polovalbovým štítem, nižší zadní právní hmota podle WFS/DMP. Boční a zadní plochy bez vymyšlených otvorů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 4 paprsků otvorů po Blender reimportu, 372 nativních DMP paprsků bez miss, P90 0.293m/max 1.339m s nízkými okrajovými návraty. Pět samostatných renderů (u 713 šest), nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192118-jiriho-z-podebrad-716-studie-v1.glb.gz",
+      "compressedSHA256": "ac8d2a3a1d27e7fa07df4f8f0cd82525074cfb1a940a56adc45be8ddad04cb18",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730111",
+        "iou": 0.89612
+      }
+    }
+  ]
+}

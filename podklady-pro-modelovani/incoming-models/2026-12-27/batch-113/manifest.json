@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 113,
+  "models": [
+    {
+      "modelId": "BP-20194609",
+      "file": "modely/BP-20194609-lysohorskeho-1274-studie-v1.glb",
+      "version": 1,
+      "address": "Ó. Lysohorského 1274, Frýdek-Místek (Frýdek)",
+      "so": "20194609",
+      "am": "20430621",
+      "bu": "BU.2451639",
+      "fingerprintSHA256": "fbee08eee941f98941d30c565f0b9cd57417bfe6fdb72c791e0573424112db96",
+      "bytes": 1078956,
+      "pivotWGS84": [
+        18.3632182209396,
+        49.68189642727893
+      ],
+      "kotvaBpv": 301.18829345703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36325079789952,
+            49.68193030133863
+          ],
+          [
+            18.36311072242739,
+            49.68191781806459
+          ],
+          [
+            18.363116195578502,
+            49.68189294421069
+          ],
+          [
+            18.36312838914073,
+            49.68184109950363
+          ],
+          [
+            18.363252906751455,
+            49.68185344930588
+          ],
+          [
+            18.363246032006643,
+            49.681882667479535
+          ],
+          [
+            18.36333548175309,
+            49.681892006477646
+          ],
+          [
+            18.363319885988826,
+            49.68195286782567
+          ],
+          [
+            18.363247889413735,
+            49.68194511996596
+          ],
+          [
+            18.36325079789952,
+            49.68193030133863
+          ]
+        ]
+      ],
+      "areaM2": 120.30999999939608,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Ó. Lysohorského 1274, Frýdek-Místek, samostatný právní objekt SO20194609. Ó. Lysohorského 1274, Frýdek-Místek. Září 2025 BhX7L7-Kioc1nmyxIX8PSw h0 a e7mMx27_kuUHO3GxtJIjeg h32. Béžový dvoupodlažní dům s dvěma bílými dvojitými okny nahoře, dvěma úzkými oddělenými zaskleními dole vlevo a dvojitým vpravo, hladký šedý sokl, červená tašková střecha a komín. Nižší právní východní část s plochou tmavou střechou a neprůhlednou architektonickou výplní podle veřejného uličního snímku. Zadní a zakryté boční části neutrální, neobsahuje interiér, provozní údaje nebo soukromé předměty. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 9 paprsků otvorů po Blender reimportu, 482 nativních DMP paprsků bez miss, P90 0.530m/max 7.295m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20194609-lysohorskeho-1274-studie-v1.glb.gz",
+      "compressedSHA256": "9717e9712356218c82a3a9b7cae8fabe341c853c6c2b0437fbd7961a725f6ca6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730105",
+        "iou": 0.89693
+      }
+    },
+    {
+      "modelId": "BP-20191286",
+      "file": "modely/BP-20191286-lysohorskeho-628-studie-v1.glb",
+      "version": 1,
+      "address": "Ó. Lysohorského 628, Frýdek-Místek (Frýdek)",
+      "so": "20191286",
+      "am": "20427280",
+      "bu": "BU.2429947",
+      "fingerprintSHA256": "9da68274da3125c5d88899a3fef07f19d95063e158694bc0f5fa8e64c34b1ffd",
+      "bytes": 1151956,
+      "pivotWGS84": [
+        18.361766523027338,
+        49.68172556668049
+      ],
+      "kotvaBpv": 300.6334533691406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361851666006462,
+            49.681689782150215
+          ],
+          [
+            18.361839639640312,
+            49.68173820717124
+          ],
+          [
+            18.361831643199245,
+            49.68173767722187
+          ],
+          [
+            18.361824119388555,
+            49.68176866431415
+          ],
+          [
+            18.361822726957133,
+            49.681774001680004
+          ],
+          [
+            18.361793872354795,
+            49.68177133219883
+          ],
+          [
+            18.36167020479336,
+            49.68175992987996
+          ],
+          [
+            18.361676631106118,
+            49.681736281485314
+          ],
+          [
+            18.361679645273746,
+            49.681736627700275
+          ],
+          [
+            18.361701837318087,
+            49.6817392015323
+          ],
+          [
+            18.36170506451361,
+            49.68172620508725
+          ],
+          [
+            18.361701245321147,
+            49.68172563413987
+          ],
+          [
+            18.361708504761538,
+            49.68169454228084
+          ],
+          [
+            18.361705303429204,
+            49.68168498208405
+          ],
+          [
+            18.36171000491643,
+            49.68167666855563
+          ],
+          [
+            18.361710788883887,
+            49.68167598980811
+          ],
+          [
+            18.361725026612685,
+            49.68167451693709
+          ],
+          [
+            18.36173821590819,
+            49.681678941739804
+          ],
+          [
+            18.361851666006462,
+            49.681689782150215
+          ]
+        ]
+      ],
+      "areaM2": 99.15654999941529,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Ó. Lysohorského 628, Frýdek-Místek, samostatný právní objekt SO20191286. Ó. Lysohorského 628, Frýdek-Místek, nároží S. Tůmy. Září 2025 _cR4G5Yb-RH-XPxluWDp4w h0, chK_3RE9rd3cWHDCV3NuvA h92, Bl7KnimBO16T7-aRXK582g h321: bílá omítka, antracitový sokl a tmavé rámy, skutečná asymetrie oken S/W, na západním štítu 3 horní neprůhledné okenní skupiny, úzké dolní skupiny na nároží, nižší zákrytný výstupek s oknem a tmavou krytinou, na jižní šikmině 1 střešní okno a doložený komín. Nativní DMP .5m na malé západní nízké části je přibližně o 2–3 m vyšší než viditelná nízká střecha; zachován doložený veřejný vnější vzhled, nesoulad výslovně neoznačujeme za měřické potvrzení. Sousední garáž není uvnitř tohoto právního půdorysu a nevkládá se. Zadní a zakryté části neutrální; žádné interiérové, provozní nebo bezpečnostní detaily. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 14 paprsků otvorů po Blender reimportu, 401 nativních DMP paprsků bez miss, P90 0.785m/max 4.185m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191286-lysohorskeho-628-studie-v1.glb.gz",
+      "compressedSHA256": "7e21b8b0bd0c1c130eea94c8d0133f3940af6d5e3d22ddae3dea42c36657f4a6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730722",
+        "iou": 0.90228
+      }
+    }
+  ]
+}

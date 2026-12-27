@@ -1,0 +1,26 @@
+{
+  "sharedLegalEdgeM": 10.283661799175684,
+  "mainSharedEdgeM": 10.283661799175684,
+  "wallChecks": 108,
+  "wallProjectionAreas": {
+    "1948": 87.7123499874504,
+    "1949": 87.7123510814738
+  },
+  "differentWallHeightsAreaM2": 1.3605791903740682e-06,
+  "maxWallPlaneDistanceM": 1.1087537638501788e-06,
+  "roofChecks": 36,
+  "minRoofSeamHeightDifferenceM": 7.758504949606504e-10,
+  "maxRoofSeamHeightDifferenceM": 1.4203734366446952e-07,
+  "roofProjectionOverlapM2": 4.71975389816596e-06,
+  "gamePlanarPivotSeamEstimateMaxM": 0.0015854575198347473,
+  "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion.",
+  "modelSHA256": {
+    "BP-20198736": "08e9f0e5e1e18723a24f15b8c52bd9d3d9ff8334a00fb135507ca47766405048",
+    "BP-20198744": "ae28a215e2e6ab4db05a74702f6ea71665e1de19a71adb6881a4dcb616a032db"
+  },
+  "integrationGate": "BLOCKED_DMP1949_GROUND_RETURNS_AND_PAIRED_WEBGL_REVIEW",
+  "pairIds": [
+    "BP-20198736",
+    "BP-20198744"
+  ]
+}

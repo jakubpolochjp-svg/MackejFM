@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 123,
+  "models": [
+    {
+      "modelId": "BP-20191375",
+      "file": "modely/BP-20191375-kostikovo-white-639-studie-v1.glb",
+      "version": 1,
+      "address": "Kostikovo náměstí 639, Frýdek-Místek (Frýdek)",
+      "so": "20191375",
+      "am": "20427379",
+      "bu": "BU.2414731",
+      "fingerprintSHA256": "4a010bea77a0e2deed46796247e40df4b434268bd905ec58fa53356604d01761",
+      "bytes": 1743484,
+      "pivotWGS84": [
+        18.35711677060185,
+        49.68040237145618
+      ],
+      "kotvaBpv": 297.61968994140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35711006308837,
+            49.68028615062005
+          ],
+          [
+            18.357132594698243,
+            49.68030101571629
+          ],
+          [
+            18.357227455051774,
+            49.680363624007185
+          ],
+          [
+            18.357263268134385,
+            49.68034177335627
+          ],
+          [
+            18.35733727917043,
+            49.68039366953055
+          ],
+          [
+            18.357254466576215,
+            49.68044316180556
+          ],
+          [
+            18.357139678677754,
+            49.6805117381755
+          ],
+          [
+            18.35706746935786,
+            49.68046201638267
+          ],
+          [
+            18.357020986814916,
+            49.680489957048195
+          ],
+          [
+            18.356904332047225,
+            49.680412163095774
+          ],
+          [
+            18.35690610594956,
+            49.680411358390984
+          ],
+          [
+            18.356905083382756,
+            49.68041067048632
+          ],
+          [
+            18.356947664914575,
+            49.68038278588156
+          ],
+          [
+            18.356948802128727,
+            49.68038366056081
+          ],
+          [
+            18.357065010688167,
+            49.68031272627219
+          ],
+          [
+            18.357063735406875,
+            49.68031184399599
+          ],
+          [
+            18.357105586408075,
+            49.680286355425686
+          ],
+          [
+            18.357107619832608,
+            49.68028782081992
+          ],
+          [
+            18.35711006308837,
+            49.68028615062005
+          ]
+        ]
+      ],
+      "areaM2": 400.2503500005042,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Kostikovo náměstí 639, Frýdek-Místek, samostatný právní objekt SO20191375. Kostikovo náměstí 639, Frýdek-Místek, veřejný historický nárožní objekt s moderní nástavbou. Panoramata 09/2025 aNL-E5QXYwcDQO37G3W5PA h340/h55, dPY7X-ncoEdqyI-96JAbog h10, 4rj8pE84R7bdYKyBGhrfZw h315/h354. Bílá uliční fasáda se dvěma okenními řadami (6 horních a 5 dolních os), rustikované spodní omítky, šedozelený kamenný sokl, profilované meziřímsy, vyšší krajní dekorativní pole, moderní šedá ustoupená nástavba s vodorovnými tmavými okenními poli; veřejně fotografovaná boční stěna s jedním úzkým oknem a zjednodušenou neprůhlednou architektonickou nástavbou. Zadní právní plocha přibližně 80 m² má převážně terénní návraty v nativním DMP a na ortofotu a fotografii je otevřený prostor; reprezentována pouze nízkou neutrální povrchovou studií 0,12m, nikoli domyšlenou budovou. Stávající mapovou kolizi bez ověření hry neměnit. Společný přesný styk s 638 na 12.072386 m, oba právní objekty mají různé střešní výšky. Zadní a neviditelné stěny neutrální, pouze veřejný exteriér bez funkčních vstupů a interiéru. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 36 paprsků otvorů po Blender reimportu, 1605 nativních DMP paprsků bez miss, P90 0.610m/max 13.570m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191375-kostikovo-white-639-studie-v1.glb.gz",
+      "compressedSHA256": "7b981e83a2ce3c2fb4fae1b5b43379fbb2fea181142cced829f0786fac6b8e2b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274722",
+        "iou": 0.94842
+      }
+    }
+  ]
+}
