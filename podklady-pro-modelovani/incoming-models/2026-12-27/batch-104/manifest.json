@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 104,
+  "models": [
+    {
+      "modelId": "BP-20191961",
+      "file": "modely/BP-20191961-dobrovskeho-701-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 701, Frýdek-Místek (Frýdek)",
+      "so": "20191961",
+      "am": "20427964",
+      "bu": "BU.2452743",
+      "fingerprintSHA256": "1e61aca57ce7477d0a88b8989e150fc3e4e7afbd50018ba674475d3c9d8e793d",
+      "bytes": 922296,
+      "pivotWGS84": [
+        18.363960345436155,
+        49.68135872283084
+      ],
+      "kotvaBpv": 301.87542724609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363916073113796,
+            49.68139886345929
+          ],
+          [
+            18.36386317239254,
+            49.681372675542356
+          ],
+          [
+            18.363906817559403,
+            49.681335553167635
+          ],
+          [
+            18.363903541254775,
+            49.681334019582735
+          ],
+          [
+            18.363951138804957,
+            49.68129431727121
+          ],
+          [
+            18.36405891771115,
+            49.681347523562515
+          ],
+          [
+            18.363984376391414,
+            49.68141146091922
+          ],
+          [
+            18.363973756418755,
+            49.68140546320631
+          ],
+          [
+            18.363956165882133,
+            49.68141983567902
+          ],
+          [
+            18.36394138268864,
+            49.68141270678522
+          ],
+          [
+            18.36391729945878,
+            49.68140118667438
+          ],
+          [
+            18.36391855609046,
+            49.681400082736936
+          ],
+          [
+            18.363916073113796,
+            49.68139886345929
+          ]
+        ]
+      ],
+      "areaM2": 103.01600000013109,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dobrovského 701, Frýdek-Místek, samostatný právní objekt SO20191961. Dobrovského 701: veřejná panoramata září 2025 _zcgr-g033cUIVIJeZhRxQ h51 a HCCgcoPMb6jKeCYn63ediw h24. Šedobílá dvoupodlažní omítka, hnědý cihelný sokl, čtyři široká trojdílná okna, dvě nízká soklová okna a malé okno vyššího pravého uličního štítu, tmavá hlavní křížená střecha a červenohnědé lemování. Jižní boční plocha viditelně bez běžných otvorů; skrytá zadní strana neutrální. Tvar střechy robustně fitován z DMP, maximální odchylka na nízkých okrajových návratech. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 16 paprsků otvorů po Blender reimportu, 410 nativních DMP paprsků bez miss, P90 0.229m/max 8.213m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191961-dobrovskeho-701-studie-v1.glb.gz",
+      "compressedSHA256": "da56a4b956c09865e3536de1ecac756d06f22d2e650117827baa44e3e30088da",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730521",
+        "iou": 0.90581
+      }
+    },
+    {
+      "modelId": "BP-20192231",
+      "file": "modely/BP-20192231-dobrovskeho-728-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 728, Frýdek-Místek (Frýdek)",
+      "so": "20192231",
+      "am": "20428235",
+      "bu": "BU.2442001",
+      "fingerprintSHA256": "ab7b96fc25d5697ee372a9a108bbbd9c7d5fcbbd3d27ad6f55cae2ca02b23cee",
+      "bytes": 1101332,
+      "pivotWGS84": [
+        18.36500598738596,
+        49.68081115258436
+      ],
+      "kotvaBpv": 302.4254455566406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365019254127848,
+            49.680760745753474
+          ],
+          [
+            18.365033457398496,
+            49.68077551235631
+          ],
+          [
+            18.365051208575014,
+            49.6807939930046
+          ],
+          [
+            18.365065686666068,
+            49.68078747996977
+          ],
+          [
+            18.365079577391167,
+            49.68078120534618
+          ],
+          [
+            18.36511055337281,
+            49.68080916534698
+          ],
+          [
+            18.36497383814235,
+            49.68086364046488
+          ],
+          [
+            18.364912377506826,
+            49.68080395763998
+          ],
+          [
+            18.365019254127848,
+            49.680760745753474
+          ]
+        ]
+      ],
+      "areaM2": 81.58774999944691,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Dobrovského 728, Frýdek-Místek, samostatný právní objekt SO20192231. Dobrovského 728: veřejná panoramata září 2025 ERDCQYqWtqeBXXfFleSf8w h324 a e4YMlcwR1k4O91BU4CnPmA h50 (attribution geometrie objektu podle WFS; panorama zobrazí sousední 726). Nízká šedobéžová omítka se světlým nepravidelným kamenným soklem, dvě uliční dvojitá okna, nízký východní právní návrat s hnědým dvojoknem, západní štít s dvěma viditelnými okny a tmavou trojúhelníkovou větrací výplní; tmavá polovalbová střecha (valba východ, štít západ) a komín podle zřetelného nativního DMP shluku. Skrytá plocha neutrální. Výšky otvorů přibližné; střecha složitější P90 0.538 m. Bez vymyšlených závěrů o neviditelných plochách. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 13 paprsků otvorů po Blender reimportu, 329 nativních DMP paprsků bez miss, P90 0.538m/max 5.157m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192231-dobrovskeho-728-studie-v1.glb.gz",
+      "compressedSHA256": "1a3dc6f4d375d0aa5931ed515baef179201f35082625fcc75287af9527f2e912",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730097",
+        "iou": 0.90041
+      }
+    }
+  ]
+}

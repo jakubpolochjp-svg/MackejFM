@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 100,
+  "models": [
+    {
+      "modelId": "BP-20192061",
+      "file": "modely/BP-20192061-jana-capka-711-studie-v1.glb",
+      "version": 1,
+      "address": "Jana Čapka 711, Frýdek-Místek (Frýdek)",
+      "so": "20192061",
+      "am": "20428065",
+      "bu": "BU.2435655",
+      "fingerprintSHA256": "48b86cbdbab6b980a4376b6872fe3d5e0b189e4e1b1e2a4d0f6238b60650f71f",
+      "bytes": 851404,
+      "pivotWGS84": [
+        18.3659974924317,
+        49.681323625277834
+      ],
+      "kotvaBpv": 303.2631530761719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.366037936948366,
+            49.681361099602256
+          ],
+          [
+            18.366004640707338,
+            49.68135836753721
+          ],
+          [
+            18.36600279537919,
+            49.68137143997509
+          ],
+          [
+            18.366000716179055,
+            49.68138630419712
+          ],
+          [
+            18.36594340951011,
+            49.68138107963731
+          ],
+          [
+            18.365951061986035,
+            49.68135334784378
+          ],
+          [
+            18.36592534796271,
+            49.681351122661695
+          ],
+          [
+            18.365943087017193,
+            49.68127061815985
+          ],
+          [
+            18.36607608465856,
+            49.681282979861734
+          ],
+          [
+            18.36605885357746,
+            49.68136279043135
+          ],
+          [
+            18.366037936948366,
+            49.681361099602256
+          ]
+        ]
+      ],
+      "areaM2": 100.17714999988205,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jana Čapka 711, Frýdek-Místek, samostatný právní objekt SO20192061. Jana Čapka 711: veřejná panoramata září 2025 PfBx_g_kuu-cXF7n09OxNg h290, 4OCWM_tTr0R84jMQYf2z0Q h235 a 0Qy8Xgui8lTd83gmzI-Tow h330. Aktuální světlá omítka (nikoli poškozený historický stav z roku 2017), dva hnědé okenní otvory dole, jeden v jižním štítu a menší východní horní okno. Tmavá mansardová střecha a jihozápadní/jižní příčný štít podle veřejného pohledu a nativní DMP .5m, nízký zadní návrat podle právního obrysu a DMP. Složitý tvar aproximován, P90 0.645 m/max 5.875 m včetně nízkých okrajových vzorků. Neověřený bok a zadní plochy bez domyšlených otvorů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 7 paprsků otvorů po Blender reimportu, 403 nativních DMP paprsků bez miss, P90 0.645m/max 5.875m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192061-jana-capka-711-studie-v1.glb.gz",
+      "compressedSHA256": "8cce7bb8e27208f75068950ddb4de02be3442d9af90126c422cc6eb31f03df87",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730028",
+        "iou": 0.89562
+      }
+    }
+  ]
+}

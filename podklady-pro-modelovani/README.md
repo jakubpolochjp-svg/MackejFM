@@ -2,7 +2,7 @@
 Pracovní zdroje, nikoli nová verze hry. Poslední ověřená produkce CITY732 na main/development, commit ef8e5873aaabe4ac5eb8c2f24955506462e61697. Codex má integraci provést až po vlastní kontrole.
  
 ## Obsah
-INDEX.json je inventář **4 skutečně uložených modelů** (dávky 147, 158, 187, 188). Příprava 168 pracovních studií je dokončena lokálně, zbývajících 164 se doplní postupně. Nespouštěj integraci neúplných nebo dosud neuvedených dávek. Každý obsahuje samostatný gzipovaný původní GLB s vlastními materiály; manifest, souřadnice, půdorys, SHA-256, omezení a aliasy jsou v příslušném batch adresáři. PRAMENY.md a zdrojové QA jsou přiloženy tam, kde existují. 45 odložených objektů není v dávce. Status studie neznamená shodu 1:1 ani ověření ve skutečné hře.
+INDEX.json je inventář **17 skutečně uložených modelů**. Příprava 169 pracovních studií je dokončena lokálně, zbývajících 152 se doplní postupně. Nespouštěj integraci neúplných nebo dosud neuvedených dávek. Každý obsahuje samostatný gzipovaný původní GLB s vlastními materiály; manifest, souřadnice, půdorys, SHA-256, omezení a aliasy jsou v příslušném batch adresáři. PRAMENY.md a zdrojové QA jsou přiloženy tam, kde existují. 45 odložených objektů není v dávce. Status studie neznamená shodu 1:1 ani ověření ve skutečné hře.
  
 ## Pro Codex
 1. Přečti AGENTS.md a PROJECT_STATE.md hlavního projektu. Ověř aktuální větev, oba registry modelů, kolize mapových ID a SHA. Nepřepisuj jiné novější modely.

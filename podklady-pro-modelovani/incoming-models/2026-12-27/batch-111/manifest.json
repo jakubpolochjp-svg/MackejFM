@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 111,
+  "models": [
+    {
+      "modelId": "BP-20192835",
+      "file": "modely/BP-20192835-slezska-1080-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1080, Frýdek-Místek (Frýdek)",
+      "so": "20192835",
+      "am": "20428839",
+      "bu": "BU.2415883",
+      "fingerprintSHA256": "cb28651b2a187aa5001c8d279676f556e28da757d787cfc12d22c2947be7eedb",
+      "bytes": 1149024,
+      "pivotWGS84": [
+        18.357382695539933,
+        49.67871638890797
+      ],
+      "kotvaBpv": 298.5634765625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357282418772648,
+            49.678729103801636
+          ],
+          [
+            18.357223312655528,
+            49.678691923522145
+          ],
+          [
+            18.357332805465706,
+            49.67862233400962
+          ],
+          [
+            18.35738997382974,
+            49.67866157318627
+          ],
+          [
+            18.357402395530503,
+            49.6786537748788
+          ],
+          [
+            18.35740694719355,
+            49.678650867211985
+          ],
+          [
+            18.357411044663372,
+            49.67865037083659
+          ],
+          [
+            18.35741390884228,
+            49.678650799153104
+          ],
+          [
+            18.357535176786236,
+            49.67873263648656
+          ],
+          [
+            18.357535354369034,
+            49.67873553370858
+          ],
+          [
+            18.357535106056382,
+            49.67873849772658
+          ],
+          [
+            18.357415197107766,
+            49.67881437191139
+          ],
+          [
+            18.357282418772648,
+            49.678729103801636
+          ]
+        ]
+      ],
+      "areaM2": 236.1464500008869,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 1080, Frýdek-Místek, samostatný právní objekt SO20192835. Slezská 1080, Frýdek-Místek, veřejná červená prodejní/půjčovní budova, označení HR systém potvrzeno veřejným panoramatem a oficiálním firemním letákem https://www.hrsystem.cz/wp-content/uploads/2025/02/letak_HR.pdf. Veřejná panoramata 09/2025 JCo2ErRgNHgZ7bPtD0EWzg h195/h216 a Xet_HUlYCceNo0qMAVtEEg h300. Výrazná červená omítka, tmavý cihlový sokl, bílé zaoblené šambrány dvou uličních oken a dvou neprůhledných architektonických panelů, jižní štít se dvěma zaoblenými okenními skupinami a jednou barevnou neprůhlednou architektonickou výplní a vlastním typografickým označením HR systém. Šedá plechová střecha s pěti neprůhlednými střešními plochami (4 větší, 1 menší), viditelný komín, nízký zadní právní návrat podle nativní DMP .5m. Část střechy přesahuje běžný půdorys jen tam, kde nezasahuje do sousedního právního 1082, přesný styk 13.482 m, měřeno z GLB. Sousední 1082 má v roce 2026 doloženou rekonstrukci, neztotožňujeme starý stav se současným a nijak jej neměníme. Žádné interiérové, provozní nebo bezpečnostní detaily ani proměnlivé letáky; neověřená zadní strana neutrální. Stav 1080 doložen panoramaty 09/2025, pozdější as-built nepotvrzen. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 11 paprsků otvorů po Blender reimportu, 945 nativních DMP paprsků bez miss, P90 0.434m/max 8.434m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192835-slezska-1080-studie-v1.glb.gz",
+      "compressedSHA256": "5a0ece201d0aac72de7957a6a221e055df2b5d720f0c6629008dda9b7d7ec78c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274788",
+        "iou": 0.94683
+      }
+    }
+  ]
+}

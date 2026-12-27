@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025 + official restaurant websites",
+  "batch": 189,
+  "models": [
+    {
+      "modelId": "BP-20198728",
+      "file": "modely/BP-20198728-dobrovskeho-vlasta-1947-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 1947, Frýdek-Místek (Frýdek)",
+      "so": "20198728",
+      "am": "20434758",
+      "bu": "BU.2439367",
+      "fingerprintSHA256": "4a436a152f8329053f3172b45f5da31926d8d15dce4f4c4e395eab1444953108",
+      "bytes": 1434280,
+      "pivotWGS84": [
+        18.366780654105316,
+        49.68023657923166
+      ],
+      "kotvaBpv": 303.85125732421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.366708264268194,
+            49.68014813423381
+          ],
+          [
+            18.36676004584067,
+            49.68014240755276
+          ],
+          [
+            18.366899435860056,
+            49.68012814044138
+          ],
+          [
+            18.36690537989562,
+            49.680152919860355
+          ],
+          [
+            18.366926581101797,
+            49.680150295075045
+          ],
+          [
+            18.366938679660098,
+            49.68019824130087
+          ],
+          [
+            18.366916937854157,
+            49.68020074615323
+          ],
+          [
+            18.366921865899652,
+            49.68022158977794
+          ],
+          [
+            18.36683653428285,
+            49.68023079670936
+          ],
+          [
+            18.366859712523116,
+            49.680318512336875
+          ],
+          [
+            18.366719404480683,
+            49.68033128527859
+          ],
+          [
+            18.366719769681378,
+            49.680332749054415
+          ],
+          [
+            18.366611825247116,
+            49.68034260815408
+          ],
+          [
+            18.366597683311184,
+            49.680286879895206
+          ],
+          [
+            18.366706217210833,
+            49.680275699728895
+          ],
+          [
+            18.366698185055395,
+            49.6802424139999
+          ],
+          [
+            18.366732287325465,
+            49.68023896420727
+          ],
+          [
+            18.366708264268194,
+            49.68014813423381
+          ]
+        ]
+      ],
+      "areaM2": 305.46469999965603,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru restaurace Vlasta, Dobrovského 1947. Veřejný Street View 09/2025 pano 4L-2BMU_jkm_lZrO-iez-g [49.6800548,18.3667646] h13; název a č.p. ověřeny na https://www.restauracevlasta.cz/?lang=cs a https://www.rozvoz-tomis.cz/index.php (web aktualizován 21.12.2026). Bílo-krémová strukturovaná omítka, dvě spodní hnědě rámované dvoudílné okenní skupiny s neprůhledným modrošedým sklem, tříčlenné horní okno, prostorově oddělené mělké balkonové zapuštění 0,42m se čtyřmi vodorovnými řadami kovového zábradlí, jednoduchý vlastní dvouřádkový nápis. Půdorys přesný dle WFS, tvar tmavé valbové střechy, dvou vikýřů a nižších křídel aproximován dle DMP a doloženého čela; tvar římsy a styků střech v zakrytých místech není zaměřený. Druhý bližší veřejný pohled nebyl dostupný, neověřené boky a zadní plochy ponechány neutrální. Bez domýšlených interiérů/provozních detailů. Vlastní procedurální struktury a matnost omítky, nízká roughness skla 0,23 a IOR 1,48; skutečný herní odraz není ještě ověřen. 7 kontrol oken a 1 nápisu, 1224 DMP paprsků, bez miss, P90 0,824 m, max 7,673 m (okrajové/terénní vzorky). 1541 trojúhelníků, šest kontrolních renderů, žádný koplanární překryv. Není to ověřená shoda 1:1 ani model integrovaný ve hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198728-dobrovskeho-vlasta-1947-studie-v1.glb.gz",
+      "compressedSHA256": "9ed09694d6644d26308ebedd8bb3de96c9ef3a7db677af24f3fd20aa27eda78f",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730189",
+        "iou": 0.9297
+      },
+      "addressAliases": [
+        "1947"
+      ]
+    }
+  ]
+}
