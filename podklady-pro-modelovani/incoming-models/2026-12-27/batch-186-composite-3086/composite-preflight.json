@@ -1,0 +1,40 @@
+{
+  "status": "composite_verified_hold_game_adapter",
+  "legalSO": "20209631",
+  "ids": [
+    "OB.91708600",
+    "OB.91708381",
+    "OB.91708609"
+  ],
+  "sourceCoverage": 0.9771991755385955,
+  "mapCoverage": 0.9787937567838577,
+  "unionIoU": 0.9569391512063143,
+  "perId": [
+    {
+      "id": "OB.91708600",
+      "sourceFraction": 0.3303823923915664,
+      "mapFraction": 0.9824176156166181,
+      "assignedToExisting": false
+    },
+    {
+      "id": "OB.91708381",
+      "sourceFraction": 0.3274378764511054,
+      "mapFraction": 0.9799988870671429,
+      "assignedToExisting": false
+    },
+    {
+      "id": "OB.91708609",
+      "sourceFraction": 0.3193789066959261,
+      "mapFraction": 0.9738499511753326,
+      "assignedToExisting": false
+    }
+  ],
+  "foreignOverlaps": [
+    {
+      "so": "20209606",
+      "bu": "BU.2421695",
+      "mapId": "OB.91708609",
+      "foreignFraction": 0.005221848700918668
+    }
+  ]
+}

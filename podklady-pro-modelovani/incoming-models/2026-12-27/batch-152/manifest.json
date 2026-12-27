@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 152,
+  "models": [
+    {
+      "modelId": "BP-20209797",
+      "file": "modely/BP-20209797-novodvorska-dr-tyrse-composite-3063-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3063, Dr. M. Tyrše 3104/3105, Frýdek-Místek (Frýdek)",
+      "so": "20209797",
+      "am": "20445491",
+      "bu": "BU.2421718",
+      "fingerprintSHA256": "5e783b3284042c852a0324790a4cf41cc17a93940d59e79ecdc48c407082e59a",
+      "bytes": 2257160,
+      "pivotWGS84": [
+        18.363660179305985,
+        49.679983743907954
+      ],
+      "kotvaBpv": 301.6533203125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363412748583333,
+            49.67998928895356
+          ],
+          [
+            18.36329338930506,
+            49.680004562984884
+          ],
+          [
+            18.36326314310066,
+            49.67990499819496
+          ],
+          [
+            18.36338260512022,
+            49.67989000055205
+          ],
+          [
+            18.363376801104017,
+            49.67987055224325
+          ],
+          [
+            18.36343151957655,
+            49.67986363501002
+          ],
+          [
+            18.363437311915607,
+            49.679883172905164
+          ],
+          [
+            18.36365643847211,
+            49.679855698064706
+          ],
+          [
+            18.363651708578235,
+            49.67983973764642
+          ],
+          [
+            18.363805089955154,
+            49.679820558773955
+          ],
+          [
+            18.363828809877024,
+            49.67989982329709
+          ],
+          [
+            18.36385864374948,
+            49.679896049458826
+          ],
+          [
+            18.363868653653263,
+            49.67992908329628
+          ],
+          [
+            18.363838681694958,
+            49.67993284954694
+          ],
+          [
+            18.363885466382847,
+            49.68008574814256
+          ],
+          [
+            18.363915300363278,
+            49.680081974289905
+          ],
+          [
+            18.36392511149381,
+            49.6801165311339
+          ],
+          [
+            18.363895577021815,
+            49.68012014099089
+          ],
+          [
+            18.363917932853518,
+            49.680197074679235
+          ],
+          [
+            18.36387902854639,
+            49.6802021545521
+          ],
+          [
+            18.363764491864323,
+            49.68021670164439
+          ],
+          [
+            18.3637420309864,
+            49.680140574228275
+          ],
+          [
+            18.36371194421743,
+            49.680144153678256
+          ],
+          [
+            18.363703338440338,
+            49.68011101655448
+          ],
+          [
+            18.36373258508958,
+            49.680107481154494
+          ],
+          [
+            18.363695529916352,
+            49.67998976648681
+          ],
+          [
+            18.36366554621025,
+            49.6799936222823
+          ],
+          [
+            18.363654724332708,
+            49.67995828797971
+          ],
+          [
+            18.363594237468945,
+            49.679966783072295
+          ],
+          [
+            18.363467202746733,
+            49.67998226693353
+          ],
+          [
+            18.363473144878746,
+            49.68000172282737
+          ],
+          [
+            18.363418690694733,
+            49.68000874485016
+          ],
+          [
+            18.363412748583333,
+            49.67998928895356
+          ]
+        ]
+      ],
+      "areaM2": 859.1816499971604,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní veřejný exteriér. Jeden právní SO20209797, tři adresní místa: Novodvorská 3063 AM20445491, Dr. M. Tyrše 3104 AM20445890 a 3105 AM20445903. Jediný GLB s přesným půdorysem L; ne tři domy. Veřejné panoramatické zdroje 09/2025: XBD8ydPb5YWtt2F2PQm0Bg h5 uliční jižní křídlo, wnl7Uq8okb3UCIpotD95-A h265 a kL7d5n_NvXdyHJQla23-eQ h250 východní kolmé křídlo, o8-KKrq9HyLiRwL3GkpMaw h185. Osm obytných řad, dvě jižní a tři východní zapuštěné lodžiové osy, žlutooranžové barevné členění a modrošedé svislé plochy, hnědý sokl, bílé rámy. Vnější tři ploché tenké nízké projekce jsou doloženým veřejným obrysem, jejich 2.7m výška odhadnuta podle fotografie, protože nativní DMP vrací směs země a hran; ostatní projekce neutrální. Dva pokusy o zadní stranu 49.68034/18.36343 a 49.68042/18.36375 se přichytily znovu na ulici Dr. M. Tyrše (PZ-URTlfFrfVqlAbwLilow, o8-KKrq9HyLiRwL3GkpMaw); severní a západní vnitřní křídla proto neutrální bez domýšlených otvorů. Nativní DMP: hlavní 24.58m, tři samostatné střešní bloky 26.95–27.05 m, 3440 střešních paprsků bez miss, P90 0.279 m, max 24.457 m kvůli okraji/zemním vrátkám; prefit zvýšené P90 .224 m. 40 skutečných prostorových lodžií, 475 Blender kontrol otvorů, šest renderů, bez koplanárního překryvu. Žádné interiéry, osobní či funkční přístupové nebo bezpečnostní prvky. Všechny 3 mapové díly nutné skrývat a obnovovat společně; WebGL zatím neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209797-novodvorska-dr-tyrse-composite-3063-studie-v1.glb.gz",
+      "compressedSHA256": "cbde0bd81cf6349f5d76442e20d9583f3d551e372b18ca04b377332d2bb0ffa2",
+      "mapPreflight": {
+        "status": "composite_verified_hold_game_adapter",
+        "ids": [
+          "OB.91730406",
+          "OB.91730287",
+          "OB.91730363"
+        ],
+        "unionIoU": 0.9565279939201511,
+        "sourceCoverage": 0.9770413724268661,
+        "mapCoverage": 0.9785218397709738,
+        "foreignOverlaps": []
+      },
+      "addressAliases": [
+        "3063",
+        "3104",
+        "3105"
+      ],
+      "adrAliases": [
+        "20445491",
+        "20445890",
+        "20445903"
+      ]
+    }
+  ]
+}

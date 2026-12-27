@@ -1,0 +1,646 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 155,
+  "models": [
+    {
+      "modelId": "BP-20209762",
+      "file": "modely/BP-20209762-novodvorska-dr-tyrse-green-composite-3072-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3072/3073 a Dr. M. Tyrše 3101/3102, Frýdek-Místek (Frýdek)",
+      "so": "20209762",
+      "am": "20445580",
+      "bu": "BU.2421706",
+      "fingerprintSHA256": "2c30e0416eec5e3fe2e4ab92daa8789f013b270436fc3e2de9eb967a0a64ed71",
+      "bytes": 2765956,
+      "pivotWGS84": [
+        18.36456943343156,
+        49.67987710611952
+      ],
+      "kotvaBpv": 302.760009765625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364659656381093,
+            49.680220612766725
+          ],
+          [
+            18.364555570812254,
+            49.680233930443016
+          ],
+          [
+            18.364507481619928,
+            49.68024012982828
+          ],
+          [
+            18.364484815911315,
+            49.680162367186064
+          ],
+          [
+            18.364460932806573,
+            49.68016529527779
+          ],
+          [
+            18.36445113070131,
+            49.68013173154984
+          ],
+          [
+            18.36447501379041,
+            49.68012880346015
+          ],
+          [
+            18.364430469106352,
+            49.67997684042863
+          ],
+          [
+            18.364406724154975,
+            49.67997977609869
+          ],
+          [
+            18.364396933820316,
+            49.679946122774425
+          ],
+          [
+            18.36442067875609,
+            49.67994318710633
+          ],
+          [
+            18.364378191940887,
+            49.67980315754168
+          ],
+          [
+            18.364354273914966,
+            49.67980635437897
+          ],
+          [
+            18.36432532448151,
+            49.679707492878684
+          ],
+          [
+            18.36444200098039,
+            49.679692521543984
+          ],
+          [
+            18.364437338738412,
+            49.67967710628107
+          ],
+          [
+            18.36448896091296,
+            49.6796704695335
+          ],
+          [
+            18.36449362317044,
+            49.67968588479433
+          ],
+          [
+            18.364729657622124,
+            49.679655637919495
+          ],
+          [
+            18.36472499529383,
+            49.679640222668006
+          ],
+          [
+            18.364776617390397,
+            49.67963358579376
+          ],
+          [
+            18.364781279734167,
+            49.67964900104316
+          ],
+          [
+            18.3648972422336,
+            49.67963417048869
+          ],
+          [
+            18.364921771418803,
+            49.67971790055004
+          ],
+          [
+            18.36492665147291,
+            49.67973377891647
+          ],
+          [
+            18.364809825264683,
+            49.679748832733864
+          ],
+          [
+            18.36481448762992,
+            49.679764247981204
+          ],
+          [
+            18.364762865401886,
+            49.679770884872156
+          ],
+          [
+            18.364758203052123,
+            49.67975546962276
+          ],
+          [
+            18.36458099554127,
+            49.67977821257187
+          ],
+          [
+            18.364585657837864,
+            49.679793627828296
+          ],
+          [
+            18.36453134211116,
+            49.67980065795726
+          ],
+          [
+            18.36453888323537,
+            49.679825976519226
+          ],
+          [
+            18.364569134247326,
+            49.679924458318155
+          ],
+          [
+            18.364592890858017,
+            49.67992143302605
+          ],
+          [
+            18.364603118913347,
+            49.679954929923255
+          ],
+          [
+            18.364579362287177,
+            49.67995795521742
+          ],
+          [
+            18.364625622698384,
+            49.68010956131657
+          ],
+          [
+            18.364649391090378,
+            49.68010644642392
+          ],
+          [
+            18.364659619223136,
+            49.68013994331351
+          ],
+          [
+            18.364635862511424,
+            49.68014296861912
+          ],
+          [
+            18.364659656381093,
+            49.680220612766725
+          ]
+        ]
+      ],
+      "areaM2": 1071.6180499999325,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní veřejný exteriér, jeden právní SO20209762, 4 adresních míst, vlastní GLB. Září 2025 kL7d5n_NvXdyHJQla23-eQ h88, jHMyz3nW5tHdMOQtNeF7cg h79: západ dvě fasádní části, zelené/krémově zelené svislé plochy, dvě dvojice žlutých os zapuštěných lodžií, pět běžných okenních os v každém modulu a tři užší osy na krátkém jižním štítu. 0bUuiTPJlPTDx3l_pPoFZg h330: jižní dvě fasádní části s vlastními čtyřmi osmipatrovými lodžiovými osami, zelené a světle zelené plochy, běžné bílé rámy, hnědý sokl. NevEwUVrPF3Hd5h4LVhgCw h250 a sPUPMNA0Rv5K60nVM8-cwQ h195: pouze severní část vnitřní východní fasády s běžnými okenními osami, zbytek zakrytý stromy neutrální. Zdrojově doložené veřejné tenké stříšky západ/jih/východ approx 2.7 m, nedoložené zadní projekce neutrální. Sousední béžovo-oranžový modul na severu v panoramatu nepřiřazen k zelenému objektu. Čtyři samostatné střešní bloky cca 27.03–27.29 m. Native WFS/DMP .5m, 4288 střešních paprsků bez miss, P90 0.263/max 24.943m (hrany a ground returns), zvýšené prefit P90 0.229m. 64 skutečných prostorových lodžií, 766 geometrických Blender kontrol otvorů, šest samostatných a čtyři společné rendery zeleného/šedožlutého/oranžového bloku, bez koplanárního překryvu. Tři samostatné právní objekty mají společné přesné právní hrany 9.4794 a 9.5004m, 108+36 kontrol na každém, odhad planárního herního spoje 13.12 a 15.13mm; výškové odchylky střech max .352/.129m. Zachovat oddělené právní ID, pro každý model skrýt/obnovit všechny jeho mapové díly společně. Žádné interiéry, osobní či funkční přístupové nebo bezpečnostní prvky. WebGL zatím neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209762-novodvorska-dr-tyrse-green-composite-3072-studie-v1.glb.gz",
+      "compressedSHA256": "dafa317521314948e0cdfe0feb70965ba1f59c4bc99af60b1d8b4221f624d489",
+      "mapPreflight": {
+        "status": "composite_verified_hold_game_adapter",
+        "ids": [
+          "OB.91730420",
+          "OB.91730762",
+          "OB.91730618",
+          "OB.91730293"
+        ],
+        "unionIoU": 0.9628657468663772,
+        "sourceCoverage": 0.980771448997936,
+        "mapCoverage": 0.9813919739479442,
+        "foreignOverlaps": [
+          {
+            "id": "OB.91730297",
+            "foreignFraction": 0.0013128303613058753,
+            "occupied": false
+          }
+        ]
+      },
+      "addressAliases": [
+        "3072",
+        "3073",
+        "3101",
+        "3102"
+      ],
+      "adrAliases": [
+        "20445580",
+        "20445598",
+        "20445865",
+        "20445873"
+      ]
+    },
+    {
+      "modelId": "BP-20209509",
+      "file": "modely/BP-20209509-novodvorska-dvojmodul-composite-3074-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3074/3075, Frýdek-Místek (Frýdek)",
+      "so": "20209509",
+      "am": "20445601",
+      "bu": "BU.2421703",
+      "fingerprintSHA256": "a082ff3ada3de8c636e7fcebdddbed2c0497b026fbbc0903daa8ef74cb438490",
+      "bytes": 2029596,
+      "pivotWGS84": [
+        18.365192663975186,
+        49.67963162293917
+      ],
+      "kotvaBpv": 302.8392639160156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365320176590195,
+            49.679666710304716
+          ],
+          [
+            18.36509035770428,
+            49.67969621719726
+          ],
+          [
+            18.365095020152072,
+            49.67971163243358
+          ],
+          [
+            18.365043386322604,
+            49.67971835903726
+          ],
+          [
+            18.365038735585205,
+            49.67970285420973
+          ],
+          [
+            18.364921771418803,
+            49.67971790055004
+          ],
+          [
+            18.3648972422336,
+            49.67963417048869
+          ],
+          [
+            18.364892579855027,
+            49.67961875524384
+          ],
+          [
+            18.365011523498026,
+            49.67960345681768
+          ],
+          [
+            18.365006723020855,
+            49.67958803398858
+          ],
+          [
+            18.365058483090067,
+            49.679581404578855
+          ],
+          [
+            18.36506314551687,
+            49.67959681981724
+          ],
+          [
+            18.3652947938958,
+            49.67956714285905
+          ],
+          [
+            18.365289993333697,
+            49.67955172004152
+          ],
+          [
+            18.36534175332605,
+            49.6795450905067
+          ],
+          [
+            18.365346415837823,
+            49.67956050573378
+          ],
+          [
+            18.365463229739344,
+            49.679545540970715
+          ],
+          [
+            18.365469492872258,
+            49.67956041253802
+          ],
+          [
+            18.365491455942724,
+            49.67964463301806
+          ],
+          [
+            18.36537179863289,
+            49.67966007316827
+          ],
+          [
+            18.365376599231293,
+            49.67967549598168
+          ],
+          [
+            18.365324839106947,
+            49.67968212553193
+          ],
+          [
+            18.365320176590195,
+            49.679666710304716
+          ]
+        ]
+      ],
+      "areaM2": 498.07585000020737,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní veřejný exteriér, jeden právní SO20209509, 2 adresních míst, vlastní GLB. Září 2025 Ce4FMVFZyj2UiDJUdWHtMQ h0, 0bUuiTPJlPTDx3l_pPoFZg h40: dvoumodulová jižní fasáda, čtyři prostorové lodžiové osy (vnější dvě a dvě uprostřed), 5 běžných okenních os na modul, 8 obytných řad. Horní tlumený modrošedý pás, střed žluto-krémový, spodní šedý pás, žluté a některé krémové lodžiové přední výplně. Dvě viditelné tenké veřejné stříšky approx 2.7m, šedý sokl s bílými vodorovnými okny. Zadní strana NevEwUVrPF3Hd5h4LVhgCw h180, sPUPMNA0Rv5K60nVM8-cwQ h195 zakrytá stromy, pouze viditelné šedožluté spodní barevné plochy bez hádaných otvorů, zbylé části neutrální. Dva nativní střešní bloky cca 27.00–27.01 m. Native WFS/DMP .5m, 1992 střešních paprsků bez miss, P90 0.197/max 24.720m (hrany a ground returns), zvýšené prefit P90 0.173m. 32 skutečných prostorových lodžií, 252 geometrických Blender kontrol otvorů, šest samostatných a čtyři společné rendery zeleného/šedožlutého/oranžového bloku, bez koplanárního překryvu. Tři samostatné právní objekty mají společné přesné právní hrany 9.4794 a 9.5004m, 108+36 kontrol na každém, odhad planárního herního spoje 13.12 a 15.13mm; výškové odchylky střech max .352/.129m. Zachovat oddělené právní ID, pro každý model skrýt/obnovit všechny jeho mapové díly společně. Žádné interiéry, osobní či funkční přístupové nebo bezpečnostní prvky. WebGL zatím neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209509-novodvorska-dvojmodul-composite-3074-studie-v1.glb.gz",
+      "compressedSHA256": "78a9707044b17aaabc1e9e1401a0a4bfe44ab66647e7e6a182b57085054962aa",
+      "mapPreflight": {
+        "status": "composite_verified_hold_game_adapter",
+        "ids": [
+          "OB.91730113",
+          "OB.91730297"
+        ],
+        "unionIoU": 0.9613919758037199,
+        "sourceCoverage": 0.9798675212617364,
+        "mapCoverage": 0.9807649052317194,
+        "foreignOverlaps": [
+          {
+            "id": "OB.91730536",
+            "foreignFraction": 0.0036219023349033856,
+            "occupied": false
+          }
+        ]
+      },
+      "addressAliases": [
+        "3074",
+        "3075"
+      ],
+      "adrAliases": [
+        "20445601",
+        "20445610"
+      ]
+    },
+    {
+      "modelId": "BP-20209720",
+      "file": "modely/BP-20209720-novodvorska-jana-capka-orange-composite-3076-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3076 a Jana Čapka 3097/3098/3099, Frýdek-Místek (Frýdek)",
+      "so": "20209720",
+      "am": "20445628",
+      "bu": "BU.2417915",
+      "fingerprintSHA256": "eef644a6417c63de32fe5604b01b7add6f9c59a59f95f756bf72b41c1a2e29b6",
+      "bytes": 2546712,
+      "pivotWGS84": [
+        18.365907621450805,
+        49.67971031356597
+      ],
+      "kotvaBpv": 302.8999938964844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36594004993597,
+            49.67979380693893
+          ],
+          [
+            18.36591629347088,
+            49.67979683250411
+          ],
+          [
+            18.36590606455764,
+            49.67976333572147
+          ],
+          [
+            18.36592982100724,
+            49.67976031015841
+          ],
+          [
+            18.36590632263078,
+            49.67968358491414
+          ],
+          [
+            18.365894630809947,
+            49.679645315672396
+          ],
+          [
+            18.36587087441352,
+            49.679648341228365
+          ],
+          [
+            18.365860257005874,
+            49.67961355983916
+          ],
+          [
+            18.365824538319938,
+            49.6796198079445
+          ],
+          [
+            18.365786720322223,
+            49.67962296301338
+          ],
+          [
+            18.365667350985028,
+            49.67963832905169
+          ],
+          [
+            18.365672151673632,
+            49.67965375185287
+          ],
+          [
+            18.365620529678704,
+            49.679660389121594
+          ],
+          [
+            18.365615729005576,
+            49.67964496631827
+          ],
+          [
+            18.365496221494762,
+            49.67966032459425
+          ],
+          [
+            18.365491455942724,
+            49.67964463301806
+          ],
+          [
+            18.365469492872258,
+            49.67956041253802
+          ],
+          [
+            18.365587296584103,
+            49.67954532159
+          ],
+          [
+            18.36558262230465,
+            49.67952999596177
+          ],
+          [
+            18.365634094408808,
+            49.67952344071103
+          ],
+          [
+            18.36563876870362,
+            49.67953876633718
+          ],
+          [
+            18.365754845360044,
+            49.67952412170061
+          ],
+          [
+            18.36585442914353,
+            49.67951118727743
+          ],
+          [
+            18.36584967518568,
+            49.67949540612584
+          ],
+          [
+            18.36600351559103,
+            49.67947588878237
+          ],
+          [
+            18.366026759020997,
+            49.67955350231873
+          ],
+          [
+            18.366050653427962,
+            49.679550484318646
+          ],
+          [
+            18.366061200797756,
+            49.67958580322694
+          ],
+          [
+            18.366037444440373,
+            49.67958882881663
+          ],
+          [
+            18.366060687977924,
+            49.67966644234252
+          ],
+          [
+            18.366083669399295,
+            49.67974286843818
+          ],
+          [
+            18.366107425827952,
+            49.67973984283915
+          ],
+          [
+            18.366117299138143,
+            49.6797728688956
+          ],
+          [
+            18.36609355438724,
+            49.67977580490739
+          ],
+          [
+            18.366138819976893,
+            49.67992654340664
+          ],
+          [
+            18.366162564797587,
+            49.679923607385646
+          ],
+          [
+            18.366172449875066,
+            49.67995654384556
+          ],
+          [
+            18.366148693346176,
+            49.67995956945779
+          ],
+          [
+            18.36617167504297,
+            49.680035995526495
+          ],
+          [
+            18.366019915662452,
+            49.68005553731374
+          ],
+          [
+            18.36599655506981,
+            49.67997881968493
+          ],
+          [
+            18.365972786825917,
+            49.67998193485077
+          ],
+          [
+            18.365962557835225,
+            49.67994843807578
+          ],
+          [
+            18.365986326063634,
+            49.67994532291201
+          ],
+          [
+            18.36594004993597,
+            49.67979380693893
+          ]
+        ]
+      ],
+      "areaM2": 1088.8701500010702,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní veřejný exteriér, jeden právní SO20209720, 4 adresních míst, vlastní GLB. Září 2025 gf7gihyxUZj7VLjppp-unQ h5: jižní oranžový dvouodstínový blok, dvě osmipatrové lodžiové osy v západní části, pět běžných os a tři užší osy na rohovém výstupku, svislé terakotové a oranžové členění. wqHzX3TEVMq0jvMsWWZ8Fw h265 a 1fowiKOcxN77CfbryLjLxQ h310: tři východní uliční moduly, šest zapuštěných lodžiových os, 8 obytných řad s obyčejnými bílými rámy, červené stupňované pole a oranžová fasáda, nízký okrový sokl. Zdrojově doložené veřejné tenké stříšky jižní/východní cca 2.7m. Dvě zadní zkoušky NevEwUVrPF3Hd5h4LVhgCw h102 a sPUPMNA0Rv5K60nVM8-cwQ h122 úplně zakryté vegetací, vnitřní plochy neutrální. Čtyři zvýšené střešní bloky cca 27.0–27.08m. Native WFS/DMP .5m, 4355 střešních paprsků bez miss, P90 0.229/max 24.833m (hrany a ground returns), zvýšené prefit P90 0.158m. 64 skutečných prostorových lodžií, 598 geometrických Blender kontrol otvorů, šest samostatných a čtyři společné rendery zeleného/šedožlutého/oranžového bloku, bez koplanárního překryvu. Tři samostatné právní objekty mají společné přesné právní hrany 9.4794 a 9.5004m, 108+36 kontrol na každém, odhad planárního herního spoje 13.12 a 15.13mm; výškové odchylky střech max .352/.129m. Zachovat oddělené právní ID, pro každý model skrýt/obnovit všechny jeho mapové díly společně. Žádné interiéry, osobní či funkční přístupové nebo bezpečnostní prvky. WebGL zatím neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209720-novodvorska-jana-capka-orange-composite-3076-studie-v1.glb.gz",
+      "compressedSHA256": "c63581a79fa4cc76e6b4a755c9dd75a4ea687cb96da7cadf8dacfbc29d93543c",
+      "mapPreflight": {
+        "status": "composite_verified_hold_game_adapter",
+        "ids": [
+          "OB.91730727",
+          "OB.91730663",
+          "OB.91730536",
+          "OB.91730481"
+        ],
+        "unionIoU": 0.963994492255658,
+        "sourceCoverage": 0.9817681509018228,
+        "mapCoverage": 0.9815662805299934,
+        "foreignOverlaps": []
+      },
+      "addressAliases": [
+        "3076",
+        "3097",
+        "3098",
+        "3099"
+      ],
+      "adrAliases": [
+        "20445628",
+        "20445831",
+        "20445849",
+        "20445857"
+      ]
+    }
+  ],
+  "legalSeams": [
+    {
+      "sharedLegalEdgeM": 9.479419813583077,
+      "wallChecks": 108,
+      "wallProjectionAreas": {
+        "3072": 238.02258772910096,
+        "3074": 240.00527622014718
+      },
+      "differentWallHeightsAreaM2": 3.4852811928342335,
+      "maxWallPlaneDistanceM": 1.4324900499820414e-06,
+      "roofChecks": 36,
+      "minRoofSeamHeightDifferenceM": 0.22446218008240493,
+      "maxRoofSeamHeightDifferenceM": 0.3523515477067143,
+      "roofProjectionOverlapM2": 5.431177667061899e-06,
+      "gamePlanarPivotSeamEstimateMaxM": 0.013119994134130212,
+      "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+    },
+    {
+      "sharedLegalEdgeM": 9.500363150907502,
+      "wallChecks": 108,
+      "wallProjectionAreas": {
+        "3074": 240.5672929213131,
+        "3076": 239.36531439457505
+      },
+      "differentWallHeightsAreaM2": 1.2019785267380592,
+      "maxWallPlaneDistanceM": 3.199378889728117e-06,
+      "roofChecks": 36,
+      "minRoofSeamHeightDifferenceM": 0.002069126143354083,
+      "maxRoofSeamHeightDifferenceM": 0.12948655329241276,
+      "roofProjectionOverlapM2": 2.1075402560607628e-05,
+      "gamePlanarPivotSeamEstimateMaxM": 0.015126211571652703,
+      "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+    }
+  ]
+}

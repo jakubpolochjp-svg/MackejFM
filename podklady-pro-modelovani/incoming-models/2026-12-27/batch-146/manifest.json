@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 146,
+  "models": [
+    {
+      "modelId": "BP-20209321",
+      "file": "modely/BP-20209321-novodvorska-tower-3057-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3057, Frýdek-Místek (Frýdek)",
+      "so": "20209321",
+      "am": "20445431",
+      "bu": "BU.2412321",
+      "fingerprintSHA256": "fdec24d1004ea528a0543fad89343a5692b4da36c635f8451b03d5888dd848fc",
+      "bytes": 2582936,
+      "pivotWGS84": [
+        18.360347346091153,
+        49.6798423269262
+      ],
+      "kotvaBpv": 299.6017150878906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36033713047633,
+            49.67994937072988
+          ],
+          [
+            18.360329695578216,
+            49.67996051153531
+          ],
+          [
+            18.360235535177306,
+            49.679934037419066
+          ],
+          [
+            18.360242958389087,
+            49.67992298620814
+          ],
+          [
+            18.360158055472947,
+            49.67989909657704
+          ],
+          [
+            18.360196423668928,
+            49.67983957825463
+          ],
+          [
+            18.360176011144173,
+            49.67983403406097
+          ],
+          [
+            18.36021646909327,
+            49.67977129208095
+          ],
+          [
+            18.360236881596517,
+            49.679776836267706
+          ],
+          [
+            18.36027524960292,
+            49.67971731791702
+          ],
+          [
+            18.360453324867475,
+            49.67976672484431
+          ],
+          [
+            18.36047307856479,
+            49.679736861628534
+          ],
+          [
+            18.360518169564497,
+            49.67974935757089
+          ],
+          [
+            18.36054272865101,
+            49.679758287912335
+          ],
+          [
+            18.360522382870986,
+            49.67979055484777
+          ],
+          [
+            18.360539725231213,
+            49.67979511802109
+          ],
+          [
+            18.360519910663367,
+            49.679826511850074
+          ],
+          [
+            18.360502694656564,
+            49.679822045856625
+          ],
+          [
+            18.360485119634273,
+            49.67985013402938
+          ],
+          [
+            18.360467039141064,
+            49.679877833468076
+          ],
+          [
+            18.36044981280428,
+            49.67990431663176
+          ],
+          [
+            18.36047236422667,
+            49.679910519814634
+          ],
+          [
+            18.36047079394031,
+            49.67991295995286
+          ],
+          [
+            18.360463272897487,
+            49.67991092208852
+          ],
+          [
+            18.360422033565186,
+            49.67997326023025
+          ],
+          [
+            18.36033713047633,
+            49.67994937072988
+          ]
+        ]
+      ],
+      "areaM2": 487.71339999910913,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Novodvorská 3057 samostatný SO20209321. Veřejné panoramatické zdroje září 2025 S6RGt3sBOkgxbftZ60LBuw h265, QSeY8wED47y-Jsg8I_tLdQ h44, gCxjaqgFjn2tYYOYqQfa2A h165. Východ vysoký plný šalvějový středový pás s dvěma vertikálními úzkými okenními řadami (15 polí na každé), žlutý 13řadý pás bočních lodžií a bílá běžná okna, světle krémové plochy, nízký veřejný vnější obrys pod středem. Západ dvě 15řadé hluboké lodžiové osy uprostřed, 13 běžných řad v bočních křídlech, krémové/mátové plochy. Sever dvě 13řadé žluté lodžiové osy, dvě úzké okenní osy vlevo a jedna vpravo, tři štíhlé veřejně doložené střešní ploutve. Jih tři úzké osy ve viditelné části, další zakryté části neutrální. Jedna neutrální nízká vedlejší právní projekce. Přesná právní hrana se SO20209339 #3058 délky 2.031773m. Nativní WFS a DMP .5m: hlavní 38.7m objem, příčný zvýšený střešní blok 44.1m a dvě samostatné vnitřní střešní kapsy kolem 41.5m, dvě nízké projekce a tři nové zdrojově doložené úzké ploutve; 1950 střešních paprsků bez miss, P90 0.322/max40.978m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.274/max5.754m. 69 skutečných prostorových lodžií, 570 geometrických Blender kontrol otvorů, šest samostatných a čtyři společné rendery, bez koplanárního překryvu. Hloubka 1.10m a střední zářez .38m jsou aproximace uvnitř právního půdorysu, barevné plochy a dělení generické. Nedoložené plochy neutrální, bez osobních detailů ani interiéru, funkčních přístupových nebo bezpečnostních prvků. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209321-novodvorska-tower-3057-studie-v1.glb.gz",
+      "compressedSHA256": "2de2876b4ac369ddb5a0953b167edfa8be65349c9326a672295606d0cfce2e74",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276239",
+        "iou": 0.94805
+      },
+      "addressAliases": [
+        "3057"
+      ]
+    },
+    {
+      "modelId": "BP-20209339",
+      "file": "modely/BP-20209339-novodvorska-tower-3058-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3058, Frýdek-Místek (Frýdek)",
+      "so": "20209339",
+      "am": "20445440",
+      "bu": "BU.2412319",
+      "fingerprintSHA256": "5d54b6318a1e62d62c2cba09297c7bc06603db60cd2da241a8aa0ad4c885f6cc",
+      "bytes": 2450948,
+      "pivotWGS84": [
+        18.360709693827307,
+        49.679692700519034
+      ],
+      "kotvaBpv": 299.6514587402344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360831539857408,
+            49.679726439957676
+          ],
+          [
+            18.360813714695826,
+            49.67975325115652
+          ],
+          [
+            18.360836254391852,
+            49.67975954385856
+          ],
+          [
+            18.360834684128296,
+            49.67976198400177
+          ],
+          [
+            18.360827174796196,
+            49.67975985657185
+          ],
+          [
+            18.36078616537098,
+            49.6798225683866
+          ],
+          [
+            18.36070081069307,
+            49.679800007792416
+          ],
+          [
+            18.360693790097137,
+            49.679811171402726
+          ],
+          [
+            18.36059941913391,
+            49.67978631017496
+          ],
+          [
+            18.36060643974774,
+            49.679775146570115
+          ],
+          [
+            18.36054272865101,
+            49.679758287912335
+          ],
+          [
+            18.360518169564497,
+            49.67974935757089
+          ],
+          [
+            18.360558208069893,
+            49.67968875800785
+          ],
+          [
+            18.36053780727043,
+            49.67968312428806
+          ],
+          [
+            18.36055916389513,
+            49.679651634810355
+          ],
+          [
+            18.360579104730608,
+            49.679620338155424
+          ],
+          [
+            18.360599505508723,
+            49.67962597186817
+          ],
+          [
+            18.36063868964855,
+            49.67956658854823
+          ],
+          [
+            18.360816621932628,
+            49.679618152650825
+          ],
+          [
+            18.36083753838523,
+            49.679587902177616
+          ],
+          [
+            18.360882697190704,
+            49.67960094310685
+          ],
+          [
+            18.360910729058048,
+            49.679605642985955
+          ],
+          [
+            18.3608891737364,
+            49.6796386555372
+          ],
+          [
+            18.360906492671933,
+            49.679643397834134
+          ],
+          [
+            18.360885653427538,
+            49.67967518651536
+          ],
+          [
+            18.360868346185303,
+            49.67967035462667
+          ],
+          [
+            18.360849758156103,
+            49.679698748055266
+          ],
+          [
+            18.360831539857408,
+            49.679726439957676
+          ]
+        ]
+      ],
+      "areaM2": 493.4628999990008,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Novodvorská 3058 samostatný SO20209339. Veřejné panoramatické zdroje září 2025 8xrJoUvBdS1ErOQOkTBqUw h275, S6RGt3sBOkgxbftZ60LBuw h265, QSeY8wED47y-Jsg8I_tLdQ h44, gCxjaqgFjn2tYYOYqQfa2A h165. Východ na rozdíl od 3057 světle béžový vysoký středový pás s úzkými okenními řadami, zelena/žlutá boční křídla, jedna 13řadá lodžiová osa. Západ dvě 15řadé centrální lodžiové osy, zelenější spodní a žluté vyšší pásy, dvě řady běžných oken na každém křídle. Na severu doloženy dvě 13řadé centrální lodžiové osy, jedna viditelná úzká boční okenní osa a střešní ploutve; zbývající část částečně zakrytá sousední 3057, neutrální, stejně jako nedoložený jižní štít. Nízký veřejný centrální vnější obrys a druhá neutrální nižší projekce, bez vstupních funkcí. Právní hrana se SO20209321 #3057 2.031773m. Nativní WFS a DMP .5m: hlavní 38.7m objem, příčný zvýšený střešní blok 44.1m a dvě samostatné vnitřní střešní kapsy kolem 41.5m, dvě nízké projekce a tři nové zdrojově doložené úzké ploutve; 1970 střešních paprsků bez miss, P90 0.283/max43.880m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.231/max5.680m. 69 skutečných prostorových lodžií, 440 geometrických Blender kontrol otvorů, šest samostatných a čtyři společné rendery, bez koplanárního překryvu. Hloubka 1.10m a střední zářez .38m jsou aproximace uvnitř právního půdorysu, barevné plochy a dělení generické. Nedoložené plochy neutrální, bez osobních detailů ani interiéru, funkčních přístupových nebo bezpečnostních prvků. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209339-novodvorska-tower-3058-studie-v1.glb.gz",
+      "compressedSHA256": "7c85f9a56ed7cf7a9043464c0b6444c081068f482e6b243d3a017bc1494d0781",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276240",
+        "iou": 0.94787
+      },
+      "addressAliases": [
+        "3058"
+      ]
+    }
+  ],
+  "pairQA": {
+    "sharedLegalEdgeM": 2.031772625087431,
+    "wallChecks": 108,
+    "wallProjectionAreas": {
+      "3057": 79.22120328351603,
+      "3058": 79.51629208883776
+    },
+    "differentWallHeightsAreaM2": 0.49722760111119135,
+    "maxWallPlaneDistanceM": 1.1770913983588623e-06,
+    "roofChecks": 36,
+    "minRoofSeamHeightDifferenceM": 0.1943373710724714,
+    "maxRoofSeamHeightDifferenceM": 0.19554796732243318,
+    "roofProjectionOverlapM2": 0.0,
+    "gamePlanarPivotSeamEstimateMaxM": 0.007566201651658049,
+    "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+  }
+}

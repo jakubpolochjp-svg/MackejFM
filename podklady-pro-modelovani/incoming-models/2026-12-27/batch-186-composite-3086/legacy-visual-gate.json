@@ -1,0 +1,32 @@
+{
+  "legacyMapIDs": [
+    "OB.91708600",
+    "OB.91708381",
+    "OB.91708609"
+  ],
+  "legacyHandler": "NOVOD_194 / novod193 whiteRose; generic windows on unverified sides",
+  "mustCompare": "Q1 and Q2 front, rear, both corner views against exact CITY732; no visual degradation, collision and fallback restore all three map IDs; 3085 legal seam and neighbor exclusion; if necessary retain prior visual or keep hold.",
+  "research": "2025 reference retained, no newer close facade confirmation. DMP and WFS join measured; no guessed rear windows added.",
+  "sourceSHA256": "40862036f7ca569c7f285753aa78e5ccd03ef6874d775a7acee98dd1861f1db6",
+  "pairedWall": [
+    {
+      "a": "3085",
+      "b": "3086",
+      "edgeM": 7.899221480635634,
+      "pairedChecks": 72,
+      "miss": 0,
+      "maxWallOffsetM": 3.5604120913510825e-05
+    }
+  ],
+  "pairedRoof": [
+    {
+      "a": "3085",
+      "b": "3086",
+      "sharedM": 7.899221480635634,
+      "legalOverlapM2": 0.0,
+      "checks": 20,
+      "miss": 0,
+      "maxRoofDifferenceM": 0.064910888671875
+    }
+  ]
+}
