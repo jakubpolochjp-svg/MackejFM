@@ -2382,5 +2382,29 @@
     "manifest": "incoming-models/2026-12-28/batch-215/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_1975_DMP_ROOF_CONFLICT_AND_SEAM_REVIEW"
+  },
+  {
+    "address": "M. Chasáka 3142, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20210132",
+    "mapId": "OB.91708444",
+    "fallbackIds": [],
+    "sha256": "fa8c628fc9c4bcf8f67bab1229f7231db985601be65129f2d15f687cb235b79f",
+    "gzipSHA256": "23ef4724ad703b7567fc2c4afb156e26ab441fb2b96c4275a38f96eda3f9c180",
+    "path": "incoming-models/2026-12-28/batch-216/BP-20210132-m-chasaka-3142-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-216/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_TOWER_NATIVE_EDGE_AND_LEGACY_FACADE_REVIEW"
+  },
+  {
+    "address": "Slezská, samostatná stavba u č.p. 1975 (SO46621695), Frýdek-Místek (Frýdek)",
+    "modelId": "BP-46621695",
+    "mapId": "OB.295291077",
+    "fallbackIds": [],
+    "sha256": "437e6652aa34a6d1e5b74013a2956e977fbf0fafccd2bef4f010edfcfa440bbe",
+    "gzipSHA256": "adba1e883bcf096e296201a72d6dcafd91eb541de94bbf46844672d1f9221b73",
+    "path": "incoming-models/2026-12-28/batch-217/BP-46621695-slezska-so46621695-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-217/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1975_PAIR_NATIVE_ROOF_REVIEW"
   }
 ]
