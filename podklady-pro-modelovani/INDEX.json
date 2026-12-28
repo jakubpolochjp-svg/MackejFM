@@ -3942,5 +3942,29 @@
     "manifest": "incoming-models/2026-12-28/batch-348/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_3598_COMPLEX_HIP_AND_PARTIAL_PUBLIC_FACADE_REVIEW"
+  },
+  {
+    "address": "Nádražní 2323, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20202067",
+    "mapId": "BU.29275607",
+    "fallbackIds": [],
+    "sha256": "49b89dba3351448cca9028a71220e4213108ae4dd67f2c7175d2b75d800c8a23",
+    "gzipSHA256": "4772523679f7b215a99bc811031b435f3e88c3d94d6fe49528aed1e172267484",
+    "path": "incoming-models/2026-12-28/batch-349-350/BP-20202067-nadrazni-2323-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-349-350/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2323_2324_ATOMIC_1100_LEGACY_AND_BALCONY_REVIEW"
+  },
+  {
+    "address": "Těšínská 2324, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20202075",
+    "mapId": "BU.29275608",
+    "fallbackIds": [],
+    "sha256": "8868da07babcb1409cb23a47e71c74a01b9d9824265ef5b2820f663173cf67f3",
+    "gzipSHA256": "7230a7bfa6528ed1ba76ce6a3772e98d342389b99b2f0cdc6540eac0cb2c1626",
+    "path": "incoming-models/2026-12-28/batch-349-350/BP-20202075-tesinska-2324-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-349-350/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2323_2324_ATOMIC_1100_LEGACY_AND_BALCONY_REVIEW"
   }
 ]
