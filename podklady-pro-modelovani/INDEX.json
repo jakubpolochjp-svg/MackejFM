@@ -2814,5 +2814,65 @@
     "manifest": "incoming-models/2026-12-28/batch-254/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_2346_PARTIAL_LEGAL_FACADE_EXTENSION_MAP_REVIEW"
+  },
+  {
+    "address": "Sadová 1158, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193548",
+    "mapId": "BU.29274845",
+    "fallbackIds": [],
+    "sha256": "f3fa32f87692dbf5b2895220fddae75b17dcb3b2453742d07068d29ef39869c5",
+    "gzipSHA256": "b05d685fcce402c2b75bc119fdb1da48539d9d745f0704ba83eef7a4f951d993",
+    "path": "incoming-models/2026-12-28/batch-255/BP-20193548-sadova-1158-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-255/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1158_606_604_605_TERRAIN_JOIN_REVIEW"
+  },
+  {
+    "address": "Na Veselé 778, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192720",
+    "mapId": "OB.91708520",
+    "fallbackIds": [],
+    "sha256": "34ee745d059d76893bbe6d7b5cbe99a18c6cde906205aa19fd98b160a1c340bf",
+    "gzipSHA256": "5e442faee04281c25cd9744824a256218186f97811f363fccfa6fafd317b65c7",
+    "path": "incoming-models/2026-12-28/batch-256/BP-20192720-na-vesele-778-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-256/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_778_DMP_ROOF_REAR_SOURCE"
+  },
+  {
+    "address": "Na Veselé 779, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192738",
+    "mapId": "OB.91708470",
+    "fallbackIds": [],
+    "sha256": "5e9992a515919ac2558f52af18579ba209962f3d07c18f7b43e3fc2087c1c0a2",
+    "gzipSHA256": "5018d96aad0bc7abb3eb85ccc9ed08d73267b5ba1134641c0bbe8e26086b4049",
+    "path": "incoming-models/2026-12-28/batch-257/BP-20192738-na-vesele-779-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-257/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_779_PARTIAL_UPPER_GABLE_CURRENT_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3544, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-27423875",
+    "mapId": "OB.114880452",
+    "fallbackIds": [],
+    "sha256": "0ee6c56da721223d10997b644e1d38643249495a7a3104cec1dfcfaca9ae9aa9",
+    "gzipSHA256": "aa6f4ce638c4557829847eb9dda73b878c24e890315f9155b76d81656b1d1ab1",
+    "path": "incoming-models/2026-12-28/batch-258/BP-27423875-nove-dvory-podhuri-3544-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-258/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3544_REAR_NATIVE_SOURCE_REVIEW"
+  },
+  {
+    "address": "Viléma Závady 3679, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-62743104",
+    "mapId": "BU.31155799",
+    "fallbackIds": [],
+    "sha256": "e0b466dc1fb62ab8e1869364ec0759972a56a3b9fcb897a4e25eeaf084866ec4",
+    "gzipSHA256": "f95756daef68c3fb418348d0be5a9bacde3ebcc06c0109db65cad13a9860e740",
+    "path": "incoming-models/2026-12-28/batch-259/BP-62743104-vilema-zavady-3679-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-259/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3679_DMP_BALCONY_AND_ADJOINING_637_REVIEW"
   }
 ]

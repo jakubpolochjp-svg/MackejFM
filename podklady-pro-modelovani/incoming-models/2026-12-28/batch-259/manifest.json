@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-259",
+  "models": [
+    {
+      "modelId": "BP-62743104",
+      "file": "modely/BP-62743104-vilema-zavady-3679-studie-v1.glb",
+      "version": 1,
+      "address": "Viléma Závady 3679, Frýdek-Místek (Frýdek)",
+      "so": "62743104",
+      "am": "55045171",
+      "bu": "BU.686610",
+      "fingerprintSHA256": "e0b466dc1fb62ab8e1869364ec0759972a56a3b9fcb897a4e25eeaf084866ec4",
+      "bytes": 1232644,
+      "pivotWGS84": [
+        18.356905680051685,
+        49.68069019904442
+      ],
+      "kotvaBpv": 297.00360107421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356776175208193,
+            49.68065216761373
+          ],
+          [
+            18.356812559380437,
+            49.68067808166499
+          ],
+          [
+            18.356826957903586,
+            49.68068176151579
+          ],
+          [
+            18.356829626132416,
+            49.68067730648436
+          ],
+          [
+            18.356841738508223,
+            49.68067932656114
+          ],
+          [
+            18.35685250043286,
+            49.68068316720579
+          ],
+          [
+            18.356849682428013,
+            49.68068770422773
+          ],
+          [
+            18.356947355163086,
+            49.680712840413264
+          ],
+          [
+            18.356978974851373,
+            49.68069328557633
+          ],
+          [
+            18.356973356551457,
+            49.680689457310514
+          ],
+          [
+            18.356979413551645,
+            49.68068248178411
+          ],
+          [
+            18.356988585109548,
+            49.68067721161539
+          ],
+          [
+            18.356999214412404,
+            49.680673555626065
+          ],
+          [
+            18.357004694644786,
+            49.68067737629253
+          ],
+          [
+            18.35704508334145,
+            49.680652438884124
+          ],
+          [
+            18.357069443387406,
+            49.680637357087065
+          ],
+          [
+            18.357098631233857,
+            49.68064491869457
+          ],
+          [
+            18.357099520634662,
+            49.680643433682036
+          ],
+          [
+            18.357111775974285,
+            49.68064329601151
+          ],
+          [
+            18.357119793161335,
+            49.68064472976576
+          ],
+          [
+            18.357130728296102,
+            49.680648309217716
+          ],
+          [
+            18.35713959923432,
+            49.68065385042804
+          ],
+          [
+            18.35713872154401,
+            49.68065524585243
+          ],
+          [
+            18.35718809264679,
+            49.680667978609236
+          ],
+          [
+            18.35715601816273,
+            49.68072080436204
+          ],
+          [
+            18.357114506574376,
+            49.68078944290923
+          ],
+          [
+            18.357078705531094,
+            49.68078034435348
+          ],
+          [
+            18.3570752064634,
+            49.68078583646068
+          ],
+          [
+            18.357073982375017,
+            49.68078775421877
+          ],
+          [
+            18.356920336894238,
+            49.68074825874439
+          ],
+          [
+            18.356901234777315,
+            49.680743327494525
+          ],
+          [
+            18.356744910188336,
+            49.680703052705034
+          ],
+          [
+            18.356739010295314,
+            49.680706698253445
+          ],
+          [
+            18.35672687695165,
+            49.68070377468412
+          ],
+          [
+            18.356707220712536,
+            49.68069457196223
+          ],
+          [
+            18.356708177932077,
+            49.680693632081265
+          ],
+          [
+            18.356682612551392,
+            49.68068708183147
+          ],
+          [
+            18.35668055758756,
+            49.68069003665316
+          ],
+          [
+            18.35664974809667,
+            49.68068211499387
+          ],
+          [
+            18.356651676704708,
+            49.68067906298581
+          ],
+          [
+            18.35662153414272,
+            49.68067135848846
+          ],
+          [
+            18.35660880155923,
+            49.68064855070408
+          ],
+          [
+            18.35660131757214,
+            49.680650484873674
+          ],
+          [
+            18.356594646523813,
+            49.68064407212991
+          ],
+          [
+            18.35659003723842,
+            49.68063678029466
+          ],
+          [
+            18.356588685481224,
+            49.68062903610919
+          ],
+          [
+            18.356596721735716,
+            49.6806271323348
+          ],
+          [
+            18.35658557080524,
+            49.680607118578195
+          ],
+          [
+            18.356586630961445,
+            49.68060645506184
+          ],
+          [
+            18.35664501222826,
+            49.68056834145821
+          ],
+          [
+            18.356774965275783,
+            49.68065291312175
+          ],
+          [
+            18.356776175208193,
+            49.68065216761373
+          ]
+        ]
+      ],
+      "areaM2": 374.3245499996102,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Viléma Závady 3679, Frýdek-Místek (Frýdek), SO62743104, BU.686610, ADR 55045171, map BU.31155799, IoU 0.92871. Google Street View pouze veřejná datovaná architektura: 09/2025 BtLxeYh5LWXcQmwUQ5FJBQ [49.6808046,18.356905] h180/pitch7 a 35, T3UQRUTOuk-nULfN4BeGKA [49.680868,18.3571656] h235/pitch12: výrazná veřejná obytně obchodní architektura, šedá omítka, tmavé cihlové pruhy, červené okenní rámy, spodní neprůhledné veřejné architektonické výlohové skupiny, dva široké a dva užší balkonové pásy s tenkými kovovými vodorovnými balustrádami a střešní stupně. Reálné vystupující balkony jsou v právním modelu aproximované zapuštěním, žádný přesah WFS; nezaměňovat za přesný detail. Pouze veřejná architektura; NEOBSAHUJE provozní vybavení, přístupy, interiéry, bezpečnost ani medicínské údaje; billboard a neověřené značky nejsou reprodukovány. Střešní zóny odvozeny z native, výrazné nejistoty P90 všech 1,545m/max15,081m, 52 nízkých návratů, zadní fasády neutrální. Právní společná hrana s SO20191359 veřejné hmoty již v batch-122; viz oddělené QA, žádné slučování. 637/3679 přesný právní styk 13.403337 m; hlavní hrana 13.282921 m: 108/108 stěnových a 36/36 střešních kontrol při skutečné lokální výšce, rozdíl střech .242609–2.942237 m; pevný celohranový svislý test 75/108 (33 mimo proměnnou střešní hranici), krátká koncová hrana nebyla přímo samostatně paprskována. Max vzdálenost .000001052 m a cross projekční překryv .000000842 m². Nutná společná nezávislá revize styků a zachování přesnějšího legacy. 1503 nativních DMP paprsků: P90 všech 1.545049 m, max 15.081070 m, nízkých 52; vyšší návraty P90 1.265465 m max 10.625069 m. 58 kontrol otvorů či konstrukcí, 2024 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-62743104-vilema-zavady-3679-studie-v1.glb.gz",
+      "compressedSHA256": "f95756daef68c3fb418348d0be5a9bacde3ebcc06c0109db65cad13a9860e740",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.31155799",
+        "iou": 0.9287146801113866
+      },
+      "addressAliases": [
+        "3679"
+      ],
+      "releaseGate": "BLOCKED_3679_DMP_BALCONY_AND_ADJOINING_637_REVIEW",
+      "pairedWith": [
+        "BP-20191359"
+      ]
+    }
+  ]
+}

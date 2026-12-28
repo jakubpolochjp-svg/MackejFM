@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-258",
+  "models": [
+    {
+      "modelId": "BP-27423875",
+      "file": "modely/BP-27423875-nove-dvory-podhuri-3544-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3544, Frýdek-Místek (Frýdek)",
+      "so": "27423875",
+      "am": "27956571",
+      "bu": "BU.2230445",
+      "fingerprintSHA256": "0ee6c56da721223d10997b644e1d38643249495a7a3104cec1dfcfaca9ae9aa9",
+      "bytes": 881092,
+      "pivotWGS84": [
+        18.371803460346037,
+        49.6751815042117
+      ],
+      "kotvaBpv": 302.83746337890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371842852883585,
+            49.67511779087888
+          ],
+          [
+            18.371905650735055,
+            49.67520028187944
+          ],
+          [
+            18.371763984363948,
+            49.67524492732451
+          ],
+          [
+            18.37170108155568,
+            49.675163242558895
+          ],
+          [
+            18.371842852883585,
+            49.67511779087888
+          ]
+        ]
+      ],
+      "areaM2": 116.11850000023847,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 3544, Frýdek-Místek (Frýdek), SO27423875, BU.2230445, ADR 27956571, map OB.114880452, IoU 0.94381. Google Street View pouze veřejná datovaná architektura: 09/2025 y4ILkai6wKB33H0hQyxerA [49.6753087,18.3719244] h212/pitch7 a h273/pitch6 potvrzuje přímo viditelné číslo 3544 a výrazný lososově červený severní plášť, čtyřčlenné kruhové okno, drobné bílé členěné okno a jednoduché neprůhledné světlé architektonické pole, tmavá krytina a tmavý nízký sokl. Geometricky přesný WFS obrys, native sedlová střecha a vyšší zadní západní část (tvar aproximován z DMP, bez vymýšlených fasád). Všechny nedoložené další strany neutrální, neřešit soukromé okolí ani přístup. ADR27956571 doložen uvnitř WFS. 465 nativních DMP paprsků: P90 všech 0.195670 m, max 3.983917 m, nízkých 1; vyšší návraty P90 0.194509 m max 1.271797 m. 7 kontrol otvorů či konstrukcí, 334 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27423875-nove-dvory-podhuri-3544-studie-v1.glb.gz",
+      "compressedSHA256": "aa6f4ce638c4557829847eb9dda73b878c24e890315f9155b76d81656b1d1ab1",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880452",
+        "iou": 0.943806777840444
+      },
+      "addressAliases": [
+        "3544"
+      ],
+      "releaseGate": "BLOCKED_3544_REAR_NATIVE_SOURCE_REVIEW"
+    }
+  ]
+}
