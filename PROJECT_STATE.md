@@ -1,4 +1,7 @@
 # MAČKEJ F-M — 20. 12. 2026
+## CITY732 · odlesky suchých povrchů
+- Blízká dlažba náměstí, chodníky a asfalt používají přibližný odlesk GGX, drsnost a odraz barvy oblohy podle úhlu pohledu. Využívá stávající textury a přibližuje osvětlení ze součtu přímého světla. Nezrcadlí okolní objekty. Výkon vypíná odlesky, Střední má 68 % a Vysoká 100 % síly efektu.
+- Proti 79a6f66 porovnáno 15 denních kamer, navíc čtyři záběry za soumraku a v noci (1080 × 608, dev/check-city.py --qa-gc-before-shots --light-cycle --turn --drive). Při pohledu shora na hřbitov a u panoramatu se lišil stav načítání. 37,4 m jízdy, otočení v režimu Výkon, dev/check-sky.py a 32 testů dev/test.sh prošly. Dobu GPU na běžném PC ověřit zvlášť.
 ## CITY732 · výpočet poloh a dohled ulic
 - Kořen scény má pevnou jednotkovou transformaci. Po načtení scény už Three.js nepřepočítává matice všech potomků při každém snímku. U statických vrstev ve světových souřadnicích zpřesněn dosah podle vzdálenosti od obdélníku v rovině XZ.
 - Výstup dev/check-city.py --qa-gc-before-shots --matrices --turn --drive --draws proti 86337bc. U brány shoda všech 13 719 matic s plným přepočtem, o 11 753 násobení méně. Medián aktualizace matic na tomto CPU 2,675 → 1,0 ms. Není to FPS.
