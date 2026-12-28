@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 294,
+  "models": [
+    {
+      "modelId": "BP-151517851",
+      "file": "modely/BP-151517851-nove-dvory-podhuri-3962-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3962, Frýdek-Místek (Frýdek)",
+      "so": "151517851",
+      "am": "87148269",
+      "bu": "BU.4423868",
+      "fingerprintSHA256": "16f7079db5bce82d66417190d3bba9ddf1d6c581ee76ace0878ad4fca006887a",
+      "bytes": 1046520,
+      "pivotWGS84": [
+        18.375463172105334,
+        49.67498671145035
+      ],
+      "kotvaBpv": 305.215576171875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375341056209926,
+            49.67496496415849
+          ],
+          [
+            18.375379760803302,
+            49.674959238194866
+          ],
+          [
+            18.375446961522258,
+            49.67494930130407
+          ],
+          [
+            18.375492030311957,
+            49.67494275156843
+          ],
+          [
+            18.3755039776974,
+            49.67497697319113
+          ],
+          [
+            18.375518559229807,
+            49.67497497625564
+          ],
+          [
+            18.375507780188663,
+            49.67494352568504
+          ],
+          [
+            18.375551721180276,
+            49.674937094496194
+          ],
+          [
+            18.375550714227924,
+            49.674934151841654
+          ],
+          [
+            18.37555806817682,
+            49.67493320195456
+          ],
+          [
+            18.37558618117755,
+            49.67501622340756
+          ],
+          [
+            18.37553597891981,
+            49.67502375469638
+          ],
+          [
+            18.375529387026884,
+            49.6750049858029
+          ],
+          [
+            18.375514402997123,
+            49.675006870420326
+          ],
+          [
+            18.375516737665926,
+            49.67501349518171
+          ],
+          [
+            18.375365728333534,
+            49.67503597657443
+          ],
+          [
+            18.375341056209926,
+            49.67496496415849
+          ]
+        ]
+      ],
+      "areaM2": 128.6846499986172,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "WORKING_SOURCE_QA_ONLY – pracovní zdroj Nové Dvory-Podhůří 3962, Frýdek-Místek (Frýdek), SO151517851, BU.4423868, ADR 87148269, map OB.1488015499, IoU 0.89863. Nové Dvory-Podhůří 3962 WFS exact cp, ADR87148269 point 0.176m outside legal polygon, WFS cp unique. Current 09/2025 32H3vEsDyBpiSI9P49gEpg [49.6748298,18.3755136] h5/pitch6 and bi2BZIKfiB56zPOIUbRjeg [49.6749096,18.3752531] h55/pitch6 establish individual white two-storey volume with dark frame, 3 upper and 2 lower glazing groups, generic dark architectural field, low right wing, narrow upper west group; other surfaces neutral. No private surrounding, actual access/operational or interior detail. Nativních DMP 515 paprsků: P90 všech 0.257637 m, max 7.054199 m, nízkých 11; vyšší návraty P90 0.201168 m max 3.719452 m; 13 kontrol otvorů či neprůhledných architektonických polí, 384 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. Tři sousedící samostatné právní objekty mají mezery; 3961–3962 2,762555m, 3962–3963 2,803163m; žádný projekční překryv. Nezaměňovat nebo neslučovat.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-151517851-nove-dvory-podhuri-3962-studie-v1.glb.gz",
+      "compressedSHA256": "4ec5e436c8e70536209287e3bb626cbcd54b213c1e36c327a642bafeff548205",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015499",
+        "iou": 0.8986264639826259
+      },
+      "addressAliases": [
+        "3962"
+      ],
+      "releaseGate": "BLOCKED_3962_CURRENT_REAR_NATIVE_EDGE_REVIEW",
+      "sourceValidationStatus": "WORKING_SOURCE_QA_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 297,
+  "models": [
+    {
+      "modelId": "BP-151517975",
+      "file": "modely/BP-151517975-nove-dvory-podhuri-3963-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3963, Frýdek-Místek (Frýdek)",
+      "so": "151517975",
+      "am": "87148366",
+      "bu": "BU.4423874",
+      "fingerprintSHA256": "da183af8c923539f7e1e7c468530aca54cdac772e7a51d826c8965b1ffad2fa8",
+      "bytes": 1043900,
+      "pivotWGS84": [
+        18.37570163782037,
+        49.6749006095224
+      ],
+      "kotvaBpv": 305.4158020019531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3757295897648,
+            49.67485680506956
+          ],
+          [
+            18.375741974805422,
+            49.6748908702164
+          ],
+          [
+            18.37575644159701,
+            49.67488868649444
+          ],
+          [
+            18.37574551269489,
+            49.67485731795921
+          ],
+          [
+            18.375789200818474,
+            49.6748506923484
+          ],
+          [
+            18.37578841159068,
+            49.6748482127998
+          ],
+          [
+            18.37579608832755,
+            49.67484691968832
+          ],
+          [
+            18.37582531778817,
+            49.67492991210382
+          ],
+          [
+            18.375773987871217,
+            49.67493756206747
+          ],
+          [
+            18.37576713146509,
+            49.674918688444414
+          ],
+          [
+            18.37575225050205,
+            49.67492084943941
+          ],
+          [
+            18.37575473492741,
+            49.674927392181914
+          ],
+          [
+            18.375683839816073,
+            49.67493793858239
+          ],
+          [
+            18.37560373764324,
+            49.67494978429108
+          ],
+          [
+            18.375578880468108,
+            49.674879122708674
+          ],
+          [
+            18.375617872749196,
+            49.6748733222286
+          ],
+          [
+            18.375659558098253,
+            49.67486712814097
+          ],
+          [
+            18.37568437135693,
+            49.674863436910755
+          ],
+          [
+            18.3757295897648,
+            49.67485680506956
+          ]
+        ]
+      ],
+      "areaM2": 128.98854999952232,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "WORKING_SOURCE_QA_ONLY – pracovní zdroj Nové Dvory-Podhůří 3963, Frýdek-Místek (Frýdek), SO151517975, BU.4423874, ADR 87148366, map OB.1488015498, IoU 0.89454. Nové Dvory-Podhůří 3963 exact WFS and ADR87148366 inside. 09/2025 63w3Igxtfvw64sFrLPQXOQ [49.6747468,18.375805] h5/pitch6 and bi2BZIKfiB56zPOIUbRjeg [49.6749096,18.3752531] h55/pitch6 show separate eastern white two-storey volume with 3 upper groups, 2 lower glazing groups and nonfunctional dark architectural field, low right wing, plain east wall visible, unknown rear neutral. Native DMP has low returns and roof boundary conflict. No reconstruction of private surroundings, access or interiors. Nativních DMP 520 paprsků: P90 všech 0.636234 m, max 6.709305 m, nízkých 31; vyšší návraty P90 0.345530 m max 2.168686 m; 12 kontrol otvorů či neprůhledných architektonických polí, 364 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. Tři sousedící samostatné právní objekty mají mezery; 3961–3962 2,762555m, 3962–3963 2,803163m; žádný projekční překryv. Nezaměňovat nebo neslučovat.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-151517975-nove-dvory-podhuri-3963-studie-v1.glb.gz",
+      "compressedSHA256": "3b6556b50b495b07be5e2b710b89939f584cb2f080802e51f5989463ee8b66ee",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015498",
+        "iou": 0.8945404492201903
+      },
+      "addressAliases": [
+        "3963"
+      ],
+      "releaseGate": "BLOCKED_3963_NATIVE_EDGE_AND_REAR_REVIEW",
+      "sourceValidationStatus": "WORKING_SOURCE_QA_ONLY"
+    }
+  ]
+}

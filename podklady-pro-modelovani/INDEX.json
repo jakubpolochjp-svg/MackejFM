@@ -3282,5 +3282,65 @@
     "manifest": "incoming-models/2026-12-28/batch-293/manifest.json",
     "status": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY",
     "releaseGate": "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3962, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-151517851",
+    "mapId": "OB.1488015499",
+    "fallbackIds": [],
+    "sha256": "16f7079db5bce82d66417190d3bba9ddf1d6c581ee76ace0878ad4fca006887a",
+    "gzipSHA256": "4ec5e436c8e70536209287e3bb626cbcd54b213c1e36c327a642bafeff548205",
+    "path": "incoming-models/2026-12-28/batch-294/BP-151517851-nove-dvory-podhuri-3962-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-294/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3962_CURRENT_REAR_NATIVE_EDGE_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3790, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-94247421",
+    "mapId": "OB.654058815",
+    "fallbackIds": [],
+    "sha256": "353f85c98ce231438f4a7f42d6c47bee244bd3e09545cc3dfa694d4efa12ebd2",
+    "gzipSHA256": "6c3f6eb45385571494d566aab3ecc0badc96e57aaf78679ed31b891db0f00366",
+    "path": "incoming-models/2026-12-28/batch-295/BP-94247421-nove-dvory-kamenec-3790-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-295/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3790_PARTIAL_NORTH_FACADE_SOURCE"
+  },
+  {
+    "address": "Nové Dvory-Kamenec – samostatný vedlejší objekt bez č.p., Frýdek-Místek (Frýdek)",
+    "modelId": "BP-46622632",
+    "mapId": "OB.114880177",
+    "fallbackIds": [],
+    "sha256": "de1ccbd9dfc626fb2ad25cf8ae1e6edf75929c1f9ab3c204cd159c59c1a718f8",
+    "gzipSHA256": "901e9cc6b60b66a7d69daff670c33c6614d2ebb471a463fda2a2f185360b5326",
+    "path": "incoming-models/2026-12-28/batch-296/BP-46622632-nove-dvory-kamenec-general-hall-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-296/manifest.json",
+    "status": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY",
+    "releaseGate": "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3963, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-151517975",
+    "mapId": "OB.1488015498",
+    "fallbackIds": [],
+    "sha256": "da183af8c923539f7e1e7c468530aca54cdac772e7a51d826c8965b1ffad2fa8",
+    "gzipSHA256": "3b6556b50b495b07be5e2b710b89939f584cb2f080802e51f5989463ee8b66ee",
+    "path": "incoming-models/2026-12-28/batch-297/BP-151517975-nove-dvory-podhuri-3963-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-297/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3963_NATIVE_EDGE_AND_REAR_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3961, Frýdek-Místek (Frýdek) (WFS označení; ADR mimo stopu)",
+    "modelId": "BP-151198977",
+    "mapId": "OB.1488015500",
+    "fallbackIds": [],
+    "sha256": "f4711dd179b7d8337ebe521fd94d6bb8e62959353d0dd77cce442be9a66ef37f",
+    "gzipSHA256": "7839ececae4bcf7b32ad8b1e480651475f1b8f6a096ec1e915479aef3d1dd451",
+    "path": "incoming-models/2026-12-28/batch-298/BP-151198977-nove-dvory-podhuri-3961-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-298/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3961_ADDRESS_POINT_OUTSIDE_LEGAL_REVIEW"
   }
 ]

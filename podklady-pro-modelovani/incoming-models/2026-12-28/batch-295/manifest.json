@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 295,
+  "models": [
+    {
+      "modelId": "BP-94247421",
+      "file": "modely/BP-94247421-nove-dvory-kamenec-3790-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3790, Frýdek-Místek (Frýdek)",
+      "so": "94247421",
+      "am": "78425913",
+      "bu": "BU.446388",
+      "fingerprintSHA256": "353f85c98ce231438f4a7f42d6c47bee244bd3e09545cc3dfa694d4efa12ebd2",
+      "bytes": 830288,
+      "pivotWGS84": [
+        18.376864975522924,
+        49.67861204806948
+      ],
+      "kotvaBpv": 309.2710876464844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.376962899397018,
+            49.67864641166633
+          ],
+          [
+            18.37677468259873,
+            49.678654492515356
+          ],
+          [
+            18.37676732349267,
+            49.67857757305107
+          ],
+          [
+            18.376955102458403,
+            49.67856964867111
+          ],
+          [
+            18.376962899397018,
+            49.67864641166633
+          ]
+        ]
+      ],
+      "areaM2": 116.44710000116515,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3790, Frýdek-Místek (Frýdek), SO94247421, BU.446388, ADR 78425913, map OB.654058815, IoU 0.91049. Nové Dvory-Kamenec 3790 WFS exact cp, ADR78425913 inside. 09/2025 DiBLZtqnlC0W0BA4b7TSjQ [49.678786,18.3768249] h180/pitch6 and XiWeVk3021llMtMPi286_g [49.6788152,18.3770134] h220/pitch6 confirm pale gray flat one-storey north facade, five public visible glazing groups with wider end panels, broad dark nonfunctional architectural field. Bottom and side obscured/uncertain, left neutral; no detailed access or private surroundings. PARTIAL_SOURCE_ONLY. Nativních DMP 464 paprsků: P90 všech 0.116987 m, max 4.221550 m, nízkých 8; vyšší návraty P90 0.108875 m max 0.272881 m; 6 kontrol otvorů či neprůhledných architektonických polí, 198 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-94247421-nove-dvory-kamenec-3790-studie-v1.glb.gz",
+      "compressedSHA256": "6c3f6eb45385571494d566aab3ecc0badc96e57aaf78679ed31b891db0f00366",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.654058815",
+        "iou": 0.9104858085462997
+      },
+      "addressAliases": [
+        "3790"
+      ],
+      "releaseGate": "BLOCKED_3790_PARTIAL_NORTH_FACADE_SOURCE",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}
