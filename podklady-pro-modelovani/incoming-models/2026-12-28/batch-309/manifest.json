@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 309,
+  "models": [
+    {
+      "modelId": "BP-100086497",
+      "file": "modely/BP-100086497-nove-dvory-podhuri-3831-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3831, Frýdek-Místek (Frýdek)",
+      "so": "100086497",
+      "am": "80288812",
+      "bu": "BU.350638",
+      "fingerprintSHA256": "260bbfb99bdf4e24a7febe8afb8b6bccc11d2ce14e5ebf860782d0b8444794ca",
+      "bytes": 772864,
+      "pivotWGS84": [
+        18.37456455389495,
+        49.67495449719858
+      ],
+      "kotvaBpv": 304.1820983886719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374518212862583,
+            49.67503105779565
+          ],
+          [
+            18.374472144546417,
+            49.67489805492107
+          ],
+          [
+            18.37461074616678,
+            49.67487796151299
+          ],
+          [
+            18.374657114299016,
+            49.67501080030753
+          ],
+          [
+            18.374518212862583,
+            49.67503105779565
+          ]
+        ]
+      ],
+      "areaM2": 155.54109999993423,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Podhůří 3831, Frýdek-Místek (Frýdek), SO100086497, BU.350638, ADR 80288812, map OB.687741564, IoU 0.94401. Street View 09/2025 pano YAfn1m3YxhnuvtkG8gnTrw (49.6750401, 18.3748409; h248, pitch6). Samostatný nízký dům s tlumenou okrovou omítkou, tmavou nativně odhadnutou střechou a čtyřmi skupinami oken veřejně viditelné východní fasády. Rozměry a tón jsou pracovní interpretací, zbytek fasád neutrální, nízké nativní návraty jsou okrajové a nelze je pokládat za důkaz zpřístupnění jiných fasád. Nativních DMP 621 paprsků: P90 všech 0.375816 m, max 2.995598 m, nízkých 15; vyšší návraty P90 0.293372 m max 0.960815 m; 5 kontrol otvorů či neprůhledných architektonických polí, 175 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100086497-nove-dvory-podhuri-3831-studie-v1.glb.gz",
+      "compressedSHA256": "6e905df1b4eaa5905d910809e0c66e14817bc0912c715650c5c01d2a8362370c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.687741564",
+        "iou": 0.9440055327128801
+      },
+      "addressAliases": [
+        "3831"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

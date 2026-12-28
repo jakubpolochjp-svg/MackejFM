@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 312,
+  "models": [
+    {
+      "modelId": "BP-88731791",
+      "file": "modely/BP-88731791-nove-dvory-kamenec-3771-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3771, Frýdek-Místek (Frýdek)",
+      "so": "88731791",
+      "am": "75890151",
+      "bu": "BU.512476",
+      "fingerprintSHA256": "ae8bf1fd62c264b4e6ab1d61daec139295a94a65a49ab5d75d95278be7a5bc30",
+      "bytes": 797764,
+      "pivotWGS84": [
+        18.376362265915997,
+        49.67829115773825
+      ],
+      "kotvaBpv": 308.7843017578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37626848147613,
+            49.67825045638944
+          ],
+          [
+            18.376389626309635,
+            49.678248080352176
+          ],
+          [
+            18.37639051975167,
+            49.67826256630884
+          ],
+          [
+            18.376452277397977,
+            49.67826135304179
+          ],
+          [
+            18.376455640194653,
+            49.678333722219534
+          ],
+          [
+            18.37636239981112,
+            49.678335373636344
+          ],
+          [
+            18.376361642415528,
+            49.678321977914294
+          ],
+          [
+            18.376272153126525,
+            49.67832365461245
+          ],
+          [
+            18.37626848147613,
+            49.67825045638944
+          ]
+        ]
+      ],
+      "areaM2": 110.61995000069375,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3771, Frýdek-Místek (Frýdek), SO88731791, BU.512476, ADR 75890151, map OB.654058812, IoU 0.90385. Street View 09/2025 p59Kvvwzbqs_EKrlofaPqw (49.6784319, 18.3762967; h150, pitch6) potvrzuje veřejně viditelnou severní fasádu se dvěma vzájemně posunutými objemy, šedomodrým pásem, světle modro-bílou omítkou, dvěma širokými západními a třemi úzkými východními skupinami oken. WzZ7EC_3pgUw0NWbElOP3Q (49.6784286, 18.3764396; h180) je částečně zakryt zelení. Neověřené strany neutrální. Nativních DMP 441 paprsků: P90 všech 0.087936 m, max 3.636238 m, nízkých 1; vyšší návraty P90 0.087717 m max 0.316292 m; 7 kontrol otvorů či neprůhledných architektonických polí, 227 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-88731791-nove-dvory-kamenec-3771-studie-v1.glb.gz",
+      "compressedSHA256": "d3041c3ae76e41502e84c2a7fc75f524b84836ed48ab254850c498da30d5d0b8",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.654058812",
+        "iou": 0.903846276282405
+      },
+      "addressAliases": [
+        "3771"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

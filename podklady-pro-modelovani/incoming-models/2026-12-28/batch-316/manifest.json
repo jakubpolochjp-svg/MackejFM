@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 316,
+  "models": [
+    {
+      "modelId": "BP-20198841",
+      "file": "modely/BP-20198841-nove-dvory-kamenec-1959-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 1959, Frýdek-Místek (Frýdek)",
+      "so": "20198841",
+      "am": "20434871",
+      "bu": "BU.2442004",
+      "fingerprintSHA256": "c2e7c387727da92bf387c9468f5fef1493af17985bfeeff9c1b79c2a55841b7c",
+      "bytes": 989740,
+      "pivotWGS84": [
+        18.377578244196325,
+        49.67909690652832
+      ],
+      "kotvaBpv": 309.70648193359375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.377673737783205,
+            49.679066903327445
+          ],
+          [
+            18.37765922152484,
+            49.67914523932869
+          ],
+          [
+            18.377532175351945,
+            49.67913312685085
+          ],
+          [
+            18.37753153738435,
+            49.67913588900521
+          ],
+          [
+            18.377494790367585,
+            49.679132970853345
+          ],
+          [
+            18.37748556326138,
+            49.67913228421531
+          ],
+          [
+            18.377505902563026,
+            49.67904127443688
+          ],
+          [
+            18.37755347503671,
+            49.67904541805813
+          ],
+          [
+            18.37755122265164,
+            49.67905630264339
+          ],
+          [
+            18.377673737783205,
+            49.679066903327445
+          ]
+        ]
+      ],
+      "areaM2": 114.08139999928987,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 1959, Frýdek-Místek (Frýdek), SO20198841, BU.2442004, ADR 20434871, map OB.114880066, IoU 0.90465. Street View 09/2025 SlXw03aZeClpzS2jQB1R2w (49.6788511,18.3776076; h0, pitch6). Územní přiřazení z polohy konkrétního domu a vlastní WFS geometrie; nápis čísla nerozlišen. Růžový historický štít s dvěma dolními, dvěma horními a malým středovým oknem, světlejší štít, vodorovný pás, nízký západní výstupek. Zbytek neutrální, vzdálený sousední 1169 nelze totožně přiřadit.\nPřesně navazující samostatný právní objekt 1169 musí být posuzován společně; jeho aktuální fasáda zatím nedostupná. Neimportovat jen jednu polovinu bez společné kontroly střechy a stěny.\nPřesná společná hranice WFS 1959–1169 je 9,578190 m; projekční překryv modelu vůči stopě 1169 je 2,3653e−7 m². Nativních DMP 464 paprsků: P90 všech 0.469022 m, max 7.170609 m, nízkých 13; vyšší návraty P90 0.400681 m max 1.127701 m; 8 kontrol otvorů či neprůhledných architektonických polí, 278 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198841-nove-dvory-kamenec-1959-studie-v1.glb.gz",
+      "compressedSHA256": "e9da7808dd993629efada9f26bb81a66fb7475dfaa1195171bcf81eae00317c8",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880066",
+        "iou": 0.9046452755481204
+      },
+      "addressAliases": [
+        "1959"
+      ],
+      "releaseGate": "BLOCKED_SHARED_WALL_1959_1169_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

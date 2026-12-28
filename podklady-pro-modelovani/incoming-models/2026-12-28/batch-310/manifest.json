@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 310,
+  "models": [
+    {
+      "modelId": "BP-95318259",
+      "file": "modely/BP-95318259-nove-dvory-kamenec-3807-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3807, Frýdek-Místek (Frýdek)",
+      "so": "95318259",
+      "am": "78748747",
+      "bu": "BU.422267",
+      "fingerprintSHA256": "c0097dfcdf2a6080ddadd93c6923225a6ce5e5be0129d1cbc3e93cdcc31abccb",
+      "bytes": 876012,
+      "pivotWGS84": [
+        18.375716085744198,
+        49.67837489295561
+      ],
+      "kotvaBpv": 308.5699157714844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37579879250174,
+            49.67836336891343
+          ],
+          [
+            18.375829386247812,
+            49.678388958869185
+          ],
+          [
+            18.375663650698993,
+            49.67847208038232
+          ],
+          [
+            18.375578992080523,
+            49.67840147598395
+          ],
+          [
+            18.375631846036093,
+            49.6783746903534
+          ],
+          [
+            18.375735630517372,
+            49.67832200602433
+          ],
+          [
+            18.375692893921602,
+            49.678286095003706
+          ],
+          [
+            18.375746910577185,
+            49.67825892197816
+          ],
+          [
+            18.37582483758765,
+            49.67832356256144
+          ],
+          [
+            18.37577886011455,
+            49.67834666521459
+          ],
+          [
+            18.37579879250174,
+            49.67836336891343
+          ]
+        ]
+      ],
+      "areaM2": 193.18354999873387,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3807, Frýdek-Místek (Frýdek), SO95318259, BU.422267, ADR 78748747, map OB.654058816, IoU 0.91740. Street View 09/2025 qiyefrOFg8OMO718rYI76Q (49.678515, 18.3757684; h180, pitch6) s viditelným označením 3807. Světlá nízká uliční fasáda, tmavší mělká střecha a čtyři rozdílné skupiny oken v hnědých rámech. Šikmá orientace a přilehlé křídlo odvozeny z konkrétní WFS geometrie, složitější střešní fit má nízké nativní okrajové návraty. Ostatní fasády neutrální bez vymyšlených otvorů. Nativních DMP 773 paprsků: P90 všech 0.553415 m, max 4.538734 m, nízkých 27; vyšší návraty P90 0.368348 m max 1.141716 m; 7 kontrol otvorů či neprůhledných architektonických polí, 222 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-95318259-nove-dvory-kamenec-3807-studie-v1.glb.gz",
+      "compressedSHA256": "e4c32c84dec215560c1eeaeac99a5387b1155e1d048fec29a5765ede53970ea2",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.654058816",
+        "iou": 0.917395481344442
+      },
+      "addressAliases": [
+        "3807"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}
