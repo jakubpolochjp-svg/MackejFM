@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 06/2023 public Street View, current exterior not verified",
+  "batch": 391,
+  "models": [
+    {
+      "modelId": "BP-90625781",
+      "file": "modely/BP-90625781-podhuri-3774-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3774, Frýdek-Místek (Frýdek)",
+      "so": "90625781",
+      "am": "77563743",
+      "bu": "BU.491553",
+      "fingerprintSHA256": "78bf6512b257378aa82bd5a41f6c6ba3d1d5ca4441e5d60e665cc708dd0f4ebc",
+      "bytes": 1247860,
+      "pivotWGS84": [
+        18.380872370229106,
+        49.67404944194213
+      ],
+      "kotvaBpv": 307.4346618652344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.380701497266415,
+            49.67405959156431
+          ],
+          [
+            18.380746005973307,
+            49.67401781926616
+          ],
+          [
+            18.380764227083084,
+            49.67402630756579
+          ],
+          [
+            18.380789420321868,
+            49.674002604955284
+          ],
+          [
+            18.38082571199749,
+            49.673968412567255
+          ],
+          [
+            18.38082859750747,
+            49.6739697437912
+          ],
+          [
+            18.380940238062603,
+            49.67401998827123
+          ],
+          [
+            18.38095265089155,
+            49.67400794641108
+          ],
+          [
+            18.38103033234562,
+            49.6740424331817
+          ],
+          [
+            18.381033344253563,
+            49.67404386156127
+          ],
+          [
+            18.380942563663645,
+            49.67412920449592
+          ],
+          [
+            18.38080814790437,
+            49.674069139257014
+          ],
+          [
+            18.380781006381174,
+            49.67409499080124
+          ],
+          [
+            18.380701497266415,
+            49.67405959156431
+          ]
+        ]
+      ],
+      "areaM2": 208.70714999939864,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "MIXED_DATE_SOURCE_ONLY – pracovní zdroj Nové Dvory-Podhůří 3774, Frýdek-Místek (Frýdek), SO90625781, BU.491553, ADR 77563743, map OB.627876362, IoU 0.92474. Nové Dvory-Podhůří 3774, SO90625781, mapa OB.627876362 IoU .924740. Nejnovější dostupný přiřazený veřejný Street View 06/2023 ZcQ7mbpfTDSMNdk6HSsSbA [49.6739779,18.3806464] h66.87, doplňkový sousední pohled B395MjZN87osN3IwcIEzWA [49.6738181,18.3808419] h0, také 06/2023. Krémově béžová omítka, hnědý sokl, široké neprůhledné dřevěné pole, menší hnědé vizuální pole a jedna nízká široká tmavě rámovaná dvojice. Dva nativně fitované hipped roof objemy, zjednodušená plošná fotovoltaická vizuální pole pouze uvnitř právní stopy a komínová hmota dle doloženého 2023 exteriéru a ortofota. Fasáda po 2023 není ověřená; neznámé plochy neutrální, nefunkční architektura, žádný přesah okapu ani provozní detaily. MIXED_DATE_SOURCE_ONLY. Nativních DMP 838 paprsků: P90 všech 0.258923 m, max 0.831062 m, nízkých 0; vyšší návraty P90 0.259065 m max 0.831062 m; 3 kontrol otvorů či neprůhledných architektonických polí, 546 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-90625781-podhuri-3774-studie-v1.glb.gz",
+      "compressedSHA256": "1e6a59071b0753e5ae9954a39bf59ec6c8a3a08ab3eb273ca5e252a0d5760e1b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.627876362",
+        "iou": 0.9247395175498021
+      },
+      "addressAliases": [
+        "3774"
+      ],
+      "releaseGate": "BLOCKED_3774_HISTORICAL_2023_PV_FACADE_CURRENT_REVIEW",
+      "sourceValidationStatus": "MIXED_DATE_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

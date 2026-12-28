@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 06/2023 public Street View, current exterior not verified",
+  "batch": 392,
+  "models": [
+    {
+      "modelId": "BP-118512579",
+      "file": "modely/BP-118512579-podhuri-3904-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3904, Frýdek-Místek (Frýdek)",
+      "so": "118512579",
+      "am": "84663847",
+      "bu": "BU.197618",
+      "fingerprintSHA256": "f2288f8adb78c7a58cb986388924ac2dc8e33811469f087c4d2fb8902afcd6b9",
+      "bytes": 923852,
+      "pivotWGS84": [
+        18.381367594072817,
+        49.673890845921676
+      ],
+      "kotvaBpv": 307.4359130859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.381478188339912,
+            49.673975044819684
+          ],
+          [
+            18.381186924625236,
+            49.67387236312954
+          ],
+          [
+            18.381241276641084,
+            49.673807309549154
+          ],
+          [
+            18.38142738799797,
+            49.67387291570066
+          ],
+          [
+            18.3814372807391,
+            49.673861006312464
+          ],
+          [
+            18.38154283529982,
+            49.67389819400931
+          ],
+          [
+            18.381478188339912,
+            49.673975044819684
+          ]
+        ]
+      ],
+      "areaM2": 210.06929999962094,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "MIXED_DATE_SOURCE_ONLY – pracovní zdroj Nové Dvory-Podhůří 3904, Frýdek-Místek (Frýdek), SO118512579, BU.197618, ADR 84663847, map OB.1180263549, IoU 0.92759. Nové Dvory-Podhůří 3904, SO118512579, mapa OB.1180263549 IoU .927593. Adresa odpovídá právnímu objektu a ortofotu. Nejnovější dostupný veřejný Street View 06/2023 B395MjZN87osN3IwcIEzWA [49.6738181,18.3808419] h90 a doplňkový částečný 06/2023 ZcQ7mbpfTDSMNdk6HSsSbA, zobrazení 3904 vedle 3774; dlouhá světlá nízká hmota, tmavošedá valbová střecha, tmavý sokl, široké neprůhledné vizuální pole a tři viditelné malé skupiny prosklení na delší straně. Přibližná komínová architektonická hmota doložená fotem a ortofotem; chybí současné průčelí 2024+, další plochy neutrální, nepřidávat soukromé ani provozní detaily. Právně samostatná 3774 a 3904, mezera 21.993698m, bez překryvu. MIXED_DATE_SOURCE_ONLY. Nativních DMP 840 paprsků: P90 všech 0.537245 m, max 3.881462 m, nízkých 18; vyšší návraty P90 0.439666 m max 1.274910 m; 4 kontrol otvorů či neprůhledných architektonických polí, 200 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-118512579-podhuri-3904-studie-v1.glb.gz",
+      "compressedSHA256": "f07abcb3102e3a4da101f871b374b8c13ac1b511977e5f23e3c9f45df0f6693d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1180263549",
+        "iou": 0.9275927212225806
+      },
+      "addressAliases": [
+        "3904"
+      ],
+      "releaseGate": "BLOCKED_3904_HISTORICAL_2023_CURRENT_FACADE_NATIVE_EDGE_REVIEW",
+      "sourceValidationStatus": "MIXED_DATE_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

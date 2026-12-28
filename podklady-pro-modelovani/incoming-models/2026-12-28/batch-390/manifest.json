@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 10/2025 public Street View, partial facade",
+  "batch": 390,
+  "models": [
+    {
+      "modelId": "BP-93393881",
+      "file": "modely/BP-93393881-podhuri-3781-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3781, Frýdek-Místek (Frýdek)",
+      "so": "93393881",
+      "am": "78042682",
+      "bu": "BU.453649",
+      "fingerprintSHA256": "c10c30227229d2234e641491dc49e0ba3fb1fde5690c3925cc5c0f9d72c9f32e",
+      "bytes": 913092,
+      "pivotWGS84": [
+        18.378758248102542,
+        49.67424352770348
+      ],
+      "kotvaBpv": 305.52569580078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.378645449569323,
+            49.67417339735491
+          ],
+          [
+            18.378806741837113,
+            49.67418188376531
+          ],
+          [
+            18.37879975033749,
+            49.67423663125035
+          ],
+          [
+            18.378923469097856,
+            49.674243236956684
+          ],
+          [
+            18.37891626571832,
+            49.674300679740384
+          ],
+          [
+            18.378631289189286,
+            49.674285318826136
+          ],
+          [
+            18.378645449569323,
+            49.67417339735491
+          ]
+        ]
+      ],
+      "areaM2": 203.39210000270302,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Podhůří 3781, Frýdek-Místek (Frýdek), SO93393881, BU.453649, ADR 78042682, map OB.266050455, IoU 0.91803. Nové Dvory-Podhůří 3781, SO93393881, mapa OB.266050455 IoU .918032. Veřejný Street View 10/2025 WnC9HHdWM61ksaqpuvkmvg [49.6740697,18.3789034] h335.20; správná adresa i právní L tvar, světle bílá omítka a tmavá valbová krytina. Levý uliční široký prosklený členěný otvor, jedna hnědě rámovaná dvojice a vpravo částečně doložené červené neprůhledné vizuální pole zakryté porostem. Dvě samostatně fitované valbové soustavy, aproximovaná komínová architektonická hmota podle aktuálního pohledu a ortofota; přesah střechy mimo právní stopu nezahrnut. Všechny nedoložené fasády neutrální, pouze nefunkční architektonický exteriér. Nativních DMP 834 paprsků: P90 všech 0.330092 m, max 4.500114 m, nízkých 5; vyšší návraty P90 0.283127 m max 1.070518 m; 5 kontrol otvorů či neprůhledných architektonických polí, 226 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-93393881-podhuri-3781-studie-v1.glb.gz",
+      "compressedSHA256": "e74df4022b5b69df1ea0f533a7a77ca760744dd09f682129b377aae278c5b184",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.266050455",
+        "iou": 0.9180322690680309
+      },
+      "addressAliases": [
+        "3781"
+      ],
+      "releaseGate": "BLOCKED_3781_PARTIAL_CURRENT_FACADE_NATIVE_EDGE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}
