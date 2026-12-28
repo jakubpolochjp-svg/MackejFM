@@ -2766,5 +2766,53 @@
     "manifest": "incoming-models/2026-12-28/batch-249-250/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_605_PARTIAL_LOWER_604_606_JOIN_REVIEW"
+  },
+  {
+    "address": "Sadová 606, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20191065",
+    "mapId": "BU.29274697",
+    "fallbackIds": [],
+    "sha256": "e1a44c9796d45553cf1d441cec7f0702ec5c71d111c32b5b8a3a1e3ed8ae859e",
+    "gzipSHA256": "8fba61aad936e308cd74af536a1078ee16af92907b4de80c2f75608faf3ebb08",
+    "path": "incoming-models/2026-12-28/batch-251/BP-20191065-sadova-606-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-251/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_606_604_605_AND_20193548_JOIN_REAR_REVIEW"
+  },
+  {
+    "address": "Sadová 609, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20191090",
+    "mapId": "BU.29274698",
+    "fallbackIds": [],
+    "sha256": "304bd240655015e4cc0fc31bee65596124e7ba4016d32c26b556bd1bb8e9dc05",
+    "gzipSHA256": "e3c8013cb8821a865d0c341557cf395f42ff113ceeac05c51a1a62e1b0920b28",
+    "path": "incoming-models/2026-12-28/batch-252/BP-20191090-sadova-609-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-252/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_609_3469_SHARED_ROOF_REAR_SOURCE"
+  },
+  {
+    "address": "Slavíčkova 1977, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199023",
+    "mapId": "OB.91708546",
+    "fallbackIds": [],
+    "sha256": "e7cfc50e7092c00c90dee349d4fac9dc9f75efc7655c50f4ae2570e71c109b14",
+    "gzipSHA256": "5b24f0151cf4906a52b161bbcc9b80e3dee8303ddc8835509f9515f918dac43a",
+    "path": "incoming-models/2026-12-28/batch-253/BP-20199023-slavickova-1977-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-253/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1977_NATIVE_REAR_EXTENSION_REVIEW"
+  },
+  {
+    "address": "Slavíčkova 2346, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20202296",
+    "mapId": "OB.91708363",
+    "fallbackIds": [],
+    "sha256": "18758d3f4a71136a310d7b51a679a1f67ed791176d5e5c2455cfdcbb6894362b",
+    "gzipSHA256": "1c19f0cb12659890b174457191e0b964514c0314688c2bbcbadb2830636058db",
+    "path": "incoming-models/2026-12-28/batch-254/BP-20202296-slavickova-2346-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-254/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2346_PARTIAL_LEGAL_FACADE_EXTENSION_MAP_REVIEW"
   }
 ]

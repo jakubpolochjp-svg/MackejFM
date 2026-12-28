@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + August/September 2025 public Street View + official orthophoto",
+  "batch": "batch-253",
+  "models": [
+    {
+      "modelId": "BP-20199023",
+      "file": "modely/BP-20199023-slavickova-1977-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 1977, Frýdek-Místek (Frýdek)",
+      "so": "20199023",
+      "am": "20435053",
+      "bu": "BU.2432118",
+      "fingerprintSHA256": "e7cfc50e7092c00c90dee349d4fac9dc9f75efc7655c50f4ae2570e71c109b14",
+      "bytes": 985432,
+      "pivotWGS84": [
+        18.370823609332003,
+        49.67669918359935
+      ],
+      "kotvaBpv": 306.2737731933594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37089186098665,
+            49.67674116625492
+          ],
+          [
+            18.370867443664082,
+            49.676741810415315
+          ],
+          [
+            18.370783317955556,
+            49.67674395778507
+          ],
+          [
+            18.37075987872515,
+            49.67674456540662
+          ],
+          [
+            18.37075603728961,
+            49.67665673966211
+          ],
+          [
+            18.370886959438046,
+            49.6766540041614
+          ],
+          [
+            18.37089186098665,
+            49.67674116625492
+          ]
+        ]
+      ],
+      "areaM2": 92.43860000034256,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slavíčkova 1977, Frýdek-Místek (Frýdek), SO20199023, BU.2432118, ADR 20435053, map OB.91708546, IoU 0.91068. Google Street View (pouze veřejné datované pohledy): 09/2025 YdsMHnRmgNeWSjb3hxNRzw [49.676663,18.3709604] h292/pitch6 dokládá východní krémový štít: tři nestejně vysoko posazené dolní hnědé rámy, dvě horní okna různé velikosti, ochrové lemování, dva drobné soklové obdélníky a teplý kamenný sokl. 08/2025 U7GZ-NFbYfXHQ0q7dK78dA [49.676538,18.3707525] h0/pitch7 potvrzuje červenou plechovou sedlovou střechu s výrazným širokým jižním zvýšeným křížovým vikýřem a zdrojově viditelným malým komínem (poloha a výška aproximované), dva dolní a jeden horní hnědý dvojitý rám. Nativní křížení střechy odvozeno z výšek. Štítek Google 2346/1984 neodpovídá ověřenému SO20199023; přiřazení podle WFS/ADR a přesného pohledu. Ortograficky patrná severní střešní projekce mimo právní půdorys není modelována, neověřené vedlejší fasády neutrální. Zachovat přesnější legacy. 369 nativních DMP paprsků: P90 všech 0.362067 m, max 8.168892 m, nízkých 5; vyšší návraty P90 0.334194 m max 1.533447 m. 13 kontrol otvorů, 512 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199023-slavickova-1977-studie-v1.glb.gz",
+      "compressedSHA256": "5b24f0151cf4906a52b161bbcc9b80e3dee8303ddc8835509f9515f918dac43a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708546",
+        "iou": 0.9106787703465281
+      },
+      "addressAliases": [
+        "1977"
+      ],
+      "releaseGate": "BLOCKED_1977_NATIVE_REAR_EXTENSION_REVIEW"
+    }
+  ]
+}

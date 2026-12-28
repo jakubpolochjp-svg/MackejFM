@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + August/September 2025 public Street View + official orthophoto",
+  "batch": "batch-252",
+  "models": [
+    {
+      "modelId": "BP-20191090",
+      "file": "modely/BP-20191090-sadova-609-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 609, Frýdek-Místek (Frýdek)",
+      "so": "20191090",
+      "am": "20427093",
+      "bu": "BU.2428338",
+      "fingerprintSHA256": "304bd240655015e4cc0fc31bee65596124e7ba4016d32c26b556bd1bb8e9dc05",
+      "bytes": 938648,
+      "pivotWGS84": [
+        18.358056748245428,
+        49.6823516817249
+      ],
+      "kotvaBpv": 300.8900146484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358077733584004,
+            49.682267851124436
+          ],
+          [
+            18.35803533651684,
+            49.6822592021132
+          ],
+          [
+            18.35798412166633,
+            49.68236484381626
+          ],
+          [
+            18.358283684472585,
+            49.68242644211022
+          ],
+          [
+            18.358244741521812,
+            49.682509479074646
+          ],
+          [
+            18.358203487525405,
+            49.682607006558484
+          ],
+          [
+            18.35812239048084,
+            49.68258801717861
+          ],
+          [
+            18.358138929870186,
+            49.6825455252949
+          ],
+          [
+            18.357939256907358,
+            49.6825123419047
+          ],
+          [
+            18.357943175075903,
+            49.682504707250786
+          ],
+          [
+            18.357969331293788,
+            49.6824535407889
+          ],
+          [
+            18.357890242281236,
+            49.682437278458735
+          ],
+          [
+            18.357763085910438,
+            49.682411062412626
+          ],
+          [
+            18.357807047040176,
+            49.682327940747825
+          ],
+          [
+            18.35785811731244,
+            49.68222021579515
+          ],
+          [
+            18.3578510546445,
+            49.682218924861274
+          ],
+          [
+            18.357891677873212,
+            49.68214112370657
+          ],
+          [
+            18.358149209558352,
+            49.682194454419545
+          ],
+          [
+            18.358429619431107,
+            49.68225256231337
+          ],
+          [
+            18.358396294580366,
+            49.682319215379415
+          ],
+          [
+            18.358082807973744,
+            49.68225775357036
+          ],
+          [
+            18.358077733584004,
+            49.682267851124436
+          ]
+        ]
+      ],
+      "areaM2": 1032.451799997566,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Sadová 609, Frýdek-Místek (Frýdek), SO20191090, BU.2428338, ADR 20427093, map BU.29274698, IoU 0.94769. Google Street View (pouze veřejné datované pohledy): 09/2025 U7v9-H0lda7I81heUEbwVg [49.6820476,18.3576248] h45/pitch7 a HCv6KYlwd5oaHR-0WSfcKQ [49.6821693,18.3581867] h335/pitch7: světlý krémově šedý zrnitý plášť, uliční tři řady s jednoduchými bílými transom okny v párech a menších skupinách, tan pravoúhlý keramický sokl, na západě nižší dvouřadé křídlo a užší bílé otvory. Přesné rozměry a osy aproximované podle viděného rytmu. Veřejný firemní nápis KES je mimo právní fasádu a není modelován; https://www.regionostrava.cz/firma/kes/ objasňuje identitu, nikoliv podobu. Nativní půdorys pět střešních výškových zón 4,97–11,35 m. Neověřená zadní a vnitřní průčelí neutrální. Společná právní hrana 6,221913 m se Sadovou 3469 SO26640180, zdroj její fasády dosud nedostatečný, NEIMPORTOVAT před společnou nezávislou výškovou a mapovou kontrolou. 4124 nativních DMP paprsků: P90 všech 0.376987 m, max 12.020035 m, nízkých 56; vyšší návraty P90 0.329981 m max 8.989990 m. 65 kontrol otvorů, 2147 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191090-sadova-609-studie-v1.glb.gz",
+      "compressedSHA256": "e3c8013cb8821a865d0c341557cf395f42ff113ceeac05c51a1a62e1b0920b28",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274698",
+        "iou": 0.9476860744329494
+      },
+      "addressAliases": [
+        "609"
+      ],
+      "releaseGate": "BLOCKED_609_3469_SHARED_ROOF_REAR_SOURCE",
+      "jointReviewAdditionalSO": [
+        "26640180"
+      ]
+    }
+  ]
+}
