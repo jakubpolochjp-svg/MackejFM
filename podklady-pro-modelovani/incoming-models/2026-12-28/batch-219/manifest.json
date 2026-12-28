@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 219,
+  "models": [
+    {
+      "modelId": "BP-20199198",
+      "file": "modely/BP-20199198-na-podvolani-1994-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podvolání 1994, Frýdek-Místek (Frýdek, při Slezské)",
+      "so": "20199198",
+      "am": "20435223",
+      "bu": "BU.2439594",
+      "fingerprintSHA256": "ef55f73bd81d804b97357859f660c3f95913bddba9559c2314cf4fe1dcc76e46",
+      "bytes": 1208592,
+      "pivotWGS84": [
+        18.379740692945894,
+        49.67599902072885
+      ],
+      "kotvaBpv": 311.3737487792969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37972356780063,
+            49.6760172021595
+          ],
+          [
+            18.37972311476001,
+            49.67601320716834
+          ],
+          [
+            18.37967605055382,
+            49.67601585943448
+          ],
+          [
+            18.379670695834218,
+            49.67596088603341
+          ],
+          [
+            18.3797159983255,
+            49.67595254285993
+          ],
+          [
+            18.379785340351006,
+            49.67594858587856
+          ],
+          [
+            18.37979691730422,
+            49.67605614400446
+          ],
+          [
+            18.37972791153247,
+            49.676058585522114
+          ],
+          [
+            18.37972356780063,
+            49.6760172021595
+          ]
+        ]
+      ],
+      "areaM2": 81.18499999985738,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Na Podvolání 1994, Frýdek-Místek vedle Slezské. SO20199198 / BU.2439594 / AM20435223, map OB.266050451 IoU .89459. Č.p. podle ADR v právní stopě, zdrojový štítek kamery 1996 není cílové číslo. Září 2025 q_ZHaphU-mnmsHanVFA_PQ [49.675957,18.3796327] h45 a ZKW6_9wbA-I9alXSdOmLwQ [49.6758529,18.3798608] h330: veřejný západní a jižní pohled potvrzuje stářím nerovnoměrnou světlou omítku, červenohnědou plechovou střechu, jednoduché hnědé rámy, dvě horní okna a dolní odlišné skupiny v jižním štítu, úzkou dřevěnou červenohnědou plochu západní fasády. Ostatní strany neutrální a odhadované proporce; bez vnitřků, soukromých dvorů, přístupů, zabezpečení. Nativní 326 paprsků P90 všech .548950m, max6.520828m, 13 nízkých, vyšší P90 .321394m max1.72325m. 7 otvorových kontrol, 304 tris, 6 renderů, nula miss/coplanar overlap. Samostatné právní objekty 1993/1994 mají společný styk 4.987955m, přesná společná geodetická rovina max3.10e-7m, 106/108 stěnových kontrol s 2 explicitně nevyřešenými (1993 na části styku dříve reprezentuje nízký právní povrch), 36 střešních kontrol, výškový rozdíl .013–6.540m, projekční překryv 1.1465e-7m². NEIMPORTOVAT před společnou nezávislou výškovou a právní revizí, neslučovat; skutečná hra ani FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199198-na-podvolani-1994-studie-v1.glb.gz",
+      "compressedSHA256": "f35720163241de79cb0f7a6236900fd8b65a58dd9f8b71f898740e1dcff81ba8",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.266050451",
+        "iou": 0.89459
+      },
+      "addressAliases": [
+        "1994"
+      ],
+      "releaseGate": "BLOCKED_1993_PAIR_NATIVE_ROOF_AND_WALL_REVIEW"
+    }
+  ]
+}

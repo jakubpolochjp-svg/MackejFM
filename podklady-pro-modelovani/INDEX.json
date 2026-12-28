@@ -2418,5 +2418,41 @@
     "manifest": "incoming-models/2026-12-28/batch-218/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_NEUTRAL_SIDES_PHOTO_REVIEW"
+  },
+  {
+    "address": "Na Podvolání 1994, Frýdek-Místek (Frýdek, při Slezské)",
+    "modelId": "BP-20199198",
+    "mapId": "OB.266050451",
+    "fallbackIds": [],
+    "sha256": "ef55f73bd81d804b97357859f660c3f95913bddba9559c2314cf4fe1dcc76e46",
+    "gzipSHA256": "f35720163241de79cb0f7a6236900fd8b65a58dd9f8b71f898740e1dcff81ba8",
+    "path": "incoming-models/2026-12-28/batch-219/BP-20199198-na-podvolani-1994-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-219/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1993_PAIR_NATIVE_ROOF_AND_WALL_REVIEW"
+  },
+  {
+    "address": "Sadová 2379 (Česká pošta), Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20202628",
+    "mapId": "BU.29275653",
+    "fallbackIds": [],
+    "sha256": "5b20528e19fbe81871ac7f03fe53dd96e96e633b486482981c901569d9fb4742",
+    "gzipSHA256": "b28dd4bc38ce5cb241e5955aec05bb3d7253ab096f4e9cf8e2acbd3be4ad48dd",
+    "path": "incoming-models/2026-12-28/batch-220/BP-20202628-sadova-posta-2379-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-220/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_POSTA_NATIVE_EDGE_AND_FACADE_REVIEW"
+  },
+  {
+    "address": "Jiřího z Poděbrad 720, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192151",
+    "mapId": "OB.91730672",
+    "fallbackIds": [],
+    "sha256": "cb5e485d409d9885c9a7812afdda2e49e01446fa1ca0579058651e2d54946862",
+    "gzipSHA256": "0af9ef37239166021b1609792d49babf6c453b5935ec0b1c7556ab716cce7736",
+    "path": "incoming-models/2026-12-28/batch-221/BP-20192151-jiriho-z-podebrad-720-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-221/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_720_SEVERE_NATIVE_ROOF_CONFLICT"
   }
 ]

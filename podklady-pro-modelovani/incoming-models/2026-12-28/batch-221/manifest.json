@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 221,
+  "models": [
+    {
+      "modelId": "BP-20192151",
+      "file": "modely/BP-20192151-jiriho-z-podebrad-720-studie-v1.glb",
+      "version": 1,
+      "address": "Jiřího z Poděbrad 720, Frýdek-Místek (Frýdek)",
+      "so": "20192151",
+      "am": "20428154",
+      "bu": "BU.2457279",
+      "fingerprintSHA256": "cb5e485d409d9885c9a7812afdda2e49e01446fa1ca0579058651e2d54946862",
+      "bytes": 996416,
+      "pivotWGS84": [
+        18.36573864534734,
+        49.68110335098756
+      ],
+      "kotvaBpv": 302.8631591796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365671808942857,
+            49.681136152721265
+          ],
+          [
+            18.365686350540805,
+            49.68107162401295
+          ],
+          [
+            18.365692725154418,
+            49.68107179387728
+          ],
+          [
+            18.365697869478286,
+            49.68104942839506
+          ],
+          [
+            18.36575284023884,
+            49.681054434494705
+          ],
+          [
+            18.36575094541355,
+            49.68106362424344
+          ],
+          [
+            18.36574823652603,
+            49.68107691991969
+          ],
+          [
+            18.365776089357652,
+            49.68107980408101
+          ],
+          [
+            18.365810384715097,
+            49.6810834032166
+          ],
+          [
+            18.365795866663905,
+            49.68114775276126
+          ],
+          [
+            18.365671808942857,
+            49.681136152721265
+          ]
+        ]
+      ],
+      "areaM2": 76.05309999974472,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Jiřího z Poděbrad 720, Frýdek-Místek. SO20192151 / BU.2457279 / AM20428154, map OB.91730672 IoU .88749. Č.p. 720 potvrzeno přímo na fasádě a ADR; štítek kamery 717 není cílový dům. Září 2025 yhjZVDeU0yuV7m54-JNwkA [49.6811988,18.3657802] h180; eI2zlFGg_uJECO4oOvQoQw [49.6812076,18.3659272] h235; MeVQAVHD_fJ2uHHC1Cs6bA [49.6811729,18.3654893] h140 potvrzují světlé severní čelo se dvěma vysokými červenými čtyřtabulovými okny, tmavě červenohnědou vlnitou krytinou, zalomeným spodním sklonem střechy, jednoduchým komínem a jedním malým východním štítovým oknem. Nativní střešní profil v modelu je foto-nativní aproximace: 305 paprsků, P90 VŠECH 5.420634m, max7.450073m, 60 nízkých návratů, vyšší P90 1.149075m max2.123680m. Výrazný nesoulad nativních okrajů se skutečnou doloženou stavbou; NEIMPORTOVAT bez nezávislého prověření. Volné sklony a zadní právní křídlo odhadnuty, další fasády neutrální; nezahrnovat samostatné sousední garáže, soukromý dvůr ani interiér/provoz/zabezpečení. 9 otvorových kontrol, 276 tris, šest renderů, nula miss/coplanar overlap, projekční mezera7.87e-7m². Nejde o zaměřenou 1:1 rekonstrukci ani test hry/FPS.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192151-jiriho-z-podebrad-720-studie-v1.glb.gz",
+      "compressedSHA256": "0af9ef37239166021b1609792d49babf6c453b5935ec0b1c7556ab716cce7736",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730672",
+        "iou": 0.88749
+      },
+      "addressAliases": [
+        "720"
+      ],
+      "releaseGate": "BLOCKED_720_SEVERE_NATIVE_ROOF_CONFLICT"
+    }
+  ]
+}
