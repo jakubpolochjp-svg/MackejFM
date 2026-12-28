@@ -161,6 +161,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     if '--cemetery' in sys.argv:
         shots = {k:shots[k] for k in ('hrbitov','vstup')}
         shots['oddily']=[2546,1996,2565,1964,10,1]
+        shots['ulicni-brana']=[2548,2063,2548,2048,1.8,1.3]
+        shots['od-parku']=[2545,1808,2546,1820,1.75,1.4]
+        shots['oploceni']=[2549,2098,2547,1920,128,0]
+        shots['predel']=[2542,1890,2547,1904,1.8,1.2]
     if '--entries' in sys.argv:
         shots = {side+'-'+version:pose for side,pose in [
             ('jih',[1123,1095,1116,1106,1.65,2.1]),

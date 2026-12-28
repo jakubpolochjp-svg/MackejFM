@@ -1,4 +1,8 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Slezská · oprava obvodu židovského hřbitova
+- Původní hranice hrobových polí už netvoří celý obvod. Zeď obíhá i severní park a jižní zahradu, navazuje na budovu 91709060. Na straně ulice má nižší podezdívku a kovové díly mezi pilíři. U parku je vnitřní kovový plot. Opravený chodník prochází mezi sloupy jižní brány.
+- Geometrie podle © OpenStreetMap contributors (ODbL 1.0), cesty 216517256, 216517252, 216517254, 465729088, 38070613 a 465729084. Ověření proti ortofotu ČÚZK a popisu https://archmap.cz/cs/objekt/84699. Výšky, materiály, provedení mříží a 302 náhrobků jsou přibližné.
+- Po úpravě osvětlení zopakovány tři pohledy na hřbitov a přidány čtyři další v dev/check-city.py --cemetery --qa-gc-before-shots, 1080 × 608. Kontrola šesti pěších tras vůči 13 kolizním úsekům. V pohledu od původní brány přibylo 9 846 trojúhelníků a jedno volání. Mříže se z dálky skrývají, zeď a pilíře zůstávají.
 ## CITY732 · osvětlení a automatické rozlišení
 - Obloha, vzdálený opar a světla reagují společně na výšku slunce. Menší záře lamp, přes den bez hledání světel, v noci prostorový výběr osmi nejbližších se zachováním pořadí při shodě. Shader vynechává výpočet kráterů mimo Měsíc a stínování mimo mraky.
 - Automatika při trvalém poklesu pod 46 FPS ubírá 5 procentních bodů až na 85 %, pod 30 FPS až na 70 %. Ruční režim beze změny.
