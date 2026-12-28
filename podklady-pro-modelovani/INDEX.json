@@ -4362,5 +4362,17 @@
     "manifest": "incoming-models/2026-12-28/batch-387/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_3670_NATIVE_EDGE_AND_DISTANT_FACADE_REVIEW"
+  },
+  {
+    "address": "tř. T. G. Masaryka 1120, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193238",
+    "mapId": "BU.29274825",
+    "fallbackIds": [],
+    "sha256": "0c9aadd1e36038a0eaed0dbb7a4d20bec85d0e9865b363934c279c0195085f7b",
+    "gzipSHA256": "9ef3eaeea82b0859ebba4dcb45663102da8aebac78f171ab06406d938886491e",
+    "path": "incoming-models/2026-12-28/batch-389/BP-20193238-t-g-masaryka-1120-architectural-mass-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-389/manifest.json",
+    "status": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY",
+    "releaseGate": "BLOCKED_1120_SIMPLIFIED_PUBLIC_ARCHITECTURAL_MASS_ADJACENT_LEGACY_REVIEW"
   }
 ]
