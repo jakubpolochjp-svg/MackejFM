@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 129,
+  "models": [
+    {
+      "modelId": "BP-20191146",
+      "file": "modely/BP-20191146-sadova-house-614-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 614, Frýdek-Místek (Frýdek)",
+      "so": "20191146",
+      "am": "20427140",
+      "bu": "BU.2444375",
+      "fingerprintSHA256": "dcea3dd1b9f69e08e908126204025ffa47852632fbf7fb0900e361568c0957ff",
+      "bytes": 1560428,
+      "pivotWGS84": [
+        18.360358201643276,
+        49.68259452517205
+      ],
+      "kotvaBpv": 303.2131652832031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360313410998245,
+            49.68267714551644
+          ],
+          [
+            18.360285346329107,
+            49.682623718312925
+          ],
+          [
+            18.360245371017935,
+            49.68253904721574
+          ],
+          [
+            18.36038494105613,
+            49.682509638236326
+          ],
+          [
+            18.36038700265764,
+            49.68251408277925
+          ],
+          [
+            18.360396648460675,
+            49.682533923029965
+          ],
+          [
+            18.36041219598588,
+            49.68256500599197
+          ],
+          [
+            18.36043755961097,
+            49.68255927264147
+          ],
+          [
+            18.360438774117515,
+            49.68256168548079
+          ],
+          [
+            18.36047798697399,
+            49.68264261502993
+          ],
+          [
+            18.360313410998245,
+            49.68267714551644
+          ]
+        ]
+      ],
+      "areaM2": 190.30784999945553,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 614, Frýdek-Místek, samostatný právní obytný objekt SO20191146. Veřejná panoramata září 2025 ge-GkD6PRhchVuIehkEeaQ h5, Jp_PxgC_ZZbFvnkh6701KQ h320 a QsmAqgTaYVYI_N5HBCNhvw h345. Lososově růžová omítka, tři uliční osy ve dvou obytných řadách, bílá dělená okna, přímá červenohnědá římsa, tmavý zvýšený tříokenní vikýř. Východní štít se dvěma individuálními prostorovými prohnutými balkony, tmavé otevřené zábradlí a dvojice obloukových oken; jedna vlastní jednoduchá silueta komínu. Zdrojově omezený robustní průnik sedlových střech a nižší severní valbová část podle nativní DMP .5m a ČÚZK ortofota. Uliční okapová hrana a výška vikýře přizpůsobeny skutečně viděnému průčelí, střešní plochy jsou aproximace. Severní a západní neověřená průčelí neutrální. Sousední samostatná stavba SO50389807 má právní společnou hranu 5.855249 m bez plošného překryvu. Tato studie nezahrnuje sousední garáž/terasu, oplocení ani zahradní objekty. Bez domýšleného interiéru. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m; 22 paprsků otvorů po Blender reimportu včetně 6 zasklení vikýře a 4 obloukových, 762 nativních DMP paprsků bez miss, P90 0.455m/max 2.217m. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády 1:1 nepotvrzena; pouze veřejný exteriér. Herní WebGL QA čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191146-sadova-house-614-studie-v1.glb.gz",
+      "compressedSHA256": "f942df41b9e8707f0b9036eb8954f77fb8067847c120d1021f96f03b30917e5e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274703",
+        "iou": 0.94323
+      }
+    }
+  ]
+}

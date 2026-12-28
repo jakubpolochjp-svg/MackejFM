@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 171,
+  "models": [
+    {
+      "modelId": "BP-20198451",
+      "file": "modely/BP-20198451-mikolase-alse-1920-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 1920, Frýdek-Místek (Frýdek)",
+      "so": "20198451",
+      "am": "20434472",
+      "bu": "BU.2435602",
+      "fingerprintSHA256": "857e74ff17df4a79f719dc9e5b19a822f8c93c397cd3b1cd8109ad485c416f79",
+      "bytes": 1098268,
+      "pivotWGS84": [
+        18.370898257497597,
+        49.683487983737464
+      ],
+      "kotvaBpv": 309.1435241699219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.370990406304543,
+            49.68351311655204
+          ],
+          [
+            18.37086329234403,
+            49.683541958670986
+          ],
+          [
+            18.370855449792252,
+            49.68352745196967
+          ],
+          [
+            18.37083275711267,
+            49.68353297326789
+          ],
+          [
+            18.370824571177437,
+            49.683534960024346
+          ],
+          [
+            18.370808244602134,
+            49.68350446769119
+          ],
+          [
+            18.37083913488563,
+            49.68349687005115
+          ],
+          [
+            18.370817646497247,
+            49.68345797347404
+          ],
+          [
+            18.37094504810856,
+            49.683429056977744
+          ],
+          [
+            18.370990406304543,
+            49.68351311655204
+          ]
+        ]
+      ],
+      "areaM2": 104.824350000236,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 1920. Veřejný Street View 09/2025: _UnKMNvZgwPShDJ6gAq50g [49.6836674,18.3707301] h83.68 po otočení k jihu; Yd2ffqbc0fTsqLENUMbkmw [49.6837331,18.3704535] h106.8 a 7jZUco2QXR9ebpoKhoOhQA ze západu jako kontext. Přiřazení dle pořadí sousedů a nativní ortofoto (výrazná červená valba s nízkým západním přístavkem). Oranžový odstín omítky, červené tašky, tmavý kamenný sokl, dva úzké a jedno širší pozorované okenní pole a malé spodní okno, bílé rámy, dvojice běžných komínů a dvou střešních okenních akcentů. DMP východního okraje se liší od uličního obrazu valby, zvolený kompromis je pouze pracovní aproximací. Doložený nižší západní objem s dvojdílným prosklením; skryté části nereprodukovány. Nativní WFS a DMP .5m: 419 střešních paprsků bez miss, P90 0.885/max 3.693m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 322 trojúhelníků, šest renderů, bez koplanárního překryvu. 6 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198451-mikolase-alse-1920-studie-v1.glb.gz",
+      "compressedSHA256": "6f9532693d3fe67be76fd9159bdaa20ca8b1cae21ce5038a18d6a05a04d1a893",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220816",
+        "iou": 0.90963
+      },
+      "addressAliases": [
+        "1920"
+      ]
+    },
+    {
+      "modelId": "BP-20198469",
+      "file": "modely/BP-20198469-mikolase-alse-1921-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 1921, Frýdek-Místek (Frýdek)",
+      "so": "20198469",
+      "am": "20434481",
+      "bu": "BU.2450700",
+      "fingerprintSHA256": "ee8d84cb6f481766cfadd70dbcfff6263f50494cf4c2d651e43dbb7b8a7e1324",
+      "bytes": 1109200,
+      "pivotWGS84": [
+        18.370683152447853,
+        49.68354012689083
+      ],
+      "kotvaBpv": 309.540771484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.370624974248503,
+            49.6835789508813
+          ],
+          [
+            18.370595956880585,
+            49.683524211285345
+          ],
+          [
+            18.370728102323636,
+            49.683494111800314
+          ],
+          [
+            18.370766481202793,
+            49.68356344147238
+          ],
+          [
+            18.3706951125708,
+            49.68357964415596
+          ],
+          [
+            18.37069398887345,
+            49.6835775973655
+          ],
+          [
+            18.3706874761049,
+            49.6835656901449
+          ],
+          [
+            18.37065343333521,
+            49.68357293417955
+          ],
+          [
+            18.370624974248503,
+            49.6835789508813
+          ]
+        ]
+      ],
+      "areaM2": 75.15385000001066,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 1921. Veřejný Street View 09/2025: _UnKMNvZgwPShDJ6gAq50g [49.6836674,18.3707301] h83.68 po otočení k jihu, Yd2ffqbc0fTsqLENUMbkmw [49.6837331,18.3704535] h153.4 a 7jZUco2QXR9ebpoKhoOhQA h92.48. Přiřazení dle pořadí a nativní ortofoto. Tlumena růžová omítka, hnědý složený plášť, trojice uličních okenních skupin se světlým orámováním, západní štít s krémovým vodorovným obkladem a doloženým horním dvojdílným oknem. Drobný trojúhelníkový střešní okenní akcent a běžný komín; vegetací kryté části neutrální. Tvar střechy je pracovní aproximace nativních rovin, ne přesné zaměření. Nativní WFS a DMP .5m: 301 střešních paprsků bez miss, P90 0.846/max 3.782m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 341 trojúhelníků, šest renderů, bez koplanárního překryvu. 6 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198469-mikolase-alse-1921-studie-v1.glb.gz",
+      "compressedSHA256": "1cecd5e4c5bccabb2f1abda002cad914bc62b232d37335035cfe9c2379c2b73a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220764",
+        "iou": 0.89322
+      },
+      "addressAliases": [
+        "1921"
+      ]
+    },
+    {
+      "modelId": "BP-20198477",
+      "file": "modely/BP-20198477-mikolase-alse-1922-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 1922, Frýdek-Místek (Frýdek)",
+      "so": "20198477",
+      "am": "20434499",
+      "bu": "BU.1820698",
+      "fingerprintSHA256": "9f7f04eae05899deb664218030209ec3377994feaa4e0f665da00552648cdc69",
+      "bytes": 1029228,
+      "pivotWGS84": [
+        18.37034123817937,
+        49.68360480377358
+      ],
+      "kotvaBpv": 309.2253112792969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37023740152051,
+            49.68355757786014
+          ],
+          [
+            18.37027498024633,
+            49.683548813723846
+          ],
+          [
+            18.370287567977233,
+            49.68357278464291
+          ],
+          [
+            18.370378474907138,
+            49.683551790085076
+          ],
+          [
+            18.37038205539796,
+            49.68355099415825
+          ],
+          [
+            18.370441486671016,
+            49.68353675285329
+          ],
+          [
+            18.370488780275757,
+            49.683625159809765
+          ],
+          [
+            18.370430685100267,
+            49.683638752662375
+          ],
+          [
+            18.37038638294484,
+            49.683648952270524
+          ],
+          [
+            18.370349978904194,
+            49.68365723956404
+          ],
+          [
+            18.37034759345659,
+            49.68365313839424
+          ],
+          [
+            18.370249340499612,
+            49.68367607554927
+          ],
+          [
+            18.370204846940105,
+            49.683591792417566
+          ],
+          [
+            18.370226215212618,
+            49.683586830125044
+          ],
+          [
+            18.370214030054772,
+            49.683562971536574
+          ],
+          [
+            18.37023740152051,
+            49.68355757786014
+          ]
+        ]
+      ],
+      "areaM2": 197.95795000064984,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 1922. Veřejný Street View 09/2025: Yd2ffqbc0fTsqLENUMbkmw [49.6837331,18.3704535] h153.4–201.7, KRehCUEqgIgv3LDDVLUfEA a 7jZUco2QXR9ebpoKhoOhQA h101.6 ze západu. Velký samostatný právní objekt přiřazen podle půdorysu, polohy a odlišného šedého valbového pláště. Dvoubarevná světle krémová a lososová omítka, střední zvýšené uliční pole, tři řady doložených oken v centrální části a úzká boční okenní pole; hnědý sokl a jednoduché tmavé plošné pole na čele dle fotografie (pouze vzhled). Nativní nižší zadní přístavek bez domýšlených fasád, smíšené terénní/okrajové návraty. Neobsahuje skutečný interiér ani přístupové detaily. Nativní WFS a DMP .5m: 794 střešních paprsků bez miss, P90 0.281/max 11.024m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 679 trojúhelníků, šest renderů, bez koplanárního překryvu. 19 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198477-mikolase-alse-1922-studie-v1.glb.gz",
+      "compressedSHA256": "8ab8425054432ad68d6850fac7705709dc1eda583e42bd60ee070c209fbd1cff",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220095",
+        "iou": 0.9311
+      },
+      "addressAliases": [
+        "1922"
+      ]
+    },
+    {
+      "modelId": "BP-20198639",
+      "file": "modely/BP-20198639-mikolase-alse-1938-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 1938, Frýdek-Místek (Frýdek)",
+      "so": "20198639",
+      "am": "20434651",
+      "bu": "BU.2428718",
+      "fingerprintSHA256": "96c3d1e7d3253ce557ae7a87bf39878980c3640456cfc14cd3e52503c15e204f",
+      "bytes": 1089356,
+      "pivotWGS84": [
+        18.370989988857634,
+        49.68377698156824
+      ],
+      "kotvaBpv": 310.31146240234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371030882398852,
+            49.68370924588341
+          ],
+          [
+            18.371083945582154,
+            49.68380780451722
+          ],
+          [
+            18.371040125616283,
+            49.68381857223565
+          ],
+          [
+            18.37102089861529,
+            49.683823110862136
+          ],
+          [
+            18.370997641819024,
+            49.68382869145524
+          ],
+          [
+            18.371004761154126,
+            49.6838423463491
+          ],
+          [
+            18.370959330936312,
+            49.683852664699764
+          ],
+          [
+            18.370932933210334,
+            49.683805558254235
+          ],
+          [
+            18.37089619273038,
+            49.683739657185406
+          ],
+          [
+            18.371030882398852,
+            49.68370924588341
+          ]
+        ]
+      ],
+      "areaM2": 125.40970000034054,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 1938. Veřejný Street View 09/2025: _UnKMNvZgwPShDJ6gAq50g [49.6836674,18.3707301] h9.7–36.7, Yd2ffqbc0fTsqLENUMbkmw [49.6837331,18.3704535] h60–106.8. Přiřazení podle posloupnosti a nativního půdorysu. Béžové spodní podlaží, světle krémový vodorovný obklad vyšších stěn a hnědý falcovaný plášť se středovým vyvýšením, pozorované přední dvojdílné okno, úzké západní skupiny a prostorově zapuštěná západní lodžie s dřevěnou svislou výplní a neprůhledným zadním oknem. Dva obyčejné střešní okenní akcenty a komín. Neviditelné stěny neutrální, nízký zadní roh dle DMP; tvar a proporce pracovní aproximace. Nativní WFS a DMP .5m: 501 střešních paprsků bez miss, P90 0.417/max 4.675m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 388 trojúhelníků, šest renderů, bez koplanárního překryvu. 6 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198639-mikolase-alse-1938-studie-v1.glb.gz",
+      "compressedSHA256": "328c22babe559c2cd977d050ddee69cca165543c3d984aa9ec2c27f5ebfea47d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220388",
+        "iou": 0.93582
+      },
+      "addressAliases": [
+        "1938"
+      ]
+    }
+  ]
+}

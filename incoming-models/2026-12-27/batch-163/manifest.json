@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 163,
+  "models": [
+    {
+      "modelId": "BP-20191278",
+      "file": "modely/BP-20191278-sokola-tumy-house-627-studie-v1.glb",
+      "version": 1,
+      "address": "Sokola Tůmy 627, Frýdek-Místek (Frýdek)",
+      "so": "20191278",
+      "am": "20427271",
+      "bu": "BU.2422987",
+      "fingerprintSHA256": "d4d66a1908e2be2dee61c403ee0e021d49e2040241a1083b7dd5ce2eb85b6c8a",
+      "bytes": 742064,
+      "pivotWGS84": [
+        18.361633706206476,
+        49.68192509695612
+      ],
+      "kotvaBpv": 300.5365905761719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36154489733207,
+            49.68196337050852
+          ],
+          [
+            18.36153813180379,
+            49.68196299846291
+          ],
+          [
+            18.361531471591853,
+            49.681961820118005
+          ],
+          [
+            18.36152556259906,
+            49.68195914913485
+          ],
+          [
+            18.361522429098297,
+            49.68195545776048
+          ],
+          [
+            18.361520793335917,
+            49.68195094642632
+          ],
+          [
+            18.361521310565927,
+            49.681945921862685
+          ],
+          [
+            18.361525485527373,
+            49.68194163983691
+          ],
+          [
+            18.361530210426135,
+            49.681938470840045
+          ],
+          [
+            18.361567941945847,
+            49.681885955227045
+          ],
+          [
+            18.361586305697873,
+            49.68186034655332
+          ],
+          [
+            18.361781019454256,
+            49.68191977932302
+          ],
+          [
+            18.361752113114772,
+            49.681956899410736
+          ],
+          [
+            18.361665829940353,
+            49.681930769661044
+          ],
+          [
+            18.3616242066856,
+            49.68198965824632
+          ],
+          [
+            18.361610809034932,
+            49.68198576337146
+          ],
+          [
+            18.361608777716544,
+            49.681988539099976
+          ],
+          [
+            18.36158378905884,
+            49.68198075846171
+          ],
+          [
+            18.36158582037832,
+            49.68197798273365
+          ],
+          [
+            18.36157125029588,
+            49.68197348198718
+          ],
+          [
+            18.36157295866478,
+            49.681971049428945
+          ],
+          [
+            18.36154489733207,
+            49.68196337050852
+          ]
+        ]
+      ],
+      "areaM2": 133.2903500006462,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Sokola Tůmy 627, samostatný SO20191278. Veřejné panoramatické snímky 09/2025: bcZDgyd8vSt4zPpIT9gHcg [49.6819627,18.3613453] h100 a r67fH3jKXmgYIVXzXiQ4qQ [49.681881,18.3614079] h55. Krémově bílá omítka, hnědosivý sokl, červená valbová krytina s velkým světlým lichoběžníkovým vikýřem a jedinou členěnou okenní skupinou, tři bílá veřejně viditelná okna na západním průčelí, samostatná nižší východní část v právním půdorysu. Půdorys přesně včetně oblého nároží, boční a zadní nedoložené stěny neutrální. Poloha a rozměry oken/vikýře přibližné dle skutečných veřejných pohledů; žádné vnitřky, přístupy ani soukromé detaily. Složitý hlavní střešní plášť, nativní fit vnitřních vzorků .789m, nižší východní střecha .218m. Nativní WFS a DMP .5m: složený střešní plášť, 536 střešních paprsků bez miss, P90 0.922/max5.662m (smíšené okrajové/terénní vzorky; složitá hlavní střecha je aproximace, zdrojem vizuálního tvaru jsou skutečné snímky a ortofoto). 551 trojúhelníků, šest renderů, bez koplanárního překryvu. Devět okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191278-sokola-tumy-house-627-studie-v1.glb.gz",
+      "compressedSHA256": "5ddd4515557ab1f6f5b28ae6721036ec936083c9aed99957feedda26ee9c1173",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730101",
+        "iou": 0.90631
+      },
+      "addressAliases": [
+        "627"
+      ]
+    }
+  ]
+}

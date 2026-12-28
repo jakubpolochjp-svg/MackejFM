@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panoramas 09/2025 a 07/2023",
+  "batch": 184,
+  "models": [
+    {
+      "modelId": "BP-20208359",
+      "file": "modely/BP-20208359-jiriho-mahena-2955-studie-v1.glb",
+      "version": 1,
+      "address": "Jiřího Mahena 2955, Frýdek-Místek (Frýdek)",
+      "so": "20208359",
+      "am": "20444460",
+      "bu": "BU.2422727",
+      "fingerprintSHA256": "868a8432c6771826e6a3f005a0a70538c109084c21271ed9a38925edfddf71a9",
+      "bytes": 763532,
+      "pivotWGS84": [
+        18.371056656829317,
+        49.6856831979656
+      ],
+      "kotvaBpv": 311.4232482910156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371069260114233,
+            49.68572982421894
+          ],
+          [
+            18.37106405341508,
+            49.68572069569476
+          ],
+          [
+            18.371004987205076,
+            49.68573531841165
+          ],
+          [
+            18.370958295939584,
+            49.68565506578395
+          ],
+          [
+            18.371022749472917,
+            49.68563965611491
+          ],
+          [
+            18.37102864443356,
+            49.685649905205025
+          ],
+          [
+            18.371108780063615,
+            49.68563048404085
+          ],
+          [
+            18.37115460058217,
+            49.68570888416668
+          ],
+          [
+            18.371069260114233,
+            49.68572982421894
+          ]
+        ]
+      ],
+      "areaM2": 105.24469999935391,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Jiřího Mahena 2955, číslo veřejně doloženo. Street View 09/2025 KqX-6Dxo36iI3zNg7lLHig [49.6857992,18.3711387] h163–213–260 a EA2fyBkRDDN2NQrd6xMXMw [49.6857667,18.371272] h280. Světlezelená omítka se dvěma výškově téměř rovnými stupňovanými uličními poli, jedna vodorovná a dvě úzké bíle rámované horní okenní skupiny, hnědý matný spodní obklad a úzký tmavý sokl. Nižší zelená přístavba viditelná v panoramatu je mimo tento samostatný právní obrys a nebyla přidána. Neznámé části neutrální. Nativní WFS a DMP .5m: 417 střešních paprsků bez miss, P90 0.106/max 0.695m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 154 trojúhelníků, šest renderů, bez koplanárního překryvu. 3 kontrol doložených vizuálních povrchů po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208359-jiriho-mahena-2955-studie-v1.glb.gz",
+      "compressedSHA256": "f317622fd728c6ef968d17a6b52646fe26f4535702e4a68821476e1cfae92ef3",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115219833",
+        "iou": 0.91426
+      },
+      "addressAliases": [
+        "2955"
+      ]
+    },
+    {
+      "modelId": "BP-20208952",
+      "file": "modely/BP-20208952-jiriho-mahena-3016-studie-v1.glb",
+      "version": 1,
+      "address": "Jiřího Mahena 3016, Frýdek-Místek (Frýdek)",
+      "so": "20208952",
+      "am": "20445067",
+      "bu": "BU.2434158",
+      "fingerprintSHA256": "eb8aca01d8b2ad6c9e6675b19225e7f0f585dadc231bc71f3d9e111cc01d892e",
+      "bytes": 927100,
+      "pivotWGS84": [
+        18.370517259203726,
+        49.6855582838887
+      ],
+      "kotvaBpv": 310.5827941894531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3705566426332,
+            49.68549522888146
+          ],
+          [
+            18.3706181802899,
+            49.68557467276142
+          ],
+          [
+            18.37047639903459,
+            49.68562102631732
+          ],
+          [
+            18.370417012448648,
+            49.685542151627736
+          ],
+          [
+            18.3705566426332,
+            49.68549522888146
+          ]
+        ]
+      ],
+      "areaM2": 112.027649999892,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Jiřího Mahena 3016, číslo veřejně doloženo v nejbližší příčné větvi Street View 07/2023 fzqGZ5mGWwovvVVU4SqfgA [49.6856845,18.3704129] h163.91, vzdálený modrý plášť doložen i 09/2025 KqX-6Dxo36iI3zNg7lLHig [49.6857992,18.3711387] h260.45. Světle modrá omítka, vyšší tmavý sokl, sedm nepravidelně rozmístěných bílých/skleněných skupin na doložené severní fasádě, prostý západní plášť. Na téměř rovném DMP povrchu přibližná silueta 30 fotovoltaických polí odvozená z ortofota, ne přesný soupis modulů. Zakryté a soukromé doplňky vynechány. Nativní WFS a DMP .5m: 448 střešních paprsků bez miss, P90 0.137/max 0.654m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 504 trojúhelníků, šest renderů, bez koplanárního překryvu. 7 kontrol doložených vizuálních povrchů po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20208952-jiriho-mahena-3016-studie-v1.glb.gz",
+      "compressedSHA256": "04bfa165ab12c4b24b838308e0be600352a6fd3b5c3d82342a322d6ec3499f3d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115219820",
+        "iou": 0.92636
+      },
+      "addressAliases": [
+        "3016"
+      ]
+    },
+    {
+      "modelId": "BP-20206925",
+      "file": "modely/BP-20206925-jiriho-mahena-2810-studie-v1.glb",
+      "version": 1,
+      "address": "Jiřího Mahena 2810, Frýdek-Místek (Frýdek)",
+      "so": "20206925",
+      "am": "20443030",
+      "bu": "BU.2434156",
+      "fingerprintSHA256": "252e60ecc2d1edcf60c9dd04d1551891e6b62e897af96fe1de7328b2e5eb5578",
+      "bytes": 1019640,
+      "pivotWGS84": [
+        18.37017871643278,
+        49.68567343309635
+      ],
+      "kotvaBpv": 310.6059875488281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.370149731594136,
+            49.68573392375441
+          ],
+          [
+            18.370085156651307,
+            49.68565431281369
+          ],
+          [
+            18.370207790248404,
+            49.68561295375226
+          ],
+          [
+            18.37027222725055,
+            49.68569255704387
+          ],
+          [
+            18.370149731594136,
+            49.68573392375441
+          ]
+        ]
+      ],
+      "areaM2": 99.72479999980347,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Jiřího Mahena 2810, přiřazení polohou k nejbližší příčné větvi. Street View 07/2023 fzqGZ5mGWwovvVVU4SqfgA [49.6856845,18.3704129] h258, novější detail této fasády nedoložen. Moderní světlá horní hmota s rozměrným neprůhledným tmavým žaluziovým polem a malým severním oknem, nižší mělké geometricky ustoupené tmavé svisle profilované a dřevěné pole. Nativní téměř plochá střecha. Žádné vnitřní, přístupové ani soukromé detaily; neověřené plochy ponechány neutrální. Pět kontrol vizuálních povrchů a jedna zasklení. Nativní WFS a DMP .5m: 400 střešních paprsků bez miss, P90 0.145/max 0.521m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 98 trojúhelníků, šest renderů, bez koplanárního překryvu. 6 kontrol doložených vizuálních povrchů po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206925-jiriho-mahena-2810-studie-v1.glb.gz",
+      "compressedSHA256": "750a9f0bb80c7ea3a8a0ae4c84d8200777f5807b7e256d84567a04a7301a36bd",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220058",
+        "iou": 0.92157
+      },
+      "addressAliases": [
+        "2810"
+      ]
+    }
+  ]
+}

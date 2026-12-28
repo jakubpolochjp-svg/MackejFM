@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 112,
+  "models": [
+    {
+      "modelId": "BP-27480917",
+      "file": "modely/BP-27480917-slezska-3565-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 3565, Frýdek-Místek (Frýdek)",
+      "so": "27480917",
+      "am": "28014405",
+      "bu": "BU.1803143",
+      "fingerprintSHA256": "818d73afd8423c1c54719a636f8a7fadf92f197e7b517aa9cdd68edfa873625f",
+      "bytes": 3087272,
+      "pivotWGS84": [
+        18.357701614545153,
+        49.67903657375871
+      ],
+      "kotvaBpv": 298.9085998535156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357822601219194,
+            49.67880926988162
+          ],
+          [
+            18.357955708080112,
+            49.678897352603144
+          ],
+          [
+            18.357794312829995,
+            49.6789959388104
+          ],
+          [
+            18.35798487007052,
+            49.67912643401659
+          ],
+          [
+            18.357824073218605,
+            49.67922469229118
+          ],
+          [
+            18.3576345644224,
+            49.679093622890804
+          ],
+          [
+            18.35747215460794,
+            49.67919251382151
+          ],
+          [
+            18.357349074716463,
+            49.67910750886866
+          ],
+          [
+            18.357343720987252,
+            49.67910378540176
+          ],
+          [
+            18.35739388097329,
+            49.67907216703851
+          ],
+          [
+            18.3576106765499,
+            49.678940175901026
+          ],
+          [
+            18.357822601219194,
+            49.67880926988162
+          ]
+        ]
+      ],
+      "areaM2": 968.9453000005232,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 3565, Frýdek-Místek, samostatný právní objekt SO27480917. Slezská 3565, smíšený obytný a obchodní objekt, veřejný exteriér. Uliční zdroje 09/2025 Nzg1yNksnk66CHfvOE7pBQ h50, B3J8iK4yxtxhDeBfxn2lPw h20, 9hnMrlQGdDFXZI4uuzCHug h92, Xet_HUlYCceNo0qMAVtEEg h10, RhQ8ASG4cPaQ4vKkWB1c7A h125. Tři řady skutečných lodžií ve čtyřech různých skupinách, zeleno-žluté/krémové barevné plochy, tmavě šedý obklad obchodní fasády a teplé dřevěné rámy neprůhledných výloh, vlastní zjednodušená typografie Vyspíme se a Kooperativa. Zadní vyšší T-křídlo: veřejné zdroje XSNc3ocH0gFOcMdat_09uQ h225, An6TdVVjkSt_JDJQ7sr1KA h120 a pnIINLSEHcugrNIESAO5gg h300, pět podlaží s prostorovými lodžiemi, samostatné doložené bílé okenní osy a západní zelená prosklená skupina. Výšková obálka se stupňovaným šikmým zastřešením fitované nativní DMP .5m na přesném právním půdorysu. Neověřená zadní a boční křídla neutrální, pouze veřejná architektura, bez interiéru, průchodů, provozních a bezpečnostních detailů. Rozměry lodžií a materiály jsou pracovní aproximace z fotografií, ne měřená shoda. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, střecha přesně omezena na právní půdorys. 295 paprsků otvorů po Blender reimportu, 3876 nativních DMP paprsků bez miss, P90 0.513m/max 18.497m s nízkými okrajovými návraty. Osm samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27480917-slezska-3565-studie-v1.glb.gz",
+      "compressedSHA256": "3d6e64c64a399e697dab24338a715af9b61e1de0460f88a36689311f99acaa15",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29919020",
+        "iou": 0.95897
+      }
+    }
+  ]
+}

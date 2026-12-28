@@ -420,6 +420,18 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
                'urgent':[1657,517,1651,502,2,3.8],
                'park':[1571,552,1577,502,2,7],
                'heliport':[1674,531,1640,479,43,16]}
+    dot_views={
+        'dot-kostikovo':('BU.29274723',[1821,1672,1808,1691,4,6]),
+        'dot-masaryka':('BU.29275606',[1774,1684,1752,1676,3.8,5]),
+        'dot-podebrad':('OB.91730314',[2200,1629,2218,1644,3.4,4]),
+        'dot-capka':('OB.91708553',[2460,1899,2437,1888,3,3]),
+        'dot-alse':('OB.115220629',[2662,1251,2675,1236,3.2,3]),
+        'dot-vysluni':('OB.115220278',[2686,1115,2701,1103,3.2,3]),
+        'dot-ctvrt':('OB.115220701',[2899,1242,2856,1181,44,2])
+    }
+    if '--dot' in sys.argv or '--dot-only' in sys.argv:
+        selected={name:pose for name,(_,pose) in dot_views.items()}
+        shots=selected if '--dot-only' in sys.argv else {**selected,**shots}
     hours={}
     if '--light-cycle' in sys.argv:
         for period,clock in [('soumrak','17:15'),('noc','21:16')]:
@@ -450,10 +462,12 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         page.evaluate('pose => {squareRoute.pose=pose}', pose)
         page.wait_for_function('x=>squareRoute.snapshot().position[0]===x', arg=pose[0])
         page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')
-        if '--stream' in sys.argv:
+        if '--stream' in sys.argv or name in dot_views:
             page.wait_for_timeout(600)
             page.wait_for_function('squareRoute.stream().loading===0')
         data[name]=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS(),stream:squareRoute.stream()})')
+        if name in dot_views:
+            assert (dot_views[name][0] in data[name]['stream']['active']) == (not reference),(name,data[name]['stream'])
         if '--draws' in sys.argv:
             data[name]['draws']=page.evaluate('squareRoute.draws()')
         if name.startswith('nad-rybnikem-'):

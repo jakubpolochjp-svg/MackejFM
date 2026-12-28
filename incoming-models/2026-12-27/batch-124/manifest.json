@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 124,
+  "atomicReviewPair": [
+    "BP-20202032",
+    "BP-20202041",
+    "BP-20202059"
+  ],
+  "pairQA": [
+    {
+      "sharedLegalEdgeM": 12.715604586524478,
+      "wallChecks": 108,
+      "wallProjectionAreas": {
+        "2320": 181.10724826572377,
+        "2321": 182.4072348310761
+      },
+      "differentWallHeightsAreaM2": 1.2999923158188864,
+      "maxWallPlaneDistanceM": 1.5425170046194182e-06,
+      "roofChecks": 36,
+      "minRoofSeamHeightDifferenceM": 0.0,
+      "maxRoofSeamHeightDifferenceM": 2.79070928144165e-06,
+      "roofProjectionOverlapM2": 9.016667429041635e-08,
+      "gamePlanarPivotSeamEstimateMaxM": 0.0020280828102507897,
+      "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+    },
+    {
+      "sharedLegalEdgeM": 12.696979955884924,
+      "wallChecks": 108,
+      "wallProjectionAreas": {
+        "2321": 182.23678747478309,
+        "2322": 183.0361843922293
+      },
+      "differentWallHeightsAreaM2": 0.7993980550060322,
+      "maxWallPlaneDistanceM": 9.510485392335701e-07,
+      "roofChecks": 36,
+      "minRoofSeamHeightDifferenceM": 0.0,
+      "maxRoofSeamHeightDifferenceM": 1.0142919400379924e-05,
+      "roofProjectionOverlapM2": 8.335957268011191e-07,
+      "gamePlanarPivotSeamEstimateMaxM": 0.0019351955319277731,
+      "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+    }
+  ],
+  "models": [
+    {
+      "modelId": "BP-20202032",
+      "file": "modely/BP-20202032-tgm-row-2320-studie-v1.glb",
+      "version": 1,
+      "address": "T. G. Masaryka 2320, Frýdek-Místek (Frýdek)",
+      "so": "20202032",
+      "am": "20438141",
+      "bu": "BU.2427212",
+      "fingerprintSHA256": "7e65ee8a5b88ba730e3fef27228fe7589f1cb024568db38b62c670236ca46495",
+      "bytes": 1574480,
+      "pivotWGS84": [
+        18.356474749118046,
+        49.67990236146976
+      ],
+      "kotvaBpv": 297.38421630859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356398065818013,
+            49.67987240951364
+          ],
+          [
+            18.356441532109887,
+            49.67979945735302
+          ],
+          [
+            18.356606043822556,
+            49.67984090519316
+          ],
+          [
+            18.356507954182977,
+            49.68000514445083
+          ],
+          [
+            18.35634353322582,
+            49.67996406242901
+          ],
+          [
+            18.356386121980336,
+            49.679892505710164
+          ],
+          [
+            18.356398065818013,
+            49.67987240951364
+          ]
+        ]
+      ],
+      "areaM2": 249.5565999996581,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "T. G. Masaryka 2320, Frýdek-Místek, samostatný právní objekt SO20202032. T. G. Masaryka 2320, Frýdek-Místek, veřejný obytně-obchodní exteriér, panorama 09/2025 fDLsjSk-Qp_hFyPUH9CkEw h265 a dPY7X-ncoEdqyI-96JAbog h265. Broskvově béžová omítka, hnědý sokl, 5 uličních os (dvě střídající se šířky oken) ve dvou obytných řadách a veřejném obchodním parteru, tři individuální prostorové balkony ve vyšší obytné řadě, prostřední světle hnědá clona, tmavě hnědé rámy obchodních ploch, vlastní veřejná označení PK BIKE a ZASTAVÁRNA FM dle zdrojového pohledu. Vlastní geometrický GLB a společná střešní obálka odvozená z DMP .5m s 2321 a 2322; styk ověřen. Zadní strana z Těšínské zakrytá stromy (QNx6pFAVm74mV26_4TNIBQ h75 a HOmeeu8u7t5DRPWY45XVkg h92), neutrální a neprohlašovaná za 1:1. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 33 paprsků otvorů po Blender reimportu, 996 nativních DMP paprsků bez miss, P90 0.603m/max 11.248m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202032-tgm-row-2320-studie-v1.glb.gz",
+      "compressedSHA256": "3c821ba85eff57ec66b5da1ce5c9abf23e16035a2e97226d3c676652b30cf4aa",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275604",
+        "iou": 0.93459
+      }
+    },
+    {
+      "modelId": "BP-20202041",
+      "file": "modely/BP-20202041-tgm-row-2321-studie-v1.glb",
+      "version": 1,
+      "address": "T. G. Masaryka 2321, Frýdek-Místek (Frýdek)",
+      "so": "20202041",
+      "am": "20438150",
+      "bu": "BU.1792480",
+      "fingerprintSHA256": "d39d070c46b543a9fc9c748672074ddda5b45e425656f91d52eab6bb7d40ae87",
+      "bytes": 1679472,
+      "pivotWGS84": [
+        18.35637646907237,
+        49.68006744726692
+      ],
+      "kotvaBpv": 297.281982421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356507954182977,
+            49.68000514445083
+          ],
+          [
+            18.356466070010605,
+            49.68007556695708
+          ],
+          [
+            18.356450961747893,
+            49.680100722504896
+          ],
+          [
+            18.35640893934737,
+            49.68017113738963
+          ],
+          [
+            18.356245152159033,
+            49.68012945851049
+          ],
+          [
+            18.356288134438792,
+            49.680057021146204
+          ],
+          [
+            18.356300216421765,
+            49.68003693255972
+          ],
+          [
+            18.35634353322582,
+            49.67996406242901
+          ],
+          [
+            18.356507954182977,
+            49.68000514445083
+          ]
+        ]
+      ],
+      "areaM2": 251.12760000089162,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "T. G. Masaryka 2321, Frýdek-Místek, samostatný právní objekt SO20202041. T. G. Masaryka 2321, Frýdek-Místek, veřejný obytně-obchodní exteriér, panorama 09/2025 dPY7X-ncoEdqyI-96JAbog h265, fDLsjSk-Qp_hFyPUH9CkEw h265, GA0KJGkyZq0wqJL7TybLMQ h265. Šedá omítka, zelenošedý sokl, dvě obytné řady v 5 osách a tři horní prostorové balkony s odlišným béžovým a tmavě šedomodrým zábradlím a clonou podle veřejných pohledů; bytový textil a záclony zjednodušenou vlastní veřejnou typografií, bez provozních údajů. Samostatný právní GLB, přesné styky k 2320 i 2322. Střešní plochy jsou společně robustně odvozené z nativního DMP .5m a ČÚZK, zadní zakryté dvěma odlišnými veřejnými pohledy z Těšínské a neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 33 paprsků otvorů po Blender reimportu, 1005 nativních DMP paprsků bez miss, P90 0.457m/max 2.382m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202041-tgm-row-2321-studie-v1.glb.gz",
+      "compressedSHA256": "ff56bd2318b5efb7e65e23fccc8b0eaac7287291a22d13f66b155d79bd722234",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275605",
+        "iou": 0.93427
+      }
+    },
+    {
+      "modelId": "BP-20202059",
+      "file": "modely/BP-20202059-tgm-row-2322-studie-v1.glb",
+      "version": 1,
+      "address": "T. G. Masaryka 2322, Frýdek-Místek (Frýdek)",
+      "so": "20202059",
+      "am": "20438168",
+      "bu": "BU.2427210",
+      "fingerprintSHA256": "ca421580077dc092a40e55704bb8a0c2e8b0b246d13e7b091a7854c25cbd3814",
+      "bytes": 1528272,
+      "pivotWGS84": [
+        18.356281591804688,
+        49.6802321932402
+      ],
+      "kotvaBpv": 297.2190246582031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35640893934737,
+            49.68017113738963
+          ],
+          [
+            18.356400541386865,
+            49.680185383143304
+          ],
+          [
+            18.35639042314679,
+            49.68020215096955
+          ],
+          [
+            18.356366523586466,
+            49.68024243294307
+          ],
+          [
+            18.35635142693309,
+            49.68026749888828
+          ],
+          [
+            18.356327527309496,
+            49.680307780852935
+          ],
+          [
+            18.35631740901968,
+            49.68032454867214
+          ],
+          [
+            18.356307960099066,
+            49.68034045100297
+          ],
+          [
+            18.35630111778396,
+            49.68033854045458
+          ],
+          [
+            18.356177553713852,
+            49.68030403812895
+          ],
+          [
+            18.356189736267954,
+            49.68028530857859
+          ],
+          [
+            18.356196711107437,
+            49.68027450359108
+          ],
+          [
+            18.356198293328127,
+            49.680271973921734
+          ],
+          [
+            18.356165829845697,
+            49.6802628782851
+          ],
+          [
+            18.356189233403153,
+            49.680223200673375
+          ],
+          [
+            18.356202228308966,
+            49.68020144791566
+          ],
+          [
+            18.356245152159033,
+            49.68012945851049
+          ],
+          [
+            18.35640893934737,
+            49.68017113738963
+          ]
+        ]
+      ],
+      "areaM2": 244.0065999979759,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "T. G. Masaryka 2322, Frýdek-Místek, samostatný právní objekt SO20202059. T. G. Masaryka 2322, Frýdek-Místek, veřejný obytně-obchodní exteriér, panorama 09/2025 GA0KJGkyZq0wqJL7TybLMQ h265, 1G7PQ23Rnq6C-HM6aLSkxQ h225. Světle žlutobéžová omítka, tmavě hnědý sokl, 5 uličních okenních os ve dvou obytných řadách, tři horní prostorové balkony se světlým kovovým zábradlím, veřejné obchodní plochy s vlastní typografií ZLATNICTVÍ a MASO UZENINY, římsované spodní průčelí. Individuální zákonný půdorys a společná střecha s 2321, nativní DMP .5m, bez plošného překryvu. Zadní fasáda zakrytá v Těšínské, neověřené detaily neutrální; pouze veřejný exteriér. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 31 paprsků otvorů po Blender reimportu, 975 nativních DMP paprsků bez miss, P90 0.392m/max 1.828m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202059-tgm-row-2322-studie-v1.glb.gz",
+      "compressedSHA256": "ab0e18b2082331379182fbc14d441215cf182ea37db12ef231cb283b880851ae",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275606",
+        "iou": 0.93268
+      }
+    }
+  ]
+}

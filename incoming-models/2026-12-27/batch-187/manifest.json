@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panoramas 07/2023 + current official retail websites",
+  "batch": 187,
+  "models": [
+    {
+      "modelId": "BP-78335744",
+      "file": "modely/BP-78335744-ttc-park-3725-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3725, Frýdek-Místek (Frýdek)",
+      "so": "78335744",
+      "am": "73000035",
+      "bu": "BU.653573",
+      "fingerprintSHA256": "74ea1048ac1793b3797b85aac86dc04148b02545f4a9cde6770c0e9ea782f587",
+      "bytes": 1464680,
+      "pivotWGS84": [
+        18.37007499178899,
+        49.67935486352158
+      ],
+      "kotvaBpv": 305.3977966308594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37012924697784,
+            49.67902851949066
+          ],
+          [
+            18.370127169746535,
+            49.67911800525763
+          ],
+          [
+            18.37022289944465,
+            49.679172980313055
+          ],
+          [
+            18.370221363335336,
+            49.67925085592781
+          ],
+          [
+            18.370218681801276,
+            49.67937802523738
+          ],
+          [
+            18.37021852430295,
+            49.67938776158414
+          ],
+          [
+            18.370259452446835,
+            49.67938847540783
+          ],
+          [
+            18.370256024186784,
+            49.6795554859928
+          ],
+          [
+            18.370212500965344,
+            49.67959812121085
+          ],
+          [
+            18.36996796935547,
+            49.6796615685828
+          ],
+          [
+            18.369943067117823,
+            49.679668051046384
+          ],
+          [
+            18.36992857357481,
+            49.679659765821455
+          ],
+          [
+            18.369930445166723,
+            49.67956972737297
+          ],
+          [
+            18.369934363622086,
+            49.67938830662125
+          ],
+          [
+            18.36993757048406,
+            49.67923472830409
+          ],
+          [
+            18.369942025169685,
+            49.67902680892285
+          ],
+          [
+            18.37012924697784,
+            49.67902851949066
+          ]
+        ]
+      ],
+      "areaM2": 1354.1363999987323,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. TTC Park, Nové Dvory-Kamenec 3725, obchodní stavba. Veřejný Street View 07/2023 yhwxCRyiyZPDI1RMFOZ_0A [49.6793398,18.369818] h63–153: střední šedý horizontální pás, světle šedý vršek, dlouhá krytá prosklená uliční fasáda. Bližší novější snímek není dostupný; původní nápisy OKAY a další nepotvrzené vynechány. Současné WIKY, Spíme zdravě a Teta na adrese potvrzeny na https://www.wikyhracky.cz/frydek-mistek-wiky-ttc-park, https://www.spime-zdrave.cz/kontakty/ a https://www.tetadrogerie.cz/prodejny-papir-sortiment. Tři vlastní jednoduché nápisové plochy, přibližná poloha dle datovaných snímků, ne reprodukce log. 45 fyzicky mělkých 0.62m ustoupených neprůhledných výkladních polí, barevné horní lišty, kovové dělení a tři nápisy; plochá střecha kalibrovaná DMP. Žádné interiéry, zásobovací, přístupové ani provozní detaily. Zadní a ostatní neviditelné části zůstávají neutrální. Nativní WFS a DMP .5m: 5426 střešních paprsků bez miss, P90 0.215/max 5.309m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 1020 trojúhelníků, šest renderů, bez koplanárního překryvu. 48 kontrol doložených vizuálních povrchů po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-78335744-ttc-park-3725-studie-v1.glb.gz",
+      "compressedSHA256": "baa90caac27287a0aa608120cd2d0cb06951ad74e51dd7064d269a5c7e44c150",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.305347073",
+        "iou": 0.97463
+      },
+      "addressAliases": [
+        "3725"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 118,
+  "models": [
+    {
+      "modelId": "BP-20193041",
+      "file": "modely/BP-20193041-tgm-coop-1101-studie-v1.glb",
+      "version": 1,
+      "address": "T. G. Masaryka 1101, Frýdek-Místek (Frýdek)",
+      "so": "20193041",
+      "am": "20429045",
+      "bu": "BU.2427639",
+      "fingerprintSHA256": "e3c11b43989c1f1156afb5fdacc6f3b4c7e79c5c3cba83fe0519682a206212b1",
+      "bytes": 1431592,
+      "pivotWGS84": [
+        18.357061175857154,
+        49.6796966752657
+      ],
+      "kotvaBpv": 297.55889892578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35725185724806,
+            49.679539607546204
+          ],
+          [
+            18.357204914385854,
+            49.679618955607566
+          ],
+          [
+            18.357162071897832,
+            49.67969140091498
+          ],
+          [
+            18.35716584404402,
+            49.67969233036509
+          ],
+          [
+            18.357137116932048,
+            49.67974082866957
+          ],
+          [
+            18.35713348284782,
+            49.67973990681654
+          ],
+          [
+            18.357071892772012,
+            49.679844074894966
+          ],
+          [
+            18.357086567201325,
+            49.679847769911746
+          ],
+          [
+            18.357081026923503,
+            49.6798603683099
+          ],
+          [
+            18.35707578777901,
+            49.679856831606884
+          ],
+          [
+            18.357069304987398,
+            49.67986387393455
+          ],
+          [
+            18.357061369895035,
+            49.6798618130572
+          ],
+          [
+            18.357051020204455,
+            49.67987929005124
+          ],
+          [
+            18.357017854788047,
+            49.679870246247106
+          ],
+          [
+            18.35700286641441,
+            49.679893423324295
+          ],
+          [
+            18.35699991040259,
+            49.679897952753
+          ],
+          [
+            18.35686597788363,
+            49.67986405353233
+          ],
+          [
+            18.356963511341064,
+            49.67970086623529
+          ],
+          [
+            18.35708909995456,
+            49.679485805001924
+          ],
+          [
+            18.35724557897534,
+            49.67953763785513
+          ],
+          [
+            18.35725185724806,
+            49.679539607546204
+          ]
+        ]
+      ],
+      "areaM2": 574.2710500022825,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "T. G. Masaryka 1101, Frýdek-Místek, samostatný právní objekt SO20193041. T. G. Masaryka 1101, Frýdek-Místek, veřejný obchodní objekt, panoramata 09/2025 r0mK0P2dCKmvz8uzsEwW7g h90, fDLsjSk-Qp_hFyPUH9CkEw h140, lid5dt4QxiNuYZVqzpF7Pw h30. Dlouhá západní uliční stěna s 18 pracovními osami, třemi řadami velkých bílých rámů, lososově červenými deskami pod okny a šedobéžovou betonovou mřížkou; růžovočervený sokl, neprůhledné obchodní plochy, vlastní zjednodušené veřejné označení COOP a členěné červené markýzy. Rozměry oken odhad z veřejných fotografií. Střešní hlavní obvod, vyvýšený podélný pás, východní příčné a severní zvýšení podle nativní DMP .5m. Severní, jižní přilehlé a zadní plochy neověřené a záměrně neutrální. Bez provozních, přístupových nebo bezpečnostních detailů. Pouze veřejný exteriér. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 70 paprsků otvorů po Blender reimportu, 2298 nativních DMP paprsků bez miss, P90 0.211m/max 17.589m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193041-tgm-coop-1101-studie-v1.glb.gz",
+      "compressedSHA256": "ee8e2725ab018ee5ede9bae648adacda37fed8c88838acdbd8532de6fa95754f",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274806",
+        "iou": 0.94741
+      }
+    }
+  ]
+}

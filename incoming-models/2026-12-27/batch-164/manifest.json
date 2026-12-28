@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 164,
+  "models": [
+    {
+      "modelId": "BP-20191138",
+      "file": "modely/BP-20191138-sadova-613-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 613, Frýdek-Místek (Frýdek)",
+      "so": "20191138",
+      "am": "20427131",
+      "bu": "BU.2445283",
+      "fingerprintSHA256": "15022b78f781cf723b45c3ece87ef700404d91235b1e34bb2058165fde5d4b0b",
+      "bytes": 787284,
+      "pivotWGS84": [
+        18.35906003001792,
+        49.68267337167735
+      ],
+      "kotvaBpv": 300.7150573730469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358965815938305,
+            49.682699837953024
+          ],
+          [
+            18.359010713265896,
+            49.68262443721379
+          ],
+          [
+            18.35906894004167,
+            49.682635400385244
+          ],
+          [
+            18.359078252836248,
+            49.682618407594056
+          ],
+          [
+            18.359122674670687,
+            49.68262752851364
+          ],
+          [
+            18.359112842311866,
+            49.68264530481799
+          ],
+          [
+            18.35914578305841,
+            49.68265289181045
+          ],
+          [
+            18.359143823909758,
+            49.682659371007226
+          ],
+          [
+            18.359106247377014,
+            49.682728768006946
+          ],
+          [
+            18.358965815938305,
+            49.682699837953024
+          ]
+        ]
+      ],
+      "areaM2": 101.41094999954746,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Sadová 613, SO20191138. Veřejné panoramatické snímky 09/2025: 56kzigRU40OcXiceHkIgcQ [49.6827903,18.3593313] h235 a _Pzx3aqr0Rx_C1wZsmJ3nw [49.6827077,18.3593754] h275. Světlé šedobílé štítové průčelí, dvě viditelné běžné světlé okenní skupiny a jedno malé horní okno; tmavá neutrální sedlová střecha a nižší jižní přístavek podle nativního DMP. Kvůli protisvětlu a vegetaci odstíny a šířky přibližné, nedoložené boční/zadní plochy bez oken a neutrální. Bez vnitřků, soukromých údajů či přístupových detailů. Nativní WFS a DMP .5m: 405 střešních paprsků bez miss, P90 0.406/max 2.024m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 146 trojúhelníků, šest renderů, bez koplanárního překryvu. 4 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191138-sadova-613-studie-v1.glb.gz",
+      "compressedSHA256": "b4fd9d6c78b7c22c1827aa952f6c2b69dfe6ac37240a223c10e49640c5079be0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274702",
+        "iou": 0.89451
+      },
+      "addressAliases": [
+        "613"
+      ]
+    }
+  ]
+}

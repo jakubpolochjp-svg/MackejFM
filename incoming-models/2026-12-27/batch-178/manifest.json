@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 178,
+  "models": [
+    {
+      "modelId": "BP-20206313",
+      "file": "modely/BP-20206313-na-vysluni-2749-studie-v1.glb",
+      "version": 1,
+      "address": "Na Výsluní 2749, Frýdek-Místek (Frýdek)",
+      "so": "20206313",
+      "am": "20442424",
+      "bu": "BU.2103220",
+      "fingerprintSHA256": "f591955ab59a24402b14ca20c6766105c33ecf93c7aed4bd255980297af0f138",
+      "bytes": 1013280,
+      "pivotWGS84": [
+        18.369898960466006,
+        49.68522619089742
+      ],
+      "kotvaBpv": 309.5970764160156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369871759321267,
+            49.68528058639853
+          ],
+          [
+            18.369828212013854,
+            49.68520610016744
+          ],
+          [
+            18.369821753339355,
+            49.685195910271915
+          ],
+          [
+            18.369824470402424,
+            49.68519533763281
+          ],
+          [
+            18.369927250399037,
+            49.6851718371868
+          ],
+          [
+            18.369974965407195,
+            49.68525701907037
+          ],
+          [
+            18.369871759321267,
+            49.68528058639853
+          ]
+        ]
+      ],
+      "areaM2": 80.30254999885835,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Na Výsluní 2749, východní koncový objekt šestidomé řady. Veřejný Street View 09/2025 Jq8aM142kTjlXLmaecOCvg [49.6850543,18.3698613] h8.55 a GAfST5ZmfWYWJsIMuDPLuA [49.6851376,18.3695879] h32.82. Přiřazení dle právní stopy a pořadí, číslo nepřímo. Šedobéžové omítky, červenohnědá římsa, dvě horní tmavě rámované skupiny, hnědé vodorovné zábradlí se světlým podkladem. Viditelné matné dřevěné spodní pole, ostatní kryto vegetací. Balkon mělká prostorová aproximace uvnitř právní stopy; nepozorované strany neutrální. Nativní WFS a DMP .5m: 323 střešních paprsků bez miss, P90 0.145/max 4.440m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 521 trojúhelníků, šest renderů, bez koplanárního překryvu. 6 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206313-na-vysluni-2749-studie-v1.glb.gz",
+      "compressedSHA256": "24dc935bd62de21775f665eafc8ddd1da4ae46c1be2e984f9c3cca9620ff5c3a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115219936",
+        "iou": 0.92016
+      },
+      "addressAliases": [
+        "2749"
+      ]
+    },
+    {
+      "modelId": "BP-20206305",
+      "file": "modely/BP-20206305-na-vysluni-2748-studie-v1.glb",
+      "version": 1,
+      "address": "Na Výsluní 2748, Frýdek-Místek (Frýdek)",
+      "so": "20206305",
+      "am": "20442416",
+      "bu": "BU.2424029",
+      "fingerprintSHA256": "013bfde989b0fed92a9df5c2ddab845a942058482a16d89fc8ce5d08f9b97b28",
+      "bytes": 1039292,
+      "pivotWGS84": [
+        18.36980124637865,
+        49.68525957636033
+      ],
+      "kotvaBpv": 309.7589111328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36987744579275,
+            49.685291365502465
+          ],
+          [
+            18.369775463293024,
+            49.685313014858316
+          ],
+          [
+            18.369730050905037,
+            49.68523896754867
+          ],
+          [
+            18.369723465851763,
+            49.685228680475305
+          ],
+          [
+            18.369727046474875,
+            49.685227884568725
+          ],
+          [
+            18.369828212013854,
+            49.68520610016744
+          ],
+          [
+            18.369871759321267,
+            49.68528058639853
+          ],
+          [
+            18.36987744579275,
+            49.685291365502465
+          ]
+        ]
+      ],
+      "areaM2": 79.44704999930941,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Na Výsluní 2748, druhý od východu. Street View 09/2025 GAfST5ZmfWYWJsIMuDPLuA [49.6851376,18.3695879] h32.82, Jq8aM142kTjlXLmaecOCvg [49.6850543,18.3698613] h8.55. Tlumená šedobéžová omítka a dlouhé horní hnědé okenní skupiny, nápadné světle hnědé svislé dřevěné balustry, stylizované samostatným 3D rozšířeným průřezem. Zakryté spodní části ponechány neutrální, stejně jako zadní část. Balkon mělké vnější zachycení uvnitř právní stopy; samostatný plochý střešní plášť DMP. Nativní WFS a DMP .5m: 321 střešních paprsků bez miss, P90 0.199/max 0.964m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 1744 trojúhelníků, šest renderů, bez koplanárního překryvu. 7 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206305-na-vysluni-2748-studie-v1.glb.gz",
+      "compressedSHA256": "83b83ba6e331ba3a67b24c62026c43a0e0d07a187436500bc2ee8c458d2559ff",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220632",
+        "iou": 0.92009
+      },
+      "addressAliases": [
+        "2748"
+      ]
+    },
+    {
+      "modelId": "BP-20206291",
+      "file": "modely/BP-20206291-na-vysluni-2747-studie-v1.glb",
+      "version": 1,
+      "address": "Na Výsluní 2747, Frýdek-Místek (Frýdek)",
+      "so": "20206291",
+      "am": "20442408",
+      "bu": "BU.2424031",
+      "fingerprintSHA256": "4cecc17d05c0b04854484b8da910e287cdce1976eb61b402c3bc2d3a13546480",
+      "bytes": 995752,
+      "pivotWGS84": [
+        18.36970368565925,
+        49.68529225275468
+      ],
+      "kotvaBpv": 309.79302978515625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369626858598075,
+            49.68526136241571
+          ],
+          [
+            18.369730050905037,
+            49.68523896754867
+          ],
+          [
+            18.369775463293024,
+            49.685313014858316
+          ],
+          [
+            18.369779516130848,
+            49.685323523791695
+          ],
+          [
+            18.369677624852812,
+            49.68534553900306
+          ],
+          [
+            18.36963178664607,
+            49.685271558496076
+          ],
+          [
+            18.369626858598075,
+            49.68526136241571
+          ]
+        ]
+      ],
+      "areaM2": 79.48935000051829,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Na Výsluní 2747. Street View 09/2025 GAfST5ZmfWYWJsIMuDPLuA [49.6851376,18.3695879] h32.82. Samostatný střední objekt určen polohou. Šedohnědá omítka, hnědé rámy ve dvou horních skupinách a tmavé široké vodorovné dřevěné zábradlí. Dvě viditelná neprůhledná spodní dřevěná fasádní pole, další část skryta. Balkon aproximován v rámci právní stopy, zadní část neutrální. Nativní WFS a DMP .5m: 315 střešních paprsků bez miss, P90 0.204/max 1.838m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 532 trojúhelníků, šest renderů, bez koplanárního překryvu. 7 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206291-na-vysluni-2747-studie-v1.glb.gz",
+      "compressedSHA256": "d7d3d31bfc8620c09c7ebea59d9a22a69b25dc39ac39f190b1ef08c866275956",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220558",
+        "iou": 0.91587
+      },
+      "addressAliases": [
+        "2747"
+      ]
+    },
+    {
+      "modelId": "BP-20206283",
+      "file": "modely/BP-20206283-na-vysluni-2746-studie-v1.glb",
+      "version": 1,
+      "address": "Na Výsluní 2746, Frýdek-Místek (Frýdek)",
+      "so": "20206283",
+      "am": "20442394",
+      "bu": "BU.2424028",
+      "fingerprintSHA256": "08b0d859aadd222c40dffe3880d9d2b6a425a5331e54d459792693e597887192",
+      "bytes": 898212,
+      "pivotWGS84": [
+        18.369606842506528,
+        49.68532495643111
+      ],
+      "kotvaBpv": 309.88226318359375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369682080232856,
+            49.685356160278594
+          ],
+          [
+            18.369613772017598,
+            49.68537126729242
+          ],
+          [
+            18.369582248396878,
+            49.68537837874345
+          ],
+          [
+            18.369535616871016,
+            49.685304083931705
+          ],
+          [
+            18.3695310797111,
+            49.685294089776185
+          ],
+          [
+            18.36963178664607,
+            49.685271558496076
+          ],
+          [
+            18.369677624852812,
+            49.68534553900306
+          ],
+          [
+            18.369682080232856,
+            49.685356160278594
+          ]
+        ]
+      ],
+      "areaM2": 78.1798500007014,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Na Výsluní 2746. Veřejný Street View 09/2025 GAfST5ZmfWYWJsIMuDPLuA [49.6851376,18.3695879] h16–32.82. Krémové pevné průčelí bez zdrojově viditelného volného zábradlí, široký horní prosklený díl s přilehlým úzkým svislým polem a menší pravý trojdílný; hnědý vodorovný pás u spodní hrany. Nižší dvojdílné okno a viditelná matná dřevěná pole. Přibližná proporční modelace, bez interiéru a detailů přístupu. Skryté strany neutrální. Nativní WFS a DMP .5m: 316 střešních paprsků bez miss, P90 0.143/max 0.722m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 214 trojúhelníků, šest renderů, bez koplanárního překryvu. 9 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206283-na-vysluni-2746-studie-v1.glb.gz",
+      "compressedSHA256": "a617e12c3183f65eae7f83f0e6164d5d3d01ca727b66467cd33b0e0bbfcc3835",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220666",
+        "iou": 0.92673
+      },
+      "addressAliases": [
+        "2746"
+      ]
+    },
+    {
+      "modelId": "BP-20206275",
+      "file": "modely/BP-20206275-na-vysluni-2745-studie-v1.glb",
+      "version": 1,
+      "address": "Na Výsluní 2745, Frýdek-Místek (Frýdek)",
+      "so": "20206275",
+      "am": "20442386",
+      "bu": "BU.2424027",
+      "fingerprintSHA256": "fc35903b9e851b1e0cb120a0d058becb0a884b6b0da85d0dd4c39bf3bd3033a7",
+      "bytes": 1008404,
+      "pivotWGS84": [
+        18.369510557952616,
+        49.68535799296439
+      ],
+      "kotvaBpv": 309.9623107910156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369431858144182,
+            49.68532762053934
+          ],
+          [
+            18.369535616871016,
+            49.685304083931705
+          ],
+          [
+            18.369582248396878,
+            49.68537837874345
+          ],
+          [
+            18.369588786689143,
+            49.68538902418175
+          ],
+          [
+            18.369484891901386,
+            49.68541147059645
+          ],
+          [
+            18.369438077830793,
+            49.68533644386468
+          ],
+          [
+            18.369431858144182,
+            49.68532762053934
+          ]
+        ]
+      ],
+      "areaM2": 79.95499999932537,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Na Výsluní 2745. Veřejný Street View 09/2025 4xQX4TgqfnoHoaii7RIW-A [49.685192,18.3694554] h7.69–339 a GAfST5ZmfWYWJsIMuDPLuA [49.6851376,18.3695879] h16. Krémově béžová omítka, horní široké hnědé zasklení s přilehlým úzkým svislým polem, druhá užší skupina a jemné světlé vodorovné kovové zábradlí. Dvě viditelná široká dolní tmavá zasklení a tmavá stěna s kamenně zbarveným obkladem, bez rekonstrukce interiéru. Balkon jen mělká aproximace v právní stopě. Nativní WFS a DMP .5m: 317 střešních paprsků bez miss, P90 0.219/max 2.626m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 686 trojúhelníků, šest renderů, bez koplanárního překryvu. 12 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206275-na-vysluni-2745-studie-v1.glb.gz",
+      "compressedSHA256": "94f075ed829f62321cd408f35665bd6745ec4f6258e209e60ab2012b533329e7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220110",
+        "iou": 0.9209
+      },
+      "addressAliases": [
+        "2745"
+      ]
+    },
+    {
+      "modelId": "BP-20206267",
+      "file": "modely/BP-20206267-na-vysluni-2744-studie-v1.glb",
+      "version": 1,
+      "address": "Na Výsluní 2744, Frýdek-Místek (Frýdek)",
+      "so": "20206267",
+      "am": "20442378",
+      "bu": "BU.2429314",
+      "fingerprintSHA256": "5a5ca857055a6cb32eb0e2d21d2252e4874a5d6176f6ab2b465c847fe99e2443",
+      "bytes": 917484,
+      "pivotWGS84": [
+        18.36941170735554,
+        49.685391076680766
+      ],
+      "kotvaBpv": 309.89007568359375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369438077830793,
+            49.68533644386468
+          ],
+          [
+            18.369484891901386,
+            49.68541147059645
+          ],
+          [
+            18.369489510879795,
+            49.68542083762748
+          ],
+          [
+            18.36938344687518,
+            49.685446052229345
+          ],
+          [
+            18.369334583465857,
+            49.68536008514237
+          ],
+          [
+            18.369438077830793,
+            49.68533644386468
+          ]
+        ]
+      ],
+      "areaM2": 81.83494999986195,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Na Výsluní 2744, západní koncový objekt. Street View 09/2025 GAfST5ZmfWYWJsIMuDPLuA [49.6851376,18.3695879] h16–296.6 a 4xQX4TgqfnoHoaii7RIW-A [49.685192,18.3694554] h339. Světle modrozelená omítka, dvě oddělená hnědě rámovaná horní prosklení; první skupina zčásti krytá vegetací, přesné členění v zakryté části přibližné. Tmavé vodorovné zábradlí a hnědá nízká římsa. Dolní, boční a zadní části neutrální, balkon mělké zachycení v právní stopě. Samostatná nativní střecha. Nativní WFS a DMP .5m: 328 střešních paprsků bez miss, P90 0.144/max 1.814m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 509 trojúhelníků, šest renderů, bez koplanárního překryvu. 7 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206267-na-vysluni-2744-studie-v1.glb.gz",
+      "compressedSHA256": "f7e83803c2c05c9387624448a7d676da0923ac5d5850c8f726b032f56456440e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220278",
+        "iou": 0.92277
+      },
+      "addressAliases": [
+        "2744"
+      ]
+    }
+  ]
+}

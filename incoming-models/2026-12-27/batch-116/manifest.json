@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 116,
+  "models": [
+    {
+      "modelId": "BP-20201486",
+      "file": "modely/BP-20201486-sadova-2264-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 2264, Frýdek-Místek (Frýdek)",
+      "so": "20201486",
+      "am": "20437595",
+      "bu": "BU.2429321",
+      "fingerprintSHA256": "d303601ac1f32d65a0a7bf1dc722efe7a26e47d1e73e70b08eafa5a96c92a0b9",
+      "bytes": 1073088,
+      "pivotWGS84": [
+        18.361549037316156,
+        49.68233741516093
+      ],
+      "kotvaBpv": 301.54833984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361488573929634,
+            49.682384996453116
+          ],
+          [
+            18.361477442345375,
+            49.68229667855831
+          ],
+          [
+            18.361609585278412,
+            49.68229004945747
+          ],
+          [
+            18.361620775606376,
+            49.682377919395584
+          ],
+          [
+            18.36160229250814,
+            49.6823788881144
+          ],
+          [
+            18.361488573929634,
+            49.682384996453116
+          ]
+        ]
+      ],
+      "areaM2": 94.06075000036171,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 2264, Frýdek-Místek, samostatný právní objekt SO20201486. Sadová 2264, Frýdek-Místek, veřejné pohledy 09/2025 an_APEH5XcqqGDo3PIYmdw h0 a juSduKWgBbHm9H1GlmSmKQ h40, číslo přímo viditelné. Olivově šedá omítka, výrazný tlumený červený pás pod střechou, šedý sokl, větší trojdílné a menší jednokřídlé bílé uliční okno, dva nízké soklové otvory, široký prostorový krytý vikýř s jedním neprůhledným oknem a vodorovnou římsou podle veřejných pohledů; západní štít s doloženým dvojitým a dvěma úzkými vyššími okny a drobným spodním oknem, hnědá tašková střecha a komín. Nativní DMP .5m fit s explicitní korekcí vodorovné přední římsy vikýře dle fotografie. Sousední garáž a východní stříška mimo samostatný právní půdorys nevloženy, neověřené zadní a východní části neutrální, pouze veřejný exteriér bez soukromých, přístupových, provozních nebo bezpečnostních detailů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 13 paprsků otvorů po Blender reimportu, 379 nativních DMP paprsků bez miss, P90 0.385m/max 2.109m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201486-sadova-2264-studie-v1.glb.gz",
+      "compressedSHA256": "2b8efeefe113167d1e6f4edadcfc11934042a7d75109ffe7ce1f01775a41dbf6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730515",
+        "iou": 0.90836
+      }
+    }
+  ]
+}

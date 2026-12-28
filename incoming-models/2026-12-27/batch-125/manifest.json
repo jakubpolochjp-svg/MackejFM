@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + official municipal aerial 04/2025 + ČÚZK orthophoto",
+  "batch": 125,
+  "models": [
+    {
+      "modelId": "BP-20202024",
+      "file": "modely/BP-20202024-tgm-corner-2319-studie-v1.glb",
+      "version": 1,
+      "address": "tř. T. G. Masaryka 2319, Frýdek-Místek (Frýdek)",
+      "so": "20202024",
+      "am": "20438133",
+      "bu": "BU.2427214",
+      "fingerprintSHA256": "1edb8d9976c97eedb5850c1aed4a90d7f564de571f9a64866232c5c4d952f332",
+      "bytes": 2489420,
+      "pivotWGS84": [
+        18.356484169809708,
+        49.67973786104067
+      ],
+      "kotvaBpv": 297.3277282714844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356606043822556,
+            49.67984090519316
+          ],
+          [
+            18.356441532109887,
+            49.67979945735302
+          ],
+          [
+            18.356417334307398,
+            49.67978883157017
+          ],
+          [
+            18.356336000919367,
+            49.679734456324695
+          ],
+          [
+            18.35628510300206,
+            49.679700434371696
+          ],
+          [
+            18.356411371743384,
+            49.67962274559031
+          ],
+          [
+            18.3565142721801,
+            49.679690850155744
+          ],
+          [
+            18.356542550892055,
+            49.67970323448061
+          ],
+          [
+            18.356675401653188,
+            49.67973689410992
+          ],
+          [
+            18.35661385253762,
+            49.67984286891445
+          ],
+          [
+            18.356606043822556,
+            49.67984090519316
+          ]
+        ]
+      ],
+      "areaM2": 331.5509000001513,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "T. G. Masaryka 2319, Frýdek-Místek, samostatný právní objekt SO20202024; veřejný obytně-obchodní exteriér. Veřejné Google Street View září 2025 fDLsjSk-Qp_hFyPUH9CkEw h191–219, y9cZs9b3ShoUWzITMEeP7A h315 a r0mK0P2dCKmvz8uzsEwW7g h275. Město Frýdek-Místek, 16.4.2025, veřejné letecké fotografie (0558,0568,0578,0583) v https://www.frydekmistek.cz/vnitroblok-na-tride-tgm-ziska-po-nove-kanalizaci-take-opraveny-dvur/ a městský zpravodaj 05/2025 s.12. Pět nadzemních podlaží, světle okrová omítka a světlé vertikální pásy, dva různé tříosé čelní štíty se čtyřmi obytnými řadami a třemi středními balkony; TGM nejvyšší zelená stříška. Pět veřejně pozorovaných parkových os a čtyři osy z městského leteckého snímku, prostorové balkony a skleněné výlohy bez provozních/interiérových informací, neověřené spodní části neutrální. Asfaltová plochá střecha s parapetem, odstupňované střešní hmoty a viditelné siluety komínů robustně odvozené z DMP, fotografie potvrzují jejich typ, nikoli přesný rozměr. Severní společná stěna k 2320 a zakrytá část neutrální. Pracovní exteriérová studie, bez tvrzení o přesné měřické shodě 1:1 a bez domýšleného interiéru. RÚIAN/WFS, DMP/DMR .5 m a ortofoto ČÚZK. 162 paprsků otvorů po Blender reimportu, 1325 nativních DMP paprsků bez miss, P90 0.490m/max 5.298m u vysokých okrajových detailů. Svislý koplanární překryv 0; přesný právní styk s 2320 ověřen 108 stěnovými a 36 střešními kontrolami, různé výšky střech. Šest samostatných renderů. Skutečné herní WebGL ověření čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202024-tgm-corner-2319-studie-v1.glb.gz",
+      "compressedSHA256": "cc91b83db5de179e44c16fd4197253654681d045a22e66286254cdd1150ebc69",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275603",
+        "iou": 0.95033
+      }
+    }
+  ]
+}

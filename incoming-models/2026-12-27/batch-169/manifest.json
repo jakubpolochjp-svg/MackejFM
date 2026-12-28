@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 169,
+  "models": [
+    {
+      "modelId": "BP-20198507",
+      "file": "modely/BP-20198507-mikolase-alse-1925-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 1925, Frýdek-Místek (Frýdek)",
+      "so": "20198507",
+      "am": "20434529",
+      "bu": "BU.2442577",
+      "fingerprintSHA256": "812f3f32ff3876ef68c005c28337a2ff9bd56105827e96296e53b99415aa1af8",
+      "bytes": 963784,
+      "pivotWGS84": [
+        18.36963672096109,
+        49.683769177383255
+      ],
+      "kotvaBpv": 308.3461608886719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369679468708448,
+            49.683731311803406
+          ],
+          [
+            18.369684223973273,
+            49.68373003902623
+          ],
+          [
+            18.369696778572266,
+            49.68375319611914
+          ],
+          [
+            18.369721911180456,
+            49.68379933112121
+          ],
+          [
+            18.369608659014105,
+            49.68382424120286
+          ],
+          [
+            18.369571465821448,
+            49.683755427352274
+          ],
+          [
+            18.369555460679642,
+            49.683725674311226
+          ],
+          [
+            18.36961576545059,
+            49.68371220322403
+          ],
+          [
+            18.369631494467956,
+            49.683741941090574
+          ],
+          [
+            18.369679468708448,
+            49.683731311803406
+          ]
+        ]
+      ],
+      "areaM2": 86.20414999968293,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 1925. Street View 09/2025: hymZqWh6UMqwD1Iy4j_utw [49.6839176,18.3696561] h195, JCjEGFyEzKKKX_AF9MIUxQ [49.6838859,18.3697895] h185.6. Krémově žlutá fasáda, hnědý taškový sedlový plášť, plochý středový vikýř s pozorovaným dvojdílným oknem, dvě dvojdílná okna spodní uliční stěny, tmavá vodorovná lišta a nižší zadní přístavek z nativních podkladů. Část fasády zakryta velkým jehličnanem; samostatná sousední garáž není součástí tohoto GLB. Neznámé strany neutrální. Nativní WFS a DMP .5m: 344 střešních paprsků bez miss, P90 0.280/max 3.140m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 245 trojúhelníků, šest renderů, bez koplanárního překryvu. 6 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198507-mikolase-alse-1925-studie-v1.glb.gz",
+      "compressedSHA256": "b5a5c2c1ca43b3d45a8dd7aa6bb2087097e971c0cc5fafd7a370ffdd39a50a82",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220406",
+        "iou": 0.91345
+      },
+      "addressAliases": [
+        "1925"
+      ]
+    },
+    {
+      "modelId": "BP-20198582",
+      "file": "modely/BP-20198582-mikolase-alse-1933-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 1933, Frýdek-Místek (Frýdek)",
+      "so": "20198582",
+      "am": "20434600",
+      "bu": "BU.2434173",
+      "fingerprintSHA256": "646404ab1e4cd0bb8bd892ac7092ba081733ff157dc515d93965a9b42d1f10b4",
+      "bytes": 680948,
+      "pivotWGS84": [
+        18.36959004252691,
+        49.68408780108343
+      ],
+      "kotvaBpv": 308.4670715332031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369552833164242,
+            49.68404855824949
+          ],
+          [
+            18.36955035643554,
+            49.68404409112286
+          ],
+          [
+            18.36961373656929,
+            49.68402943544498
+          ],
+          [
+            18.369616660430708,
+            49.68403473920836
+          ],
+          [
+            18.36963035042823,
+            49.68405985351644
+          ],
+          [
+            18.3696543190888,
+            49.68405521458847
+          ],
+          [
+            18.369688257660105,
+            49.68411166841541
+          ],
+          [
+            18.36954318021441,
+            49.68414493657449
+          ],
+          [
+            18.369531341532195,
+            49.68412055554982
+          ],
+          [
+            18.369503088566663,
+            49.6840695571106
+          ],
+          [
+            18.36949850260253,
+            49.68406100396313
+          ],
+          [
+            18.369552833164242,
+            49.68404855824949
+          ]
+        ]
+      ],
+      "areaM2": 104.55450000119437,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 1933. Street View 09/2025: hymZqWh6UMqwD1Iy4j_utw [49.6839176,18.3696561] h6–26 (číslo 1933 viditelné); 5j4SqaqwcvEIV6n1UTvK3A a AJSvzmrJUanCB-vMbLhWeQ ze západu. Světle šedá omítka, kamenný sokl, křížový tmavý plášť s příčným uličním štítem, tři uliční dvojdílná okna a dvě pozorovaná běžná východní okenní pole. Vlastní předsunuté uliční pole dle WFS; zadní plochy bez doplňování detailů. Nedoložené střešní části nepovažovány za přesnou shodu. Nativní WFS a DMP .5m: 420 střešních paprsků bez miss, P90 0.736/max 8.055m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 297 trojúhelníků, šest renderů, bez koplanárního překryvu. 8 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198582-mikolase-alse-1933-studie-v1.glb.gz",
+      "compressedSHA256": "4afa0841df6f0da06073de5314bc343c0e8c4d05a3c066e69978b4bad2aba838",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220742",
+        "iou": 0.92099
+      },
+      "addressAliases": [
+        "1933"
+      ]
+    },
+    {
+      "modelId": "BP-20198591",
+      "file": "modely/BP-20198591-mikolase-alse-1934-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 1934, Frýdek-Místek (Frýdek)",
+      "so": "20198591",
+      "am": "20434618",
+      "bu": "BU.1793349",
+      "fingerprintSHA256": "98e9131435b409e7bbc782fc5512709957c4f68df764521acaf0dea9ef4afcf0",
+      "bytes": 766212,
+      "pivotWGS84": [
+        18.369847989703796,
+        49.68402058254023
+      ],
+      "kotvaBpv": 308.9434814453125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369893199081407,
+            49.68398622292788
+          ],
+          [
+            18.369899608696777,
+            49.68399785383957
+          ],
+          [
+            18.369916659502916,
+            49.683994007959406
+          ],
+          [
+            18.369930705466082,
+            49.683990809142294
+          ],
+          [
+            18.36994612570876,
+            49.68401971790851
+          ],
+          [
+            18.36991409743146,
+            49.684026440761215
+          ],
+          [
+            18.369928038196914,
+            49.68405283203574
+          ],
+          [
+            18.36989051746068,
+            49.684061148112555
+          ],
+          [
+            18.369885999386728,
+            49.68405314010023
+          ],
+          [
+            18.36987096347498,
+            49.68405646501046
+          ],
+          [
+            18.3697953696483,
+            49.68407306678355
+          ],
+          [
+            18.369754243167222,
+            49.6839970892032
+          ],
+          [
+            18.36988332712002,
+            49.68396808568107
+          ],
+          [
+            18.369893199081407,
+            49.68398622292788
+          ]
+        ]
+      ],
+      "areaM2": 99.24315000125269,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 1934. Street View 09/2025: hymZqWh6UMqwD1Iy4j_utw [49.6839176,18.3696561] h26–54 a JCjEGFyEzKKKX_AF9MIUxQ [49.6838859,18.3697895] h54.2. Odlišná dvoupodlažní kubická architektura, plochý plášť se sníženým malým jihozápadním polem dle DMP, světle šedá omítka a hrubě modelované tmavší zvětralé betonové pásy pod střechou a mezi podlažími. Doložené široké jihozápadní prosklení ve spodním podlaží a pozorovaná okna nahoře; odhadované proporce a hloubka pásů, ne přesná reprodukce. Vegetací zakryté části neutrální, bez zahrady či přístupových detailů. Nativní WFS a DMP .5m: 397 střešních paprsků bez miss, P90 0.173/max 2.560m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 290 trojúhelníků, šest renderů, bez koplanárního překryvu. 9 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198591-mikolase-alse-1934-studie-v1.glb.gz",
+      "compressedSHA256": "50c2f1bfee4f292e201130d76e3d99232020facda44ebc7dca7e9974c68dcc0b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115220207",
+        "iou": 0.90967
+      },
+      "addressAliases": [
+        "1934"
+      ]
+    }
+  ]
+}

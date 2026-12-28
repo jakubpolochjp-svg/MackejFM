@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 132,
+  "models": [
+    {
+      "modelId": "BP-20191103",
+      "file": "modely/BP-20191103-sadova-house-610-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 610, Frýdek-Místek (Frýdek)",
+      "so": "20191103",
+      "am": "20427107",
+      "bu": "BU.2436092",
+      "fingerprintSHA256": "6748b9425e0b964ffa33fcb809504b3f7f4b075744137b4e5ec2432540536fe7",
+      "bytes": 1757976,
+      "pivotWGS84": [
+        18.358727585230668,
+        49.682376283707164
+      ],
+      "kotvaBpv": 300.65789794921875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35875193821467,
+            49.68242522440269
+          ],
+          [
+            18.358745115478033,
+            49.68244018858283
+          ],
+          [
+            18.358662242143478,
+            49.68242308696528
+          ],
+          [
+            18.358658399161026,
+            49.682428018796664
+          ],
+          [
+            18.35863398162155,
+            49.68242225405337
+          ],
+          [
+            18.358634686106257,
+            49.682421119787975
+          ],
+          [
+            18.3586408908075,
+            49.68240982114533
+          ],
+          [
+            18.358624638162386,
+            49.682406490713326
+          ],
+          [
+            18.35862274026452,
+            49.68240611560104
+          ],
+          [
+            18.358647089788093,
+            49.682344292423416
+          ],
+          [
+            18.358650597727024,
+            49.682345117043276
+          ],
+          [
+            18.358674083842747,
+            49.68235055984491
+          ],
+          [
+            18.358691160143117,
+            49.68231991791351
+          ],
+          [
+            18.358697699499068,
+            49.68230818651729
+          ],
+          [
+            18.358831642659815,
+            49.68233567723246
+          ],
+          [
+            18.35879037137461,
+            49.68243121878802
+          ],
+          [
+            18.35875193821467,
+            49.68242522440269
+          ]
+        ]
+      ],
+      "areaM2": 145.59554999915238,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 610, Frýdek-Místek, samostatný právní obytný objekt SO20191103. Veřejná panoramata září 2025 JAEXOdax05zPcl-3fLo-WQ h5, pC32ZZFqQoDQKFGnPXE6Sw h310, L7Y8U9Awa3kMuiHxhHMNUQ h50 a q4IVvWOLNr3WArMZ7RKcfA h24; poslední záběr zřetelně ukazuje číslo 610. Uliční fasáda v tlumené hnědobéžové omítce, dvě osy ve dvou obytných řadách a kratší podstřešní řadě, hnědě rámovaná dělená okna, dvě malé soklové apertury, horizontální a okenní pásy, které pokračují na viditelný východní štít s dvěma horními okny. Na západním uličním boku dvě samostatné prostorové vystupující balkonové desky, tmavé vodorovné latě a přibližná geometrie stříbrných sloupků s viditelným přesahem střechy. Podle ortofota dvě malé střešní plochy a komín. Nativní DMP .5m robustně přizpůsoben věrohodné hlavní sedlové střeše a nižšímu západnímu návratu; neověřená zadní strana neutrální. Projekce zřetelných balkonů a přesahu ověřena proti sousedním právním polygonům bez průniku. Žádné osobní předměty, domýšlený interiér nebo funkční přístup. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m; 26 paprsků otvorů po Blender reimportu, 584 nativních DMP paprsků bez miss, P90 0.349m/max 6.417m včetně hraničních/nízkých návratů. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády 1:1 nepotvrzena; pouze veřejný exteriér. Herní WebGL QA čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191103-sadova-house-610-studie-v1.glb.gz",
+      "compressedSHA256": "9985f2b3ad1203bb0dad79c5b5fa97aa8c6d804dfb4c3fc20a04f2913029f2b0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274699",
+        "iou": 0.91296
+      }
+    }
+  ]
+}

@@ -1,4 +1,9 @@
 # MAČKEJ F-M — 20. 12. 2026
+## CITY872 · podklady DOT
+- Do 53 nových buněk přibylo 140 modelů ze 65 celých dávek. Zdroj daisy/podklady-pro-modelovani fa7805d, kontrola inventáře až po fc5d5eb. Soubor dev/dot-2026-12-28.csv rozlišuje aktivní objekty a odložené podklady. Jde o pracovní exteriéry.
+- SHA před rozbalením i po něm souhlasí. check_building_batch našel 26 vnitřních objektů. Zbývajících 114 je mimo jeho vnitřní mapu. Druhá kontrola přes append_city_plan ověřila vazby na inner i outer s nejnižším IoU 0,86326. Původní mapová ID a kolizní půdorysy zůstávají.
+- 152 objektů při startu a 720 ve streamu. dev/check-city-stream.py ověřil všech 53 přidaných buněk ve WebGL včetně obnovy náhradních modelů. Nové zdroje mají dohromady 117 818 trojúhelníků v obou úrovních detailu. U této dávky vzdálená varianta nesnižuje počet trojúhelníků. Objem skriptů nových buněk je 194,6 MB před přenosovou kompresí. Načítají se podle polohy.
+- dev/check-city.py --dot doplní běžné pohledy o sedm záběrů. Pro srovnání použij --dot-only --catalog-reference=outputs/oldcatalog.js s katalogem z 0b3bc37.
 ## Nemocnice a traumatologie
 - V areálu otevře Y průvodce 18 pavilony. Po smrti se hráč vrací u urgentu H. Viz dev/hospital.md a dev/check-city.py --hospital.
 ## CITY732 · výškový opar a horizont

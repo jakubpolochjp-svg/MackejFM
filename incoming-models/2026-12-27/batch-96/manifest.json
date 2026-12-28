@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 08–09/2025 + ČÚZK orthophoto",
+  "batch": 96,
+  "models": [
+    {
+      "modelId": "BP-27615308",
+      "file": "modely/BP-27615308-jana-capka-3424-studie-v1.glb",
+      "version": 1,
+      "address": "Jana Čapka 3424, Frýdek-Místek (Frýdek)",
+      "so": "27615308",
+      "am": "28154053",
+      "bu": "BU.2453026",
+      "fingerprintSHA256": "68f50d29d7f1a2bbeae6e63e6c12bd71e7d2433901b0efe87a439c415c430ca8",
+      "bytes": 497476,
+      "pivotWGS84": [
+        18.365780036705015,
+        49.67832125321209
+      ],
+      "kotvaBpv": 303.49407958984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365846980534574,
+            49.67843575478926
+          ],
+          [
+            18.365844972152438,
+            49.678427704000505
+          ],
+          [
+            18.365799695169333,
+            49.67843261465423
+          ],
+          [
+            18.365801715237545,
+            49.67844057585443
+          ],
+          [
+            18.365778017881667,
+            49.67844315344517
+          ],
+          [
+            18.36577587144772,
+            49.67843509506743
+          ],
+          [
+            18.365718325736445,
+            49.678441316514245
+          ],
+          [
+            18.365661317444086,
+            49.67821756618785
+          ],
+          [
+            18.36584028349873,
+            49.67819834740197
+          ],
+          [
+            18.36589729257986,
+            49.678422097641075
+          ],
+          [
+            18.36588488581174,
+            49.678423400890644
+          ],
+          [
+            18.36588703226297,
+            49.6784314592664
+          ],
+          [
+            18.365846980534574,
+            49.67843575478926
+          ]
+        ]
+      ],
+      "areaM2": 334.44739999851936,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jana Čapka 3424, Frýdek-Místek, samostatný právní objekt SO27615308. Jana Čapka 3424: veřejná panoramata září 2025 OX3GXq-wKPhbxQVg3TkJSA a N55LfZvdrEbHMVmu5DMDeA. Jednoduchá nízká světlá hmota, tlumený lososový pás, tmavá modrošedá valbová střecha a hnědý sokl. Jen veřejný obecný architektonický objem, bez odhadování provozu, přístupů, zařízení, otvorů nebo interiérů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 0 paprsků otvorů po Blender reimportu, 1336 nativních DMP paprsků bez miss, P90 0.127m/max 5.233m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27615308-jana-capka-3424-studie-v1.glb.gz",
+      "compressedSHA256": "3646077ddf7b045475e3dc2be89fc152c3751dc024ad085e66d09dac1e164f40",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708553",
+        "iou": 0.9608
+      }
+    },
+    {
+      "modelId": "BP-20199350",
+      "file": "modely/BP-20199350-slezska-2011-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2011, Frýdek-Místek (Frýdek)",
+      "so": "20199350",
+      "am": "20435380",
+      "bu": "BU.2410453",
+      "fingerprintSHA256": "299da25c4da0aa8d25fa908761c77cc30adb3be00dc6e88bb8b6b401bb8a29b6",
+      "bytes": 821184,
+      "pivotWGS84": [
+        18.365771510694756,
+        49.67678224850786
+      ],
+      "kotvaBpv": 303.2979736328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365689554397033,
+            49.676844253220324
+          ],
+          [
+            18.365658190247345,
+            49.676727664020845
+          ],
+          [
+            18.36584314811004,
+            49.67670724090716
+          ],
+          [
+            18.365879231728464,
+            49.67684520370433
+          ],
+          [
+            18.365768896473828,
+            49.6768574567101
+          ],
+          [
+            18.36576126430158,
+            49.67683709596318
+          ],
+          [
+            18.365689554397033,
+            49.676844253220324
+          ]
+        ]
+      ],
+      "areaM2": 197.68809999881486,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 2011, Frýdek-Místek, samostatný právní objekt SO20199350. Slezská 2011: veřejná panoramata září 2025 TEAiWmoJXd36AYu0bXzClw a fGbZlk3Q3QPyKJs131k-vw. Šedomodrá historická hmota, cihlová soklová páska, čtyři úzká neprůhledná okenní pole a dvě ve vnořeném západním vikýři, kombinovaná tmavá kovová střecha; složitý tvar střechy je přibližný, P90 0.462 m. Bez přístupových, provozních nebo interiérových detailů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 6 paprsků otvorů po Blender reimportu, 792 nativních DMP paprsků bez miss, P90 0.462m/max 5.852m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199350-slezska-2011-studie-v1.glb.gz",
+      "compressedSHA256": "ede56e72124461349981dffb91eee9cbfa1bb2639a407e50ec2bea9400a0540c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708468",
+        "iou": 0.95235
+      }
+    },
+    {
+      "modelId": "BP-20192444",
+      "file": "modely/BP-20192444-slezska-749-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 749, Frýdek-Místek (Frýdek)",
+      "so": "20192444",
+      "am": "20428448",
+      "bu": "BU.2414724",
+      "fingerprintSHA256": "61dc5f87e48e12d85c201760aae0f354200c321f4a5e66b38e087ca7a25b4858",
+      "bytes": 800104,
+      "pivotWGS84": [
+        18.364571628249983,
+        49.67734857642719
+      ],
+      "kotvaBpv": 302.42767333984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364666756894774,
+            49.67739673979676
+          ],
+          [
+            18.364567860230522,
+            49.67740763542758
+          ],
+          [
+            18.364544727238876,
+            49.6774101535366
+          ],
+          [
+            18.364515517333537,
+            49.67741342037169
+          ],
+          [
+            18.364505636165745,
+            49.67737940107447
+          ],
+          [
+            18.36448405692601,
+            49.67738173388636
+          ],
+          [
+            18.364474774806048,
+            49.67734738658655
+          ],
+          [
+            18.36448054050464,
+            49.67734689144699
+          ],
+          [
+            18.364498424923852,
+            49.677345167616274
+          ],
+          [
+            18.36449281959435,
+            49.67732419632651
+          ],
+          [
+            18.364486015961873,
+            49.677298557324896
+          ],
+          [
+            18.364501242149228,
+            49.67729695806391
+          ],
+          [
+            18.36451119384726,
+            49.67729209119514
+          ],
+          [
+            18.364526125090986,
+            49.67728849061089
+          ],
+          [
+            18.364540576826275,
+            49.677288563182756
+          ],
+          [
+            18.364553608314893,
+            49.67729099394776
+          ],
+          [
+            18.36456885788811,
+            49.67728921549956
+          ],
+          [
+            18.364569691089578,
+            49.67729241942556
+          ],
+          [
+            18.364636869243014,
+            49.67728483323266
+          ],
+          [
+            18.364666756894774,
+            49.67739673979676
+          ]
+        ]
+      ],
+      "areaM2": 149.25949999970246,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Slezská 749, Frýdek-Místek, samostatný právní objekt SO20192444. Slezská 749: veřejná panoramata srpen 2025 CNLAARWAJrg2byjDMfLGLA a uA3DiKMUK19BHWiGYpuHuA. Šedohnědá historická hmota, tmavý sokl a dvě viditelná seskupená neprůhledná okenní pole, tmavá strmá střecha a nižší boční hmota; vegetací zakryté části neutrální. Jen obecný veřejný exteriér, bez vstupů, plotů, provozních nebo interiérových detailů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 3 paprsků otvorů po Blender reimportu, 596 nativních DMP paprsků bez miss, P90 0.254m/max 7.467m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192444-slezska-749-studie-v1.glb.gz",
+      "compressedSHA256": "1d366adf5efbe4097105c0ea698b6d1f7c812915d77f0ba44242fb59309e03b5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708555",
+        "iou": 0.94182
+      }
+    }
+  ]
+}

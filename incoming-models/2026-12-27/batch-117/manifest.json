@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 117,
+  "models": [
+    {
+      "modelId": "BP-20191472",
+      "file": "modely/BP-20191472-kavky-pekarska-649-studie-v1.glb",
+      "version": 1,
+      "address": "Pekařská 649, Frýdek-Místek (Frýdek)",
+      "so": "20191472",
+      "am": "20427476",
+      "bu": "BU.2428490",
+      "fingerprintSHA256": "617a57dd96a559ab1e1ac12470e791f1dafdb7b4362fbec7f8768d524817f9e2",
+      "bytes": 1187352,
+      "pivotWGS84": [
+        18.357661734001635,
+        49.67965537881664
+      ],
+      "kotvaBpv": 298.3060607910156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357603512665673,
+            49.67968979651132
+          ],
+          [
+            18.35757922350097,
+            49.67970434089294
+          ],
+          [
+            18.35756078227409,
+            49.67969222747535
+          ],
+          [
+            18.35758448648933,
+            49.679676838814
+          ],
+          [
+            18.357559289835528,
+            49.679660022484015
+          ],
+          [
+            18.357538974306873,
+            49.679672890631714
+          ],
+          [
+            18.35752412962368,
+            49.67966305047308
+          ],
+          [
+            18.35754458321713,
+            49.67965018992543
+          ],
+          [
+            18.357480482529493,
+            49.67960759175207
+          ],
+          [
+            18.35758428217426,
+            49.67952731187607
+          ],
+          [
+            18.3577771367832,
+            49.67965513651058
+          ],
+          [
+            18.35777864622218,
+            49.67965422700948
+          ],
+          [
+            18.3578181354285,
+            49.6796808530264
+          ],
+          [
+            18.3578166142814,
+            49.679681852116474
+          ],
+          [
+            18.35783330998371,
+            49.67969242571757
+          ],
+          [
+            18.357835013596933,
+            49.67969215852955
+          ],
+          [
+            18.357833520476554,
+            49.67972167270689
+          ],
+          [
+            18.357831138244425,
+            49.67972181232061
+          ],
+          [
+            18.357736939619304,
+            49.679779701604645
+          ],
+          [
+            18.357662650524045,
+            49.67972887313322
+          ],
+          [
+            18.357641141579837,
+            49.67971469603372
+          ],
+          [
+            18.357603512665673,
+            49.67968979651132
+          ]
+        ]
+      ],
+      "areaM2": 323.93710000132086,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pekařská 649, Frýdek-Místek, samostatný právní objekt SO20191472. Pekařská 649, Frýdek-Místek, veřejný obchodní rohový dům. Panoramata 09/2025 bSjYu23KCXF8OVZNhht9HA h270/h330, goajaR03fNmKyqIaQAGrRA h265. Výrazná červená historizující fasáda, dlouhá uliční řada 8 horních okenních skupin, dochované bílé šambrány s jednoduchou profilací a římsou, nízké horní otvory, bílé meziřímsy, rohová zkosená fasáda a tři skupiny oken v kratší severní straně. Vlastní zjednodušená veřejná typografie Kadeřnictví a BAR No. 101 pouze podle fotografie, bez provozních údajů. Nativní DMP .5m sedlová/valbová obálka na přesném právním půdorysu, sousední 648 je samostatný objekt s jinými výškami střechy. 7.7913m právní styk a 108 společných kontrol stěny, nulová právní plošná kolize. Zadní a zakryté části neutrální, pouze veřejný exteriér. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 58 paprsků otvorů po Blender reimportu, 1294 nativních DMP paprsků bez miss, P90 0.205m/max 11.275m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191472-kavky-pekarska-649-studie-v1.glb.gz",
+      "compressedSHA256": "5c412c1f5f606ea8be4bff5221b635d583fc6d4856bd8a0ea6f078bcb29bb3c8",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274726",
+        "iou": 0.95076
+      }
+    },
+    {
+      "modelId": "BP-20191464",
+      "file": "modely/BP-20191464-kavky-pekarska-648-studie-v1.glb",
+      "version": 1,
+      "address": "Josefa Kavky 648, Frýdek-Místek (Frýdek)",
+      "so": "20191464",
+      "am": "20427468",
+      "bu": "BU.2431919",
+      "fingerprintSHA256": "06ff8bb48878cb1c273427287b0daf5304991540cc80484753bd5c77d1b6d02d",
+      "bytes": 1151712,
+      "pivotWGS84": [
+        18.357530951269844,
+        49.67983650523128
+      ],
+      "kotvaBpv": 298.0638732910156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357736939619304,
+            49.679779701604645
+          ],
+          [
+            18.357663908151466,
+            49.67982458905437
+          ],
+          [
+            18.357593284643865,
+            49.67986807501331
+          ],
+          [
+            18.35759415743487,
+            49.67986884490313
+          ],
+          [
+            18.35754955256192,
+            49.67989625743058
+          ],
+          [
+            18.357547909920235,
+            49.679894994013175
+          ],
+          [
+            18.357449114456045,
+            49.67995506642911
+          ],
+          [
+            18.357346380988066,
+            49.67988354314044
+          ],
+          [
+            18.357437502826272,
+            49.67982792110704
+          ],
+          [
+            18.357406563996207,
+            49.679806096654815
+          ],
+          [
+            18.357464569004673,
+            49.67977084946447
+          ],
+          [
+            18.35749596886869,
+            49.67979233834052
+          ],
+          [
+            18.357560196480748,
+            49.67975310235654
+          ],
+          [
+            18.35756139467072,
+            49.67975244642866
+          ],
+          [
+            18.357592197906314,
+            49.67977318058388
+          ],
+          [
+            18.357662650524045,
+            49.67972887313322
+          ],
+          [
+            18.357736939619304,
+            49.679779701604645
+          ]
+        ]
+      ],
+      "areaM2": 307.5295500001202,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Josefa Kavky 648, Frýdek-Místek, samostatný právní objekt SO20191464. Josefa Kavky 648, Frýdek-Místek, veřejně orientovaná občanská budova, označení alergomed z veřejného pohledu a aktuální oficiální https://alergomed.cz/frydek-mistek. Veřejná panoramata 09/2025 goajaR03fNmKyqIaQAGrRA h265, cBZD5jtnjgl6JTQJJLZhSg h265, FzJex7tRpoIMZF-ickjP4A h215. Šedohnědá omítka, viditelný kamenný sokl, tři uliční okenní řady s dvojitými bílými rámy odlišenými šířkou, mělké členění střední fasády, meziřímsy a vlastní typografický veřejný štítek. Záměrně neprůhledná neutrální plocha bez provozních, přístupových nebo bezpečnostních detailů; žádné interiéry. Nativní členěná střešní obálka, styk s nižším 649 na přesné samostatné právní hranici a nezávislý vlastní asset, jiná výška střechy je skutečnost, ne mezera. Neověřený zadní exteriér neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 70 paprsků otvorů po Blender reimportu, 1232 nativních DMP paprsků bez miss, P90 0.162m/max 13.222m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191464-kavky-pekarska-648-studie-v1.glb.gz",
+      "compressedSHA256": "1eff5db6efab644dc1a7aa633233f22e5926123786e06965257681428861a471",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274725",
+        "iou": 0.92857
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 134,
+  "models": [
+    {
+      "modelId": "BP-20191251",
+      "file": "modely/BP-20191251-sadova-house-625-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 625, Frýdek-Místek (Frýdek)",
+      "so": "20191251",
+      "am": "20427255",
+      "bu": "BU.2429658",
+      "fingerprintSHA256": "1ae7f0a583dd1f782361d5575f2a4d57e61b0525006dca5ebdb2956f5aab0519",
+      "bytes": 1699196,
+      "pivotWGS84": [
+        18.361887635981603,
+        49.68213767287053
+      ],
+      "kotvaBpv": 300.7958679199219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36189923679495,
+            49.6821794715765
+          ],
+          [
+            18.361899353806812,
+            49.68217857568856
+          ],
+          [
+            18.361836460528714,
+            49.682180982388594
+          ],
+          [
+            18.36183449479152,
+            49.6821640911015
+          ],
+          [
+            18.361796875848178,
+            49.682164639216836
+          ],
+          [
+            18.361796595033063,
+            49.682161465647084
+          ],
+          [
+            18.361795064586868,
+            49.68214550061688
+          ],
+          [
+            18.361793503725362,
+            49.68212763903712
+          ],
+          [
+            18.361831089879697,
+            49.682126277031415
+          ],
+          [
+            18.36182812725055,
+            49.68209678864599
+          ],
+          [
+            18.361957941089088,
+            49.68209201621989
+          ],
+          [
+            18.361960838269578,
+            49.6821252005196
+          ],
+          [
+            18.361965490616136,
+            49.68217688870195
+          ],
+          [
+            18.36189923679495,
+            49.6821794715765
+          ]
+        ]
+      ],
+      "areaM2": 99.47969999909431,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 625, Frýdek-Místek, samostatný právní obytný objekt SO20191251. Veřejná panoramata září 2025 Mv_N8O4PHcAUoO3-qaxzWw h174 a 7AMINezQAJOkHLdx8UKrmQ h140, ČÚZK ortofoto a nativní DMP .5 m. Severní uliční žlutobéžová omítka s červenohnědým soklem, dvě rozdílně vysoká spodní okna s dekorativními dělenými blokovými šambránami, široká vodorovná spodní římsa, horní široké bíle dělené okno ve vyšší východní hmotě a jeden veřejně viděný otvor v soklu. Viditelná západní fasáda včetně dvou užších oken a samostatného nízkého proskleného architektonického výstupku s hnědou střechou. Na západní střešní ploše červený vikýř s malým třídílným oknem, dva pozorované tmavé střešní obdélníky a silueta komínu. Zdrojově omezený robustní průnik nativních valbových a nižších střešních rovin na přesném WFS, neověřená jižní a východní fasáda neutrální. Bez domýšleného interiéru, funkčního vstupu či detailů soukromého pozemku. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m; 20 paprsků otvorů po Blender reimportu, 399 nativních DMP paprsků bez miss, P90 0.458m/max 1.930m. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády 1:1 nepotvrzena; pouze veřejný exteriér. Herní WebGL QA čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191251-sadova-house-625-studie-v1.glb.gz",
+      "compressedSHA256": "cad30eaa507cdaebf4d9411de179e8967385d9d1995faa5bf50fd87087a15d2e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730109",
+        "iou": 0.89726
+      }
+    }
+  ]
+}
