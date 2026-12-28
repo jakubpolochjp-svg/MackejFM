@@ -4254,5 +4254,29 @@
     "manifest": "incoming-models/2026-12-28/batch-378/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_1365_BALCONY_NATIVE_EDGE_TERRAIN_LEGACY_REVIEW"
+  },
+  {
+    "address": "tř. T. G. Masaryka 1118, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193211",
+    "mapId": "BU.29274823",
+    "fallbackIds": [],
+    "sha256": "2448c134ffd9aa8edd87f281028dc4279bab026a1db2db687c70f0af17e8bb91",
+    "gzipSHA256": "d395e3d862ebe4d7bb31d9d4a9384a41135a3aeaedc22afabcbb32e405ef61d0",
+    "path": "incoming-models/2026-12-28/batch-376-377/BP-20193211-t-g-masaryka-1118-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-376-377/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1118_1121_ATOMIC_SHARED_WALL_NATIVE_ROOF_ORNAMENT_TERRAIN_LEGACY_REVIEW"
+  },
+  {
+    "address": "tř. T. G. Masaryka 1121, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193246",
+    "mapId": "BU.29274826",
+    "fallbackIds": [],
+    "sha256": "b7969de4b2316b09248a9659745cd8f72f10e6c358d813e7be1f838ceaa603ed",
+    "gzipSHA256": "ba7b4eaf4e879915f453b01d12e2d654dc7219dd7b085916eb54e02280c357c5",
+    "path": "incoming-models/2026-12-28/batch-376-377/BP-20193246-t-g-masaryka-1121-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-376-377/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1118_1121_ATOMIC_SHARED_WALL_NATIVE_ROOF_ORNAMENT_TERRAIN_LEGACY_REVIEW"
   }
 ]
