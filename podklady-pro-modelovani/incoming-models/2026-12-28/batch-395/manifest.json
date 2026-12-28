@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial exteriors",
+  "batch": 395,
+  "models": [
+    {
+      "modelId": "BP-20193734",
+      "file": "modely/BP-20193734-kratka-1177-studie-v1.glb",
+      "version": 1,
+      "address": "Krátká 1177, Frýdek-Místek (Frýdek)",
+      "so": "20193734",
+      "am": "20429738",
+      "bu": "BU.2427436",
+      "fingerprintSHA256": "bd47adbea39e7cd96bc83338daf45b3784d19d63f6ecaf2ada282cc3fb660854",
+      "bytes": 1622408,
+      "pivotWGS84": [
+        18.354552671574663,
+        49.681301074903736
+      ],
+      "kotvaBpv": 292.26513671875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354403413529514,
+            49.68133465093687
+          ],
+          [
+            18.35445086360009,
+            49.68122275749893
+          ],
+          [
+            18.35451337956903,
+            49.6812338689945
+          ],
+          [
+            18.35470145649195,
+            49.681267412859995
+          ],
+          [
+            18.354655111503,
+            49.68137936720332
+          ],
+          [
+            18.354403413529514,
+            49.68133465093687
+          ]
+        ]
+      ],
+      "areaM2": 242.47460000030193,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Krátká 1177, Frýdek-Místek (Frýdek), SO20193734, BU.2427436, ADR 20429738, map BU.29274860, IoU 0.93410. Krátká 1177, SO20193734, mapa BU.29274860 IoU .934102. Veřejný Street View 09/2025 ESxVDT_1hcwJstuFb6aF9w [49.6814092,18.3545762] h179.74 a šikmé pohledy přibližně142/215 s náklonem vzhůru; další nezávislý bod 09/2025 eXcE-wV6L8l6YsoDj4UTtQ [49.6813861,18.3544363] h180 potvrzuje i dříve nejasnou krajní dolní dvojici a dva soklové prosvětlovací otvory. Severní hrubá šedobéžová omítka, teple béžový středový pás, tmavě hnědý sokl, čtyři pravidelné dvojdílné bílé osy ve třech podlažních řadách; tři odsazené užší středové otvory, pět doložených soklových prosklení a dvojčlenná tmavá architektonická prosklená plocha. Červená uliční tašková krytina s nativně fitovaným sedlovým hřebenem, jižní přibližné vizuální PV pole ve třech řadách pouze podle ortofota, nefunkční. Veřejný dekorativní červený přístřešek nad středem se světlým okrajem, aproximovaný přesah .95 m mimo právní stopu, nula překryvu se sousedními právními stavbami; nezávisle zkontrolovat herní pozici, styk a kolizi. Nativní 969 paprsků, 10 nízkých návratů, max 15,208 m, výslovná revize nativních okrajů. Rozdíl terénu po obvodu přibližně 2,24 m, sokl se opírá o herní terén; bez nezávislé hry není potvrzen. Neověřené vedlejší fasády neutrální; samostatná právní stavba, mezera od 1112 19,428942 m. Pouze architektonický exteriér, žádné soukromé či provozní detaily. Nativních DMP 969 paprsků: P90 všech 0.095120 m, max 15.208260 m, nízkých 10; vyšší návraty P90 0.092650 m max 0.254372 m; 35 kontrol otvorů či neprůhledných architektonických polí, 1787 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193734-kratka-1177-studie-v1.glb.gz",
+      "compressedSHA256": "0535c6474638feb61b8e378212626e4cf53dd9e599258d6da4e9b131d79d72d5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274860",
+        "iou": 0.9341022480025069
+      },
+      "addressAliases": [
+        "1177"
+      ],
+      "releaseGate": "BLOCKED_1177_PARTIAL_FACADE_NATIVE_EDGE_CANOPY_COLLISION_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

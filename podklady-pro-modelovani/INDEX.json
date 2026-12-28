@@ -4422,5 +4422,29 @@
     "manifest": "incoming-models/2026-12-28/batch-393/manifest.json",
     "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
     "releaseGate": "BLOCKED_1104_MANSARD_SOURCE_NATIVE_LOCAL_HEIGHT_CONFLICT_REVIEW"
+  },
+  {
+    "address": "Krátká 1112, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193157",
+    "mapId": "BU.29274817",
+    "fallbackIds": [],
+    "sha256": "2b138c7065bcbc1bee346cc76d9ba25d66907245d0b5a62548a114bbd54f02fd",
+    "gzipSHA256": "5bb9ee4e9a9177452cd1efcceb174f9bba2b3e7842409f723bcb340bf204a708",
+    "path": "incoming-models/2026-12-28/batch-394/BP-20193157-kratka-1112-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-394/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1112_PARTIAL_CURRENT_FACADE_NATIVE_REAR_ROOF_REVIEW"
+  },
+  {
+    "address": "Krátká 1177, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193734",
+    "mapId": "BU.29274860",
+    "fallbackIds": [],
+    "sha256": "bd47adbea39e7cd96bc83338daf45b3784d19d63f6ecaf2ada282cc3fb660854",
+    "gzipSHA256": "0535c6474638feb61b8e378212626e4cf53dd9e599258d6da4e9b131d79d72d5",
+    "path": "incoming-models/2026-12-28/batch-395/BP-20193734-kratka-1177-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-395/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1177_PARTIAL_FACADE_NATIVE_EDGE_CANOPY_COLLISION_REVIEW"
   }
 ]
