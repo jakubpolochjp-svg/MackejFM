@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-269",
+  "models": [
+    {
+      "modelId": "BP-100163301",
+      "file": "modely/BP-100163301-nove-dvory-podhuri-3835-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3835, Frýdek-Místek (Frýdek)",
+      "so": "100163301",
+      "am": "80328997",
+      "bu": "BU.348518",
+      "fingerprintSHA256": "3f092b81ecdaebbbec2c94dd82fae09c8d3c602625531527b9511c39cbe70f8d",
+      "bytes": 1247256,
+      "pivotWGS84": [
+        18.375117180609834,
+        49.67540753998737
+      ],
+      "kotvaBpv": 305.3397521972656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374966441308608,
+            49.67539519893313
+          ],
+          [
+            18.37495785899586,
+            49.67535222905482
+          ],
+          [
+            18.375241926676953,
+            49.67532766659777
+          ],
+          [
+            18.375246702289598,
+            49.67532729707247
+          ],
+          [
+            18.375251044057816,
+            49.675349461505164
+          ],
+          [
+            18.37526057109548,
+            49.67539798729022
+          ],
+          [
+            18.37527279965962,
+            49.67545992530169
+          ],
+          [
+            18.375181393787997,
+            49.675467811864856
+          ],
+          [
+            18.375182066240125,
+            49.67547118731999
+          ],
+          [
+            18.375169419379763,
+            49.67547220762784
+          ],
+          [
+            18.37517307904964,
+            49.67549000353696
+          ],
+          [
+            18.375166611723365,
+            49.67549055090898
+          ],
+          [
+            18.375138037625618,
+            49.675493223566406
+          ],
+          [
+            18.375139761665608,
+            49.67550026597835
+          ],
+          [
+            18.375133306013222,
+            49.675500723758255
+          ],
+          [
+            18.375127819289983,
+            49.67547560908806
+          ],
+          [
+            18.3751155982705,
+            49.67547656253031
+          ],
+          [
+            18.375114591332952,
+            49.67547361987263
+          ],
+          [
+            18.374994082437876,
+            49.675483969446404
+          ],
+          [
+            18.374988461841117,
+            49.67545668187171
+          ],
+          [
+            18.374979036966554,
+            49.6754575180683
+          ],
+          [
+            18.374966441308608,
+            49.67539519893313
+          ]
+        ]
+      ],
+      "areaM2": 318.5865000000098,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 3835, Frýdek-Místek (Frýdek), SO100163301, BU.348518, ADR 80328997, map OB.838944589, IoU 0.94557. Google Street View pouze veřejná datovaná architektura: 09/2025 QaqeKO-La3NDZP1vcFEpNA [49.6754095,18.3749049] h91/pitch13 potvrzuje západní tři okenní skupiny ve třech řadách, dvojice/narrow/dvojice, šedé vodorovné pole, krémový a bílý plášť. dWlPf3IccuQK58M4diZUNQ [49.6755851,18.3751684] h190/pitch12 potvrzuje sever: centrální bílé pole se dvěma osami po dvou tall narrow otvorových skupinách, tři řady rozdílných hnědých oken v krémové fasádě a šedá vodorovná pole. Spodní nefunkční architektonický objem neutrální; bez přístupových detailů. Orto odlišné tmavé střešní pásy a nízká světlá hmota. Hlavní střecha 11,20 m a nízká severní právní projekce 3,23 m, pouze aproximace. 1272 nativních DMP paprsků: P90 všech 0.179740 m, max 10.819740 m, nízkých 3; vyšší návraty P90 0.170250 m max 7.340256 m. 34 kontrol otvorů či konstrukcí, 1059 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení. Všech šest právních objektů je samostatných, ale 3832–3834 a 3835–3837 jsou dvě koordinační trojice se společnými právními hranami. Neimportovat samostatně ani slučovat; společná nezávislá střešní, spojová a terénní revize. Dlouhé téměř kolineární stěny jsou v modelu zarovnané mírně dovnitř právní geometrie; právní střešní projekce zachována. Lodžie jsou prostorové, skutečně vyložené balkony pouze bezpečně zapuštěná aproximace; hloubku a legacy ověřit. Sousední pár [100163301, 100164161] hrana 2.832146 m, 216/216 stěnových a 72/72 střešních kontrol; rozdílné nativní výšky neupravovány na společnou plochu. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100163301-nove-dvory-podhuri-3835-studie-v1.glb.gz",
+      "compressedSHA256": "f5ad2caa4c639f0957652cc22bd84a23b6e74c104fb751a7f1faad0fa031409b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944589",
+        "iou": 0.9455659167902483
+      },
+      "addressAliases": [
+        "3835"
+      ],
+      "releaseGate": "BLOCKED_3835_3837_GROUP_LINK_HEIGHT_AND_REAR_REVIEW",
+      "pairedWith": [
+        "BP-100164161",
+        "BP-100164391"
+      ],
+      "jointReviewGroup": "ND-3835-3837"
+    }
+  ]
+}

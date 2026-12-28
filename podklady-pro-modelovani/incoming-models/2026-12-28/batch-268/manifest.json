@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-268",
+  "models": [
+    {
+      "modelId": "BP-100162339",
+      "file": "modely/BP-100162339-nove-dvory-podhuri-3834-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3834, Frýdek-Místek (Frýdek)",
+      "so": "100162339",
+      "am": "80328431",
+      "bu": "BU.348519",
+      "fingerprintSHA256": "3f591c95ee3128905099d07e2d154484c64b1c9f71e8d588deed106bf4568c50",
+      "bytes": 1936468,
+      "pivotWGS84": [
+        18.375902383272287,
+        49.675482568700055
+      ],
+      "kotvaBpv": 305.7817687988281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375799395706345,
+            49.67555351984344
+          ],
+          [
+            18.375717426304128,
+            49.675560480971974
+          ],
+          [
+            18.375710409543974,
+            49.675528966211985
+          ],
+          [
+            18.37577327638523,
+            49.675523483277324
+          ],
+          [
+            18.37575373501844,
+            49.67542802927046
+          ],
+          [
+            18.375822355408474,
+            49.67542214020554
+          ],
+          [
+            18.37585005439512,
+            49.67541978028698
+          ],
+          [
+            18.375920078668024,
+            49.67541378774367
+          ],
+          [
+            18.376041979423743,
+            49.675403423384594
+          ],
+          [
+            18.376048830910662,
+            49.67543727505159
+          ],
+          [
+            18.37606777799386,
+            49.67553089174559
+          ],
+          [
+            18.375914391991728,
+            49.67554385947612
+          ],
+          [
+            18.37589344805053,
+            49.6755455975596
+          ],
+          [
+            18.37588768268017,
+            49.675546093260614
+          ],
+          [
+            18.375799395706345,
+            49.67555351984344
+          ]
+        ]
+      ],
+      "areaM2": 315.81205000056843,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 3834, Frýdek-Místek (Frýdek), SO100162339, BU.348519, ADR 80328431, map OB.838944586, IoU 0.93482. Google Street View pouze veřejná datovaná architektura: 09/2025 nXyY3Q4I2ctY6i0i8OSqqg [49.6753268,18.3758332] h16/pitch12 potvrzuje jižní čtyři osy ve dvou řadách lodžií, levé dva světlé panely, pravé dva oranžové, centrální trojřadé okno. 10/2025 DxxuibQeWCqEcoYNSGgWgg [49.67535,18.3762259] h302/pitch12 potvrzuje východní fasádu s jednou osou dvou vyložených oranžových balkonů (model pouze bezpečně zapuštěná aproximace) a dvojicí okenních os v horních dvou řadách, šedými parapetními poli; spodní část neověřena. Hlavní střecha 9,46 m, západní nízký právní spoj 3,52 m; orto dva podélné a dvě krátká tmavá plochá pole, vizuální aproximace. 1263 nativních DMP paprsků: P90 všech 0.158226 m, max 9.431770 m, nízkých 20; vyšší návraty P90 0.128227 m max 5.951767 m. 66 kontrol otvorů či konstrukcí, 2022 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení. Všech šest právních objektů je samostatných, ale 3832–3834 a 3835–3837 jsou dvě koordinační trojice se společnými právními hranami. Neimportovat samostatně ani slučovat; společná nezávislá střešní, spojová a terénní revize. Dlouhé téměř kolineární stěny jsou v modelu zarovnané mírně dovnitř právní geometrie; právní střešní projekce zachována. Lodžie jsou prostorové, skutečně vyložené balkony pouze bezpečně zapuštěná aproximace; hloubku a legacy ověřit. Sousední pár [100162240, 100162339] hrana 3.541539 m, 108/108 stěnových a 36/36 střešních kontrol; rozdílné nativní výšky neupravovány na společnou plochu. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100162339-nove-dvory-podhuri-3834-studie-v1.glb.gz",
+      "compressedSHA256": "01e4190a8f8f5fa7c6b08d1a9893e0527709d5150ffdcc9bb183eb5455c82647",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944586",
+        "iou": 0.9348222581416004
+      },
+      "addressAliases": [
+        "3834"
+      ],
+      "releaseGate": "BLOCKED_3832_3834_GROUP_LINK_ROOF_REAR_BALCONY_REVIEW",
+      "pairedWith": [
+        "BP-100162126",
+        "BP-100162240"
+      ],
+      "jointReviewGroup": "ND-3832-3834"
+    }
+  ]
+}

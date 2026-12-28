@@ -2946,5 +2946,77 @@
     "manifest": "incoming-models/2026-12-28/batch-265/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_3524_PARTIAL_FACADE_SOURCE"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3832, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-100162126",
+    "mapId": "OB.838944588",
+    "fallbackIds": [],
+    "sha256": "6d4b138c93d46c3b1e78991eab17af6fab82c35892e19b9f756a2f844e4ea05d",
+    "gzipSHA256": "5ecce4858dd3b030437cacdebf4a2e83d7d7818391e8cecd1eb2a8d24746ce26",
+    "path": "incoming-models/2026-12-28/batch-266/BP-100162126-nove-dvory-podhuri-3832-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-266/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3832_3834_GROUP_LINK_ROOF_REAR_BALCONY_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3833, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-100162240",
+    "mapId": "OB.838944587",
+    "fallbackIds": [],
+    "sha256": "70508679512fa5c332e3fd4cccb5a8dfb58870593b24dfca6dff58ff02430b17",
+    "gzipSHA256": "c55f3ad8c9dcd26744036bf695d937f5e497e272dcd446a765c4599248d28692",
+    "path": "incoming-models/2026-12-28/batch-267/BP-100162240-nove-dvory-podhuri-3833-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-267/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3832_3834_GROUP_LINK_ROOF_REAR_BALCONY_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3834, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-100162339",
+    "mapId": "OB.838944586",
+    "fallbackIds": [],
+    "sha256": "3f591c95ee3128905099d07e2d154484c64b1c9f71e8d588deed106bf4568c50",
+    "gzipSHA256": "01e4190a8f8f5fa7c6b08d1a9893e0527709d5150ffdcc9bb183eb5455c82647",
+    "path": "incoming-models/2026-12-28/batch-268/BP-100162339-nove-dvory-podhuri-3834-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-268/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3832_3834_GROUP_LINK_ROOF_REAR_BALCONY_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3835, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-100163301",
+    "mapId": "OB.838944589",
+    "fallbackIds": [],
+    "sha256": "3f092b81ecdaebbbec2c94dd82fae09c8d3c602625531527b9511c39cbe70f8d",
+    "gzipSHA256": "f5ad2caa4c639f0957652cc22bd84a23b6e74c104fb751a7f1faad0fa031409b",
+    "path": "incoming-models/2026-12-28/batch-269/BP-100163301-nove-dvory-podhuri-3835-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-269/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3835_3837_GROUP_LINK_HEIGHT_AND_REAR_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3836, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-100164161",
+    "mapId": "OB.838944590",
+    "fallbackIds": [],
+    "sha256": "1b202b0ea1381df37b6a7d0b18e37a037bcae8c12f13a34c72c48f1e0d3133ee",
+    "gzipSHA256": "6b940669dc2154a9658fbcc267a344a8c03cd15c890e118eae0fac89ea7c0ae5",
+    "path": "incoming-models/2026-12-28/batch-270/BP-100164161-nove-dvory-podhuri-3836-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-270/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3835_3837_GROUP_LINK_HEIGHT_AND_REAR_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3837, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-100164391",
+    "mapId": "OB.838944591",
+    "fallbackIds": [],
+    "sha256": "e22ad09a0ca7db703e95ef561e87fa139ea39a41755d8b6b4afbb25aee8e3aeb",
+    "gzipSHA256": "961614fe57db694883224cabb0d2590cc8f2f017b35e537eac8ac7498cf1a3d0",
+    "path": "incoming-models/2026-12-28/batch-271/BP-100164391-nove-dvory-podhuri-3837-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-271/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3835_3837_GROUP_LINK_HEIGHT_AND_REAR_REVIEW"
   }
 ]

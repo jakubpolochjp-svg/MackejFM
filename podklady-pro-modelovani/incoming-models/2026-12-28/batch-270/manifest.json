@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-270",
+  "models": [
+    {
+      "modelId": "BP-100164161",
+      "file": "modely/BP-100164161-nove-dvory-podhuri-3836-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3836, Frýdek-Místek (Frýdek)",
+      "so": "100164161",
+      "am": "80329071",
+      "bu": "BU.348514",
+      "fingerprintSHA256": "1b202b0ea1381df37b6a7d0b18e37a037bcae8c12f13a34c72c48f1e0d3133ee",
+      "bytes": 1658076,
+      "pivotWGS84": [
+        18.375415338942982,
+        49.675277065489226
+      ],
+      "kotvaBpv": 305.6034851074219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375210377845963,
+            49.67524860711494
+          ],
+          [
+            18.375290402355468,
+            49.675241629859165
+          ],
+          [
+            18.375285498731735,
+            49.67521844205034
+          ],
+          [
+            18.375569621806854,
+            49.675194513508174
+          ],
+          [
+            18.375574132968616,
+            49.67519403922668
+          ],
+          [
+            18.375578305876036,
+            49.6752142995219
+          ],
+          [
+            18.375588233658295,
+            49.67526402026191
+          ],
+          [
+            18.37560071536107,
+            49.6753261525748
+          ],
+          [
+            18.375509471196406,
+            49.67533386778932
+          ],
+          [
+            18.37551014366908,
+            49.675337243242666
+          ],
+          [
+            18.375497496850038,
+            49.67533826358595
+          ],
+          [
+            18.37550061812423,
+            49.67535485692927
+          ],
+          [
+            18.375494300549878,
+            49.67535532230538
+          ],
+          [
+            18.375465244376326,
+            49.67535742719507
+          ],
+          [
+            18.375466484241507,
+            49.675364984415204
+          ],
+          [
+            18.375459890554378,
+            49.67536543463666
+          ],
+          [
+            18.375455171593895,
+            49.67534189605146
+          ],
+          [
+            18.37544280088351,
+            49.67534293154166
+          ],
+          [
+            18.37544196700981,
+            49.67533972769212
+          ],
+          [
+            18.37533623454692,
+            49.67534872297505
+          ],
+          [
+            18.37532203408484,
+            49.675349928728146
+          ],
+          [
+            18.375320665814463,
+            49.675343356999825
+          ],
+          [
+            18.375251044057816,
+            49.675349461505164
+          ],
+          [
+            18.375246702289598,
+            49.67532729707247
+          ],
+          [
+            18.375241926676953,
+            49.67532766659777
+          ],
+          [
+            18.375237184473367,
+            49.675304307183765
+          ],
+          [
+            18.375221718172355,
+            49.67530562391513
+          ],
+          [
+            18.3752203499166,
+            49.67529905218552
+          ],
+          [
+            18.375210377845963,
+            49.67524860711494
+          ]
+        ]
+      ],
+      "areaM2": 379.1152000021267,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 3836, Frýdek-Místek (Frýdek), SO100164161, BU.348514, ADR 80329071, map OB.838944590, IoU 0.94036. Google Street View pouze veřejná datovaná architektura: 09/2025 qNnnMxVtzyCRBhrPD65N9Q [49.6754218,18.3756023] h220/pitch12 potvrzuje severní béžovou fasádu s bílým svislým architektonickým polem, dvěma páry vysokých úzkých oken, třemi úzkými bočními a šedými vodorovnými poli s rozdílnými okenními skupinami. 10/2025 uv1R-qH8Odnch9Cv-PvvAQ [49.6752605,18.3761761] h248/pitch12 vzdáleně potvrzuje východní třířadé okenní skupiny a dva horní oranžové balkony; dolní zakrytý, nezobrazen. Spodní veřejná hmota bez přístupových detailů. Hlavní střecha 11,45 m; severní projekce 3,48 m, dva západní výškové stupně 7,35/6,00 m pouze nativní aproximace. Orto nefunkční tmavé střešní plochy a nízká světlá hmota. 1514 nativních DMP paprsků: P90 všech 0.373474 m, max 7.096497 m, nízkých 9; vyšší návraty P90 0.356522 m max 7.096497 m. 38 kontrol otvorů či konstrukcí, 1310 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení. Všech šest právních objektů je samostatných, ale 3832–3834 a 3835–3837 jsou dvě koordinační trojice se společnými právními hranami. Neimportovat samostatně ani slučovat; společná nezávislá střešní, spojová a terénní revize. Dlouhé téměř kolineární stěny jsou v modelu zarovnané mírně dovnitř právní geometrie; právní střešní projekce zachována. Lodžie jsou prostorové, skutečně vyložené balkony pouze bezpečně zapuštěná aproximace; hloubku a legacy ověřit. Sousední pár [100163301, 100164161] hrana 2.832146 m, 216/216 stěnových a 72/72 střešních kontrol; rozdílné nativní výšky neupravovány na společnou plochu. Sousední pár [100164161, 100164391] hrana 2.603282 m, 216/216 stěnových a 72/72 střešních kontrol; rozdílné nativní výšky neupravovány na společnou plochu. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100164161-nove-dvory-podhuri-3836-studie-v1.glb.gz",
+      "compressedSHA256": "6b940669dc2154a9658fbcc267a344a8c03cd15c890e118eae0fac89ea7c0ae5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944590",
+        "iou": 0.940362857780826
+      },
+      "addressAliases": [
+        "3836"
+      ],
+      "releaseGate": "BLOCKED_3835_3837_GROUP_LINK_HEIGHT_AND_REAR_REVIEW",
+      "pairedWith": [
+        "BP-100163301",
+        "BP-100164391"
+      ],
+      "jointReviewGroup": "ND-3835-3837"
+    }
+  ]
+}
