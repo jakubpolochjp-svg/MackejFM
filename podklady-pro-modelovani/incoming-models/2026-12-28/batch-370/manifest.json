@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 08/2025 public Street View",
+  "batch": 370,
+  "models": [
+    {
+      "modelId": "BP-20193106",
+      "file": "modely/BP-20193106-tgm-1107-studie-v1.glb",
+      "version": 1,
+      "address": "tř. T. G. Masaryka 1107, Frýdek-Místek (Frýdek)",
+      "so": "20193106",
+      "am": "20429100",
+      "bu": "BU.2435385",
+      "fingerprintSHA256": "2718bf50566ea8c0885fcbd73dfa65ee8b1477fefaee3ff703836fc36df08a40",
+      "bytes": 1953892,
+      "pivotWGS84": [
+        18.3557412889039,
+        49.681077016630624
+      ],
+      "kotvaBpv": 294.0583801269531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355687831294027,
+            49.681016361409114
+          ],
+          [
+            18.355728588726688,
+            49.68095138128757
+          ],
+          [
+            18.35574599885188,
+            49.6809564902978
+          ],
+          [
+            18.35589091489284,
+            49.68099893569787
+          ],
+          [
+            18.355758068706848,
+            49.68120349047889
+          ],
+          [
+            18.355596754637382,
+            49.681160954439655
+          ],
+          [
+            18.35566062139811,
+            49.68105961922273
+          ],
+          [
+            18.35563940388621,
+            49.681053849466394
+          ],
+          [
+            18.35564925565147,
+            49.681038059580686
+          ],
+          [
+            18.355643080182833,
+            49.68103636616966
+          ],
+          [
+            18.35565010209671,
+            49.68102520286452
+          ],
+          [
+            18.35565628927646,
+            49.68102680668697
+          ],
+          [
+            18.35566629081168,
+            49.68101093481115
+          ],
+          [
+            18.355687831294027,
+            49.681016361409114
+          ]
+        ]
+      ],
+      "areaM2": 325.94489999996114,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj tř. T. G. Masaryka 1107, Frýdek-Místek (Frýdek), SO20193106, BU.2435385, ADR 20429100, map BU.29274812, IoU 0.93844. Veřejné snímky 08/2025 42Arp0ydRg_IFytVW2tR_w (49.6811174,18.3559304), h270; bLFVTruMHslcpPcsfcp-vQ (49.6809517,18.3560181), h285; GZmF7DY7Gr8CdF1bZwxNzg (49.6810374,18.3559797), h248. Zelená historizující fasáda od jižní samostatné hrany až k oranžovému sousedu, veřejná adresa 1107 čitelná na komerčním průčelí. Deset horních štíhlých oken s hnědými rámy, středovým dělením a horním nadsvětlíkem, 3 jednoduché + 2 trojúhelníkové + 3 jednoduché nadokenní římsy a dvojice pod společným trojúhelníkem; světle zelené horizontální římsy a kruhová dekorativní pole. Komerční přízemí v hnědé, výlohy a vlastní typografické aproximace veřejně čitelných názvů, bez kopírování fotografií. Jižní boční zelená plocha, dva neprůhledné barevné reklamní obdélníky bez reprodukce jejich obsahu. Západní nízká právní projekce a střešní hmoty z WFS/DMP, neověřené plochy neutrální. Výškový rozdíl terénu cca 5 m, zdrojový sokl -2.5 m, vyžaduje kontrolu skutečného herního osazení. Žádné interiéry či provozní detaily.\nPrávní společná hrana severního souseda SO20193114 je 12.566339960 m, nulový plošný překryv a nulový střešní překryv; reálný spoj s legacy nebyl ve hře měřen. Nativní maximum všech návratů 12.021492 m a vyšších 5.827675 m vyžaduje samostatnou revizi okrajů, i přes P90 pod 1 m. Nativních DMP 1300 paprsků: P90 všech 0.620644 m, max 12.021492 m, nízkých 2; vyšší návraty P90 0.609074 m max 5.827675 m; 64 kontrol otvorů či neprůhledných architektonických polí, 1745 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193106-tgm-1107-studie-v1.glb.gz",
+      "compressedSHA256": "dbd9876467085f0bae8129276cb8c630c944c769cc0a66db0db71733bcfabcf6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274812",
+        "iou": 0.938443123560822
+      },
+      "addressAliases": [
+        "1107"
+      ],
+      "releaseGate": "BLOCKED_1107_TERRAIN_NATIVE_EDGE_AND_1108_JOIN_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": [
+        "SO20193114"
+      ],
+      "groundSkirtM": -2.5
+    }
+  ]
+}
