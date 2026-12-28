@@ -4302,5 +4302,29 @@
     "manifest": "incoming-models/2026-12-28/batch-380/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_1103_BALCONY_ROOF_NATIVE_EDGE_LEGACY_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3532, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-27250750",
+    "mapId": "OB.295291076",
+    "fallbackIds": [],
+    "sha256": "dc55517862a6086d8e30a383432f2fb184c1ae0aaeee51c39a29089374065f43",
+    "gzipSHA256": "111ca1ddf878bed3a7ecd87eace2ad433c3420b97bb9f969faef5aa491b0d460",
+    "path": "incoming-models/2026-12-28/batch-383/BP-27250750-kamenec-3532-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-383/manifest.json",
+    "status": "MIXED_DATE_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3532_HISTORICAL_2023_FACADE_CURRENT_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3517, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-27340937",
+    "mapId": "OB.295291029",
+    "fallbackIds": [],
+    "sha256": "ff1b611fd57dcb2551c93477e74edf88c0802f718ef468b324e1da1501238bb8",
+    "gzipSHA256": "f3ea1ade1d170a1732a877d6c381de7983270828e0f524fd99924cc5cb3c1034",
+    "path": "incoming-models/2026-12-28/batch-384/BP-27340937-kamenec-3517-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-384/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3517_HISTORICAL_2023_NATIVE_HEIGHT_CURRENT_REVIEW"
   }
 ]

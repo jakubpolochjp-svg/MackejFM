@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 07/2023 public Street View, current exterior not verified",
+  "batch": 383,
+  "models": [
+    {
+      "modelId": "BP-27250750",
+      "file": "modely/BP-27250750-kamenec-3532-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3532, Frýdek-Místek (Frýdek)",
+      "so": "27250750",
+      "am": "27778843",
+      "bu": "BU.2230925",
+      "fingerprintSHA256": "dc55517862a6086d8e30a383432f2fb184c1ae0aaeee51c39a29089374065f43",
+      "bytes": 945808,
+      "pivotWGS84": [
+        18.37910087398786,
+        49.6815234995378
+      ],
+      "kotvaBpv": 309.6024169921875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3790007919401,
+            49.681569780348255
+          ],
+          [
+            18.37901807399628,
+            49.68149475408665
+          ],
+          [
+            18.37910553654481,
+            49.68150334032202
+          ],
+          [
+            18.379119397450083,
+            49.68144283399658
+          ],
+          [
+            18.379184482362906,
+            49.6814492004326
+          ],
+          [
+            18.379153339706683,
+            49.681584733048545
+          ],
+          [
+            18.3790007919401,
+            49.681569780348255
+          ]
+        ]
+      ],
+      "areaM2": 126.2272499999876,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "MIXED_DATE_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3532, Frýdek-Místek (Frýdek), SO27250750, BU.2230925, ADR 27778843, map OB.295291076, IoU 0.89991. Nové Dvory-Kamenec 3532 SO27250750. Nejnovější dostupný veřejný pohled tohoto místa 07/2023 GU3ac58VRA0IjQCUh-rIkg [49.6813736,18.3791451], h349.89; č.p. 3532 přímo viditelné na fasádě. Novější veřejný snímek tohoto bodu není k dispozici. Datum 2023 je výslovně omezení, současná fasáda nepotvrzená. Lososová omítka, samostatné předstupující jižní křídlo s velkým bílým neprůhledným architektonickým polem, ustoupená levá fasáda s jedním doloženým dvoudílným oknem a jedním neprůhledným světlým polem; zbylá místa zakrytá, neutrální. Tmavá valbová L střecha z nativního DMP a přibližná doložená komínová hmota z ortofota a fotografie. Žádné provozní/přístupové detaily, zahrada ani interiéry. MIXED_DATE_SOURCE_ONLY; před implementací ověřit aktuální vzhled, mapovou identitu, terén a zachovat přesnější legacy. Nativních DMP 507 paprsků: P90 všech 0.323897 m, max 1.180458 m, nízkých 0; vyšší návraty P90 0.323897 m max 1.180458 m; 4 kontrol otvorů či neprůhledných architektonických polí, 228 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27250750-kamenec-3532-studie-v1.glb.gz",
+      "compressedSHA256": "111ca1ddf878bed3a7ecd87eace2ad433c3420b97bb9f969faef5aa491b0d460",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291076",
+        "iou": 0.8999117593510273
+      },
+      "addressAliases": [
+        "3532"
+      ],
+      "releaseGate": "BLOCKED_3532_HISTORICAL_2023_FACADE_CURRENT_REVIEW",
+      "sourceValidationStatus": "MIXED_DATE_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}
