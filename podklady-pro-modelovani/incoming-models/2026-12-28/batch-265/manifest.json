@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-265",
+  "models": [
+    {
+      "modelId": "BP-30075661",
+      "file": "modely/BP-30075661-nove-dvory-kamenec-3524-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3524, Frýdek-Místek (Frýdek)",
+      "so": "30075661",
+      "am": "30724422",
+      "bu": "BU.2086688",
+      "fingerprintSHA256": "180cf0a32df45a5d6627496b75c11bd4e67668945937759ad40a03413ecbc5d4",
+      "bytes": 611412,
+      "pivotWGS84": [
+        18.372233245115172,
+        49.67958200298579
+      ],
+      "kotvaBpv": 306.14202880859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37231512413772,
+            49.679518407158014
+          ],
+          [
+            18.37229265989788,
+            49.67965549830064
+          ],
+          [
+            18.372151421483146,
+            49.679645578442695
+          ],
+          [
+            18.37217373636278,
+            49.679508569335304
+          ],
+          [
+            18.37231512413772,
+            49.679518407158014
+          ]
+        ]
+      ],
+      "areaM2": 157.23425000078586,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Kamenec 3524, Frýdek-Místek (Frýdek), SO30075661, BU.2086688, ADR 30724422, map OB.295291069, IoU 0.92515. Google Street View pouze veřejná datovaná architektura: PARTIAL_SOURCE_ONLY. 09/2025 3ZaC2HcUUODA2XLWOfaLEA [49.6792698,18.3722788] h0/pitch6 dokládá vzdálený světlý jižní štít, jeden tmavý horní otvor, spodní zakrytý vegetací. R59eX3iOk5RUM5U8dKHrJw [49.6792672,18.3719935] h20/pitch6 potvrzuje světlý plášť a jeden spodní obdélníkový otvor. Ortofoto tmavá červenohnědá sedlová střecha, identita podle přesného právního obrysu, ne sousední dům vpravo. Neověřené další fasády neutrální, neimportovat bez nezávislé revize. 625 nativních DMP paprsků: P90 všech 0.492195 m, max 5.136787 m, nízkých 24; vyšší návraty P90 0.424454 m max 1.588409 m. 2 kontrol otvorů či konstrukcí, 90 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075661-nove-dvory-kamenec-3524-studie-v1.glb.gz",
+      "compressedSHA256": "9fca8606d7d17fa5756e99b4958821b9010efe082415fafb62114003024d1289",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291069",
+        "iou": 0.9251456264726765
+      },
+      "addressAliases": [
+        "3524"
+      ],
+      "releaseGate": "BLOCKED_3524_PARTIAL_FACADE_SOURCE"
+    }
+  ]
+}

@@ -2874,5 +2874,77 @@
     "manifest": "incoming-models/2026-12-28/batch-259/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_3679_DMP_BALCONY_AND_ADJOINING_637_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 2007, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199325",
+    "mapId": "OB.114879524",
+    "fallbackIds": [],
+    "sha256": "44a43baea1d98cb654a1fc111ad2c2a099b5ed3b9505d7285e916336dc2666e4",
+    "gzipSHA256": "da0f4b5765e569bdb6960c61940ee81b71cddfb99cc5bd74c0bafdb68b79bdbe",
+    "path": "incoming-models/2026-12-28/batch-260/BP-20199325-nove-dvory-podhuri-2007-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-260/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2007_NATIVE_REAR_AND_LEGAL_EXTENSION_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 1985, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199104",
+    "mapId": "OB.114880544",
+    "fallbackIds": [],
+    "sha256": "e3ede3a805d08f5003ac57bdd9f17bdc09c6e03c0feab7b4e13e41b57ed912fb",
+    "gzipSHA256": "bcff3ebe099503f9779fa46831f7e248cace88be89e1ffee6eaf1e1c0b053ba5",
+    "path": "incoming-models/2026-12-28/batch-261/BP-20199104-nove-dvory-podhuri-1985-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-261/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1985_PARTIAL_UPPER_GABLE_DMP_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3606/3609, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-27631125",
+    "mapId": "OB.91708356",
+    "fallbackIds": [],
+    "sha256": "1d8a4e28abc25b26c68d8b25c3af794dd1ec5193682a58d8ed3e6bab6e94b504",
+    "gzipSHA256": "3de5b50f94dbb7b11c7ff687ddbaad60673ba2fe2bdff3c90da47e7e70726249",
+    "path": "incoming-models/2026-12-28/batch-262/BP-27631125-nove-dvory-podhuri-3606-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-262/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3606_3609_ALIAS_REAR_SOURCE"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3611, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-30075866",
+    "mapId": "OB.114880133",
+    "fallbackIds": [],
+    "sha256": "4ec5222cc73d670b3dcb70133f65a2c84cf1283b431e2b6d43fde2c851351730",
+    "gzipSHA256": "c682061b102a557dd6129bec3f04be9cf5ae12f96099903f3baa77ad78d927bd",
+    "path": "incoming-models/2026-12-28/batch-263/BP-30075866-nove-dvory-podhuri-3611-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-263/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3611_REAR_SOURCE"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 1964, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20198892",
+    "mapId": "OB.114879354",
+    "fallbackIds": [],
+    "sha256": "c9a0afb991f3fa811d29009c886cee8aaf24dd486ed4f5cae9628fe2dde07ff2",
+    "gzipSHA256": "f087e5a70da92d3f520606672bae39356e270ca268690678327d0fe547b29475",
+    "path": "incoming-models/2026-12-28/batch-264/BP-20198892-nove-dvory-kamenec-1964-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-264/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1964_DMP_ROOF_EDGE_AND_REAR_SOURCE"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3524, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-30075661",
+    "mapId": "OB.295291069",
+    "fallbackIds": [],
+    "sha256": "180cf0a32df45a5d6627496b75c11bd4e67668945937759ad40a03413ecbc5d4",
+    "gzipSHA256": "9fca8606d7d17fa5756e99b4958821b9010efe082415fafb62114003024d1289",
+    "path": "incoming-models/2026-12-28/batch-265/BP-30075661-nove-dvory-kamenec-3524-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-265/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3524_PARTIAL_FACADE_SOURCE"
   }
 ]

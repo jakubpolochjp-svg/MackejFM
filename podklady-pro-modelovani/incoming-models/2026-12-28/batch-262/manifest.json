@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-262",
+  "models": [
+    {
+      "modelId": "BP-27631125",
+      "file": "modely/BP-27631125-nove-dvory-podhuri-3606-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3606/3609, Frýdek-Místek (Frýdek)",
+      "so": "27631125",
+      "am": "28170067",
+      "bu": "BU.2221095",
+      "fingerprintSHA256": "1d8a4e28abc25b26c68d8b25c3af794dd1ec5193682a58d8ed3e6bab6e94b504",
+      "bytes": 820168,
+      "pivotWGS84": [
+        18.369947288467625,
+        49.675688256940944
+      ],
+      "kotvaBpv": 302.07183837890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.369987813864682,
+            49.675611894012896
+          ],
+          [
+            18.37006667306737,
+            49.67571087837836
+          ],
+          [
+            18.369906852001257,
+            49.67576463053315
+          ],
+          [
+            18.369827854976574,
+            49.67566563847858
+          ],
+          [
+            18.369987813864682,
+            49.675611894012896
+          ]
+        ]
+      ],
+      "areaM2": 161.11019999979607,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 3606, Frýdek-Místek (Frýdek), SO27631125, BU.2221095, ADR 28170067, map OB.91708356, IoU 0.94205. Google Street View pouze veřejná datovaná architektura: JEDEN právní objekt se dvěma ověřenými ADR 28170067 (3606) a 28386434 (3609). 09/2025 IeZErNb3OPWlL0V8Fx4aMw [49.6759327,18.3700903] h210/pitch6: světlá chladně šedá nízká hmota s valbovou hnědou střechou, tmavým hladkým soklem, dvěma širokými bílými dvojicemi a dvěma užšími středními skupinami. Přilehlá cizí šedá hmota a dřevěný objekt nejsou součástí. Neověřené další fasády neutrální. Právní mezera SO27844714 1,492115 m, bez překryvu. Udržet jednu GLB, nikdy neduplikovat kvůli dvěma adresám. 643 nativních DMP paprsků: P90 všech 0.297525 m, max 1.233765 m, nízkých 0; vyšší návraty P90 0.297525 m max 1.233765 m. 6 kontrol otvorů či konstrukcí, 182 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27631125-nove-dvory-podhuri-3606-studie-v1.glb.gz",
+      "compressedSHA256": "3de5b50f94dbb7b11c7ff687ddbaad60673ba2fe2bdff3c90da47e7e70726249",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708356",
+        "iou": 0.9420472527450614
+      },
+      "addressAliases": [
+        "3606",
+        "3609"
+      ],
+      "releaseGate": "BLOCKED_3606_3609_ALIAS_REAR_SOURCE",
+      "addressAliasADM": {
+        "3606": "28170067",
+        "3609": "28386434"
+      }
+    }
+  ]
+}

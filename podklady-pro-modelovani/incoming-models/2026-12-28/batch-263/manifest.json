@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-263",
+  "models": [
+    {
+      "modelId": "BP-30075866",
+      "file": "modely/BP-30075866-nove-dvory-podhuri-3611-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3611, Frýdek-Místek (Frýdek)",
+      "so": "30075866",
+      "am": "30724627",
+      "bu": "BU.2090187",
+      "fingerprintSHA256": "4ec5222cc73d670b3dcb70133f65a2c84cf1283b431e2b6d43fde2c851351730",
+      "bytes": 944616,
+      "pivotWGS84": [
+        18.371491874806054,
+        49.675271909371965
+      ],
+      "kotvaBpv": 302.481689453125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371434102158023,
+            49.6753030581507
+          ],
+          [
+            18.371395945307253,
+            49.67525232802536
+          ],
+          [
+            18.37152704340386,
+            49.67521089238637
+          ],
+          [
+            18.371584869839783,
+            49.67528778692577
+          ],
+          [
+            18.371538334653764,
+            49.67530237551212
+          ],
+          [
+            18.371547296466364,
+            49.67531468795577
+          ],
+          [
+            18.371508912876113,
+            49.67532647582938
+          ],
+          [
+            18.371499927706555,
+            49.675314342562736
+          ],
+          [
+            18.37145341583476,
+            49.675328751935375
+          ],
+          [
+            18.371434102158023,
+            49.6753030581507
+          ]
+        ]
+      ],
+      "areaM2": 104.53285000019595,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 3611, Frýdek-Místek (Frýdek), SO30075866, BU.2090187, ADR 30724627, map OB.114880133, IoU 0.93540. Google Street View pouze veřejná datovaná architektura: 09/2025 lIk6lEWPB7FKfeDmGy3UCg h226/pitch6 dokládá výrazný oranžový severní plášť, právní vystupující arkýř s hnědou dvojicí a bočním jednoduchým oknem, tmavou krytinu přes výstupek a malý komín. y4ILkai6wKB33H0hQyxerA [49.6753087,18.3719244] h273/pitch6 potvrzuje oranžový východní štít se dvěma horními hnědými rámy. Spodní část zakrytá, další fasády neutrální. Tmavý hladký sokl a oranžové bočnice arkýře revidovány po náhledu. 418 nativních DMP paprsků: P90 všech 0.128956 m, max 0.283264 m, nízkých 0; vyšší návraty P90 0.128956 m max 0.283264 m. 5 kontrol otvorů či konstrukcí, 219 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-30075866-nove-dvory-podhuri-3611-studie-v1.glb.gz",
+      "compressedSHA256": "c682061b102a557dd6129bec3f04be9cf5ae12f96099903f3baa77ad78d927bd",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880133",
+        "iou": 0.9353972428488541
+      },
+      "addressAliases": [
+        "3611"
+      ],
+      "releaseGate": "BLOCKED_3611_REAR_SOURCE"
+    }
+  ]
+}

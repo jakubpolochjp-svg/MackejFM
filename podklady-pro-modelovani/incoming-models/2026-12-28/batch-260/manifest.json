@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-260",
+  "models": [
+    {
+      "modelId": "BP-20199325",
+      "file": "modely/BP-20199325-nove-dvory-podhuri-2007-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 2007, Frýdek-Místek (Frýdek)",
+      "so": "20199325",
+      "am": "20435355",
+      "bu": "BU.2448247",
+      "fingerprintSHA256": "44a43baea1d98cb654a1fc111ad2c2a099b5ed3b9505d7285e916336dc2666e4",
+      "bytes": 1318652,
+      "pivotWGS84": [
+        18.37091787761728,
+        49.67553930924464
+      ],
+      "kotvaBpv": 301.9991455078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371065446167755,
+            49.67554655981693
+          ],
+          [
+            18.370850324398667,
+            49.67562028524543
+          ],
+          [
+            18.37078968562851,
+            49.67554043868139
+          ],
+          [
+            18.370820149376712,
+            49.67553074255681
+          ],
+          [
+            18.370794004483884,
+            49.675497725661025
+          ],
+          [
+            18.370855327003714,
+            49.67547637000577
+          ],
+          [
+            18.37088182982018,
+            49.67550877492249
+          ],
+          [
+            18.370905709321526,
+            49.67550052180968
+          ],
+          [
+            18.371003391539844,
+            49.675466906315506
+          ],
+          [
+            18.371065446167755,
+            49.67554655981693
+          ]
+        ]
+      ],
+      "areaM2": 193.94899999861218,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 2007, Frýdek-Místek (Frýdek), SO20199325, BU.2448247, ADR 20435355, map OB.114879524, IoU 0.93362. Google Street View pouze veřejná datovaná architektura: 09/2025 NG7xvUK5WlMd7xfy-WJ3nA [49.6756571,18.3709197] h209/pitch7: číslo 2007, starší šedá hrubá omítka, bílé okenní skupiny, okrové svislé lemování a tmavé neprůhledné architektonické pole. z8tmdspSlIYCVVVExB8akA [49.6755659,18.3711672] h268/pitch6 dokládá východní štít s dvěma spodními trojicemi, jednou horní trojicí, světlými trojúhelníkovými dekoracemi, vodorovným pásem a kamenným soklem. Tmavá červenohnědá střecha a doložený komín, nativní hlavní sedlová a nižší zadní střecha. Nízká přilehlá hmota mimo právní obrys není modelována. Ostatní fasády neutrální. 777 nativních DMP paprsků: P90 všech 0.137531 m, max 2.746651 m, nízkých 0; vyšší návraty P90 0.137531 m max 2.746651 m. 16 kontrol otvorů či konstrukcí, 455 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199325-nove-dvory-podhuri-2007-studie-v1.glb.gz",
+      "compressedSHA256": "da0f4b5765e569bdb6960c61940ee81b71cddfb99cc5bd74c0bafdb68b79bdbe",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879524",
+        "iou": 0.9336194600398146
+      },
+      "addressAliases": [
+        "2007"
+      ],
+      "releaseGate": "BLOCKED_2007_NATIVE_REAR_AND_LEGAL_EXTENSION_REVIEW"
+    }
+  ]
+}

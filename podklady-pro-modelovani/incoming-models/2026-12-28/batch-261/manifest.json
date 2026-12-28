@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-261",
+  "models": [
+    {
+      "modelId": "BP-20199104",
+      "file": "modely/BP-20199104-nove-dvory-podhuri-1985-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 1985, Frýdek-Místek (Frýdek)",
+      "so": "20199104",
+      "am": "20435134",
+      "bu": "BU.2445273",
+      "fingerprintSHA256": "e3ede3a805d08f5003ac57bdd9f17bdc09c6e03c0feab7b4e13e41b57ed912fb",
+      "bytes": 749884,
+      "pivotWGS84": [
+        18.371867873253102,
+        49.67571025024968
+      ],
+      "kotvaBpv": 302.4247131347656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371771044712226,
+            49.67571009712196
+          ],
+          [
+            18.371799323896557,
+            49.6757054239832
+          ],
+          [
+            18.37178930423992,
+            49.67568096247101
+          ],
+          [
+            18.371925971071132,
+            49.67565760771724
+          ],
+          [
+            18.371958640598045,
+            49.67573763220812
+          ],
+          [
+            18.371821732493768,
+            49.67576070306841
+          ],
+          [
+            18.371819477932554,
+            49.67575453376485
+          ],
+          [
+            18.371812782218157,
+            49.67573657097439
+          ],
+          [
+            18.37178990101152,
+            49.67574036751512
+          ],
+          [
+            18.371783927429394,
+            49.6757413929733
+          ],
+          [
+            18.371771044712226,
+            49.67571009712196
+          ]
+        ]
+      ],
+      "areaM2": 101.23029999991847,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 1985, Frýdek-Místek (Frýdek), SO20199104, BU.2445273, ADR 20435134, map OB.114880544, IoU 0.90592. Google Street View pouze veřejná datovaná architektura: PARTIAL_SOURCE_ONLY. 09/2025 lIk6lEWPB7FKfeDmGy3UCg [49.675387,18.371673] h20/pitch6 potvrzuje vzdálený světlý jižní křížový štít nad živým plotem, jednu horní dvojici a kruhový otvor. z8tmdspSlIYCVVVExB8akA h73/pitch6 potvrzuje tentýž světlý křížový štít a červenohnědou střechu. Spodní fasády zakryté, nevyplňovány; nízké západní křídlo nativní, výrazná nejistota DMP. Neimportovat bez nezávislé revize. 405 nativních DMP paprsků: P90 všech 1.888120 m, max 9.330338 m, nízkých 22; vyšší návraty P90 1.114137 m max 4.525261 m. 3 kontrol otvorů či konstrukcí, 327 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199104-nove-dvory-podhuri-1985-studie-v1.glb.gz",
+      "compressedSHA256": "bcff3ebe099503f9779fa46831f7e248cace88be89e1ffee6eaf1e1c0b053ba5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880544",
+        "iou": 0.9059196685600028
+      },
+      "addressAliases": [
+        "1985"
+      ],
+      "releaseGate": "BLOCKED_1985_PARTIAL_UPPER_GABLE_DMP_REVIEW"
+    }
+  ]
+}
