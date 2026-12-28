@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial independent exterior studies; shared legal roof review",
+  "batch": 403,
+  "models": [
+    {
+      "modelId": "BP-20195494",
+      "file": "modely/BP-20195494-manesova-1369-studie-v1.glb",
+      "version": 1,
+      "address": "Mánesova 1369, Frýdek-Místek (Frýdek)",
+      "so": "20195494",
+      "am": "20431511",
+      "bu": "BU.2450831",
+      "fingerprintSHA256": "3a3bb5ad50f9d1391a13ec4a33d0ce9d54af76377b9bec2a19ed03c62f8841e2",
+      "bytes": 1277616,
+      "pivotWGS84": [
+        18.358043569266933,
+        49.684010102815336
+      ],
+      "kotvaBpv": 304.1922912597656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357943794849085,
+            49.6840343642765
+          ],
+          [
+            18.358047009567727,
+            49.68394159936937
+          ],
+          [
+            18.35814356453194,
+            49.683985982385536
+          ],
+          [
+            18.358039671224535,
+            49.68407861980313
+          ],
+          [
+            18.357943794849085,
+            49.6840343642765
+          ]
+        ]
+      ],
+      "areaM2": 108.42504999973437,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Mánesova 1369, Frýdek-Místek (Frýdek), SO20195494, BU.2450831, ADR 20431511, map BU.29275001, IoU 0.89988. Mánesova 1369 SO20195494 samostatný šedý kubický dům s nízkým severním právním křídlem. 09/2025 veřejná panorama gIAZDHtMVErpimHQDCbX9Q [49.6840864,18.3582308] h255 a eESULNkUOBImrpRCKy1Dpg [49.6840124,18.3583455] h300; protější pohled YacKOd1mUQaUqXIh8z_YNA [49.6842468,18.3580595] h185. Dva dvoudílné okenní sloupce na dvou řadách uliční strany, svislý sklobetonový pás, jižní krátká stěna jeden horní a dva dolní úzké otvory, nízké severní křídlo drobná prosklená skupina a neprůhledné vizuální pole s nenápadným přibližným přístřeškem .46m. Nativní dvě oddělené výšky ploché střechy, ortofoto drobný střešní komín schematicky osazen, šedá hrubá omítka a světlé zakončení. Skryté vedlejší fasády neutrální, přesný půdorys WFS/ADR a .5m DMP/DMR. Žádné interiéry, bezpečnostní ani provozní detaily. PARTIAL_SOURCE_ONLY; před importem nezávislá revize aktuálních stran, nativních okrajů a dekorativního přístřešku. Nativních DMP 432 paprsků: P90 všech 0.108221 m, max 3.048668 m, nízkých 0; vyšší návraty P90 0.106895 m max 3.048668 m; 16 kontrol otvorů či neprůhledných architektonických polí, 399 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20195494-manesova-1369-studie-v1.glb.gz",
+      "compressedSHA256": "9062168fda35dac9fd0fbd5062ed0ad1db874cb8de23d9ca84d32dc1563f1052",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275001",
+        "iou": 0.8998833711505695
+      },
+      "addressAliases": [
+        "1369"
+      ],
+      "releaseGate": "BLOCKED_1369_PARTIAL_CURRENT_FACADE_CANOPY_AND_NATIVE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

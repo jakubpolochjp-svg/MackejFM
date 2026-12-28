@@ -23862,6 +23862,113 @@
       ],
       "manifest": "incoming-models/2026-12-28/batch-402/manifest.json",
       "fingerprintSHA256": "a88fc62d92cf8c2c3001179ec5c89b64c04c97651a798b67722d52c06cd74002"
+    },
+    {
+      "modelId": "BP-20195494",
+      "id": "BU.29275001",
+      "kind": "inner",
+      "x": 1879.0435226091333,
+      "z": 1255.707524467464,
+      "areaM2": 108.42504999973437,
+      "iou": 0.89988,
+      "sourceCoverage": 0.94699,
+      "mapCoverage": 0.94762,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          1872.02,
+          1252.67
+        ],
+        [
+          1879.46,
+          1262.99
+        ],
+        [
+          1886.43,
+          1258.05
+        ],
+        [
+          1878.94,
+          1247.76
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-403/manifest.json",
+      "fingerprintSHA256": "3a3bb5ad50f9d1391a13ec4a33d0ce9d54af76377b9bec2a19ed03c62f8841e2"
+    },
+    {
+      "modelId": "BP-20195524",
+      "id": "BU.29275004",
+      "kind": "inner",
+      "x": 1869.2029453998614,
+      "z": 1242.0646098255404,
+      "areaM2": 101.0104999988292,
+      "iou": 0.8894,
+      "sourceCoverage": 0.94175,
+      "mapCoverage": 0.94118,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          1876.55,
+          1244.59
+        ],
+        [
+          1868.72,
+          1234.53
+        ],
+        [
+          1864.91,
+          1237.56
+        ],
+        [
+          1863.94,
+          1236.31
+        ],
+        [
+          1861.81,
+          1238.0
+        ],
+        [
+          1870.48,
+          1249.26
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-404/manifest.json",
+      "fingerprintSHA256": "5bed45f629b595fb6912e8caa59ba78ca581e355d9a948a88d805323e8894973"
+    },
+    {
+      "modelId": "BP-20200137",
+      "id": "BU.29275423",
+      "kind": "inner",
+      "x": 1899.6151310768919,
+      "z": 1231.798232857586,
+      "areaM2": 95.62325000049384,
+      "iou": 0.90184,
+      "sourceCoverage": 0.94815,
+      "mapCoverage": 0.94862,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          1892.97,
+          1230.3
+        ],
+        [
+          1898.99,
+          1238.33
+        ],
+        [
+          1906.61,
+          1232.63
+        ],
+        [
+          1900.58,
+          1224.59
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-405/manifest.json",
+      "fingerprintSHA256": "e0ca2aa3127e83052b5ea3ed360f7e375186a6645042b35292ff3b02fd6137de"
     }
   ]
 }

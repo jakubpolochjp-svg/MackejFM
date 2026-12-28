@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial independent exterior studies; shared legal roof review",
+  "batch": 405,
+  "models": [
+    {
+      "modelId": "BP-20200137",
+      "file": "modely/BP-20200137-manesova-2120-studie-v1.glb",
+      "version": 1,
+      "address": "Mánesova 2120, Frýdek-Místek (Frýdek)",
+      "so": "20200137",
+      "am": "20436173",
+      "bu": "BU.2457225",
+      "fingerprintSHA256": "e0ca2aa3127e83052b5ea3ed360f7e375186a6645042b35292ff3b02fd6137de",
+      "bytes": 1169780,
+      "pivotWGS84": [
+        18.35832869204542,
+        49.68422506803516
+      ],
+      "kotvaBpv": 306.7044372558594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358234171543902,
+            49.68423549754402
+          ],
+          [
+            18.35831759263072,
+            49.68416329922647
+          ],
+          [
+            18.358423258610998,
+            49.68421458973238
+          ],
+          [
+            18.35833968780679,
+            49.68428687011543
+          ],
+          [
+            18.358234171543902,
+            49.68423549754402
+          ]
+        ]
+      ],
+      "areaM2": 95.62325000049384,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Mánesova 2120, Frýdek-Místek (Frýdek), SO20200137, BU.2457225, ADR 20436173, map BU.29275423, IoU 0.90184. Mánesova 2120 SO20200137, veřejný září 2025 YacKOd1mUQaUqXIh8z_YNA [49.6842468,18.3580595] h96: samostatný světle béžový dům, červená plechová krytina s hlavním sedlem a širším severním střešním zvýšením, viditelný západní štít s dvěma středovými dvojdílnými skupinami nad sebou, dvěma menšími posunutými vodorovnými poli na levé severní straně a drobným horním neprůhledným polem. Zdrojově viditelná kamenná spodní část; nižší zákryté části nedoplňovat a nepředstavovat přístupové detaily. Nativní segmentovaný fit hlavního sedla, širší severní střechy z veřejné fotografie a jižní kolmého střešního pole z ortofota, komín přibližně podle veřejného vzhledu. Neověřené boční a zadní plochy bez doplňování oken. Přesná WFS/ADR a DMP/DMR .5m. PARTIAL_SOURCE_ONLY; nezávislá kontrola skutečného vztahu střešních objemů, neověřených fasád a nativních okrajů před importem. Nativních DMP 382 paprsků: P90 všech 0.563462 m, max 3.185272 m, nízkých 0; vyšší návraty P90 0.545091 m max 2.379616 m; 9 kontrol otvorů či neprůhledných architektonických polí, 264 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200137-manesova-2120-studie-v1.glb.gz",
+      "compressedSHA256": "f718c30f823e9be39060577fbc15648901c6a590ffe3705e92c0eab87eefde29",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275423",
+        "iou": 0.9018416214034349
+      },
+      "addressAliases": [
+        "2120"
+      ],
+      "releaseGate": "BLOCKED_2120_PARTIAL_CURRENT_FACADE_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

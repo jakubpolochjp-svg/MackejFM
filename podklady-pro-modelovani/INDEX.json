@@ -4518,5 +4518,41 @@
     "manifest": "incoming-models/2026-12-28/batch-402/manifest.json",
     "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
     "releaseGate": "BLOCKED_1105_PHOTO_CONDITIONED_EAVE_ROOF_TERRAIN_AND_GABLE_REVIEW"
+  },
+  {
+    "address": "Mánesova 1369, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20195494",
+    "mapId": "BU.29275001",
+    "fallbackIds": [],
+    "sha256": "3a3bb5ad50f9d1391a13ec4a33d0ce9d54af76377b9bec2a19ed03c62f8841e2",
+    "gzipSHA256": "9062168fda35dac9fd0fbd5062ed0ad1db874cb8de23d9ca84d32dc1563f1052",
+    "path": "incoming-models/2026-12-28/batch-403/BP-20195494-manesova-1369-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-403/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1369_PARTIAL_CURRENT_FACADE_CANOPY_AND_NATIVE_REVIEW"
+  },
+  {
+    "address": "Mánesova 1372, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20195524",
+    "mapId": "BU.29275004",
+    "fallbackIds": [],
+    "sha256": "5bed45f629b595fb6912e8caa59ba78ca581e355d9a948a88d805323e8894973",
+    "gzipSHA256": "217d0ccdf4576cfdea0e17f27dd51941124facfe4eaf32c44d926ad8449d2442",
+    "path": "incoming-models/2026-12-28/batch-404/BP-20195524-manesova-1372-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-404/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1372_SHARED_1373_PARTIAL_FACADE_TERRACE_AND_NATIVE_REVIEW"
+  },
+  {
+    "address": "Mánesova 2120, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20200137",
+    "mapId": "BU.29275423",
+    "fallbackIds": [],
+    "sha256": "e0ca2aa3127e83052b5ea3ed360f7e375186a6645042b35292ff3b02fd6137de",
+    "gzipSHA256": "f718c30f823e9be39060577fbc15648901c6a590ffe3705e92c0eab87eefde29",
+    "path": "incoming-models/2026-12-28/batch-405/BP-20200137-manesova-2120-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-405/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2120_PARTIAL_CURRENT_FACADE_AND_NATIVE_ROOF_REVIEW"
   }
 ]
