@@ -1,4 +1,9 @@
 # MAČKEJ F-M — 20. 12. 2026
+## CITY732 · osvětlení a automatické rozlišení
+- Obloha, vzdálený opar a světla reagují společně na výšku slunce. Menší záře lamp, přes den bez hledání světel, v noci prostorový výběr osmi nejbližších se zachováním pořadí při shodě. Shader vynechává výpočet kráterů mimo Měsíc a stínování mimo mraky.
+- Automatika při trvalém poklesu pod 46 FPS ubírá 5 procentních bodů až na 85 %, pod 30 FPS až na 70 %. Ruční režim beze změny.
+- Proti fb1b69b prošlo 15 denních scén a 4 doplňkové při 17.15 a 21.16 (dev/check-city.py --qa-gc-before-shots --light-cycle, 1080 × 608, SwiftShader, pevné rozlišení). Všech 19 kamer a měřítek se shoduje. Rozdíl je největší ve vzdálených plánech a v podvečer, na fasádách zblízka malý. U Afriky se lišil seznam aktivních modelů. V 18 záběrech shodný počet trojúhelníků. Test --drive ve Výkonu ujel 38,32 m a zastavil. Prošlo 6 kombinací v dev/check-sky.py. FPS na fyzické GPU nezměřeno.
+- bash dev/test.sh prošlo včetně 29 testů, mostů, 152 základních a 580 průběžně načítaných modelů a 2 946 obrázků. Test Zámecké nyní ověřuje všechny tři dvojice vzdáleností místo starých 160/135 m.
 ## CITY732 · uliční zeleň, schodiště a semafory
 - Statické skupiny zeleně a schodišť mají prostorové hranice po 240 m. Měření před rozdělením ukázalo 122 080 trojúhelníků stejné skupiny zeleně ve všech čtyřech sledovaných pohledech. Semafory posílají k vykreslení jen rozsvícené instance. Vzdálené procedurální fasády využívají jemnější mipmapy a méně výpočtů za 100 m.
 - Přechod budov na vzdálenou geometrii ve vzdálenostech 55/78/120 m pro jednotlivé kvality, zpět při 42/60/95 m. Zdrojové modely, mapa, fyzika a kolize beze změn.

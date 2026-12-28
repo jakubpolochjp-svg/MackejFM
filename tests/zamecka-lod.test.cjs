@@ -32,13 +32,15 @@ for(const model of window.FM_DATA.zamecka.models){
   location.hash='#squareblock=9';
   const mesh = new T.Mesh(near);
   register(mesh,model);
-  assert(!rt.selectLOD(mesh,160**2));
-  assert(rt.selectLOD(mesh,161**2));
-  assert(mesh.geometry.index.count<near.index.count);
-  assert.equal(mesh.geometry.attributes.lowRise,near.attributes.lowRise);
-  assert.equal(mesh.geometry.attributes.position,near.attributes.position);
-  assert(rt.selectLOD(mesh,136**2));
-  assert(!rt.selectLOD(mesh,135**2));
-  assert.equal(mesh.geometry,near);
+  for(const [q,inner,outer] of [[0,42,55],[1,60,78],[2,95,120]]){
+    assert(!rt.selectLOD(mesh,outer**2,q));
+    assert(rt.selectLOD(mesh,(outer+1)**2,q));
+    assert(mesh.geometry.index.count<near.index.count);
+    assert.equal(mesh.geometry.attributes.lowRise,near.attributes.lowRise);
+    assert.equal(mesh.geometry.attributes.position,near.attributes.position);
+    assert(rt.selectLOD(mesh,(inner+1)**2,q));
+    assert(!rt.selectLOD(mesh,inner**2,q));
+    assert.equal(mesh.geometry,near);
+  }
 }
 assert.deepEqual([...active.keys()].sort(),Array.from(window.FM_DATA.zamecka.removeWorld).sort());

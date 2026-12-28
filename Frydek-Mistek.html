@@ -187,7 +187,7 @@ h1{text-shadow:0 6px 50px #0008}
     window.addEventListener(name,e=>{if(!panel.hidden&&!(e.target instanceof Node && panel.contains(e.target)))e.stopImmediatePropagation();},true);
 })();
 </script>
-<script src="fm-data/render-pilot.js"></script>
+<script src="fm-data/render-pilot.js?v=pace2"></script>
 <main id="stage" aria-label="MAČKEJ F-M: 3D hra z Frýdku-Místku"></main>
 <div id="hud" hidden>
   <div class="brand"><span class="glyph">F</span><div><b>Frýdek</b><small class="cap">Zámecké návrší</small></div></div>
@@ -12020,12 +12020,42 @@ function fixDeckContinuity(decks,groundAt,roadList=[]){
 }
 // Fixed-size light pool: mapped fixture positions, illustrative photometry.
 const lampSources=[];
+const lampGrid=new Map(),lampCell=80;
+function indexLamp(lamp){
+  const key=Math.floor(lamp.x/lampCell)+','+Math.floor(lamp.z/lampCell);
+  if(!lampGrid.has(key))lampGrid.set(key,[]);
+  lampGrid.get(key).push(lamp);
+}
+// Only the closest eight can use a spotlight. A 3x3 neighbourhood contains
+// every source within one cell width, including across negative coordinates.
+function closestLamps(x,z,count){
+  const best=[],dist=[];
+  function consider(l){
+    const dx=x-l.x,dz=z-l.z,d=dx*dx+dz*dz;
+    let i=best.length;
+    while(i>0&&(d<dist[i-1]||(d===dist[i-1]&&l.order<best[i-1].order)))i--;
+    if(i>=count)return;
+    best.splice(i,0,l);dist.splice(i,0,d);
+    if(best.length>count){best.pop();dist.pop();}
+  }
+  const cx=Math.floor(x/lampCell),cz=Math.floor(z/lampCell);
+  for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
+    const row=lampGrid.get(i+','+j);
+    if(row)row.forEach(consider);
+  }
+  if(best.length<count||dist[count-1]>=lampCell*lampCell){
+    best.length=dist.length=0;
+    lampSources.forEach(consider);
+  }
+  return best;
+}
 const lighting={squareDusk:{value:0},mode:0,hour:15,shift:0,night:0,clock:0,pool:[],heads:[]};
 function gameDate(){return new Date(Date.now()+lighting.shift*3600000);}   // real time 1:1, L shifts by +6 h
 var SOKOLIK_RAIL_LENS=null;
 const lampLens=new THREE.MeshStandardMaterial({color:'#e5debf',emissive:'#ffdf9c',emissiveIntensity:0,roughness:.3});
 function registerLamp(x,y,z,warm=true){
-  lampSources.push({x,y,z,warm});
+  const lamp={x,y,z,warm,order:lampSources.length};
+  lampSources.push(lamp);indexLamp(lamp);
   const lens=new THREE.Mesh(new THREE.SphereGeometry(.095,6,4),lampLens);
   lens.position.set(x,y,z);scene.add(lens);
 }
@@ -12064,16 +12094,23 @@ function updateLighting(dt){
   scene.fog.color.set('#b7cfda').lerp(new THREE.Color('#182537'),n);
   lampLens.emissiveIntensity=2.7*n;
   if(SOKOLIK_RAIL_LENS)SOKOLIK_RAIL_LENS.emissiveIntensity=1.94*n;
+  const lampsOn=n>.015&&!state.mode;
   lighting.clock-=dt;
-  if(lighting.clock<=0){
+  if(!lampsOn)lighting.clock=0;
+  else if(lighting.clock<=0){
     lighting.clock=.3;
-    const nearest=[...lampSources].sort((a,b)=>(a.x-camera.position.x)**2+(a.z-camera.position.z)**2-((b.x-camera.position.x)**2+(b.z-camera.position.z)**2)).slice(0,8);
+    const nearest=closestLamps(camera.position.x,camera.position.z,lighting.pool.length);
     lighting.pool.forEach((light,i)=>{
-      const p=nearest[i];light.userData.enabled=!!p&&!state.mode;
+      const p=nearest[i];
+      if(light.userData.source===p)return;
+      light.userData.source=p;
       if(p){light.position.set(p.x,p.y-.12,p.z);light.target.position.set(p.x,p.y-8,p.z);light.color.set(p.warm?'#ffe0a5':'#eef1ff');}
     });
   }
-  lighting.pool.forEach(light=>{light.intensity=light.userData.enabled?28*n:0;light.visible=n>.015&&light.userData.enabled;});
+  lighting.pool.forEach(light=>{
+    light.visible=lampsOn&&!!light.userData.source;
+    light.intensity=light.visible?28*n:0;
+  });
   for(const car of parkedFleet.values())car.frontLights.emissiveIntensity=.11+(state.driving&&car===vehicle?1.7*n:0);
   if(vehicle){
     vehicle.mesh.updateMatrixWorld(true);
@@ -14236,30 +14273,35 @@ void main(){
   col+=sunCol*(pow(sd,5.)*.10+pow(sd,40.)*.22+pow(sd,420.)*.9)*day;
   col+=vec3(1.,.95,.85)*smoothstep(.99965,.99985,sd)*day*3.2;
   col=mix(col,col*vec3(1.1,.9,.8)+vec3(.05,.015,0.)*pow(sd,2.),low*.35*day);
-  if(d.y>.0){
+  if(d.y>.015){
     vec2 uv=d.xz/(d.y+.16)*1.25+vec2(time*.010,time*.004);
     float c=fbm(uv);
     float cov=smoothstep(.46,.80,c);
-    float toward=fbm(uv+normalize(sunDir.xz+vec2(.001))*.12);
-    float lit=clamp(.72+(c-toward)*3.2,.3,1.25);
-    vec3 cl=mix(vec3(.50,.55,.64),vec3(1.,.985,.95),lit);
-    cl=mix(cl,cl*vec3(1.,.66,.46)+vec3(.18,.05,0.),low*.8);
-    cl=mix(cl,vec3(.030,.040,.075)+vec3(.05,.06,.1)*lit*.3,night);
-    cov*=smoothstep(.015,.2,d.y);
-    col=mix(col,cl,cov*.93);
+    if(cov>0.){
+      float toward=fbm(uv+normalize(sunDir.xz+vec2(.001))*.12);
+      float lit=clamp(.72+(c-toward)*3.2,.3,1.25);
+      vec3 cl=mix(vec3(.50,.55,.64),vec3(1.,.985,.95),lit);
+      cl=mix(cl,cl*vec3(1.,.66,.46)+vec3(.18,.05,0.),low*.8);
+      cl=mix(cl,vec3(.030,.040,.075)+vec3(.05,.06,.1)*lit*.3,night);
+      cov*=smoothstep(.015,.2,d.y);
+      col=mix(col,cl,cov*.93);
+    }
   }
-  if(night>.02&&d.y>-.02){
+  if(night>.02&&d.y>0.){
     vec3 sp=d*210.;vec3 ip=floor(sp);float r=h31(ip);
     vec3 fp=fract(sp)-.5;
-    float star=step(.9965,r)*smoothstep(.55,.0,length(fp))*(.6+.4*sin(time*2.+r*60.));
-    float band=exp(-pow(dot(d,normalize(vec3(.35,.55,-.76)))*5.5,2.))*fbm(d.xz*9.+d.y*5.)*.20;
+    float star=step(.9965,r)*(1.-smoothstep(.0,.55,length(fp)))*(.6+.4*sin(time*2.+r*60.));
+    float band=dot(d,normalize(vec3(.35,.55,-.76)))*5.5;
+    band=exp(-band*band)*fbm(d.xz*9.+d.y*5.)*.20;
     col+=(vec3(.85,.9,1.)*star*1.4+vec3(.45,.5,.72)*band)*night*smoothstep(.0,.3,d.y);
   }
   vec3 m=normalize(vec3(.62,.45,-.68));
   float md=dot(d,m);
   float disk=smoothstep(.99935,.99955,md);
-  float crater=fbm(d.xz*180.+d.y*90.)*.45+.55;
-  col=mix(col,vec3(.92,.93,.88)*crater*1.1,disk*night*.95);
+  if(disk*night>0.){
+    float crater=fbm(d.xz*180.+d.y*90.)*.45+.55;
+    col=mix(col,vec3(.92,.93,.88)*crater*1.1,disk*night*.95);
+  }
   col+=vec3(.35,.42,.6)*pow(max(md,0.),260.)*night*.55+vec3(.16,.2,.32)*pow(max(md,0.),24.)*night*.3;
   gl_FragColor=vec4(col,1.);
   #include <tonemapping_fragment>
@@ -14503,9 +14545,10 @@ function polishHalos(){
 void main(){
   vec3 c=instanceMatrix[3].xyz;float warm=instanceMatrix[0].x;
   float d=distance(c,uCam);
-  vF=smoothstep(1.2,6.,d)*(1.-smoothstep(70.,150.,d));
+  if(d>=150.||d<=1.2){gl_Position=vec4(2.,2.,2.,1.);return;}
+  vF=smoothstep(1.2,6.,d)*(1.-smoothstep(55.,150.,d));
   vec4 mv=viewMatrix*vec4(c,1.);
-  mv.xy+=position.xy*(2.4+d*.035);
+  mv.xy+=position.xy*(1.9+d*.029);
   gl_Position=projectionMatrix*mv;vUv=uv;
   vCol=warm>.5?vec3(1.,.72,.36):vec3(.78,.86,1.);
 }`,
@@ -14513,7 +14556,7 @@ void main(){
 void main(){
   float r=length(vUv-.5)*2.;
   float g=pow(max(1.-r,0.),2.6)*.9+pow(max(1.-r,0.),9.)*.8;
-  gl_FragColor=vec4(vCol*g*vF*uNight*.9,1.);
+  gl_FragColor=vec4(vCol*g*vF*uNight*.74,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`}),lampSources.length);
@@ -14846,8 +14889,10 @@ function shcFrame(dir){
 }
 const FM_SQUARE_LIGHT2=cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash);
 const FM_SQUARE_BOUNCE=cityLook||/(?:[#&])squaregfx5=1(?:&|$)/.test(location.hash);
-const CITY_PALETTE={sun:new THREE.Color('#ffdfa9'),sky:new THREE.Color('#b6d2fb'),
-  zenith:new THREE.Color('#357ec3'),haze:new THREE.Color('#e3d8c8')};
+const CITY_PALETTE={sun:new THREE.Color('#ffe3bf'),sky:new THREE.Color('#b4cfff'),
+  zenith:new THREE.Color('#387ec0'),haze:new THREE.Color('#adc8df'),
+  sunset:new THREE.Color('#ffc18b'),twilight:new THREE.Color('#eca07c'),
+  blueHour:new THREE.Color('#344a6a'),moon:new THREE.Color('#a9c5ff')};
 function polishSun(dt){
   const dir=POL.shadowSun.copy(sun.position).normalize();
   POL.uSunDir.value.copy(dir);
@@ -14860,14 +14905,20 @@ function polishSun(dt){
   const dayK=1-n;sun.intensity*=1+1.25*dayK;hemisphere.intensity*=1-.36*dayK;fillLight.intensity*=1-.45*dayK;
   FM_PILOT.grade();
   if(cityLook){
-    // Cool diffuse skylight and warm direct light retain detail in the shade.
-    const daylight=dayK*dayK;
-    sun.color.lerp(CITY_PALETTE.sun,daylight*.52);
-    hemisphere.color.lerp(CITY_PALETTE.sky,daylight*.74);
-    hemisphere.intensity*=1-.15*daylight;
-    sky.material.uniforms.top.value.lerp(CITY_PALETTE.zenith,daylight*.82);
-    sky.material.uniforms.horizon.value.lerp(CITY_PALETTE.haze,daylight*.65);
-    scene.fog.color.lerp(CITY_PALETTE.haze,daylight*.64);
+    // Couple the skyline and distance fog to the same solar altitude.
+    // Warm low sun, cool ambient shadows and a blue horizon after sunset.
+    const pal=CITY_PALETTE,dusk=1-clamp(Math.abs(elev)/.65,0,1);
+    const golden=dusk*dayK;
+    const u=sky.material.uniforms;
+    sun.color.lerp(pal.sun,.60*dayK).lerp(pal.sunset,.72*golden).lerp(pal.moon,.6*n);
+    hemisphere.color.lerp(pal.sky,.78*dayK+.44*n);
+    sun.intensity*=1-.09*dayK+.10*golden;
+    hemisphere.intensity*=1+.08*dayK+.32*n;
+    fillLight.intensity*=1+.18*n;
+    u.top.value.lerp(pal.zenith,.84*dayK).lerp(pal.blueHour,dusk*.21);
+    u.horizon.value.lerp(pal.haze,.76*dayK).lerp(pal.twilight,.55*golden);
+    scene.fog.color.lerp(pal.haze,.82*dayK).lerp(pal.blueHour,.38*n);
+    scene.fog.color.lerp(u.horizon.value,.30+.32*dusk);
     POL.uSky.value.copy(scene.fog.color);
   }
   if(FM_SQUARE_LIGHT2&&window.FMSquareBlock){

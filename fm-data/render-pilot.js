@@ -15,8 +15,15 @@
         fps=frames*1000/ms;frames=ms=0;
         const old=scale;
         if(mode){
-          slow=fps<30?slow+1:0;fast=fps>45?fast+1:0;
-          if(slow>=2){scale=Math.max(floor,Math.round((scale-.10)*100)/100);slow=fast=0;}
+          // A moderate shortfall should not force a full 10% resolution drop.
+          // Wait for sustained headroom before restoring pixels.
+          slow=fps<(scale<.85?30:46)?slow+1:0;fast=fps>(scale<.85?45:55)?fast+1:0;
+          if(slow>=2){
+            const severe=fps<30;
+            const minimum=severe?floor:Math.min(scale,.85);
+            scale=Math.max(minimum,Math.round((scale-(severe ? .10 : .05))*100)/100);
+            slow=fast=0;
+          }
           if(fast>=3){scale=Math.min(1,Math.round((scale+.05)*100)/100);slow=fast=0;}
         }
         return {fps,scale,changed:old!==scale};
