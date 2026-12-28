@@ -4182,5 +4182,65 @@
     "manifest": "incoming-models/2026-12-28/batch-370/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_1107_TERRAIN_NATIVE_EDGE_AND_1108_JOIN_LEGACY_REVIEW"
+  },
+  {
+    "address": "Národních mučedníků 445, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20189559",
+    "mapId": "BU.29274581",
+    "fallbackIds": [],
+    "sha256": "afdebb8378c63e1f327a399139c188964c4ff6344ae424c5b6f61a06029c688e",
+    "gzipSHA256": "d25f21bae99a56708d9d2d709443f52cf85b8d1971bf9b5ce5ba65e9b00716d7",
+    "path": "incoming-models/2026-12-28/batch-371-373/BP-20189559-narodnich-mucedniku-445-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-371-373/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_445_446_447_ATOMIC_SHARED_ROOF_NATIVE_EDGE_CANOPY_LEGACY_REVIEW"
+  },
+  {
+    "address": "Národních mučedníků 446, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20189567",
+    "mapId": "BU.29274582",
+    "fallbackIds": [],
+    "sha256": "50b7a83075ce3f2894b7bfb8c95b4da55202097c206b7557c1c122708b92028d",
+    "gzipSHA256": "59fa8c59f689f9d372e1d743c5e9aad749f536b750759d8986fc5e2ac1d3a205",
+    "path": "incoming-models/2026-12-28/batch-371-373/BP-20189567-narodnich-mucedniku-446-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-371-373/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_445_446_447_ATOMIC_SHARED_ROOF_NATIVE_EDGE_CANOPY_LEGACY_REVIEW"
+  },
+  {
+    "address": "Národních mučedníků 447, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20189575",
+    "mapId": "BU.29274583",
+    "fallbackIds": [],
+    "sha256": "8328dabaf2289371e54f36bb0210ecca563d51f0dca646329405dfeac04cc3ce",
+    "gzipSHA256": "eb270e657c3df319abdb2016e3374586051a8dec1dcd0c8aae1cda858027c49d",
+    "path": "incoming-models/2026-12-28/batch-371-373/BP-20189575-narodnich-mucedniku-447-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-371-373/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_445_446_447_ATOMIC_SHARED_ROOF_NATIVE_EDGE_CANOPY_LEGACY_REVIEW"
+  },
+  {
+    "address": "Národních mučedníků 2546, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20204311",
+    "mapId": "BU.29275786",
+    "fallbackIds": [],
+    "sha256": "d93160161d32419e1b7381c4676bb29ee913747825ae521759609401f9991045",
+    "gzipSHA256": "3fb471aa3b7d5a97ac8ab729794c4e8b57eda56746af206ea6079c74f2b1b9ea",
+    "path": "incoming-models/2026-12-28/batch-374/BP-20204311-narodnich-mucedniku-2546-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-374/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2546_NATIVE_EDGE_CANOPY_AND_LEGACY_REVIEW"
+  },
+  {
+    "address": "Národních mučedníků 591, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20190913",
+    "mapId": "BU.29274684",
+    "fallbackIds": [],
+    "sha256": "ef29d334d98e9932be5ef99deea856809c32b3f5013e15c4ad51050b8d7c67d1",
+    "gzipSHA256": "c6ac5e409bf7b015d32b861841747e2535fa8a927eec6a6dc2aaa9b1875f4116",
+    "path": "incoming-models/2026-12-28/batch-375/BP-20190913-narodnich-mucedniku-591-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-375/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_591_HISTORIC_ROOF_RELIEF_SOURCE_LEGACY_REVIEW"
   }
 ]

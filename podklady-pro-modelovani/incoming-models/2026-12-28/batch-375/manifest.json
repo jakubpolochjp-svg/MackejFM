@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 375,
+  "models": [
+    {
+      "modelId": "BP-20190913",
+      "file": "modely/BP-20190913-narodnich-mucedniku-591-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 591, Frýdek-Místek (Frýdek)",
+      "so": "20190913",
+      "am": "20426895",
+      "bu": "BU.680200",
+      "fingerprintSHA256": "ef29d334d98e9932be5ef99deea856809c32b3f5013e15c4ad51050b8d7c67d1",
+      "bytes": 1570564,
+      "pivotWGS84": [
+        18.357924726425676,
+        49.68318833363198
+      ],
+      "kotvaBpv": 299.88104248046875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35800391142883,
+            49.683259415922294
+          ],
+          [
+            18.357914993492354,
+            49.683253440810276
+          ],
+          [
+            18.357914632952518,
+            49.683255135392365
+          ],
+          [
+            18.357820503308474,
+            49.68324860275607
+          ],
+          [
+            18.357833814009354,
+            49.68317335927922
+          ],
+          [
+            18.35783693118692,
+            49.68317398195497
+          ],
+          [
+            18.357844129213294,
+            49.68312529146405
+          ],
+          [
+            18.357912150789613,
+            49.68313047783367
+          ],
+          [
+            18.357913935361612,
+            49.683114695084974
+          ],
+          [
+            18.35792456997732,
+            49.683108873699
+          ],
+          [
+            18.357957728891204,
+            49.683111600460315
+          ],
+          [
+            18.357960293767626,
+            49.68311219274488
+          ],
+          [
+            18.357992818427327,
+            49.68311551622698
+          ],
+          [
+            18.35798976978995,
+            49.68313565082302
+          ],
+          [
+            18.35802371276681,
+            49.6831376988432
+          ],
+          [
+            18.35800391142883,
+            49.683259415922294
+          ]
+        ]
+      ],
+      "areaM2": 193.4196500004647,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Národních mučedníků 591, Frýdek-Místek (Frýdek), SO20190913, BU.680200, ADR 20426895, map BU.29274684, IoU 0.92751. Veřejný Street View 09/2025 tVqae3L0wsoyGY23Co9G0w (49.6833531,18.3579993), h180; M7Aqi1q5XxUZOyxhkwHS_g (49.6833385,18.3578432), h145/pitch6 a17. Historický dům s letopočtem 1901 na veřejném fasádním ornamentu: světle krémově žlutý severní členitý štít, zvlněná atika a drobný trojúhelník, kruhový medailon, pět doložených obloukových oken (jedno široké dole a dvě dvojice), prostorové světlé šambrány, římsy, obdélníkové bosáže, zelený spandrelní pás a dva soklové otvory. V sousední části veřejně viditelná zelená balustráda a část horní lodžie; doložená dvě okna a jeden částečně doložený otvor níže, neznámý zbytek neutrální. Půdorys WFS s jižní projekcí, členitá červená střecha z nativního fitu a ortofota; nízké návraty okrajů se nesmějí filtrovat z hlavní P90. Dekorativní relief .072 m mimo právní půdorys samostatně prověřit, žádné interiéry či provozní detaily.\n Originální typografický štítek 1901 je samostatně vložený, není převzatá fotografie. P90 všech nativních DMP 1.219965 m, maximum14.709091 m, 46 nízkých návratů, vyšší P90 .546452 m max7.214462 m. PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY, nezávislá revize tvaru střechy, barev, neznámých fasád a pozice ornamentu; NEIMPORTOVAT automaticky. Nativních DMP 774 paprsků: P90 všech 1.219965 m, max 14.709091 m, nízkých 46; vyšší návraty P90 0.546452 m max 7.214462 m; 33 kontrol otvorů či neprůhledných architektonických polí, 4895 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20190913-narodnich-mucedniku-591-studie-v1.glb.gz",
+      "compressedSHA256": "c6ac5e409bf7b015d32b861841747e2535fa8a927eec6a6dc2aaa9b1875f4116",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274684",
+        "iou": 0.9275115600430719
+      },
+      "addressAliases": [
+        "591"
+      ],
+      "releaseGate": "BLOCKED_591_HISTORIC_ROOF_RELIEF_SOURCE_LEGACY_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-371-373",
+  "models": [
+    {
+      "modelId": "BP-20189559",
+      "file": "modely/BP-20189559-narodnich-mucedniku-445-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 445, Frýdek-Místek (Frýdek)",
+      "so": "20189559",
+      "am": "20425350",
+      "bu": "BU.2438516",
+      "fingerprintSHA256": "afdebb8378c63e1f327a399139c188964c4ff6344ae424c5b6f61a06029c688e",
+      "bytes": 1667236,
+      "pivotWGS84": [
+        18.358220906036156,
+        49.683211667176735
+      ],
+      "kotvaBpv": 299.9098815917969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358075136033534,
+            49.68324754399399
+          ],
+          [
+            18.35808876573055,
+            49.683158151546124
+          ],
+          [
+            18.358198509405586,
+            49.68316545280692
+          ],
+          [
+            18.35825364569684,
+            49.68316920818037
+          ],
+          [
+            18.35836738188537,
+            49.683176819173475
+          ],
+          [
+            18.358353502373365,
+            49.68326493462452
+          ],
+          [
+            18.358236314105007,
+            49.683257133702426
+          ],
+          [
+            18.358194950104814,
+            49.68325440675732
+          ],
+          [
+            18.358075136033534,
+            49.68324754399399
+          ]
+        ]
+      ],
+      "areaM2": 199.70080000137224,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 445, Frýdek-Místek (Frýdek), SO20189559, BU.2438516, ADR 20425350, map BU.29274581, IoU 0.92085. Veřejný Street View 09/2025 YDgpDtj3WqDzycPJP4JgxQ (49.6833759,18.3582947) h180, tVqae3L0wsoyGY23Co9G0w (49.6833531,18.3579993) h180 a MiJbkDiN88J2EJPLiDmbmw (49.6833847,18.3584373) h180. Severní východní křídlo šedozelená omítka, západní šedohnědá, tři řady dvojdílných velkých a užších jednotlivých oken s drobnou středovou osou; tři odsazené širší sestavy ve středním poli a šest soklových otvorů. Veřejný dekorativní přístřešek a tmavé neprůhledné středové pole bez provozních detailů. Západní koncová valba, světle šedá jižní střešní plocha podle ortofota, tmavá severní, dvojice přibližných architektonických střešních hmot. Ostatní fasády neutrální. Právní půdorysy WFS zůstávají oddělené, společný geodetický nativní střešní fit po nezávislém fitu jednotlivých hmot. Dekorativní přístřešky aproximované .80 m mimo právní půdorys, nezasahují do kontrolovaných sousedních půdorysů. Samostatná kontrola osazení a kolizí ve hře nutná. Nativních DMP 788 paprsků: P90 všech 0.248235 m, max 1.331604 m, nízkých 0; vyšší návraty P90 0.248235 m max 1.331604 m; 46 kontrol otvorů či neprůhledných architektonických polí, 1258 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní trojblok 445/446/447, společné hrany 9.851467 a 9.791844 m, 216/216 stěnových a 72/72 střešních kontrol, max geometrický rozdíl společné nativní střechy .000010465 m. Dekorativní přístřešky přesahují právní půdorys cca .80 m, nulový překryv kontrolovaných sousedních půdorysů. 447 má P90 analytického společného fitu 1.006177 m a GLB .994922 m, explicitní revize výšky. Samostatná kontrola umístění a kolizí ve hře nutná; žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189559-narodnich-mucedniku-445-studie-v1.glb.gz",
+      "compressedSHA256": "d25f21bae99a56708d9d2d709443f52cf85b8d1971bf9b5ce5ba65e9b00716d7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274581",
+        "iou": 0.9208470251647135
+      },
+      "addressAliases": [
+        "445"
+      ],
+      "releaseGate": "BLOCKED_445_446_447_ATOMIC_SHARED_ROOF_NATIVE_EDGE_CANOPY_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20189567",
+        "BP-20189575"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-445-447"
+    },
+    {
+      "modelId": "BP-20189567",
+      "file": "modely/BP-20189567-narodnich-mucedniku-446-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 446, Frýdek-Místek (Frýdek)",
+      "so": "20189567",
+      "am": "20425368",
+      "bu": "BU.2423061",
+      "fingerprintSHA256": "50b7a83075ce3f2894b7bfb8c95b4da55202097c206b7557c1c122708b92028d",
+      "bytes": 1709624,
+      "pivotWGS84": [
+        18.358499561531872,
+        49.683230116992874
+      ],
+      "kotvaBpv": 299.94915771484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358512066415994,
+            49.68327537268848
+          ],
+          [
+            18.358470702385798,
+            49.68327264584082
+          ],
+          [
+            18.358353502373365,
+            49.68326493462452
+          ],
+          [
+            18.35836738188537,
+            49.683176819173475
+          ],
+          [
+            18.358470210185473,
+            49.68318382994274
+          ],
+          [
+            18.3585253582248,
+            49.68318749559974
+          ],
+          [
+            18.358645998247443,
+            49.68319548613741
+          ],
+          [
+            18.358631913322117,
+            49.68328304889662
+          ],
+          [
+            18.358512066415994,
+            49.68327537268848
+          ]
+        ]
+      ],
+      "areaM2": 198.41634999874321,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 446, Frýdek-Místek (Frýdek), SO20189567, BU.2423061, ADR 20425368, map BU.29274582, IoU 0.92030. Veřejný Street View 09/2025 MiJbkDiN88J2EJPLiDmbmw (49.6833847,18.3584373) h180, YDgpDtj3WqDzycPJP4JgxQ (49.6833759,18.3582947) h180, MzepWuurZmAb-LIbuz3wRg (49.6833934,18.3585772) h180. Severní hrubá šedozelená fasáda a světlejší střed, tři řady doložených oken východního křídla, výrazný střed a pouze viditelné západní sestavy (strom zakrývá horní a střední krajní pole). Pět potvrzených soklových otvorů. Jedno veřejně doložené malé střešní okno ve hmotě vikýře, dvě aproximované architektonické hmoty na střeše; jižní střešní plocha hnědočervená z ortofota. Dekorativní přístřešek, bez soukromých/provozních detailů; ostatní plochy neutrální. Právní půdorysy WFS zůstávají oddělené, společný geodetický nativní střešní fit po nezávislém fitu jednotlivých hmot. Dekorativní přístřešky aproximované .80 m mimo právní půdorys, nezasahují do kontrolovaných sousedních půdorysů. Samostatná kontrola osazení a kolizí ve hře nutná. Nativních DMP 814 paprsků: P90 všech 0.445232 m, max 10.695892 m, nízkých 5; vyšší návraty P90 0.440364 m max 1.333626 m; 41 kontrol otvorů či neprůhledných architektonických polí, 1116 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní trojblok 445/446/447, společné hrany 9.851467 a 9.791844 m, 216/216 stěnových a 72/72 střešních kontrol, max geometrický rozdíl společné nativní střechy .000010465 m. Dekorativní přístřešky přesahují právní půdorys cca .80 m, nulový překryv kontrolovaných sousedních půdorysů. 447 má P90 analytického společného fitu 1.006177 m a GLB .994922 m, explicitní revize výšky. Samostatná kontrola umístění a kolizí ve hře nutná; žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189567-narodnich-mucedniku-446-studie-v1.glb.gz",
+      "compressedSHA256": "59fa8c59f689f9d372e1d743c5e9aad749f536b750759d8986fc5e2ac1d3a205",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274582",
+        "iou": 0.9203006639930522
+      },
+      "addressAliases": [
+        "446"
+      ],
+      "releaseGate": "BLOCKED_445_446_447_ATOMIC_SHARED_ROOF_NATIVE_EDGE_CANOPY_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20189559",
+        "BP-20189575"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-445-447"
+    },
+    {
+      "modelId": "BP-20189575",
+      "file": "modely/BP-20189575-narodnich-mucedniku-447-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 447, Frýdek-Místek (Frýdek)",
+      "so": "20189575",
+      "am": "20425376",
+      "bu": "BU.2433281",
+      "fingerprintSHA256": "8328dabaf2289371e54f36bb0210ecca563d51f0dca646329405dfeac04cc3ce",
+      "bytes": 1576352,
+      "pivotWGS84": [
+        18.35877693895972,
+        49.68324846041402
+      ],
+      "kotvaBpv": 299.9134521484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35892185331432,
+            49.683214000521176
+          ],
+          [
+            18.358907895242403,
+            49.6833016604961
+          ],
+          [
+            18.358789131847853,
+            49.68329314185798
+          ],
+          [
+            18.35874775608082,
+            49.683290504696735
+          ],
+          [
+            18.358631913322117,
+            49.68328304889662
+          ],
+          [
+            18.358645998247443,
+            49.68319548613741
+          ],
+          [
+            18.35874786009927,
+            49.683202443489485
+          ],
+          [
+            18.358803008179322,
+            49.683206109015636
+          ],
+          [
+            18.35892185331432,
+            49.683214000521176
+          ]
+        ]
+      ],
+      "areaM2": 195.42860000042896,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Národních mučedníků 447, Frýdek-Místek (Frýdek), SO20189575, BU.2433281, ADR 20425376, map BU.29274583, IoU 0.91998. Veřejný Street View 09/2025 n9jdSKeQXKBhf38pFaH5mA (49.6834032,18.3588489) h180, ME5kTf5HLFq__pXydhuLrQ (49.6834067,18.3589869) h232 a MzepWuurZmAb-LIbuz3wRg (49.6833934,18.3585772) h180. Světlá zateplená severní fasáda s výrazně šedým středním polem, východní křídlo bez krajní velké osy a tři řady úzkých/skladných oken, západní křídlo tři řady širších a úzkých skupin, odsazená tři středová pole, šest nízkých soklových otvorů. Veřejně viditelný světlý koncový štít se dvěma nízkými otvory, ostatní plochy neutrální. Tmavá modrošedá střecha s východní valbou, dvojice přibližných světlých architektonických střešních hmot. Výšková nejistota nativních okrajů: P90 společného analytického fitu 1.006177 m, skutečného GLB .994922 m, 14 nízkých návratů, samostatná kontrola výšky a společné návaznosti. Právní půdorysy WFS zůstávají oddělené, společný geodetický nativní střešní fit po nezávislém fitu jednotlivých hmot. Dekorativní přístřešky aproximované .80 m mimo právní půdorys, nezasahují do kontrolovaných sousedních půdorysů. Samostatná kontrola osazení a kolizí ve hře nutná. Nativních DMP 775 paprsků: P90 všech 0.994922 m, max 11.686996 m, nízkých 14; vyšší návraty P90 0.943207 m max 2.212318 m; 42 kontrol otvorů či neprůhledných architektonických polí, 1220 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní trojblok 445/446/447, společné hrany 9.851467 a 9.791844 m, 216/216 stěnových a 72/72 střešních kontrol, max geometrický rozdíl společné nativní střechy .000010465 m. Dekorativní přístřešky přesahují právní půdorys cca .80 m, nulový překryv kontrolovaných sousedních půdorysů. 447 má P90 analytického společného fitu 1.006177 m a GLB .994922 m, explicitní revize výšky. Samostatná kontrola umístění a kolizí ve hře nutná; žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189575-narodnich-mucedniku-447-studie-v1.glb.gz",
+      "compressedSHA256": "eb270e657c3df319abdb2016e3374586051a8dec1dcd0c8aae1cda858027c49d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274583",
+        "iou": 0.91998202587999
+      },
+      "addressAliases": [
+        "447"
+      ],
+      "releaseGate": "BLOCKED_445_446_447_ATOMIC_SHARED_ROOF_NATIVE_EDGE_CANOPY_LEGACY_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20189559",
+        "BP-20189567"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-445-447"
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20189559",
+    "BP-20189567",
+    "BP-20189575"
+  ],
+  "sourceValidationStatus": "JOINT_SOURCE_REVIEW_REQUIRED",
+  "rowGeometryQA": "row-geometry-qa.json"
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 374,
+  "models": [
+    {
+      "modelId": "BP-20204311",
+      "file": "modely/BP-20204311-narodnich-mucedniku-2546-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 2546, Frýdek-Místek (Frýdek)",
+      "so": "20204311",
+      "am": "20440405",
+      "bu": "BU.2427978",
+      "fingerprintSHA256": "d93160161d32419e1b7381c4676bb29ee913747825ae521759609401f9991045",
+      "bytes": 1671992,
+      "pivotWGS84": [
+        18.359935911871602,
+        49.68326697229979
+      ],
+      "kotvaBpv": 301.8034362792969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359785909895947,
+            49.68330637662033
+          ],
+          [
+            18.359705276195275,
+            49.68330085855737
+          ],
+          [
+            18.359666685294968,
+            49.683298194442145
+          ],
+          [
+            18.359565663278417,
+            49.683291193872186
+          ],
+          [
+            18.35958170352371,
+            49.683192910760916
+          ],
+          [
+            18.360306139671472,
+            49.68324268292829
+          ],
+          [
+            18.360293799255857,
+            49.68331797983461
+          ],
+          [
+            18.360290089150617,
+            49.68334105572199
+          ],
+          [
+            18.360186719674765,
+            49.68333392658625
+          ],
+          [
+            18.360143986454474,
+            49.68333103479779
+          ],
+          [
+            18.359945520443706,
+            49.68331732144393
+          ],
+          [
+            18.359906917812893,
+            49.683314746996494
+          ],
+          [
+            18.359785909895947,
+            49.68330637662033
+          ]
+        ]
+      ],
+      "areaM2": 578.2495500023455,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 2546, Frýdek-Místek (Frýdek), SO20204311, BU.2427978, ADR 20440405, map BU.29275786, IoU 0.93761. Veřejný Street View 09/2025 z5FOeyOc4EzY7qTxoIOAXw (49.6834572,18.3598551) h180, GWHZpdNyoZb7oCWLg3YL-w (49.683478,18.3601333) h195, RklBKVRcKenW8sFQ30wOoA (49.6834886,18.3602759) h210. Jeden samostatný dlouhý právní objekt. Světle béžově růžové čtyři řady, tři lososově červená svislá pole, pravidelná dvojdílná okna, posunuté středové dvojice a doložená úzká okna. Spodní šedý pás s několika veřejně viditelnými tmavými neprůhlednými obdélníky a malými okny; jen dva jasně viditelné dekorativní přístřešky aproximovány, třetí a zakryté části nedoplňovány. Červená nízká valbová střecha a šest přibližných architektonických střešních hmot z ortofota; půdorys WFS a nativní DMP .5 m. Zadní a ostatní neověřené plochy ponechány neutrální. Bez interiérů/provozních detailů. Přesahy stříšek podmínit samostatnou herní kontrolou kolizí a osazení.\nP90 všech 2315 DMP .482899 m, max16.547905 m a 25 nízkých, vyšší P90 .450275m a max9.276100m; nezávislá revize nativních okrajů a současného zadního vzhledu. Dva dekorativní přístřešky aproximovaný přesah .85 m, nulový překryv kontrolovaných sousedních půdorysů. Nepovažovat za úplný dům ani herní test.\nDvě doložená růžová boční architektonická ostění pod přístřešky jsou samostatně modelována jako nefunkční vizuální prvek; celý přesah a kolize vyžadují revizi. Nativních DMP 2315 paprsků: P90 všech 0.482899 m, max 16.547905 m, nízkých 25; vyšší návraty P90 0.450275 m max 9.276100 m; 134 kontrol otvorů či neprůhledných architektonických polí, 3149 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204311-narodnich-mucedniku-2546-studie-v1.glb.gz",
+      "compressedSHA256": "3fb471aa3b7d5a97ac8ab729794c4e8b57eda56746af206ea6079c74f2b1b9ea",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275786",
+        "iou": 0.9376063570579405
+      },
+      "addressAliases": [
+        "2546"
+      ],
+      "releaseGate": "BLOCKED_2546_NATIVE_EDGE_CANOPY_AND_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": [
+        "SO48988235"
+      ]
+    }
+  ]
+}
