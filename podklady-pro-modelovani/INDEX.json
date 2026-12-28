@@ -4470,5 +4470,29 @@
     "manifest": "incoming-models/2026-12-28/batch-397/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_493_HISTORIC_SHARED_LEGAL_EDGES_NATIVE_ROOF_AND_ORNAMENT_REVIEW"
+  },
+  {
+    "address": "Horymírova 3450, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-26489694",
+    "mapId": "OB.91730764",
+    "fallbackIds": [],
+    "sha256": "f017ed781de9119badb49035708b021f347591e0c93131b96a956a36d345183b",
+    "gzipSHA256": "55e8627581afcabe6c040cbe266e67a6598ab6459d3359723281a7ba0dc588fd",
+    "path": "incoming-models/2026-12-28/batch-398/BP-26489694-horymirova-3450-lidl-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-398/manifest.json",
+    "status": "MIXED_DATE_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3450_MIXED_DATE_CURRENT_RETAIL_FACADE_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 1957, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20198825",
+    "mapId": "OB.295291078",
+    "fallbackIds": [],
+    "sha256": "ee1ea83323c67c708399868507b13ab6c077bd4343af1f7473f7aa4760168abb",
+    "gzipSHA256": "dd6fc4e68ad3c03955735707e9e7d118b08f73577fe9af318ba037d0d7c6eed9",
+    "path": "incoming-models/2026-12-28/batch-399/BP-20198825-kamenec-1957-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-399/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1957_PHOTO_NATIVE_HEIGHT_CONFLICT_SHARED_LEGAL_EDGE_REVIEW"
   }
 ]

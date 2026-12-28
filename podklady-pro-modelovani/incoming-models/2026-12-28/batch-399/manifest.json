@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 and 07/2023 public Street View, mixed date/height conflict exterior studies",
+  "batch": 399,
+  "models": [
+    {
+      "modelId": "BP-20198825",
+      "file": "modely/BP-20198825-kamenec-1957-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 1957, Frýdek-Místek (Frýdek)",
+      "so": "20198825",
+      "am": "20434855",
+      "bu": "BU.843882",
+      "fingerprintSHA256": "ee1ea83323c67c708399868507b13ab6c077bd4343af1f7473f7aa4760168abb",
+      "bytes": 1229716,
+      "pivotWGS84": [
+        18.376772078928184,
+        49.681675711777004
+      ],
+      "kotvaBpv": 309.10809326171875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.376707921328222,
+            49.68157656152978
+          ],
+          [
+            18.376749508729127,
+            49.681576497067994
+          ],
+          [
+            18.376855199524442,
+            49.681572189492535
+          ],
+          [
+            18.37686242598177,
+            49.68169602149405
+          ],
+          [
+            18.376865747781626,
+            49.68175377089315
+          ],
+          [
+            18.376638648346578,
+            49.681761343243195
+          ],
+          [
+            18.37663594554984,
+            49.6816988455557
+          ],
+          [
+            18.376704624857553,
+            49.68169683864773
+          ],
+          [
+            18.3767585049321,
+            49.681695283031985
+          ],
+          [
+            18.376754886960818,
+            49.68164834505455
+          ],
+          [
+            18.37671214821591,
+            49.68164870728025
+          ],
+          [
+            18.376709704498445,
+            49.68160769871366
+          ],
+          [
+            18.376707921328222,
+            49.68157656152978
+          ]
+        ]
+      ],
+      "areaM2": 238.0096000004902,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 1957, Frýdek-Místek (Frýdek), SO20198825, BU.843882, ADR 20434855, map OB.295291078, IoU 0.92315. Nové Dvory-Kamenec 1957, SO20198825; právně samostatný objem L odlišený od žlutých sousedních řad a nízké sousední stavby pomocí WFS a ortofota. Veřejný pohled září 2025 https://maps.google.com/?layer=c&panoid=GgI7fWJy__Aol4z1SjhYIg&cbll=49.6815038,18.3766933&cbp=12,23,0,0,0 (pohled 0° a natočený 23°): bílý vodorovný obklad štítu a mělké boční části, hnědé lemování štítu, horní dvojdílné okno, dva širší doložené prosklené obdélníky (spodní části zakryty, rozměry orientační) a drobné boční okno, západní prostorový vikýř se třemi jednoduchými vizuálními poli, tmavá dvoukřídlá sedlová hmota L a jeden viditelný komín. Neověřená zadní a boční průčelí neutrální, pouze veřejná architektonická forma bez interiéru a provozních/access detailů; nedoplňovat zakryté plochy. DMP v právní stopě má 57 nízkých návratů a extrémní lokální záporné hodnoty (min. −16.60 m relativně k pivotu při skutečném terénu), nesmí se zaměnit za tvar budovy. P90 všech a samostatná vyšší data v QA; PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY má explicitní bránu samostatné revize střechy, skutečného vztahu okap–stopa–výška, vikýře a nezávislého pohledu, zachovat přesnější legacy. Procedurální původní povrchy.\nZákonná sdílená hranice se SO147497281 má přesně 6.953883807 m, její plošný překryv právních půdorysů 0 m². Kontrolní projekce GLB vůči sousednímu půdorysu má jen zaokrouhlovací odchylku 1.36e-6 m². Nepotlačovat sousední identitu, samostatný import vyžaduje koordinovanou kontrolu skutečné střešní návaznosti a kolizí. Nativních DMP 951 paprsků: P90 všech 1.274864 m, max 21.903473 m, nízkých 57; vyšší návraty P90 0.772441 m max 5.104126 m; 10 kontrol otvorů či neprůhledných architektonických polí, 410 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198825-kamenec-1957-studie-v1.glb.gz",
+      "compressedSHA256": "dd6fc4e68ad3c03955735707e9e7d118b08f73577fe9af318ba037d0d7c6eed9",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291078",
+        "iou": 0.9231458715471457
+      },
+      "addressAliases": [
+        "1957"
+      ],
+      "releaseGate": "BLOCKED_1957_PHOTO_NATIVE_HEIGHT_CONFLICT_SHARED_LEGAL_EDGE_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": [
+        "SO147497281"
+      ]
+    }
+  ]
+}
