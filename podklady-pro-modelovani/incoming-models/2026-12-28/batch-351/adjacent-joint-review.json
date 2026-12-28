@@ -1,0 +1,67 @@
+[
+  {
+    "pair": [
+      20193033,
+      20202067
+    ],
+    "sharedLegalEdgeM": 9.868733059474335,
+    "segments": [
+      {
+        "sharedSegmentM": 2.184879859359456,
+        "roofChecks": 36,
+        "roofMiss": [],
+        "wallChecks": 108,
+        "wallUnresolved": 0,
+        "wallUnresolvedRows": [],
+        "wallPlaneDistanceM": {
+          "20193033": 9.089093986065147e-08,
+          "20202067": 5.69001596079883e-07
+        },
+        "minRoofDifferenceM": 2.1603825894752173,
+        "maxRoofDifferenceM": 2.8985619480387914,
+        "roofProjectionOverlapM2": 6.444599345477779e-06
+      },
+      {
+        "sharedSegmentM": 7.683853200114879,
+        "roofChecks": 36,
+        "roofMiss": [],
+        "wallChecks": 108,
+        "wallUnresolved": 0,
+        "wallUnresolvedRows": [],
+        "wallPlaneDistanceM": {
+          "20193033": 1.5080910910046375e-06,
+          "20202067": 5.209311279264202e-07
+        },
+        "minRoofDifferenceM": 0.7193371734165659,
+        "maxRoofDifferenceM": 3.2613016034921785,
+        "roofProjectionOverlapM2": 6.442840687913036e-06
+      }
+    ],
+    "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+  },
+  {
+    "pair": [
+      20193033,
+      20193025
+    ],
+    "sharedLegalEdgeM": 12.524539911524528,
+    "segments": [
+      {
+        "sharedSegmentM": 12.524539911524528,
+        "roofChecks": 36,
+        "roofMiss": [],
+        "wallChecks": 108,
+        "wallUnresolved": 0,
+        "wallUnresolvedRows": [],
+        "wallPlaneDistanceM": {
+          "20193033": 1.4205619028483699e-06,
+          "20193025": 7.57819914920064e-07
+        },
+        "minRoofDifferenceM": 0.023615799626927725,
+        "maxRoofDifferenceM": 0.5255740351446718,
+        "roofProjectionOverlapM2": 4.8994486356216895e-06
+      }
+    ],
+    "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+  }
+]

@@ -513,7 +513,7 @@
     "path": "incoming-models/2026-12-27/batch-121/BP-20193025-tgm-vazka-1099-studie-v1.glb.gz",
     "manifest": "incoming-models/2026-12-27/batch-121/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
-    "releaseGate": null
+    "releaseGate": "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW"
   },
   {
     "address": "Kostikovo náměstí 637, Frýdek-Místek (Frýdek)",
@@ -3953,7 +3953,7 @@
     "path": "incoming-models/2026-12-28/batch-349-350/BP-20202067-nadrazni-2323-studie-v1.glb.gz",
     "manifest": "incoming-models/2026-12-28/batch-349-350/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
-    "releaseGate": "BLOCKED_2323_2324_ATOMIC_1100_LEGACY_AND_BALCONY_REVIEW"
+    "releaseGate": "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW"
   },
   {
     "address": "Těšínská 2324, Frýdek-Místek (Frýdek)",
@@ -3965,6 +3965,18 @@
     "path": "incoming-models/2026-12-28/batch-349-350/BP-20202075-tesinska-2324-studie-v1.glb.gz",
     "manifest": "incoming-models/2026-12-28/batch-349-350/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
-    "releaseGate": "BLOCKED_2323_2324_ATOMIC_1100_LEGACY_AND_BALCONY_REVIEW"
+    "releaseGate": "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW"
+  },
+  {
+    "address": "Nádražní 1100, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193033",
+    "mapId": "BU.29274805",
+    "fallbackIds": [],
+    "sha256": "cff701556b94f5f8b31cf4769c788fafff0c877b975168d790ed9fc5eb5b1b0f",
+    "gzipSHA256": "8919ed7f3b12c233a5cc2825a561668023c6711e3569c1fc6c2a2aeba6ee9eda",
+    "path": "incoming-models/2026-12-28/batch-351/BP-20193033-nadrazni-1100-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-351/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW"
   }
 ]
