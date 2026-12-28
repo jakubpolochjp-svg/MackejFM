@@ -1,0 +1,29 @@
+# Frýdek-Místek ve hře
+
+Záběry z herního WebGL bez HUD, vždy ze stejného místa pro obě verze. Kliknutím na snímek se otevře plná velikost.
+
+| Místo | Před | Po |
+|---|---|---|
+| Urgentní příjem H | ![Původní budova](urgent-pred.jpg) | ![Nový urgent](urgent.jpg) |
+| Jiřího z Poděbrad | ![Původní domy](dot-podebrad-pred.jpg) | ![Domy 683 a 684](dot-podebrad.jpg) |
+| T. G. Masaryka | ![Původní ulice](dot-masaryka-pred.jpg) | ![Nové průčelí](dot-masaryka.jpg) |
+| Kostikovo náměstí | ![Původní dům](dot-kostikovo-pred.jpg) | ![Dům 646](dot-kostikovo.jpg) |
+| Na Výsluní | ![Původní řada](dot-vysluni-pred.jpg) | ![Řadové domy](dot-vysluni.jpg) |
+
+## Nemocnice
+
+![Vstup H](urgent.jpg)
+![Heliport](heliport.jpg)
+![Park](park.jpg)
+![Areál z výšky](areal.jpg)
+
+## Nové modely DOT
+
+![Třída T. G. Masaryka](dot-masaryka.jpg)
+![Jiřího z Poděbrad](dot-podebrad.jpg)
+![Kostikovo náměstí](dot-kostikovo.jpg)
+![Na Výsluní](dot-vysluni.jpg)
+![Mikoláše Alše](dot-alse.jpg)
+![Rodinné domy z výšky](dot-ctvrt.jpg)
+
+[Stav jednotlivých adres a zdrojové dávky](../dot-2026-12-28.csv)
