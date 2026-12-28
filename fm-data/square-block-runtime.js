@@ -26,6 +26,64 @@
     };
     material.customProgramCacheKey=()=>key+'-city-mip-1';
   }
+  // Each GLB primitive has its own vertices. Preserve all texture coordinates,
+  // wrapping, mipmaps and index order. A draw can select up to eight maps.
+  function batchFacades(THREE,mesh){
+    const materials=mesh.material,near=mesh.geometry,far=mesh.fmSquareLOD?.far;
+    if(!far||near.groups.length<4||materials.some(m=>m.transparent||m.alphaTest||m.opacity!==1))return;
+    const slots=new Uint16Array(near.attributes.position.count);
+    const plans=[];
+    for(const g of [near,far]){
+      const groups=[];
+      let end=0;
+      for(const {start,count,materialIndex:i} of g.groups){
+        if(start!==end||!materials[i]||count%3)return;
+        end+=count;
+        const batch=i===0?0:1+Math.floor((i-1)/8);
+        const last=groups[groups.length-1];
+        if(last&&last.batch===batch)last.count+=count;
+        else groups.push({start,count,batch});
+        for(let k=start;k<end;k++){
+          const v=g.index.array[k];
+          if(v>=slots.length||(slots[v]&&slots[v]!==i+1))return;
+          slots[v]=i+1;
+        }
+      }
+      if(end!==g.index.count)return;
+      plans.push(groups);
+    }
+    const attr=new THREE.BufferAttribute(Uint8Array.from(slots,i=>i>1?(i-2)%8:0),1);
+    // Keep source materials as texture owners for normal stream disposal.
+    const first=materials.length;
+    for(let i=1;i<first;i+=8){
+      const maps=materials.slice(i,Math.min(first,i+8)).map(m=>m.map);
+      const mat=new THREE.MeshLambertMaterial({map:maps[0],vertexColors:true,side:THREE.DoubleSide});
+      mat.customProgramCacheKey=()=>'fm-facade-8-v1';
+      mat.onBeforeCompile=shader=>{
+        let declarations='',sample='vec4 texel=vec4(1.0);';
+        for(let j=0;j<8;j++){
+          const name=j?'fmMap'+j:'map';
+          if(j){
+            declarations+='uniform sampler2D '+name+';\n';
+            shader.uniforms[name]={value:maps[j]||maps[0]};
+          }
+          sample+=(j?'else ':'')+'if(vFmSlot<'+(j+.5)+')texel=textureGrad('+name+',vMapUv,dx,dy);\n';
+        }
+        shader.vertexShader='attribute float fmSlot; varying float vFmSlot;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vFmSlot=fmSlot;');
+        // Calculate derivatives before non-uniform flow, including the same
+        // distance bias as filterFacade on the single-map path.
+        shader.fragmentShader='varying float vFmSlot;\n'+declarations+shader.fragmentShader.replace('#include <map_fragment>',
+          'float fmBias=exp2(1.65*smoothstep(24.,135.,1./gl_FragCoord.w));\n'+
+          'vec2 dx=dFdx(vMapUv)*fmBias,dy=dFdy(vMapUv)*fmBias;\n'+sample+'diffuseColor*=texel;');
+      };
+      materials.push(mat);
+    }
+    [near,far].forEach((g,n)=>{
+      g.setAttribute('fmSlot',attr);
+      g.clearGroups();
+      for(const q of plans[n])g.addGroup(q.start,q.count,q.batch?first+q.batch-1:0);
+    });
+  }
   function geometry(THREE,m){
     const g=new THREE.BufferGeometry();
     for(const [name,field,size] of [['position','p',3],['normal','n',3],['color','c',3],['uv','uv',2]])
@@ -366,6 +424,7 @@
           const low=lodGeometry(THREE,g,lod[m.id]);
           mesh.fmSquareLOD={near:g,far:low,active:false};
         }catch(e){console.warn('Square LOD fallback',m.id,e);}
+        if(options.batchMaps&&!pilot&&!m.extraMaterials?.length)batchFacades(THREE,mesh);
         result.set(m.id,mesh);
       }catch(e){if(g)g.dispose();for(const mat of materials.slice(1))mat.dispose();console.warn('Square block fallback',m.id,e);}
     }));
@@ -404,6 +463,6 @@
     }
     return out;
   }
-  root.FMSquareBlock={decodeBytes,filterFacade,decode,geometry,lodGeometry,prepare,loadImage,selectLOD,nightFront,applyAO,plasterTile,plasterUV,applyGlass,lightProfile,roofWeather,selectModels,selectLodData};
+  root.FMSquareBlock={batchFacades,decodeBytes,filterFacade,decode,geometry,lodGeometry,prepare,loadImage,selectLOD,nightFront,applyAO,plasterTile,plasterUV,applyGlass,lightProfile,roofWeather,selectModels,selectLodData};
   if(typeof module!=='undefined')module.exports=root.FMSquareBlock;
 })(typeof window!=='undefined'?window:globalThis);

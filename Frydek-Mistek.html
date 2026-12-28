@@ -312,7 +312,7 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=vylohy4"></script>
-<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=canopy3"></script>
+<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=facades8"></script>
 <script defer charset="utf-8" src="fm-data/city-stream-runtime.js?v=distance1"></script>
 <script defer charset="utf-8" src="fm-data/city-stream-catalog.js?v=city872"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
@@ -6336,7 +6336,7 @@ function cityStreamInit(){
   FM_CITY_STREAM=window.FMCityStream.create(window.FM_DATA.cityStream,{
     testMode:/(?:[#&])citystreamqa=1(?:&|$)/.test(location.hash),
     prepare:data=>window.FMSquareBlock.prepare(THREE,data.models,squareEntryGround,true,
-      window.FMSquareBlock.loadImage,data.lod,{anisotropy:Math.min(4,renderer.capabilities.getMaxAnisotropy()),
+      window.FMSquareBlock.loadImage,data.lod,{batchMaps:renderer.capabilities.isWebGL2&&renderer.capabilities.maxTextures>=16&&!location.hash.includes("batchmaps=0"),anisotropy:Math.min(4,renderer.capabilities.getMaxAnisotropy()),
         uint32:renderer.capabilities.isWebGL2||renderer.extensions.has('OES_element_index_uint')}),
     attach:(id,mesh)=>{
       mesh.userData.cityStreamId=id;scene.add(mesh);
