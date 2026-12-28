@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-363-365",
+  "models": [
+    {
+      "modelId": "BP-20201664",
+      "file": "modely/BP-20201664-narodnich-mucedniku-2283-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 2283, Frýdek-Místek (Frýdek)",
+      "so": "20201664",
+      "am": "20437773",
+      "bu": "BU.2427226",
+      "fingerprintSHA256": "0a1e18bec6b6b24846d0b7c54e89100c929758b24e4560aa6f78ce9ac2259679",
+      "bytes": 1119804,
+      "pivotWGS84": [
+        18.36124520985575,
+        49.68333650538866
+      ],
+      "kotvaBpv": 302.8067932128906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36119038527556,
+            49.68326036380073
+          ],
+          [
+            18.361325942769078,
+            49.68326700632302
+          ],
+          [
+            18.361314926358315,
+            49.68332685611154
+          ],
+          [
+            18.3613190569296,
+            49.683327173490824
+          ],
+          [
+            18.36131408585542,
+            49.68335351863303
+          ],
+          [
+            18.36130995528197,
+            49.68335320125357
+          ],
+          [
+            18.361298648623848,
+            49.68341420809856
+          ],
+          [
+            18.361163259283558,
+            49.68340414598977
+          ],
+          [
+            18.36119038527556,
+            49.68326036380073
+          ]
+        ]
+      ],
+      "areaM2": 160.93905000059806,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 2283, Frýdek-Místek (Frýdek), SO20201664, BU.2427226, ADR 20437773, map OB.91730094, IoU 0.92902. Veřejné uliční snímky 09/2025 IrF2-coKG2fjKK4aTypaxQ (49.6834105,18.3609874), h92; luYkZJ1LtT0-dz1TBPCvKQ (49.6832334,18.3610106), h92/h140. Západní růžovočervená fasáda, modrošedý sokl, rozsáhlá trojdílná okna (3 osy ve dvou pozorovaných řadách), dvě světlá neprůhledná pole v horní řadě a čtyři nízké otvory. Neověřený bok/zadní část neutrální. Pracovní geometrie z právního WFS půdorysu a společného native DMP/DMR .5 m fitu červené taškové střechy. Viditelné přibližné architektonické střešní výstupky dle ortofota a uličních snímků, bez technických detailů. Materiály a barvy aproximované, bez interiéru. Nativních DMP 643 paprsků: P90 všech 0.823439 m, max 2.950859 m, nízkých 0; vyšší návraty P90 0.823439 m max 2.950859 m; 24 kontrol otvorů či neprůhledných architektonických polí, 526 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní trojblok 2283/2284/2285, společné hrany 9.810413 a 9.768608 m, 216/216 stěnových a 72/72 střešních kontrol, max geometrický rozdíl společné nativní střechy .000070819 m. Část 2285 je silně zakrytá, žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201664-narodnich-mucedniku-2283-studie-v1.glb.gz",
+      "compressedSHA256": "e13a8257faa8ca128b97794a554d581bd469c39043afdc522bcd4e948eb3eb84",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730094",
+        "iou": 0.9290213100311551
+      },
+      "addressAliases": [
+        "2283"
+      ],
+      "releaseGate": "BLOCKED_2283_2284_2285_ATOMIC_SHARED_ROOF_PARTIAL_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20201672",
+        "BP-20201681"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-2283-2285"
+    },
+    {
+      "modelId": "BP-20201672",
+      "file": "modely/BP-20201672-narodnich-mucedniku-2284-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 2284, Frýdek-Místek (Frýdek)",
+      "so": "20201672",
+      "am": "20437781",
+      "bu": "BU.2432041",
+      "fingerprintSHA256": "a31c8fba23f594aab9962f291473d6bce1f8573d721456714afd1ee51ba529ce",
+      "bytes": 1158844,
+      "pivotWGS84": [
+        18.36127160266431,
+        49.68319227117655
+      ],
+      "kotvaBpv": 302.85272216796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36119038527556,
+            49.68326036380073
+          ],
+          [
+            18.361217824726445,
+            49.68311524536012
+          ],
+          [
+            18.361352106328603,
+            49.6831263293225
+          ],
+          [
+            18.361341637640468,
+            49.68318305110507
+          ],
+          [
+            18.361345768199854,
+            49.683183368483455
+          ],
+          [
+            18.361341110766002,
+            49.68320837739067
+          ],
+          [
+            18.36133698020456,
+            49.68320806001217
+          ],
+          [
+            18.361325942769078,
+            49.68326700632302
+          ],
+          [
+            18.36119038527556,
+            49.68326036380073
+          ]
+        ]
+      ],
+      "areaM2": 157.54609999998547,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 2284, Frýdek-Místek (Frýdek), SO20201672, BU.2432041, ADR 20437781, map OB.91730304, IoU 0.92873. Veřejné uliční snímky 09/2025 luYkZJ1LtT0-dz1TBPCvKQ (49.6832334,18.3610106), h92 a IrF2-coKG2fjKK4aTypaxQ (49.6834105,18.3609874), h92. Šedobéžová olivová západní fasáda, 4 osy trojdílných oken x 3 řady, jedno neprůhledné světlé pole a čtyři soklová okna; ostatní strany neutrální. Pracovní geometrie z právního WFS půdorysu a společného native DMP/DMR .5 m fitu červené taškové střechy. Viditelné přibližné architektonické střešní výstupky dle ortofota a uličních snímků, bez technických detailů. Materiály a barvy aproximované, bez interiéru. Nativních DMP 638 paprsků: P90 všech 0.242651 m, max 1.265289 m, nízkých 0; vyšší návraty P90 0.242651 m max 1.265289 m; 38 kontrol otvorů či neprůhledných architektonických polí, 744 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní trojblok 2283/2284/2285, společné hrany 9.810413 a 9.768608 m, 216/216 stěnových a 72/72 střešních kontrol, max geometrický rozdíl společné nativní střechy .000070819 m. Část 2285 je silně zakrytá, žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201672-narodnich-mucedniku-2284-studie-v1.glb.gz",
+      "compressedSHA256": "68c7918fbf8f0512fb756abbec683f21be64fcb67558e2e99572c2c5185d9d05",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730304",
+        "iou": 0.9287252811885031
+      },
+      "addressAliases": [
+        "2284"
+      ],
+      "releaseGate": "BLOCKED_2283_2284_2285_ATOMIC_SHARED_ROOF_PARTIAL_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20201664",
+        "BP-20201681"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-2283-2285"
+    },
+    {
+      "modelId": "BP-20201681",
+      "file": "modely/BP-20201681-narodnich-mucedniku-2285-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 2285, Frýdek-Místek (Frýdek)",
+      "so": "20201681",
+      "am": "20437790",
+      "bu": "BU.2438494",
+      "fingerprintSHA256": "514d16fb8d6d9c5794306346f05086aaa532523d248e1fba5f032e54b49a5913",
+      "bytes": 1002384,
+      "pivotWGS84": [
+        18.361299042854053,
+        49.68304832847245
+      ],
+      "kotvaBpv": 302.93896484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361352106328603,
+            49.6831263293225
+          ],
+          [
+            18.361217824726445,
+            49.68311524536012
+          ],
+          [
+            18.36124500891786,
+            49.68297101519887
+          ],
+          [
+            18.36130949919496,
+            49.68297555423117
+          ],
+          [
+            18.361379236327295,
+            49.68298038176015
+          ],
+          [
+            18.361367847921375,
+            49.68304201574154
+          ],
+          [
+            18.361371978469123,
+            49.68304233311907
+          ],
+          [
+            18.361367356168557,
+            49.6830670732626
+          ],
+          [
+            18.361363225618778,
+            49.68306675588493
+          ],
+          [
+            18.361352106328603,
+            49.6831263293225
+          ]
+        ]
+      ],
+      "areaM2": 159.42480000050261,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 2285, Frýdek-Místek (Frýdek), SO20201681, BU.2438494, ADR 20437790, map OB.91730571, IoU 0.92685. Veřejné 09/2025 yUd1-xcEvTpNkchiulPCTw (49.6830446,18.3609702), h92 a luYkZJ1LtT0-dz1TBPCvKQ h140. Béžový západní povrch silně zakrytý vegetací; pouze jedna doložená trojdílná svislá sestava tří pater, jedna spodní trojdílná skupina a dvě soklová okna. Zakryté plochy ponechány neutrální, neodvozovat zbývající otvory. Pracovní geometrie z právního WFS půdorysu a společného native DMP/DMR .5 m fitu červené taškové střechy. Viditelné přibližné architektonické střešní výstupky dle ortofota a uličních snímků, bez technických detailů. Materiály a barvy aproximované, bez interiéru. Nativních DMP 644 paprsků: P90 všech 0.356464 m, max 1.643158 m, nízkých 0; vyšší návraty P90 0.356464 m max 1.643158 m; 14 kontrol otvorů či neprůhledných architektonických polí, 338 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní trojblok 2283/2284/2285, společné hrany 9.810413 a 9.768608 m, 216/216 stěnových a 72/72 střešních kontrol, max geometrický rozdíl společné nativní střechy .000070819 m. Část 2285 je silně zakrytá, žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201681-narodnich-mucedniku-2285-studie-v1.glb.gz",
+      "compressedSHA256": "ccb2af45438ba9a28555dc572502750bb1a598a11c1157dcaa16728f66c6eb10",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730571",
+        "iou": 0.9268455540442443
+      },
+      "addressAliases": [
+        "2285"
+      ],
+      "releaseGate": "BLOCKED_2283_2284_2285_ATOMIC_SHARED_ROOF_PARTIAL_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20201664",
+        "BP-20201672"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-2283-2285"
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20201664",
+    "BP-20201672",
+    "BP-20201681"
+  ],
+  "sourceValidationStatus": "JOINT_SOURCE_REVIEW_REQUIRED",
+  "rowGeometryQA": "row-geometry-qa.json"
+}

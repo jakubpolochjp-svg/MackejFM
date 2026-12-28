@@ -1,0 +1,59 @@
+{
+  "modelSHA256": {
+    "BP-20201664": "0a1e18bec6b6b24846d0b7c54e89100c929758b24e4560aa6f78ce9ac2259679",
+    "BP-20201672": "a31c8fba23f594aab9962f291473d6bce1f8573d721456714afd1ee51ba529ce",
+    "BP-20201681": "514d16fb8d6d9c5794306346f05086aaa532523d248e1fba5f032e54b49a5913"
+  },
+  "pairs": [
+    {
+      "pair": [
+        20201664,
+        20201672
+      ],
+      "sharedLegalEdgeM": 9.810412835346304,
+      "segments": [
+        {
+          "sharedSegmentM": 9.810412835346304,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "20201664": 5.063160435439417e-07,
+            "20201672": 1.5310541038629893e-07
+          },
+          "minRoofDifferenceM": 5.6634463510008004e-05,
+          "maxRoofDifferenceM": 7.081850159273984e-05,
+          "roofProjectionOverlapM2": 9.413158833902827e-08
+        }
+      ],
+      "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+    },
+    {
+      "pair": [
+        20201672,
+        20201681
+      ],
+      "sharedLegalEdgeM": 9.76860788445846,
+      "segments": [
+        {
+          "sharedSegmentM": 9.76860788445846,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "20201672": 9.399663732325767e-07,
+            "20201681": 6.67731993826165e-07
+          },
+          "minRoofDifferenceM": 1.2475381989673906e-06,
+          "maxRoofDifferenceM": 1.1271519582578549e-05,
+          "roofProjectionOverlapM2": 2.2728567670933125e-07
+        }
+      ],
+      "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+    }
+  ]
+}
