@@ -2370,5 +2370,17 @@
     "manifest": "incoming-models/2026-12-28/batch-214/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_1988_OCCLUDED_FACADES_AND_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 1975, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199007",
+    "mapId": "OB.91708566",
+    "fallbackIds": [],
+    "sha256": "f697777dc4c7a64e6aca5f37ee2115baaac6867cd80a7946dffdf947e65c99b6",
+    "gzipSHA256": "5ac3af4e743320586d89f1fa49ae8112c87bf9697fec7e38bacf3631bd5d4453",
+    "path": "incoming-models/2026-12-28/batch-215/BP-20199007-slezska-1975-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-215/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1975_DMP_ROOF_CONFLICT_AND_SEAM_REVIEW"
   }
 ]
