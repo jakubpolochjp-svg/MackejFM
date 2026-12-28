@@ -22611,6 +22611,51 @@
       ],
       "manifest": "incoming-models/2026-12-28/batch-375/manifest.json",
       "fingerprintSHA256": "ef29d334d98e9932be5ef99deea856809c32b3f5013e15c4ad51050b8d7c67d1"
+    },
+    {
+      "modelId": "BP-20195451",
+      "id": "BU.29274998",
+      "kind": "inner",
+      "x": 1694.7780502442392,
+      "z": 1443.155313775341,
+      "areaM2": 328.5977000015158,
+      "iou": 0.94113,
+      "sourceCoverage": 0.96978,
+      "mapCoverage": 0.96957,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          1703.19,
+          1452.04
+        ],
+        [
+          1705.94,
+          1451.05
+        ],
+        [
+          1697.19,
+          1429.62
+        ],
+        [
+          1696.16,
+          1429.91
+        ],
+        [
+          1684.35,
+          1434.24
+        ],
+        [
+          1684.15,
+          1434.32
+        ],
+        [
+          1692.53,
+          1456.19
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-378/manifest.json",
+      "fingerprintSHA256": "def7e33f392e9090c9841aa4c8d32a637f7e43dd0f2c89fcf4a624bb862ede16"
     }
   ]
 }

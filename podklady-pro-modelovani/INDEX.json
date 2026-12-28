@@ -4242,5 +4242,17 @@
     "manifest": "incoming-models/2026-12-28/batch-375/manifest.json",
     "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
     "releaseGate": "BLOCKED_591_HISTORIC_ROOF_RELIEF_SOURCE_LEGACY_REVIEW"
+  },
+  {
+    "address": "tř. T. G. Masaryka 1365, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20195451",
+    "mapId": "BU.29274998",
+    "fallbackIds": [],
+    "sha256": "def7e33f392e9090c9841aa4c8d32a637f7e43dd0f2c89fcf4a624bb862ede16",
+    "gzipSHA256": "ff99b4a93e4321e1b5cc49303827ac5a5e59c6162c3a30fed06bdf5c53444d28",
+    "path": "incoming-models/2026-12-28/batch-378/BP-20195451-t-g-masaryka-1365-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-378/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1365_BALCONY_NATIVE_EDGE_TERRAIN_LEGACY_REVIEW"
   }
 ]
