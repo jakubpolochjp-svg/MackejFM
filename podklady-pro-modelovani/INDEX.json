@@ -2190,5 +2190,29 @@
     "manifest": "incoming-models/2026-12-28/batch-199/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_2544_2545_REAR_AND_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 2336, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20202199",
+    "mapId": "BU.29275618",
+    "fallbackIds": [],
+    "sha256": "895d39dc39372d9d4f20e5c7b1c66979bb5518fa443088bbb500009a362088c2",
+    "gzipSHA256": "1770b8780157dfaf3d3298dab3fbc9b3903bf90c2395946b2ca211dcd8675316",
+    "path": "incoming-models/2026-12-28/batch-200/BP-20202199-slezska-2336-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-200/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2336_REAR_EAST_BALCONY_AND_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 768, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192622",
+    "mapId": "BU.29274770",
+    "fallbackIds": [],
+    "sha256": "e9dbce0dabd18250179c62f6302f7e92542dacf10fffa6906d10e0e5fbac51fc",
+    "gzipSHA256": "3664a41025ef4cc66cbe75e2f3ee8c0d9eb6feaff7d01de1559dc98e1435ca42",
+    "path": "incoming-models/2026-12-28/batch-201/BP-20192622-slezska-768-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-201/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_768_769_SHARED_ROOF_MAP_OWNERSHIP_AND_WEBGL_REVIEW"
   }
 ]

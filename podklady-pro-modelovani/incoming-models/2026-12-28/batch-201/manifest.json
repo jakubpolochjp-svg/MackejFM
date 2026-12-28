@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 201,
+  "models": [
+    {
+      "modelId": "BP-20192622",
+      "file": "modely/BP-20192622-slezska-768-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 768, Frýdek-Místek (Frýdek)",
+      "so": "20192622",
+      "am": "20428626",
+      "bu": "BU.2431483",
+      "fingerprintSHA256": "e9dbce0dabd18250179c62f6302f7e92542dacf10fffa6906d10e0e5fbac51fc",
+      "bytes": 1147200,
+      "pivotWGS84": [
+        18.360808267831082,
+        49.67716331698331
+      ],
+      "kotvaBpv": 300.009033203125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36089666625841,
+            49.67721370925904
+          ],
+          [
+            18.360908629967334,
+            49.67724134681196
+          ],
+          [
+            18.360776921212164,
+            49.67726604475049
+          ],
+          [
+            18.36069611228471,
+            49.677087360932575
+          ],
+          [
+            18.360829051425785,
+            49.67706282101593
+          ],
+          [
+            18.36084143857133,
+            49.677091474429815
+          ],
+          [
+            18.360857542337648,
+            49.67708848018849
+          ],
+          [
+            18.360912344183543,
+            49.677210781818395
+          ],
+          [
+            18.36089666625841,
+            49.67721370925904
+          ]
+        ]
+      ],
+      "areaM2": 222.45014999950638,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 768, Frýdek-Místek, samostatná právní SO20192622 / BU.2431483 / AM20428626, mapová BU.29274770 IoU .95136. Sousední SO20192631 č.p. 769 je jiná právní budova; zachovat hranici, nezdvojovat nebo spojovat. Září 2025 veřejné panorama ivd-HxOZl-SnWQnjVgc8qQ [49.6772598,18.3603256] h103 (částečné západní průčelí), F5xZpK3DiEMzBMRkbbILZw [49.6770693,18.3602643] h75 (jihozápad: světlá omítka, tři řady dvou bílých okenních os, šedý vodorovný pás kolem dvojice střední řady, šedé ostění krajního horního okna, svislé skleněné schodišťové pole, tmavý sokl, hnědočervená tašková střecha). Září 2025 fpWdQYH_J6a2gOH-tGw_fg [49.6768615,18.3608055] h346–337, přesný charakter slepého bílého jižního čela s výrazným šedým diagonálním pruhem stoupajícím k východu a šedým svislým východním pruhem; jediné viditelné malé soklové okno, omezený šikmý pohled na východní návrat a malý otvor. Většina východního a severního západního čela zakrytá, neutrální. Historické 03/2012 Sj8AZvkugB2TJwjbwcTsaQ z východu target zakrývá; nepoužito pro současnou barevnost. Nativní ortofoto ukazuje plynulou střechu se sousedem a tři střešní siluety; model 768 má jižní valbu, severní styk přímo v právní hranici. Devět tisícin zde není tolerance: sdílený právní úsek 9.894907781m, kontrola střešní projekce proti sousednímu právnímu obrysu překryv 3.39514e-7m². 37 bodů na styku porovnáno s **nezávislým předběžným nativním fittem** souseda SO20192631 (880 paprsků P90 .35656 m, model 769 nebyl vytvořen), výšková odchylka median .12172 m, max .14543 m; NEJDE o kontrolu skutečného herního sousedního meshe. Stávající mapa souseda 769 nabízí dvě téměř shodné vazby BU.29274771 .95137 a OB.91392248 .94463, proto vlastnictví 769 vyřešit před importem. Ověřit skutečnou souvislou střechu a návaznost bez překryvu/mezery a zachovat původní detail, případně držet 768 až do společné revize. Blender 23 otvorových kontrol max 5.34e-7m; 890 DMP paprsků P90 .389666 m/max 12.615128 m, jeden nízký návrat, zbylých 889 P90 .387428 m/max 1.673844 m, 0 miss; 1078 trojúhelníků, 6 offline renderů, nulové koplanární překryvy. Pouze veřejný exteriér, žádné interiéry, soukromé zázemí, přístupy ani zabezpečení; neověřeno 1:1 ani ve skutečné hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192622-slezska-768-studie-v1.glb.gz",
+      "compressedSHA256": "3664a41025ef4cc66cbe75e2f3ee8c0d9eb6feaff7d01de1559dc98e1435ca42",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274770",
+        "iou": 0.95136
+      },
+      "addressAliases": [
+        "768"
+      ],
+      "releaseGate": "BLOCKED_768_769_SHARED_ROOF_MAP_OWNERSHIP_AND_WEBGL_REVIEW"
+    }
+  ]
+}

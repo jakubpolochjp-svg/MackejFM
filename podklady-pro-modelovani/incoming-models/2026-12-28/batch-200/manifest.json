@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 200,
+  "models": [
+    {
+      "modelId": "BP-20202199",
+      "file": "modely/BP-20202199-slezska-2336-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2336, Frýdek-Místek (Frýdek)",
+      "so": "20202199",
+      "am": "20438303",
+      "bu": "BU.2427434",
+      "fingerprintSHA256": "895d39dc39372d9d4f20e5c7b1c66979bb5518fa443088bbb500009a362088c2",
+      "bytes": 1500028,
+      "pivotWGS84": [
+        18.359542614256082,
+        49.67759496500113
+      ],
+      "kotvaBpv": 299.5444641113281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35977545735695,
+            49.677596159429214
+          ],
+          [
+            18.35967808451813,
+            49.677614533919396
+          ],
+          [
+            18.359678749016872,
+            49.6776158337319
+          ],
+          [
+            18.35967660789839,
+            49.67761625733922
+          ],
+          [
+            18.359658512532338,
+            49.67761959303144
+          ],
+          [
+            18.35965337852882,
+            49.67762057385263
+          ],
+          [
+            18.359652852090235,
+            49.67761928163503
+          ],
+          [
+            18.35946680870375,
+            49.67765434351245
+          ],
+          [
+            18.35946747319746,
+            49.67765564332607
+          ],
+          [
+            18.359442804671243,
+            49.6776603317887
+          ],
+          [
+            18.35944214017811,
+            49.67765903197494
+          ],
+          [
+            18.359346194505573,
+            49.6776771237874
+          ],
+          [
+            18.359308869002277,
+            49.6775934999834
+          ],
+          [
+            18.359522952690376,
+            49.677553484223566
+          ],
+          [
+            18.35952766080702,
+            49.677552570211255
+          ],
+          [
+            18.359544340450736,
+            49.67754942735378
+          ],
+          [
+            18.35973975278776,
+            49.67751289566637
+          ],
+          [
+            18.359754949566934,
+            49.677545583785914
+          ],
+          [
+            18.35977545735695,
+            49.677596159429214
+          ]
+        ]
+      ],
+      "areaM2": 312.68734999872675,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 2336 ve Frýdku. Oficiální ČÚZK WFS pojmenovává č.p. 2336, právní SO20202200 / BU.2427434, AM20438303, ISKN 674432802; plný oficiální ADR výpis Frýdku neobsahuje 2335, pouze 2336. Nepřebírat nesprávný štítek 2335 z mapového podkladu. Mapová vazba BU.29275618, IoU .92394. Aktuální veřejné panorama srpen 2025 JRgnmstJSU0mggUQ4j4FTw [49.6778527,18.3595357] h210 a PAn0OwmzArQ8BWUyIGU_9w [49.6778,18.3598116] h~218/264 potvrzují teplou okrovou omítku, tři pravidelné obytné řady bílých dvojitých oken, úzká boční okna, vysoká skleněná schodišťová pole, tmavě hnědý sokl, malé obdélníkové soklové otvory, drobné tmavé čtverce, stříbrnou valbovou plechovou střechu s červenými komínovými nástavci. Částečně doložené oba pásy průčelí, krajní východní část zakrytá stromy a ponechaná neutrální. Září 2025 Bavlnářská KXvTZDvoQnFXBsSGQH0SHQ [49.6772013,18.3590261] a 9BEDqOH9Dgs5k1UjiYHJig [49.6771751,18.3591605] h~27–40, z druhého pohledu viditelných několik horních běžných otvorů a dva světlé neprůhledné balkonové přední panely; ostatní zadní fasáda zakrytá stromy a garážemi, neutrální. Balkonové hloubky pouze konzervativní prostorová aproximace uvnitř právního obrysu, přesné vyložení neověřeno. Šest komínových siluet z kombinace uličního a nativního ortofota, výška aproximace. Čtyřrovinná střecha fit nativní 0,5m DMP, 1253 paprsků P90 .143872 m/max .953926 m, nula miss a nízkých návratů. Reimport Blender 61 kontrol zasklení, max <5e-7m, 2422 trojúhelníků, šest offline renderů vizuálně zkontrolováno, nulové koplanární překryvy. Nevydávat za 1:1, před importem ověř zadní a východní čelo a balkony, zachovej přesnější existující vzhled. Pouze veřejný exteriér, žádné interiéry, soukromé zázemí, přístupy ani zabezpečení; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202199-slezska-2336-studie-v1.glb.gz",
+      "compressedSHA256": "1770b8780157dfaf3d3298dab3fbc9b3903bf90c2395946b2ca211dcd8675316",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275618",
+        "iou": 0.92394
+      },
+      "addressAliases": [
+        "2336"
+      ],
+      "releaseGate": "BLOCKED_2336_REAR_EAST_BALCONY_AND_WEBGL_REVIEW"
+    }
+  ]
+}
