@@ -18690,6 +18690,39 @@
       ],
       "manifest": "incoming-models/2026-12-28/batch-288-292/manifest.json",
       "fingerprintSHA256": "5a44597010c4d7f1f007b512befa637d480bb8971694b9c3ca1192ad72a5645e"
+    },
+    {
+      "modelId": "BP-42385598",
+      "id": "OB.216581193",
+      "kind": "outer",
+      "x": 2446.635122312919,
+      "z": 1822.2075228145582,
+      "areaM2": 40.47614999995354,
+      "iou": 0.90155,
+      "sourceCoverage": 0.95344,
+      "mapCoverage": 0.94306,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          2443.1,
+          1825.5
+        ],
+        [
+          2444.3,
+          1818.2
+        ],
+        [
+          2449.8,
+          1819.1
+        ],
+        [
+          2448.5,
+          1826.4
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-293/manifest.json",
+      "fingerprintSHA256": "2b48d0f805dbed95ce997c16a07a24b870c8276587c164dffb52568e0c67fe18"
     }
   ]
 }

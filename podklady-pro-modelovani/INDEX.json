@@ -3270,5 +3270,17 @@
     "manifest": "incoming-models/2026-12-28/batch-288-292/manifest.json",
     "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
     "releaseGate": "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3956_3960"
+  },
+  {
+    "address": "Jana Čapka / Novodvorská – samostatný vedlejší objekt bez č.p., Frýdek-Místek (Frýdek)",
+    "modelId": "BP-42385598",
+    "mapId": "OB.216581193",
+    "fallbackIds": [],
+    "sha256": "2b48d0f805dbed95ce997c16a07a24b870c8276587c164dffb52568e0c67fe18",
+    "gzipSHA256": "20455a8cde23cedf4473bc43510300e1d4d64ac5c3830517e871da9dc754c20a",
+    "path": "incoming-models/2026-12-28/batch-293/BP-42385598-jana-capka-novodvorska-general-architectural-shell-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-293/manifest.json",
+    "status": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY",
+    "releaseGate": "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL"
   }
 ]

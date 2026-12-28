@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 293,
+  "models": [
+    {
+      "modelId": "BP-42385598",
+      "file": "modely/BP-42385598-jana-capka-novodvorska-general-architectural-shell-v1.glb",
+      "version": 1,
+      "address": "Jana Čapka / Novodvorská – samostatný vedlejší objekt bez č.p., Frýdek-Místek (Frýdek)",
+      "so": "42385598",
+      "am": null,
+      "bu": "BU.987074",
+      "fingerprintSHA256": "2b48d0f805dbed95ce997c16a07a24b870c8276587c164dffb52568e0c67fe18",
+      "bytes": 470876,
+      "pivotWGS84": [
+        18.365910396705655,
+        49.67891677764858
+      ],
+      "kotvaBpv": 303.1512756347656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36586446110735,
+            49.67888778492688
+          ],
+          [
+            18.36593968402168,
+            49.67888036930546
+          ],
+          [
+            18.365956359841277,
+            49.67894544065136
+          ],
+          [
+            18.36588133110623,
+            49.67895349858395
+          ],
+          [
+            18.36586446110735,
+            49.67888778492688
+          ]
+        ]
+      ],
+      "areaM2": 40.47614999995354,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Záměrně zjednodušená nefunkční architektonická hmota vedlejšího objektu Jana Čapka / Novodvorská, bez ověřené adresy, SO42385598 BU.987074 map OB.216581193 IoU .90155. Dvě veřejné panoramatické fotografie září 2025 potvrzují pouze obecnou světle okrovou nízkou hmotu. Bez oken či jiných otvorů, provozních, přístupových, vnitřních, technických a bezpečnostních detailů. Nativní DMP .5m z plného pokrytí gis-northwest; jedno obecné nízké střešní pole, 162 paprsků P90 všech .214812m max .325806m, 22 tris, 6 renderů, nula miss/coplanar overlap, projekční mezera 1.09e-6m². Pracovní zdroj, SIMPLIFIED_ARCHITECTURAL_MASS_ONLY, není detailní ani 1:1, před importem nezávislá kontrola a zachování přesnější legacy.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-42385598-jana-capka-novodvorska-general-architectural-shell-v1.glb.gz",
+      "compressedSHA256": "20455a8cde23cedf4473bc43510300e1d4d64ac5c3830517e871da9dc754c20a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.216581193",
+        "iou": 0.9015490196822986
+      },
+      "addressAliases": [],
+      "releaseGate": "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL",
+      "sourceValidationStatus": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY"
+    }
+  ]
+}
