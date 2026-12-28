@@ -4278,5 +4278,29 @@
     "manifest": "incoming-models/2026-12-28/batch-376-377/manifest.json",
     "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
     "releaseGate": "BLOCKED_1118_1121_ATOMIC_SHARED_WALL_NATIVE_ROOF_ORNAMENT_TERRAIN_LEGACY_REVIEW"
+  },
+  {
+    "address": "Krátká 1358, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20195389",
+    "mapId": "BU.29274991",
+    "fallbackIds": [],
+    "sha256": "806c0e035f074d97c9286eb0b42c93d503af2d5e00db7a52683d3503e10544be",
+    "gzipSHA256": "e50bc6fb823da73702f1392d433a3c48615c50da5429a6bddfe894998242b146",
+    "path": "incoming-models/2026-12-28/batch-379/BP-20195389-kratka-1358-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-379/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1358_CANOPY_UNVERIFIED_FACADES_LEGACY_REVIEW"
+  },
+  {
+    "address": "Těšínská 1103, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193068",
+    "mapId": "BU.29274808",
+    "fallbackIds": [],
+    "sha256": "52cfdce40a5f9b064b533d0ed07ebe44349363451e6711af00a943332367969d",
+    "gzipSHA256": "140527a8504111faaef6bb9474eaa2c85799a5eb5d241b41138d913fa97d5031",
+    "path": "incoming-models/2026-12-28/batch-380/BP-20193068-tesinska-1103-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-380/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1103_BALCONY_ROOF_NATIVE_EDGE_LEGACY_REVIEW"
   }
 ]
