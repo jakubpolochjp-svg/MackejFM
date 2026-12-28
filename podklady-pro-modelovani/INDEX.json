@@ -3822,5 +3822,77 @@
     "manifest": "incoming-models/2026-12-28/batch-338/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3854, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-101416717",
+    "mapId": "OB.938095425",
+    "fallbackIds": [],
+    "sha256": "be413e2d695dfb604ce08c4dea89fff4cac33dbf43df2be1bd097149202402d3",
+    "gzipSHA256": "bbd7e4275df98a2c12e4e2bdb344952387b88418c7c58dea233d658f8c4d4e6c",
+    "path": "incoming-models/2026-12-28/batch-339/BP-101416717-nove-dvory-kamenec-3854-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-339/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3826, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-98355554",
+    "mapId": "OB.759622888",
+    "fallbackIds": [],
+    "sha256": "cce6e1a62e0454805694316a9b05a65accd829873eb577cff2a9ebeb2ac22a53",
+    "gzipSHA256": "90a769c8d496b76924c26a566d32a985bdae5a10f0457c6b7e05b13731cc605d",
+    "path": "incoming-models/2026-12-28/batch-340/BP-98355554-nove-dvory-kamenec-3826-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-340/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3826_LEGAL_BALCONY_NATIVE_EDGE_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3875, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-104283408",
+    "mapId": "OB.938095424",
+    "fallbackIds": [],
+    "sha256": "aa4f0274148ccd184c734affd52944b4bd477e00d71cf1730b74bbbc6b87ed94",
+    "gzipSHA256": "490c992579a8a097211d3a77461de9f5c2484da0533cd1015c1f4129e8cc6f59",
+    "path": "incoming-models/2026-12-28/batch-341/BP-104283408-nove-dvory-kamenec-3875-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-341/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3875_LEGAL_EXTERNAL_WING_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3628, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-51470721",
+    "mapId": "OB.295291028",
+    "fallbackIds": [],
+    "sha256": "d7f1e283f518104e1f30d8d35b7add1235d1260ac28b99b379b6d1c0a942a8dc",
+    "gzipSHA256": "64a79f2ed449bf15f4b3a43d3cd7631126592448137395bc1134875949cd98f7",
+    "path": "incoming-models/2026-12-28/batch-342/BP-51470721-nove-dvory-kamenec-3628-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-342/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3734, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-79083129",
+    "mapId": "OB.292337480",
+    "fallbackIds": [],
+    "sha256": "30faeecdd7fa0845eb1132f8b4f43575d4efc3cc0f1f7c1b6e63ddaafc42a334",
+    "gzipSHA256": "855e998a215a06e77b79e03badfe6337f0fd0eca5006b11422255e22b58b76f1",
+    "path": "incoming-models/2026-12-28/batch-343-344/BP-79083129-nove-dvory-kamenec-3734-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-343-344/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3734_3750_PAIR_NATIVE_HEIGHT_AND_DORMER_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3750, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-80872417",
+    "mapId": "OB.759622889",
+    "fallbackIds": [],
+    "sha256": "cf2a47142842c7898b31cc6016087b8ec563c6f6381c07ede75bcc1dfde263aa",
+    "gzipSHA256": "30216d1b52ff3b72b15ae7b5e0d0d254db0a5e1b93710f85a533c3e7771486c0",
+    "path": "incoming-models/2026-12-28/batch-343-344/BP-80872417-nove-dvory-kamenec-3750-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-343-344/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3734_3750_PAIR_NATIVE_HEIGHT_AND_DORMER_REVIEW"
   }
 ]

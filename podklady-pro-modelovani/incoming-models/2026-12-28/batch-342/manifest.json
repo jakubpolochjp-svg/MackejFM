@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 342,
+  "models": [
+    {
+      "modelId": "BP-51470721",
+      "file": "modely/BP-51470721-nove-dvory-kamenec-3628-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3628, Frýdek-Místek (Frýdek)",
+      "so": "51470721",
+      "am": "41166477",
+      "bu": "BU.849067",
+      "fingerprintSHA256": "d7f1e283f518104e1f30d8d35b7add1235d1260ac28b99b379b6d1c0a942a8dc",
+      "bytes": 782604,
+      "pivotWGS84": [
+        18.38087165070505,
+        49.679042573699554
+      ],
+      "kotvaBpv": 311.2699279785156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.380976314046695,
+            49.679042838675656
+          ],
+          [
+            18.380828010236822,
+            49.67910427502306
+          ],
+          [
+            18.38076696238881,
+            49.67904236831842
+          ],
+          [
+            18.38091527775535,
+            49.678980842456326
+          ],
+          [
+            18.380976314046695,
+            49.679042838675656
+          ]
+        ]
+      ],
+      "areaM2": 103.87810000093448,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3628, Frýdek-Místek (Frýdek), SO51470721, BU.849067, ADR 41166477, map OB.295291028, IoU 0.92410. Veřejná panoramata 09/2025 tWOXFLfomn2TL78w3XIo4g [49.6789103,18.3804493] h60 (světlý objekt vpravo), Vqg0PwpZ16LPfxL8vV-2jQ [49.6788923,18.3808764] h345 (potvrzený č.p. 3628, částečně zakrytý). Světlé průčelí dvě menší a jedna široká prosklená skupina, červenohnědá horní hrana, nativní mělká pultová střecha. Neověřený předsazený kryt mimo stopu není modelován. Neviděné plochy jsou neutrální. Pouze veřejný nefunkční architektonický exteriér, žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 416 paprsků: P90 všech 0.062191 m, max 0.138329 m, nízkých 0; vyšší návraty P90 0.059436 m max 0.108650 m; 5 kontrol otvorů či neprůhledných architektonických polí, 132 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-51470721-nove-dvory-kamenec-3628-studie-v1.glb.gz",
+      "compressedSHA256": "64a79f2ed449bf15f4b3a43d3cd7631126592448137395bc1134875949cd98f7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291028",
+        "iou": 0.9241015313872194
+      },
+      "addressAliases": [
+        "3628"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}
