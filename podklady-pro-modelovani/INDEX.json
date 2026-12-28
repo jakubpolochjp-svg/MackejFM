@@ -2166,5 +2166,17 @@
     "manifest": "incoming-models/2026-12-28/batch-197/manifest.json",
     "status": "HISTORICAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_2026_RECONSTRUCTION_NO_AS_BUILT"
+  },
+  {
+    "address": "Slezská 765, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192592",
+    "mapId": "BU.29274767",
+    "fallbackIds": [],
+    "sha256": "9742656e3448b2b0e833f0f677c1fa25241e42eaf43e7959e7546ea13fb935d9",
+    "gzipSHA256": "652f17bdc5fcd5eb18ee4dd29b28bbddecdb9f9352bc21a2284636a7517e3fd9",
+    "path": "incoming-models/2026-12-28/batch-198/BP-20192592-slezska-765-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-198/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_765_REAR_DORMER_ELEVATIONS_AND_WEBGL_REVIEW"
   }
 ]
