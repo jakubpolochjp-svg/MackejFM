@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025/July 2023 public Street View + official orthophoto",
+  "batch": "batch-232",
+  "models": [
+    {
+      "modelId": "BP-20199414",
+      "file": "modely/BP-20199414-dr-petra-2017-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. Petra 2017, Frýdek-Místek (Frýdek)",
+      "so": "20199414",
+      "am": "20435444",
+      "bu": "BU.2435405",
+      "fingerprintSHA256": "f715c53bbba8858173089af9cf1279919180298e0508407e4aaf24f7cedd8ad1",
+      "bytes": 735976,
+      "pivotWGS84": [
+        18.36627914572187,
+        49.675266318919704
+      ],
+      "kotvaBpv": 299.0853271484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.366350294910752,
+            49.675318651274225
+          ],
+          [
+            18.36629506111584,
+            49.675310382271924
+          ],
+          [
+            18.36627978612625,
+            49.67530809907017
+          ],
+          [
+            18.366273722577155,
+            49.675324729444995
+          ],
+          [
+            18.36617005249317,
+            49.67530937701597
+          ],
+          [
+            18.36619633263336,
+            49.67523692132782
+          ],
+          [
+            18.366200680205996,
+            49.67523770165945
+          ],
+          [
+            18.36622686862336,
+            49.675242660001466
+          ],
+          [
+            18.366230305118197,
+            49.67523337450568
+          ],
+          [
+            18.36624145910288,
+            49.67520330863015
+          ],
+          [
+            18.366384514362785,
+            49.67522371295795
+          ],
+          [
+            18.366350294910752,
+            49.675318651274225
+          ]
+        ]
+      ],
+      "areaM2": 143.4193500007831,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Dr. Petra 2017, Frýdek-Místek (Frýdek), SO20199414, BU.2435405, ADR 20435444, map OB.91708604, IoU 0.91194. Google Street View (pouze veřejné datované pohledy): AOXG1O79tzzmSvYGxLPWfA [49.6753587,18.3657516] h85 (červenec 2023) a YLaI2S_FuxWI4gMWQ7jlkw [49.6755143,18.3656555] h122 (září 2025 vzdálený, částečně zakrytý vegetací). Krémově šedý západní členitý štít s nepravidelně umístěnými bílými skupinami (horní dvojice, spodní trojice, úzké a boční skupiny; odhad přesných rozměrů), červenohnědá křížová střecha vycházející z nativních vrstev a ortofota. Neviditelné plochy neutrální. Rozložení otvorů / více současných veřejných pohledů a výšky střechy před importem nezávisle ověřit; 2023 zdroj není současný důkaz celého exteriéru. 573 nativních DMP paprsků: P90 všech 0.414534 m, max 8.959175 m, nízkých 1; vyšší návraty P90 0.412055 m max 1.408195 m. 10 kontrol otvorů, 313 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199414-dr-petra-2017-studie-v1.glb.gz",
+      "compressedSHA256": "f98c179973983eff3c44eca86c3a18c2fc130929d416c391492be143e38efadb",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708604",
+        "iou": 0.9119385099964815
+      },
+      "addressAliases": [
+        "2017"
+      ],
+      "releaseGate": "BLOCKED_2017_MIXED_DATE_OBSCURED_FACADE_REVIEW"
+    }
+  ]
+}

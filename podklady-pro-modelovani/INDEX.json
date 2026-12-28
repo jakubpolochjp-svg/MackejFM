@@ -2514,5 +2514,65 @@
     "manifest": "incoming-models/2026-12-28/batch-227/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_3292_SHARED_LEGAL_WALL_AND_NATIVE_EDGE_REVIEW"
+  },
+  {
+    "address": "Dr. Petra 775, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192690",
+    "mapId": "OB.91708570",
+    "fallbackIds": [],
+    "sha256": "2f72158a28e7ba70548e59c10b814f48df585c73a74195c11c8e1cbdab7775b2",
+    "gzipSHA256": "32bfccad5f7c39ebea6d9f54da510c4b811821351d7d5a35606f407bbe67a048",
+    "path": "incoming-models/2026-12-28/batch-228/BP-20192690-dr-petra-775-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-228/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_775_NATIVE_ROOF_AND_SHARED_NEIGHBOR_REVIEW"
+  },
+  {
+    "address": "Dr. Petra 2014, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199384",
+    "mapId": "OB.91708453",
+    "fallbackIds": [],
+    "sha256": "47080c795091247efda12224b2566566d976cb14fc12c511b60848de879b2bf9",
+    "gzipSHA256": "581b1e86d9f4711f3b42bfb232e44e2fdebafc75c0ac5e6076786cec1e3614c8",
+    "path": "incoming-models/2026-12-28/batch-229/BP-20199384-dr-petra-2014-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-229/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2014_CROSS_GABLE_NATIVE_REVIEW"
+  },
+  {
+    "address": "Dr. Petra 2015, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199392",
+    "mapId": "OB.91708412",
+    "fallbackIds": [],
+    "sha256": "897c7d1192aae6d0617ab20b1d266e7b1e383bd2347aba0ea4ab8872eedbb753",
+    "gzipSHA256": "7a1c04b37b594d410594c6ad0b2a5cebe685d7315f6eee5e7d3313e036dfc463",
+    "path": "incoming-models/2026-12-28/batch-230-231/BP-20199392-dr-petra-2015-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-230-231/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_PAIR_2015_2016_SAME_SEAM_AND_REAR_ROOF"
+  },
+  {
+    "address": "Dr. Petra 2016, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199406",
+    "mapId": "OB.91708583",
+    "fallbackIds": [],
+    "sha256": "b5c767e925a898fe6a5108d3890b9acc2f23a18c0914980d5dccfa8f85a06171",
+    "gzipSHA256": "463ef593536104c853cb32c4f3c8bbd8f126abfc350f69fd89adce26eb4ff1f6",
+    "path": "incoming-models/2026-12-28/batch-230-231/BP-20199406-dr-petra-2016-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-230-231/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_PAIR_2015_2016_SAME_SEAM_AND_REAR_ROOF"
+  },
+  {
+    "address": "Dr. Petra 2017, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199414",
+    "mapId": "OB.91708604",
+    "fallbackIds": [],
+    "sha256": "f715c53bbba8858173089af9cf1279919180298e0508407e4aaf24f7cedd8ad1",
+    "gzipSHA256": "f98c179973983eff3c44eca86c3a18c2fc130929d416c391492be143e38efadb",
+    "path": "incoming-models/2026-12-28/batch-232/BP-20199414-dr-petra-2017-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-232/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2017_MIXED_DATE_OBSCURED_FACADE_REVIEW"
   }
 ]

@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025/July 2023 public Street View + official orthophoto",
+  "batch": "batch-228",
+  "models": [
+    {
+      "modelId": "BP-20192690",
+      "file": "modely/BP-20192690-dr-petra-775-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. Petra 775, Frýdek-Místek (Frýdek)",
+      "so": "20192690",
+      "am": "20428693",
+      "bu": "BU.2439741",
+      "fingerprintSHA256": "2f72158a28e7ba70548e59c10b814f48df585c73a74195c11c8e1cbdab7775b2",
+      "bytes": 994468,
+      "pivotWGS84": [
+        18.36528721249714,
+        49.67572509513973
+      ],
+      "kotvaBpv": 301.7969970703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36538606511122,
+            49.67570716088449
+          ],
+          [
+            18.365380629659352,
+            49.675709388619424
+          ],
+          [
+            18.365344354881692,
+            49.67579022780627
+          ],
+          [
+            18.3652230383434,
+            49.67576731768145
+          ],
+          [
+            18.36519589505431,
+            49.67576221640744
+          ],
+          [
+            18.36519786029285,
+            49.675757812825736
+          ],
+          [
+            18.365207234964416,
+            49.675737123579765
+          ],
+          [
+            18.36517426056859,
+            49.675730889690705
+          ],
+          [
+            18.365179171395972,
+            49.67572096339777
+          ],
+          [
+            18.36518579246653,
+            49.67570752182785
+          ],
+          [
+            18.36519071498302,
+            49.67569750594503
+          ],
+          [
+            18.36520197475482,
+            49.6756996588108
+          ],
+          [
+            18.365222596612092,
+            49.675703589532354
+          ],
+          [
+            18.3652333118447,
+            49.6756800865443
+          ],
+          [
+            18.3652404029092,
+            49.675661978736755
+          ],
+          [
+            18.365242749842597,
+            49.67566210774069
+          ],
+          [
+            18.365361248830087,
+            49.67568423136641
+          ],
+          [
+            18.36536664919982,
+            49.67568227240038
+          ],
+          [
+            18.365383433440847,
+            49.67568364612075
+          ],
+          [
+            18.365391808754516,
+            49.67569511479122
+          ],
+          [
+            18.36538606511122,
+            49.67570716088449
+          ]
+        ]
+      ],
+      "areaM2": 140.53410000086942,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Dr. Petra 775, Frýdek-Místek (Frýdek), SO20192690, BU.2439741, ADR 20428693, map OB.91708570, IoU 0.91025. Google Street View (pouze veřejné datované pohledy): 3zWf4RblAvABiHZVTP-ZwA [49.6757631,18.365532] h255 a WNYYTWSxdwb0oxRx2-2L_Q [49.6755946,18.3656206] h310, oba září 2025, potvrzují uliční výrazný šedohnědý štít, horní prostorné trojdílné okno, půlkruhový otvor pod vrcholem, spodní jednoduché viditelné okno, vodorovnou římsu, kamenný sokl, tmavou krytinu a komín. Zakryté otvory nezpřesňovat; severní zakončení a západní nízká právní část nativní aproximace. Sousední SO46454314 je samostatný (společný právní styk 2,549510 m, projekční překryv 0,000000119 m²), skutečný soused neověřen. Nutná nezávislá revize střechy a napojení. 566 nativních DMP paprsků: P90 všech 1.072487 m, max 9.622055 m, nízkých 15; vyšší návraty P90 0.876961 m max 3.869629 m. 7 kontrol otvorů, 379 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192690-dr-petra-775-studie-v1.glb.gz",
+      "compressedSHA256": "32bfccad5f7c39ebea6d9f54da510c4b811821351d7d5a35606f407bbe67a048",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708570",
+        "iou": 0.9102466345269403
+      },
+      "addressAliases": [
+        "775"
+      ],
+      "releaseGate": "BLOCKED_775_NATIVE_ROOF_AND_SHARED_NEIGHBOR_REVIEW"
+    }
+  ]
+}
