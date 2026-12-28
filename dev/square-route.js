@@ -58,3 +58,22 @@ window.squareRoute.drive=()=>{
   }
   sample();
 };
+
+// QA only. Attribute the visible main pass to geometry and instance groups.
+window.squareRoute.draws=()=>{
+  const list=renderer.renderLists.get(scene,0),rows=new Map();
+  for(const item of [...list.opaque,...list.transparent,...list.transmissive]){
+    const {object:o,geometry:g,group}=item;
+    if(!o.isMesh)continue;
+    const available=g.index?.count??g.attributes.position.count;
+    const lo=Math.max(group?.start??0,g.drawRange.start);
+    const hi=Math.min(available,group?group.start+group.count:Infinity,g.drawRange.start+g.drawRange.count);
+    const triangles=Math.max(0,hi-lo)/3*(o.isInstancedMesh?o.count:1);
+    const name=o.userData.fmTree||o.userData.tag||o.name||item.material.name||g.type;
+    const row=rows.get(name)||{name,triangles:0,calls:0,largest:0};
+    row.triangles+=triangles;row.calls++;
+    row.largest=Math.max(row.largest,triangles);
+    rows.set(name,row);
+  }
+  return [...rows.values()].sort((a,b)=>b.triangles-a.triangles).slice(0,20);
+};

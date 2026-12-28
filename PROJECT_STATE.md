@@ -1,4 +1,9 @@
 # MAČKEJ F-M — 20. 12. 2026
+## CITY732 · jízda a otáčení kamery
+- Menší prostorové skupiny stromů a starších vrstev města. Husté skupiny fasád řadí drobné prvky na konec bufferu a s odstupem zkracují vykreslovanou část. Při návratu přepínají na kratší vzdálenost, mapa obnoví celý počet. Beze změny modelů, terénu a kolizí.
+- dev/check-city.py s --qa-gc-before-shots --draws --turn --drive proti d1bff4d, SwiftShader 1080 × 608. Shodné kamery, kvalita a aktivní modely ve všech 15 pohledech. U hřbitova, Afriky a panoramatu ještě běželo načítání. Zbývajících 12 scén celkem 8 995 513 → 7 038 896 trojúhelníků (−21,75 %), volání 3 065 → 3 307 (+7,90 %). Hrubší varianta ušetřila jen 16 volání proti zvolené verzi a přidala 374 436 trojúhelníků.
+- U brány se změnil detail koruny stromu a počet volání vzrostl ze 109 na 147. Na Riviéře minimální úspora. Změřit časy snímků na fyzickém GPU a dál omezit volání zejména v centru. Z počtu trojúhelníků nelze odvodit FPS.
+- Výkon, jízda 36,9 m, čtyři směry a návrat na náměstí se stejnými 867 493 trojúhelníky a 283 voláními. dev/check-sky.py a bash dev/test.sh prošly včetně 31 testů a ověření dat.
 ## CITY732 · koruny stromů, povrchy a světlo
 - Společná geometrie korun má tři objemy a deset ploch s listy. Zůstává 80 trojúhelníků zblízka a 20 v dálce. Větvené kmeny mají 28 místo 12 trojúhelníků. Režim Výkon ponechává původní geometrii kmene. Kontakt s terénem se zapíše při startu do mapy včetně vrstev Místku a Slezské. Měřítko a kontrast zeleně posuzovány podle ortofota ČÚZK u hřbitova a předchozího herního záběru. Stromy jsou stylizované.
 - Sdílená textura s mipmapami pro trávu, asfalt a chodníky, mírnější kontrast kamene na náměstí. Simulované odlesky oken podle pohledu, patina soklů a úprava oparu podle výšky kamery. Zdrojové GLB beze změny. Tvar jednotlivých fasád a přechody mezi některými plochami jsou stále zjednodušené.

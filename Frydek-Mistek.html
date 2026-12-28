@@ -651,7 +651,7 @@ function texture(img,repeat=false) {
 // Eligible layers are pooled here and turned (arrFlush, end of boot) into ONE texture array (WebGL2 sampler2DArray,
 // each source canvas = 1 layer, flat colours = solid layers) and merged into spatial tiles of ARR_TILE m.
 // Hardware repeat + mipmaps per layer -> same sampling as the separate textures (no atlas bleeding), same Lambert shading.
-var ARR={pool:[],flushed:false},ARR_TILE=288;
+var ARR={pool:[],flushed:false},ARR_TILE=176;
 function arrEligible(m){
   if(ARR.flushed||!renderer.capabilities.isWebGL2||/noarr/.test(location.hash)||!m||m.type!=='MeshLambertMaterial')return false;   // #noarr = old separate layers
   const own=k=>Object.prototype.hasOwnProperty.call(m,k);
@@ -5202,9 +5202,9 @@ function cityStemWidth(h){return cityLook ? .50+h*.048 : .2+h*.012;}
 function treeStemSpan(groundY,topAboveGround){
   return [groundY+(topAboveGround-TREE_ROOT_INSET)*.5,topAboveGround+TREE_ROOT_INSET];
 }
-const FM167_TREES={},FM167_TREE_TILE=220;
+const FM167_TREES={},FM167_TREE_TILE=144;
 function fm167TreeKey(x,z){
- const dx=x-1540,dz=z-1690,t=dx*dx+dz*dz<1740*1740?FM167_TREE_TILE:480;
+ const dx=x-1540,dz=z-1690,t=dx*dx+dz*dz<1740*1740?FM167_TREE_TILE:288;
  return t+':'+Math.floor(x/t)+','+Math.floor(z/t);
 }
 function fm167ThinTrees(items,key,protectedCount=0){
@@ -30175,6 +30175,11 @@ function outerCull(){
  for(const e of OUTER_CULL){
   if(e.o.userData.cityFallback&&FM_CITY_STREAM?.isActive(e.o.userData.cityFallback)){e.o.visible=false;continue;}
   if(e.o.fmSquareLOD){const x=e.c.x-p.x,y=e.c.y-p.y,z=e.c.z-p.z;window.FMSquareBlock.selectLOD(e.o,x*x+y*y+z*z,q);}
+  const trim=e.o.userData.trim;
+  if(trim){
+    const distance=Math.hypot(e.c.x-p.x,e.c.y-p.y,e.c.z-p.z)-e.r;
+    e.o.count=trim.count=facadeCount(trim,distance,q,mode);
+  }
   if(mode){e.o.visible=e.tree!=='trunk';continue;}
   const limit=e.tree==='crown'?crown:e.tree==='trunk'?trunk:e.far?Math.min(far,e.far):far;
   const rr=e.r+limit+(e.o.visible&&!reset?(e.tree?16:30):0);
@@ -30190,9 +30195,10 @@ function outerCull(){
 }
 
 // split the old merged layers into spatial chunks so the GPU can skip what is not visible
-// Split only dense layers (10k+ triangles). Sparse materials keep coarse batching.
+// Sparse fallback layers used to span 2.2 km, keeping their distant
+// triangles in the draw list even at street level. Keep small layers coarse.
 function outerChunkBatch(p,uv,material){
-  const S=p.length>=90000?640:2200,groups=new Map();
+  const S=p.length>=90000?320:p.length>=18000?640:1500,groups=new Map();
   for(let i=0;i<p.length;i+=9){
     const k=Math.floor((p[i]+p[i+3]+p[i+6])/3/S)+','+Math.floor((p[i+2]+p[i+5]+p[i+8])/3/S);
     let g=groups.get(k);if(!g){g={p:[],uv:[]};groups.set(k,g);}
@@ -36978,13 +36984,34 @@ function t3Box(col,cx,cy,cz,ry,sx,sy,sz){(T3.box.get(col)||T3.box.set(col,[]).ge
 // everywhere); tiles get a bounding sphere -> frustum culling + distance culling via OUTER_CULL. Same colours (instanceColor
 // x white Lambert = Lambert of that colour), same flags.
 const T3_TILE=64;
+// Keep walls, openings and larger features at the front of the buffer.
+// Small trim can then be omitted without allocating or uploading on movement.
+function facadeTrim(list){
+  const body=[],trim=[],fine=[];
+  for(const entry of list){
+    const [,,,,w,h,d]=entry[1];
+    // Two narrow dimensions, e.g. a mullion, not a thin wall or a sign.
+    const middle=Math.max(Math.min(w,h),Math.min(w,d),Math.min(h,d));
+    (middle<=.085?fine:middle<=.15?trim:body).push(entry);
+  }
+  return {ordered:body.concat(trim,fine),base:body.length,mid:body.length+trim.length,full:list.length};
+}
+function facadeCount(lod,distance,q,mode){
+  if(mode)return lod.full;
+  const near=[55,85,120][q],far=near*1.65;
+  if(distance>far+(lod.count>lod.base?12:0))return lod.base;
+  if(distance>near+(lod.count===lod.full?10:0))return lod.mid;
+  return lod.full;
+}
 function t3Flush(){
   const o=new THREE.Object3D(),geo=new THREE.BoxGeometry(1,1,1),col=new THREE.Color();let n=0;
   const tiles=new Map(),tileOf=(x,z)=>{const k=Math.floor(x/T3_TILE)+','+Math.floor(z/T3_TILE);let t=tiles.get(k);if(!t){t=[];tiles.set(k,t);}return t;};
   for(const [c,arr] of T3.box)for(const q of arr)tileOf(q[0],q[2]).push([c,q]);
   const boxMat=T3.boxMat??=new THREE.MeshLambertMaterial({color:'#ffffff'});
   for(const list of tiles.values()){const m=new THREE.InstancedMesh(geo,boxMat,list.length);
-    list.forEach(([c,q],i)=>{o.position.set(q[0],q[1],q[2]);o.rotation.set(0,q[3],0);o.scale.set(q[4],q[5],q[6]);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,col.set(c));});
+    const lod=list.length>=160?facadeTrim(list):null;
+    if(lod)m.userData.trim={base:lod.base,mid:lod.mid,full:list.length,count:list.length};
+    (lod?lod.ordered:list).forEach(([c,q],i)=>{o.position.set(q[0],q[1],q[2]);o.rotation.set(0,q[3],0);o.scale.set(q[4],q[5],q[6]);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,col.set(c));});
     m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.castShadow=true;m.receiveShadow=true;m.computeBoundingSphere();m.frustumCulled=true;
     scene.add(m);SH.groups.push(m);OUTER_CULL.push({o:m,c:m.boundingSphere.center,r:m.boundingSphere.radius});n+=list.length;}
   // pediments: all colours in one vertex-coloured mesh per flush (was one mesh per colour)

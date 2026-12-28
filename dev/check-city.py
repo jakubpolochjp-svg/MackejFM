@@ -446,6 +446,8 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
             page.wait_for_timeout(600)
             page.wait_for_function('squareRoute.stream().loading===0')
         data[name]=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS(),stream:squareRoute.stream()})')
+        if '--draws' in sys.argv:
+            data[name]['draws']=page.evaluate('squareRoute.draws()')
         if name.startswith('nad-rybnikem-'):
             target={'nad-rybnikem-1441':'BU.29275012','nad-rybnikem-2298':'BU.29275582','nad-rybnikem-3019':'BU.29276205','nad-rybnikem-3297':'BU.29931551','nad-rybnikem-3851':'BU.31385142'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
@@ -553,6 +555,16 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         eagerQA=page.evaluate('ids=>squareRoute.eagerQA(ids)',ids)
         (out/'eager-qa.json').write_text(json.dumps(eagerQA,indent=2))
         assert len(eagerQA)==20 and all(m['near'] and m['far'] and m['parent'] and m['visible'] and m['finite'] and m['groups'] and not m['glError'] for m in eagerQA),eagerQA
+    if '--turn' in sys.argv:
+        page.evaluate('squareRoute.setQuality(0)')
+        turns=[]
+        for x,z in [(1080,1054),(1165,980),(1250,1062.5),(1165,1140),(1080,1054)]:
+            page.evaluate('pose=>{squareRoute.pose=pose}',[1165,1062.5,x,z,2.1,4])
+            page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')
+            shot=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS()})')
+            assert shot['quality']==0 and shot['calls']>0 and not shot['mismatch']
+            turns.append(dict(target=[x,z],triangles=shot['triangles'],calls=shot['calls']))
+        (out/'turn.json').write_text(json.dumps(turns,indent=2))
     drive=None
     if '--drive' in sys.argv:
         page.evaluate('squareRoute.pose=null;squareRoute.setQuality(0)')
