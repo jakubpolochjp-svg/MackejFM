@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-272",
+  "models": [
+    {
+      "modelId": "BP-117808890",
+      "file": "modely/BP-117808890-nove-dvory-podhuri-3903-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3903, Frýdek-Místek (Frýdek)",
+      "so": "117808890",
+      "am": "84363274",
+      "bu": "BU.207554",
+      "fingerprintSHA256": "fe3e59baf782a900ee1140a32d359b5b5fa66466b17fe09d3b6d83d1a1bde55d",
+      "bytes": 679188,
+      "pivotWGS84": [
+        18.37607658297193,
+        49.6759800355162
+      ],
+      "kotvaBpv": 308.9321594238281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37595712053171,
+            49.67600557014305
+          ],
+          [
+            18.376009139311872,
+            49.675980904188116
+          ],
+          [
+            18.375986579155875,
+            49.67596089817694
+          ],
+          [
+            18.376117690467723,
+            49.67589906605398
+          ],
+          [
+            18.376202772919378,
+            49.67597492698902
+          ],
+          [
+            18.376020183262384,
+            49.67606154508108
+          ],
+          [
+            18.37595712053171,
+            49.67600557014305
+          ]
+        ]
+      ],
+      "areaM2": 157.99805000084913,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 3903, Frýdek-Místek (Frýdek), SO117808890, BU.207554, ADR 84363274, map OB.1180263548, IoU 0.91794. Google Street View pouze veřejná datovaná architektura: 10/2025 _kFPVApSgt8hik4wtKCiIQ [49.6759118,18.3763477] h291/pitch6 přímo potvrzuje č. 3903, světlý broskvově béžový nízký plášť, šedý hladký sokl, tmavě hnědou valbovou taškovou krytinu a dva neprůhledné hnědé architektonické obdélníky (široký a úzký) na východním plášti. Druhý snímek sDWRAP-YPt4s8hNtlFX67A [49.6758303,18.3762821] h321/pitch6 potvrzuje stejné čelo. Pouze nefunkční vizuální plášť; žádné přístupové detaily, soukromé okolí ani vnitřky. Přesná právní stopa, nativní valbový fit; skutečný přesah okapu mimo WFS není modelován. Ostatní fasády neutrální a před importem nezávislá revize. 630 nativních DMP paprsků: P90 všech 0.260180 m, max 0.616646 m, nízkých 0; vyšší návraty P90 0.260180 m max 0.616646 m. 2 kontrol otvorů či konstrukcí, 87 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-117808890-nove-dvory-podhuri-3903-studie-v1.glb.gz",
+      "compressedSHA256": "b3eaa9c636203abe9f7abdfc31896dc598a0a709e909650a61d488a412314c9e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1180263548",
+        "iou": 0.9179361139709686
+      },
+      "addressAliases": [
+        "3903"
+      ],
+      "releaseGate": "BLOCKED_3903_REAR_NATIVE_EAVES_REVIEW"
+    }
+  ]
+}

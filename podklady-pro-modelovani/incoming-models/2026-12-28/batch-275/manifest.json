@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-275",
+  "models": [
+    {
+      "modelId": "BP-103664025",
+      "file": "modely/BP-103664025-nove-dvory-podhuri-3870-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3870, Frýdek-Místek (Frýdek)",
+      "so": "103664025",
+      "am": "81430931",
+      "bu": "BU.306253",
+      "fingerprintSHA256": "15c03abaf5cc45ee678a5cf8c656af5da092e38909536d08c26bd913a6d2abdb",
+      "bytes": 772216,
+      "pivotWGS84": [
+        18.37429216953731,
+        49.67590901682419
+      ],
+      "kotvaBpv": 305.1482238769531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37419428779348,
+            49.67595881025638
+          ],
+          [
+            18.374171353237884,
+            49.675888344081336
+          ],
+          [
+            18.374239601537017,
+            49.67587891645784
+          ],
+          [
+            18.374242188835726,
+            49.67588573557874
+          ],
+          [
+            18.37426864771912,
+            49.67588222517298
+          ],
+          [
+            18.374266486264712,
+            49.67587533919595
+          ],
+          [
+            18.374389229265798,
+            49.67585852606117
+          ],
+          [
+            18.374412014384315,
+            49.6759290742063
+          ],
+          [
+            18.37419428779348,
+            49.67595881025638
+          ]
+        ]
+      ],
+      "areaM2": 127.23025000102666,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 3870, Frýdek-Místek (Frýdek), SO103664025, BU.306253, ADR 81430931, map OB.687741565, IoU 0.90444. Google Street View pouze veřejná datovaná architektura: PARTIAL_SOURCE_ONLY. 09/2025 IOWF5L2XMGfwe2E9UYPtrQ [49.6757213,18.3750134] h292/pitch6 ve směru přesného právního objektu potvrzuje vzdálený světlý béžový nízký plášť s tmavou valbovou střechou a jednou tmavě rámovanou dvojicí na východní straně. Oslnění a vzdálenost, neověřené další otvory nejsou vytvořeny. 08/2025 bRsJiZvJZO_OkBCJeLZ6kA [49.6764178,18.3743142] h182 ukazuje blízkou jinou starší stavbu, nikoliv tento objekt. Nativní hip fit a tmavá krytina podle ortofota; NEIMPORTOVAT jako úplné současné průčelí bez nezávislé revize. 511 nativních DMP paprsků: P90 všech 0.246101 m, max 0.475327 m, nízkých 0; vyšší návraty P90 0.246101 m max 0.475327 m. 2 kontrol otvorů či konstrukcí, 104 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-103664025-nove-dvory-podhuri-3870-studie-v1.glb.gz",
+      "compressedSHA256": "011261a961d2c93fbe838dc431a6176912751bbd47bd3db9e9d3a0417d99beae",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.687741565",
+        "iou": 0.9044350479662486
+      },
+      "addressAliases": [
+        "3870"
+      ],
+      "releaseGate": "BLOCKED_3870_PARTIAL_DISTANT_EAST_FACADE"
+    }
+  ]
+}

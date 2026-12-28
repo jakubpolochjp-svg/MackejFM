@@ -1,0 +1,679 @@
+{
+  "schema": 1,
+  "source": "official WFS/legal ADR and 09/2025 public Street View; older DMP/DMR .5m and orthophoto explicitly conflict with current height",
+  "batch": "batch-276-281",
+  "models": [
+    {
+      "modelId": "BP-152825789",
+      "file": "modely/BP-152825789-nove-dvory-kamenec-3944-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3944, Frýdek-Místek (Frýdek)",
+      "so": "152825789",
+      "am": "87518597",
+      "bu": "BU.4490912",
+      "fingerprintSHA256": "5ccb58e0c673fe4dfe62fc0ac42c3b7be852d47fd34db5c5f087eab32d0e4dd5",
+      "bytes": 1333296,
+      "pivotWGS84": [
+        18.371922746274684,
+        49.67907289461834
+      ],
+      "kotvaBpv": 305.73944091796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371988751862204,
+            49.67900981068933
+          ],
+          [
+            18.371973751970547,
+            49.679124844079375
+          ],
+          [
+            18.37190800938839,
+            49.679121414925525
+          ],
+          [
+            18.37190946543198,
+            49.6791123815109
+          ],
+          [
+            18.371862108951245,
+            49.67910978136586
+          ],
+          [
+            18.37187442959838,
+            49.679017429384494
+          ],
+          [
+            18.371930830328523,
+            49.67901998472153
+          ],
+          [
+            18.371928206066855,
+            49.67903797712313
+          ],
+          [
+            18.371982304320206,
+            49.67904112786537
+          ],
+          [
+            18.371986542817844,
+            49.679009689401695
+          ],
+          [
+            18.371988751862204,
+            49.67900981068933
+          ]
+        ]
+      ],
+      "areaM2": 81.58184999978866,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní studie současného veřejného průčelí Nové Dvory-Kamenec 3944, Frýdek-Místek (Frýdek), SO152825789, BU.4490912, ADR 87518597, map OB.1488015509, IoU 0.87061. 09/2025 R59eX3iOk5RUM5U8dKHrJw [49.6792672,18.3719935] h172/pitch6 a 2Irgg7tuJxI2k43kTCazXA [49.6792796,18.37185] h150/pitch6; skutečný severní šedý vyšší blok vlevo a bílý nižší vpravo. Doložená dvoupodlažní šedobílá architektura s jednou širokou horní vertikální a jednou spodní horizontální okenní skupinou v šedé části, širokým horním oknem v šedém vodorovném poli bílé části a úzkým spodním oknem, jednoduchým neprůhledným architektonickým polem a tmavým vodorovným lemem. Rozměry jsou aproximované z proporcí fotografie a právní šířky. Developer veřejně uvádí dokončení 1. etapy (https://www.rezidencekamenec.cz/), pouze kontext exteriéru; žádné dispozice, vybavení nebo technická/provozní data. VÝRAZNÝ ČASOVÝ ROZPOR: dostupné DMP/ortofoto zachycují nižší dřívější úroveň rozestavěnosti cca 3–4 m, snímky 09/2025 potvrzují dva vyšší podlažní objemy. Současné vrcholové výšky pouze pracovní fotoproporční odhad 6,16–7,12 m, bílá část 5,82 m; zadní právní nízká část 3,82 m pouze neověřená neutrální aproximace. Úzké právní proužky před průčelím mimo reálnou vyšší hmotu pouze nízké neutrální plochy, nepovažovat za skutečné oplocení. 322 nativních DMP paprsků: P90 všech 3.127808 m, max 6.816887 m, nízkých 16; vyšší návraty P90 3.026871 m max 3.227814 m. 8 kontrol otvorů či neprůhledných architektonických polí, 278 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o shodu skutečných výšek ani potvrzenou 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací skutečné výšky/zdroje; nenahrazovat přesnější legacy. Celá šestice je párována atomicky pro další společnou revizi, zachovat individuální právní modely a mapová ID. Sousední pár [152825789, 152072756] hrana 12.840000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-152825789-nove-dvory-kamenec-3944-studie-v1.glb.gz",
+      "compressedSHA256": "944595b7b25231affcbec24f5128e1abb5d1cd20c549dd5345fc4c29d3de08fe",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015509",
+        "iou": 0.8706083705059484
+      },
+      "addressAliases": [
+        "3944"
+      ],
+      "releaseGate": "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+      "heightValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "photoHeightParameters": {
+        "sourceDate": "2025-09",
+        "heightMethod": "approximate facade width/height ratios from public panorama, exact legal plan, older DMP not current",
+        "nativeDatasetMismatch": true,
+        "grayHeightRange": [
+          6.16,
+          7.12
+        ],
+        "whiteHeight": 5.82,
+        "unverifiedRearLow": 3.82,
+        "split": -0.6,
+        "rearBoundary": -3.9,
+        "photoFrontLimit": 5.47,
+        "frontLegalSlivers": "low neutral surface only; no tall invented projection"
+      },
+      "pairedWith": [
+        "BP-152072756",
+        "BP-152826106",
+        "BP-152825908",
+        "BP-152074511",
+        "BP-152074911"
+      ],
+      "jointReviewGroup": "NDK-3944-3949"
+    },
+    {
+      "modelId": "BP-152072756",
+      "file": "modely/BP-152072756-nove-dvory-kamenec-3945-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3945, Frýdek-Místek (Frýdek)",
+      "so": "152072756",
+      "am": "87292874",
+      "bu": "BU.4460170",
+      "fingerprintSHA256": "4576b5156c45f28aef63b6b650cec744165ce80601ac5f8e37b4b8b5ac8fea30",
+      "bytes": 1433896,
+      "pivotWGS84": [
+        18.372035831092067,
+        49.67906569672793
+      ],
+      "kotvaBpv": 305.7738037109375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371973751970547,
+            49.679124844079375
+          ],
+          [
+            18.371988751862204,
+            49.67900981068933
+          ],
+          [
+            18.37204304656382,
+            49.67901252103473
+          ],
+          [
+            18.372040398979404,
+            49.679030692618554
+          ],
+          [
+            18.372094417576022,
+            49.679033387779256
+          ],
+          [
+            18.37209829809747,
+            49.67900256128005
+          ],
+          [
+            18.37210092133759,
+            49.67900270530665
+          ],
+          [
+            18.372085968437627,
+            49.67911738035129
+          ],
+          [
+            18.37202080148445,
+            49.67911380240241
+          ],
+          [
+            18.372021969693968,
+            49.679104843415374
+          ],
+          [
+            18.371979031311774,
+            49.6791024858915
+          ],
+          [
+            18.371975822954447,
+            49.67912495778681
+          ],
+          [
+            18.371973751970547,
+            49.679124844079375
+          ]
+        ]
+      ],
+      "areaM2": 80.36069999880716,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní studie současného veřejného průčelí Nové Dvory-Kamenec 3945, Frýdek-Místek (Frýdek), SO152072756, BU.4460170, ADR 87292874, map OB.1488015508, IoU 0.86723. 09/2025 R59eX3iOk5RUM5U8dKHrJw [49.6792672,18.3719935] h172/pitch6 a 2Irgg7tuJxI2k43kTCazXA [49.6792796,18.37185] h150/pitch6; skutečný severní šedý vyšší blok vlevo a bílý nižší vpravo. Doložená dvoupodlažní šedobílá architektura s jednou širokou horní vertikální a jednou spodní horizontální okenní skupinou v šedé části, širokým horním oknem v šedém vodorovném poli bílé části a úzkým spodním oknem, jednoduchým neprůhledným architektonickým polem a tmavým vodorovným lemem. Rozměry jsou aproximované z proporcí fotografie a právní šířky. Developer veřejně uvádí dokončení 1. etapy (https://www.rezidencekamenec.cz/), pouze kontext exteriéru; žádné dispozice, vybavení nebo technická/provozní data. VÝRAZNÝ ČASOVÝ ROZPOR: dostupné DMP/ortofoto zachycují nižší dřívější úroveň rozestavěnosti cca 3–4 m, snímky 09/2025 potvrzují dva vyšší podlažní objemy. Současné vrcholové výšky pouze pracovní fotoproporční odhad 6,16–7,12 m, bílá část 5,82 m; zadní právní nízká část 3,82 m pouze neověřená neutrální aproximace. Úzké právní proužky před průčelím mimo reálnou vyšší hmotu pouze nízké neutrální plochy, nepovažovat za skutečné oplocení. 327 nativních DMP paprsků: P90 všech 3.238838 m, max 6.767143 m, nízkých 16; vyšší návraty P90 3.108154 m max 3.616196 m. 8 kontrol otvorů či neprůhledných architektonických polí, 278 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o shodu skutečných výšek ani potvrzenou 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací skutečné výšky/zdroje; nenahrazovat přesnější legacy. Celá šestice je párována atomicky pro další společnou revizi, zachovat individuální právní modely a mapová ID. Sousední pár [152825789, 152072756] hrana 12.840000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [152072756, 152826106] hrana 12.800000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-152072756-nove-dvory-kamenec-3945-studie-v1.glb.gz",
+      "compressedSHA256": "d987357a5f47b41cbba08191c3693155cbb44bfcf3f9ca8a63e3bee1b7af871a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015508",
+        "iou": 0.8672258323432832
+      },
+      "addressAliases": [
+        "3945"
+      ],
+      "releaseGate": "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+      "heightValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "photoHeightParameters": {
+        "sourceDate": "2025-09",
+        "heightMethod": "approximate facade width/height ratios from public panorama, exact legal plan, older DMP not current",
+        "nativeDatasetMismatch": true,
+        "grayHeightRange": [
+          6.16,
+          7.12
+        ],
+        "whiteHeight": 5.82,
+        "unverifiedRearLow": 3.82,
+        "split": -0.63,
+        "rearBoundary": -3.93,
+        "photoFrontLimit": 5.43,
+        "frontLegalSlivers": "low neutral surface only; no tall invented projection"
+      },
+      "pairedWith": [
+        "BP-152825789",
+        "BP-152826106",
+        "BP-152825908",
+        "BP-152074511",
+        "BP-152074911"
+      ],
+      "jointReviewGroup": "NDK-3944-3949"
+    },
+    {
+      "modelId": "BP-152826106",
+      "file": "modely/BP-152826106-nove-dvory-kamenec-3946-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3946, Frýdek-Místek (Frýdek)",
+      "so": "152826106",
+      "am": "87518678",
+      "bu": "BU.4490914",
+      "fingerprintSHA256": "1d7121e2ef4e5f58797ce249707cfc0ef28d74eee66fe8d2369575c5924de6d2",
+      "bytes": 1433728,
+      "pivotWGS84": [
+        18.372147793469892,
+        49.679058860461716
+      ],
+      "kotvaBpv": 305.7762145996094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.372085968437627,
+            49.67911738035129
+          ],
+          [
+            18.37210092133759,
+            49.67900270530665
+          ],
+          [
+            18.37215504292648,
+            49.67900567678944
+          ],
+          [
+            18.372152729923553,
+            49.67902341558689
+          ],
+          [
+            18.37220629927677,
+            49.67902635672476
+          ],
+          [
+            18.37220876200759,
+            49.67900853591669
+          ],
+          [
+            18.372211385248324,
+            49.679008679940786
+          ],
+          [
+            18.37219812646129,
+            49.6791103644651
+          ],
+          [
+            18.37213295950958,
+            49.67910678657865
+          ],
+          [
+            18.372134139380442,
+            49.67909773800062
+          ],
+          [
+            18.372091027887894,
+            49.67909564170716
+          ],
+          [
+            18.372088315552652,
+            49.679117509217406
+          ],
+          [
+            18.372085968437627,
+            49.67911738035129
+          ]
+        ]
+      ],
+      "areaM2": 80.17105000071325,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní studie současného veřejného průčelí Nové Dvory-Kamenec 3946, Frýdek-Místek (Frýdek), SO152826106, BU.4490914, ADR 87518678, map OB.1488015507, IoU 0.88199. 09/2025 R59eX3iOk5RUM5U8dKHrJw [49.6792672,18.3719935] h172/pitch6 a 2Irgg7tuJxI2k43kTCazXA [49.6792796,18.37185] h150/pitch6; skutečný severní šedý vyšší blok vlevo a bílý nižší vpravo. Doložená dvoupodlažní šedobílá architektura s jednou širokou horní vertikální a jednou spodní horizontální okenní skupinou v šedé části, širokým horním oknem v šedém vodorovném poli bílé části a úzkým spodním oknem, jednoduchým neprůhledným architektonickým polem a tmavým vodorovným lemem. Rozměry jsou aproximované z proporcí fotografie a právní šířky. Developer veřejně uvádí dokončení 1. etapy (https://www.rezidencekamenec.cz/), pouze kontext exteriéru; žádné dispozice, vybavení nebo technická/provozní data. VÝRAZNÝ ČASOVÝ ROZPOR: dostupné DMP/ortofoto zachycují nižší dřívější úroveň rozestavěnosti cca 3–4 m, snímky 09/2025 potvrzují dva vyšší podlažní objemy. Současné vrcholové výšky pouze pracovní fotoproporční odhad 6,16–7,12 m, bílá část 5,82 m; zadní právní nízká část 3,82 m pouze neověřená neutrální aproximace. Úzké právní proužky před průčelím mimo reálnou vyšší hmotu pouze nízké neutrální plochy, nepovažovat za skutečné oplocení. 327 nativních DMP paprsků: P90 všech 3.151370 m, max 6.446266 m, nízkých 17; vyšší návraty P90 3.079666 m max 3.353783 m. 8 kontrol otvorů či neprůhledných architektonických polí, 278 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o shodu skutečných výšek ani potvrzenou 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací skutečné výšky/zdroje; nenahrazovat přesnější legacy. Celá šestice je párována atomicky pro další společnou revizi, zachovat individuální právní modely a mapová ID. Sousední pár [152072756, 152826106] hrana 12.800000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [152826106, 152825908] hrana 11.350000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-152826106-nove-dvory-kamenec-3946-studie-v1.glb.gz",
+      "compressedSHA256": "9e8f974ff791e79749046eda9bc5c78e4d0ba210d4a8ac9b10b2a625518d46c3",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015507",
+        "iou": 0.8819911307647778
+      },
+      "addressAliases": [
+        "3946"
+      ],
+      "releaseGate": "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+      "heightValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "photoHeightParameters": {
+        "sourceDate": "2025-09",
+        "heightMethod": "approximate facade width/height ratios from public panorama, exact legal plan, older DMP not current",
+        "nativeDatasetMismatch": true,
+        "grayHeightRange": [
+          6.16,
+          7.12
+        ],
+        "whiteHeight": 5.82,
+        "unverifiedRearLow": 3.82,
+        "split": -0.617,
+        "rearBoundary": -3.96,
+        "photoFrontLimit": 5.41,
+        "frontLegalSlivers": "low neutral surface only; no tall invented projection"
+      },
+      "pairedWith": [
+        "BP-152825789",
+        "BP-152072756",
+        "BP-152825908",
+        "BP-152074511",
+        "BP-152074911"
+      ],
+      "jointReviewGroup": "NDK-3944-3949"
+    },
+    {
+      "modelId": "BP-152825908",
+      "file": "modely/BP-152825908-nove-dvory-kamenec-3947-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3947, Frýdek-Místek (Frýdek)",
+      "so": "152825908",
+      "am": "87518546",
+      "bu": "BU.4490913",
+      "fingerprintSHA256": "59178368a14f301d6dd28b1740daf57efcdf416c491d1754cc5563a6b4ac36ac",
+      "bytes": 1333500,
+      "pivotWGS84": [
+        18.372258395526355,
+        49.679064773325116
+      ],
+      "kotvaBpv": 305.7264709472656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37219812646129,
+            49.6791103644651
+          ],
+          [
+            18.372211385248324,
+            49.679008679940786
+          ],
+          [
+            18.372265495168524,
+            49.679011740962444
+          ],
+          [
+            18.37226317052343,
+            49.67902956935179
+          ],
+          [
+            18.372317004338857,
+            49.67903261518922
+          ],
+          [
+            18.37231921426236,
+            49.679014600039
+          ],
+          [
+            18.37232183750373,
+            49.67901474406064
+          ],
+          [
+            18.37230857894293,
+            49.67911642859666
+          ],
+          [
+            18.372243273909945,
+            49.679112843191476
+          ],
+          [
+            18.37224472989185,
+            49.679103809772826
+          ],
+          [
+            18.37220164175304,
+            49.679101534340276
+          ],
+          [
+            18.37220033551066,
+            49.67911048574875
+          ],
+          [
+            18.37219812646129,
+            49.6791103644651
+          ]
+        ]
+      ],
+      "areaM2": 79.84045000066645,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní studie současného veřejného průčelí Nové Dvory-Kamenec 3947, Frýdek-Místek (Frýdek), SO152825908, BU.4490913, ADR 87518546, map OB.1488015506, IoU 0.88339. 09/2025 3ZaC2HcUUODA2XLWOfaLEA [49.6792698,18.3722788] h180/pitch6 a R59eX3iOk5RUM5U8dKHrJw h172/pitch6; skutečný severní šedý vyšší blok vlevo a bílý nižší vpravo. Doložená dvoupodlažní šedobílá architektura s jednou širokou horní vertikální a jednou spodní horizontální okenní skupinou v šedé části, širokým horním oknem v šedém vodorovném poli bílé části a úzkým spodním oknem, jednoduchým neprůhledným architektonickým polem a tmavým vodorovným lemem. Rozměry jsou aproximované z proporcí fotografie a právní šířky. Developer veřejně uvádí dokončení 1. etapy (https://www.rezidencekamenec.cz/), pouze kontext exteriéru; žádné dispozice, vybavení nebo technická/provozní data. VÝRAZNÝ ČASOVÝ ROZPOR: dostupné DMP/ortofoto zachycují nižší dřívější úroveň rozestavěnosti cca 3–4 m, snímky 09/2025 potvrzují dva vyšší podlažní objemy. Současné vrcholové výšky pouze pracovní fotoproporční odhad 6,16–7,12 m, bílá část 5,82 m; zadní právní nízká část 3,82 m pouze neověřená neutrální aproximace. Úzké právní proužky před průčelím mimo reálnou vyšší hmotu pouze nízké neutrální plochy, nepovažovat za skutečné oplocení. 324 nativních DMP paprsků: P90 všech 3.085110 m, max 6.616638 m, nízkých 12; vyšší návraty P90 3.048103 m max 3.259590 m. 8 kontrol otvorů či neprůhledných architektonických polí, 274 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o shodu skutečných výšek ani potvrzenou 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací skutečné výšky/zdroje; nenahrazovat přesnější legacy. Celá šestice je párována atomicky pro další společnou revizi, zachovat individuální právní modely a mapová ID. Sousední pár [152826106, 152825908] hrana 11.350000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [152825908, 152074511] hrana 11.350000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-152825908-nove-dvory-kamenec-3947-studie-v1.glb.gz",
+      "compressedSHA256": "a59847703112f3990d8f596195fdf7c384cd92af82441a1f42169b1d3c1573cb",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015506",
+        "iou": 0.8833910580225983
+      },
+      "addressAliases": [
+        "3947"
+      ],
+      "releaseGate": "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+      "heightValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "photoHeightParameters": {
+        "sourceDate": "2025-09",
+        "heightMethod": "approximate facade width/height ratios from public panorama, exact legal plan, older DMP not current",
+        "nativeDatasetMismatch": true,
+        "grayHeightRange": [
+          6.16,
+          7.12
+        ],
+        "whiteHeight": 5.82,
+        "unverifiedRearLow": 3.82,
+        "split": -0.637,
+        "rearBoundary": -3.93,
+        "photoFrontLimit": 5.43,
+        "frontLegalSlivers": "low neutral surface only; no tall invented projection"
+      },
+      "pairedWith": [
+        "BP-152825789",
+        "BP-152072756",
+        "BP-152826106",
+        "BP-152074511",
+        "BP-152074911"
+      ],
+      "jointReviewGroup": "NDK-3944-3949"
+    },
+    {
+      "modelId": "BP-152074511",
+      "file": "modely/BP-152074511-nove-dvory-kamenec-3948-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3948, Frýdek-Místek (Frýdek)",
+      "so": "152074511",
+      "am": "87293170",
+      "bu": "BU.4460149",
+      "fingerprintSHA256": "2a4521e409ec7f4c4c33174fdafe7258c2684c583425a57099fbb402b4e834d2",
+      "bytes": 1333508,
+      "pivotWGS84": [
+        18.372368833071903,
+        49.679070895405694
+      ],
+      "kotvaBpv": 305.74420166015625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37230857894293,
+            49.67911642859666
+          ],
+          [
+            18.37232183750373,
+            49.67901474406064
+          ],
+          [
+            18.37237606213965,
+            49.67901799179102
+          ],
+          [
+            18.372373737534257,
+            49.67903582018243
+          ],
+          [
+            18.372427444978978,
+            49.67903876879915
+          ],
+          [
+            18.37242950511568,
+            49.679020835656885
+          ],
+          [
+            18.372432266423054,
+            49.679020987255996
+          ],
+          [
+            18.37241901976979,
+            49.679122582213886
+          ],
+          [
+            18.37235427866499,
+            49.67911893760062
+          ],
+          [
+            18.372355170682802,
+            49.679109963450294
+          ],
+          [
+            18.37231208253375,
+            49.67910768805846
+          ],
+          [
+            18.372310926058457,
+            49.67911655745832
+          ],
+          [
+            18.37230857894293,
+            49.67911642859666
+          ]
+        ]
+      ],
+      "areaM2": 79.80870000063669,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní studie současného veřejného průčelí Nové Dvory-Kamenec 3948, Frýdek-Místek (Frýdek), SO152074511, BU.4460149, ADR 87293170, map OB.1488015505, IoU 0.87779. 09/2025 3ZaC2HcUUODA2XLWOfaLEA [49.6792698,18.3722788] h180/pitch6 a R59eX3iOk5RUM5U8dKHrJw h172/pitch6; skutečný severní šedý vyšší blok vlevo a bílý nižší vpravo. Doložená dvoupodlažní šedobílá architektura s jednou širokou horní vertikální a jednou spodní horizontální okenní skupinou v šedé části, širokým horním oknem v šedém vodorovném poli bílé části a úzkým spodním oknem, jednoduchým neprůhledným architektonickým polem a tmavým vodorovným lemem. Rozměry jsou aproximované z proporcí fotografie a právní šířky. Developer veřejně uvádí dokončení 1. etapy (https://www.rezidencekamenec.cz/), pouze kontext exteriéru; žádné dispozice, vybavení nebo technická/provozní data. VÝRAZNÝ ČASOVÝ ROZPOR: dostupné DMP/ortofoto zachycují nižší dřívější úroveň rozestavěnosti cca 3–4 m, snímky 09/2025 potvrzují dva vyšší podlažní objemy. Současné vrcholové výšky pouze pracovní fotoproporční odhad 6,16–7,12 m, bílá část 5,82 m; zadní právní nízká část 3,82 m pouze neověřená neutrální aproximace. Úzké právní proužky před průčelím mimo reálnou vyšší hmotu pouze nízké neutrální plochy, nepovažovat za skutečné oplocení. 324 nativních DMP paprsků: P90 všech 3.126087 m, max 6.527542 m, nízkých 10; vyšší návraty P90 3.082069 m max 3.264351 m. 8 kontrol otvorů či neprůhledných architektonických polí, 274 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o shodu skutečných výšek ani potvrzenou 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací skutečné výšky/zdroje; nenahrazovat přesnější legacy. Celá šestice je párována atomicky pro další společnou revizi, zachovat individuální právní modely a mapová ID. Sousední pár [152825908, 152074511] hrana 11.350000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [152074511, 152074911] hrana 11.340000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-152074511-nove-dvory-kamenec-3948-studie-v1.glb.gz",
+      "compressedSHA256": "50df40b78ce8474c80f2c165c10ee1d825d1a6cfbc1d63d8bc56d12e3a894b4a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015505",
+        "iou": 0.8777859159153844
+      },
+      "addressAliases": [
+        "3948"
+      ],
+      "releaseGate": "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+      "heightValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "photoHeightParameters": {
+        "sourceDate": "2025-09",
+        "heightMethod": "approximate facade width/height ratios from public panorama, exact legal plan, older DMP not current",
+        "nativeDatasetMismatch": true,
+        "grayHeightRange": [
+          6.16,
+          7.12
+        ],
+        "whiteHeight": 5.82,
+        "unverifiedRearLow": 3.82,
+        "split": -0.6,
+        "rearBoundary": -3.92,
+        "photoFrontLimit": 5.43,
+        "frontLegalSlivers": "low neutral surface only; no tall invented projection"
+      },
+      "pairedWith": [
+        "BP-152825789",
+        "BP-152072756",
+        "BP-152826106",
+        "BP-152825908",
+        "BP-152074911"
+      ],
+      "jointReviewGroup": "NDK-3944-3949"
+    },
+    {
+      "modelId": "BP-152074911",
+      "file": "modely/BP-152074911-nove-dvory-kamenec-3949-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3949, Frýdek-Místek (Frýdek)",
+      "so": "152074911",
+      "am": "87293552",
+      "bu": "BU.4460092",
+      "fingerprintSHA256": "96b4405dfabe4a0d2b3665cf24a5eb1a45b8971a6474d8c2b4e2359496fca7ca",
+      "bytes": 1347568,
+      "pivotWGS84": [
+        18.372480074850902,
+        49.679077470022996
+      ],
+      "kotvaBpv": 305.79913330078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37241901976979,
+            49.679122582213886
+          ],
+          [
+            18.372432266423054,
+            49.679020987255996
+          ],
+          [
+            18.372486652500672,
+            49.679024063335284
+          ],
+          [
+            18.372484304572527,
+            49.67904207090862
+          ],
+          [
+            18.372542418443743,
+            49.67904535161898
+          ],
+          [
+            18.37253208387166,
+            49.67912887974376
+          ],
+          [
+            18.37246431698722,
+            49.67912497884501
+          ],
+          [
+            18.37246561150075,
+            49.67911611702364
+          ],
+          [
+            18.37242296090106,
+            49.67911368523247
+          ],
+          [
+            18.372421366885888,
+            49.6791227110733
+          ],
+          [
+            18.37241901976979,
+            49.679122582213886
+          ]
+        ]
+      ],
+      "areaM2": 80.94650000042917,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní studie současného veřejného průčelí Nové Dvory-Kamenec 3949, Frýdek-Místek (Frýdek), SO152074911, BU.4460092, ADR 87293552, map OB.1488015504, IoU 0.88735. 09/2025 3ZaC2HcUUODA2XLWOfaLEA [49.6792698,18.3722788] h180/pitch6 a R59eX3iOk5RUM5U8dKHrJw h172/pitch6; skutečný severní šedý vyšší blok vlevo a bílý nižší vpravo. GFOVyZ0r8cwiQKqugnKR9w [49.6791229,18.3727093] h254/pitch6 potvrzuje východní krajní šedou fasádu se čtyřmi různými obdélníkovými okenními skupinami. Doložená dvoupodlažní šedobílá architektura s jednou širokou horní vertikální a jednou spodní horizontální okenní skupinou v šedé části, širokým horním oknem v šedém vodorovném poli bílé části a úzkým spodním oknem, jednoduchým neprůhledným architektonickým polem a tmavým vodorovným lemem. Rozměry jsou aproximované z proporcí fotografie a právní šířky. Developer veřejně uvádí dokončení 1. etapy (https://www.rezidencekamenec.cz/), pouze kontext exteriéru; žádné dispozice, vybavení nebo technická/provozní data. VÝRAZNÝ ČASOVÝ ROZPOR: dostupné DMP/ortofoto zachycují nižší dřívější úroveň rozestavěnosti cca 3–4 m, snímky 09/2025 potvrzují dva vyšší podlažní objemy. Současné vrcholové výšky pouze pracovní fotoproporční odhad 6,16–7,12 m, bílá část 5,82 m; zadní právní nízká část 3,82 m pouze neověřená neutrální aproximace. Úzké právní proužky před průčelím mimo reálnou vyšší hmotu pouze nízké neutrální plochy, nepovažovat za skutečné oplocení. 343 nativních DMP paprsků: P90 všech 3.179871 m, max 6.929863 m, nízkých 16; vyšší návraty P90 3.119865 m max 3.297775 m. 14 kontrol otvorů či neprůhledných architektonických polí, 416 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o shodu skutečných výšek ani potvrzenou 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací skutečné výšky/zdroje; nenahrazovat přesnější legacy. Celá šestice je párována atomicky pro další společnou revizi, zachovat individuální právní modely a mapová ID. Sousední pár [152074511, 152074911] hrana 11.340000 m, 108/108 stěnových a 36/36 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-152074911-nove-dvory-kamenec-3949-studie-v1.glb.gz",
+      "compressedSHA256": "8de70b57cce8cc66ac4c1eb2cbd55da6b36d17f7d4c6c6eb84c1da3c67cbeae7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015504",
+        "iou": 0.8873462559145138
+      },
+      "addressAliases": [
+        "3949"
+      ],
+      "releaseGate": "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+      "heightValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "photoHeightParameters": {
+        "sourceDate": "2025-09",
+        "heightMethod": "approximate facade width/height ratios from public panorama, exact legal plan, older DMP not current",
+        "nativeDatasetMismatch": true,
+        "grayHeightRange": [
+          6.16,
+          7.12
+        ],
+        "whiteHeight": 5.82,
+        "unverifiedRearLow": 3.82,
+        "split": -0.68,
+        "rearBoundary": -3.95,
+        "photoFrontLimit": 5.39,
+        "frontLegalSlivers": "low neutral surface only; no tall invented projection"
+      },
+      "pairedWith": [
+        "BP-152825789",
+        "BP-152072756",
+        "BP-152826106",
+        "BP-152825908",
+        "BP-152074511"
+      ],
+      "jointReviewGroup": "NDK-3944-3949"
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-152825789",
+    "BP-152072756",
+    "BP-152826106",
+    "BP-152825908",
+    "BP-152074511",
+    "BP-152074911"
+  ],
+  "heightValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+  "rowGeometryQA": "row-geometry-qa.json"
+}
