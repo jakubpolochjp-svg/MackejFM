@@ -6725,6 +6725,8 @@ function zamPavingMaterial(mat,X,Z,Wd,Hd){
           float wear=sin(slow.x*.48+sin(slow.y*.76))*sin(slow.y*.84);
           vec3 mineral=mix(vec3(.79,.86,.93),vec3(1.,.972,.915),.5+.5*wear);
           diffuseColor.rgb*=mix(vec3(1.),mineral*(.33+tile.r*1.34),fmNear);
+          fmCoverage=fmNear*fmFinish;
+          fmRough=clamp(.65-.42*(tile.r-.5)+.055*wear,.42,.86);
           fmSlope=mat2(.990268,.139173,-.139173,.990268)*(tile.gb-vec2(.50196))*fmNear;
         }`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
@@ -6732,7 +6734,9 @@ function zamPavingMaterial(mat,X,Z,Wd,Hd){
       .replace('#include <opaque_fragment>',`
         outgoingLight+=diffuseColor.rgb*fmEvening*fmArea*fmZone.b*vec3(.39,.235,.10);
         #include <opaque_fragment>`);
+    cityMineralFinish(shader);
   };
+  mat.customProgramCacheKey=()=>'square-mineral-v1';
 }
 
 function zamSurfaceDetail(side='square',enhanced=false){
@@ -14262,7 +14266,7 @@ function buildRubikPlate(){
 // ================= POLISH LAYER · GRAPHICS =================
 const POL={
   uTime:{value:0},uNight:{value:0},uSky:{value:new THREE.Color('#b7cfda')},uSunDir:{value:new THREE.Vector3(0,1,0)},
-  quality:fmQ,qualityNames:['Výkon','Střední','Vysoká'],
+  uFinish:{value:0},quality:fmQ,qualityNames:['Výkon','Střední','Vysoká'],
   time:0,frameNo:0,bob:0,shake:0,fov:65,shadowSize:0,shadowFocus:new THREE.Vector3(),shadowSun:new THREE.Vector3(),
   leaves:null,birds:null,halos:null,terrain:[],ready:false,sunVis:0
 };
@@ -14744,6 +14748,7 @@ const FM_PILOT=(()=>{
 })();
 function polishSetQuality(q,silent){
   POL.quality=clamp(q,0,2);
+  POL.uFinish.value=[0,.68,1][POL.quality];
   FM_PILOT.governor.reset(true);
   const ratio=FMRenderPilot.baseRatio(POL.quality,devicePixelRatio); // original quality ceiling
   OUTER_CULL_AT=-Infinity;
@@ -23064,6 +23069,44 @@ function citySurfaceMap(){
   map.generateMipmaps=true;map.needsUpdate=true;
   return citySurfaceMap.map=map;
 }
+// A dielectric finish for dry mineral surfaces. Reuse the aggregate/stone
+// samples and the shadowed direct light already evaluated by Lambert.
+function cityMineralFinish(shader){
+  shader.uniforms.fmFinish=POL.uFinish;
+  shader.uniforms.fmHaze=POL.uSky;
+  shader.uniforms.fmSolar=POL.uSunDir;
+  shader.uniforms.fmDark=POL.uNight;
+  shader.fragmentShader=`
+    uniform float fmFinish, fmDark;
+    uniform vec3 fmHaze, fmSolar;
+    float fmPow5(float x){float x2=x*x;return x2*x2*x;}
+  `+shader.fragmentShader
+    .replace('#include <color_fragment>',`#include <color_fragment>
+      float fmCoverage=0.;
+      float fmRough=.8;
+      vec2 fmGrain=vec2(0.);`)
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      normal=normalize(normal+mat3(viewMatrix)*vec3(fmGrain.x,0.,fmGrain.y)*fmCoverage);`)
+    .replace('#include <opaque_fragment>',`
+      if(fmCoverage>.001){
+        vec3 V=normalize(vViewPosition);
+        vec3 L=mat3(viewMatrix)*fmSolar;
+        vec3 H=normalize(V+L);
+        float nv=max(.025,dot(normal,V)),nl=max(.0,dot(normal,L));
+        float nh=max(.0,dot(normal,H)),vh=max(.0,dot(V,H));
+        // GGX distribution, Schlick visibility and dielectric Fresnel.
+        float a2=pow2(pow2(fmRough));
+        float d=a2/(PI*pow2(1.+nh*nh*(a2-1.)));
+        float k=pow2(fmRough+1.)*.125;
+        float visibility=.25/(mix(nv,1.,k)*mix(nl,1.,k));
+        float fresnel=.04+.96*fmPow5(1.-min(vh,1.));
+        vec3 direct=PI*reflectedLight.directDiffuse/max(diffuseColor.rgb,vec3(.035));
+        vec3 glint=min(direct*d*visibility*fresnel,vec3(.30))*smoothstep(.0,.25,nl)*(1.-fmDark);
+        float sky=.04+(.96-fmRough)*fmPow5(1.-min(nv,1.));
+        outgoingLight+=fmCoverage*(glint+fmHaze*sky*.55-outgoingLight*.04);
+      }
+      #include <opaque_fragment>`);
+}
 function citySurface(material,kind){
   const before=material.onBeforeCompile,key=material.customProgramCacheKey();
   material.onBeforeCompile=function(shader,renderer){
@@ -23076,6 +23119,11 @@ function citySurface(material,kind){
       {
         vec2 p=fmGroundPoint;
         vec3 grit=texture2D(fmAggregate,p/5.3).rgb-.5;
+        ${kind==='land'?'':`
+          fmCoverage=fmFinish*(1.-smoothstep(16.,57.,1./gl_FragCoord.w));
+          fmGrain=grit.gb*${kind==='walk'?'.105':'.16'};
+          fmRough=clamp(${kind==='walk'?'.67':'.74'}+.14*grit.r+.11*grit.b,.47,.9);
+        `}
         float patchTone=texture2D(fmAggregate,mat2(.8,.6,-.6,.8)*p/31.).r-.5;
         ${kind==='land'?`
           vec3 albedo=diffuseColor.rgb;
@@ -23092,8 +23140,9 @@ function citySurface(material,kind){
           diffuseColor.rgb*=vec3(.93,.97,1.)*(1.+.21*patchTone+.13*grit.r+.32*grit.b);
         `}
       }`);
+    if(kind!=='land')cityMineralFinish(shader);
   };
-  material.customProgramCacheKey=()=>key+'-surface-'+kind;
+  material.customProgramCacheKey=()=>key+'-surface-v2-'+kind;
 }
 function outerWaterMaterial(){
   const m=new THREE.MeshLambertMaterial({color:'#3f6c73',transparent:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});

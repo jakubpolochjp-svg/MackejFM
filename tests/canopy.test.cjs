@@ -24,16 +24,28 @@ for(const detail of [0,1]){
 const map=ctx.citySurfaceMap();
 assert.equal(map,ctx.citySurfaceMap());
 assert(map.generateMipmaps);
+ctx.POL={uFinish:{value:.68},uSky:{},uSunDir:{},uNight:{}};
 for(const kind of ['land','walk','asphalt']){
   const mat=new ctx.THREE.MeshLambertMaterial();
   mat.onBeforeCompile=s=>{s.preserved=true;};
   ctx.citySurface(mat,kind);
-  const shader={vertexShader:'#include <begin_vertex>',fragmentShader:'#include <color_fragment>',uniforms:{}};
+  const shader={vertexShader:'#include <begin_vertex>',fragmentShader:'#include <color_fragment>\n#include <normal_fragment_maps>\n#include <opaque_fragment>',uniforms:{}};
   mat.onBeforeCompile(shader);
   assert(shader.preserved);
   assert(shader.vertexShader.includes('fmGroundPoint='));
   assert(shader.fragmentShader.includes('texture2D(fmAggregate'));
   assert.equal(shader.uniforms.fmAggregate.value,map);
+  if(kind==='land'){
+    assert(!shader.fragmentShader.includes('fmCoverage'));
+    assert(!shader.uniforms.fmFinish);
+  }else{
+    assert.equal(shader.uniforms.fmFinish,ctx.POL.uFinish);
+    assert.equal(shader.uniforms.fmSolar,ctx.POL.uSunDir);
+    assert.equal(shader.uniforms.fmHaze,ctx.POL.uSky);
+    assert(shader.fragmentShader.indexOf('float fmCoverage=0.')<shader.fragmentShader.indexOf('fmCoverage=fmFinish'));
+    assert(shader.fragmentShader.includes('if(fmCoverage>.001)'));
+    assert.equal(shader.fragmentShader.match(/texture2D\(fmAggregate/g).length,2);
+  }
 }
 const image=createCanvas(80,80),g=image.getContext('2d');
 g.fillStyle='white';g.fillRect(0,0,80,80);
