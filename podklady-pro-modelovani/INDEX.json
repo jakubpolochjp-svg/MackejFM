@@ -4446,5 +4446,29 @@
     "manifest": "incoming-models/2026-12-28/batch-395/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_1177_PARTIAL_FACADE_NATIVE_EDGE_CANOPY_COLLISION_REVIEW"
+  },
+  {
+    "address": "Žižkova 436, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20189460",
+    "mapId": "BU.29274575",
+    "fallbackIds": [],
+    "sha256": "5c5febcaad544fd76f86fcfbc2aa59413297a0bafde097cefb3299764c284eba",
+    "gzipSHA256": "cf65756815ec54297bf4d48dd29285ca18e3ceb7b9b09a4df09d4cb3c1f6505a",
+    "path": "incoming-models/2026-12-28/batch-396/BP-20189460-zizkova-436-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-396/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_436_PARTIAL_CURRENT_FACADE_CANOPY_AND_NATIVE_ROOF_REVIEW"
+  },
+  {
+    "address": "tř. T. G. Masaryka 493, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20190034",
+    "mapId": "BU.29274623",
+    "fallbackIds": [],
+    "sha256": "58855323d3773e72eb9acf831cb6f2bec442cf04a05cf37e00d6785b9f1f8ec4",
+    "gzipSHA256": "8f4d0fd3bcea0e1771dd6fc8df1cc4161d632e6d4cb50b626f3a38c5eae10033",
+    "path": "incoming-models/2026-12-28/batch-397/BP-20190034-tgm-493-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-397/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_493_HISTORIC_SHARED_LEGAL_EDGES_NATIVE_ROOF_AND_ORNAMENT_REVIEW"
   }
 ]
