@@ -13084,6 +13084,104 @@
       ],
       "manifest": "incoming-models/2026-12-28/batch-203/manifest.json",
       "fingerprintSHA256": "63e6217178075aa1edcdbcc8556c40cc2241d540537d015346656c176c53cadd"
+    },
+    {
+      "modelId": "BP-20199171",
+      "id": "OB.114879834",
+      "kind": "outer",
+      "x": 3397.1890608294007,
+      "z": 2131.5438726884686,
+      "areaM2": 119.3929499994933,
+      "iou": 0.90084,
+      "sourceCoverage": 0.94957,
+      "mapCoverage": 0.9461,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          3404.4,
+          2127.0
+        ],
+        [
+          3404.0,
+          2134.4
+        ],
+        [
+          3400.0,
+          2134.1
+        ],
+        [
+          3399.8,
+          2136.6
+        ],
+        [
+          3398.4,
+          2136.5
+        ],
+        [
+          3398.3,
+          2138.2
+        ],
+        [
+          3395.5,
+          2138.2
+        ],
+        [
+          3395.6,
+          2136.7
+        ],
+        [
+          3394.1,
+          2136.6
+        ],
+        [
+          3394.2,
+          2133.9
+        ],
+        [
+          3390.4,
+          2133.6
+        ],
+        [
+          3391.0,
+          2126.2
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-204/manifest.json",
+      "fingerprintSHA256": "b97a18b326e8a92aca39fd1dc200a9d79305102311fdd06b3fb4f2136582b3f0"
+    },
+    {
+      "modelId": "BP-20207051",
+      "id": "OB.114879343",
+      "kind": "outer",
+      "x": 3536.048640626457,
+      "z": 2172.34458928201,
+      "areaM2": 619.8470000002565,
+      "iou": 0.96213,
+      "sourceCoverage": 0.98102,
+      "mapCoverage": 0.98037,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          3544.2,
+          2146.8
+        ],
+        [
+          3540.3,
+          2198.0
+        ],
+        [
+          3528.3,
+          2197.2
+        ],
+        [
+          3532.1,
+          2146.0
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-205/manifest.json",
+      "fingerprintSHA256": "1e3e1e20be860ab480470e72211dc7b7b297dcdd4fca324c079a9b491dc8ab94"
     }
   ]
 }
