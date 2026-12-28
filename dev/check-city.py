@@ -424,10 +424,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         'dot-kostikovo':('BU.29274723',[1821,1672,1808,1691,4,6]),
         'dot-masaryka':('BU.29275606',[1774,1684,1752,1676,3.8,5]),
         'dot-podebrad':('OB.91730314',[2200,1629,2218,1644,3.4,4]),
-        'dot-capka':('OB.91708553',[2460,1899,2437,1888,3,3]),
+        'dot-capka':('OB.91708553',[2456,1872,2437,1888,7,3]),
         'dot-alse':('OB.115220629',[2662,1251,2675,1236,3.2,3]),
         'dot-vysluni':('OB.115220278',[2686,1115,2701,1103,3.2,3]),
-        'dot-ctvrt':('OB.115220701',[2899,1242,2856,1181,44,2])
+        'dot-ctvrt':('OB.115220701',[2870,1194,2856,1181,14,2])
     }
     if '--dot' in sys.argv or '--dot-only' in sys.argv:
         selected={name:pose for name,(_,pose) in dot_views.items()}
