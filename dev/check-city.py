@@ -562,6 +562,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         gate=page.evaluate('squareRoute.gate()')
         (out/'gate.json').write_text(json.dumps(gate,indent=2))
         assert not gate['blocked'] and not gate['oldOpening'], gate
+    if '--matrices' in sys.argv:
+        matrices=page.evaluate('squareRoute.matrices()')
+        (out/'matrices.json').write_text(json.dumps(matrices,indent=2))
+        assert not matrices['mismatch'] and matrices['saved']>0, matrices
     if '--turn' in sys.argv:
         page.evaluate('squareRoute.setQuality(0)')
         turns=[]

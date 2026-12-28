@@ -87,3 +87,31 @@ window.squareRoute.gate=()=>{
   }
   return {blocked,oldOpening:accessible(1049,1057.6)};
 };
+
+// Compare both update paths on the same live scene, between animation frames.
+window.squareRoute.matrices=()=>{
+  const nodes=[],mismatch=[];
+  scene.updateMatrixWorld();
+  scene.traverse(o=>nodes.push(o));
+  const snapshot=nodes.map(o=>o.matrixWorld.clone());
+  scene.updateMatrixWorld(true);
+  nodes.forEach((o,i)=>{if(!o.matrixWorld.equals(snapshot[i]))mismatch.push(o.id);});
+  const proto=THREE.Matrix4.prototype,original=proto.multiplyMatrices;
+  let count=0,saved;
+  try{
+    proto.multiplyMatrices=function(a,b){count++;return original.call(this,a,b);};
+    scene.updateMatrixWorld(true);
+    const all=count;
+    count=0;
+    scene.updateMatrixWorld();
+    saved=all-count;
+  }finally{proto.multiplyMatrices=original;}
+  const times=[[],[]];
+  for(let i=0;i<24;i++){
+    const t=performance.now();
+    for(let n=0;n<4;n++)scene.updateMatrixWorld(!!(i%2));
+    times[i%2].push((performance.now()-t)/4);
+  }
+  const [incrementalMs,fullMs]=times.map(a=>a.sort((x,y)=>x-y)[6]);
+  return {nodes:nodes.length,mismatch,saved,incrementalMs,fullMs};
+};

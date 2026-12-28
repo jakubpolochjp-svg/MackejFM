@@ -6178,6 +6178,11 @@ async function bootCity(){
   arrFlush();             // v40: pooled old layers -> texture array tiles (after every batch has rendered)
   mapImage=mapBase();polGuard('init',polishInit);polGuard('ui',polishUiInit);
   polGuard('chunk',fmChunkBig);setTimeout(()=>polGuard('chunk',fmChunkBig),5000);setTimeout(()=>polGuard('chunk',fmChunkBig),20000);
+  // Three r160 forces every descendant's world matrix dirty if the root
+  // recomposes each frame. The city root is identity. Keep child updates enabled
+  // for actors, streaming, vehicles and explicitly changed transforms.
+  scene.updateMatrixWorld(true);
+  scene.matrixAutoUpdate=false;
   if(!accessible(state.x,state.z))throw new Error('Startovní pozice je mimo průchozí terén.');
   $('start').disabled=false;$('start').textContent='Hrát';
   window.FM_STARTUP.finish();
@@ -14795,7 +14800,17 @@ function polPerfMerge(){
     before+=g.children.filter(c=>c.isMesh).length;polMergeDedup(g);after+=g.children.filter(c=>c.isMesh).length;}
   // static world pieces (outer world, Místek, TGM façades): bake matrices once, skip per-frame compose (~7k objects/frame)
   let frozen=0;const freeze=o=>{if(!o||!o.parent)return;o.updateMatrixWorld(true);o.traverse(x=>{if(x.matrixAutoUpdate){x.matrixAutoUpdate=false;frozen++;}});};
-  for(const e of OUTER_CULL)freeze(e.o);
+  for(const e of OUTER_CULL){
+    freeze(e.o);
+    // Only the static batches built directly in world coordinates. A sphere
+    // around a long street can extend hundreds of metres beyond its ends.
+    const tag=e.o.userData.tag;
+    if(e.o.parent===scene&&(tag==='oldchunk'||tag?.startsWith?.('outer:'))){
+      const g=e.o.geometry;
+      if(!g.boundingBox)g.computeBoundingBox();
+      e.bounds=g.boundingBox;
+    }
+  }
   if(typeof SH!=='undefined')SH.groups.forEach(freeze);            // shop fronts, signs, façades (static)
   if(typeof CH!=='undefined')CH.groups.forEach(freeze);            // churches + castle (static)
   console.info('Místek perf merge: groups',groups,'meshes',before,'->',after,'frozen',frozen);
@@ -30168,6 +30183,11 @@ const FM167_RANGE={
  world:[250,350,500],trees:[130,185,275],trunks:[65,95,140],fog:[.0084,.006,.0042]
 };
 var OUTER_CULL_AT=0, FM167_VIEW_LAST=null;
+function cityBoundsInRange(box,p,range){
+  const x=Math.max(0,box.min.x-p.x,p.x-box.max.x);
+  const z=Math.max(0,box.min.z-p.z,p.z-box.max.z);
+  return x*x+z*z<=range*range;
+}
 function outerCull(){
  const now=performance.now(),p=camera.position,q=POL.quality, mode=!!state.mode,old=FM167_VIEW_LAST;
  FM_CITY_STREAM?.update(camera,q,now);
@@ -30191,7 +30211,8 @@ function outerCull(){
   }
   if(mode){e.o.visible=e.tree!=='trunk';continue;}
   const limit=e.tree==='crown'?crown:e.tree==='trunk'?trunk:e.far?Math.min(far,e.far):far;
-  const rr=e.r+limit+(e.o.visible&&!reset?(e.tree?16:30):0);
+  const range=limit+(e.o.visible&&!reset?(e.tree?16:30):0);
+  const rr=e.r+range;
   const dx=e.c.x-p.x,dz=e.c.z-p.z;
   if(e.o.cityStem)e.o.geometry=q>0?e.o.cityStem.near:e.o.cityStem.far;
   if(e.o.cityCrowns){
@@ -30199,7 +30220,7 @@ function outerCull(){
     const reach=e.r+(e.o.geometry===lod.near?110:90);
     e.o.geometry=q>0&&dx*dx+dz*dz<reach*reach?lod.near:lod.far;
   }
-  e.o.visible=dx*dx+dz*dz<rr*rr;
+  e.o.visible=dx*dx+dz*dz<rr*rr&&(!e.bounds||cityBoundsInRange(e.bounds,p,range));
  }
 }
 

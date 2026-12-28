@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const html=require('node:fs').readFileSync('Frydek-Mistek.html','utf8');
+const within=new Function(html.slice(html.indexOf('function cityBoundsInRange('),html.indexOf('function outerCull('))+'return cityBoundsInRange;')();
+const box={min:{x:-850,z:10},max:{x:810,z:15}};
+assert(within(box,{x:799,z:12},0));
+assert(within(box,{x:813,z:19},5));
+assert(!within(box,{x:813,z:19},4.99));
+assert(!within(box,{x:0,z:-510},500));
+assert(within(box,{x:0,z:-510},530));
+assert(!within(box,{x:-1000,z:-220},250));
