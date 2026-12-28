@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 330,
+  "models": [
+    {
+      "modelId": "BP-20199112",
+      "file": "modely/BP-20199112-nove-dvory-podhuri-1986-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 1986, Frýdek-Místek (Frýdek)",
+      "so": "20199112",
+      "am": "20435142",
+      "bu": "BU.2437007",
+      "fingerprintSHA256": "17bfbe2f86ecc0641af59861afd57b6bdf50287cbabaeb4d68155134e37482b0",
+      "bytes": 980500,
+      "pivotWGS84": [
+        18.373279302033044,
+        49.67510854601111
+      ],
+      "kotvaBpv": 303.8555908203125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.373231166248065,
+            49.67513933588453
+          ],
+          [
+            18.37322665892504,
+            49.675125914668705
+          ],
+          [
+            18.373210373882554,
+            49.67512817873061
+          ],
+          [
+            18.3731938010503,
+            49.67513051722229
+          ],
+          [
+            18.37317168407312,
+            49.67506659226189
+          ],
+          [
+            18.37320496774963,
+            49.67506192286159
+          ],
+          [
+            18.373328354743887,
+            49.6750444244323
+          ],
+          [
+            18.373368431640284,
+            49.67517430183293
+          ],
+          [
+            18.373290251698787,
+            49.67518525899434
+          ],
+          [
+            18.37327286380511,
+            49.67513305305573
+          ],
+          [
+            18.373231166248065,
+            49.67513933588453
+          ]
+        ]
+      ],
+      "areaM2": 131.72785000070817,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Podhůří 1986, Frýdek-Místek (Frýdek), SO20199112, BU.2437007, ADR 20435142, map OB.114879666, IoU 0.92053. 09/2025 veřejná panorama IAHZEGP75aZXrW3FsQrB-g (49.6749752,18.3732628 h0/pitch6) a -vdqJnhGR8GgGzl4O-qZ9g (49.6750685,18.3730391 h90 a h62/pitch6) potvrzují tradiční dům s drsnou světle šedozelenou omítkou, cihlovým červenohnědým soklem, dvěma dvojitými jižními okny a západním štítem s dvojitým horním oknem a nižší projekcí/třemi okenními skupinami. Červenohnědá profilovaná krytina, tři nativní střešní zóny. Neověřený severní objem a přesné výškové napojení při nízkých krajních návratech vyžaduje kontrolu; další fasády neutrální, pouze veřejný exteriér. Nativních DMP 527 paprsků: P90 všech 0.909348 m, max 7.129692 m, nízkých 30; vyšší návraty P90 0.496353 m max 3.320099 m; 10 kontrol otvorů či neprůhledných architektonických polí, 345 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199112-nove-dvory-podhuri-1986-studie-v1.glb.gz",
+      "compressedSHA256": "29735bf0c52995df52933716cc04367e29e5d36d45c3a267c207437ee38278af",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879666",
+        "iou": 0.9205276476798001
+      },
+      "addressAliases": [
+        "1986"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}
