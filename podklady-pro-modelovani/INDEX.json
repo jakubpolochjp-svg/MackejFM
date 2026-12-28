@@ -4410,5 +4410,17 @@
     "manifest": "incoming-models/2026-12-28/batch-392/manifest.json",
     "status": "MIXED_DATE_SOURCE_ONLY",
     "releaseGate": "BLOCKED_3904_HISTORICAL_2023_CURRENT_FACADE_NATIVE_EDGE_REVIEW"
+  },
+  {
+    "address": "Těšínská 1104, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193076",
+    "mapId": "BU.29274809",
+    "fallbackIds": [],
+    "sha256": "9f0a965bdb9d6fff0812f665021b392457ac2cd007317a0af916f4e387540494",
+    "gzipSHA256": "042fbb1c36367ecee34bb76ece050b23f14e2cd2d21fb5c349cc20817cc8f8a5",
+    "path": "incoming-models/2026-12-28/batch-393/BP-20193076-tesinska-1104-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-393/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1104_MANSARD_SOURCE_NATIVE_LOCAL_HEIGHT_CONFLICT_REVIEW"
   }
 ]
