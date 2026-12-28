@@ -28,12 +28,34 @@ for(let pass=0;pass<2;pass++){
   results.push([pass,q,camera.far,buffer.filter((v,i)=>i%4===3&&v===0).length]);
  }
 }
-return results;
+""" + section('const CITY_AIR_GLSL=', 'let renderer;') + """
+scene.remove(sky);
+scene.fog.color.set(0xffffff);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshBasicMaterial({color:0}));
+scene.add(wall);
+const pixel=new Uint8Array(4);
+function probe(h,yaw,range,density=.006){
+ camera.position.set(0,h,0);
+ camera.rotation.set(0,yaw,0);
+ wall.position.set(0,h,-range);
+ scene.fog.density=density;
+ renderer.render(scene,camera);
+ const pt=wall.position.clone().project(camera);
+ gl.readPixels(Math.floor(128*(1+pt.x)),64,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+ return pixel[0];
+}
+return {results,heights:[5,40,80].map(h=>probe(h,0,145)),
+        rotated:probe(40,.65,145),near:probe(5,0,8),
+        map:[5,80].map(h=>probe(h,0,145,.00013))};
 }"""
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
     page=browser.new_page()
-    rows=page.evaluate(code)
-    print(rows)
+    result=page.evaluate(code)
+    print(result)
+    rows=result['results']
+    low,hill,high=result['heights']
+    assert low>hill>high>0 and abs(result['rotated']-hill)<=2
+    assert result['near']<=2 and result['map'][0]==result['map'][1]
     assert len(rows)==6 and all(not row[-1] for row in rows)
     browser.close()
