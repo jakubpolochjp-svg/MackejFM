@@ -2178,5 +2178,17 @@
     "manifest": "incoming-models/2026-12-28/batch-198/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_765_REAR_DORMER_ELEVATIONS_AND_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 2544/2545, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20204272",
+    "mapId": "BU.29275785",
+    "fallbackIds": [],
+    "sha256": "9636e171803173d411f26c16835c008ee422aaf2b1b85f771dbc2935f53793fd",
+    "gzipSHA256": "51483d5b621bfb24254bd856ab793f58fb051851e9b747676f889622b9e80199",
+    "path": "incoming-models/2026-12-28/batch-199/BP-20204272-slezska-2544-2545-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-199/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2544_2545_REAR_AND_WEBGL_REVIEW"
   }
 ]

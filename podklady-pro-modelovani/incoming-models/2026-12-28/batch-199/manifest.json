@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August 2025 public street view + official orthophoto",
+  "batch": 199,
+  "models": [
+    {
+      "modelId": "BP-20204272",
+      "file": "modely/BP-20204272-slezska-2544-2545-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2544/2545, Frýdek-Místek (Frýdek)",
+      "so": "20204272",
+      "am": "20440383",
+      "bu": "BU.2109366",
+      "fingerprintSHA256": "9636e171803173d411f26c16835c008ee422aaf2b1b85f771dbc2935f53793fd",
+      "bytes": 1232680,
+      "pivotWGS84": [
+        18.360057669424776,
+        49.67754045882268
+      ],
+      "kotvaBpv": 299.7730712890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360203666341405,
+            49.677564763517566
+          ],
+          [
+            18.360184845623074,
+            49.677568330085435
+          ],
+          [
+            18.359970486295243,
+            49.67760833186448
+          ],
+          [
+            18.359951953366092,
+            49.67761182399553
+          ],
+          [
+            18.359945691485194,
+            49.67761292324961
+          ],
+          [
+            18.35984298116775,
+            49.677630643328534
+          ],
+          [
+            18.359823998643797,
+            49.677587550683235
+          ],
+          [
+            18.359801696036076,
+            49.6775368763152
+          ],
+          [
+            18.360263749722517,
+            49.677450766241556
+          ],
+          [
+            18.360272014622584,
+            49.67744923575801
+          ],
+          [
+            18.360313242058158,
+            49.67754345055101
+          ],
+          [
+            18.36029172800801,
+            49.67754741037798
+          ],
+          [
+            18.360203666341405,
+            49.677564763517566
+          ]
+        ]
+      ],
+      "areaM2": 387.1813999983422,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 2544 a 2545 ve Frýdku. Obě adresy RÚIAN AM20440383/20440391 náležejí jedné právní stavbě SO20204272 / BU.2109366, mapová BU.29275785 IoU .932442; pouze jeden GLB a dva aliasy, nezdvojovat. Srpen 2025 veřejné panorama 0JOsdttr69YJGw79s1iBsg [49.6777465,18.3600817] h209/177 a nd6xzK3ogDa4i1L37d1T8g [49.6776933,18.3603526] h~230/183, potvrzuje čtyři řady dvojitých bílých oken, dvě tmavší šedomodré svislé plochy se třemi odsazenými okny, úzká boční okna, světle šedomodrou omítku, tmavý sokl, červenooranžovou krajní linku a ploché zastřešení. Září 2025 YXMFjIvDUJ9pQeam0EhhZw [49.6775135,18.3604199] h239–286 potvrzuje slepou šedomodrou východní stěnu s lososovými krajními pásy a jediné viditelné malé soklové okno. Západní krajní okenní osa a zadní průčelí jsou zakryté; západní slepé pole a celý zadní objem neutrální, pouze doložená geometrie. Vlastní procedurální materiály a zapuštěná neprůhledná PBR skla, rámy a parapety, migrovat s nezávislou vizuální kontrolou a zachovat případné přesnější dosavadní zadní/boční detaily. 1548 nativních DMP paprsků, nula miss, P90 .137 m/max 1.191 m, nula nízkých návratů, 93 Blender reimport kontrol zasklení max 1.92e-6m, 2274 trojúhelníků, šest offline renderů vizuálně zkontrolováno, nulové koplanární překryvy. Pouze veřejný exteriér, žádné interiéry, soukromé zázemí, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci, skutečná hra ani FPS nebyly ověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204272-slezska-2544-2545-studie-v1.glb.gz",
+      "compressedSHA256": "51483d5b621bfb24254bd856ab793f58fb051851e9b747676f889622b9e80199",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275785",
+        "iou": 0.932442
+      },
+      "addressAliases": [
+        "2544",
+        "2545"
+      ],
+      "addressPointAliases": [
+        "20440383",
+        "20440391"
+      ],
+      "releaseGate": "BLOCKED_2544_2545_REAR_AND_WEBGL_REVIEW"
+    }
+  ]
+}
