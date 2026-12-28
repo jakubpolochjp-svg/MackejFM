@@ -115,3 +115,15 @@ window.squareRoute.matrices=()=>{
   const [incrementalMs,fullMs]=times.map(a=>a.sort((x,y)=>x-y)[6]);
   return {nodes:nodes.length,mismatch,saved,incrementalMs,fullMs};
 };
+
+// Disposable browser profile only. Run after the last camera capture.
+window.squareRoute.trauma=async car=>{
+  MS.money=640;MS.dead=false;MS.active=null;
+  state.driving=car;
+  if(car)vehicle.speed=12;
+  msDie(car?'car':'foot');
+  msDie('duplicate');
+  await new Promise(resolve=>setTimeout(resolve,1900));
+  return {x:state.x,z:state.z,hp:MS.hp,money:MS.money,dead:MS.dead,driving:state.driving,
+    free:accessible(state.x,state.z),wing:hospitalNearest(state)?.[0],doors:[...hospitalLabels.keys()]};
+};

@@ -4930,6 +4930,226 @@ function attachCityModel(b){
   }
   return false;
 }
+// Frýdek hospital. Existing surveyed footprints, official pavilion directory
+// and design references in dev/hospital.md. No imported map or photo pixels.
+const CLINIC=[
+ ['H','Urgentní příjem','Chirurgicko-traumatologická a interní část v 1. NP. Akutní úrazy, neurologické vyšetření a příjem pacientů. Ortopedie a traumatologie v bloku F/H.',1651,502],
+ ['F','Chirurgie a gastrocentrum','Beskydské gastrocentrum, endoskopie, chirurgie, operační sály, sterilizace, interna I, stoma poradna, urologie a ortopedie v bloku F/H.',1630,496],
+ ['G','CT a spánková ambulance','Výpočetní tomografie a vyšetření poruch spánku.',1655,456],
+ ['A','Oční a dětské oddělení','Beskydské oční centrum, specializované oční ambulance, dětská denní klinika, lůžka, dětská JIP a rehabilitace.',1515,552],
+ ['B','Neurologie, ORL a ambulance','Neurologie, EEG, EMG, ORL, interna III, novorozenci, intenzivní péče, gynekologie, endometrióza, dětské ambulance, chirurgické poradny a chirurgie hlavy a krku.',1538,534],
+ ['C','Interna II a jednodenní péče','Interní lůžková stanice, porodní ambulance, dětská gynekologie, praktický lékař pro děti a sportovní poradna.',1564,515],
+ ['D','Kardiologie a ARO','Anesteziologie a resuscitace, bolest na hrudi, srdeční selhání, cévní vstupy, angiologie, koronární CT, porodní sál a metabolická poradna.',1561,475],
+ ['E','Lékárna a radiologie','Výdej léků, rentgen, ultrazvuk, denzitometrie a nutriční ambulance.',1593,505],
+ ['I','Magnetická rezonance','Plicní a geriatrická ambulance, alergologie, imunologie, lipidémie, odvykání kouření a praktický lékař.',1683,488],
+ ['J','Diabetologie a stomatologie','Péče o diabetiky, zubní ambulance a dentální hygiena.',1735,471],
+ ['L','Centrum duševního zdraví','Beskydské centrum duševního zdraví, denní místnost, psychiatrická a psychologická péče.',1600,656],
+ ['O','Onkologie a laboratoře','Klinická onkologie, biologická léčba, odběry krve, laboratorní diagnostika, neurologický stacionář, dětská oční ambulance a léčba bolesti.',1505,455],
+ ['P','Patologie','Oddělení patologie a diagnostika tkání.',1751,515],
+ ['R','Plicní oddělení','Plicní lůžková péče ve společném interním fondu a ředitelství nemocnice.',1688,584],
+ ['S','Dialýza a nukleární medicína','Hemodialýza, nefrologie, nukleární medicína, psychologie a psychiatrie včetně dětí a dorostu.',1523,451],
+ ['T','Dlouhodobá péče','Oddělení dlouhodobé následné péče, stanice 3 a 4.',1711,541],
+ ['V','Následná intenzivní péče','NIP, dlouhodobá intenzivní ošetřovatelská péče a dlouhodobá následná péče 1 a 2.',1703,642],
+ ['Z','Záchytná stanice','Protialkoholní záchytná stanice.',1588,369]
+];
+const CLINIC_IDS={29275546:'ABCD',30924006:'E',31207243:'FHG',30964345:'I',29274490:'I',
+ 30353694:'J',29274424:'L',30964343:'O',30403868:'P',29274488:'R',29968504:'S',
+ 30924010:'T',29274487:'V',29276344:'Z'};
+const hospitalPosts=[],hospitalLabels=new Map();
+function hospitalWing([id,,rings,base,ref]){
+ const wing=CLINIC_IDS[id.slice(3)];
+ if(!wing||id.slice(0,3)!=='BU.')return false;
+ const p=rings[0],main=wing==='FHG',skyway=wing==='T'&&p[0][0]<1695;
+ const mid=p.reduce((q,v)=>[q[0]+v[0]/p.length,q[1]+v[1]/p.length],[0,0]);
+ const heights=p.map(v=>groundMesh(...v)),low=Math.min(...heights),high=Math.max(...heights);
+ const top=Math.max(high+3.4,ref),bottom=skyway?high+3.3:low-1;
+ const floors=Math.max(1,Math.round((top-high)/3.65));
+ const seed=rng(Number(id.slice(3))),shell=new THREE.Group(),parts=[],lights=[];
+ const stone=main?'#e7c889':wing==='ABCD'?'#f0e2c8':'#dedbd0';
+ const ink='#294253',metal='#61737c',white='#eaf0eb',red='#bc282c';
+ const face=(x,z,nx,nz)=>({x,z,nx,nz,ry:Math.atan2(nx,nz)});
+ function at(f,u,d){return [f.x+u*f.nz+d*f.nx,f.z-u*f.nx+d*f.nz];}
+ function box(f,u,d,y,w,h,t,c,lit=false){
+   const [x,z]=at(f,u,d);(lit?lights:parts).push([x,y,z,f.ry,w,h,t,c]);
+ }
+ function plate(f,label,sub,u,d,y,w,h,bg=ink){
+   const [x,z]=at(f,u,d);
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),labelMaterial(label,'#fff',bg,sub));
+   m.position.set(x,y,z);m.rotation.y=f.ry;m.userData.tag='hospital-sign';shell.add(m);
+ }
+ const origin=face(0,0,0,1);
+ const outline=p.map(([x,z])=>new THREE.Vector2(x,z));
+ const triangles=THREE.ShapeUtils.triangulateShape(outline,[]);
+ const roof=new THREE.BufferGeometry();
+ roof.setAttribute('position',new THREE.Float32BufferAttribute(p.flatMap(([x,z])=>[x,top,z]),3));
+ roof.setIndex(triangles.flat());roof.computeVertexNormals();
+ shell.add(new THREE.Mesh(roof,new THREE.MeshLambertMaterial({color:'#737c80',side:THREE.DoubleSide})));
+ const entrances=wing==='ABCD'?{22:'A',27:'B',34:'C',44:'D'}:main?{39:'F',46:'H',82:'G'}:
+   ({29276344:{10:'Z'},30924006:{17:'E'},30964345:{5:'I'},30353694:{1:'J'},29274424:{3:'L'},30964343:{7:'O'},
+     30403868:{7:'P'},29274488:{8:'R'},29968504:{2:'S'},30924010:skyway?{}:{14:'T'},29274487:{8:'V'}}[id.slice(3)]||{});
+ for(let i=0;i<p.length;i++){
+   const a=p[i],b=p[(i+1)%p.length],L=dist(a,b);if(L<.01)continue;
+   const x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;
+   let nx=(b[1]-a[1])/L,nz=(a[0]-b[0])/L;
+   if(solid(x+.05*nx,z+.05*nz,rings)){nx=-nx;nz=-nz;}
+   const f=face(x,z,nx,nz),key=entrances[i],y=groundMesh(x,z);
+   box(f,0,-.11,(top+bottom)/2,L+.05,top-bottom,.22,stone);
+   box(f,0,0,top+.13,L+.13,.29,.26,metal);
+   if(L<2.1)continue;
+   if(!skyway)box(f,0,0,(y+.53+bottom)/2,L,y+.53-bottom,.085,'#968e80');
+   const cols=Math.max(1,Math.floor(L/(main?1.8:2.48))),step=L/cols;
+   for(let j=skyway?0:1;j<floors;j++){
+     const wy=skyway?(bottom+top)/2:top-(j-.42)*((top-high)/floors);
+     if(wy<bottom+.9||wy<y+3.5&&!skyway)continue;
+     box(f,0,.045,wy,L-.22,1.65,.105,main?metal:'#cdc6b7');
+     for(let k=0;k<cols;k++){
+       const u=(k+.5)*step-L*.5,w=step*(main?.93:.76);
+       box(f,u,.116,wy,w,1.43,.055,seed()>.5?'#435669':'#314759');
+       if(seed()<.18)box(f,u,.153,wy,w-.13,1.23,.025,'#ffdea2',true);
+       box(f,u+.16*w,.18,wy,.054,1.45,.045,white);
+       if(seed()<.33)box(f,u,.193,wy+.48,w,.43,.045,'#9dacaf');
+     }
+     box(f,0,.15,wy-.82,L,.085,.29,white);
+     if(skyway)break;
+   }
+   if(skyway)continue;
+   if(!key){
+     if(L>4.5)for(let k=0;k<cols;k++)box(f,(k+.5)*step-L*.5,.065,y+1.81,step*.68,1.47,.085,ink);
+     continue;
+   }
+   const urgent=key==='H', w=urgent?9.8:Math.min(7,L-.25),d=urgent?4.1:1.75;
+   const unit=CLINIC.find(r=>r[0]===key),accent=urgent?red:key==='E'?'#15795b':'#176077';
+   hospitalLabels.set(key,at(f,0,d+.8));
+   box(f,0,.09,y+1.41,w,2.88,.23,ink);
+   for(let k=0;k<6;k++){
+     const u=(k-2.5)*w/6;
+     box(f,u,.24,y+1.37,w/6-.09,2.58,.05,k===2||k===3?'#608491':'#466071');
+     box(f,u,.28,y+1.1,w/6-.08,.095,.04,urgent?'#f6c443':white);
+   }
+   box(f,0,d/2,y+3.06,w+.52,.35,d,metal);
+   box(f,0,d-.07,y+3.24,w+.53,.91,.2,accent);
+   plate(f,urgent?'H   +   URGENTNÍ PŘÍJEM':key+'   '+unit[1].toUpperCase(),urgent?'CHIRURGIE   •   TRAUMATOLOGIE     /     24 h':'',0,d+.045,y+3.24,w+.44,.9,accent);
+   for(const side of [-1,1]){
+     const u=side*(w*.5-.19),q=at(f,u,d-.45),gy=groundMesh(...q);
+     box(f,u,d-.45,(gy+y+3)/2,.18,y+3.2-gy,.2,ink);
+     hospitalPosts.push(q);
+     box(f,side*w*.25,d*.5,y+2.86,w*.42,.065,.22,'#fff4d8',true);
+   }
+   if(urgent){
+     mkSurface([at(f,-6,-.1),at(f,6,-.1),at(f,6,9),at(f,-6,9)],'slab',.042,1.2);
+     plate(f,'TRAUMATOLOGIE','',0,.35,y+2.48,4.2,.43,red);
+     box(f,0,.34,y+1.94,3.8,.14,.12,'#ffc635');
+     for(let j=0;j<2;j++)box(f,-1.7+3.4*j,.34,y+1.22,.11,2.45,.12,white);
+   }
+ }
+ if(main){
+   // Elevated disk and steel supports over the H wing.
+   const cx=1650,cz=486;
+   function cylinder(r,h,x,y,z,c,n=48){
+     const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,n),new THREE.MeshLambertMaterial({color:c}));
+     m.position.set(x,y,z);shell.add(m);return m;
+   }
+   cylinder(13.6,.59,cx,top+2.12,cz,metal);
+   const pad=document.createElement('canvas');pad.width=pad.height=512;
+   const g=pad.getContext('2d');g.fillStyle='#395f60';g.fillRect(0,0,512,512);
+   g.strokeStyle='#ffcb53';g.lineWidth=10;g.beginPath();g.arc(256,256,216,0,Math.PI*2);g.stroke();
+   g.fillStyle='white';g.fillRect(206,98,100,316);g.fillRect(98,206,316,100);
+   g.fillStyle='#b42329';g.font='bold 124px sans-serif';g.textAlign='center';g.fillText('H',256,300);
+   const disk=new THREE.Mesh(new THREE.PlaneGeometry(27,27),new THREE.MeshLambertMaterial({map:texture(pad),alphaTest:.5}));
+   g.globalCompositeOperation='destination-in';g.beginPath();g.arc(256,256,256,0,Math.PI*2);g.fill();
+   disk.rotation.x=-Math.PI/2;disk.position.set(cx,top+2.43,cz);shell.add(disk);
+   for(let k=0;k<24;k++){
+     const a=k*Math.PI/12,f=face(cx,cz,Math.sin(a),Math.cos(a));
+     box(f,0,10,top+.95,.27,1.9,.27,metal);
+     box(f,0,7,top+1.78,.22,.33,13.2,ink);
+     box(f,0,13.47,top+2.49,.18,.19,.18,'#ff4433',true);
+   }
+   for(const [x,z] of [[1640.5,502.1],[1662,479.9]]){
+     const y=groundMesh(x,z);
+     cylinder(2.93,top-y,x,(top+y)/2,z,'#385567',18);
+     for(let j=0;j<18;j++){
+       const a=j*Math.PI/9,f=face(x,z,Math.sin(a),Math.cos(a));
+       box(f,0,2.93,(top+y)/2,.095,top-y,.12,metal);
+       for(let n=0;n<floors;n++)box(f,0,2.9,top-n*(top-y)/floors,1.06,.15,.25,metal);
+     }
+   }
+ }
+ for(const [x,z] of p.filter((_,i)=>i%6===0)){
+   const a=x*.68+mid[0]*.32,b=z*.68+mid[1]*.32;
+   if(!solid(a,b,rings)||!solid(a+1.8,b+1.1,rings)||!solid(a-1.8,b-1.1,rings))continue;
+   box(origin,a,b,top+.56,3.4,1.1,2.1,'#a6abac');
+   for(let j=0;j<6;j++)box(origin,a,b-.82+.32*j,top+1.14,3.1,.09,.13,metal);
+ }
+ const tmp=new THREE.Object3D(),color=new THREE.Color();
+ for(const list of [parts,lights]){
+   if(!list.length)continue;
+   const lit=list===lights,mat=lit?new THREE.MeshBasicMaterial():new THREE.MeshLambertMaterial();
+   const m=new THREE.InstancedMesh(new THREE.BoxGeometry(),mat,list.length);
+   list.forEach(([x,y,z,ry,w,h,d,c],i)=>{
+     tmp.position.set(x,y,z);tmp.rotation.set(0,ry,0);tmp.scale.set(w,h,d);tmp.updateMatrix();
+     m.setMatrixAt(i,tmp.matrix);m.setColorAt(i,color.set(c));
+   });
+   m.computeBoundingSphere();m.userData.tag='hospital';shell.add(m);
+   if(lit)m.onBeforeRender=()=>mat.color.setScalar(.23+.7*lighting.night);
+ }
+ shell.name='Nemocnice '+wing;scene.add(shell);
+ const r=Math.max(...p.map(v=>dist(v,mid)))+Math.max(14,top-low);
+ OUTER_CULL.push({o:shell,c:new THREE.Vector3(mid[0],(top+low)/2,mid[1]),r});
+ return true;
+}
+function hospitalBlocked(x,z,r){
+ return x>1450&&x<1790&&z>345&&z<690&&hospitalPosts.some(([a,b])=>(x-a)**2+(z-b)**2<(r+.15)**2);
+}
+function hospitalNearest(p){
+ let best=null,dd=26;
+ for(const row of CLINIC){
+   const [x,z]=hospitalLabels.get(row[0])||row.slice(3);
+   const d=(p.x-x)**2+(p.z-z)**2;
+   if(d<dd*dd){dd=Math.sqrt(d);best=row;}
+ }
+ return best;
+}
+function hospitalUI(){
+ const dock=document.createElement('button'),sheet=document.createElement('dialog');
+ dock.type='button';dock.id='clinicDock';dock.hidden=true;
+ dock.style.cssText='position:fixed;left:50%;bottom:11%;transform:translateX(-50%);z-index:28;background:#123d4c;color:white;border:1px solid #85babc;border-radius:10px;padding:10px 15px;font:600 14px system-ui;cursor:pointer;max-width:90vw';
+ sheet.style.cssText='width:min(590px,88vw);max-height:76vh;padding:0;background:#f1f6f6;color:#15394a;border:0;border-radius:16px;font:15px/1.45 system-ui;box-shadow:0 12px 90px #0009';
+ sheet.innerHTML='<header style="position:sticky;top:0;padding:16px 20px;color:white;background:#123d4c"><button style="float:right;padding:8px;cursor:pointer" type="button">Zavřít</button><b>Nemocnice Frýdek-Místek</b><br>Herní průvodce areálem · vyber cíl</header><section style="padding:6px 16px 18px"></section>';
+ document.body.append(dock,sheet);
+ let target=null;
+ function open(){
+   if(sheet.open){sheet.close();return;}
+   if(document.pointerLockElement)document.exitPointerLock();
+   clearWalk();keys.clear();dragging=null;
+   const body=sheet.querySelector('section');body.replaceChildren();
+   for(const row of CLINIC){
+     const [id,title,details]=row,b=document.createElement('button');
+     b.type='button';b.style.cssText='cursor:pointer;display:block;width:100%;text-align:left;white-space:normal;background:transparent;color:inherit;padding:12px 0;border:none;border-bottom:1px solid #c0d0d5;font:inherit;height:auto';
+     b.innerHTML='<strong style="display:inline-block;text-align:center;width:34px;background:'+(id==='H'?'#ab2633':'#156658')+';color:white;border-radius:6px;margin-right:10px;padding:6px 0">'+id+'</strong><b>'+title+'</b><div style="padding-left:44px">'+details+'</div>';
+     b.onclick=()=>{target=target===row?null:row;sheet.close();};body.append(b);
+   }
+   sheet.showModal();sheet.scrollTop=0;
+ }
+ dock.onclick=open;sheet.querySelector('button').onclick=()=>sheet.close();
+ addEventListener('keydown',e=>{
+   if(sheet.open&&e.code!=='Tab'&&e.code!=='Enter'){e.stopImmediatePropagation();if(e.code==='Escape'||e.code==='KeyY')sheet.close();return;}
+   if(e.code==='KeyY'&&!e.repeat&&!dock.hidden){e.preventDefault();open();}
+ },true);
+ return ()=>{
+   const p=activePosition(),visible=state.active&&!state.mode&&!MS.dead&&p.x>1420&&p.x<1800&&p.z>340&&p.z<702&&$('garagePanel').hidden;
+   dock.hidden=!visible;
+   if(!visible){if(sheet.open)sheet.close();target=null;return;}
+   let label='✚  Oddělení · Y';
+   if(target){
+     const [x,z]=hospitalLabels.get(target[0])||target.slice(3);
+     const d=Math.hypot(x-p.x,z-p.z),angle=Math.atan2(x-p.x,p.z-z)-p.yaw;
+     label=target[0]+' · '+target[1]+'  '+(d<6?'✓':('↑↗→↘↓↙←↖'[(Math.round(angle*4/Math.PI)%8+8)%8]+' '+Math.round(d)+' m'))+' · Y';
+   }
+   if(dock.textContent!==label)dock.textContent=label;
+ };
+}
+let hospitalTick;
+
 function roofModel(b) {
   const [id, name, rings, base, ref, fallback]=b;
   if(id==='BU.29288495'){an689Index(b);an689Make(b);return;}
@@ -4937,6 +5157,7 @@ function roofModel(b) {
   indexBuilding(b);
   // Visual-only substitution: same original record and index, no new collider.
   if(attachCityModel(b))return;
+  if(hospitalWing(b))return;
   if(PEK_191[id]&&pek191(b))return;
   if(id==='BU.29276271'&&sl124Pekar(b))return;
   if(id==='BU.29276272'&&sl129Pekar(b))return;
@@ -5549,6 +5770,9 @@ function drawMapOld(){
 }
 function localLabel(){
   const p=activePosition();
+  if(p.x>1420&&p.x<1800&&p.z>340&&p.z<702){
+    const row=hospitalNearest(p);if(row)return row[0]+' · '+row[1];
+  }
   const close=[...curated,...landmarkSpecs.map(mark=>[mark.name,...mark.pos])].map(([name,x,z])=>[name,Math.hypot(x-p.x,z-p.z)]).sort((a,b)=>a[1]-b[1])[0];
   if(close[1]<34)return close[0];
   const road=state.driving?roadAt(p.x,p.z):null;
@@ -11712,7 +11936,7 @@ function buildLandmarks(){
       box(w,.038,.069,x+nx*1.57,y+4.45,z+nz*1.57,mat('#d4d0bb'),rotation);
     }
   }
-  signOnWall(landmarkSpecs[11],'NEMOCNICE','#f8f5ec','#315c78',11,1.65,3.2,'FRÝDEK-MÍSTEK');
+  // Hospital signs are part of their respective pavilion entrances.
   signOnWall(landmarkSpecs[12],'AUTOBUSOVÉ NÁDRAŽÍ','#fff9e7','#42565e',14.2,1.5,3.2);
   const station=signOnWall(landmarkSpecs[13],'FRÝDEK–MÍSTEK','#fff5da','#325877',11,1.15,4.45);
   if(station){
@@ -12555,6 +12779,7 @@ function actorOnEdge(actor){
   return {x:px,z:pz,y:deck??groundMesh(px,pz)};
 }
 function cityCollision(x,z,y,radius,ignore=null,motorOnly=false){
+  if(hospitalBlocked(x,z,radius))return true;
   if(altan238Blocks(x,z,y,radius,motorOnly))return true;
   if(tes213Blocks(x,z,y,radius))return true;
   if(mk217Blocks(x,z,y,radius))return true;
@@ -42990,7 +43215,16 @@ addEventListener('keydown',e=>{
 // ================= MISSIONS · health, enemies, AI drivers, multi-stage jobs =================
 const MS={hp:100,armor:0,hurtAt:-99,money:0,done:{},active:null,stage:null,stageIndex:0,t:0,beacons:[],pins:[],foes:[],cars:[],walkers:[],
   hud:null,heat:0,carHp:100,dead:false,offer:null,lastF:0,prompt:'',crates:[]};
-const MS_HOSPITAL=[1688,630];
+const MS_HOSPITAL=[1688,630]; // keep the existing witness mission in place
+function traumaSpawn(){
+ const entrance=hospitalLabels.get('H')||[1652.9,507.4];
+ state.level=null;
+ for(const [a,b] of [[0,2],[1,1],[-1,1],[0,4],[-2,3],[2,3],[-3,5],[3,5]]){
+   const x=entrance[0]+a-.31*b,z=entrance[1]+b+.31*a;
+   if(accessible(x,z))return [x,z];
+ }
+ return msSafeSpot([entrance[0],entrance[1]+3]);
+}
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ms$=id=>document.getElementById(id);
 const msFmt=s=>Math.max(0,Math.floor(s/60))+':'+String(Math.max(0,Math.floor(s%60))).padStart(2,'0');
@@ -43154,13 +43388,19 @@ function msHurt(amount,source){
   if(MS.hp<=0)msDie(source);
 }
 function msDie(source){
+  if(MS.dead)return;
   MS.dead=true;MS.hp=0;
+  fmAirAssistAbort();
+  if(state.driving){vehicle.speed=vehicle.wAng=0;state.driving=false;chaseReady=false;}
+  clearWalk();keys.clear();
   if(typeof heliAbort==='function')heliAbort();
   if(MS.active)msFail(source==='car'?'Tvoje auto bylo zničeno.':'Zemřel jsi.');
-  const card=ms$('msCard');card.innerHTML='<span class="cap">Nemocnice Frýdek</span><b>Zraněn</b><p>Probouzíš se v nemocnici. Léčba stála 300 Kč.</p>';card.className='show fail';
+  const card=ms$('msCard');card.innerHTML='<span class="cap">Nemocnice Frýdek-Místek · H</span><b>Traumatologie</b><p>Ošetření na urgentním příjmu · '+Math.min(300,MS.money)+' Kč</p>';card.className='show fail';
   setTimeout(()=>{
     if(state.driving){vehicle.speed=0;state.driving=false;}
-    state.x=MS_HOSPITAL[0];state.z=MS_HOSPITAL[1];state.level=null;state.yaw=0;state.pitch=0;
+    state.kp93=state.mary94=null;
+    [state.x,state.z]=traumaSpawn();state.yaw=Math.atan2(1654-state.x,state.z-502.8);state.pitch=0;
+    clearWalk();keys.clear();dragging=null;chaseReady=false;OUTER_CULL_AT=-Infinity;
     MS.hp=100;MS.armor=0;MS.carHp=100;MS.money=Math.max(0,MS.money-300);MS.dead=false;msSave();
     setTimeout(()=>card.className='',3500);
   },1600);
@@ -43829,6 +44069,7 @@ function msShowList(){
   ms$('msList').hidden=false;
 }
 function missionsFrame(dt){
+  (hospitalTick??=hospitalUI())();
   talk187Pulse();
   if(!MS.hudReady){if(!ms$('msHud'))return;MS.hudReady=true;}
   const playing=state.active&&!state.mode&&$('garagePanel').hidden;

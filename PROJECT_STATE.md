@@ -1,4 +1,6 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Nemocnice a traumatologie
+- V areálu otevře Y průvodce 18 pavilony. Po smrti se hráč vrací u urgentu H. Viz dev/hospital.md a dev/check-city.py --hospital.
 ## CITY732 · výškový opar a horizont
 - Při zapnutém vzhledu města se mlha mění podle délky paprsku a jeho průchodu vrstvou mezi výškami 8 a 65 m v souřadnicích hry. Výška vrstvy je výtvarná volba podle terénu. Plynulejší přechod do barvy oblohy a teplejší soumrak. Mapa zachovává původní výpočet. Bez objemových stínů a světelných paprsků.
 - dev/check-sky.py ověřil oblohu ve třech kvalitách, hodnoty mlhy na černé stěně 145 m daleko ve třech výškách 211, 169, 126 a po otočení ve střední výšce 169. Ověřen blízký detail a mapa.

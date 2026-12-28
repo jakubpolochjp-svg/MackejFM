@@ -415,6 +415,11 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     if '--drive-only' in sys.argv:
         assert '--drive' in sys.argv
         shots={'vykon':shots['centrum']}
+    if '--hospital' in sys.argv:
+        shots={'areal':[1695,643,1596,476,126,5],
+               'urgent':[1657,517,1651,502,2,3.8],
+               'park':[1571,552,1577,502,2,7],
+               'heliport':[1674,531,1640,479,43,16]}
     hours={}
     if '--light-cycle' in sys.argv:
         for period,clock in [('soumrak','17:15'),('noc','21:16')]:
@@ -558,6 +563,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         eagerQA=page.evaluate('ids=>squareRoute.eagerQA(ids)',ids)
         (out/'eager-qa.json').write_text(json.dumps(eagerQA,indent=2))
         assert len(eagerQA)==20 and all(m['near'] and m['far'] and m['parent'] and m['visible'] and m['finite'] and m['groups'] and not m['glError'] for m in eagerQA),eagerQA
+    if '--hospital' in sys.argv:
+        arrivals=[page.evaluate('car=>squareRoute.trauma(car)',car) for car in [False,True]]
+        (out/'trauma.json').write_text(json.dumps(arrivals,indent=2))
+        assert all(r['hp']==100 and r['money']==340 and r['free'] and not r['driving'] and not r['dead'] and r['wing']=='H' and set(r['doors'])==set('ABCDEFGHIJLOPRSTVZ') for r in arrivals),arrivals
     if '--gate' in sys.argv:
         gate=page.evaluate('squareRoute.gate()')
         (out/'gate.json').write_text(json.dumps(gate,indent=2))
