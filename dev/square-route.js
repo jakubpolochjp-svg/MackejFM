@@ -77,3 +77,13 @@ window.squareRoute.draws=()=>{
   }
   return [...rows.values()].sort((a,b)=>b.triangles-a.triangles).slice(0,20);
 };
+
+// Walk from the courtyard through the imported portal and check the former blind arch.
+window.squareRoute.gate=()=>{
+  const blocked=[];
+  for(let i=0;i<=60;i++){
+    const x=1038+i*.25,z=1052.84+(x-1050.8)*.158;
+    if(!accessible(x,z))blocked.push([x,z]);
+  }
+  return {blocked,oldOpening:accessible(1049,1057.6)};
+};

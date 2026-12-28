@@ -158,6 +158,9 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         'sever':[1110,1054,1114,1043,1.65,2.1],
         'brana':[1059,1057,1046,1052,1.65,2.1],
     }
+    if '--gate' in sys.argv:
+        shots={'brana':shots['brana'],'prujezd':[1046,1052.08,1036,1050.5,1.65,1.65],
+               'nad-vchodem':[1065,1062,1052,1054,12,1]}
     if '--cemetery' in sys.argv:
         shots = {k:shots[k] for k in ('hrbitov','vstup')}
         shots['oddily']=[2546,1996,2565,1964,10,1]
@@ -555,6 +558,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         eagerQA=page.evaluate('ids=>squareRoute.eagerQA(ids)',ids)
         (out/'eager-qa.json').write_text(json.dumps(eagerQA,indent=2))
         assert len(eagerQA)==20 and all(m['near'] and m['far'] and m['parent'] and m['visible'] and m['finite'] and m['groups'] and not m['glError'] for m in eagerQA),eagerQA
+    if '--gate' in sys.argv:
+        gate=page.evaluate('squareRoute.gate()')
+        (out/'gate.json').write_text(json.dumps(gate,indent=2))
+        assert not gate['blocked'] and not gate['oldOpening'], gate
     if '--turn' in sys.argv:
         page.evaluate('squareRoute.setQuality(0)')
         turns=[]

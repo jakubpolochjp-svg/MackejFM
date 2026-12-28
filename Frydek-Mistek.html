@@ -6145,6 +6145,8 @@ async function bootCity(){
         const [x,z]=local(u,v);return {x,z,y:groundMesh(x,z)+3.89};
       }),anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
   }catch(e){console.warn('Square block pilot disabled',e);}
+  // Register exactly one walkable corridor, only after texture fallback is known.
+  data.passages.push(FM_SQUARE_BLOCK.has('BU.29274925')?ZM_MODEL_ENTRY:ZM_OLD_ENTRY);
   const badge=document.getElementById('squareVersion');
   if(badge)badge.textContent='Náměstí 5 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
   // Decide between imported and legacy hotel models only after texture preparation.
@@ -6806,7 +6808,12 @@ function zamSurfaceDetail(side='square',enhanced=false){
   stroke([[1160,1064.3],[1174.5,1056.4],[1182.5,1054.7],[1191.56,1055.2],[1215.35,1057.78],[1234.17,1060.3],[1239,1062.2]],granite,5.6);
   for(const band of ['north','south','east','church'])paint(ZAM_SURF[band],mosaic);
   for(const band of ['foreNorth','foreSouth'])paint(ZAM_SURF[band],grass);
-  paint(ZAM_SURF.entry,slab);
+  if(FM_SQUARE_BLOCK.has('BU.29274925')){
+    // Cover the former approach and join the existing square at its original width.
+    paint([[1049.5,1050],[1074.6,1051.6],[1074.3,1062],[1049.5,1060.3]],grass);
+    paint([[1039.5,1049.55],[1051.2,1051.36],[1061,1053.3],[1074.6,1057.1],
+           [1074.3,1061.7],[1060.6,1057.4],[1050.7,1054.38],[1039.5,1052.6]],slab);
+  }else paint(ZAM_SURF.entry,slab);
   paint(ZAM_SURF.island,greenStone);
   stroke([...ZAM_SURF.island,ZAM_SURF.island[0]],'#aaa698',.16);
   if(enhanced){
@@ -7149,7 +7156,9 @@ function squareDetails(enhanced=false){
   // v6.18: the five blind box cars were removed (only the lot cars of mkParkedCars remain, and those can be stolen)
   const passageRoof=batch(new THREE.MeshLambertMaterial({color:'#a1998a',side:THREE.DoubleSide}));
   const passageSides=batch(new THREE.MeshLambertMaterial({color:'#b9ad9b',side:THREE.DoubleSide}));
-  for(const [line,height,width] of data.passages){
+  for(const passage of data.passages){
+    if(passage===ZM_MODEL_ENTRY)continue; // walls and vault are part of the imported mesh
+    const [line,height,width]=passage;
     const [a,b]=line,l=dist(a,b);
     if(l<1)continue;
     const dx=(b[1]-a[1])/l,dz=(a[0]-b[0])/l;
@@ -35851,7 +35860,10 @@ function churchesInit(){
 // Shapes and proportions are read from the photos (tower width 5.9 m kept, helmet ≈ 2× tower width high);
 // tower body height stays the DSM-derived value. Which curved run is which tower is a reading of the photos.
 const ZM={gs:[]};
-data.passages.push([[[1051.1,1057.9],[1041.0,1056.4]],3.4,2.6]);   // gate passage through the east wing into the courtyard (OSM footway 1050,1057.7 → 1042.1,1056.9)
+// The fallback portal follows the OSM footway. BP-20194552 has its own
+// vault, centred between jambs at z=1051.31 and 1054.38 on the east wall.
+const ZM_OLD_ENTRY=[[[1051.1,1057.9],[1041,1056.4]],3.4,2.6];
+const ZM_MODEL_ENTRY=[[[1051.6,1052.97],[1039.7,1051.09]],3.4,3.04];
 function zmLocal(x,z){return [x+data.origin[0],z+data.origin[1]];}
 // Clock tower stands on the palace wall facing the first courtyard (OSM ring of BU.29274925, nearest wall
 // to the old steeple point). The building below is its own element with a gateway + passage into the inner

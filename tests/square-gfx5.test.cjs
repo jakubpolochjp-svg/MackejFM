@@ -8,14 +8,14 @@ function section(start, end) {
   return html.slice(a, b);
 }
 // Run the actual atlas generator up to the terrain mesh construction.
-const render = new Function('document', 'DOMMatrix', 'location', 'renderer', 'green', 'FM_SQUARE_RINGS', 'squareDetails',
+const render = new Function('document', 'DOMMatrix', 'location', 'renderer', 'green', 'FM_SQUARE_RINGS', 'squareDetails', 'FM_SQUARE_BLOCK',
   section('function rng(seed)', 'const rand=rng(479001)') +
   section('const ZAM_SURF=', '\n};') + '\n};\n' +
   section('function zamSurfaceDetail(', '// The atlas must follow') +
   'return gx.getImageData(0,0,c.width,c.height).data;} return zamSurfaceDetail();');
-function atlas(hash, squareTrees=[], rings=[], contact=null) {
+function atlas(hash, squareTrees=[], rings=[], contact=null, castle=false) {
   return render({createElement:()=>createCanvas(1,1)}, DOMMatrix, {hash},
-    {capabilities:{maxTextureSize:1004}}, {squareTrees}, rings, {contact});
+    {capabilities:{maxTextureSize:1004}}, {squareTrees}, rings, {contact}, new Set(castle ? ['BU.29274925'] : []));
 }
 const base = atlas('#squaregfx2=1');
 const updated = atlas('#squaregfx2=1&squaregfx5=1');
@@ -67,3 +67,9 @@ const shaded=atlas('#squaregfx2=1&squaregfx5=1',[],[],detail);
 for(const i of [red(1124,1063.73),red(1130,1070)])assert(shaded[i]<updated[i]);
 for(let i=3;i<shaded.length;i+=4)assert.equal(shaded[i],updated[i]);
 assert.deepEqual(atlas('#squaregfx2=1',[],[],detail),base);
+
+// The imported gate trades the old slab approach for grass and paves the actual threshold.
+const gate = atlas('#squaregfx2=1', [], [], null, true);
+const threshold = red(1052,1053), oldPath = red(1052,1057.9);
+assert(gate[threshold] > base[threshold]);
+assert(gate[oldPath] < base[oldPath]);

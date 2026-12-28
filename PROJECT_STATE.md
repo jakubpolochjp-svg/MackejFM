@@ -1,4 +1,7 @@
 # MAČKEJ F-M — 20. 12. 2026
+## CITY732 · východní brána zámku
+- BP-20194552 má vlastní klenbu. Po přípravě modelu registrujeme průchod podle ostění a upravíme dlažbu až k náměstí. Původní oblouk, cesta a průchod pod oknem se použijí jen při náhradní geometrii.
+- dev/check-city.py --gate ověřil 61 bodů průchodu, neprůchozí zeď a tři pohledy. Uvnitř průjezdu je ještě vidět přechod materiálů podlahy. Ověřen atlas obou variant, 31 testů dev/test.sh, 15 kamer proti da3cad8 při 1080 × 608, otočení a jízda 37 m v režimu Výkon. U Afriky se lišila sada právě načtených modelů.
 ## CITY732 · jízda a otáčení kamery
 - Menší prostorové skupiny stromů a starších vrstev města. Husté skupiny fasád řadí drobné prvky na konec bufferu a s odstupem zkracují vykreslovanou část. Při návratu přepínají na kratší vzdálenost, mapa obnoví celý počet. Beze změny modelů, terénu a kolizí.
 - dev/check-city.py s --qa-gc-before-shots --draws --turn --drive proti d1bff4d, SwiftShader 1080 × 608. Shodné kamery, kvalita a aktivní modely ve všech 15 pohledech. U hřbitova, Afriky a panoramatu ještě běželo načítání. Zbývajících 12 scén celkem 8 995 513 → 7 038 896 trojúhelníků (−21,75 %), volání 3 065 → 3 307 (+7,90 %). Hrubší varianta ušetřila jen 16 volání proti zvolené verzi a přidala 374 436 trojúhelníků.
