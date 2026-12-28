@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 214,
+  "models": [
+    {
+      "modelId": "BP-20199139",
+      "file": "modely/BP-20199139-slezska-1988-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1988, Frýdek-Místek (Frýdek)",
+      "so": "20199139",
+      "am": "20435169",
+      "bu": "BU.227570",
+      "fingerprintSHA256": "743f80af04de81b586583ee1058bb8ffc9cadac5b79f152ca3993016d844afee",
+      "bytes": 987748,
+      "pivotWGS84": [
+        18.37494731135743,
+        49.676078847668755
+      ],
+      "kotvaBpv": 305.68267822265625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374796102998953,
+            49.67603966460592
+          ],
+          [
+            18.375025455905735,
+            49.67600713673944
+          ],
+          [
+            18.375049307973363,
+            49.67607377309009
+          ],
+          [
+            18.375058893211815,
+            49.67610371447559
+          ],
+          [
+            18.37509156679653,
+            49.67609946218366
+          ],
+          [
+            18.37509848495685,
+            49.67612212893622
+          ],
+          [
+            18.375077726913943,
+            49.67612883979994
+          ],
+          [
+            18.37490869229551,
+            49.676153038470005
+          ],
+          [
+            18.374891298894305,
+            49.676096591746756
+          ],
+          [
+            18.37481774379356,
+            49.676107262428516
+          ],
+          [
+            18.374796102998953,
+            49.67603966460592
+          ]
+        ]
+      ],
+      "areaM2": 212.07294999862862,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 1988, Frýdek-Místek. SO20199139 / BU.227570 / AM20435169, map OB.114879618 IoU .92784. Veřejný současný pohled září 2025 M4K1lJWGunM1UVrB-3Xksg [49.6759397,18.3751233] h350 a 8mOIIT_uHEJgx3LjDK6Uow [49.6759528,18.3753148] h321 poskytují skutečný šikmý východní štít: žluté horní pole, modrošedé nižší pole, dva nestejné horní otvory, částečně doložené dva dolní okenní obdélníky, sedlová hnědá střecha a snížená postranní střecha. Srpen 2025 BHpHF2QOd1VL6wmIP9EHAw h140 částečně potvrzuje střešní siluetu a dva viditelné světlíky v pozadí. Střešní a okenní poloha přibližná, ostatní strany bez vymyšlených otvorů. 844 DMP paprsků P90 všech .210196m/max1.062691m, 84 nízkých zejména nižší části, 614 vyšších P90 .167961m/max1.062691m, nula miss. 6 kontrol zasklení max6.75e-7m, 289 tris, šest renderů, nulový koplanární překryv, projekční střešní mezera 7.268e-6m². Přesná právní mezera 1.468032m k 1989, 3.498028m k SO100177255, žádný projekční překryv. Před importem nezávisle ověř zastíněné fasády, nízký přístavek a přesné otvory. Pouze veřejný architektonický exteriér, vlastní procedurální omítky, střecha, rámy a neprůhledné PBR sklo. Žádné interiéry, soukromé zahrady, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199139-slezska-1988-studie-v1.glb.gz",
+      "compressedSHA256": "94b1a238c5305344e6beffa40d352bcb8f96e906f2365ca610b7bfd81181b672",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879618",
+        "iou": 0.92784
+      },
+      "addressAliases": [
+        "1988"
+      ],
+      "releaseGate": "BLOCKED_1988_OCCLUDED_FACADES_AND_WEBGL_REVIEW"
+    }
+  ]
+}

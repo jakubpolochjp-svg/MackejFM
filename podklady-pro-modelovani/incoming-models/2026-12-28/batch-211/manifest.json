@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 211,
+  "models": [
+    {
+      "modelId": "BP-20198949",
+      "file": "modely/BP-20198949-slezska-1969-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1969, Frýdek-Místek (Frýdek)",
+      "so": "20198949",
+      "am": "20434979",
+      "bu": "BU.2452741",
+      "fingerprintSHA256": "809c830a41c1f487ec7dde1c6e777d67c23d8c9b5d4293d4cbe80c2e8525a73a",
+      "bytes": 1058584,
+      "pivotWGS84": [
+        18.375557892223263,
+        49.67654380130681
+      ],
+      "kotvaBpv": 308.59552001953125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375635571710085,
+            49.676574877515215
+          ],
+          [
+            18.375636589808888,
+            49.67658413694552
+          ],
+          [
+            18.375561955642738,
+            49.67658707927497
+          ],
+          [
+            18.375474870762062,
+            49.67659060152288
+          ],
+          [
+            18.37546927835008,
+            49.6765908360089
+          ],
+          [
+            18.375460709150055,
+            49.67650401467595
+          ],
+          [
+            18.375627571114464,
+            49.676497561667546
+          ],
+          [
+            18.375628336442393,
+            49.67650662676523
+          ],
+          [
+            18.37565198156243,
+            49.676506570863886
+          ],
+          [
+            18.37565881436075,
+            49.67657470929353
+          ],
+          [
+            18.375635571710085,
+            49.676574877515215
+          ]
+        ]
+      ],
+      "areaM2": 129.48579999915836,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 1969, Frýdek-Místek. SO20198949 / BU.2452741 / AM20434979, map OB.114880242 IoU .90709. Srpen 2025 NEJqmSbAM1AgliQSBFFqMw [49.6763707,18.3755935] h0 a HwBkti0unUfiyjtsLUWPAw [49.676366,18.375737] h319 potvrzují bílé jižní průčelí, dvě tmavohnědá dvojitá okna, šedý sokl s tenkým červeným páskem, červenohnědou sedlovou střechu s výrazným levým prostorovým polovalbovým štítem, jeho horním oknem a nízkou pravou přístavbou s viditelnými poli. Západní a zadní plochy bez domyšlených otvorů. Nativní 520 DMP paprsků P90 všech 3.506378m/max8.990158m, 51 nízkých, 469 vyšších P90 1.154347m/max3.610405m; výrazný konflikt v okrajových částech, střecha je foto-nativní aproximace. Před jakýmkoli importem nezávislá kontrola stopy/výšky a pravého objemu, nepokládat za 1:1. 8 kontrol zasklení max4.77e-7m, 464 tris, šest renderů, nula miss/coplanar overlap, projekční střešní mezera 1.903e-6m². Žádné WFS sousední stavby ve vzdálenosti 5 m. Pouze veřejný architektonický exteriér, vlastní procedurální omítky, střecha, rámy a neprůhledné PBR sklo. Žádné interiéry, soukromé zahrady, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198949-slezska-1969-studie-v1.glb.gz",
+      "compressedSHA256": "8271fff0cc1a6a76b84d3d9b8014cd56371dc4dda07c41970b7e97634bcf44bc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880242",
+        "iou": 0.90709
+      },
+      "addressAliases": [
+        "1969"
+      ],
+      "releaseGate": "BLOCKED_1969_DMP_EDGE_AND_ROOF_CONFLICT_REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 212,
+  "models": [
+    {
+      "modelId": "BP-20199121",
+      "file": "modely/BP-20199121-slezska-1987-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1987, Frýdek-Místek (Frýdek)",
+      "so": "20199121",
+      "am": "20435151",
+      "bu": "BU.290834",
+      "fingerprintSHA256": "c41706491b4788488122cc3f849831ef7b997af64fa5416f956ec5423f290ca8",
+      "bytes": 1080724,
+      "pivotWGS84": [
+        18.374320551542578,
+        49.67628056890707
+      ],
+      "kotvaBpv": 307.1239318847656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374448056710506,
+            49.67620941551981
+          ],
+          [
+            18.374450060826813,
+            49.67623244422551
+          ],
+          [
+            18.374475916809793,
+            49.67623142714348
+          ],
+          [
+            18.374478995674483,
+            49.676294216529406
+          ],
+          [
+            18.374385782425605,
+            49.67629568718479
+          ],
+          [
+            18.374388640165456,
+            49.67633563596609
+          ],
+          [
+            18.37432679145514,
+            49.6763375648619
+          ],
+          [
+            18.37432699336937,
+            49.67634028287856
+          ],
+          [
+            18.37423400736346,
+            49.67634320958959
+          ],
+          [
+            18.374233793776913,
+            49.67634058116296
+          ],
+          [
+            18.374186604642748,
+            49.67634205139623
+          ],
+          [
+            18.374179735131978,
+            49.67624007405945
+          ],
+          [
+            18.37435578787114,
+            49.67623457853517
+          ],
+          [
+            18.37438105659442,
+            49.676233799933826
+          ],
+          [
+            18.37439930565306,
+            49.67623353834617
+          ],
+          [
+            18.37439751929037,
+            49.67621097274589
+          ],
+          [
+            18.374448056710506,
+            49.67620941551981
+          ]
+        ]
+      ],
+      "areaM2": 223.64184999992165,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 1987, Frýdek-Místek. SO20199121 / BU.290834 / AM20435151, map OB.114879473 IoU .92065. Srpen 2025 bRsJiZvJZO_OkBCJeLZ6kA [49.6764178,18.3743142] h180, vuEXCV4aoszLO04BgiNbRA [49.6764076,18.3746013] h225 a Zyx0HAvwCHavvuxtD6bWww h140 (zakrytý západ) potvrzují severní starší šedobéžovou hrubou omítku, výrazný střední vystupující štít, tři hnědě rámované dolní skupiny s nejširší trojdílnou centrální, odpovídající horní trojdílné okno, malý horní štítový otvor, jeden levý drobný podokapový otvor, červenohnědou členěnou sedlovou střechu se světlikem a komínem; oblique east potvrzuje vysoké malé štítové okno a jednoduchou nízkou přístavbu. Bez dalších domýšlených otvorů; neověřený nízký zadní právní přídavek pouze neutrální 1.90m objem nativní hodnoty. 892 DMP paprsků P90 všech .306034m/max4.757683m, 857 vyšších P90 .308234m/max4.757683m, žádný pod2m vůči lokálnímu terénu, nula miss. 13 kontrol zasklení max4.77e-7m, 589 tris, šest offline renderů vizuálně zkontrolováno, nulové koplanární překryvy, projekční mezera 4.805e-6m². Bez WFS souseda do5m; před importem ověř zadní a západní geometrii a krajní odchylky. Pouze veřejný architektonický exteriér, vlastní procedurální omítky, střecha, rámy a neprůhledné PBR sklo. Žádné interiéry, soukromé zahrady, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199121-slezska-1987-studie-v1.glb.gz",
+      "compressedSHA256": "098118a643a63240f32af1b4fb97b3a08a47d977bd1e87fea1eb2cde90d1ce23",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879473",
+        "iou": 0.92065
+      },
+      "addressAliases": [
+        "1987"
+      ],
+      "releaseGate": "BLOCKED_1987_REAR_EXTENSION_AND_WEBGL_REVIEW"
+    }
+  ]
+}

@@ -2322,5 +2322,53 @@
     "manifest": "incoming-models/2026-12-28/batch-210/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_2000_REAR_LOW_DMP_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 1969, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20198949",
+    "mapId": "OB.114880242",
+    "fallbackIds": [],
+    "sha256": "809c830a41c1f487ec7dde1c6e777d67c23d8c9b5d4293d4cbe80c2e8525a73a",
+    "gzipSHA256": "8271fff0cc1a6a76b84d3d9b8014cd56371dc4dda07c41970b7e97634bcf44bc",
+    "path": "incoming-models/2026-12-28/batch-211/BP-20198949-slezska-1969-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-211/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1969_DMP_EDGE_AND_ROOF_CONFLICT_REVIEW"
+  },
+  {
+    "address": "Slezská 1987, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199121",
+    "mapId": "OB.114879473",
+    "fallbackIds": [],
+    "sha256": "c41706491b4788488122cc3f849831ef7b997af64fa5416f956ec5423f290ca8",
+    "gzipSHA256": "098118a643a63240f32af1b4fb97b3a08a47d977bd1e87fea1eb2cde90d1ce23",
+    "path": "incoming-models/2026-12-28/batch-212/BP-20199121-slezska-1987-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-212/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1987_REAR_EXTENSION_AND_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 1989, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199147",
+    "mapId": "OB.114880502",
+    "fallbackIds": [],
+    "sha256": "7195b14106f771a4a7330c2bbba822f32bfe16533bed7e8ec9e76dbb792e58e2",
+    "gzipSHA256": "febf05da21ca73c126e1dfade024871f8e23b97a006709769bc122cf56a8b028",
+    "path": "incoming-models/2026-12-28/batch-213/BP-20199147-slezska-1989-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-213/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1989_REAR_AND_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 1988, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199139",
+    "mapId": "OB.114879618",
+    "fallbackIds": [],
+    "sha256": "743f80af04de81b586583ee1058bb8ffc9cadac5b79f152ca3993016d844afee",
+    "gzipSHA256": "94b1a238c5305344e6beffa40d352bcb8f96e906f2365ca610b7bfd81181b672",
+    "path": "incoming-models/2026-12-28/batch-214/BP-20199139-slezska-1988-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-214/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1988_OCCLUDED_FACADES_AND_WEBGL_REVIEW"
   }
 ]
