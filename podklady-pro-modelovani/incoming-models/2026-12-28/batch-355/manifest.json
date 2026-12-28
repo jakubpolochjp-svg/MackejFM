@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 355,
+  "models": [
+    {
+      "modelId": "BP-20190891",
+      "file": "modely/BP-20190891-narodnich-mucedniku-589-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 589, Frýdek-Místek (Frýdek)",
+      "so": "20190891",
+      "am": "20426879",
+      "bu": "BU.2427374",
+      "fingerprintSHA256": "5c4ea80ee0e8977d06ae1eb9960d3d8b5708bf5bf088b419bbd89bb85521a920",
+      "bytes": 828596,
+      "pivotWGS84": [
+        18.36222895937033,
+        49.68323852132094
+      ],
+      "kotvaBpv": 303.4263916015625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362293312851275,
+            49.68325090128508
+          ],
+          [
+            18.36228119074894,
+            49.683322420480444
+          ],
+          [
+            18.362149943742903,
+            49.6833125872681
+          ],
+          [
+            18.362176706343416,
+            49.683154528352
+          ],
+          [
+            18.362308055907242,
+            49.683164637894265
+          ],
+          [
+            18.36229593384681,
+            49.68323615709351
+          ],
+          [
+            18.362293312851275,
+            49.68325090128508
+          ]
+        ]
+      ],
+      "areaM2": 168.57149999932292,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 589, Frýdek-Místek (Frýdek), SO20190891, BU.2427374, ADR 20426879, map OB.91730330, IoU 0.92811. 09/2025 veřejné panorama jQhKB6dBqXlcpmfKnOIfhA [49.6831933,18.36186] h82 a FAkfzGAnSb80uYhQgYIXxw [49.683016,18.3619898] h36 potvrzují prostřední šedý právní objem mezi krémovým č.p. 590 a šedým dalším č.p. 588. Na západním průčelí tři bílé dvojice při obou krajních osách, čtyři nižší viditelné malé skupiny a čtyři nízká soklová prosklení ve světle šedém soklu; další okna zakryta stromem, nedoplňována. Červená souvislá sedlová krytina s několika odlišnými obdélníkovými vizuálními střešními poli z veřejného ortofota; rozměry a orientace polí a otvorů jsou pracovní proporce, ne geodetická dokumentace. Východní fasáda a neviditelné části neutrální. Společná právní hrana se 590 9.545365 m a se zatím nepřipraveným 588 SO20190883 9.534411 m. Přímý Blender/geodetický test 589/590: 108/108 stěnových a 36/36 střešních kontrol, max rozdíl střešních výšek .096964 m. Společná revize 588–590, nezaměňovat barvy ani neslučovat. Dodatečný veřejný pohled z FAkfzGAnSb80uYhQgYIXxw h36 z 09/2025 zobrazuje více levých a středních otvorů 590 než původní studie B354; vyžaduje dopracování před importem a zachování přesnější legacy. Žádné interiéry či soukromé okolí. Nativních DMP 670 paprsků: P90 všech 0.297377 m, max 1.499886 m, nízkých 0; vyšší návraty P90 0.297377 m max 1.499886 m; 20 kontrol otvorů či neprůhledných architektonických polí, 666 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20190891-narodnich-mucedniku-589-studie-v1.glb.gz",
+      "compressedSHA256": "8a32802be1137c1634998ef901d8bc2ed4870a7ab8686516ee23fc16f63b7cba",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730330",
+        "iou": 0.9281097888744563
+      },
+      "addressAliases": [
+        "589"
+      ],
+      "releaseGate": "BLOCKED_588_589_590_SHARED_ROOF_AND_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-588-589-590",
+      "pairedWith": [
+        "BP-20190883",
+        "BP-20190905"
+      ]
+    }
+  ]
+}
