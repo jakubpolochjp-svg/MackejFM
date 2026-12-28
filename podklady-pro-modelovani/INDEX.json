@@ -2454,5 +2454,17 @@
     "manifest": "incoming-models/2026-12-28/batch-221/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_720_SEVERE_NATIVE_ROOF_CONFLICT"
+  },
+  {
+    "address": "Viléma Závady 3419, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-27615251",
+    "mapId": "BU.29931569",
+    "fallbackIds": [],
+    "sha256": "4d00ddfd9d2b3f6732036fbb5ccfa4722c602668a44492434d173dd0d0cfa95b",
+    "gzipSHA256": "8eb13667ef4e5e54ad6531147bbcf7bd35d045aebff94ea7bb1ddc4a55780135",
+    "path": "incoming-models/2026-12-28/batch-222/BP-27615251-vilema-zavady-3419-plast-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-222/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL"
   }
 ]
