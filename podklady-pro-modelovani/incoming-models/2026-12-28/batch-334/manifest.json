@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 334,
+  "models": [
+    {
+      "modelId": "BP-27591239",
+      "file": "modely/BP-27591239-nove-dvory-kamenec-3572-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3572, Frýdek-Místek (Frýdek)",
+      "so": "27591239",
+      "am": "28129296",
+      "bu": "BU.2208146",
+      "fingerprintSHA256": "8a8f6f889f702838f4c7bc3e069ab856e77654b424070239b9901ae64d2e8780",
+      "bytes": 901004,
+      "pivotWGS84": [
+        18.37907656582906,
+        49.67961688216434
+      ],
+      "kotvaBpv": 309.860107421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.379167154228693,
+            49.67962640673336
+          ],
+          [
+            18.379146542279052,
+            49.67967896346962
+          ],
+          [
+            18.379102185532272,
+            49.67967147790944
+          ],
+          [
+            18.37910802356045,
+            49.679656549128794
+          ],
+          [
+            18.37898458122618,
+            49.67963597383942
+          ],
+          [
+            18.379014047625112,
+            49.67956134510466
+          ],
+          [
+            18.379141262332354,
+            49.67958284910535
+          ],
+          [
+            18.37912698428063,
+            49.679619872638725
+          ],
+          [
+            18.379167154228693,
+            49.67962640673336
+          ]
+        ]
+      ],
+      "areaM2": 99.84365000008015,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3572, Frýdek-Místek (Frýdek), SO27591239, BU.2208146, ADR 28129296, map OB.295291085, IoU 0.89320. Veřejné panorama 09/2025 f5pWivMp0lY1rdNfTqW76A [49.67946,18.3791544], h0/pitch6, č.p. 3572. Světle krémově zelená fasáda se třemi bílými okenními skupinami, tmavě hnědá sedlová střecha se třemi doloženými prosklenými poli a nízké právní východní křídlo. Závažný nativní nízký okrajový návrat a max reziduum: nezávislá střešní revize povinná, zadní plochy neutrální. Pouze veřejný nefunkční architektonický exteriér; žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 400 paprsků: P90 všech 0.986927 m, max 6.211121 m, nízkých 14; vyšší návraty P90 0.473711 m max 4.048088 m; 3 kontrol otvorů či neprůhledných architektonických polí, 200 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27591239-nove-dvory-kamenec-3572-studie-v1.glb.gz",
+      "compressedSHA256": "0e9e8c8d536d1f8b2bd95bfff123eae8227db8547210b43d4ca573c0a799316f",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291085",
+        "iou": 0.8932043360344791
+      },
+      "addressAliases": [
+        "3572"
+      ],
+      "releaseGate": "BLOCKED_3572_NATIVE_ROOF_EDGE_INDEPENDENT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}
