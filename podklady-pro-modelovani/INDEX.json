@@ -2214,5 +2214,29 @@
     "manifest": "incoming-models/2026-12-28/batch-201/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_768_769_SHARED_ROOF_MAP_OWNERSHIP_AND_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 3742, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-80099025",
+    "mapId": "OB.687734688",
+    "fallbackIds": [],
+    "sha256": "7cd77cda3e8f55057cd16094d161f3dd0e67f332664bf58eda05f76e42776776",
+    "gzipSHA256": "50f37713a2725620baca5bd5a1a0bf411927c31efac6390d4cd3b7892258fb70",
+    "path": "incoming-models/2026-12-28/batch-202/BP-80099025-slezska-3742-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-202/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3742_LOW_DMP_REAR_AND_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 2766, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20206488",
+    "mapId": "OB.295291041",
+    "fallbackIds": [],
+    "sha256": "63e6217178075aa1edcdbcc8556c40cc2241d540537d015346656c176c53cadd",
+    "gzipSHA256": "a643901f65121452f8617f8f90986afe25128d0610285f474e38a334bb7aa211",
+    "path": "incoming-models/2026-12-28/batch-203/BP-20206488-slezska-2766-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-203/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2766_MANSARD_NATIVE_ROOF_CONFLICT_AND_WEBGL_REVIEW"
   }
 ]
