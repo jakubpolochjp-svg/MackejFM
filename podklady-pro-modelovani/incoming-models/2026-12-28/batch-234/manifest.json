@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + dated September 2025/July 2023/August 2011 public Street View + official orthophoto",
+  "batch": 234,
+  "models": [
+    {
+      "modelId": "BP-20201451",
+      "file": "modely/BP-20201451-na-vesele-2261-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 2261, Frýdek-Místek (Frýdek)",
+      "so": "20201451",
+      "am": "20437561",
+      "bu": "BU.2436418",
+      "fingerprintSHA256": "7ac0d8d9bab9652e2e01e4459ebe756d2c12b0a958842f87efdc312d55337c36",
+      "bytes": 1006500,
+      "pivotWGS84": [
+        18.36241560111756,
+        49.675834806478186
+      ],
+      "kotvaBpv": 299.6505126953125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362372086987016,
+            49.67577867707073
+          ],
+          [
+            18.362503655786803,
+            49.675806124223584
+          ],
+          [
+            18.362462492834666,
+            49.675889220493985
+          ],
+          [
+            18.362369232984037,
+            49.67586974508531
+          ],
+          [
+            18.362365662326507,
+            49.6758768575542
+          ],
+          [
+            18.362357807217727,
+            49.67587525256857
+          ],
+          [
+            18.36233628932244,
+            49.675870730664926
+          ],
+          [
+            18.362327353173093,
+            49.67586888576401
+          ],
+          [
+            18.362372086987016,
+            49.67577867707073
+          ]
+        ]
+      ],
+      "areaM2": 99.25709999907463,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Na Veselé 2261, Frýdek-Místek (Frýdek), SO20201451, BU.2436418, ADR 20437561, map OB.91708540, IoU 0.90221. Google Street View: 4jCXXDDRZQPYAKlokTvESg [49.6759767,18.3623918] h180 a ssj1aUZYzv0Iu1bG-BgifA [49.6759586,18.3622476] h125 (září 2025), č.p. 2261 čitelné přímo na fasádě, nezaměňovat za Google název 776. Krémově béžová omítka, tmavý nízký asymetrický střešní plášť, prostorově modelovaná výplň horního balkonu pěti vodorovnými lamelami a třemi okenními skupinami, boční dvě doložené skupiny a šedomodrý sokl. Spodní fasáda zakrytá, další stěny neutrální. Balkon je přibližný 0,57m hluboký výřez dovnitř právního obrysu, ne skutečné zaměření vyložení; nezávisle ověř střešní profil, tento výřez a případnou lepší původní fasádu. 400 nativních DMP paprsků: P90 všech 1.009011 m, max 8.514709 m, nízkých 9; vyšší návraty P90 0.905785 m max 2.156410 m. 7 kontrol otvorů a balkonu, 337 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201451-na-vesele-2261-studie-v1.glb.gz",
+      "compressedSHA256": "ac599432c35296f8450cde2912cdd05c02ded64972125df944a86e15b65b19e7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708540",
+        "iou": 0.9022123779370707
+      },
+      "addressAliases": [
+        "2261"
+      ],
+      "releaseGate": "BLOCKED_2261_ASYMMETRIC_ROOF_AND_BALCONY_REVIEW"
+    }
+  ]
+}

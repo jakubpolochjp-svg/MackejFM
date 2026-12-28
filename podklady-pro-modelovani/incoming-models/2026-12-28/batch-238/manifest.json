@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + dated September 2025/July 2023/August 2011 public Street View + official orthophoto",
+  "batch": 238,
+  "models": [
+    {
+      "modelId": "BP-20206950",
+      "file": "modely/BP-20206950-na-vesele-2813-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 2813, Frýdek-Místek (Frýdek)",
+      "so": "20206950",
+      "am": "20443064",
+      "bu": "BU.2446423",
+      "fingerprintSHA256": "27886edee6e9cfa21e64c067c9a92363a5a46a33d500383bbcff2fb0c01cf837",
+      "bytes": 697284,
+      "pivotWGS84": [
+        18.364548276846254,
+        49.675869962513694
+      ],
+      "kotvaBpv": 301.16375732421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36464544001982,
+            49.67583870272924
+          ],
+          [
+            18.364597883881157,
+            49.675932456422544
+          ],
+          [
+            18.364552030336743,
+            49.675922626936085
+          ],
+          [
+            18.36445044407078,
+            49.67590089086616
+          ],
+          [
+            18.364499483982133,
+            49.675807489481535
+          ],
+          [
+            18.36464544001982,
+            49.67583870272924
+          ]
+        ]
+      ],
+      "areaM2": 122.36250000020839,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Na Veselé 2813, Frýdek-Místek (Frýdek), SO20206950, BU.2446423, ADR 20443064, map OB.91708411, IoU 0.90771. Google Street View: nZbVnuVLqsW2IMYWpGwcgg [49.6763609,18.3642885] h150 (červenec 2023, pouze malá vzdálená část horní bílé okenní skupiny za 2262) a 6igBikJp5QwFsTyVKFa97A [49.676374,18.3642501] h150 (srpen 2011, vzdálený plochostřechý objem se dvěma horními skupinami). Poloha, rozměry, přesné legal ID a přibližné přiřazení dle geodetického směru + samostatné ortofoto a plochý DMP profil; současný detail N fasády 2025+ NEPOTVRZENÝ, Mapy panorama nešlo načíst. Jedna horní skupina dle částečného 2023 zdroje, menší skupina jen historická 2011; všechny ostatní stěny neutrální. Nízká nativní atika přibližně, zjednodušený veřejný architektonický exteriér, nikoli detailní současná rekonstrukce. NEIMPORTOVAT před nezávislým současným potvrzením vzhledu a přiřazení fasád. 490 nativních DMP paprsků: P90 všech 0.233055 m, max 3.716064 m, nízkých 0; vyšší návraty P90 0.229402 m max 1.088242 m. 5 kontrol otvorů a balkonu, 131 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206950-na-vesele-2813-studie-v1.glb.gz",
+      "compressedSHA256": "a91d21bffb91a7aefc5366af89715f690dcb2615df4a1bd6ad4aed594e75aac6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708411",
+        "iou": 0.9077082115568166
+      },
+      "addressAliases": [
+        "2813"
+      ],
+      "releaseGate": "BLOCKED_2813_DISTANT_HISTORICAL_FACADE_CURRENT_REVIEW"
+    }
+  ]
+}

@@ -2574,5 +2574,53 @@
     "manifest": "incoming-models/2026-12-28/batch-232/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_2017_MIXED_DATE_OBSCURED_FACADE_REVIEW"
+  },
+  {
+    "address": "Na Veselé 2849, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20207301",
+    "mapId": "OB.91708483",
+    "fallbackIds": [],
+    "sha256": "05bd45bbb0c60c868ba6fb745c6a38e486b3ee2c54210082c5fd565f28beb4f3",
+    "gzipSHA256": "b4a3ced1d9233d667d3960c4ede6f312d6091c245292f329b8e70e6c70320090",
+    "path": "incoming-models/2026-12-28/batch-233/BP-20207301-na-vesele-2849-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-233/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2849_BALCONY_DEPTH_AND_HIDDEN_FACADES"
+  },
+  {
+    "address": "Na Veselé 2261, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20201451",
+    "mapId": "OB.91708540",
+    "fallbackIds": [],
+    "sha256": "7ac0d8d9bab9652e2e01e4459ebe756d2c12b0a958842f87efdc312d55337c36",
+    "gzipSHA256": "ac599432c35296f8450cde2912cdd05c02ded64972125df944a86e15b65b19e7",
+    "path": "incoming-models/2026-12-28/batch-234/BP-20201451-na-vesele-2261-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-234/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2261_ASYMMETRIC_ROOF_AND_BALCONY_REVIEW"
+  },
+  {
+    "address": "Na Veselé 2262, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20201460",
+    "mapId": "OB.91708575",
+    "fallbackIds": [],
+    "sha256": "5bcd8a6cf7de1ea3b11fc0847be1e9deb004f03f57be7af9a14e3055cebfcb60",
+    "gzipSHA256": "faf5ceaa5662a25a92e60a599ebb9695585f56b7c9082953abdc78ac7b2b3631",
+    "path": "incoming-models/2026-12-28/batch-237/BP-20201460-na-vesele-2262-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-237/manifest.json",
+    "status": "MIXED_DATE_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2262_HISTORICAL_WINDOW_GROUPS_CURRENT_REVIEW"
+  },
+  {
+    "address": "Na Veselé 2813, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20206950",
+    "mapId": "OB.91708411",
+    "fallbackIds": [],
+    "sha256": "27886edee6e9cfa21e64c067c9a92363a5a46a33d500383bbcff2fb0c01cf837",
+    "gzipSHA256": "a91d21bffb91a7aefc5366af89715f690dcb2615df4a1bd6ad4aed594e75aac6",
+    "path": "incoming-models/2026-12-28/batch-238/BP-20206950-na-vesele-2813-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-238/manifest.json",
+    "status": "MIXED_DATE_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2813_DISTANT_HISTORICAL_FACADE_CURRENT_REVIEW"
   }
 ]

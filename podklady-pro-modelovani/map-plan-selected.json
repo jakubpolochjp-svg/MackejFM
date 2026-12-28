@@ -14764,6 +14764,146 @@
       ],
       "manifest": "incoming-models/2026-12-28/batch-232/manifest.json",
       "fingerprintSHA256": "f715c53bbba8858173089af9cf1279919180298e0508407e4aaf24f7cedd8ad1"
+    },
+    {
+      "modelId": "BP-20207301",
+      "id": "OB.91708483",
+      "kind": "outer",
+      "x": 2092.2355720314436,
+      "z": 2123.6023816670004,
+      "areaM2": 115.83030000000812,
+      "iou": 0.92571,
+      "sourceCoverage": 0.96042,
+      "mapCoverage": 0.96243,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          2086.5,
+          2128.2
+        ],
+        [
+          2088.3,
+          2116.9
+        ],
+        [
+          2098.2,
+          2118.4
+        ],
+        [
+          2096.6,
+          2129.7
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-233/manifest.json",
+      "fingerprintSHA256": "05bd45bbb0c60c868ba6fb745c6a38e486b3ee2c54210082c5fd565f28beb4f3"
+    },
+    {
+      "modelId": "BP-20201451",
+      "id": "OB.91708540",
+      "kind": "outer",
+      "x": 2194.4856206320046,
+      "z": 2164.9966842706326,
+      "areaM2": 99.25709999907463,
+      "iou": 0.90221,
+      "sourceCoverage": 0.94803,
+      "mapCoverage": 0.94916,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          2191.5,
+          2170.9
+        ],
+        [
+          2188.3,
+          2160.9
+        ],
+        [
+          2191.0,
+          2160.0
+        ],
+        [
+          2191.3,
+          2160.8
+        ],
+        [
+          2198.0,
+          2158.6
+        ],
+        [
+          2201.0,
+          2167.9
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-234/manifest.json",
+      "fingerprintSHA256": "7ac0d8d9bab9652e2e01e4459ebe756d2c12b0a958842f87efdc312d55337c36"
+    },
+    {
+      "modelId": "BP-20201460",
+      "id": "OB.91708575",
+      "kind": "outer",
+      "x": 2341.5248964891275,
+      "z": 2124.915468938008,
+      "areaM2": 92.84460000006183,
+      "iou": 0.90626,
+      "sourceCoverage": 0.95148,
+      "mapCoverage": 0.95018,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          2338.8,
+          2130.8
+        ],
+        [
+          2335.7,
+          2121.3
+        ],
+        [
+          2344.6,
+          2118.5
+        ],
+        [
+          2347.7,
+          2127.9
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-237/manifest.json",
+      "fingerprintSHA256": "5bcd8a6cf7de1ea3b11fc0847be1e9deb004f03f57be7af9a14e3055cebfcb60"
+    },
+    {
+      "modelId": "BP-20206950",
+      "id": "OB.91708411",
+      "kind": "outer",
+      "x": 2348.358174457142,
+      "z": 2161.0864893772327,
+      "areaM2": 122.36250000020839,
+      "iou": 0.90771,
+      "sourceCoverage": 0.94958,
+      "mapCoverage": 0.95367,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          2355.5,
+          2164.2
+        ],
+        [
+          2345.0,
+          2167.7
+        ],
+        [
+          2341.5,
+          2157.3
+        ],
+        [
+          2352.1,
+          2153.8
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-238/manifest.json",
+      "fingerprintSHA256": "27886edee6e9cfa21e64c067c9a92363a5a46a33d500383bbcff2fb0c01cf837"
     }
   ]
 }

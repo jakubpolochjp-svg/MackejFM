@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + dated September 2025/July 2023/August 2011 public Street View + official orthophoto",
+  "batch": 233,
+  "models": [
+    {
+      "modelId": "BP-20207301",
+      "file": "modely/BP-20207301-na-vesele-2849-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 2849, Frýdek-Místek (Frýdek)",
+      "so": "20207301",
+      "am": "20443412",
+      "bu": "BU.2428527",
+      "fingerprintSHA256": "05bd45bbb0c60c868ba6fb745c6a38e486b3ee2c54210082c5fd565f28beb4f3",
+      "bytes": 1185672,
+      "pivotWGS84": [
+        18.36099841402677,
+        49.67620697707629
+      ],
+      "kotvaBpv": 299.3443908691406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360917025921196,
+            49.676162537387334
+          ],
+          [
+            18.3610560928516,
+            49.676149613469825
+          ],
+          [
+            18.36107936623476,
+            49.676251412593615
+          ],
+          [
+            18.360941380068226,
+            49.67626457646499
+          ],
+          [
+            18.360917025921196,
+            49.676162537387334
+          ]
+        ]
+      ],
+      "areaM2": 115.83030000000812,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Na Veselé 2849, Frýdek-Místek (Frýdek), SO20207301, BU.2428527, ADR 20443412, map OB.91708483, IoU 0.92571. Google Street View: W1AO0IhYDb8JzPT7XJKP2Q [49.6760761,18.3609198] h7, wQJYjFunDpLu2-ydPpco7A [49.6760461,18.3611762] h350 a LRGncFDZZhFfH2qOx48SVg [49.6760363,18.3613099] h330 (září 2025). Jižní lososově červený štít, dvě zrcadlově zkosené bílé trojdílné skupiny a malý trojúhelník, světlé střední pásmo se dvěma trojokny, široká členěná hnědá dřevěná balkonová výplň (58 svislých lamel, modelovaný prostor konstrukce), nízká červená část s doloženým částečným oknem. Východ vysoký průsvitný blokový okenní pás a malé okno, tašková krytina a přibližně osazený doložený komín. Balkon vyložený ve zdroji je v modelu řešen jako legálně bezpečná prostorová 0,69m hluboká aproximace dovnitř půdorysu; skutečné vyložení/hloubku ověřit nezávisle, zachovat lepší stávající detail. 461 nativních DMP paprsků: P90 všech 0.222771 m, max 8.185684 m, nízkých 2; vyšší návraty P90 0.222467 m max 2.568069 m. 20 kontrol otvorů a balkonu, 1119 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207301-na-vesele-2849-studie-v1.glb.gz",
+      "compressedSHA256": "b4a3ced1d9233d667d3960c4ede6f312d6091c245292f329b8e70e6c70320090",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708483",
+        "iou": 0.9257122414173659
+      },
+      "addressAliases": [
+        "2849"
+      ],
+      "releaseGate": "BLOCKED_2849_BALCONY_DEPTH_AND_HIDDEN_FACADES"
+    }
+  ]
+}
