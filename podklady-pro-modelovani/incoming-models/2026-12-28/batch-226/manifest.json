@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 226,
+  "models": [
+    {
+      "modelId": "BP-20199244",
+      "file": "modely/BP-20199244-na-podvolani-1999-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podvolání 1999, Frýdek-Místek (Frýdek)",
+      "so": "20199244",
+      "am": "20435274",
+      "bu": "BU.2430736",
+      "fingerprintSHA256": "ad893c9b9b47b35172aa784baacfb62424e91175d5262f1b9f80ea8017c68ee6",
+      "bytes": 802176,
+      "pivotWGS84": [
+        18.380685980558294,
+        49.67535283540924
+      ],
+      "kotvaBpv": 309.0010681152344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.380614453999705,
+            49.67533248280411
+          ],
+          [
+            18.380719547422423,
+            49.67530702582215
+          ],
+          [
+            18.380757088007773,
+            49.67537323821153
+          ],
+          [
+            18.38065309891521,
+            49.67539875578915
+          ],
+          [
+            18.380614453999705,
+            49.67533248280411
+          ]
+        ]
+      ],
+      "areaM2": 63.38640000000697,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Na Podvolání 1999, SO20199244, oficiální ADR v inventuře, map OB.114880093 IoU .89999. Září 2025 -R3tjtfYaJqpZp5mlb4aCw [49.675275,18.3805249] h50 potvrzuje nízký světle zelený plášť, tmavý nízký střešní plášť, tři uliční okenní skupiny a jednu boční, drobný cihlový sokl. Výhled z jihu omezen vegetací; neověřené další fasády neutrální; žádné zahrady či přístupové uspořádání, interiér/provoz/zabezpečení. 251 nativních DMP paprsků P90 všech .075386m max .228966m, 5 otvorových kontrol, 162 tris, šest renderů, nula miss/coplanar overlap, roof gap1.160e-6m². Nejde o potvrzenou 1:1 nebo skutečné herní QA/FPS.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199244-na-podvolani-1999-studie-v1.glb.gz",
+      "compressedSHA256": "e7349de330a6e75272b7b73eea782d96a6ecefd3a5fb2d7363fe9df84fe747ba",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880093",
+        "iou": 0.89999
+      },
+      "addressAliases": [
+        "1999"
+      ],
+      "releaseGate": "BLOCKED_NEUTRAL_SIDES_PHOTO_REVIEW"
+    }
+  ]
+}

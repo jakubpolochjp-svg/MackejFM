@@ -2466,5 +2466,53 @@
     "manifest": "incoming-models/2026-12-28/batch-222/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL"
+  },
+  {
+    "address": "Na Podvolání, samostatný objekt SO80906672, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-80906672",
+    "mapId": "OB.627876369",
+    "fallbackIds": [],
+    "sha256": "9657f4ef54623b0f8c8e3203ad66921a89cee6ff76efbef33b2649117fb6974f",
+    "gzipSHA256": "4cc0079a37c8ce25a5b472a1977fdaeaec79b25d5d4c6f6e4a414200d2cc13c0",
+    "path": "incoming-models/2026-12-28/batch-223/BP-80906672-na-podvolani-so80906672-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-223/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_NEUTRAL_OTHER_SIDES_ARCHITECTURAL_SHELL"
+  },
+  {
+    "address": "Na Podvolání 1997, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199228",
+    "mapId": "OB.114879292",
+    "fallbackIds": [],
+    "sha256": "393ddb38bec1de0e789acef7b5fc6b70535dd6dae007b9d67414d0cc6729c36b",
+    "gzipSHA256": "d197c71c9aef9079bf7501f7b8f9a2c523f3e4f66bdd0738f901fe0651e4f411",
+    "path": "incoming-models/2026-12-28/batch-225/BP-20199228-na-podvolani-1997-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-225/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1997_TERRACE_NATIVE_ROOF_REVIEW"
+  },
+  {
+    "address": "Na Podvolání 1999, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199244",
+    "mapId": "OB.114880093",
+    "fallbackIds": [],
+    "sha256": "ad893c9b9b47b35172aa784baacfb62424e91175d5262f1b9f80ea8017c68ee6",
+    "gzipSHA256": "e7349de330a6e75272b7b73eea782d96a6ecefd3a5fb2d7363fe9df84fe747ba",
+    "path": "incoming-models/2026-12-28/batch-226/BP-20199244-na-podvolani-1999-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-226/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_NEUTRAL_SIDES_PHOTO_REVIEW"
+  },
+  {
+    "address": "Na Podvolání 3292, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-25093274",
+    "mapId": "OB.114880220",
+    "fallbackIds": [],
+    "sha256": "763f41496fc555d548f0fedecd70ed8bfa896629680f6f40d30efb65ac530e54",
+    "gzipSHA256": "75d1a57e3dfe223a427fe1452225797704734530b23e81eb737a771ad9b2c615",
+    "path": "incoming-models/2026-12-28/batch-227/BP-25093274-na-podvolani-3292-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-227/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3292_SHARED_LEGAL_WALL_AND_NATIVE_EDGE_REVIEW"
   }
 ]

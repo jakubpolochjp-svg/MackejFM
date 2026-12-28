@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 227,
+  "models": [
+    {
+      "modelId": "BP-25093274",
+      "file": "modely/BP-25093274-na-podvolani-3292-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podvolání 3292, Frýdek-Místek (Frýdek)",
+      "so": "25093274",
+      "am": "25572750",
+      "bu": "BU.2415886",
+      "fingerprintSHA256": "763f41496fc555d548f0fedecd70ed8bfa896629680f6f40d30efb65ac530e54",
+      "bytes": 808304,
+      "pivotWGS84": [
+        18.38095667138952,
+        49.67516673430142
+      ],
+      "kotvaBpv": 309.81201171875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.38098750796157,
+            49.675085766250064
+          ],
+          [
+            18.38099390184193,
+            49.67511354690693
+          ],
+          [
+            18.38110842932684,
+            49.675101058706574
+          ],
+          [
+            18.38113535870886,
+            49.67522100787253
+          ],
+          [
+            18.38111029482263,
+            49.67522342327501
+          ],
+          [
+            18.38083102385679,
+            49.675250699004366
+          ],
+          [
+            18.380804342197496,
+            49.67513419207105
+          ],
+          [
+            18.380775053082385,
+            49.67513809009436
+          ],
+          [
+            18.380767284549304,
+            49.67510698574292
+          ],
+          [
+            18.38098750796157,
+            49.675085766250064
+          ]
+        ]
+      ],
+      "areaM2": 348.0894000001627,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného architektonického exteriéru Na Podvolání 3292, SO25093274, oficiální ADR v inventuře, map OB.114880220 IoU .94168. Září 2025 2eCj60NZOtCyC2f374LyjQ [49.6750951,18.3806257] h75 a RNi3M6PoePURSsGfdY01Lg [49.6751901,18.3805925] h102 potvrzují světlý nepravidelně členěný plášť, odlišně vysokou přední atiku, dvě malé a jednu vyšší uliční okenní plochu, další omezeně viditelné skupiny. Ostatní strany neutrální. Právně samostatná sousední SO42278481 má společnou stěnu 11.506271m, 0 překryv právních ploch, projekční překryv nového GLB 8.05e-13m²; skutečný mesh souseda neověřen, nezaměňovat ani neslučovat. 1393 DMP paprsků P90 všech .299879m max5.964279m, 36 nízkých, vyšší P90 .281995 max2.814758; 11 otvorových kontrol, 309 tris, šest renderů, 0 miss/coplanar overlap. Před importem nezávisle ověř spoj a výšky střech, bez modelování provozu, zabezpečení, interiéru ani přístupů. Nejde o potvrzenou 1:1 ani skutečné herní QA/FPS.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-25093274-na-podvolani-3292-studie-v1.glb.gz",
+      "compressedSHA256": "75d1a57e3dfe223a427fe1452225797704734530b23e81eb737a771ad9b2c615",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880220",
+        "iou": 0.94168
+      },
+      "addressAliases": [
+        "3292"
+      ],
+      "releaseGate": "BLOCKED_3292_SHARED_LEGAL_WALL_AND_NATIVE_EDGE_REVIEW"
+    }
+  ]
+}
