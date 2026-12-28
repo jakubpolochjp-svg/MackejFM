@@ -1,4 +1,8 @@
 # MAČKEJ F-M — 20. 12. 2026
+## CITY732 · výškový opar a horizont
+- Při zapnutém vzhledu města se mlha mění podle délky paprsku a jeho průchodu vrstvou mezi výškami 8 a 65 m v souřadnicích hry. Výška vrstvy je výtvarná volba podle terénu. Plynulejší přechod do barvy oblohy a teplejší soumrak. Mapa zachovává původní výpočet. Bez objemových stínů a světelných paprsků.
+- dev/check-sky.py ověřil oblohu ve třech kvalitách, hodnoty mlhy na černé stěně 145 m daleko ve třech výškách 211, 169, 126 a po otočení ve střední výšce 169. Ověřen blízký detail a mapa.
+- Proti f8a07f7 porovnáno 15 pohledů a čtyři za soumraku a v noci, 1080 × 608, dev/check-city.py --qa-gc-before-shots --light-cycle --turn --drive. Celkem v obou bězích 6113 volání a 14 261 842 trojúhelníků. Odlišný stav načítání u panoramatu a hřbitova. Režim Výkon, jízda 37,8 m a otočení bez chyby. bash dev/test.sh prošlo včetně 32 testů. Náklady výpočtu ve fragmentovém shaderu na fyzickém GPU zatím nezměřeny.
 ## CITY732 · odlesky suchých povrchů
 - Blízká dlažba náměstí, chodníky a asfalt používají přibližný odlesk GGX, drsnost a odraz barvy oblohy podle úhlu pohledu. Využívá stávající textury a přibližuje osvětlení ze součtu přímého světla. Nezrcadlí okolní objekty. Výkon vypíná odlesky, Střední má 68 % a Vysoká 100 % síly efektu.
 - Proti 79a6f66 porovnáno 15 denních kamer, navíc čtyři záběry za soumraku a v noci (1080 × 608, dev/check-city.py --qa-gc-before-shots --light-cycle --turn --drive). Při pohledu shora na hřbitov a u panoramatu se lišil stav načítání. 37,4 m jízdy, otočení v režimu Výkon, dev/check-sky.py a 32 testů dev/test.sh prošly. Dobu GPU na běžném PC ověřit zvlášť.
