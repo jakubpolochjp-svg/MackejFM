@@ -2142,5 +2142,29 @@
     "manifest": "incoming-models/2026-12-28/batch-195/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_KRIVY_PES_REAR_2019_AND_DMP_OUTLIER_REVIEW"
+  },
+  {
+    "address": "Slezská 763, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192576",
+    "mapId": "BU.29274765",
+    "fallbackIds": [],
+    "sha256": "f95603b15ebaec6cc38121a376b3eb509a2ae088bf508f0d81a833e761e8a137",
+    "gzipSHA256": "862e3a534170dd5c4490e1c85f933ec87935ecd6d41cd508b13788c38b17f3dd",
+    "path": "incoming-models/2026-12-28/batch-196/BP-20192576-slezska-sekerova-vila-763-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-196/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_SEKEROVA_VILA_NATIVE_ROOF_CONFLICT_AND_REAR_SOURCE_REVIEW"
+  },
+  {
+    "address": "Slezská 1082, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192851",
+    "mapId": "BU.29274790",
+    "fallbackIds": [],
+    "sha256": "4dace86d3e62eca3b42016465b893bf26432e999a3a8ab0bf5a1e5c3cfb42ca0",
+    "gzipSHA256": "ba437f41cc04264c6a8be851de925225ea2df8bc1ea8624b87df22a8cd050a5d",
+    "path": "incoming-models/2026-12-28/batch-197/BP-20192851-slezska-pekarstvi-1082-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-197/manifest.json",
+    "status": "HISTORICAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2026_RECONSTRUCTION_NO_AS_BUILT"
   }
 ]

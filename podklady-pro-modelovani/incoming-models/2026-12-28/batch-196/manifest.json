@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + September 2025 public street view + exterior broker gallery updated May 2026",
+  "batch": 196,
+  "models": [
+    {
+      "modelId": "BP-20192576",
+      "file": "modely/BP-20192576-slezska-sekerova-vila-763-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 763, Frýdek-Místek (Frýdek)",
+      "so": "20192576",
+      "am": "20428570",
+      "bu": "BU.2427675",
+      "fingerprintSHA256": "f95603b15ebaec6cc38121a376b3eb509a2ae088bf508f0d81a833e761e8a137",
+      "bytes": 2681512,
+      "pivotWGS84": [
+        18.359224266757607,
+        49.678464783163136
+      ],
+      "kotvaBpv": 299.196533203125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35902600958976,
+            49.67849939397613
+          ],
+          [
+            18.35902957129791,
+            49.67849661225329
+          ],
+          [
+            18.359067450639294,
+            49.67851746464913
+          ],
+          [
+            18.35909644009734,
+            49.67849993022897
+          ],
+          [
+            18.35901140885823,
+            49.678441924575495
+          ],
+          [
+            18.35910008306237,
+            49.678387971467416
+          ],
+          [
+            18.35913830185823,
+            49.67836471875478
+          ],
+          [
+            18.359149178717022,
+            49.67835809854682
+          ],
+          [
+            18.359198954111186,
+            49.67839007236584
+          ],
+          [
+            18.35920530074482,
+            49.67838193966212
+          ],
+          [
+            18.35920543940594,
+            49.67837129983893
+          ],
+          [
+            18.35922826488295,
+            49.678357306280304
+          ],
+          [
+            18.359244062427507,
+            49.67835772422629
+          ],
+          [
+            18.359246313433,
+            49.678359652719
+          ],
+          [
+            18.359262219311447,
+            49.678347534286026
+          ],
+          [
+            18.35926444240096,
+            49.67834648356553
+          ],
+          [
+            18.359445959414053,
+            49.6784706138818
+          ],
+          [
+            18.359433573198107,
+            49.67847814363965
+          ],
+          [
+            18.359438922224673,
+            49.6784840323309
+          ],
+          [
+            18.359439499454744,
+            49.67849877200234
+          ],
+          [
+            18.359410912601046,
+            49.67851641888174
+          ],
+          [
+            18.35938937492349,
+            49.678515234010916
+          ],
+          [
+            18.3593817817924,
+            49.67850949255799
+          ],
+          [
+            18.35936742517611,
+            49.67851826739949
+          ],
+          [
+            18.359308636181684,
+            49.6784775866183
+          ],
+          [
+            18.35929430297175,
+            49.67848618227362
+          ],
+          [
+            18.359275752868495,
+            49.67849725291421
+          ],
+          [
+            18.359295502057137,
+            49.678511062213765
+          ],
+          [
+            18.359299569178578,
+            49.67850866921925
+          ],
+          [
+            18.359339320303544,
+            49.678536482174906
+          ],
+          [
+            18.359297055355825,
+            49.67856303142835
+          ],
+          [
+            18.359294114028295,
+            49.67856106495953
+          ],
+          [
+            18.359238091442787,
+            49.678596061049355
+          ],
+          [
+            18.359145075988664,
+            49.6785321120693
+          ],
+          [
+            18.35911548745908,
+            49.67854997447322
+          ],
+          [
+            18.359147027418175,
+            49.678575711562445
+          ],
+          [
+            18.359142707570207,
+            49.678577910183066
+          ],
+          [
+            18.359111708154906,
+            49.678552293064016
+          ],
+          [
+            18.3591079405558,
+            49.67855452206605
+          ],
+          [
+            18.35905930466645,
+            49.6785223402106
+          ],
+          [
+            18.359063694746347,
+            49.6785196040611
+          ],
+          [
+            18.35902600958976,
+            49.67849939397613
+          ]
+        ]
+      ],
+      "areaM2": 468.67609999871814,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Podmíněná detailní pracovní studie veřejného historického exteriéru Neumannovy/Sekerovy vily, Slezská 763. Identita a historie 1898: https://archmap.cz/cs/objekt/30638 a https://ticfm.cz/images/PDF/technotrasa/8.pdf. Veřejný Street View září 2025 E_GLshB2KPLQLd6kz32JFw [49.6784536,18.3588522], heading 119, potvrzuje krémovou historickou architekturu, dvě skupiny po třech vysokých oknech, římsy, rustikované pilastry, vodorovné spáry, tmavý kamenný sokl, úzké navazující křídlo s ozdobným štítem, kruhovým ornamentem a vysokým obloukovým polem. Srpen 2025 wkwQG1u17G0O9Xt3wAPcIw [49.6778786,18.3593961] heading ~0 ukazuje zakrytí vegetací. Majitelem veřejně publikovaný exteriér v realitní galerii https://www.boreality.cz/reality/prodej-prvorepublikove-vily-frydek-mistek-0481/ fotografie 1,3,4,5,6 (aktualizace nabídky 21.05.2026, datum snímku neuvedené) potvrzuje široké jižní čelo se šesti vysokými okenními osami na každé úrovni, čtyři okrouhlé vikýře, vysokou tmavou valbovou střechu, boční delší fasádu se třemi skupinami dvou oken na dvě úrovně, dva vikýře, polygonální dvoupodlažní arkýře, tmavý kamenný pás a různá členění křídel. Veškerý detail vlastní procedurální a geometrický: modelované zapuštěné rámy a barevná neprůhledná skla, profilované ostění, stylizované klíny a kruhové ornamenty, kamenné bloky, členěné pásy a fasádní reliéf uvnitř právního půdorysu, čtyři jižní a dva východní prostorové zaoblené vikýře, dvě obecné komínové siluety. Nejde o přesnou rekonstrukci sochařské výzdoby; nedoložené zadní části neutrální, omezené prvky z nedatovaného exteriérového snímku výslovně podmíněné. Žádné interiéry, soukromé zázemí, přístupy ani zabezpečení. Přesná nativní legální stopa, včetně nízkých úzkých právních pásů 2,743m². **Nativní DMP není konzistentní s uličním příkrým souvislým sklonem:** kontinuální vysoký hřeben y≈−7,4 potvrzuje 20,47m návrat, přední pás mezi y≈−11 až −8 má četné nízké návraty kolem 14m. Střešní sklon a přechody jsou vizuálně podloženou aproximací, nikoli výškově akceptovaným modelem; P90 všech 1,856m/max 13,208m, 17 nízkých z 1874 návratů, vysoké 1857 P90 1,810/max 12,763m, 0 miss. Před integrací ověř střešní geometrii a zadní aktuální zdroj nezávisle, zachovej přesnější starší vzhled; neoznač za hotovou 1:1. 100 paprskových kontrol: 75 transparenčně neprůhledná běžná skla, 12 vikýřová a 13 soklová, max chyba <1e-6m, 12101 trojúhelníků (detailní památka, Codex musí ověřit LOD/zátěž), šest offline renderů, nulový koplanární překryv. Není ověřeno ve skutečné hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192576-slezska-sekerova-vila-763-studie-v1.glb.gz",
+      "compressedSHA256": "862e3a534170dd5c4490e1c85f933ec87935ecd6d41cd508b13788c38b17f3dd",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274765",
+        "iou": 0.9485
+      },
+      "addressAliases": [
+        "763"
+      ],
+      "releaseGate": "BLOCKED_SEKEROVA_VILA_NATIVE_ROOF_CONFLICT_AND_REAR_SOURCE_REVIEW"
+    }
+  ]
+}
