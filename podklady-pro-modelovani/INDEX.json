@@ -4494,5 +4494,29 @@
     "manifest": "incoming-models/2026-12-28/batch-399/manifest.json",
     "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
     "releaseGate": "BLOCKED_1957_PHOTO_NATIVE_HEIGHT_CONFLICT_SHARED_LEGAL_EDGE_REVIEW"
+  },
+  {
+    "address": "Žižkova 2494–2495, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20203772",
+    "mapId": "BU.29275749",
+    "fallbackIds": [],
+    "sha256": "c7d1f541f4cb1f1db10ba0e7cf30f19858a9c9e356b30e72817bdfab0444c77c",
+    "gzipSHA256": "b1d085d4004518f5c64b6ef680224654e67162df8710c964eabc31234531cff3",
+    "path": "incoming-models/2026-12-28/batch-401/BP-20203772-zizkova-2494-2495-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-401/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2494_2495_PARTIAL_CURRENT_FACADE_CANOPY_AND_NATIVE_REVIEW"
+  },
+  {
+    "address": "Těšínská 1105, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20193084",
+    "mapId": "BU.29274810",
+    "fallbackIds": [],
+    "sha256": "a88fc62d92cf8c2c3001179ec5c89b64c04c97651a798b67722d52c06cd74002",
+    "gzipSHA256": "5d4413cac1da7f76e3efdf2b7b3cfacfa574c2ac2ae38e5177b6b31aed785041",
+    "path": "incoming-models/2026-12-28/batch-402/BP-20193084-tesinska-1105-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-402/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1105_PHOTO_CONDITIONED_EAVE_ROOF_TERRAIN_AND_GABLE_REVIEW"
   }
 ]

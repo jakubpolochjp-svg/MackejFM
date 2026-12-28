@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial facade and explicit photo-conditioned height conflict",
+  "batch": 401,
+  "models": [
+    {
+      "modelId": "BP-20203772",
+      "file": "modely/BP-20203772-zizkova-2494-2495-studie-v1.glb",
+      "version": 1,
+      "address": "Žižkova 2494–2495, Frýdek-Místek (Frýdek)",
+      "so": "20203772",
+      "am": "20439881",
+      "bu": "BU.331285",
+      "fingerprintSHA256": "c7d1f541f4cb1f1db10ba0e7cf30f19858a9c9e356b30e72817bdfab0444c77c",
+      "bytes": 1535424,
+      "pivotWGS84": [
+        18.35671501101184,
+        49.68387058301355
+      ],
+      "kotvaBpv": 306.64959716796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356810283123128,
+            49.683830778915755
+          ],
+          [
+            18.356829152766316,
+            49.68383217823826
+          ],
+          [
+            18.356963255344162,
+            49.68384145266664
+          ],
+          [
+            18.35694625783724,
+            49.68393318627565
+          ],
+          [
+            18.35678777397422,
+            49.683922118981286
+          ],
+          [
+            18.356467504329107,
+            49.68389971179096
+          ],
+          [
+            18.356482684299515,
+            49.68380805864126
+          ],
+          [
+            18.3566272571386,
+            49.68381809013308
+          ],
+          [
+            18.356643653106318,
+            49.683819263123404
+          ],
+          [
+            18.356810283123128,
+            49.683830778915755
+          ]
+        ]
+      ],
+      "areaM2": 357.3573999963231,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Žižkova 2494–2495, Frýdek-Místek (Frýdek), SO20203772, BU.331285, ADR 20439881, map BU.29275749, IoU 0.93021. Pracovní zdroj: Žižkova 2494–2495, jediný právní SO20203772; dvojčíslí potvrzeno https://regiony.kurzy.cz/frydek-mistek/zizkova/2494/ (Frýdek 2494,2495 na stejné stavební parcele); přesné druhé ADR ověřit ve WFS/ADR a zahrnout jako alias, ne dva samostatné GLB. Září 2025 veřejná panorama gNECVt3Sz-KizBeqLUFRHA [49.6840049,18.356669] natočená asi 131–225°, severní průčelí: tři bytové řady po 6 dvoudílných osách (4 mezi dvěma sytě žlutými svislými pásy schodišť, jedna vnější osa na každém kraji), čtyři svislé osy úzkých vodorovných oken po 3, 2 posazené dvojité skupiny v každém žlutém pásu, hnědý sokl, dva jednoduché tmavé nefunkční architektonické přístřešky (vizuální forma) s červenohnědým kachlovým okolím neprůhledné vizuální výplně. Částečně doložené soklové okénko u krajních pásů, mnoho zakrytých auty. Světle lososově okrový/pískový hlavní stucco, žluté pásy, tmavá valba s červenohnědou krytinou, 4 pozorované vyšší plechem obložené střešní hmoty na severní části střechy. Jih 09/2025 cdmXXYYwQIHVtTkn6rDrTQ [49.6835637,18.3566656] h0 je zakrytý celým porostem, boky neověřené. WFS přesný, PBR a příští model až po nativní kontrole. Nativní valba a čtyři samostatné aproximované střešní hmoty, všechny DMP návraty v QA. Přesahy dvou mělkých vizuálních přístřešků jsou přibližně .84 m a vyžadují zvláštní herní kontrolu. PARTIAL_SOURCE_ONLY. Veřejný exteriér, žádné interiéry, provozní nebo bezpečnostní detaily.\n\nOficiální WFS výslovně č.p. 2494, 2495. Přesná ADR 20439881 a 20439890 obě uvnitř stejné právní stopy (0 m). Jeden GLB, dva adresní aliasy. Nativních DMP 1434 paprsků: P90 všech 0.469291 m, max 11.919891 m, nízkých 14; vyšší návraty P90 0.451164 m max 5.443108 m; 64 kontrol otvorů či neprůhledných architektonických polí, 1589 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20203772-zizkova-2494-2495-studie-v1.glb.gz",
+      "compressedSHA256": "b1d085d4004518f5c64b6ef680224654e67162df8710c964eabc31234531cff3",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275749",
+        "iou": 0.9302137340720051
+      },
+      "addressAliases": [
+        "2494",
+        "2495"
+      ],
+      "releaseGate": "BLOCKED_2494_2495_PARTIAL_CURRENT_FACADE_CANOPY_AND_NATIVE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": [],
+      "adrAliases": [
+        "20439881",
+        "20439890"
+      ]
+    }
+  ]
+}
