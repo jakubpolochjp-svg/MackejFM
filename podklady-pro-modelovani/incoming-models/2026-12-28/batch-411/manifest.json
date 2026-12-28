@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, incomplete individual exterior studies",
+  "batch": 411,
+  "models": [
+    {
+      "modelId": "BP-20207930",
+      "file": "modely/BP-20207930-cihelni-2913-studie-v1.glb",
+      "version": 1,
+      "address": "Cihelní 2913, Frýdek-Místek (Frýdek)",
+      "so": "20207930",
+      "am": "20444044",
+      "bu": "BU.2445260",
+      "fingerprintSHA256": "bbca15d444304c922c69bf5f57f8d18da3009fd520d22f1fac20b45a31ad9ac7",
+      "bytes": 1264200,
+      "pivotWGS84": [
+        18.35903828915039,
+        49.68432280066381
+      ],
+      "kotvaBpv": 309.9028015136719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359073386582534,
+            49.68427652242753
+          ],
+          [
+            18.359077477912376,
+            49.68426862657152
+          ],
+          [
+            18.359131826349607,
+            49.68428054926697
+          ],
+          [
+            18.35912756182923,
+            49.68428870629464
+          ],
+          [
+            18.35910696712062,
+            49.68432817798581
+          ],
+          [
+            18.359116295507,
+            49.68433022508653
+          ],
+          [
+            18.359099225683003,
+            49.68436294278159
+          ],
+          [
+            18.359089897291128,
+            49.68436089567952
+          ],
+          [
+            18.35907594742287,
+            49.68438782965915
+          ],
+          [
+            18.359037690709922,
+            49.68437940889235
+          ],
+          [
+            18.35903379597751,
+            49.68438686440015
+          ],
+          [
+            18.358977951998174,
+            49.684374678929636
+          ],
+          [
+            18.358988353577974,
+            49.68435467812875
+          ],
+          [
+            18.35894941822111,
+            49.68434612976565
+          ],
+          [
+            18.358963333025873,
+            49.68431946456581
+          ],
+          [
+            18.358952923436128,
+            49.68431717750963
+          ],
+          [
+            18.35898078813161,
+            49.68426357834129
+          ],
+          [
+            18.35902797058966,
+            49.68427393385958
+          ],
+          [
+            18.359031334011146,
+            49.68426735144898
+          ],
+          [
+            18.359073386582534,
+            49.68427652242753
+          ]
+        ]
+      ],
+      "areaM2": 126.9589499993726,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Cihelní 2913, Frýdek-Místek (Frýdek), SO20207930, BU.2445260, ADR 20444044, map BU.29276119, IoU 0.90424. Cihelní 2913 SO20207930, 09/2025 veřejné panorama 9hgvskumJwqC3s8x856Udw [49.6841833,18.3591714] h330 a ID46uC4jneVFRnt2yWnP-g [49.6842157,18.3593056] h300. Číslo v popisku panoramatu 2350/2351 se týká protějších objektů; 2913 je přesným WFS a úhlem identifikovaný krémový samostatný plochostřešní kubus. Dvě široké bílé trojdílné okenní skupiny nad sebou na jižní fasádě, dvě levá vysoká pole a pravé pole se dvěma vodorovnými tabulemi. Přední spodní fasáda přerušená vysunutým balkonem a neprůhledným dřevěným polem; horní boční východní balkon s neprůhledným světlým parapetem a průběžným tmavým okapem, viditelný jeden horní malý boční otvor. Foto balkonové hrany přesahují právní stopu v ortofotu: je nutné vytvořit skutečné prostorové otevřené balkony a zvlášť nezávisle ověřit jejich vyložení, nepřidávat do počtu před řádnou kontrolou. Nativní hlavní plochá rovina P90 .145270m, výškový extrém 6.749369m, 506 nativních, 0 nízkých dle DMP-DMR<2. Skryté plochy ponechat neutrální, pouze veřejná architektura, žádné interiéry či bezpečnostní detaily.\nDOPLNĚNÍ 21:35 CET: vytvořen skutečný samostatný architektonický pracovní model s otevřenými dvěma prostorovými balkony, fyzické desky, spodní segment bílých sloupků a plné světlé parapety. Dva široké třídílné okenní pásy s pravým dělením, malé horní boční okno, neprůhledné vizuální hnědé pole, originální jemné materiály. Přesná právní hmota je nezměněna; foto-odvozené balkony jsou samostatné dekorace mimo WFS, největší vyložení 1.576044m, celková plošná projekce 8.753481m² mimo stopu, nula překryvu sousedních kontrolovaných stop. Jde o geometrickou aproximaci z veřejného pohledu a ortofota, nikoli zaměření přesné hloubky. Ověřit před importem kolize terénu, balkonové vyložení a skutečný současný exteriér; PARTIAL_SOURCE_ONLY. Model nemá žádné přístupové ani vnitřní detaily. Nativních DMP 506 paprsků: P90 všech 0.145267 m, max 6.749367 m, nízkých 0; vyšší návraty P90 0.136548 m max 3.196449 m; 12 kontrol otvorů či neprůhledných architektonických polí, 609 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207930-cihelni-2913-studie-v1.glb.gz",
+      "compressedSHA256": "64e1423e493cd15d9fcd33193c4c2ba21eee945ee380fc38afccfdd47ac09615",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276119",
+        "iou": 0.9042436050503266
+      },
+      "addressAliases": [
+        "2913"
+      ],
+      "releaseGate": "BLOCKED_2913_SPATIAL_BALCONY_CURRENT_FACADE_COLLISION_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

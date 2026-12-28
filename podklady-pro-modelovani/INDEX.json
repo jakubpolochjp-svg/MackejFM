@@ -4626,5 +4626,53 @@
     "manifest": "incoming-models/2026-12-28/batch-412/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_152_PARTIAL_ROOF_RENOVATION_CURRENT_FACADE_REVIEW"
+  },
+  {
+    "address": "Cihelní 2913, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20207930",
+    "mapId": "BU.29276119",
+    "fallbackIds": [],
+    "sha256": "bbca15d444304c922c69bf5f57f8d18da3009fd520d22f1fac20b45a31ad9ac7",
+    "gzipSHA256": "64e1423e493cd15d9fcd33193c4c2ba21eee945ee380fc38afccfdd47ac09615",
+    "path": "incoming-models/2026-12-28/batch-411/BP-20207930-cihelni-2913-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-411/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2913_SPATIAL_BALCONY_CURRENT_FACADE_COLLISION_REVIEW"
+  },
+  {
+    "address": "Těšínská 1095, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20192983",
+    "mapId": "BU.29274801",
+    "fallbackIds": [],
+    "sha256": "6151930ce02a3c77ffad2f82ce6f1883efc0871808777e538050713074d4e1fa",
+    "gzipSHA256": "12db186f1e3d238b763c080a31dc363d83ec4b29661628645097ff31ac796aed",
+    "path": "incoming-models/2026-12-28/batch-413/BP-20192983-tesinska-1095-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-413/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_1095_PHOTO_NATIVE_DORMER_HEIGHT_CONFLICT_CURRENT_REVIEW"
+  },
+  {
+    "address": "Jiráskova 490, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20190000",
+    "mapId": "BU.29274620",
+    "fallbackIds": [],
+    "sha256": "8d13e806587f64a148965c242fd90a9a8694cdf2ac26a2092cdbf0d2aa443c1d",
+    "gzipSHA256": "3392ae4938c8ddd07a2a9e6f8d53a1a77f09c187e0c5e6654ac4151385666433",
+    "path": "incoming-models/2026-12-28/batch-414-415/BP-20190000-jiraskova-490-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-414-415/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_490_491_SHARED_LEGAL_EDGE_HISTORIC_FACADE_REVIEW"
+  },
+  {
+    "address": "Jiráskova 491, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20190018",
+    "mapId": "BU.29274621",
+    "fallbackIds": [],
+    "sha256": "870a334ff1c4b4ce15d1afcc7e3b354cea8e3103eadc08ef42b79015d802d112",
+    "gzipSHA256": "a09a0877e206f8046c6724af1e0885b1013ffcedb5a9e03a124f563a33a26a20",
+    "path": "incoming-models/2026-12-28/batch-414-415/BP-20190018-jiraskova-491-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-414-415/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_490_491_SHARED_LEGAL_EDGE_HISTORIC_FACADE_REVIEW"
   }
 ]
