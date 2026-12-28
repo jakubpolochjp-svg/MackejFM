@@ -2406,5 +2406,17 @@
     "manifest": "incoming-models/2026-12-28/batch-217/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_1975_PAIR_NATIVE_ROOF_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Podhůří 3642, Frýdek-Místek (Frýdek, při Slezské)",
+    "modelId": "BP-27664058",
+    "mapId": "OB.91708541",
+    "fallbackIds": [],
+    "sha256": "2395b56bc65d171eec561a7fc74763abdae0b85e00f92080a455b35c6b18e318",
+    "gzipSHA256": "7858f095d4da4c97676d76b33e0cc8f8bb39d8a7535becbf625329f498de62d6",
+    "path": "incoming-models/2026-12-28/batch-218/BP-27664058-nove-dvory-podhuri-3642-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-218/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_NEUTRAL_SIDES_PHOTO_REVIEW"
   }
 ]
