@@ -4050,5 +4050,17 @@
     "manifest": "incoming-models/2026-12-28/batch-358/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_3668_PARTIAL_CURRENT_EXTERIOR_NATIVE_ROOF_REVIEW"
+  },
+  {
+    "address": "Národních mučedníků 588, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20190883",
+    "mapId": "OB.91730130",
+    "fallbackIds": [],
+    "sha256": "369ce06bcc396600a8275ad554d7598d9878e084ae6603b552c0ba7e412757de",
+    "gzipSHA256": "05ca13df885584bdb6e1d100804b81037be1afac118d3fd3edf9805f3a73bd63",
+    "path": "incoming-models/2026-12-28/batch-359/BP-20190883-narodnich-mucedniku-588-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-359/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_588_589_590_SHARED_ROOF_AND_LEGACY_REVIEW"
   }
 ]
