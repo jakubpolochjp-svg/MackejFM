@@ -11,7 +11,7 @@ code = """() => {
 {""" + section('const t="160"', '\n{\nconst $ =') + """
 window.THREE=THREE;
 }
-const scene=new THREE.Scene(),POL={uTime:{value:0},quality:0},state={mode:false},FM_CITY_STREAM=null;
+const scene=new THREE.Scene(),POL={uTime:{value:0},quality:0},state={mode:false},FM_CITY_STREAM=null,cityLook=true;
 scene.fog=new THREE.FogExp2(0x8899aa,.001);
 const camera=new THREE.PerspectiveCamera(65,2,.1,900),groundMesh=()=>0,OUTER_CULL=[];
 const renderer=new THREE.WebGLRenderer({alpha:true});

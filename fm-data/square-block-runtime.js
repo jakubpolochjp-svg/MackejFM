@@ -19,7 +19,7 @@
       prior?.call(this,shader,renderer);
       shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
         #ifdef USE_MAP
-          float fmMip=1.35*smoothstep(24.,135.,1./gl_FragCoord.w);
+          float fmMip=1.65*smoothstep(24.,135.,1./gl_FragCoord.w);
           diffuseColor*=texture2D(map,vMapUv,fmMip);
         #endif
       `);
@@ -271,7 +271,10 @@
             room=mix(room,.045+decor*1.35,closeUp);
             // Blue sky reflection grows at grazing angles. In daylight the
             // interior is subdued behind the existing baked glass gradient.
-            float glare=dot(sight,sight);
+            float glare=clamp(dot(sight,sight),0.,1.);
+            float sky=smoothstep(-.19,.18,sight.y+.11*(pane.y-.5));
+            vec3 reflected=mix(vec3(.021,.035,.041),vec3(.088,.154,.235),sky);
+            outgoingLight+=reflected*(.26+.60*glare)*edge.x*edge.y*closeUp*(1.-fmDusk);
             outgoingLight=mix(outgoingLight,outgoingLight*.63+decor*.105,
               closeUp*(1.-fmDusk)*(1.-glare*.75));
             outgoingLight+=closeUp*glare*vec3(.032,.054,.085)*(.25+.75*pane.y);
