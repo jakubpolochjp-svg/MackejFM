@@ -1,4 +1,8 @@
 # MAČKEJ F-M — 20. 12. 2026
+## CITY732 · výpočet poloh a dohled ulic
+- Kořen scény má pevnou jednotkovou transformaci. Po načtení scény už Three.js nepřepočítává matice všech potomků při každém snímku. U statických vrstev ve světových souřadnicích zpřesněn dosah podle vzdálenosti od obdélníku v rovině XZ.
+- Výstup dev/check-city.py --qa-gc-before-shots --matrices --turn --drive --draws proti 86337bc. U brány shoda všech 13 719 matic s plným přepočtem, o 11 753 násobení méně. Medián aktualizace matic na tomto CPU 2,675 → 1,0 ms. Není to FPS.
+- 15 pohledů 1080 × 608 se stejnými aktivními modely. Celkem 4 941 → 4 761 volání a 10 455 084 → 10 315 189 trojúhelníků. Na ploché střeše v Místku je mezi snímky rozdíl ve vzoru. Jízda 37 m a otočení na Výkon, dev/check-sky.py a bash dev/test.sh včetně 32 testů prošly.
 ## CITY732 · východní brána zámku
 - BP-20194552 má vlastní klenbu. Po přípravě modelu registrujeme průchod podle ostění a upravíme dlažbu až k náměstí. Původní oblouk, cesta a průchod pod oknem se použijí jen při náhradní geometrii.
 - dev/check-city.py --gate ověřil 61 bodů průchodu, neprůchozí zeď a tři pohledy. Uvnitř průjezdu je ještě vidět přechod materiálů podlahy. Ověřen atlas obou variant, 31 testů dev/test.sh, 15 kamer proti da3cad8 při 1080 × 608, otočení a jízda 37 m v režimu Výkon. U Afriky se lišila sada právě načtených modelů.
