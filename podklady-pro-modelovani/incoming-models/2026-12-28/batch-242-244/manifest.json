@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025/July 2023 public Street View + official orthophoto",
+  "batch": "batch-242-244",
+  "models": [
+    {
+      "modelId": "BP-20207824",
+      "file": "modely/BP-20207824-lipova-2901-studie-v1.glb",
+      "version": 1,
+      "address": "Lipová 2901, Frýdek-Místek (Frýdek)",
+      "so": "20207824",
+      "am": "20443935",
+      "bu": "BU.2444013",
+      "fingerprintSHA256": "a61ebe72b0e6e2d7434a061c496d0b7d9ff43d937f047c56678d3ebf619226e2",
+      "bytes": 1298348,
+      "pivotWGS84": [
+        18.367087165709098,
+        49.676016769900045
+      ],
+      "kotvaBpv": 301.8352966308594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.367032157237023,
+            49.676121109174666
+          ],
+          [
+            18.367005646204493,
+            49.67603230787434
+          ],
+          [
+            18.367000800925997,
+            49.676016160803
+          ],
+          [
+            18.366976129803255,
+            49.67593350613008
+          ],
+          [
+            18.36702645844939,
+            49.67592715834432
+          ],
+          [
+            18.367144594803413,
+            49.67591370878585
+          ],
+          [
+            18.367166296320143,
+            49.67599141793794
+          ],
+          [
+            18.36717567357447,
+            49.6760250483232
+          ],
+          [
+            18.367196701049604,
+            49.676100464624824
+          ],
+          [
+            18.367032157237023,
+            49.676121109174666
+          ]
+        ]
+      ],
+      "areaM2": 259.2749500005392,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Lipová 2901, Frýdek-Místek (Frýdek), SO20207824, BU.2444013, ADR 20443935, map OB.91708616, IoU 0.92033. Google Street View (pouze veřejné datované pohledy): 09/2025 Odi1ZRBP3e7SPeDWx4jLfA [49.676011,18.3674238] h270 a AAH3pejd5x3RnjWAvbTKvw [49.6762016,18.3674155] h232. Severní prázdný štít v barevných zónách, pět doložených řad tří severních oken ve východním průčelí, čtyři viditelné lodžie v lososovém středovém pásu. Levá polovina a některé řady zakryté korunou, nedoplněny. Zadní neutrální. Výška střechy se samostatným nativním horním objemem. Pouze částečná pracovní studie: NEPŘEPISOVAT kompletní stávající fasádu, nutný další současný zdroj. Trojice 2901/2902/2903 jsou tři právní GLB: dvě společné hrany 8,656847 a 8,542394 m; 216/216 stěnových a 72/72 střešních kontrol s 0,75m geometrií pod terénní kotvou (nikoli dodatečný herní y-offset); max vzdálenost stěny .000000753 m, projekční překryv střech nejvýše .000000182 m², samostatné doložené geodetické výškové stupně střech .710236 a .560181 m. Zachovej přesný styk a nepřepisuj existující lepší detail; nutná nezávislá revize všech tří. 1037 nativních DMP paprsků: P90 všech 0.110300 m, max 20.710300 m, nízkých 13; vyšší návraty P90 0.110297 m max 12.190285 m. 43 kontrol otvorů, 797 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207824-lipova-2901-studie-v1.glb.gz",
+      "compressedSHA256": "3eab303cccbe0cd95a111b39691a9e319dc4eea5773c8e42bef3ff1aa07c837a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708616",
+        "iou": 0.9203277722133693
+      },
+      "addressAliases": [
+        "2901"
+      ],
+      "releaseGate": "BLOCKED_2901_PARTIAL_FRONT_TRIPLE_REVIEW",
+      "pairedWith": [
+        "BP-20207832",
+        "BP-20207841"
+      ]
+    },
+    {
+      "modelId": "BP-20207832",
+      "file": "modely/BP-20207832-lipova-2902-studie-v1.glb",
+      "version": 1,
+      "address": "Lipová 2902, Frýdek-Místek (Frýdek)",
+      "so": "20207832",
+      "am": "20443943",
+      "bu": "BU.2444016",
+      "fingerprintSHA256": "36476c549f8994442679ce29899eb1de596dd3086147376e66a2531b7b0eb558",
+      "bytes": 1375684,
+      "pivotWGS84": [
+        18.367082805054945,
+        49.67582304033401
+      ],
+      "kotvaBpv": 301.2510681152344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.367001770097875,
+            49.67583611115861
+          ],
+          [
+            18.366997041745073,
+            49.67581906819075
+          ],
+          [
+            18.36697644224715,
+            49.675737178639906
+          ],
+          [
+            18.367023282008226,
+            49.675731992624
+          ],
+          [
+            18.367139955511146,
+            49.67571909433318
+          ],
+          [
+            18.367160182856157,
+            49.67579744434657
+          ],
+          [
+            18.367168813565918,
+            49.67583040209129
+          ],
+          [
+            18.367189834268245,
+            49.67590906638159
+          ],
+          [
+            18.367144594803413,
+            49.67591370878585
+          ],
+          [
+            18.36702645844939,
+            49.67592715834432
+          ],
+          [
+            18.367001770097875,
+            49.67583611115861
+          ]
+        ]
+      ],
+      "areaM2": 256.6511999987528,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Lipová 2902, Frýdek-Místek (Frýdek), SO20207832, BU.2444016, ADR 20443943, map OB.91708542, IoU 0.93024. Google Street View (pouze veřejné datované pohledy): 09/2025 hh4RgiaYSDhXF5umHpLFmg [49.6758244,18.3674251] h270: šest os ve šesti řadách, krémové horní tři a šedozelené spodní tři, lososový zapuštěný středový pás s pěti prostorovými lodžiemi a třídílnými mléčnými neprůhlednými výplněmi, tmavší sokl. Spodní obdélníky pouze neprůhledná exteriérová pole, nikoli interiér; zadní i přilehlé čela neutrální. Výšky nativní; rozměry oken a hloubka lodžií cca .92 m vyžadují nezávislé potvrzení. Import jen v koordinaci s 2901 a 2903, bez degradace existujícího vzhledu. Trojice 2901/2902/2903 jsou tři právní GLB: dvě společné hrany 8,656847 a 8,542394 m; 216/216 stěnových a 72/72 střešních kontrol s 0,75m geometrií pod terénní kotvou (nikoli dodatečný herní y-offset); max vzdálenost stěny .000000753 m, projekční překryv střech nejvýše .000000182 m², samostatné doložené geodetické výškové stupně střech .710236 a .560181 m. Zachovej přesný styk a nepřepisuj existující lepší detail; nutná nezávislá revize všech tří. 1027 nativních DMP paprsků: P90 všech 0.189922 m, max 20.730061 m, nízkých 11; vyšší návraty P90 0.179920 m max 2.871059 m. 89 kontrol otvorů, 1556 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207832-lipova-2902-studie-v1.glb.gz",
+      "compressedSHA256": "1b5d4171e0708459fc571d694e9d57b60ec8614a0f36e6a7b02ec79b9128bf09",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708542",
+        "iou": 0.9302370236924047
+      },
+      "addressAliases": [
+        "2902"
+      ],
+      "releaseGate": "BLOCKED_2902_TRIPLE_JOIN_REAR_SOURCE",
+      "pairedWith": [
+        "BP-20207824",
+        "BP-20207841"
+      ]
+    },
+    {
+      "modelId": "BP-20207841",
+      "file": "modely/BP-20207841-lipova-2903-studie-v1.glb",
+      "version": 1,
+      "address": "Lipová 2903, Frýdek-Místek (Frýdek)",
+      "so": "20207841",
+      "am": "20443951",
+      "bu": "BU.2444012",
+      "fingerprintSHA256": "07856eeddf7d5cc1989d9d74b53bb8ff413092c92537304a96521c4a772b2203",
+      "bytes": 1172940,
+      "pivotWGS84": [
+        18.367080836629693,
+        49.67563020265403
+      ],
+      "kotvaBpv": 300.81988525390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36716590098993,
+            49.67563534113046
+          ],
+          [
+            18.36718592014504,
+            49.67571422109302
+          ],
+          [
+            18.367139955511146,
+            49.67571909433318
+          ],
+          [
+            18.367023282008226,
+            49.675731992624
+          ],
+          [
+            18.366999333029643,
+            49.67563954234353
+          ],
+          [
+            18.366994744982147,
+            49.675621424300026
+          ],
+          [
+            18.366975639101167,
+            49.67554620374583
+          ],
+          [
+            18.367138931846824,
+            49.67552873898083
+          ],
+          [
+            18.36715804965993,
+            49.67560386991879
+          ],
+          [
+            18.36716590098993,
+            49.67563534113046
+          ]
+        ]
+      ],
+      "areaM2": 249.64369999954994,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Lipová 2903, Frýdek-Místek (Frýdek), SO20207841, BU.2444012, ADR 20443951, map OB.91708490, IoU 0.92887. Google Street View (pouze veřejné datované pohledy): 09/2025 KuMkys_-ssYeoCu2DxMy7A [49.6756096,18.3674033] h270 a uSws-RISlboYLdxRzX8QJw [49.6754959,18.3673571] h315; doplňkový 07/2023 ArHWFvltvKuW6kC9I1CkGQ [49.6756395,18.3674185] h270 rovněž zakrytý, nezvyšuje jistotu horních otvorů. Doloženy dva spodní prostorové balkonové pásy, několik levých a spodních bílých skupin, šest malých soklových polí a prázdný jižní štít rozdělený do dvou barev. Zbytek fasády vč. horních lodžií NEOVĚŘEN, žádná slepá kopie 2902. Zadní neutrální, zřetelně částečná studie; NEPŘEPISOVAT stávající detail, nutný další datovaný pohled. Trojice 2901/2902/2903 jsou tři právní GLB: dvě společné hrany 8,656847 a 8,542394 m; 216/216 stěnových a 72/72 střešních kontrol s 0,75m geometrií pod terénní kotvou (nikoli dodatečný herní y-offset); max vzdálenost stěny .000000753 m, projekční překryv střech nejvýše .000000182 m², samostatné doložené geodetické výškové stupně střech .710236 a .560181 m. Zachovej přesný styk a nepřepisuj existující lepší detail; nutná nezávislá revize všech tří. 1001 nativních DMP paprsků: P90 všech 0.150108 m, max 20.689892 m, nízkých 13; vyšší návraty P90 0.143058 m max 10.189884 m. 24 kontrol otvorů, 525 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207841-lipova-2903-studie-v1.glb.gz",
+      "compressedSHA256": "fb53569f45e68a06b79bc03af5bb2cb365ce74352ba1401f80abc124efa26b8b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708490",
+        "iou": 0.9288720895550505
+      },
+      "addressAliases": [
+        "2903"
+      ],
+      "releaseGate": "BLOCKED_2903_PARTIAL_FRONT_TRIPLE_REVIEW",
+      "pairedWith": [
+        "BP-20207824",
+        "BP-20207832"
+      ]
+    }
+  ]
+}

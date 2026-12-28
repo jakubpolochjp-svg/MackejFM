@@ -2622,5 +2622,77 @@
     "manifest": "incoming-models/2026-12-28/batch-238/manifest.json",
     "status": "MIXED_DATE_SOURCE_ONLY",
     "releaseGate": "BLOCKED_2813_DISTANT_HISTORICAL_FACADE_CURRENT_REVIEW"
+  },
+  {
+    "address": "Bavlnářská 2333, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20202164",
+    "mapId": "BU.29275616",
+    "fallbackIds": [],
+    "sha256": "d0002d5fb04e6ba4c36dec1a840127f3a2274aa6beeacab0aaebac812873708d",
+    "gzipSHA256": "e63ea7041d761a70f14da0b21bf23dca2744419c7bd0d65d410488d7c8727bf2",
+    "path": "incoming-models/2026-12-28/batch-239-240/BP-20202164-bavlnarska-2333-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-239-240/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_PAIR_2333_2334_SHARED_ROOF_REAR_SOURCE"
+  },
+  {
+    "address": "Bavlnářská 2334, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20202172",
+    "mapId": "BU.29275617",
+    "fallbackIds": [],
+    "sha256": "c9424744164955649a59d59f398d6bf53bdbfac023eeac5b5257af842b96a5e9",
+    "gzipSHA256": "239c2a903e81b4e35195a580b2400e77a24087e0abda2c752757c895f063def3",
+    "path": "incoming-models/2026-12-28/batch-239-240/BP-20202172-bavlnarska-2334-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-239-240/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_PAIR_2333_2334_SHARED_ROOF_REAR_SOURCE"
+  },
+  {
+    "address": "Bavlnářská 455, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20189656",
+    "mapId": "BU.29274589",
+    "fallbackIds": [],
+    "sha256": "3a486324bc7cde9ffd7e6f7000d53f127511af9e44ee4160f0baee3f23ddbea8",
+    "gzipSHA256": "7724879d5cae137b6fe9f3330d0dee4584c215f1f8ead602ade0e1bbe6451eee",
+    "path": "incoming-models/2026-12-28/batch-241/BP-20189656-bavlnarska-455-architektonicka-hmota-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-241/manifest.json",
+    "status": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY",
+    "releaseGate": "BLOCKED_455_SIMPLIFIED_PUBLIC_ARCHITECTURAL_MASS_ONLY"
+  },
+  {
+    "address": "Lipová 2901, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20207824",
+    "mapId": "OB.91708616",
+    "fallbackIds": [],
+    "sha256": "a61ebe72b0e6e2d7434a061c496d0b7d9ff43d937f047c56678d3ebf619226e2",
+    "gzipSHA256": "3eab303cccbe0cd95a111b39691a9e319dc4eea5773c8e42bef3ff1aa07c837a",
+    "path": "incoming-models/2026-12-28/batch-242-244/BP-20207824-lipova-2901-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-242-244/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2901_PARTIAL_FRONT_TRIPLE_REVIEW"
+  },
+  {
+    "address": "Lipová 2902, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20207832",
+    "mapId": "OB.91708542",
+    "fallbackIds": [],
+    "sha256": "36476c549f8994442679ce29899eb1de596dd3086147376e66a2531b7b0eb558",
+    "gzipSHA256": "1b5d4171e0708459fc571d694e9d57b60ec8614a0f36e6a7b02ec79b9128bf09",
+    "path": "incoming-models/2026-12-28/batch-242-244/BP-20207832-lipova-2902-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-242-244/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2902_TRIPLE_JOIN_REAR_SOURCE"
+  },
+  {
+    "address": "Lipová 2903, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20207841",
+    "mapId": "OB.91708490",
+    "fallbackIds": [],
+    "sha256": "07856eeddf7d5cc1989d9d74b53bb8ff413092c92537304a96521c4a772b2203",
+    "gzipSHA256": "fb53569f45e68a06b79bc03af5bb2cb365ce74352ba1401f80abc124efa26b8b",
+    "path": "incoming-models/2026-12-28/batch-242-244/BP-20207841-lipova-2903-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-242-244/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2903_PARTIAL_FRONT_TRIPLE_REVIEW"
   }
 ]
