@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-360-362",
+  "models": [
+    {
+      "modelId": "BP-20199929",
+      "file": "modely/BP-20199929-narodnich-mucedniku-2099-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 2099, Frýdek-Místek (Frýdek)",
+      "so": "20199929",
+      "am": "20435959",
+      "bu": "BU.2410451",
+      "fingerprintSHA256": "586f2889763c2b22f90b75efb5ee756c9b89458a64d6a024be8bbf7eccbec705",
+      "bytes": 1088136,
+      "pivotWGS84": [
+        18.361723999883957,
+        49.68337653888113
+      ],
+      "kotvaBpv": 302.8115234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36178829708104,
+            49.68339511526189
+          ],
+          [
+            18.36177865262746,
+            49.68344872424786
+          ],
+          [
+            18.361644943415246,
+            49.6834385746286
+          ],
+          [
+            18.361667466997755,
+            49.683304464871284
+          ],
+          [
+            18.361802821058994,
+            49.68331479516427
+          ],
+          [
+            18.361793188338073,
+            49.6833683145644
+          ],
+          [
+            18.36179813567005,
+            49.68336876707023
+          ],
+          [
+            18.361793256117313,
+            49.683395478179136
+          ],
+          [
+            18.36178829708104,
+            49.68339511526189
+          ]
+        ]
+      ],
+      "areaM2": 147.7117000002104,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 2099, Frýdek-Místek (Frýdek), SO20199929, BU.2410451, ADR 20435959, map OB.91730766, IoU 0.92419. 09/2025 veřejné panorama QS6aFAjcnDnWmVrBl8C9hg [49.683379,18.3618309] h268 a h220 potvrzuje č.p.2099, světlou lososovo-béžovou hrubou omítku, hnědý sokl, světlejší střední pruh, doložené bílé dvojice a užší dvojice oken a tmavohnědé neprůhledné vizuální pole s cihlovým dekorem. FAkfzGAnSb80uYhQgYIXxw [49.683016,18.3619898] h320 potvrzuje severní část řady z dálky. 07/2023 IzrJrBQv8PRQS4xbFRfDhg [49.683582,18.3616218] h180 ukazuje oranžové dřívější severní čelo; současnost nepotvrzena, neutrální, stejně jako ostatní neviděné plochy. Ortofoto ukazuje rozdílnou tmavou krytinu severního objemu, nativně fitovaná společná rovina s vlastní koncovou valbou. Okna a dekorativní pole pouze v rozsahu doložených 2025 záběrů, proporční rozměry nikoli měření. Bez přístupových/provozních detailů. Nativních DMP 593 paprsků: P90 všech 0.998267 m, max 1.936646 m, nízkých 0; vyšší návraty P90 0.998267 m max 1.936646 m; 29 kontrol otvorů či neprůhledných architektonických polí, 825 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní trojblok 2099/2100/2101, společné hrany 9.835207 a 9.965139 m, 216/216 stěnových a 72/72 střešních kontrol, max geometrický rozdíl společné nativní střechy .000013355 m. 2100 má P90 všech 1.025157 m a vysokých 1.005602 m, žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199929-narodnich-mucedniku-2099-studie-v1.glb.gz",
+      "compressedSHA256": "5f144069a4b3fc778165a2d6b8c200da03edf4f6e69a01fe9ac60f07aae06a88",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730766",
+        "iou": 0.9241903498736519
+      },
+      "addressAliases": [
+        "2099"
+      ],
+      "releaseGate": "BLOCKED_2099_2100_2101_ATOMIC_SHARED_ROOF_HEIGHT_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20199937",
+        "BP-20199945"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-2099-2101"
+    },
+    {
+      "modelId": "BP-20199937",
+      "file": "modely/BP-20199937-narodnich-mucedniku-2100-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 2100, Frýdek-Místek (Frýdek)",
+      "so": "20199937",
+      "am": "20435967",
+      "bu": "BU.2438511",
+      "fingerprintSHA256": "c528a2840216f0c7e71f3ee1a7f96909e7832d6a0751d0befd24d0f3d823d400",
+      "bytes": 1108008,
+      "pivotWGS84": [
+        18.361747347378984,
+        49.68324253361875
+      ],
+      "kotvaBpv": 302.9642028808594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361667466997755,
+            49.683304464871284
+          ],
+          [
+            18.361689840682565,
+            49.68317043709877
+          ],
+          [
+            18.36182698936127,
+            49.68318086606885
+          ],
+          [
+            18.361817356691926,
+            49.683234385473675
+          ],
+          [
+            18.36182259186346,
+            49.68323476357467
+          ],
+          [
+            18.361817700635246,
+            49.683261564274744
+          ],
+          [
+            18.361812465460915,
+            49.683261186173574
+          ],
+          [
+            18.361802821058994,
+            49.68331479516427
+          ],
+          [
+            18.361667466997755,
+            49.683304464871284
+          ]
+        ]
+      ],
+      "areaM2": 149.59839999979386,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Národních mučedníků 2100, Frýdek-Místek (Frýdek), SO20199937, BU.2438511, ADR 20435967, map OB.91730596, IoU 0.92286. 09/2025 veřejné panorama jQhKB6dBqXlcpmfKnOIfhA [49.6831933,18.36186] h268, FAkfzGAnSb80uYhQgYIXxw [49.683016,18.3619898] h320 a QS6aFAjcnDnWmVrBl8C9hg [49.683379,18.3618309] h220: samostatný střední lososově červený objekt se dvěma světlejšími vodorovnými pásy, doložené tři řady krajních širších a vnitřních užších bílých skupin, dvě střední skupiny, hnědošedý sokl, pouze neprůhledné architektonické pole. Vlastní procedurální omítka a lesklé sklo; neviděné zadní boky neutrální. Ortofoto a společný nativní střešní fit s 2099 a2101; přesto P90 všech >1m a některé nízké krajní návraty, explicitní PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY. Žádné interiéry, přístupy, vybavení nebo technický provoz. Nativních DMP 594 paprsků: P90 všech 1.025157 m, max 10.318604 m, nízkých 2; vyšší návraty P90 1.005602 m max 3.004341 m; 33 kontrol otvorů či neprůhledných architektonických polí, 940 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní trojblok 2099/2100/2101, společné hrany 9.835207 a 9.965139 m, 216/216 stěnových a 72/72 střešních kontrol, max geometrický rozdíl společné nativní střechy .000013355 m. 2100 má P90 všech 1.025157 m a vysokých 1.005602 m, žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199937-narodnich-mucedniku-2100-studie-v1.glb.gz",
+      "compressedSHA256": "4a7d5bba31e1c954c4d31aa075e7ede3d493c8b0cdfa2aaa1598a7020ed3529b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730596",
+        "iou": 0.9228615027506897
+      },
+      "addressAliases": [
+        "2100"
+      ],
+      "releaseGate": "BLOCKED_2099_2100_2101_ATOMIC_SHARED_ROOF_HEIGHT_LEGACY_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20199929",
+        "BP-20199945"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-2099-2101"
+    },
+    {
+      "modelId": "BP-20199945",
+      "file": "modely/BP-20199945-narodnich-mucedniku-2101-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 2101, Frýdek-Místek (Frýdek)",
+      "so": "20199945",
+      "am": "20435975",
+      "bu": "BU.2438503",
+      "fingerprintSHA256": "c1d413fcffac1e90081a935d2438b645cffce7148c2d0f9e875fa610b8c5ecb6",
+      "bytes": 1310308,
+      "pivotWGS84": [
+        18.361770743144547,
+        49.68310836021512
+      ],
+      "kotvaBpv": 303.004638671875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361842006947132,
+            49.68312764276592
+          ],
+          [
+            18.36183663371152,
+            49.68312725707333
+          ],
+          [
+            18.36182698936127,
+            49.68318086606885
+          ],
+          [
+            18.361689840682565,
+            49.68317043709877
+          ],
+          [
+            18.36171236402454,
+            49.683036327318824
+          ],
+          [
+            18.361851262847498,
+            49.68304613066263
+          ],
+          [
+            18.361841386841277,
+            49.683100448778674
+          ],
+          [
+            18.361846898149235,
+            49.68310084206339
+          ],
+          [
+            18.361842006947132,
+            49.68312764276592
+          ]
+        ]
+      ],
+      "areaM2": 151.9705500002577,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 2101, Frýdek-Místek (Frýdek), SO20199945, BU.2438503, ADR 20435975, map OB.91730283, IoU 0.92422. 09/2025 veřejné panorama FAkfzGAnSb80uYhQgYIXxw [49.683016,18.3619898] h320 a jQhKB6dBqXlcpmfKnOIfhA [49.6831933,18.36186] h268 ukazuje jižní krajní právní stavbu 2101: světle šedý plášť, dvě svislá šedá pole s úzkými dvojicemi oken, výrazný střední korálově červený pruh se dvěma středními skupinami, tři širší bílé skupiny na každém kraji a spodní soklové prosklení. Jižní konec s tmavším modrošedým svislým polem. Neprůhledný střední vizuální prvek a cihlový dekor pouze nefunkční architektonický vzhled, ne provozní detail. Červená krytina podle ortofota, koncová jižní valba a společné nativní roviny. Neviděné další strany neutrální, pracovní rozměry. Bez detailů soukromých přístupů či interiérů. Nativních DMP 601 paprsků: P90 všech 0.580292 m, max 9.675728 m, nízkých 1; vyšší návraty P90 0.575705 m max 1.464928 m; 33 kontrol otvorů či neprůhledných architektonických polí, 966 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní trojblok 2099/2100/2101, společné hrany 9.835207 a 9.965139 m, 216/216 stěnových a 72/72 střešních kontrol, max geometrický rozdíl společné nativní střechy .000013355 m. 2100 má P90 všech 1.025157 m a vysokých 1.005602 m, žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199945-narodnich-mucedniku-2101-studie-v1.glb.gz",
+      "compressedSHA256": "5459f5dfbc86752dfb38a7b9b72b027a506c4dcaf89971232f0fa36d91dcaf8a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730283",
+        "iou": 0.9242188575396653
+      },
+      "addressAliases": [
+        "2101"
+      ],
+      "releaseGate": "BLOCKED_2099_2100_2101_ATOMIC_SHARED_ROOF_HEIGHT_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20199929",
+        "BP-20199937"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-2099-2101"
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20199929",
+    "BP-20199937",
+    "BP-20199945"
+  ],
+  "sourceValidationStatus": "JOINT_SOURCE_REVIEW_REQUIRED",
+  "rowGeometryQA": "row-geometry-qa.json"
+}

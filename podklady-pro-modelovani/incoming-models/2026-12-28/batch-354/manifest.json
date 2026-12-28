@@ -5,14 +5,14 @@
   "models": [
     {
       "modelId": "BP-20190905",
-      "file": "modely/BP-20190905-narodnich-mucedniku-590-studie-v1.glb",
-      "version": 1,
+      "file": "modely/BP-20190905-narodnich-mucedniku-590-studie-v2.glb",
+      "version": 2,
       "address": "Národních mučedníků 590, Frýdek-Místek (Frýdek)",
       "so": "20190905",
       "am": "20426887",
       "bu": "BU.1806085",
-      "fingerprintSHA256": "b1bd71e95b8c123eaafb2a691aa8b856cac4153f9e2e2774ccf53a22e704f2f9",
-      "bytes": 833820,
+      "fingerprintSHA256": "098d448fb9bae9de2986100b2e3ca182a16af802234304e8abc90cb7423a0495",
+      "bytes": 1055724,
       "pivotWGS84": [
         18.3622560917952,
         49.68307922621713
@@ -54,10 +54,10 @@
       "areaM2": 171.72714999953018,
       "status": "pracovni_neovereno_1_1",
       "autoImport": false,
-      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 590, Frýdek-Místek (Frýdek), SO20190905, BU.1806085, ADR 20426887, map OB.91730225, IoU 0.92757. Google Street View 09/2025 FAkfzGAnSb80uYhQgYIXxw [49.683016,18.3619898] h50 a jQhKB6dBqXlcpmfKnOIfhA [49.6831933,18.36186] h114: krémové krajní průčelí, tři širší bílé dvojice oken při krajní ose, vybrané viditelné menší střední skupiny, dílčí levá spodní skupina a nízká soklová prosklení; hnědý nízký sokl, část stěny krytá vegetací, neověřené otvory nebyly doplňovány. Červená sedlová střecha s jižní valbou podle ortofota a nativního fitu. Rozměry fasádních otvorů pracovní proporce fotografie, další plochy neutrální. SO20190891 č.p.589 BU.2427374 přiléhá severní společnou právní hranou přesně 9.545365 m, průnik stop 0; střešní projektovaný průnik pouze numerický 2.15e-6 m². 589 dosud není modelována ani prověřena spolu s 590. NEIMPORTOVAT před společnou revizí střech a zachováním přesnější legacy, žádné soukromé/provozní detaily. Nativních DMP 688 paprsků: P90 všech 0.573573 m, max 3.177055 m, nízkých 0; vyšší návraty P90 0.573573 m max 3.177055 m; 14 kontrol otvorů či neprůhledných architektonických polí, 407 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Doplněna 28.12.2026 skutečná zdrojová styková QA č.p. 589/590, společná hrana 9.545365 m, 108/108 stěnových a 36/36 střešních kontrol, max geometrický rozdíl .096964 m. 589 navazuje 9.534411 m na samostatnou 588. Nový veřejný pohled FAkfzGAnSb80uYhQgYIXxw h36 z 09/2025 zobrazuje více levých a středních otvorů 590, než obsahuje B354; vyžaduje dopracování před importem. Zachovat přesnější legacy a neimportovat jednotlivě. Doplněna 28.12.2026 zdrojová styková QA č.p. 588/589: právní hrana 9.534411m, 108/108 stěnových a 36/36 střešních kontrol, max geometrický rozdíl .052112m. Všechny tři pracovní zdrojové modely nyní existují jako samostatné právní objekty; 590 nadále vyžaduje dopracování aktuální fasády. NEIMPORTOVAT před společnou revizí aktuálního vzhledu a skutečného herního osazení.",
+      "omezeni": "PARTIAL_SOURCE_ONLY – revize R2 Národních mučedníků 590, Frýdek-Místek (Frýdek), přesná WFS stopa a mapové párování beze změny. R2 revize B354, původní SHA b1bd71e95b8c123eaafb2a691aa8b856cac4153f9e2e2774ccf53a22e704f2f9 je zachováno v původním archivu. 09/2025 FAkfzGAnSb80uYhQgYIXxw [49.683016,18.3619898] h36/h50 a jQhKB6dBqXlcpmfKnOIfhA [49.6831933,18.36186] h82/h114 potvrzují krémové krajní průčelí, dvě krajní trojice širších bílých dvojic, rozdílné střední malé jedno- a dvoutabulové skupiny ve třech výškových úrovních a čtyři nízká soklová prosklení. Červená sedlová střecha s jižní valbou zůstává stejná, čtyři aproximované nefunkční architektonické komínové hmoty podle veřejného pohledu a ortofota (rozměry výšky a umístění pracovní, nikoli geodetické). B354 R2 má 27 oproti 14 kontrolám otvorů, 775 oproti 407 tris, stejná přesná WFS stopa, map ID, pivot a orientace; neověřené vedlejší fasády neutrální. Společný zdrojový styk všech 588–590 po nové GLB kontrole: 216/216 stěnových, 72/72 střešních, max rozdíly .052112 a .096964 m; stále NEIMPORTOVAT před nezávislou aktuální revizí, skutečným herním QA a zachováním přesnější legacy, žádné soukromé/provozní detaily. Nativních DMP 688 paprsků: P90 všech 0.619174 m, max 3.177055 m; původní R1 P90 .573573 m, R2 zahrnuje čtyři skutečně pozorované přibližné architektonické hmoty na střeše. 27 kontrol otvorů, 775 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. R2 dokončena 28.12.2026; trojice 588–590 má 216/216 stěnových a 72/72 střešních kontrol, max geometrické rozdíly .052112/.096964m. Dříve chybějící viditelné otvory 590 doplněny, jiné neověřené fasády neutrální. NEIMPORTOVAT před společnou revizí aktuálního vzhledu a skutečného herního osazení.",
       "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
-      "stagedFile": "BP-20190905-narodnich-mucedniku-590-studie-v1.glb.gz",
-      "compressedSHA256": "d8b7183aa7fbdcd225348f13369ca78e3906d53955305bddcf868b4084d5afbc",
+      "stagedFile": "BP-20190905-narodnich-mucedniku-590-studie-v2.glb.gz",
+      "compressedSHA256": "857b99e47b61d4e0f14db4a1bd2c240fe511f8d32a88d00a74257e34fba8b4ab",
       "mapPreflight": {
         "status": "new",
         "id": "OB.91730225",
@@ -72,6 +72,14 @@
       "pairedWith": [
         "BP-20190883",
         "BP-20190891"
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "fingerprintSHA256": "b1bd71e95b8c123eaafb2a691aa8b856cac4153f9e2e2774ccf53a22e704f2f9",
+          "archive": "MACKEJ-FM-2026-12-28-BATCH353-354-SOURCE.zip",
+          "status": "superseded source only"
+        }
       ]
     }
   ],
