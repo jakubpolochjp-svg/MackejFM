@@ -3894,5 +3894,41 @@
     "manifest": "incoming-models/2026-12-28/batch-343-344/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_3734_3750_PAIR_NATIVE_HEIGHT_AND_DORMER_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 1961, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20198868",
+    "mapId": "OB.114879780",
+    "fallbackIds": [],
+    "sha256": "b01dd8d5ec4484f4e10d4baabb6203b93e5ad5e2779ca7e2c6652e34752728eb",
+    "gzipSHA256": "217b1b0d3969e16810678f76e6c3e0c8c20a32d6efe24c8d49caa9cbdadfa683",
+    "path": "incoming-models/2026-12-28/batch-345/BP-20198868-nove-dvory-kamenec-1961-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-345/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3255, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20210981",
+    "mapId": "OB.114880078",
+    "fallbackIds": [],
+    "sha256": "0422f98dc68c76f4512e14a0886ae3cd27f88aa05fb0bba30b348bcb404bc727",
+    "gzipSHA256": "777068ea7b447cd6dfce6d494c4d31cee2d0ac07f6e5f88bd7cb99b7836b961e",
+    "path": "incoming-models/2026-12-28/batch-346/BP-20210981-nove-dvory-kamenec-3255-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-346/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3255_NATIVE_EDGE_AND_PUBLIC_EXTERIOR_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3798, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-94732507",
+    "mapId": "OB.627876372",
+    "fallbackIds": [],
+    "sha256": "3a7e36204a546eab4a1f7e428ef265d4249aa01bb6d50771971bd119db01e1dc",
+    "gzipSHA256": "b9690d6c1df025023c26fa36407e0fe43e375b5a88ea9a43df36e4562b2b0e20",
+    "path": "incoming-models/2026-12-28/batch-347/BP-94732507-nove-dvory-kamenec-3798-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-347/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3798_OBSCURED_PUBLIC_FACADE_AND_NATIVE_LOW_RETURNS"
   }
 ]
