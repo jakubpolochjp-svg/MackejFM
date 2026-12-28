@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-407-408",
+  "models": [
+    {
+      "modelId": "BP-20202334",
+      "file": "modely/BP-20202334-cihelni-2350-studie-v1.glb",
+      "version": 1,
+      "address": "Cihelní 2350, Frýdek-Místek (Frýdek)",
+      "so": "20202334",
+      "am": "20438443",
+      "bu": "BU.2423187",
+      "fingerprintSHA256": "d08dd2bd0381e6482bb9cf164ea0c8c1c2d4739f820cebc11ec32d01f18ddfb2",
+      "bytes": 1072520,
+      "pivotWGS84": [
+        18.359207118433513,
+        49.6840754458951
+      ],
+      "kotvaBpv": 306.6548156738281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359179738534635,
+            49.68413312834514
+          ],
+          [
+            18.35919017510172,
+            49.68411285875928
+          ],
+          [
+            18.35911837772746,
+            49.68409717901578
+          ],
+          [
+            18.35916242000303,
+            49.6840134297816
+          ],
+          [
+            18.35929417983137,
+            49.684041701888646
+          ],
+          [
+            18.359239389934867,
+            49.68414597433651
+          ],
+          [
+            18.359179738534635,
+            49.68413312834514
+          ]
+        ]
+      ],
+      "areaM2": 109.59449999958812,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Cihelní 2350, Frýdek-Místek (Frýdek), SO20202334, BU.2423187, ADR 20438443, map BU.29275632, IoU 0.89930. Cihelní 2350 SO20202334, západní právní část s 2351; září 2025 veřejná panorama 9hgvskumJwqC3s8x856Udw [49.6841833,18.3591714] h180 (viditelné číslo 2350), ID46uC4jneVFRnt2yWnP-g [49.6842157,18.3593056] h195. Charakteristický odstupňovaný růžový kubus s vyšším středem, dolní západní skupina malých vodorovných oken a soklové otvory, lososový pás na severní předsunuté části s přibližnou trojdílnou bílou prosklenou skupinou a neprůhledným architektonickým polem. Tři samostatné nativní výškové zóny, půdorys dle WFS; vysoký centrální blok kolem 10.3 m vůči vlastní kotvě. Neověřená zahradní a boční průčelí neutrální. S 2351 přesná právní hrana 12.252905778 m; oba jsou nezávislé objekty a vyžadují společnou revizi, včetně odlišně vysokého předního nízkého výstupku a odhadované polohy jednotlivých oken. Bez interiérů a přístupových/provozních detailů. PARTIAL_SOURCE_ONLY. Nativních DMP 443 paprsků: P90 všech 0.441139 m, max 5.961876 m, nízkých 2; vyšší návraty P90 0.360878 m max 5.961876 m; 11 kontrol otvorů či neprůhledných architektonických polí, 360 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202334-cihelni-2350-studie-v1.glb.gz",
+      "compressedSHA256": "96a088e4cf6261380e0278f34f0fb97a5120eb86a1fa9680bd39b59fbf04f36d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275632",
+        "iou": 0.8993004027600373
+      },
+      "addressAliases": [
+        "2350"
+      ],
+      "releaseGate": "BLOCKED_2350_2351_SHARED_LEGAL_EDGE_CURRENT_FACADE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20202342"
+      ],
+      "jointReviewGroup": "Cihelní-2350-2351",
+      "requiresAdjacentLegalReview": [
+        "SO20202342"
+      ]
+    },
+    {
+      "modelId": "BP-20202342",
+      "file": "modely/BP-20202342-cihelni-2351-studie-v1.glb",
+      "version": 1,
+      "address": "Cihelní 2351, Frýdek-Místek (Frýdek)",
+      "so": "20202342",
+      "am": "20438451",
+      "bu": "BU.2452114",
+      "fingerprintSHA256": "d0873dc747b2dbd17bd54a47c62bbc95ff71237e7a110ca4f192072bc50c7e05",
+      "bytes": 875696,
+      "pivotWGS84": [
+        18.359316107336493,
+        49.68409980078378
+      ],
+      "kotvaBpv": 306.8810729980469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359239389934867,
+            49.68414597433651
+          ],
+          [
+            18.35929417983137,
+            49.684041701888646
+          ],
+          [
+            18.35939360651764,
+            49.684063052035626
+          ],
+          [
+            18.35934933286342,
+            49.68414751046672
+          ],
+          [
+            18.35930227683115,
+            49.68413725226113
+          ],
+          [
+            18.359292001795655,
+            49.684157350275115
+          ],
+          [
+            18.359239389934867,
+            49.68414597433651
+          ]
+        ]
+      ],
+      "areaM2": 84.31439999895872,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Cihelní 2351, Frýdek-Místek (Frýdek), SO20202342, BU.2452114, ADR 20438451, map BU.29275633, IoU 0.88289. Cihelní 2351 SO20202342, východní právní část s 2350; září 2025 veřejná panorama ID46uC4jneVFRnt2yWnP-g [49.6842157,18.3593056] h195 a 9hgvskumJwqC3s8x856Udw [49.6841833,18.3591714] h180. Růžový nižší kubus s lososovou dolní frontou, přibližné bílé široké okenní skupiny s příčkami, horní malý vodorovný otvor a nízká nativní severní projekce. Skutečná oblá/předsunutá prosklená skupina je v této studii pouze zjednodušeným rovným trojdílným prosklením; tvar a přesný rozsah vyžaduje revizi před importem. Ostatní neověřené strany neutrální. Se SO20202334 společná přesná právní hrana 12.252905778 m, koordinovaná revize obou a native, žádný import samostatně. Bez interiérů a přístupových/provozních detailů. PARTIAL_SOURCE_ONLY. Nativních DMP 337 paprsků: P90 všech 0.185794 m, max 7.061317 m, nízkých 6; vyšší návraty P90 0.162655 m max 4.430687 m; 15 kontrol otvorů či neprůhledných architektonických polí, 288 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202342-cihelni-2351-studie-v1.glb.gz",
+      "compressedSHA256": "7169a7c02e7ed1dc82c7e4d00b468787670c510b7af9f75a83d240efd82fc32b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275633",
+        "iou": 0.8828864756246227
+      },
+      "addressAliases": [
+        "2351"
+      ],
+      "releaseGate": "BLOCKED_2350_2351_SHARED_LEGAL_EDGE_CURRENT_FACADE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20202334"
+      ],
+      "jointReviewGroup": "Cihelní-2350-2351",
+      "requiresAdjacentLegalReview": [
+        "SO20202334"
+      ]
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20202334",
+    "BP-20202342"
+  ],
+  "pairedGroups": [
+    [
+      "BP-20202334",
+      "BP-20202342"
+    ]
+  ],
+  "sourceValidationStatus": "JOINT_SOURCE_REVIEW_REQUIRED",
+  "rowGeometryQA": "row-geometry-qa.json"
+}

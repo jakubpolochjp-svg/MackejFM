@@ -4554,5 +4554,53 @@
     "manifest": "incoming-models/2026-12-28/batch-405/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_2120_PARTIAL_CURRENT_FACADE_AND_NATIVE_ROOF_REVIEW"
+  },
+  {
+    "address": "Cihelní 2549, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20204329",
+    "mapId": "BU.29275787",
+    "fallbackIds": [],
+    "sha256": "83d7ceab67133a68e09bcc239f04bc89e416c9b775e439e16b73a9e8f9adc71e",
+    "gzipSHA256": "85c37ccd0c3d6aea64449b921c6f64be82771aa4d3e91ec97181b0c53c34b7fc",
+    "path": "incoming-models/2026-12-28/batch-406/BP-20204329-cihelni-2549-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-406/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2549_PARTIAL_CURRENT_FACADE_AND_MAP_REVIEW"
+  },
+  {
+    "address": "Cihelní 2350, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20202334",
+    "mapId": "BU.29275632",
+    "fallbackIds": [],
+    "sha256": "d08dd2bd0381e6482bb9cf164ea0c8c1c2d4739f820cebc11ec32d01f18ddfb2",
+    "gzipSHA256": "96a088e4cf6261380e0278f34f0fb97a5120eb86a1fa9680bd39b59fbf04f36d",
+    "path": "incoming-models/2026-12-28/batch-407-408/BP-20202334-cihelni-2350-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-407-408/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2350_2351_SHARED_LEGAL_EDGE_CURRENT_FACADE_REVIEW"
+  },
+  {
+    "address": "Cihelní 2351, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20202342",
+    "mapId": "BU.29275633",
+    "fallbackIds": [],
+    "sha256": "d0873dc747b2dbd17bd54a47c62bbc95ff71237e7a110ca4f192072bc50c7e05",
+    "gzipSHA256": "7169a7c02e7ed1dc82c7e4d00b468787670c510b7af9f75a83d240efd82fc32b",
+    "path": "incoming-models/2026-12-28/batch-407-408/BP-20202342-cihelni-2351-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-407-408/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2350_2351_SHARED_LEGAL_EDGE_CURRENT_FACADE_REVIEW"
+  },
+  {
+    "address": "Cihelní 2516, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20203993",
+    "mapId": "BU.29275758",
+    "fallbackIds": [],
+    "sha256": "058b6a011f0c8511a481a3042f575d2470e13f53f362c4e5ecadaa93110724bf",
+    "gzipSHA256": "0b4b722acbe779d26202fe76ecca036739b574639f5abf827c12b958f9b430cb",
+    "path": "incoming-models/2026-12-28/batch-409/BP-20203993-cihelni-2516-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-409/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2516_NATIVE_HEIGHT_CONFLICT_CURRENT_FACADE_REVIEW"
   }
 ]
