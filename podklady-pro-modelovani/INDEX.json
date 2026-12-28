@@ -2298,5 +2298,29 @@
     "manifest": "incoming-models/2026-12-28/batch-208/manifest.json",
     "status": "WORKING_SOURCE_QA_ONLY",
     "releaseGate": "BLOCKED_1968_SEVERE_DMP_FOOTPRINT_ROOF_CONFLICT_AND_SEAM_REVIEW"
+  },
+  {
+    "address": "Slezská 1292, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20194722",
+    "mapId": "OB.114880354",
+    "fallbackIds": [],
+    "sha256": "3dad82085bf52f776efc446d4d7f92cb6f88ef8f433be8be58507b4b934e069f",
+    "gzipSHA256": "22efd0d446ce0ddfa12456d41a252282070860a6f94ef1d5a5d3c109cb6f1d50",
+    "path": "incoming-models/2026-12-28/batch-209/BP-20194722-slezska-1292-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-209/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_1292_PUBLIC_ARCHITECTURE_ONLY_ROOF_WEBGL_REVIEW"
+  },
+  {
+    "address": "Slezská 2000, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20199252",
+    "mapId": "OB.114879336",
+    "fallbackIds": [],
+    "sha256": "2b7f20ce44e8ac066cf62b84b73e6094cb81b1db017d9c65f6f1364b91349495",
+    "gzipSHA256": "565258138fb7a2093ef7f143556c2f4b8ee9ac044f97af657356cdc9b0170391",
+    "path": "incoming-models/2026-12-28/batch-210/BP-20199252-slezska-2000-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-210/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2000_REAR_LOW_DMP_WEBGL_REVIEW"
   }
 ]
