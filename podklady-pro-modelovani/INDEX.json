@@ -4602,5 +4602,29 @@
     "manifest": "incoming-models/2026-12-28/batch-409/manifest.json",
     "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
     "releaseGate": "BLOCKED_2516_NATIVE_HEIGHT_CONFLICT_CURRENT_FACADE_REVIEW"
+  },
+  {
+    "address": "Cihelní 2122, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20200153",
+    "mapId": "BU.29275425",
+    "fallbackIds": [],
+    "sha256": "b811f13a49dc7cfd9eb3ed4013ef63d423a7925081b053db6fad052598064ede",
+    "gzipSHA256": "2fd6ea7ae355ed45a09f1a1fc85c74dbbbcd3b276c6399d1c56d99e8f1d5d586",
+    "path": "incoming-models/2026-12-28/batch-410/BP-20200153-cihelni-2122-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-410/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2122_PHOTO_NATIVE_DORMER_HEIGHT_CONFLICT_CURRENT_REVIEW"
+  },
+  {
+    "address": "Cihelní 152, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20186746",
+    "mapId": "BU.29274347",
+    "fallbackIds": [],
+    "sha256": "755367ef06ddb4095c2fcc0b54abb60c0e499d307b669ed356c546c688d8f65b",
+    "gzipSHA256": "978f1e0163039c750f3ea6e78cefe7496f22f2ca98b30ae4eb09d83f795ac875",
+    "path": "incoming-models/2026-12-28/batch-412/BP-20186746-cihelni-152-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-412/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_152_PARTIAL_ROOF_RENOVATION_CURRENT_FACADE_REVIEW"
   }
 ]

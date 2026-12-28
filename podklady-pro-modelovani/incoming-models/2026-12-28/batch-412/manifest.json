@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial independent exterior studies; shared legal roof review",
+  "batch": 412,
+  "models": [
+    {
+      "modelId": "BP-20186746",
+      "file": "modely/BP-20186746-cihelni-152-studie-v1.glb",
+      "version": 1,
+      "address": "Cihelní 152, Frýdek-Místek (Frýdek)",
+      "so": "20186746",
+      "am": "20422431",
+      "bu": "BU.2443767",
+      "fingerprintSHA256": "755367ef06ddb4095c2fcc0b54abb60c0e499d307b669ed356c546c688d8f65b",
+      "bytes": 1092128,
+      "pivotWGS84": [
+        18.360310526408796,
+        49.6843092058024
+      ],
+      "kotvaBpv": 307.12005615234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360315836683796,
+            49.68426166853795
+          ],
+          [
+            18.360321060600338,
+            49.68425148890131
+          ],
+          [
+            18.36040371757111,
+            49.68426920884987
+          ],
+          [
+            18.360352089298186,
+            49.68437058767382
+          ],
+          [
+            18.3603342257672,
+            49.68436680799949
+          ],
+          [
+            18.36032599667489,
+            49.684382958151865
+          ],
+          [
+            18.360303129574827,
+            49.684378091191036
+          ],
+          [
+            18.360311335264694,
+            49.684362120217344
+          ],
+          [
+            18.36021552103139,
+            49.68434078912932
+          ],
+          [
+            18.36026159094854,
+            49.684250022752344
+          ],
+          [
+            18.360315836683796,
+            49.68426166853795
+          ]
+        ]
+      ],
+      "areaM2": 121.8223999987332,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Cihelní 152, Frýdek-Místek (Frýdek), SO20186746, BU.2443767, ADR 20422431, map BU.29274347, IoU 0.90168. Cihelní 152 SO20186746: 09/2025 veřejné panorama Bzalw8qS15l3cEAZ_OfOWA [49.6844195,18.3601263] h140 a 9q37qNSrCRLCS6N0ov_bbA [49.684486,18.3603805] h205. Identita podle WFS/polohy; popisek panoramatu 410 je opačná stavba, nikoli identita cíle. Krémová omítka, tmavá novější valbová krytina s jasně doloženými dvěma severními a jedním východním střešním zasklením; nízký severní valbový výstupek, úzké okenní skupiny na severní a východní stěně, větší západní skupina, malý západní prostorový vikýř se třemi přibližnými prosklenými poli a jediný komín. Nativní hlavní valbu doplňuje orientační foto-odvozený nízký výstupek a vikýř; nativní ortofoto ukazuje starší/odlišně probarvenou krytinu, 09/2025 snímek zachycuje novější tmavou střechu s tehdy viditelným stavebním oznámením, stav po snímku nemáme nezávisle ověřený. Pouze veřejný architektonický exteriér; žádné opisování soukromých reklam, interiéry nebo přístupové/provozní detaily. PARTIAL_SOURCE_ONLY; ověř aktuální stav po pracích, střešní detaily a mapovou identitu. Nativních DMP 488 paprsků: P90 všech 0.553490 m, max 1.155571 m, nízkých 0; vyšší návraty P90 0.553490 m max 1.155571 m; 9 kontrol otvorů či neprůhledných architektonických polí, 436 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20186746-cihelni-152-studie-v1.glb.gz",
+      "compressedSHA256": "978f1e0163039c750f3ea6e78cefe7496f22f2ca98b30ae4eb09d83f795ac875",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274347",
+        "iou": 0.9016815457487584
+      },
+      "addressAliases": [
+        "152"
+      ],
+      "releaseGate": "BLOCKED_152_PARTIAL_ROOF_RENOVATION_CURRENT_FACADE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}
