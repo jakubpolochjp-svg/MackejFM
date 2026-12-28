@@ -4326,5 +4326,41 @@
     "manifest": "incoming-models/2026-12-28/batch-384/manifest.json",
     "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
     "releaseGate": "BLOCKED_3517_HISTORICAL_2023_NATIVE_HEIGHT_CURRENT_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3669, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-54307929",
+    "mapId": "OB.295291092",
+    "fallbackIds": [],
+    "sha256": "45cf3d420447724632ec5473d6d300d6f958c5ae0659d05478b373a8665fd563",
+    "gzipSHA256": "e2c212048aaf7241dd00bec12eb793cf010384a64e8c662013852c8005ff1568",
+    "path": "incoming-models/2026-12-28/batch-385/BP-54307929-kamenec-3669-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-385/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3669_DISTANT_OBSCURED_FACADE_PV_NATIVE_EDGE_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3671, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-78946239",
+    "mapId": "OB.114880248",
+    "fallbackIds": [],
+    "sha256": "6111d8a60949a76f1fc60716423dfffdae1dfa675651a868fde85270ed2ea3ea",
+    "gzipSHA256": "a317f3b2499037f43d758760d4fcb53ec29a66708f3e916612bf672962715c18",
+    "path": "incoming-models/2026-12-28/batch-386/BP-78946239-kamenec-3671-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-386/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3671_NATIVE_HEIGHT_AND_DISTANT_FACADE_REVIEW"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3670, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-78946433",
+    "mapId": "OB.114880298",
+    "fallbackIds": [],
+    "sha256": "1bd4cc171f3b14f65cd80de149b5c570653621fa0ac61b54f6dcc5f3e025cfb6",
+    "gzipSHA256": "4183fd62fec548c1e163898074e89b3c1f7e7c13a45e32c2b181af39320b7dcc",
+    "path": "incoming-models/2026-12-28/batch-387/BP-78946433-kamenec-3670-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-387/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3670_NATIVE_EDGE_AND_DISTANT_FACADE_REVIEW"
   }
 ]

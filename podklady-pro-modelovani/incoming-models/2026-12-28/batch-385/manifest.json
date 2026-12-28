@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View; partially obscured exterior",
+  "batch": 385,
+  "models": [
+    {
+      "modelId": "BP-54307929",
+      "file": "modely/BP-54307929-kamenec-3669-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3669, Frýdek-Místek (Frýdek)",
+      "so": "54307929",
+      "am": "42455782",
+      "bu": "BU.699953",
+      "fingerprintSHA256": "45cf3d420447724632ec5473d6d300d6f958c5ae0659d05478b373a8665fd563",
+      "bytes": 915240,
+      "pivotWGS84": [
+        18.376648147832164,
+        49.68111139018015
+      ],
+      "kotvaBpv": 308.8973693847656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.376593834281238,
+            49.681085041738704
+          ],
+          [
+            18.37659109505619,
+            49.68107298100169
+          ],
+          [
+            18.376735566066902,
+            49.68106132696303
+          ],
+          [
+            18.376751783032418,
+            49.68114604097543
+          ],
+          [
+            18.376607737667737,
+            49.6811576281691
+          ],
+          [
+            18.376605574071338,
+            49.68114541855234
+          ],
+          [
+            18.37654446209425,
+            49.6811501865269
+          ],
+          [
+            18.376533618834078,
+            49.68109040027419
+          ],
+          [
+            18.376593834281238,
+            49.681085041738704
+          ]
+        ]
+      ],
+      "areaM2": 129.12499999909895,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3669, Frýdek-Místek (Frýdek), SO54307929, BU.699953, ADR 42455782, map OB.295291092, IoU 0.90990. Nové Dvory-Kamenec 3669 SO54307929. Veřejný pohled 09/2025 GgI7fWJy__Aol4z1SjhYIg [49.6815038,18.3766933] h181.64 (střed) a h212.97 (vlevo). Žluté severní průčelí, tmavě hnědý taškový štítový dům s dvěma dvojicemi střešního zasklení, červený komín, samostatná nižší západní právní část. Dolní fasáda zakrytá automobilem a zdí; není doložena okenní skladba, proto pouze barevná plocha a žádná domnělá okna. Aktuální ortofoto potvrzuje dvě jižní střešní zasklení a rozsáhlou plochu střešních fotovoltaických panelů (vizuální originální aproximace čtyř řad, nikoli technické či provozní detaily). Nativní samostatné sedlové roviny s omezeným posunem střetu uvnitř přesného právního těla, ponechány všechny nízké návraty. Ostatní fasády neutrální, pouze veřejná architektura, bez interiéru/zahrady/přístupových údajů. Povinná revize skutečného současného průčelí, střešního okraje a přesnější legacy. Nativních DMP 517 paprsků: P90 všech 0.447678 m, max 7.697624 m, nízkých 25; vyšší návraty P90 0.358752 m max 2.659790 m; 6 kontrol otvorů či neprůhledných architektonických polí, 951 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-54307929-kamenec-3669-studie-v1.glb.gz",
+      "compressedSHA256": "e2c212048aaf7241dd00bec12eb793cf010384a64e8c662013852c8005ff1568",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291092",
+        "iou": 0.9098995246288549
+      },
+      "addressAliases": [
+        "3669"
+      ],
+      "releaseGate": "BLOCKED_3669_DISTANT_OBSCURED_FACADE_PV_NATIVE_EDGE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

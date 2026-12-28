@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View; partially obscured exterior",
+  "batch": 386,
+  "models": [
+    {
+      "modelId": "BP-78946239",
+      "file": "modely/BP-78946239-kamenec-3671-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3671, Frýdek-Místek (Frýdek)",
+      "so": "78946239",
+      "am": "73295931",
+      "bu": "BU.611314",
+      "fingerprintSHA256": "6111d8a60949a76f1fc60716423dfffdae1dfa675651a868fde85270ed2ea3ea",
+      "bytes": 857832,
+      "pivotWGS84": [
+        18.376310907061907,
+        49.681416495152156
+      ],
+      "kotvaBpv": 308.8966979980469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.376245281203513,
+            49.68144840669973
+          ],
+          [
+            18.376244916908895,
+            49.68135409558527
+          ],
+          [
+            18.376375973537357,
+            49.68135361640645
+          ],
+          [
+            18.37637687869887,
+            49.68144804741125
+          ],
+          [
+            18.376358524674508,
+            49.68144803296515
+          ],
+          [
+            18.376358531503065,
+            49.68148746416853
+          ],
+          [
+            18.376264344019912,
+            49.68148780065406
+          ],
+          [
+            18.3762640611212,
+            49.68144835429967
+          ],
+          [
+            18.376245281203513,
+            49.68144840669973
+          ]
+        ]
+      ],
+      "areaM2": 129.3116999997133,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3671, Frýdek-Místek (Frýdek), SO78946239, BU.611314, ADR 73295931, map OB.114880248, IoU 0.91812. Nové Dvory-Kamenec 3671 SO78946239. Veřejný pohled 09/2025 GgI7fWJy__Aol4z1SjhYIg [49.6815038,18.3766933] h250.32 (střed) a h212.97 (vpravo). Mírně olivově žlutá východní fasáda s jedním doloženým širokým pravým světlým dvojdílným oknem (ostatní zakryta vegetací), tmavě hnědé sedlo, dvě dvojice východního střešního zasklení, další malá západní skupina z ortofota a červený komín. Nativní hlavní sedlo a nižší severní právní část, přesná právní stopa, omezený posun střešního styku uvnitř těla. DMP reálný výškový konflikt P90 všech >1m, povinná revize. Neověřené fasády neutrální, žádné zahrady, interiéry ani přístupové detaily, zachovat přesnější legacy. Nativních DMP 516 paprsků: P90 všech 1.033585 m, max 6.376999 m, nízkých 13; vyšší návraty P90 0.917200 m max 2.889183 m; 7 kontrol otvorů či neprůhledných architektonických polí, 218 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-78946239-kamenec-3671-studie-v1.glb.gz",
+      "compressedSHA256": "a317f3b2499037f43d758760d4fcb53ec29a66708f3e916612bf672962715c18",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880248",
+        "iou": 0.9181161045753756
+      },
+      "addressAliases": [
+        "3671"
+      ],
+      "releaseGate": "BLOCKED_3671_NATIVE_HEIGHT_AND_DISTANT_FACADE_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}
