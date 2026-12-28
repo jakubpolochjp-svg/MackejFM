@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 54,
+  "models": [
+    {
+      "modelId": "BP-20207727",
+      "file": "modely/BP-20207727-slezska-2891-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2891, Frýdek-Místek (Frýdek)",
+      "so": "20207727",
+      "am": "20443838",
+      "bu": "BU.2436244",
+      "fingerprintSHA256": "b64acd049d1ded0950dccefbeceb72049d2b27fbd879c4187c76c9d948cc38d8",
+      "bytes": 955540,
+      "pivotWGS84": [
+        18.364404754617983,
+        49.6765847747419
+      ],
+      "kotvaBpv": 302.09735107421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364440540523454,
+            49.67663501676619
+          ],
+          [
+            18.364393238673834,
+            49.67664053733845
+          ],
+          [
+            18.36427760824121,
+            49.67665394155777
+          ],
+          [
+            18.36424854822787,
+            49.67654848676781
+          ],
+          [
+            18.364531909478014,
+            49.67651560939815
+          ],
+          [
+            18.364560970077086,
+            49.67662106411782
+          ],
+          [
+            18.364440540523454,
+            49.67663501676619
+          ]
+        ]
+      ],
+      "areaM2": 247.53929999884735,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "- Slezská 2891: SO20207727, OB.91708495 IoU .95134. Dated public panorama WZcaNu9m4HOGcQrDylwV6w at [18.3644394,49.6767812], heading187.20°, 09/2025. Blue eight regular rows, orange central tower of seven open exterior loggias (recess, visible back exterior glazing, corrugated grey low guards and raised silver rail), orange edge bands and documented orange west end visible also in 2890 view. Two white east garage doors and three visibly confirmed low openings. White glazed entry under flat canopy. Unseen south face neutral; no interior.  Pracovní model modrého domu, osm řad oken, sedm skutečných otevřených lodžií s plnými spodními zábradlími a viditelnými horními madly, dvě garážová vrata a tři soklová okna. Pozorovaný oranžový západní štít, zadní část neutrální. 61 kontrol otvorů/recesů, 989 DMP vzorků P90 0.153m, max25.487m okrajový zemní vzorek. Aproximované rozměry otvorů, nezaměřený interiér a skryté části nedoplňovány. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207727-slezska-2891-studie-v1.glb.gz",
+      "compressedSHA256": "cbf127baa2444369c49377bc3df9d09b10c5781d1fc452ff07dc974fa0ede828",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708495",
+        "iou": 0.95134
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    },
+    {
+      "modelId": "BP-20207735",
+      "file": "modely/BP-20207735-slezska-2892-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2892, Frýdek-Místek (Frýdek)",
+      "so": "20207735",
+      "am": "20443846",
+      "bu": "BU.2437707",
+      "fingerprintSHA256": "2c45c5e31076ef6267ecf6591fef9411abcf43137319dd9c1d4e7eb7f242e089",
+      "bytes": 1191548,
+      "pivotWGS84": [
+        18.364690109046837,
+        49.6765518605073
+      ],
+      "kotvaBpv": 302.15948486328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36467943167274,
+            49.67660727386581
+          ],
+          [
+            18.364560970077086,
+            49.67662106411782
+          ],
+          [
+            18.364531909478014,
+            49.67651560939815
+          ],
+          [
+            18.36465643593091,
+            49.67650116002716
+          ],
+          [
+            18.364687072637732,
+            49.67649761069114
+          ],
+          [
+            18.364816686001856,
+            49.67648253846515
+          ],
+          [
+            18.364825539743784,
+            49.67651271152034
+          ],
+          [
+            18.364851812299577,
+            49.67658733395571
+          ],
+          [
+            18.36472164644132,
+            49.676602375864235
+          ],
+          [
+            18.36467943167274,
+            49.67660727386581
+          ]
+        ]
+      ],
+      "areaM2": 250.86330000228207,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "- Slezská 2892: SO20207735, OB.91708519 IoU .95253. Panorama Vg7Eeh-NEPHLHZNZuPuC5w at [18.364854,49.6767295], heading201.17°, 09/2025. Raw beige-brown aggregate, visible gray horizontal panel joints, 8 courses, 7 open dark loggias with corrugated grey guards and top rails; white entry, 2 west corrugated grey garage doors with red edging, 5 positively visible base openings. Lower west axis partly obscured by tree where not clearly visible omitted. Rear neutral; actual facade material approximation. Pracovní model původního kameninového/šedohnědého panelového průčelí, skutečné vodorovné spáry, osm řad a sedm skutečných otevřených lodžií, dvě šedá vrata s červeným lemováním, pět doložených soklových otvorů. 60 otvorů/recesů, 1005 nativních DMP P90 .140m max26.429m okraj/terén. Stromem zakryté části vynechány; zadní neověřená, povrch a rozměry aproximovány. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207735-slezska-2892-studie-v1.glb.gz",
+      "compressedSHA256": "b1858aa5bde43eedd11260fd042b60bd8b4918c2f1fe4db1d4d6aecc8e7d35da",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708519",
+        "iou": 0.95253
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    },
+    {
+      "modelId": "BP-20207743",
+      "file": "modely/BP-20207743-slezska-2893-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2893, Frýdek-Místek (Frýdek)",
+      "so": "20207743",
+      "am": "20443854",
+      "bu": "BU.2427643",
+      "fingerprintSHA256": "f6662caebd211247b7cadf65549cde4f07646099465ba906a86e42d347df6d6e",
+      "bytes": 949660,
+      "pivotWGS84": [
+        18.36498830549191,
+        49.67655041994276
+      ],
+      "kotvaBpv": 302.3170471191406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.364979605099126,
+            49.67660644966312
+          ],
+          [
+            18.364862423469425,
+            49.67661895709065
+          ],
+          [
+            18.364851812299577,
+            49.67658733395571
+          ],
+          [
+            18.364825539743784,
+            49.67651271152034
+          ],
+          [
+            18.364958153005016,
+            49.67649915752278
+          ],
+          [
+            18.364990710795,
+            49.67649580393973
+          ],
+          [
+            18.36512035459926,
+            49.676482627930476
+          ],
+          [
+            18.36514614756164,
+            49.67658862468002
+          ],
+          [
+            18.36506449324224,
+            49.67659740049759
+          ],
+          [
+            18.365027550359695,
+            49.67660132515493
+          ],
+          [
+            18.364979605099126,
+            49.67660644966312
+          ]
+        ]
+      ],
+      "areaM2": 253.95924999885978,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "- Slezská 2893: SO20207743, OB.91708606 IoU .95556. Panorama y6-lU1hmKMipj4qwAxGSeA [18.3649905,49.6767126] heading177.13°, 09/2025. Refinished muted dark gray, contrasting light center strip with seven wide four-pane bands, eight ordinary window rows. White projecting entry canopy, six small base windows and documented low east storefront/door with simple canopy; lettering not legible and omitted rather than invented. Adjacent gray facade visible from 2892; rear remains unverified/neutral.  Pracovní model šedé fasády se světlým středním pásem, osm řad běžných oken, sedm širokých schodišťových oken, šest soklových otvorů a doložený nízký východní výklad/vstup s přístřeškem. 63 otvorů, 1017 DMP vzorků P90 .183m max4.397m. Nečitelné nápisy vynechány, nevymýšlený interiér, zadní strana neutrální. Společný WFS styk se sousedem ověřen. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207743-slezska-2893-studie-v1.glb.gz",
+      "compressedSHA256": "4de2897170674701c265784c0c455c5669518ada969269c15bb19bdb23834069",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708606",
+        "iou": 0.95556
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    }
+  ],
+  "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+}

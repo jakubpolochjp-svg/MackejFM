@@ -3930,5 +3930,17 @@
     "manifest": "incoming-models/2026-12-28/batch-347/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_3798_OBSCURED_PUBLIC_FACADE_AND_NATIVE_LOW_RETURNS"
+  },
+  {
+    "address": "Nové Dvory-Kamenec 3598, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-51098032",
+    "mapId": "OB.295291014",
+    "fallbackIds": [],
+    "sha256": "9ec698a9628bf5dad5f9f0b7d3cbde9793bff864a1467fb1cf2df9052d1ea0cd",
+    "gzipSHA256": "5bd6618e66b0e4bc024f49e7b30b1a99bddf371525276c3723fd8e1a2dc907d6",
+    "path": "incoming-models/2026-12-28/batch-348/BP-51098032-nove-dvory-kamenec-3598-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-348/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_3598_COMPLEX_HIP_AND_PARTIAL_PUBLIC_FACADE_REVIEW"
   }
 ]
