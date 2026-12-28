@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 353,
+  "models": [
+    {
+      "modelId": "BP-54254027",
+      "file": "modely/BP-54254027-nove-dvory-kamenec-3675-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3675, Frýdek-Místek (Frýdek)",
+      "so": "54254027",
+      "am": "42412455",
+      "bu": "BU.705195",
+      "fingerprintSHA256": "a98862a3908bc6857019ced31e04eefb0ea9115573130ff7ef942eac6df93288",
+      "bytes": 877800,
+      "pivotWGS84": [
+        18.374351395972496,
+        49.67939069043894
+      ],
+      "kotvaBpv": 307.6629333496094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37423385447484,
+            49.679364408643444
+          ],
+          [
+            18.374387693886774,
+            49.67933739127485
+          ],
+          [
+            18.374378702528613,
+            49.67931569350392
+          ],
+          [
+            18.374432353448302,
+            49.679306276426054
+          ],
+          [
+            18.374453806384803,
+            49.67935825389734
+          ],
+          [
+            18.374404540578713,
+            49.679367099580595
+          ],
+          [
+            18.37443767752613,
+            49.67944678761744
+          ],
+          [
+            18.37433321844648,
+            49.67946514617668
+          ],
+          [
+            18.37431868253301,
+            49.67943051175021
+          ],
+          [
+            18.374265181201196,
+            49.679439846763586
+          ],
+          [
+            18.37423385447484,
+            49.679364408643444
+          ]
+        ]
+      ],
+      "areaM2": 156.87489999950972,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3675, Frýdek-Místek (Frýdek), SO54254027, BU.705195, ADR 42412455, map OB.295291005, IoU 0.91944. Google Street View 09/2025 IMg4X0Yh9LwadZGScJVbyA [49.6792357,18.3741878], h0–10: nízký béžovošedý exteriér, tmavá valbová krytina s druhou kolmo orientovanou střešní částí, jedna vyšší úzká a dvě menší prosklené skupiny, centrální tmavé neprůhledné vizuální pole. Rozměry otvorů odhad z veřejného pohledu, ne geodetické měření; ostatní pohledy neutrální. Přesná právní stopa ČÚZK a nezávislý nativní fit tří valbových soustav, bez detailů soukromého okolí/dispozic/přístupů. Nativních DMP 628 paprsků: P90 všech 0.185345 m, max 3.701302 m, nízkých 1; vyšší návraty P90 0.183392 m max 1.088341 m; 4 kontrol otvorů či neprůhledných architektonických polí, 288 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-54254027-nove-dvory-kamenec-3675-studie-v1.glb.gz",
+      "compressedSHA256": "db625c2682971da60fd66ac822d40a33bec89691c24d11f29d58e65a1fc05273",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291005",
+        "iou": 0.9194423477482787
+      },
+      "addressAliases": [
+        "3675"
+      ],
+      "releaseGate": "BLOCKED_3675_PARTIAL_CURRENT_EXTERIOR_NATIVE_MAP_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

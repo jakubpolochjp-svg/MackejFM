@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 354,
+  "models": [
+    {
+      "modelId": "BP-20190905",
+      "file": "modely/BP-20190905-narodnich-mucedniku-590-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 590, Frýdek-Místek (Frýdek)",
+      "so": "20190905",
+      "am": "20426887",
+      "bu": "BU.1806085",
+      "fingerprintSHA256": "b1bd71e95b8c123eaafb2a691aa8b856cac4153f9e2e2774ccf53a22e704f2f9",
+      "bytes": 833820,
+      "pivotWGS84": [
+        18.3622560917952,
+        49.68307922621713
+      ],
+      "kotvaBpv": 303.4472961425781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362323299706908,
+            49.68307560483763
+          ],
+          [
+            18.36232031600838,
+            49.683093126283545
+          ],
+          [
+            18.362308055907242,
+            49.683164637894265
+          ],
+          [
+            18.362176706343416,
+            49.683154528352
+          ],
+          [
+            18.362204107650516,
+            49.68299370735145
+          ],
+          [
+            18.36233555976452,
+            49.68300409322286
+          ],
+          [
+            18.362323299706908,
+            49.68307560483763
+          ]
+        ]
+      ],
+      "areaM2": 171.72714999953018,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 590, Frýdek-Místek (Frýdek), SO20190905, BU.1806085, ADR 20426887, map OB.91730225, IoU 0.92757. Google Street View 09/2025 FAkfzGAnSb80uYhQgYIXxw [49.683016,18.3619898] h50 a jQhKB6dBqXlcpmfKnOIfhA [49.6831933,18.36186] h114: krémové krajní průčelí, tři širší bílé dvojice oken při krajní ose, vybrané viditelné menší střední skupiny, dílčí levá spodní skupina a nízká soklová prosklení; hnědý nízký sokl, část stěny krytá vegetací, neověřené otvory nebyly doplňovány. Červená sedlová střecha s jižní valbou podle ortofota a nativního fitu. Rozměry fasádních otvorů pracovní proporce fotografie, další plochy neutrální. SO20190891 č.p.589 BU.2427374 přiléhá severní společnou právní hranou přesně 9.545365 m, průnik stop 0; střešní projektovaný průnik pouze numerický 2.15e-6 m². 589 dosud není modelována ani prověřena spolu s 590. NEIMPORTOVAT před společnou revizí střech a zachováním přesnější legacy, žádné soukromé/provozní detaily. Nativních DMP 688 paprsků: P90 všech 0.573573 m, max 3.177055 m, nízkých 0; vyšší návraty P90 0.573573 m max 3.177055 m; 14 kontrol otvorů či neprůhledných architektonických polí, 407 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20190905-narodnich-mucedniku-590-studie-v1.glb.gz",
+      "compressedSHA256": "d8b7183aa7fbdcd225348f13369ca78e3906d53955305bddcf868b4084d5afbc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730225",
+        "iou": 0.9275675281003749
+      },
+      "addressAliases": [
+        "590"
+      ],
+      "releaseGate": "BLOCKED_589_590_SHARED_ROOF_AND_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-589-590",
+      "pairedWith": [
+        "BP-20190891"
+      ]
+    }
+  ]
+}

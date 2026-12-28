@@ -21565,6 +21565,96 @@
       ],
       "manifest": "incoming-models/2026-12-28/batch-351/manifest.json",
       "fingerprintSHA256": "cff701556b94f5f8b31cf4769c788fafff0c877b975168d790ed9fc5eb5b1b0f"
+    },
+    {
+      "modelId": "BP-54254027",
+      "id": "OB.295291005",
+      "kind": "outer",
+      "x": 3055.653219415565,
+      "z": 1769.4970466193454,
+      "areaM2": 156.87489999950972,
+      "iou": 0.91944,
+      "sourceCoverage": 0.95971,
+      "mapCoverage": 0.95636,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          3047.3,
+          1772.1
+        ],
+        [
+          3049.6,
+          1763.7
+        ],
+        [
+          3053.5,
+          1764.7
+        ],
+        [
+          3054.5,
+          1760.9
+        ],
+        [
+          3062.0,
+          1762.9
+        ],
+        [
+          3059.7,
+          1771.8
+        ],
+        [
+          3063.2,
+          1772.8
+        ],
+        [
+          3061.7,
+          1778.6
+        ],
+        [
+          3057.8,
+          1777.5
+        ],
+        [
+          3058.4,
+          1775.1
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-353/manifest.json",
+      "fingerprintSHA256": "a98862a3908bc6857019ced31e04eefb0ea9115573130ff7ef942eac6df93288"
+    },
+    {
+      "modelId": "BP-20190905",
+      "id": "OB.91730225",
+      "kind": "outer",
+      "x": 2182.97702302358,
+      "z": 1359.2433432261194,
+      "areaM2": 171.72714999953018,
+      "iou": 0.92757,
+      "sourceCoverage": 0.96293,
+      "mapCoverage": 0.96191,
+      "reviewedLowIoU": false,
+      "solid": false,
+      "ring": [
+        [
+          2188.9,
+          1367.3
+        ],
+        [
+          2179.4,
+          1368.4
+        ],
+        [
+          2177.4,
+          1350.6
+        ],
+        [
+          2186.9,
+          1349.4
+        ]
+      ],
+      "manifest": "incoming-models/2026-12-28/batch-354/manifest.json",
+      "fingerprintSHA256": "b1bd71e95b8c123eaafb2a691aa8b856cac4153f9e2e2774ccf53a22e704f2f9"
     }
   ]
 }
