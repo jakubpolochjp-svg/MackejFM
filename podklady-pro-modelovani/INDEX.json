@@ -4674,5 +4674,29 @@
     "manifest": "incoming-models/2026-12-28/batch-414-415/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_490_491_SHARED_LEGAL_EDGE_HISTORIC_FACADE_REVIEW"
+  },
+  {
+    "address": "Jiráskova 488, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20189982",
+    "mapId": "BU.29274618",
+    "fallbackIds": [],
+    "sha256": "71d86b5d5838aae05e7f3db1bb0c06e4a6b6d6ad8306199f3b46c94cd5717bc9",
+    "gzipSHA256": "a7fcf5a57c3a207c454da4244d3f1c4acffb1a72f22413879bd9bd03d68f11ce",
+    "path": "incoming-models/2026-12-28/batch-416-417/BP-20189982-jiraskova-488-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-416-417/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_488_489_SHARED_LEGAL_EDGE_HISTORIC_FACADE_ORNAMENT_REVIEW"
+  },
+  {
+    "address": "Žižkova 489, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20189991",
+    "mapId": "BU.29274619",
+    "fallbackIds": [],
+    "sha256": "5a1837a8bcba91348620746e775da35e055e089c9f8a695af8ad3a38e82a4882",
+    "gzipSHA256": "66fba97002259fc76fb325268f3344ec8013107c851a299cf25b9004c3dd0c5a",
+    "path": "incoming-models/2026-12-28/batch-416-417/BP-20189991-zizkova-489-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-416-417/manifest.json",
+    "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_488_489_PHOTO_NATIVE_HEIGHT_CONFLICT_ORIEL_SHARED_EDGE_REVIEW"
   }
 ]

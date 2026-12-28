@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-416-417",
+  "models": [
+    {
+      "modelId": "BP-20189982",
+      "file": "modely/BP-20189982-jiraskova-488-studie-v1.glb",
+      "version": 1,
+      "address": "Jiráskova 488, Frýdek-Místek (Frýdek)",
+      "so": "20189982",
+      "am": "20425872",
+      "bu": "BU.2433276",
+      "fingerprintSHA256": "71d86b5d5838aae05e7f3db1bb0c06e4a6b6d6ad8306199f3b46c94cd5717bc9",
+      "bytes": 1539136,
+      "pivotWGS84": [
+        18.35560378164328,
+        49.68410380299284
+      ],
+      "kotvaBpv": 308.39874267578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35567149624812,
+            49.68405053473937
+          ],
+          [
+            18.355743743179822,
+            49.68405532323693
+          ],
+          [
+            18.355732397948646,
+            49.68412508038957
+          ],
+          [
+            18.355745768012085,
+            49.684125996725946
+          ],
+          [
+            18.355737973565127,
+            49.6841728497133
+          ],
+          [
+            18.355706959774523,
+            49.684172857175184
+          ],
+          [
+            18.3557008442781,
+            49.68417495687025
+          ],
+          [
+            18.35567489677446,
+            49.68417876224598
+          ],
+          [
+            18.355651609235398,
+            49.68417179585009
+          ],
+          [
+            18.355651516211438,
+            49.68416718885725
+          ],
+          [
+            18.35560205187729,
+            49.684163654264374
+          ],
+          [
+            18.355572948436496,
+            49.684158623565644
+          ],
+          [
+            18.35554525912424,
+            49.68414915905282
+          ],
+          [
+            18.355510069977107,
+            49.684133236138585
+          ],
+          [
+            18.35550586164965,
+            49.68413670405492
+          ],
+          [
+            18.355480509745075,
+            49.68413169935316
+          ],
+          [
+            18.35546508660609,
+            49.68411776668933
+          ],
+          [
+            18.355470257908774,
+            49.68410586989223
+          ],
+          [
+            18.355425666084,
+            49.68408527870549
+          ],
+          [
+            18.355430244273816,
+            49.68408110928698
+          ],
+          [
+            18.35549372797629,
+            49.6840231549498
+          ],
+          [
+            18.35557494820072,
+            49.68405929707491
+          ],
+          [
+            18.355604251814327,
+            49.68407236951426
+          ],
+          [
+            18.35562343888155,
+            49.684080914890195
+          ],
+          [
+            18.35562657232931,
+            49.684064394285
+          ],
+          [
+            18.355629176893117,
+            49.684047664104476
+          ],
+          [
+            18.35567149624812,
+            49.68405053473937
+          ]
+        ]
+      ],
+      "areaM2": 245.4935000005347,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Jiráskova 488, Frýdek-Místek (Frýdek), SO20189982, BU.2433276, ADR 20425872, map BU.29274618, IoU 0.93171. Jiráskova 488 SO20189982, 09/2025 veřejná panorama au4ckQVz7qdzfmM3TpdIIA [49.6841965,18.3554399] h140 pitch18, 9z2AiF69D9qUkLFi-ncYzA [49.6842975,18.3556543] h215 pitch13. Sousední, právně samostatná s Žižkovou 489; oranžovožlutá historická zakřivená uliční fasáda dle polygonu, dvě úzké vertikální tmavohnědé osy tvoří pravoúhlý/zlomený plný arkýř, další široké tmavohnědé dvojité skupiny; nárožní plná hmota v severovýchodním směru propojuje dvě uliční osy. Tři doložené hlavní řady, dole světlá horizontální rustika a šedý sokl, úzké krémové šambrány a hlubší parapety, horní dlouhý pás s jednotlivými svislými světlými profily, široká stupňovaná světlá podstřešní římsa, dřevěný tón okenních rámů. Středové vysoké posunuté členění se světlými vertikálami a dekorativními parapety, pouze nefunkční vizuální výplně, žádný detail průchodů/interiérů/přístupu. Červenohnědá valbová krytina ve dvou lomených křídlech, source foto potvrzuje, že rohová hmota nemá plochou střechu. Nativní prefit všech 987 DMP P90 .955259/max5.478438m, vyšší .955259, nula nízkých dle DMP-DMR<2; vytvořen parametrický dvoukřídlý fit, nikoli GLB. Přesná společná WFS hrana 5.240772843762405m se SO20189991 (489), 0 překryv; prefit 36 bodů absolutní Bpv median rozdílu .670894m/max1.045629m. Nutná společná kontrola skutečného GLB styku a výšek. Všechny skryté části neutrální, model zatím není hotový ani započten.\nDOPLNĚNÍ – model R3 po vizuálním srovnání: samostatná přesná právní hmota, odlišné skupiny jednotlivých skutečných viditelných čel (nepravidelný střed s posunutými vysokými okenními skupinami a neprůhledným architektonickým dolním polem, široká jednoosá skupina, dvě krajní řady a dvě prostorové nárožní fasety), původní krémová rustika, jemné šambrány, tenké svislé profily v podstřešním pásu a fyzické přibližné římsy/okapní reliéf do .5800002m. Odstraněny nepodložené opakované otvory z prvního konceptu. Foto 09/2025, neověřené vedlejší fasády neutrální. Přesná nativní střešní plocha, 987 DMP P90 .955258, 65 Blender kontrol, 3337 tris, bez miss a coplanar overlap. Reliéf 6.553264m² mimo stopu, žádný překryv kontrolovaných sousedů; maximální odchylka právního těla .000000382m. PARTIAL_SOURCE_ONLY. Společně s 489 ověřeny skutečné modelové řezy, 108/108 stěn a 36/36 střech, rozdíl výšek max1.047307733m, žádný nezávislý import. Nativních DMP 987 paprsků: P90 všech 0.955258 m, max 5.478447 m, nízkých 0; vyšší návraty P90 0.955258 m max 5.478447 m; 65 kontrol otvorů či neprůhledných architektonických polí, 3337 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189982-jiraskova-488-studie-v1.glb.gz",
+      "compressedSHA256": "a7fcf5a57c3a207c454da4244d3f1c4acffb1a72f22413879bd9bd03d68f11ce",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274618",
+        "iou": 0.9317142264936259
+      },
+      "addressAliases": [
+        "488"
+      ],
+      "releaseGate": "BLOCKED_488_489_SHARED_LEGAL_EDGE_HISTORIC_FACADE_ORNAMENT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20189991"
+      ],
+      "jointReviewGroup": "Jiráskova-488-Žižkova-489",
+      "requiresAdjacentLegalReview": [
+        "SO20189991"
+      ]
+    },
+    {
+      "modelId": "BP-20189991",
+      "file": "modely/BP-20189991-zizkova-489-studie-v1.glb",
+      "version": 1,
+      "address": "Žižkova 489, Frýdek-Místek (Frýdek)",
+      "so": "20189991",
+      "am": "20425881",
+      "bu": "BU.2435965",
+      "fingerprintSHA256": "5a1837a8bcba91348620746e775da35e055e089c9f8a695af8ad3a38e82a4882",
+      "bytes": 1703256,
+      "pivotWGS84": [
+        18.35569652147003,
+        49.6839362099556
+      ],
+      "kotvaBpv": 307.8382568359375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355584532526592,
+            49.68394450706113
+          ],
+          [
+            18.355586492880498,
+            49.683932704227686
+          ],
+          [
+            18.35559917250588,
+            49.68393358258214
+          ],
+          [
+            18.35560083079686,
+            49.6839230263825
+          ],
+          [
+            18.355629539021606,
+            49.68392469671587
+          ],
+          [
+            18.355635565559364,
+            49.68388604784067
+          ],
+          [
+            18.3556557364448,
+            49.68388706780894
+          ],
+          [
+            18.35565882121904,
+            49.68386666451299
+          ],
+          [
+            18.35559732110867,
+            49.68386264791995
+          ],
+          [
+            18.355601987161748,
+            49.683830150227536
+          ],
+          [
+            18.35566390146106,
+            49.68383418961733
+          ],
+          [
+            18.355774900695334,
+            49.68384147195313
+          ],
+          [
+            18.35576923669873,
+            49.68388266730184
+          ],
+          [
+            18.35576841680869,
+            49.68388893847206
+          ],
+          [
+            18.355784250571197,
+            49.68389441181365
+          ],
+          [
+            18.355790469448017,
+            49.683907476915856
+          ],
+          [
+            18.35577948731182,
+            49.68391914413534
+          ],
+          [
+            18.35577695308184,
+            49.68393533679107
+          ],
+          [
+            18.355785640200054,
+            49.6839359051503
+          ],
+          [
+            18.35578064201712,
+            49.68396775293275
+          ],
+          [
+            18.355771816816574,
+            49.68396717697365
+          ],
+          [
+            18.355769224018008,
+            49.68398381756961
+          ],
+          [
+            18.355776779295738,
+            49.683996234362965
+          ],
+          [
+            18.35576621136729,
+            49.68400792437945
+          ],
+          [
+            18.355748492482544,
+            49.684011551028114
+          ],
+          [
+            18.35574218491133,
+            49.684052350022306
+          ],
+          [
+            18.355743979912365,
+            49.68405244881692
+          ],
+          [
+            18.355743743179822,
+            49.68405532323693
+          ],
+          [
+            18.35567149624812,
+            49.68405053473937
+          ],
+          [
+            18.355674817084598,
+            49.684032580722594
+          ],
+          [
+            18.355632118653055,
+            49.68402941852533
+          ],
+          [
+            18.35563903830068,
+            49.68399776673378
+          ],
+          [
+            18.35561874100647,
+            49.68399664957493
+          ],
+          [
+            18.35562279302322,
+            49.68397097578066
+          ],
+          [
+            18.35562473242219,
+            49.68395826946573
+          ],
+          [
+            18.355595507010328,
+            49.6839562999678
+          ],
+          [
+            18.355597200441945,
+            49.68394547500391
+          ],
+          [
+            18.355584532526592,
+            49.68394450706113
+          ]
+        ]
+      ],
+      "areaM2": 249.65615000018587,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Žižkova 489, Frýdek-Místek (Frýdek), SO20189991, BU.2435965, ADR 20425881, map BU.29274619, IoU 0.92152. Žižkova 489 SO20189991, 09/2025 veřejná panorama fiM8HbIqS4Ufx9P3905mhA [49.6839245,18.3559149] h260 pitch18 a vayHa9JCDhxa-Jq0vC8vyg [49.6838327,18.3559261] h310 pitch13. Doložená dlouhá sytě žlutá východní fasáda; charakteristické plné polygonální arkýře na obou koncích vyššího centrálního objemu (zákonné WFS projekce x≈6.4,y≈−3.9 a+6.1), samostatný menší středový arkýř ve druhé řadě s tmavou nízkou valbičkou, nahoře světlé úzké svislé profily po celé viditelné podstřešní řadě a široký krémový stupňovaný přesah římsy. Štíhle vysoká tmavohnědá okna, světle krémové šambrány a hlubší parapety; nižší řada bílá vodorovná rustika, šedý kamenný sokl se samostatnými veřejně viditelnými malými neprůhlednými výplněmi. Na severní straně pokračuje fasáda k 488, vegetace zakrývá část; žádné domýšlené zadní detaily. Doložené obloukové výplně pouze nefunkční architektonicky (bez přístupů/interiérů/provozního detailu). DMP samostatný dlouhý nativní hřeben, středové křížení a nízká jihozápadní právní plocha. 993 návratů, prefit P90 všech 1.200973m, vyšší 1.239284m, 1 návrat <2m nad terénem, max 10.366099m. Kandidát PHOTO_HEIGHT_CONFLICT, není zatím modelován. Společná přesná hrana s Jiráskovou 488 SO20189982 5.240772843762405m; nezávislé plošné WFS překrytí 0, samostatné modely a atomická revize povinná. 36 sdílených prefit bodů, rozdíl absolutního Bpv median .670894m, max1.045629m; není skutečná GLB kontrola. Před modelováním zachovej přesné WFS, prostorové arkýře a jen doložené ozdoby; foto-odvozenou vysunutou římsu kontroluj nezávisle proti sousedům, nepřidávej bezpečnostní a vnitřní detaily.\nDOPLNĚNÍ – model R3/R4 po vizuálním srovnání: výrazný středový arkýř již není plná hmota od země až ke střeše. Přesně na skutečné délce právního výstupku je hlavní viditelná plocha fyzicky zapuštěna mezi dva přilehlé původní body WFS, v prostřední řadě samostatná lichoběžníková hmota se skutečným prosklením a malou tmavou valbovou korunkou, dole neprůhledné vizuální klenuté pole s originálně vytvořenými krémovými vrstevnatými šambránami; zachováno nativní horní zastřešení s fyzickou spodní plochou přesahu. Dva další vnější plné arkýře zůstanou v přesné právní stopě, zdokumentované okenní skupiny, rustika, ozdobné svislé profily a vlastní fyzické přesahy až .5800001m, 11.174403m² mimo právní stopu, nula kontrolovaných sousedních překryvů. Tělo odchylka .000000452m. Skutečný reimport: 993 DMP P90 všech 1.200970/max10.366104m, vyšší P90 1.239290m, 71 kontrol, 4114 tris, bez miss/unresolved/coplanar overlap. PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY, před nasazením nezávislé ověření nativní střechy, skutečné arkýřové a okapní rozměry, současné neověřené fasády a kolize. Spolu s 488 přesná hrana 5.240772843762405m, 108/108 stěnových a 36/36 střešních kontrol; max rozdíl výšek1.047307733m. Bez interiérů/provozních detailů, povinná atomická revize obou modelů. Nativních DMP 993 paprsků: P90 všech 1.200970 m, max 10.366104 m, nízkých 1; vyšší návraty P90 1.239290 m max 10.366104 m; 71 kontrol otvorů či neprůhledných architektonických polí, 4114 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189991-zizkova-489-studie-v1.glb.gz",
+      "compressedSHA256": "66fba97002259fc76fb325268f3344ec8013107c851a299cf25b9004c3dd0c5a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274619",
+        "iou": 0.9215171140592382
+      },
+      "addressAliases": [
+        "489"
+      ],
+      "releaseGate": "BLOCKED_488_489_PHOTO_NATIVE_HEIGHT_CONFLICT_ORIEL_SHARED_EDGE_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20189982"
+      ],
+      "jointReviewGroup": "Jiráskova-488-Žižkova-489",
+      "requiresAdjacentLegalReview": [
+        "SO20189982"
+      ]
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20189982",
+    "BP-20189991"
+  ],
+  "pairedGroups": [
+    [
+      "BP-20189982",
+      "BP-20189991"
+    ]
+  ],
+  "sourceValidationStatus": "JOINT_SOURCE_REVIEW_REQUIRED",
+  "rowGeometryQA": "row-geometry-qa.json"
+}
