@@ -1,0 +1,116 @@
+{
+  "modelSHA256": {
+    "BP-104680075": "e8ddc7d9a41227cf57d9c09afa4a76a5b1455cac28d0de161946639a8f07281e",
+    "BP-104680750": "0e70843884855777e980fa17737bdb5e9186c72ed80961c026a378e1cc624412",
+    "BP-104681063": "062068c04026d3149631bfbd3ec4dfe2d2e3dae403c3952254d564d6e304b002",
+    "BP-104680491": "a95c80bfada079b24a51216f615ddd8be4b7ec8ca9aaacbdbe5ba8e612e777f4"
+  },
+  "pairs": [
+    {
+      "pair": [
+        104680075,
+        104680750
+      ],
+      "sharedLegalEdgeM": 8.44538335427264,
+      "segments": [
+        {
+          "sharedSegmentM": 8.44538335427264,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "104680075": 3.605849702756063e-07,
+            "104680750": 1.9607676496515959e-07
+          },
+          "minRoofDifferenceM": 0.008090104971866907,
+          "maxRoofDifferenceM": 0.21410235549963286,
+          "roofProjectionOverlapM2": 8.924622198777656e-08
+        }
+      ],
+      "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+    },
+    {
+      "pair": [
+        104680750,
+        104681063
+      ],
+      "sharedLegalEdgeM": 8.920550784059344,
+      "segments": [
+        {
+          "sharedSegmentM": 3.4114219909003096,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "104680750": 3.8516625632150557e-07,
+            "104681063": 1.6749607877858514e-07
+          },
+          "minRoofDifferenceM": 0.0003665572524189642,
+          "maxRoofDifferenceM": 0.6194278197338292,
+          "roofProjectionOverlapM2": 1.2583838393240274e-06
+        },
+        {
+          "sharedSegmentM": 1.5190786681391881,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "104680750": 6.776423997618657e-07,
+            "104681063": 3.2095425949865815e-08
+          },
+          "minRoofDifferenceM": 0.08219204834865579,
+          "maxRoofDifferenceM": 0.10480211470673595,
+          "roofProjectionOverlapM2": 1.259847527211929e-06
+        },
+        {
+          "sharedSegmentM": 3.990050125019847,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "104680750": 7.84234735381509e-07,
+            "104681063": 4.071048119965776e-07
+          },
+          "minRoofDifferenceM": 0.018377523592492118,
+          "maxRoofDifferenceM": 2.4378326861262667,
+          "roofProjectionOverlapM2": 1.258570236069753e-06
+        }
+      ],
+      "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+    },
+    {
+      "pair": [
+        104681063,
+        104680491
+      ],
+      "sharedLegalEdgeM": 7.3999054048202035,
+      "segments": [
+        {
+          "sharedSegmentM": 7.3999054048202035,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "104681063": 1.0338477990243753e-06,
+            "104680491": 5.090132800407642e-07
+          },
+          "minRoofDifferenceM": 0.0010611918044176605,
+          "maxRoofDifferenceM": 0.16829998480418773,
+          "roofProjectionOverlapM2": 1.7966587885583939e-06
+        }
+      ],
+      "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+    }
+  ],
+  "sourceValidationStatus": "MIXED_PARTIAL_HEIGHT_CONFLICT_SOURCE_ONLY"
+}

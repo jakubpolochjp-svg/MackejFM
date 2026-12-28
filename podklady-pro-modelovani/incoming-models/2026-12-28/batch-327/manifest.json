@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 327,
+  "models": [
+    {
+      "modelId": "BP-97215040",
+      "file": "modely/BP-97215040-nove-dvory-kamenec-3820-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3820, Frýdek-Místek (Frýdek)",
+      "so": "97215040",
+      "am": "79348742",
+      "bu": "BU.395734",
+      "fingerprintSHA256": "1c724711c596cdcd0cbfbba673beeefddd0e25f165557426bd7f12aa6becb3a5",
+      "bytes": 879260,
+      "pivotWGS84": [
+        18.37576884684183,
+        49.67796895053373
+      ],
+      "kotvaBpv": 308.35211181640625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375660339602998,
+            49.67795758242741
+          ],
+          [
+            18.375831678487984,
+            49.677910409686056
+          ],
+          [
+            18.37587735413015,
+            49.6779803185394
+          ],
+          [
+            18.375706015046728,
+            49.678027491346676
+          ],
+          [
+            18.375660339602998,
+            49.67795758242741
+          ]
+        ]
+      ],
+      "areaM2": 113.44740000071518,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3820, Frýdek-Místek (Frýdek), SO97215040, BU.395734, ADR 79348742, map OB.938094947, IoU 0.91082. 09/2025 -JsSmjI5W7BSUeh7t2x8Jg (49.6781191,18.3757862 h180/pitch6), skutečné označení 3820 v severní bílé fasádě. Pět různě širokých oken se šedým rámem, středové tmavé kamenné pole, modrošedý sokl, nízká tmavá sedlová střecha. Neověřené strany neutrální; mimo vlastní stopu další objemy nepatří. Nativní nízké okrajové návraty významně zvyšují P90 všech >1m, výškovou revizi nelze vynechat. Nativních DMP 454 paprsků: P90 všech 1.531500 m, max 4.985077 m, nízkých 39; vyšší návraty P90 0.143095 m max 0.579109 m; 5 kontrol otvorů či neprůhledných architektonických polí, 194 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-97215040-nove-dvory-kamenec-3820-studie-v1.glb.gz",
+      "compressedSHA256": "199e1e8b55206888c43caa7263fb83b84b046ab92de8e2996ce01371f2ca8062",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.938094947",
+        "iou": 0.910822490492076
+      },
+      "addressAliases": [
+        "3820"
+      ],
+      "releaseGate": "BLOCKED_3820_NATIVE_LOW_EDGE_HEIGHT_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY"
+    }
+  ]
+}

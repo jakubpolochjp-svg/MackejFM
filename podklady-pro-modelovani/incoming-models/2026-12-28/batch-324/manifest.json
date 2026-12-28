@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 324,
+  "models": [
+    {
+      "modelId": "BP-20198973",
+      "file": "modely/BP-20198973-nove-dvory-kamenec-1972-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 1972, Frýdek-Místek (Frýdek)",
+      "so": "20198973",
+      "am": "20435002",
+      "bu": "BU.2430381",
+      "fingerprintSHA256": "98727b6c673ee336689fad84d4fed52f2ba1448a19ef84f33a372a5d8464b54f",
+      "bytes": 885992,
+      "pivotWGS84": [
+        18.374431339835077,
+        49.67878689436865
+      ],
+      "kotvaBpv": 307.6927490234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374406187429617,
+            49.67885413637929
+          ],
+          [
+            18.374409269000232,
+            49.6788251608865
+          ],
+          [
+            18.374391021050364,
+            49.678824339818746
+          ],
+          [
+            18.37429537490517,
+            49.67881990235918
+          ],
+          [
+            18.374305064884844,
+            49.67873489516747
+          ],
+          [
+            18.374438587352493,
+            49.678741050525396
+          ],
+          [
+            18.374462093415545,
+            49.67874206994323
+          ],
+          [
+            18.374566449191025,
+            49.67874689505607
+          ],
+          [
+            18.374557136758987,
+            49.67883327642955
+          ],
+          [
+            18.37445469242433,
+            49.678827653916294
+          ],
+          [
+            18.374451470748788,
+            49.67885770449156
+          ],
+          [
+            18.374406187429617,
+            49.67885413637929
+          ]
+        ]
+      ],
+      "areaM2": 191.14179999963434,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 1972, Frýdek-Místek (Frýdek), SO20198973, BU.2430381, ADR 20435002, map OB.114879304, IoU 0.91918. 09/2025 veřejný pohled geEa4T8H43csCm7p-gxCgQ (49.6787913,18.3746967 h270/pitch6), východní světlý historický polovalbový štít se dvěma prosklenými skupinami (horní dvojice, nižší dvojice částečně viditelná), hnědé rámy, starší tmavá červenohnědá krytina s nepravidelností, výrazná vodorovná krytinová linka. Nižší právní severní projekce dle ČÚZK a nativního DMP; viditelný sousední prvek nelze mimo vlastní právní stopu bezpečně přiřadit. Veřejná architektura, neověřené fasády neutrální. Nativních DMP 757 paprsků: P90 všech 0.256485 m, max 6.899101 m, nízkých 3; vyšší návraty P90 0.255333 m max 0.555588 m; 4 kontrol otvorů či neprůhledných architektonických polí, 185 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198973-nove-dvory-kamenec-1972-studie-v1.glb.gz",
+      "compressedSHA256": "a7f19c9cf6a0a235c27c3b3e7f892abfac992762aba5d3b6b2f3231883f4be0f",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879304",
+        "iou": 0.9191752167183176
+      },
+      "addressAliases": [
+        "1972"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

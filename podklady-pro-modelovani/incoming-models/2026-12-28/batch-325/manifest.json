@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 325,
+  "models": [
+    {
+      "modelId": "BP-53966562",
+      "file": "modely/BP-53966562-nove-dvory-kamenec-3685-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3685, Frýdek-Místek (Frýdek)",
+      "so": "53966562",
+      "am": "42192587",
+      "bu": "BU.707143",
+      "fingerprintSHA256": "a448173ebcf3e0861092ce7b67d13b1d401975e4635f7b1b710933f325d6b4be",
+      "bytes": 853800,
+      "pivotWGS84": [
+        18.374864180383724,
+        49.67842585897733
+      ],
+      "kotvaBpv": 308.2019348144531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374843818430783,
+            49.67832792607195
+          ],
+          [
+            18.374871022075634,
+            49.678411529249665
+          ],
+          [
+            18.37498636999233,
+            49.67839602369649
+          ],
+          [
+            18.37500510993988,
+            49.678452814890896
+          ],
+          [
+            18.374908706212143,
+            49.678465931360904
+          ],
+          [
+            18.374920467233242,
+            49.6785015864361
+          ],
+          [
+            18.37481353135305,
+            49.67851656106201
+          ],
+          [
+            18.374800442647018,
+            49.67847722386666
+          ],
+          [
+            18.374821850830404,
+            49.67847406768938
+          ],
+          [
+            18.374810066533463,
+            49.678438591784
+          ],
+          [
+            18.374788670041617,
+            49.67844165836898
+          ],
+          [
+            18.374755148536185,
+            49.67834038407499
+          ],
+          [
+            18.374843818430783,
+            49.67832792607195
+          ]
+        ]
+      ],
+      "areaM2": 184.95830000043748,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3685, Frýdek-Místek (Frýdek), SO53966562, BU.707143, ADR 42192587, map OB.114880514, IoU 0.91815. 09/2025 QLGzv_k4IIIm5dE5WFospw (49.6784263,18.3746621 h90/pitch6), běžné světlé víceúrovňové obydlí: vysoký středový pultový objem s jedním jasně viditelným horním oknem, nižší jižní objem s širokým dvojitým oknem, nativně oddělené další nízké střechy. Část spodního průčelí zakrytá a nepřiřazené vedlejší prvky se nemodelují. Neověřený plášť neutrální. Nativních DMP 740 paprsků: P90 všech 0.156129 m, max 3.576965 m, nízkých 0; vyšší návraty P90 0.148267 m max 3.576965 m; 3 kontrol otvorů či neprůhledných architektonických polí, 172 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-53966562-nove-dvory-kamenec-3685-studie-v1.glb.gz",
+      "compressedSHA256": "3bbd5fc499ab1cacb86db30e842a97633264a6f41b83b57b2dcf0013e7a882ab",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880514",
+        "iou": 0.9181528184948504
+      },
+      "addressAliases": [
+        "3685"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

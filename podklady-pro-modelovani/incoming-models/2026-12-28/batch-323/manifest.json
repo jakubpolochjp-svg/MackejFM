@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 323,
+  "models": [
+    {
+      "modelId": "BP-151917663",
+      "file": "modely/BP-151917663-nove-dvory-kamenec-3972-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3972, Frýdek-Místek (Frýdek)",
+      "so": "151917663",
+      "am": "87253003",
+      "bu": "BU.4440695",
+      "fingerprintSHA256": "30792aaf33b39058556bd09c04a0f6766b92a1481b552f96870722d30ff0f1a5",
+      "bytes": 674120,
+      "pivotWGS84": [
+        18.37543146281974,
+        49.67912316152436
+      ],
+      "kotvaBpv": 307.6690673828125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375329619790673,
+            49.67906019239798
+          ],
+          [
+            18.375463997949236,
+            49.67903418105
+          ],
+          [
+            18.375492130684233,
+            49.679095728388226
+          ],
+          [
+            18.375533488092714,
+            49.67918597298982
+          ],
+          [
+            18.37539881007347,
+            49.679212148444286
+          ],
+          [
+            18.375355769253375,
+            49.679117751013
+          ],
+          [
+            18.375329619790673,
+            49.67906019239798
+          ]
+        ]
+      ],
+      "areaM2": 178.53670000172323,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3972, Frýdek-Místek (Frýdek), SO151917663, BU.4440695, ADR 87253003, map OB.1488015502, IoU 0.94523. 09/2025 veřejný snímek yxYfFJKRhVLSFkq8BeUc-A (49.6788745,18.3753673 h30/pitch6) především ukazuje bílý štít, spodní část zakrytá, oPAzGFckgUdMOYe7O6yhiw (49.6788453,18.3756408 h330/pitch6) dokládá samostatný dlouhý bílý obytný objem s tmavomodrou sedlovou střechou a dvěma vzdálenými tmavými bočními poli s neověřenou funkcí, pouze neprůhledná vizuální aproximace. Přiřazení z polohy konkrétního WFS/ADR a ortofota, č.p. na snímku nerozlišeno. Vedlejší nízké samostatné objemy nevytvářet. Nativní nízké krajní návraty v rozporu s doloženým stojícím průčelím; P90 všech >1m, nezávislá výšková revize. Neověřený zadní plášť neutrální. Nativních DMP 714 paprsků: P90 všech 1.100337 m, max 6.381111 m, nízkých 69; vyšší návraty P90 0.207628 m max 1.115906 m; 2 kontrol otvorů či neprůhledných architektonických polí, 78 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-151917663-nove-dvory-kamenec-3972-studie-v1.glb.gz",
+      "compressedSHA256": "9cab877e5b3613d95004d6fdb98671b81f882bb24e97ec653d8aaf219844a791",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015502",
+        "iou": 0.9452287257274485
+      },
+      "addressAliases": [
+        "3972"
+      ],
+      "releaseGate": "BLOCKED_3972_NATIVE_EDGE_AND_PUBLIC_EXTERIOR_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY"
+    }
+  ]
+}
