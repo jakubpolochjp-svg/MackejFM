@@ -2694,5 +2694,77 @@
     "manifest": "incoming-models/2026-12-28/batch-242-244/manifest.json",
     "status": "PARTIAL_SOURCE_ONLY",
     "releaseGate": "BLOCKED_2903_PARTIAL_FRONT_TRIPLE_REVIEW"
+  },
+  {
+    "address": "Bavlnářská 2525, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20204086",
+    "mapId": "BU.29275767",
+    "fallbackIds": [],
+    "sha256": "fbe3f368f0737b451eeebde9f4454e126bea7a3e1f80e8b57e032f2b4edf50a1",
+    "gzipSHA256": "acaca4e9f6f6b2f4f6af6e1ab3180b5e99cb179f761a4c30936db11e2a80ba97",
+    "path": "incoming-models/2026-12-28/batch-245-247/BP-20204086-bavlnarska-2525-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-245-247/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_2525_TRIPLE_JOIN_REAR_SOURCE"
+  },
+  {
+    "address": "Bavlnářská 2526, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20204094",
+    "mapId": "BU.29275768",
+    "fallbackIds": [],
+    "sha256": "e6479e089a1133949b4717041907aa4ddf10551f1fe0e48adec373eba876bc86",
+    "gzipSHA256": "7e30a1039815ff4c58fd08f43da0b27d2271fcb5383574d4551d316358ce86e9",
+    "path": "incoming-models/2026-12-28/batch-245-247/BP-20204094-bavlnarska-2526-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-245-247/manifest.json",
+    "status": "MIXED_DATE_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2526_HISTORICAL_2019_CURRENT_REVIEW"
+  },
+  {
+    "address": "Bavlnářská 2527, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20204108",
+    "mapId": "BU.29275769",
+    "fallbackIds": [],
+    "sha256": "f7044d9ca51f2ab4a92dfd902374cf5dd911f59def72c869ab51fb3f59a8b4e8",
+    "gzipSHA256": "80a82e879e3fdf76fb3b38e8dd594005fa93edd76b5cafadb9be307a2e097124",
+    "path": "incoming-models/2026-12-28/batch-245-247/BP-20204108-bavlnarska-2527-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-245-247/manifest.json",
+    "status": "MIXED_DATE_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_2527_HISTORICAL_2019_CURRENT_REVIEW"
+  },
+  {
+    "address": "Dr. M. Tyrše 3106, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20209801",
+    "mapId": "OB.91730039",
+    "fallbackIds": [],
+    "sha256": "06440b6ff8125e91e3c47a858d0edfb3d2170877bc7d094606539cf0db0a08e7",
+    "gzipSHA256": "21fb3c1b6201ce724fd291696b43782fd3d5d7c1226067ac9e6ae05ec9835d91",
+    "path": "incoming-models/2026-12-28/batch-248/BP-20209801-dr-m-tyrse-3106-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-248/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_3106_DMP_LOW_EDGE_AND_REAR_SOURCE"
+  },
+  {
+    "address": "Sadová 604, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20191049",
+    "mapId": "BU.29274695",
+    "fallbackIds": [],
+    "sha256": "d5a9a4573a678b3afe85b519e8b91c88b594d805fba77c5d0b493ed9772f7e23",
+    "gzipSHA256": "7855a3642e90093ef03e760b5c2deedd10c8de4e55a031a7cbc7c462c06b2eae",
+    "path": "incoming-models/2026-12-28/batch-249-250/BP-20191049-sadova-604-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-249-250/manifest.json",
+    "status": "WORKING_SOURCE_QA_ONLY",
+    "releaseGate": "BLOCKED_604_605_606_JOIN_AND_REAR_REVIEW"
+  },
+  {
+    "address": "Sadová 605, Frýdek-Místek (Frýdek)",
+    "modelId": "BP-20191057",
+    "mapId": "BU.29274696",
+    "fallbackIds": [],
+    "sha256": "200877cdbacd49463d51dff1c4d49f46a6d6a583a6c0514a174ac3efcbf2724a",
+    "gzipSHA256": "8f4191ca77aa82167183f53525319da911d91a202c9272ee089ccd010b9af696",
+    "path": "incoming-models/2026-12-28/batch-249-250/BP-20191057-sadova-605-studie-v1.glb.gz",
+    "manifest": "incoming-models/2026-12-28/batch-249-250/manifest.json",
+    "status": "PARTIAL_SOURCE_ONLY",
+    "releaseGate": "BLOCKED_605_PARTIAL_LOWER_604_606_JOIN_REVIEW"
   }
 ]

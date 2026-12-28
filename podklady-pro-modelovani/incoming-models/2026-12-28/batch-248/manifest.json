@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025/April 2019 (explicitly historical in mixed studies) public Street View + official orthophoto",
+  "batch": "batch-248",
+  "models": [
+    {
+      "modelId": "BP-20209801",
+      "file": "modely/BP-20209801-dr-m-tyrse-3106-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. M. Tyrše 3106, Frýdek-Místek (Frýdek)",
+      "so": "20209801",
+      "am": "20445911",
+      "bu": "BU.2098915",
+      "fingerprintSHA256": "06440b6ff8125e91e3c47a858d0edfb3d2170877bc7d094606539cf0db0a08e7",
+      "bytes": 1624344,
+      "pivotWGS84": [
+        18.363712598705174,
+        49.68038326724941
+      ],
+      "kotvaBpv": 301.594482421875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363772952283508,
+            49.68049697645958
+          ],
+          [
+            18.363768854725652,
+            49.680497473057386
+          ],
+          [
+            18.363726439972737,
+            49.68050281107083
+          ],
+          [
+            18.36372234241393,
+            49.680503307667
+          ],
+          [
+            18.363718068826486,
+            49.68048917698741
+          ],
+          [
+            18.363613591622975,
+            49.680502291878376
+          ],
+          [
+            18.36361252908254,
+            49.680498714413
+          ],
+          [
+            18.36360573804069,
+            49.680499604322684
+          ],
+          [
+            18.363595580733573,
+            49.68046556981036
+          ],
+          [
+            18.363602371770934,
+            49.68046467990119
+          ],
+          [
+            18.363563628995088,
+            49.68033433016613
+          ],
+          [
+            18.363556849672715,
+            49.680335130484025
+          ],
+          [
+            18.36354669243383,
+            49.68030109596502
+          ],
+          [
+            18.363553483449472,
+            49.68030020605873
+          ],
+          [
+            18.36355254728769,
+            49.680296725771875
+          ],
+          [
+            18.36365603420413,
+            49.680283736981295
+          ],
+          [
+            18.363651978302368,
+            49.68027006942366
+          ],
+          [
+            18.36370210815868,
+            49.68026208769278
+          ],
+          [
+            18.363702449874403,
+            49.68026373065635
+          ],
+          [
+            18.363706494092135,
+            49.68027748780126
+          ],
+          [
+            18.363811396694572,
+            49.68026430600869
+          ],
+          [
+            18.363812459244276,
+            49.6802678834726
+          ],
+          [
+            18.363819250250444,
+            49.68026699355087
+          ],
+          [
+            18.363829407670146,
+            49.6803010280463
+          ],
+          [
+            18.363822628356743,
+            49.68030182837956
+          ],
+          [
+            18.363862094924038,
+            49.680433029870784
+          ],
+          [
+            18.363868885952026,
+            49.680432139946205
+          ],
+          [
+            18.363879101926596,
+            49.680465726489665
+          ],
+          [
+            18.363872184523224,
+            49.68046651923575
+          ],
+          [
+            18.363873167499676,
+            49.68046964116354
+          ],
+          [
+            18.363768690379544,
+            49.680482756192774
+          ],
+          [
+            18.363772952283508,
+            49.68049697645958
+          ]
+        ]
+      ],
+      "areaM2": 463.28619999867465,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Dr. M. Tyrše 3106, Frýdek-Místek (Frýdek), SO20209801, BU.2098915, ADR 20445911, map OB.91730039, IoU 0.96473. Google Street View (pouze veřejné datované pohledy): 09/2025 o8-KKrq9HyLiRwL3GkpMaw [49.6802417,18.3641903] h295/pitch20 a h232: výrazný starší světle žlutobéžový dvanáctiřadý fasádní modul, čtyři okenní osy, tmavě mauve jednotlivá čtvercová pole (přibližné velikosti a řádkové umístění), dvě krajní lodžiové řady (12 vlevo, devět doložených vpravo, spodní tři zakryté a ponechané jako barevná hmota), vlastní hnědé prostorové lamely/variabilní zasklení; malé horizontální spodní obdélníky. Nativní hlavní plochá střecha a zvýšený široký středový objem (bez vybavení), dvě nižší právní projekce. P90 všech DMP .294m, vysoký okrajový extrém 48.994m kvůli návratu pod kotvou; před importem nezávisle zkontrolovat a nezhoršit legacy. Zadní/severní/západní části neověřené a neutrální; druhý úhel blokován sousedními stavbami. 1854 nativních DMP paprsků: P90 všech 0.294472 m, max 48.994492 m, nízkých 102; vyšší návraty P90 0.234468 m max 28.735519 m. 195 kontrol otvorů, 3651 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209801-dr-m-tyrse-3106-studie-v1.glb.gz",
+      "compressedSHA256": "21fb3c1b6201ce724fd291696b43782fd3d5d7c1226067ac9e6ae05ec9835d91",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730039",
+        "iou": 0.9647297789111254
+      },
+      "addressAliases": [
+        "3106"
+      ],
+      "releaseGate": "BLOCKED_3106_DMP_LOW_EDGE_AND_REAR_SOURCE"
+    }
+  ]
+}
