@@ -32,3 +32,11 @@ python godot/tools/pack.py
 python godot/tools/capture.py gd
 python godot/tools/land.py
 ```
+
+## Prototyp 02
+
+Stromy mají sdílený kmen a korunu. Jemné listy mizí po blocích za hranicí 66 metrů s rezervou 7 metrů. Kmeny mají kolizi. Tráva a dlažba používají oddělené stínování. Pro obnovu stromů z kořene projektu spusť `python godot/tools/trees.py`.
+
+Kombík stojí na dlažbě. Kola sledují výšku terénu, přední pár zatáčí a otáčení vychází z ujeté vzdálenosti. Náklon karoserie při jízdě je vizuální. Kolizní těleso zůstává vzpřímené. Test `--check` ověřuje i pohyb kol a zatáčení.
+
+Chůze a běh plynule interpolují 13 předpočítaných póz. Při zastavení se postava vrací do základního postoje.

@@ -1,7 +1,7 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const START = Vector3(2,0,9)
-const PARK = Vector3(5,0,8)
+const START = Vector3(2,0,13)
+const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
 var heights: PackedFloat32Array
 var player := CharacterBody3D.new()
@@ -9,8 +9,12 @@ var car := CharacterBody3D.new()
 var avatar := MeshInstance3D.new()
 var camera := Camera3D.new()
 var sun := DirectionalLight3D.new()
-var frames: Array = []
+var walk_weight=0.
 var driving = false
+var wheels=[]
+var chassis:MeshInstance3D
+var rotation_wheel=0.
+var steering=0.
 var speed = 0.0
 var heading = 0.0
 var pitch = 0.15
@@ -153,14 +157,16 @@ func _ready():
 	var box=BoxShape3D.new()
 	box.size=Vector3(1.82,1.38,4.52)
 	shape(car,box,Vector3.UP*.71)
-	display_mesh("car",car,Vector3.ZERO)
+	chassis=display_mesh("car",car,Vector3.ZERO)
+	for i in 4:
+		var axle=Vector3(-.779 if i<2 else .779,.317,-1.343 if i%2==0 else 1.343)
+		wheels.append(display_mesh("wheel"+str(i),car,axle))
 	var capsule=CapsuleShape3D.new()
 	capsule.height=1.78
 	capsule.radius=.32
 	shape(player,capsule,Vector3.UP*.89)
 	player.add_child(avatar)
-	for i in 14:frames.append(assets.mesh("walk"+str(i)))
-	avatar.mesh=frames[0]
+	prepare_avatar()
 	for body in [car,player]:
 		body.floor_snap_length=.45
 		body.floor_constant_speed=true
@@ -170,6 +176,39 @@ func _ready():
 	print("CITY READY ",houses.size()," houses in ",Time.get_ticks_msec()-start," ms")
 	busy=false
 	if test or shots: verify()
+
+# The captured poses use a single topology, so only positions and normals
+# change. Keep one material, UV buffer and index buffer for the entire cycle.
+func prepare_avatar():
+	var base=assets.mesh("walk0")
+	var arrays=base.surface_get_arrays(0)
+	var poses=[]
+	var mesh=ArrayMesh.new()
+	mesh.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
+	for i in 13:
+		var frame=assets.mesh("walk"+str(i+1)).surface_get_arrays(0)
+		assert(frame[Mesh.ARRAY_INDEX]==arrays[Mesh.ARRAY_INDEX])
+		var pose=[]
+		pose.resize(Mesh.ARRAY_MAX)
+		pose[Mesh.ARRAY_VERTEX]=frame[Mesh.ARRAY_VERTEX]
+		pose[Mesh.ARRAY_NORMAL]=frame[Mesh.ARRAY_NORMAL]
+		mesh.add_blend_shape("step"+str(i))
+		poses.append(pose)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,poses)
+	mesh.surface_set_material(0,base.surface_get_material(0))
+	avatar.mesh=mesh
+
+func animate_walk(dt,moving,run):
+	if not moving and walk_weight==0.:return
+	walk_weight=move_toward(walk_weight,1. if moving else 0.,dt*7.)
+	if moving:stride=fmod(stride+dt*(18 if run else 11),13.)
+	var current=int(stride)
+	var fraction=stride-current
+	for i in 13:
+		var weight=0.
+		if i==current:weight=1.-fraction
+		elif i==(current+1)%13:weight=fraction
+		avatar.set_blend_shape_value(i,weight*walk_weight)
 
 func interface():
 	var layer=CanvasLayer.new()
@@ -201,7 +240,10 @@ func reset():
 	car.position=on_floor(PARK)-Vector3.UP*.096
 	car.rotation.y=1.57
 	car.velocity=Vector3.ZERO
+	rotation_wheel=0.
+	steering=0.
 	speed=0
+	suspension(1.,0.,0.,0.)
 	heading=-.72
 	pitch=.16
 
@@ -247,8 +289,36 @@ func _unhandled_input(e):
 func axis(a,b):
 	return float(Input.is_physical_key_pressed(a))-float(Input.is_physical_key_pressed(b))
 
+# The collision body stays upright. Sample the one-metre terrain grid under
+# each tire and filter the visual pitch and roll separately from steering.
+func road_height(point):
+	var x=clampf(point.x+174,0,383.999)
+	var z=clampf(point.z+176,0,305.999)
+	var k=int(z)*385+int(x)
+	var top=lerpf(heights[k],heights[k+1],x-int(x))
+	var bottom=lerpf(heights[k+385],heights[k+386],x-int(x))
+	return lerpf(top,bottom,z-int(z))
+
+func suspension(dt,steer,accel,distance):
+	rotation_wheel=wrapf(rotation_wheel-distance/.317,-PI,PI)
+	steering=move_toward(steering,-steer*.48,dt*2.7)
+	var levels=Vector4.ZERO
+	for i in 4:
+		var wheel=wheels[i]
+		var point=car.to_global(wheel.position)
+		levels[i]=road_height(point)-car.position.y
+		wheel.position.y=.317+levels[i]
+		wheel.rotation=Vector3(rotation_wheel,steering if i%2==0 else 0.,0.)
+	var rise=(levels.x+levels.z-levels.y-levels.w)*.5
+	var crossfall=(levels.z+levels.w-levels.x-levels.y)*.5
+	var blend=1.-exp(-dt*12.)
+	chassis.position.y=lerpf(chassis.position.y,levels.dot(Vector4.ONE)*.25,blend)
+	chassis.rotation.x=lerpf(chassis.rotation.x,atan2(rise,2.686)+clampf(accel*.002,-.033,.02),blend)
+	chassis.rotation.z=lerpf(chassis.rotation.z,atan2(crossfall,1.558)+steering*minf(abs(speed)*.007,.102),blend)
+
 func motion(dt,throttle,steer,brake,run):
 	var body=car if driving else player
+	var previous=speed
 	if driving:
 		var goal=throttle*(17.0 if throttle>=0 else 6.0)
 		speed=move_toward(speed,0 if brake else goal,dt*(16 if brake or speed*throttle<0 else (6 if throttle else 3)))
@@ -260,11 +330,11 @@ func motion(dt,throttle,steer,brake,run):
 		player.velocity=dir*(5.6 if run else 2.45)+Vector3.DOWN*2
 		if dir.length_squared()>.1:
 			avatar.rotation.y=lerp_angle(avatar.rotation.y,atan2(-dir.x,-dir.z),minf(dt*13,1))
-			stride+=dt*(18 if run else 11)
-			avatar.mesh=frames[1+int(stride)%13]
-		else:avatar.mesh=frames[0]
+		animate_walk(dt,dir.length_squared()>.1,run)
 	body.move_and_slide()
-	if driving and body.is_on_wall():speed*=.4
+	if driving:
+		if body.is_on_wall():speed*=.4
+		suspension(dt,steer,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
 	if body.position.x < -169 or body.position.x >205 or body.position.z < -171 or body.position.z>125 or body.position.y < -35:
 		reset()
 		return
@@ -295,7 +365,7 @@ func verify():
 	if shots:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot0.jpg",.94)
-		for pose in [[7,13,16,-4],[14,6,22,-4],[52,37,48,54],[18,-6,9,-26]]:
+		for pose in [[10,16,5,12],[7,13,16,-4],[14,6,22,-4],[52,37,48,54],[18,-6,9,-26]]:
 			camera.position=on_floor(Vector3(pose[0],0,pose[1]))+Vector3.UP*2.15
 			camera.look_at(on_floor(Vector3(pose[2],0,pose[3]))+Vector3.UP*3.1)
 			await RenderingServer.frame_post_draw
@@ -308,13 +378,24 @@ func verify():
 	for i in 170:
 		motion(1./60,1,.12,false,false)
 		await get_tree().physics_frame
+	var rolling=abs(rotation_wheel)>.001 and steering<0 and wheels[0].rotation.y<0
 	var travel=origin.distance_to(car.position)
 	print("DRIVE ",driving," ",travel," ",car.position)
-	var ok=driving and travel>10 and car.is_on_floor()
+	var ok=driving and rolling and travel>10 and car.is_on_floor()
 	for i in 75:
 		motion(1./60,0,0,true,false)
 		await get_tree().physics_frame
 	interact()
 	ok=ok and not driving and player.visible
+	for i in 18:
+		motion(1./60,1,0,false,false)
+		await get_tree().physics_frame
+	var mix_total=0.
+	for i in 13:mix_total+=avatar.get_blend_shape_value(i)
+	ok=ok and is_equal_approx(mix_total,1.)
+	for i in 12:
+		motion(1./60,0,0,false,false)
+		await get_tree().physics_frame
+	ok=ok and walk_weight==0.
 	print("CHECK ",ok)
 	get_tree().quit(0 if ok else 1)

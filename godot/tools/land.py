@@ -44,7 +44,10 @@ for x,z in load(cache/'lamps.json'):
  post(x,z,y,[(.13,3.31),(.21,3.77)],[.95,.86,.61])
  post(x,z,y,[(.25,3.77),(.24,3.81),(.047,3.94),(0,4.05)],iron)
 write('props.fm' ,[merge(parts,[1110,41,1070],'props')])
-surfaces=[merge(load(cache/'car.json')[:4],[0,0,0],'wheels')]
+surfaces=[]
+for j,wheel in enumerate(load(cache/'car.json')[:4]):
+ center_axle=[-.779 if j<2 else .779,.317,-1.343 if j%2==0 else 1.343]
+ write('wheel%d.fm'%j,[merge([wheel],center_axle,'wheel')])
 data=json.loads((src/'octavia_estate.js').read_text().split('.octaviaEstate=')[1].strip().rstrip(';'))
 colors=dict(trim=[.016,.019,.02],paint=[.023,.137,.2],metal=[.24,.3,.31],glass=[.038,.081,.11],lamp=[.72,.84,.92],tail=[.58,.018,.024])
 for part,(pos,n,ix) in data.items():
