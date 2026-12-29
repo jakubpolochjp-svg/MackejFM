@@ -397,9 +397,11 @@
     await Promise.all(models.map(async m=>{
       let g,materials=[];
       try{
-        const y=ground(m.x,m.z,m);if(!Number.isFinite(y))throw Error('Square block ground');
+        const base=ground(m.x,m.z,m),y=options.fitDatum?options.fitDatum(m.id,base):base;
+        if(!Number.isFinite(y))throw Error('Square block ground');
         if(m.indexType==='u32'&&options.uint32===false)throw Error('32-bit indices unsupported');
         g=geometry(THREE,m);
+        options.fitFoundation?.(m,g,y);
         const pilot=options.gfx&&options.ao&&options.ao[m.id];
         const plasterOK=pilot&&plaster&&plasterUV(g);
         if(pilot)applyAO(g,pilot);
@@ -424,7 +426,8 @@
           const low=lodGeometry(THREE,g,lod[m.id]);
           mesh.fmSquareLOD={near:g,far:low,active:false};
         }catch(e){console.warn('Square LOD fallback',m.id,e);}
-        if(options.batchMaps&&!pilot&&!m.extraMaterials?.length)batchFacades(THREE,mesh);
+        // Slot 0 remains separate, including the square's plaster and night shader.
+        if(options.batchMaps&&!m.extraMaterials?.length)batchFacades(THREE,mesh);
         result.set(m.id,mesh);
       }catch(e){if(g)g.dispose();for(const mat of materials.slice(1))mat.dispose();console.warn('Square block fallback',m.id,e);}
     }));

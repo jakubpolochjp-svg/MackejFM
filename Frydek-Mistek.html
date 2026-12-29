@@ -254,7 +254,7 @@ h1{text-shadow:0 6px 50px #0008}
   </fieldset>
   <div class="launch"><button id="start" class="primary" disabled>Načítám hru…</button><button id="garageMenu">Garáž</button><button id="about">Zdroje a přesnost</button></div>
   <div class="rule"></div><div class="controls"><span><kbd>W A S D</kbd> pohyb / řízení</span><span><kbd>E</kbd> nastoupit / vystoupit</span><span><kbd>Mezerník</kbd> ruční brzda / drift</span><span><kbd>S</kbd> brzda / couvání</span><span><kbd>G</kbd> garáž</span><span><kbd>M</kbd> mapa</span><span><kbd>L</kbd> auto / den / soumrak / noc</span><span><kbd>Shift</kbd> sprint</span><span><kbd>H</kbd> klakson</span><span><kbd>Tab</kbd> celá mapa</span><span><kbd>N</kbd> hudba</span><span><kbd>Q</kbd> kvalita grafiky</span><span><kbd>1–5</kbd> zbraně</span><span><kbd>Myš</kbd> střelba / míření</span><span><kbd>T</kbd> nabít</span><span><kbd>F</kbd> mise / akce</span><span><kbd>J</kbd> seznam misí</span><span><kbd>V</kbd> pohled</span></div></div>
-  <div class="credit">ČÚZK / Zeměměřický úřad · © OpenStreetMap přispěvatelé · <span id="squareVersion">Náměstí 5</span></div>
+  <div class="credit">ČÚZK / Zeměměřický úřad · © OpenStreetMap přispěvatelé · <span id="squareVersion">Náměstí 6</span></div>
 </section>
 <div id="garagePanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="garageTitle" hidden><article>
 <button id="garageClose">Zavřít</button><div class="cap">Frýdek / vozový park</div><h2 id="garageTitle">Garáž</h2>
@@ -312,7 +312,7 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/zamecka-lod.js"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-ao.js?v=prahy2"></script>
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=vylohy4"></script>
-<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=facades8"></script>
+<script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=grade6"></script>
 <script defer charset="utf-8" src="fm-data/city-stream-runtime.js?v=distance1"></script>
 <script defer charset="utf-8" src="fm-data/city-stream-catalog.js?v=city886"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
@@ -4949,6 +4949,150 @@ function squareEntryGround(x,z,model){
   const number=model.name.match(/^Zámecké nám\. (\d+)\b/)?.[1];
   return high+.019+.02-(sill[number]??0);
 }
+// Survey points at the uphill jamb or shopfront edge, in world X/Z and
+// source-local Y. Re-sample the final road mesh, never bake world heights.
+// Do not use bounding box minima (basements) or move the castle passage.
+const OLD_TOWN_OPENINGS={
+  'BU.29274265':[1178.037, 996.505, -.723], // Na Půstkách 39
+  'BU.29274237':[1308.685,1068.966,.134], // Radniční 10
+  'BU.29274911':[1177.092, 1117.865, 0.07], // Zámecké nám. 1248
+  'BU.29274924':[1067.075, 1092.688, 0.12], // Zámecké nám. 1263
+  'BU.29274269':[1143.744, 1046.882, -0.055], // Zámecké nám. 43 – Penzion Pod Kašnou
+  'BU.31857265':[1130.726, 1045.358, 0.05], // Zámecké nám. 44 – Petroš interier
+  'BU.29274267':[1153.582, 1048.346, 1.206], // Zámecké nám. 41
+  'BU.29274286':[1083.054, 950.331, -1.8], // Hluboká 63
+  'BU.29274284':[1079.779, 966.998, -0.501], // Hluboká 60
+  'BU.29274285':[1082.657, 953.903, -1.17], // Hluboká 62
+  'BU.29274276':[1096.149, 984.557, -0.704], // Hluboká 50
+  'BU.29274278':[1068.998, 1037.611, -0.076], // Zámecká 52
+  'BU.29274910':[1183.811, 1119.247, 0.19], // Radniční / Příčná 1247
+  'BU.29274909':[1197.743, 1121.805, 0.133], // Radniční 1245
+  'BU.31925366':[1206.012, 1122.382, 0.08], // Radniční 1244
+  'BU.29274907':[1213.168, 1122.428, 0.05], // Radniční 1243
+  'BU.29274906':[1222.82, 1123.836, 0.073], // Radniční 1242
+  'BU.29274905':[1227.857, 1123.741, 0.093], // Radniční 1241
+  'BU.29274904':[1238.151, 1124.096, 0.07], // Radniční 1239
+  'BU.29274903':[1243.454, 1125.165, 0.103], // Radniční 1238
+  'BU.29274902':[1254.664, 1125.84, 0.098], // Radniční 1237
+  'BU.29274901':[1260.408, 1126.066, 0.413], // Radniční 1235
+  'BU.31925365':[1276.529, 1124.718, 0.143], // Radniční 1234
+  'BU.29276216':[1055.124, 1144.185, 0.09], // Hasičská 3030
+  'BU.29276217':[1060.807, 1146.657, 0.09], // Hasičská 3031
+  'BU.29276218':[1099.869, 1161.545, 0.09], // Hasičská 3032
+  'BU.29276219':[1100.435, 1161.734, 0.09], // Hasičská 3033
+  'BU.29276220':[1141.834, 1171.587, 0.09], // Hasičská 3034
+  'BU.29276221':[1153.311, 1177.033, 0.09], // Hasičská 3035
+  'BU.29276223':[1203.557, 1180.84, 0.09], // Hasičská 3037
+  'BU.29276224':[1204.166, 1180.855, 0.09], // Hasičská 3038
+  'BU.29276225':[1225.128, 1177.143, 0.105], // Hasičská 3039
+  'BU.29276226':[1260.814, 1173.249, 0.09], // Hasičská 3040
+  'BU.29276227':[1264.609, 1172.556, 0.09], // Hasičská 3041
+  'BU.29276228':[1299.228, 1164.353, 0.09], // Hasičská 3042
+  'BU.29276229':[1306.736, 1161.871, 0.1], // Hasičská 3043
+  'BU.31364802':[1180.448, 1155.294, -0.25], // Hasičská u Příčné
+  'BU.31875325':[1186.045, 1023.488, -1.4], // Karolíny Světlé 36
+  'BU.29274251':[1181.145, 1082.523, 0.87], // Zámecké nám. 24
+  'BU.29274248':[1180.209, 1099.698, 0.73], // Radniční 21
+  'BU.29274241':[1244.512, 1075.407, 0.622], // Farní 14
+  'BU.29274256':[1229.615, 1056.405, 0.274], // Řeznická 29
+  'BU.29274279':[1062.41, 1036.45, 0.164], // Zámecká 54
+  'BU.29274280':[1050.05, 1032.05, -0.007], // Zámecká 55
+  'BU.29274281':[1027.72, 998.02, 0.028], // Zámecká 56
+  'BU.29274288':[1028.23, 937.75, 0.236], // Zámecká 65
+};
+function oldTownDatum(id,y){
+  const point=OLD_TOWN_OPENINGS[id];
+  if(!point)return y;
+  const [x,z,sill]=point;
+  return Math.max(y,groundMesh(x,z)+.065-sill);
+}
+// Lower ends of 32 cm skirt edges on the sloping plinths, indexed
+// in the packed meshes. Do not flatten the upper seam or the doors.
+// The four Zámecká replacements use different geometry and are excluded.
+const OLD_TOWN_SKIRTS={
+  'BU.31922325':[26389,[ // Zámecké nám. 51
+    54,341,1160,1161,2394,2395,3767,3768,5559,5875,5876,6128,7902,9729,9730,10025,10026,10118,
+    11275,11276,13206,15605,17216,17515,18167,18434,18435,18938,19026,19027,19320,19321,19384,20285,20404,20799,
+    20800,20893,21500,21501,21749,22265,22315,22316,22942,22977,22995,23045,23046,23106,23107,23157,23223,23224,
+    23271,23321,23338,23339,23402,23403,23457,23458,23518,23560,23610,23655,23656,23685,23725,23726,23775,23817,
+    23818,23859,23860,23916,23917,23961,24007,24027,24028,24069,24070,24104,24105,24159,24203,24247,24288,24289,
+    24309,24310,24347,24348,24389,24390,24429,24430,24465,24496,24497,24544,24545,24575,24601,24602,24635,24636,
+    24666,24690,24691,24726,24763,24764,24788,24789,24809,24810,24840,24870,24901,24932,24933,24948,24949,24970,
+    24971,24993,24994,25023,25046,25047,25082,25211,25430,25486,25501,25515,25516,25549,25550,25607,25650,25651,
+    25687,25711,25712,25764,25765,25775,25926,25927,26083,26118,26155,26169,26170,26182,26192,26216,26226,26234,
+    26242,26243,26255,26267,26268,26280,26292,26293,26314,26315,26324,26325,26335,26345,26346,26356,26357,26367,
+    26368,
+  ]],
+  'BU.29274278':[90084,[ // Zámecká 52
+    42,43,540,541,754,755,795,796,914,915,1047,1179,1180,1279,1394,1444,1445,1510,
+    1594,1735,1845,1846,1967,1968,2013,2077,2171,2291,2369,2529,2530,2632,2722,2778,2855,2856,
+    2920,2921,3016,3017,3153,3179,3180,3267,3366,3367,3429,3430,3493,3494,3559,3652,3741,3742,
+    3864,3865,3905,3906,4004,4141,4224,4225,4321,4322,4416,4520,4604,4605,4711,4712,4794,4867,
+    4868,4974,5102,5103,5206,5292,5375,5485,5486,5582,5747,5748,5787,5788,5890,5891,5980,6064,
+    6080,7788,8834,9924,10757,11867,12843,14052,15020,16144,17146,18216,19277,20387,21425,21426,22713,22714,
+    23799,24725,24726,25888,26843,28050,28051,28957,30216,30908,32150,32830,33843,34448,34449,35668,35669,36633,
+    36634,37994,37995,38646,38647,40089,40090,40696,42147,42752,42753,44237,44238,44680,46149,46692,46693,48305,
+    48306,48711,48712,50858,51459,51460,51841,52270,52721,53235,53934,53935,54293,54578,54579,54723,55135,55510,
+    55950,56542,57379,57380,57850,58235,58236,58325,58326,58698,58699,59137,59783,59784,60545,61038,61507,61508,
+    61940,62286,62457,63212,63213,63884,63885,64345,64346,64804,64805,65309,65862,65863,66682,66683,66925,67303,
+    67304,67821,68363,68364,68927,69739,70308,70309,70823,70824,71293,71396,71397,71976,71977,72692,73402,73916,
+    74454,74455,74991,74992,75776,75777,76130,76131,76553,76554,77055,77574,78099,78703,78704,79524,79525,79934,
+    79935,80637,80647,
+  ]],
+  'BU.29274253':[32300,[ // Zámecké nám. 26
+    414,415,7629,7630,10850,10851,11067,11068,11257,11258,11442,11443,11807,11808,12008,12009,12083,12084,
+    19946,19960,25213,25219,26164,26165,28549,28550,32102,32103,32146,32147,
+  ]],
+  'BU.31875323':[8151,[ // Zámecké nám. 22
+    829,830,6311,6312,8017,8023,8033,8040,8041,8051,8052,8061,8070,8071,8081,8091,8096,8102,
+    8103,8114,8115,8126,8127,8138,8139,
+  ]],
+  'BU.29274248':[13886,[ // Radniční 21
+    162,163,297,298,469,571,742,743,839,894,895,1248,1249,1288,1516,1517,1661,1662,
+    1747,2105,2106,2162,2430,2451,2452,2714,2732,3587,3591,3592,3706,3751,3752,3888,4209,4294,
+    4381,4405,4406,4486,4530,5038,5104,5105,5305,5306,5374,5375,5555,5934,6051,6052,6080,6084,
+    6172,6173,6271,6584,6585,6752,6998,6999,7028,7285,7309,7849,7850,7876,7962,7987,7988,8069,
+    8070,8094,8679,8680,8703,8953,8971,9619,9631,9632,9732,9733,9745,9746,9845,9859,10346,10347,
+    10357,10489,10499,10500,10646,10750,11090,11101,11203,11215,11398,11540,11541,11692,11693,11781,11782,11937,
+    11938,11948,11949,12310,12312,12327,12425,12436,12437,12532,12544,12545,12646,12659,12761,12773,12774,12879,
+    12891,12892,12994,12995,13083,13084,13108,13109,13187,13212,13214,13229,13230,13241,13242,13248,13249,13258,
+    13259,13372,13379,13401,13402,13410,13420,13429,13437,13469,13481,13495,13496,13504,13505,13516,13517,13526,
+    13527,13558,13559,13568,13596,13597,13608,13627,13628,13637,13638,13656,13668,13690,13698,13722,13723,13742,
+    13760,13770,13788,13793,13794,13817,13818,13827,13828,13837,13838,13849,13861,13862,13873,13874,
+  ]],
+  'BU.29274266':[22009,[ // Na Půstkách 40
+    0,2,10,17,24,31,32,41,60,67,74,81,88,98,105,161,169,177,
+    185,193,201,208,305,325,339,365,373,381,389,523,531,545,558,609,611,1041,
+    2225,3272,3815,4079,5619,5734,6961,6985,9027,9040,10146,10150,10241,12119,12120,12220,13357,14439,
+    15266,15267,15531,16546,16547,17214,17546,17589,17616,17779,18019,18255,18256,18529,18640,18812,18813,19342,
+    19377,19403,19500,19550,19595,19697,19745,19762,19776,19868,19924,19992,20241,20635,20678,20836,21110,21292,
+    21571,21603,21938,21939,
+  ]],
+};
+function oldTownFoundation(m,g,y){
+  // The castle has its own traversable passage. Adjust only the bottom
+  // of the separate side door, 36 m away, without raising its courtyard.
+  if(m.id==='BU.29274925'){
+    const p=g.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const h=p.getY(i);
+      if(h<.12||h>.4)continue;
+      if(Math.hypot(m.x+p.getX(i)-1041,m.z+p.getZ(i)-1087.8)<1.15)p.setY(i,h+.08);
+    }
+    p.needsUpdate=true;
+    g.computeBoundingSphere();
+    return;
+  }
+  const skirt=OLD_TOWN_SKIRTS[m.id],p=g.attributes.position;
+  if(!skirt||p.count!==skirt[0])return;
+  // Join the lower edge to the hillside before both LODs share it.
+  for(const i of skirt[1]){
+    const terrain=groundMesh(m.x+p.getX(i),m.z+p.getZ(i));
+    p.setY(i,Math.min(p.getY(i),terrain-y-.25));
+  }
+  p.needsUpdate=true;
+  g.computeBoundingSphere();
+}
 let FM_SQUARE_BLOCK=new Map();
 const FM_SQUARE_RINGS=new Set();
 function attachCityModel(b){
@@ -6507,14 +6651,17 @@ async function bootCity(){
       THREE,window.FMSquareBlock.selectModels(window.FM_DATA,location.hash,FM_ZAMECKA_ACTIVE),squareEntryGround,
       !/(?:[#&])squareblock=0(?:&|$)/.test(location.hash),window.FMSquareBlock.loadImage,
       /(?:[#&])squarelod=0(?:&|$)/.test(location.hash)?{}:window.FMSquareBlock.selectLodData(window.FM_DATA),
-      {night:cityLook?lighting.squareDusk:null,lamps:squareLanterns().map(([u,v])=>{
+      {
+        fitDatum:oldTownDatum,fitFoundation:oldTownFoundation,
+        batchMaps:renderer.capabilities.isWebGL2&&renderer.capabilities.maxTextures>=16&&!location.hash.includes("batchmaps=0"),
+        night:cityLook?lighting.squareDusk:null,lamps:squareLanterns().map(([u,v])=>{
         const [x,z]=local(u,v);return {x,z,y:groundMesh(x,z)+3.89};
       }),anisotropy:cityLook||/(?:[#&])squarehq=1(?:&|$)/.test(location.hash)?Math.min(4,worldFilter):1, gfx:cityLook||/(?:[#&])squaregfx(?:2)?=1(?:&|$)/.test(location.hash),uint32:renderer.capabilities.isWebGL2||renderer.extensions.has("OES_element_index_uint"),gfx2:cityLook||/(?:[#&])squaregfx2=1(?:&|$)/.test(location.hash),glass:window.FM_DATA.squareGfxGlass||{},shadow:/(?:[#&])squareshadow=1(?:&|$)/.test(location.hash),ao:window.FM_DATA.squareGfxAO||{},makeCanvas:()=>document.createElement("canvas")});
   }catch(e){console.warn('Square block pilot disabled',e);}
   // Register exactly one walkable corridor, only after texture fallback is known.
   data.passages.push(FM_SQUARE_BLOCK.has('BU.29274925')?ZM_MODEL_ENTRY:ZM_OLD_ENTRY);
   const badge=document.getElementById('squareVersion');
-  if(badge)badge.textContent='Náměstí 5 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
+  if(badge)badge.textContent='Náměstí 6 · '+(FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size)+' modelů';
   // Decide between imported and legacy hotel models only after texture preparation.
   try{mkAfrika();}catch(e){console.warn('mkAfrika',e);}
   for(const building of buildings)cityCapture(building[0],()=>roofModel(building));
@@ -28653,7 +28800,9 @@ float fmSeam(float v,float width){
   }
  }
  for(const m of R.models){
-  const y=m.entry?groundMesh(m.entry[0],m.entry[1])-m.entry[2]:groundMesh(m.x,m.z),g=new THREE.BufferGeometry();
+  const base=m.entry?groundMesh(m.entry[0],m.entry[1])-m.entry[2]:groundMesh(m.x,m.z);
+  const localId=window.FM_DATA.zamecka?.models.includes(m)?window.FM_DATA.zameckaLod?.['BP-'+m.ids[0]]?.id:null;
+  const y=localId?oldTownDatum(localId,base):base,g=new THREE.BufferGeometry();
   // GLB is relative to the terrain anchor. Sample local game terrain once.
   if(m.bpv!==undefined)g.userData.bpv=m.bpv;
   const id=({'modely/AN-689.glb':'BU.29288495','modely/AN-690.glb':'BU.29288496'})[m.name];
@@ -28698,7 +28847,7 @@ float fmSeam(float v,float width){
   if(m.finishes)for(const [a,b,type] of m.finishes)g.attributes.lowRise.array.fill(type,a,b);mesh.name=m.name;mesh.position.set(m.x,y,m.z);mesh.receiveShadow=false;
   scene.add(mesh);OUTER_CULL.push({o:mesh,c:g.boundingSphere.center.clone().add(mesh.position),r:g.boundingSphere.radius+2});
   if(window.FM_DATA.zamecka?.models.includes(m))registerZamecka(mesh,m);
-  for(const [i,rings] of m.rings.entries())indexBuilding(['PANEL.'+m.ids[0]+'.'+i,m.name,rings,m.entry?y-3:y,y+(m.topByRing?.[i]??m.h),false]);
+  for(const [i,rings] of m.rings.entries())indexBuilding(['PANEL.'+m.ids[0]+'.'+i,m.name,rings,m.entry?base-3:base,base+(m.topByRing?.[i]??m.h),false]);
  }
  console.info('Panel blocks imported',R.models.length,'blocks');
 }

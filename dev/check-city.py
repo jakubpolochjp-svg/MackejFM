@@ -20,6 +20,23 @@ prime_pose=next((json.loads(v.split('=',1)[1]) for v in sys.argv if v.startswith
 prime_script='' if prime_pose is None else 'window.squareRoute.pose='+json.dumps(prime_pose)+';\n'
 assert html.count(marker) == 1
 html = html.replace(marker, (HERE / 'square-route.js').read_text() + prime_script + marker + '''
+  window.squareRoute.grade=()=>{
+    const result={};
+    for(const [id,m] of [...FM_SQUARE_BLOCK,...FM_ZAMECKA_ACTIVE]){
+      const {x,y,z}=m.position;
+      const p=m.geometry.attributes.position, a=[];
+      for(let i=0;i<p.count;i++){
+        const dy=p.getY(i);
+        if(dy>3)continue;
+        const X=x+p.getX(i),Z=z+p.getZ(i);
+        a.push(i,Math.round((y+dy-groundMesh(X,Z))*1000));
+      }
+      const edge=OLD_TOWN_SKIRTS[id]?.[1]||[];
+      const bottom=edge.map(i=>y+p.getY(i)-groundMesh(x+p.getX(i),z+p.getZ(i)));
+      result[id]={x,y,z,a,bottom};
+    }
+    return result;
+  };
   window.squareRoute.setQuality=q=>polishSetQuality(q,true);
   window.squareRoute.eagerQA=(ids)=>ids.map(id=>{
     const mesh=FM_SQUARE_BLOCK.get(id),lod=mesh?.fmSquareLOD;
@@ -475,6 +492,26 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
                'slalom':[1190.4,1676,1215,1655,2.1,1.35]}
     if '--fps' in sys.argv:
         shots['slalom']=[1190.4,1676,1215,1655,2.1,1.35]
+    if '--grade' in sys.argv or '--grade-only' in sys.argv:
+        raw=page.evaluate('JSON.stringify(squareRoute.grade())')
+        (out/'grade.json').write_text(raw)
+        survey=json.loads(raw)
+        probes=json.loads((HERE/'grade-probes.json').read_text())
+        assert len(survey)==count
+        bottoms=[v for m in survey.values() for v in m['bottom']]
+        assert len(bottoms)==763 and max(bottoms)<-.249
+        # Probe indices refer to the displayed mesh, including the four custom
+        # Zámecká houses. Heights are millimetres above the final terrain.
+        report={}
+        for key,(address,index,previous) in probes.items():
+            vertices=survey[key]['a']
+            height=dict(zip(vertices[::2],vertices[1::2]))[index]
+            report[address]=[previous,height]
+            assert height>=50 and height<=max(previous+5,90),(address,previous,height)
+        (out/'clearance.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+        if '--grade-only' in sys.argv:
+            shots={}
+        shots.update(json.loads((HERE/'gradeviews.json').read_text()))
     for name, pose in shots.items():
         if name in hours:
             page.evaluate('t=>{window.qaTime=t}',hours[name])
