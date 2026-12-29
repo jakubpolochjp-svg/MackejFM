@@ -23,15 +23,17 @@ var hud := Label.new()
 var hint := Label.new()
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
+var district=preload("res://district_map.gd").new()
+var cycle=preload("res://daylight.gd").new()
 var busy = true
 var stats=false
 var economy=false
 var foliage=[]
 
 func ground(x,z):
-	var u = clampi(roundi(x)+174,0,384)
-	var v = clampi(roundi(z)+176,0,306)
-	return heights[v*385+u]
+	var u = clampi(roundi(x)+174,0,896)
+	var v = clampi(roundi(z)+368,0,576)
+	return heights[v*897+u]
 
 func on_floor(p):
 	return Vector3(p.x,ground(p.x,p.z)+0.12,p.z)
@@ -88,7 +90,10 @@ func lighting():
 func nature():
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/nature.fm"))
 	for lamp in data[1]:
-		obstacle(Vector3(lamp[0],0,lamp[1])-ORIGIN,0.15)
+		var base=Vector3(lamp[0],0,lamp[1])-ORIGIN
+		base.y=ground(base.x,base.z)
+		obstacle(base,.15)
+		cycle.lantern(base)
 	obstacle(Vector3(data[0][0],0,data[0][1])-ORIGIN,3.15)
 	# Share the silhouette across the map and cull the leaf clusters by block.
 	var blocks={}
@@ -105,9 +110,11 @@ func nature():
 		blocks[cell].append(instance)
 		canopy.append(instance)
 		obstacle(p,h*.021)
-	tree_batch(assets.mesh("tree"),canopy,false)
+	var trunks=assets.mesh("tree")
 	var leaves=assets.mesh("leaves")
-	for batch in blocks.values():tree_batch(leaves,batch,true)
+	for batch in blocks.values():
+		tree_batch(trunks,batch,false)
+		tree_batch(leaves,batch,true)
 
 func tree_batch(mesh,transforms,detail):
 	var inst=MultiMeshInstance3D.new()
@@ -117,6 +124,7 @@ func tree_batch(mesh,transforms,detail):
 	mm.instance_count=transforms.size()
 	for i in transforms.size():mm.set_instance_transform(i,transforms[i])
 	inst.multimesh=mm
+	inst.visibility_range_end=215
 	if detail:
 		foliage.append(inst)
 		inst.visibility_range_end=66
@@ -208,18 +216,23 @@ func _ready():
 	var paving=ShaderMaterial.new()
 	paving.shader=preload("res://paving.gdshader")
 	paving.set_shader_parameter("atlas",terrain.mesh.surface_get_material(0).albedo_texture)
+	district.atlas=terrain.mesh.surface_get_material(0).albedo_texture
 	terrain.material_override=paving
+	for i in range(1,42):
+		var tile=display_mesh("land"+str(i),land,Vector3.ZERO)
+		tile.material_override=paving
 	var map=HeightMapShape3D.new()
-	map.map_width=385
-	map.map_depth=307
+	map.map_width=897
+	map.map_depth=577
 	map.map_data=heights
-	shape(land,map,Vector3(18,0,-23))
+	shape(land,map,Vector3(274,0,-80))
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
 	for row in houses:
 		if pinned(row):
 			attach_house(row,decode_house(row))
 	prioritize(START)
 	display_mesh("props",self,Vector3.ZERO)
+	add_child(cycle)
 	nature()
 	add_child(car)
 	add_child(player)
@@ -247,6 +260,7 @@ func _ready():
 	shape(player,capsule,Vector3.UP*.89)
 	player.add_child(avatar)
 	prepare_avatar()
+	cycle.initialize(camera,sun,assets.plaster,car,chassis)
 	for body in [car,player]:
 		body.floor_snap_length=.45
 		body.floor_constant_speed=true
@@ -309,6 +323,10 @@ func interface():
 		label.add_theme_color_override("font_color",Color("effad3"))
 	hud.position=Vector2(22,20)
 	hint.position=Vector2(22,650)
+	layer.add_child(district)
+	district.position=Vector2(778,22)
+	district.houses=houses
+	district.hide()
 
 func reset():
 	driving=false
@@ -323,7 +341,7 @@ func reset():
 	rotation_wheel=0.
 	steering=0.
 	speed=0
-	suspension(1.,0.,0.,0.)
+	suspension(1.,0.,0.)
 	heading=-.72
 	pitch=.16
 
@@ -360,6 +378,8 @@ func _unhandled_input(e):
 			KEY_R: reset()
 			KEY_E: interact()
 			KEY_F11: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
+			KEY_M: district.visible=not district.visible
+			KEY_T: cycle.set_hour(cycle.hour+3.)
 			KEY_F3: stats=not stats
 			KEY_F4: quality(not economy)
 			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled
@@ -381,16 +401,15 @@ func axis(a,b):
 # The collision body stays upright. Sample the one-metre terrain grid under
 # each tire and filter the visual pitch and roll separately from steering.
 func road_height(point):
-	var x=clampf(point.x+174,0,383.999)
-	var z=clampf(point.z+176,0,305.999)
-	var k=int(z)*385+int(x)
+	var x=clampf(point.x+174,0,895.999)
+	var z=clampf(point.z+368,0,575.999)
+	var k=int(z)*897+int(x)
 	var top=lerpf(heights[k],heights[k+1],x-int(x))
-	var bottom=lerpf(heights[k+385],heights[k+386],x-int(x))
+	var bottom=lerpf(heights[k+897],heights[k+898],x-int(x))
 	return lerpf(top,bottom,z-int(z))
 
-func suspension(dt,steer,accel,distance):
+func suspension(dt,accel,distance):
 	rotation_wheel=wrapf(rotation_wheel-distance/.317,-PI,PI)
-	steering=move_toward(steering,-steer*.48,dt*2.7)
 	var levels=Vector4.ZERO
 	for i in 4:
 		var wheel=wheels[i]
@@ -405,26 +424,48 @@ func suspension(dt,steer,accel,distance):
 	chassis.rotation.x=lerpf(chassis.rotation.x,atan2(rise,2.686)+clampf(accel*.002,-.033,.02),blend)
 	chassis.rotation.z=lerpf(chassis.rotation.z,atan2(crossfall,1.558)+steering*minf(abs(speed)*.007,.102),blend)
 
+# Kinematic bicycle, steering travel, engine drag, braking and hill resistance.
+func drive(dt,throttle,steer,brake):
+	var v=absf(speed)
+	var limit=lerpf(.53,.14,smoothstep(3.,19.,v))
+	steering=move_toward(steering,-steer*limit,dt*(1.9 if absf(steer)<.01 else 1.38))
+	var opposing=throttle*speed<0
+	var forward=-car.basis.z
+	var front=road_height(car.position+forward*1.343)
+	var back=road_height(car.position-forward*1.343)
+	var slope=clampf((front-back)/2.686,-.32,.32)
+	if brake or opposing:
+		speed=move_toward(speed,0.,dt*(12.5 if brake else 8.))
+	else:
+		var acceleration=throttle*(5.8 if throttle>0 else 3.4)
+		var resistance=.58+.0095*v*v
+		if throttle!=0 or v>.05:
+			speed+=dt*(acceleration-9.81*slope)
+		speed=move_toward(speed,0.,resistance*dt)
+		speed=clampf(speed,-6.,22.)
+	var yaw=speed*tan(steering)/2.686
+	var grip=8.4/maxf(v,1.)
+	car.rotation.y+=clampf(yaw,-grip,grip)*dt
+	car.velocity=-car.basis.z*speed+Vector3.DOWN*2
+	if absf(speed)>1:heading=lerp_angle(heading,car.rotation.y,minf(dt*4,1))
+
 func motion(dt,throttle,steer,brake,run):
 	var body=car if driving else player
 	var previous=speed
 	if driving:
-		var goal=throttle*(17.0 if throttle>=0 else 6.0)
-		speed=move_toward(speed,0 if brake else goal,dt*(16 if brake or speed*throttle<0 else (6 if throttle else 3)))
-		car.rotation.y-=steer*clampf(speed*.16,-1.62,1.62)*dt
-		heading=lerp_angle(heading,car.rotation.y,minf(dt*4,1)) if abs(speed)>1 else heading
-		car.velocity=-car.basis.z*speed+Vector3.DOWN*2
+		drive(dt,throttle,steer,brake)
 	else:
 		var dir=Vector3(steer,0,-throttle).normalized().rotated(Vector3.UP,heading)
 		player.velocity=dir*(5.6 if run else 2.45)+Vector3.DOWN*2
 		if dir.length_squared()>.1:
 			avatar.rotation.y=lerp_angle(avatar.rotation.y,atan2(-dir.x,-dir.z),minf(dt*13,1))
 		animate_walk(dt,dir.length_squared()>.1,run)
+	cycle.tick(dt,driving,brake or throttle*previous<0)
 	body.move_and_slide()
 	if driving:
 		if body.is_on_wall():speed*=.4
-		suspension(dt,steer,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
-	if body.position.x < -169 or body.position.x >205 or body.position.z < -171 or body.position.z>125 or body.position.y < -35:
+		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
+	if body.position.x < -169 or body.position.x >717 or body.position.z < -363 or body.position.z>203 or body.position.y < -100:
 		reset()
 		return
 	var target=body.position+Vector3.UP*(1.55 if driving else 1.48)
@@ -433,7 +474,12 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  03"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  04     •     "+cycle.time_text()+"   [T]     M mapa"
+	if district.visible:
+		district.actor=body.position
+		district.yaw=car.rotation.y if driving else heading
+		district.behind_wheel=driving
+		district.queue_redraw()
 	if economy:hud.text+="    •    VÝKON"
 	if stats:
 		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1)]
@@ -464,12 +510,20 @@ func settle(point):
 
 func verify():
 	if test:
+		cycle.set_hour(21)
+		cycle.tick(.01,true,true)
+		var lit=cycle.lamps[0].visible and cycle.beams[0].visible and cycle.night>.9
+		cycle.set_hour(39)
+		cycle.tick(.01,false,false)
+		if not lit or cycle.lamps[0].visible or cycle.beams[0].visible:
+			get_tree().quit(1)
+			return
 		quality(true)
 		if foliage.is_empty() or foliage[0].visibility_range_end!=34 or get_viewport().msaa_3d!=Viewport.MSAA_DISABLED:
 			get_tree().quit(1)
 			return
 		quality(false)
-		for point in [Vector3(175,0,-130),Vector3(-140,0,95),START]:
+		for point in [Vector3(590,0,-150),Vector3(420,0,65),Vector3(175,0,-130),Vector3(-140,0,95),START]:
 			if not await settle(point):
 				get_tree().quit(1)
 				return
@@ -485,7 +539,10 @@ func verify():
 	if shots:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot0.jpg",.94)
-		for pose in [[10,16,5,12],[7,13,16,-4],[14,6,22,-4],[52,37,48,54],[18,-6,9,-26]]:
+		for pose in [[10,16,5,12,17.7],[7,13,16,-4,21],[14,6,22,-4,21],[52,37,48,54,21],[18,-6,9,-26,21],[480,-125,528,-115,13],[430,106,435,82,16]]:
+			cycle.set_hour(pose[4])
+			district.visible=false
+			motion(0.001,0,0,false,false)
 			prioritize(Vector3(pose[0],0,pose[1]))
 			for row in queue:attach_house(row,decode_house(row))
 			queue.clear()
@@ -494,6 +551,17 @@ func verify():
 			await RenderingServer.frame_post_draw
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(pose[0])+".jpg",.94)
+		interact()
+		district.hide()
+		cycle.set_hour(22)
+		motion(1./60,0,0,false,false)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot-drive.jpg",.94)
+		district.show()
+		motion(1./60,0,0,false,false)
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot-map.jpg",.94)
 		get_tree().quit()
 		return
 	interact()
@@ -505,7 +573,15 @@ func verify():
 	var travel=origin.distance_to(car.position)
 	print("DRIVE ",driving," ",travel," ",car.position)
 	var ok=driving and rolling and travel>10 and car.is_on_floor()
-	for i in 75:
+	for i in 115:
+		motion(1./60,0,0,true,false)
+		await get_tree().physics_frame
+	ok=ok and absf(speed)<.01
+	for i in 45:
+		motion(1./60,-1,0,false,false)
+		await get_tree().physics_frame
+	ok=ok and speed < -1.
+	for i in 20:
 		motion(1./60,0,0,true,false)
 		await get_tree().physics_frame
 	interact()

@@ -4,7 +4,7 @@ uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic;
 
 void fragment() {
 	vec3 base = texture(atlas, UV).rgb;
-	vec2 tile = UV * vec2(384.0,306.0) / vec2(0.27,0.18);
+	vec2 tile = UV * vec2(896.0,576.0) / vec2(0.27,0.18);
 	vec2 footprint = fwidth(tile);
 	tile.x += 0.5 * mod(floor(tile.y),2.0);
 	vec2 joint = 0.5 - abs(fract(tile)-0.5);

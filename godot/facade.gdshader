@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode cull_disabled;
 varying vec3 world_pos;
 varying float pane;
+uniform float night = 0.0;
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz;
@@ -27,5 +28,8 @@ void fragment() {
 	ROUGHNESS = mix(.9,.17,pane);
 	SPECULAR = mix(.17,.65,pane);
 	vec3 sky = mix(vec3(.045,.037,.03),vec3(.33,.51,.69),smoothstep(.05,.46,reflection.y));
-	EMISSION = pane * sky * (.12+.36*edge);
+	float room = step(.58,fract(dot(floor(world_pos/vec3(4.,3.4,4.)),vec3(.417,.783,.353))));
+	float gradient = .55+.38*smoothstep(-.35,.46,reflection.y);
+	vec3 glow = mix(vec3(.82,.43,.16),vec3(.65,.50,.32),fract(MODEL_MATRIX[3].x*.16));
+	EMISSION = pane * (sky * (.12+.36*edge)*(1.-night*.9) + room*night*gradient*glow);
 }

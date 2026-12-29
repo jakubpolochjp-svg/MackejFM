@@ -8,7 +8,7 @@ Začínáš na Zámeckém náměstí vedle kombíku. W, A, S, D ovládají posta
 
 ## Rozsah
 
-Výřez 384 × 306 metrů je určený k ověření měřítka, viditelnosti, ovládání a kolizí. Obsahuje 105 modelů z verze Náměstí 6, včetně všech 31 budov Zámeckého náměstí. Okraje výřezu jsou nedokončené a po opuštění oblasti se vrátíš na start. Výšková mapa má krok jeden metr. Výšky domů vycházejí z měření ve WebGL. Godot používá zjednodušené kolizní plochy. Při přechodu mezi enginy se mohou lišit jednotlivé prahy, materiály a světlo.
+Výřez 896 × 576 metrů je určený k ověření měřítka, viditelnosti, ovládání a kolizí. Obsahuje 152 modelů z verze Náměstí 6, včetně všech 31 budov Zámeckého náměstí. Okraje výřezu jsou nedokončené a po opuštění oblasti se vrátíš na start. Výšková mapa má krok jeden metr. Výšky domů vycházejí z měření ve WebGL. Godot používá zjednodušené kolizní plochy. Při přechodu mezi enginy se mohou lišit jednotlivé prahy, materiály a světlo.
 
 Postava používá předpočítané pózy. Auto má jednoduché arkádové řízení. Provoz, mise, ekonomika, ostatní části města ani uložený postup se zatím nepřenášejí. Přehled zdrojů a licencí je v credits.txt.
 
@@ -28,7 +28,7 @@ Herní soubory v world jsou hotové a k otevření projektu není potřeba Pytho
 
 ```sh
 python godot/tools/pack.py
-python godot/tools/capture.py gd
+python godot/tools/capture.py gd04 --qa-small-viewport
 python godot/tools/land.py
 ```
 
@@ -45,3 +45,11 @@ Chůze a běh plynule interpolují 13 předpočítaných póz. Při zastavení s
 Rozbal celý ZIP a spusť MackejFM.exe. F3 ukazuje FPS, počet načtených domů a frontu. F4 přepíná režim Výkon. V něm se vypne MSAA, zkrátí dosah stínů na 48 metrů a detailních listů na 34 metrů. F2 samostatně vypíná stíny.
 
 Při startu zůstává připravené celé náměstí se zámkem a nejbližší okolí. Další budovy do 188 metrů se načítají postupně podle vzdálenosti. Za 218 metry se uvolní jejich geometrie a kolize, sdílené textury zůstávají v paměti. Při prvním načtení se vzdálené domy mohou krátce doplňovat. U netexturovaných fasád se sklo odhaduje z barvy a sklonu povrchu. Odlesky vycházejí z oblohy a směru pohledu.
+
+## Prototyp 04 pro Windows 64 bitů
+
+M otevře mapu s polohou hráče a body budov. Nový výřez zahrnuje části Husovy, Mánesovy, Bruzovské i třídy T. G. Masaryka. Mezi dodanými modely zůstávají volná místa. Mapa zobrazuje povrch terénu a středy domů.
+
+Celý den trvá 24 minut. Klávesou T posuneš čas o tři hodiny, takže ze startu v 15 hodin se dvěma stisky dostaneš do noci. Za soumraku se zapnou lampy na náměstí a při jízdě také světlomety. Rozsvícená okna se vybírají podle materiálu a polohy.
+
+Řízení počítá s rozvorem 2,686 metru, rychlostí zatáčení kol, omezenou přilnavostí, odporem a sklonem. S při jízdě vpřed nejdřív brzdí a po zastavení zařadí zpátečku. Mezerník brzdí bez změny směru.

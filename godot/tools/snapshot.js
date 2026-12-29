@@ -1,8 +1,8 @@
 window.dumpCity=()=>{
 const heights=[];
-for(let z=894;z<=1200;z++)for(let x=936;x<=1320;x++)heights.push(+groundMesh(x,z).toFixed(3));
-const c=document.createElement('canvas');c.width=4096;c.height=3264;
-const ctx=c.getContext('2d');ctx.scale(4096/384,3264/306);ctx.translate(-936,-894);
+for(let z=702;z<=1278;z++)for(let x=936;x<=1832;x++)heights.push(+groundMesh(x,z).toFixed(3));
+const c=document.createElement('canvas');c.width=8192;c.height=5266;
+const ctx=c.getContext('2d');ctx.scale(8192/896,5266/576);ctx.translate(-936,-702);
 scene.traverse(o=>{if(o.userData.fmLand){o.geometry.computeBoundingBox();const box=o.geometry.boundingBox;ctx.drawImage(o.material.map.image,box.min.x,box.min.z,box.max.x-box.min.x,box.max.z-box.min.z)}});
 for(const [s,...rect] of [['west',1003,899,188,167],['east',1179,941,109,187],['square',1034,984,251,145]])if(window.atlas[s])ctx.drawImage(window.atlas[s],...rect);
 window.paving=c;
@@ -20,7 +20,7 @@ function dump(root,localSpace,skin=false){
 }
 const car=dump(parkedFleet.get('octestate').mesh,true);
 const props=window.furniture.filter(o=>o.isObject3D).flatMap(o=>dump(o,false));
-window.capture={heights,car,props,lamps:squareLanterns().map(([x,z])=>local(x,z)),trees:trees.filter(([x,z])=>x>935&&x<1321&&z>893&&z<1201)};
+window.capture={heights,car,props,lamps:squareLanterns().map(([x,z])=>local(x,z)),trees:trees.filter(([x,z])=>x>935&&x<1833&&z>701&&z<1279)};
 const hero=VC.player.hero,frames=[];
 for(let i=0;i<34;i++){
  if(i)hero.update(.04,{speed:2.6,locoDistance:.104,armed:false,raised:false,melee:false,pitch:0});

@@ -1,12 +1,19 @@
 from pack import *
-h=np.array(load(cache/'heights.json'),dtype='<f4').reshape(307,385)-41
+cache=root/'outputs/gd04'
+h=np.array(load(cache/'heights.json'),dtype='<f4').reshape(577,897)-41
 (out/'height.fm').write_bytes(h.tobytes())
-z,x=np.indices(h.shape)
-p=np.stack((x-174,h,z-176),axis=-1).reshape(-1,3)
-uv=np.stack((x/384,z/306),axis=-1)
-a=(x+z*385)[:-1,:-1].ravel()
-i=np.column_stack((a,a+385,a+1,a+1,a+385,a+386))
-write('land.fm',[(p,None,[1]*3,uv,i,(cache/'land.jpg').read_bytes())])
+z,x=np.indices((97,129))
+a=(x+z*129)[:-1,:-1].ravel()
+i=np.column_stack((a,a+129,a+1,a+1,a+129,a+130))
+# All tiles share the same atlas and boundary normals.
+dz,dx=np.gradient(h)
+norm=np.stack((-dx,np.ones_like(h),-dz),axis=-1)
+norm/=np.linalg.norm(norm,axis=2,keepdims=True)
+for j in range(42):
+ u,v=x+(j%7)*128,z+(j//7)*96
+ p=np.stack((u-174,h[v,u],v-368),axis=-1).reshape(-1,3)
+ uv=np.stack((u/896,v/576),axis=-1)
+ write('land%s.fm'%(j or ''),[(p,norm[v,u],[1]*3,uv,i,(cache/'land.jpg').read_bytes() if j==0 else b'')])
 def merge(parts,off,which):
  pp=[];ii=[];cc=[];k=0
  for part in parts:
@@ -24,7 +31,7 @@ def merge(parts,off,which):
  return (np.array(pp),None,np.array(cc),[],np.array(ii),b'')
 world=json.loads(json.loads((src/'world.js').read_text().split('JSON.parse(')[1].split(');')[0]))
 poly=np.array(world['fountain']);center=poly.mean(0)
-X,Z=np.rint(center).astype(int);base=h[Z-894,X-936]+41
+X,Z=np.rint(center).astype(int);base=h[Z-702,X-936]+41
 parts=load(cache/'props.json')
 def ring(r,y):return np.array([[x,base+y,z] for x,z in center+(poly-center)*r])
 def band(a,b,col):
@@ -39,7 +46,7 @@ def post(x,z,y,profile,col):
  for a,b in zip(profile,profile[1:]):band(layer(*a),layer(*b),col)
 iron=[.021,.034,.029]
 for x,z in load(cache/'lamps.json'):
- y=h[round(z)-894,round(x)-936]+41
+ y=h[round(z)-702,round(x)-936]+41
  post(x,z,y,[(.18,-.21),(.18,.09),(.135,.12),(.1,.56),(.065,.64),(.049,3.2),(.18,3.31)],iron)
  post(x,z,y,[(.13,3.31),(.21,3.77)],[.95,.86,.61])
  post(x,z,y,[(.25,3.77),(.24,3.81),(.047,3.94),(0,4.05)],iron)

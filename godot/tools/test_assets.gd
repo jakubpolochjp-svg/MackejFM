@@ -18,6 +18,6 @@ func _init():
 			faces+=m.surface_get_array_index_len(i)/3
 		assert(faces==int(row[5]))
 		total+=faces
-	assert(count==31)
+	assert(count==31 and ids.size()==152)
 	print("PASS ",ids.size()," buildings, ",count," square, ",total," triangles, ",lib.textures.size()," maps")
 	quit()
