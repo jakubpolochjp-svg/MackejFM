@@ -314,7 +314,7 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=vylohy4"></script>
 <script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=facades8"></script>
 <script defer charset="utf-8" src="fm-data/city-stream-runtime.js?v=distance1"></script>
-<script defer charset="utf-8" src="fm-data/city-stream-catalog.js?v=city880"></script>
+<script defer charset="utf-8" src="fm-data/city-stream-catalog.js?v=city886"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
 <script defer charset="utf-8" src="fm-data/octavia_estate.js?v=1"></script>
 <script defer charset="utf-8" src="fm-data/batch-car-exteriors.js?v=1"></script>
@@ -4902,6 +4902,14 @@ const FM_ZAMECKA_ACTIVE=new Map();
 function squareLanterns(){return [[293,123,1],[316,125,0],[341,129,1],[375,133,0],[377,171,0],[349,181,1],[313,176,1],[290,172,0],[279,137,1],[264,154,0]];}
 function squareEntryGround(x,z,model){
   const base=groundMesh(x,z);
+  // Use one terrain reference per shared wall, retaining the relative
+  // survey heights of both roofs even on the sloping Jiráskova block.
+  if(model?.id==='BU.29274620'||model?.id==='BU.29274621')
+    return groundMesh(1672.2,1253.25)+(model.bpv-307.9747619628906);
+  if(model?.id==='BU.29274618'||model?.id==='BU.29274619')
+    return groundMesh(1699.8,1239.7)+(model.bpv-308.39874267578125);
+  if(model?.id==='BU.29276119')return groundMesh(1956.4,1226);
+  if(model?.id==='BU.29274801')return groundMesh(1573,1590);
   // Ó. Lysohorského 705 and 706 share a wall. The two GLBs use
   // separate surveyed elevation origins, but one common terrain datum.
   if(model?.id==='OB.91730779'||model?.id==='OB.91730425')
@@ -6409,6 +6417,30 @@ function fmPaintLoading(n,label){
     frameA=requestAnimationFrame(()=>{frameB=requestAnimationFrame(finish);});
   });
 }
+// These six sources have a flat buried skirt at -1.05 m. Extend only
+// its bottom below the lowest corner. Both LODs share position data.
+function fitStreetFoundation(id,mesh){
+  if(!['BU.29274618','BU.29274619','BU.29274620','BU.29274621','BU.29276119','BU.29274801'].includes(id))return;
+  const g=mesh.geometry,p=g.attributes.position,origin=mesh.position;
+  let bottom=-1.05;
+  for(let i=0;i<p.count;i++){
+    if(Math.abs(p.getY(i)+1.05)>.001)continue;
+    bottom=Math.min(bottom,groundMesh(origin.x+p.getX(i),origin.z+p.getZ(i))-origin.y-.35);
+  }
+  // The door at 491 is downhill from the shared datum. Drop the
+  // threshold to its street level without moving the storeys above.
+  const drop=id==='BU.29274621'?groundMesh(1660.6,1261.7)-origin.y:0;
+  for(let i=0;i<p.count;i++){
+    const y=p.getY(i);
+    if(Math.abs(y+1.05)<.001)p.setY(i,bottom);
+    else if(drop&&y>=0&&y<.9&&Math.hypot(origin.x+p.getX(i)-1659.6,origin.z+p.getZ(i)-1262.55)<1.65)
+      p.setY(i,y+drop);
+  }
+  p.needsUpdate=true;
+  for(const geo of new Set([g,mesh.fmSquareLOD?.far])){
+    if(geo){geo.computeBoundingBox();geo.computeBoundingSphere();}
+  }
+}
 function cityStreamInit(){
   if(!window.FMCityStream||!window.FM_DATA.cityStream||
       /(?:[#&])(?:squareblock=\d+|citystream=0)(?:&|$)/.test(location.hash))return;
@@ -6418,6 +6450,7 @@ function cityStreamInit(){
       window.FMSquareBlock.loadImage,data.lod,{batchMaps:renderer.capabilities.isWebGL2&&renderer.capabilities.maxTextures>=16&&!location.hash.includes("batchmaps=0"),anisotropy:Math.min(4,worldFilter),
         uint32:renderer.capabilities.isWebGL2||renderer.extensions.has('OES_element_index_uint')}),
     attach:(id,mesh)=>{
+      fitStreetFoundation(id,mesh);
       mesh.userData.cityStreamId=id;scene.add(mesh);
       const sphere=mesh.geometry.boundingSphere;
       OUTER_CULL.push({o:mesh,c:sphere.center.clone().add(mesh.position),r:sphere.radius+2});

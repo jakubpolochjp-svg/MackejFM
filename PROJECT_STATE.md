@@ -1,4 +1,11 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Šest domů DOT na Cihelní, Těšínské, Jiráskově a Žižkově
+- Větev daisy/podklady-pro-modelovani zůstává na 2797c238. Doplněny studie 411, 413 a 414 až 417. Ve hře je 154 z 390 evidovaných modelů DOT, celkem 886 individuálních modelů budov.
+- Cihelní 2913 a Těšínská 1095 mají vlastní buňky. Jiráskova 488 se načítá se Žižkovou 489 a Jiráskova 490 s číslem 491. Každá dvojice má společný výškový bod. U 491 je práh přizpůsoben chodníku, u všech šesti se spodní okraj základů prodlužuje podle svahu. Kolize zůstaly původní.
+- Jde o herní aproximace. Výška a arkýř domu 489 a vikýř domu 1095 mají nejednoznačné podklady. Detaily fasád a zadní strany nejsou ověřené aktuálními fotografiemi.
+- Čtyři nové buňky obsahují 9 725 280 bajtů, 71 obrázků a 13 878 trojúhelníků v každém stupni detailu. Vzdálená varianta zde geometrii nezjednodušuje. Prošlo všech 36 testů, kontrola kolizí, kontrolních součtů, textur a LOD.
+- Proti 9c7395b ověřeno 21 shodných pohledů v Chromium. V nových záběrech přibylo 3 až 16 vykreslovacích volání. Ve hře ověřeno všech šest náhrad a odpojení i návrat všech čtyř buněk. V režimu Výkon prošlo otáčení a jízda 36,92 m. Srovnání je v dev/screenshots/dot886.jpg.
+
 ## Rychlejší vykreslování města
 - Střední používá jeden vzorek na pixel a filtr kontrastních šikmých hran na výsledném snímku. Filtr textur vybraných povrchů má limit 2×. Vysoká zachovává MSAA po obnovení stránky. Jemné hrany se mohou ve Střední více třpytit. Zkušební úsporný filtr stínů způsoboval pruhy na severní straně náměstí, proto zůstává původní filtr.
 - Obloha se kreslí po neprůhledné scéně. Husté vrstvy města a terén se dělí na menší části. Čtyři zaparkované civilní vozy přepínají na lehčí model za 40 m a zpět pod 32 m. Řízené auto zůstává detailní.

@@ -32,3 +32,7 @@ Záběry z herního WebGL bez HUD, vždy ze stejného místa pro obě verze. Kli
 
 ![Driftovací Camaro u Frýdy](fryda-drift.jpg)
 ![První dvě branky](fryda-slalom.jpg)
+
+## [Šest domů DOT ve verzi 886](dot886.jpg)
+
+Vlevo je původní hra 9c7395b, vpravo nové modely. Shora jsou Cihelní 2913, Těšínská 1095, Jiráskova 490, 491 a 488 a Žižkova 489. Tmavý oblouk nad soklem na Žižkově je podle podkladů ozdobná výplň.

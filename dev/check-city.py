@@ -429,6 +429,16 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         'dot-vysluni':('OB.115220278',[2686,1115,2701,1103,3.2,3]),
         'dot-ctvrt':('OB.115220701',[2870,1194,2856,1181,14,2])
     }
+    if '--dot886' in sys.argv:
+        dot_views={
+            'cihelni2913':('BU.29276119',[1960,1236,1951,1221,2.4,4]),
+            'tesinska1095':('BU.29274801',[1592,1578,1570,1597,3,5]),
+            'jiraskova490':('BU.29274620',[1667,1253,1677,1260,2.3,5]),
+            'jiraskova491':('BU.29274621',[1650,1265,1665,1270,2.3,5]),
+            'jiraskova488':('BU.29274618',[1691,1235,1703,1245,2.3,5]),
+            'zizkova489':('BU.29274619',[1725,1265,1710,1264,2.3,5]),
+        }
+        shots.update({name:pose for name,(_,pose) in dot_views.items()})
     if '--dot880' in sys.argv:
         dot_views={
             'lysohorsky':('OB.91730779',[2350,1494,2356,1510,3.8,4]),
@@ -559,7 +569,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         if name.startswith('northjv-'):
             target={'northjv-3908': 'OB.1180263463', 'northjv-3447': 'OB.157535865', 'northjv-1780': 'OB.157536001', 'northjv-3911': 'OB.157535923', 'northjv-1782': 'OB.157535957'}[name]
             assert (target in data[name]['stream']['active']) == (not reference),data[name]['stream']
-        if '--target-qa' in sys.argv and name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-','east2-','jv-','northjv-','east3-','lesu-','lesu2-','lesu3-','batch633-','batch684-')) and not reference:
+        dot_target='--dot886' in sys.argv and name in dot_views
+        if dot_target:
+            target=dot_views[name][0]
+        if '--target-qa' in sys.argv and (dot_target or name.startswith(('purkyne-','nad-rybnikem-','horni-','hrad-','north2-','zatisi-','vresova-','east-','dale-','next-','east2-','jv-','northjv-','east3-','lesu-','lesu2-','lesu3-','batch633-','batch684-'))) and not reference:
             v=page.evaluate('id=>squareRoute.targetQA(id)',target);r=streamById[target];p=planById[target]
             assert v['gl'] and not v['glError'] and v['nearOk'] and v['farOk'] and v['activeBefore'] and v['parent'] and v['visible'] and v['groupsValid'] and v['colorFinite'] and v['uvFinite'],v
             assert v['fallbackCount'] and v['fallbackHidden'],v

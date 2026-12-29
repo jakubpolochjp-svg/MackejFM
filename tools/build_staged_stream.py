@@ -54,11 +54,20 @@ def make(write,append=False):
     for (ix,iz),group in sorted(groups.items()):
         group.sort(key=lambda t:(t[0]['x'],t[0]['z'],t[0]['modelId']))
         chunks=[];part=[];length=0
-        for p,m,obj,lod in group:
-            size=len(dumps(obj))+len(dumps(lod))
-            if part and (len(part)>=8 or length+size>6*1024*1024):
+        # Load both sides of each shared wall in one transaction.
+        bundles={}
+        for item in group:
+            p,m,_,_=item
+            bundles.setdefault(m.get('jointReviewGroup') or p['modelId'],[]).append(item)
+        for bundle in bundles.values():
+            ids={p['modelId'] for p,m,obj,lod in bundle}
+            for p,m,obj,lod in bundle:
+                if m.get('jointReviewGroup'):
+                    assert set(m['pairedWith'])==ids-{p['modelId']},('incomplete adjacent group',p['modelId'])
+            size=sum(len(dumps(obj))+len(dumps(lod)) for p,m,obj,lod in bundle)
+            if part and (len(part)+len(bundle)>8 or length+size>6*1024*1024):
                 chunks.append(part);part=[];length=0
-            part.append((p,m,obj,lod));length+=size
+            part.extend(bundle);length+=size
         if part:chunks.append(part)
         for n,chunk in enumerate(chunks):
             prefix=f'cell-{ix+100:03}-{iz+100:03}-'
