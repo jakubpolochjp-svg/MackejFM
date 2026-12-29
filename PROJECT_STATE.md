@@ -1,4 +1,8 @@
 # MAČKEJ F-M — 20. 12. 2026
+## CITY880 · Novodvorská a Ó. Lysohorského
+- Přibylo osm modelů DOT v šesti buňkách. Průchod obou úrovní detailu a obnova původních objektů ověřeny ve WebGL pro 59 buněk a 148 modelů. Pět složených budov přebírá 17 mapových objektů. Dvojdům 705/706 používá společnou výškovou základnu a rozdíl obou zaměřených počátků.
+- Dvorní okna a vstupy pod stříškami pěti bloků jsou herní doplněk podle původního rytmu oken. Zdrojové GLB zůstávají beze změn. Přehled v dev/dot-2026-12-28.csv aktualizován k 2797c23.
+- Osm map na jedno kreslení neprůhledných fasád ve WebGL2. Při srovnání sedmi pohledů před importem další osmičky klesl součet volání z 2053 na 1846. Ve třech scénách se lišila sada aktivních objektů. Nejde o měření FPS. Kontrola přes --dot880, vypnutí optimalizace pomocí batchmaps=0 v hashi.
 ## CITY872 · podklady DOT
 - Do 53 nových buněk přibylo 140 modelů ze 65 celých dávek. Zdroj daisy/podklady-pro-modelovani fa7805d, kontrola inventáře až po fc5d5eb. Soubor dev/dot-2026-12-28.csv rozlišuje aktivní objekty a odložené podklady. Jde o pracovní exteriéry.
 - V 15 původních pohledech se součet vykreslovacích volání změnil z 4757 na 4777. V sedmi pohledech na modely DOT se proti katalogu z 0b3bc37 zvýšil z 1469 na 2053 při poklesu trojúhelníků z 1 895 910 na 1 856 675. Při další optimalizaci prověřit sloučení materiálů. V režimu Výkon proběhla jízda 36,92 m. Viz dev/screenshots/README.md.

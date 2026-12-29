@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 109,
+  "models": [
+    {
+      "modelId": "BP-20191626",
+      "file": "modely/BP-20191626-novodvorska-667-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 667, Frýdek-Místek (Frýdek)",
+      "so": "20191626",
+      "am": "20427620",
+      "bu": "BU.2098908",
+      "fingerprintSHA256": "3e3c9ffe7d392211cf45462361af7d2a0cec7f92aeef73633e08a18199e69a05",
+      "bytes": 1432792,
+      "pivotWGS84": [
+        18.359492929073596,
+        49.68099014458147
+      ],
+      "kotvaBpv": 298.66729736328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359339617135944,
+            49.681171560344254
+          ],
+          [
+            18.35933632602821,
+            49.68118716998811
+          ],
+          [
+            18.35927335943,
+            49.68118163075175
+          ],
+          [
+            18.359289065303958,
+            49.68111996361519
+          ],
+          [
+            18.359223924805576,
+            49.68111403405922
+          ],
+          [
+            18.359241835614654,
+            49.681044006364964
+          ],
+          [
+            18.359305707590625,
+            49.681051129388266
+          ],
+          [
+            18.35930750997202,
+            49.68104265644967
+          ],
+          [
+            18.359361951227495,
+            49.68104745599139
+          ],
+          [
+            18.35936999843266,
+            49.68101460287516
+          ],
+          [
+            18.35924756663104,
+            49.68100227327725
+          ],
+          [
+            18.35925905479894,
+            49.680953728531975
+          ],
+          [
+            18.35923680470449,
+            49.68095160217807
+          ],
+          [
+            18.35924514462086,
+            49.68091650935436
+          ],
+          [
+            18.35926738299414,
+            49.68091872529534
+          ],
+          [
+            18.35927914726073,
+            49.68087019573746
+          ],
+          [
+            18.359398449984443,
+            49.68088199225735
+          ],
+          [
+            18.359401878290146,
+            49.68088236131713
+          ],
+          [
+            18.35941079136633,
+            49.68084820234347
+          ],
+          [
+            18.359408732043217,
+            49.68084799882547
+          ],
+          [
+            18.35942805377743,
+            49.680774619896155
+          ],
+          [
+            18.35942887767,
+            49.68077150708069
+          ],
+          [
+            18.359577410792586,
+            49.68078734769583
+          ],
+          [
+            18.35958065019251,
+            49.680774261714504
+          ],
+          [
+            18.35963469799076,
+            49.680779941826664
+          ],
+          [
+            18.359631332241364,
+            49.680792930625756
+          ],
+          [
+            18.35974134915667,
+            49.680804486695436
+          ],
+          [
+            18.359729816826093,
+            49.68085763088975
+          ],
+          [
+            18.35970971732904,
+            49.68085607408724
+          ],
+          [
+            18.359695065259704,
+            49.68091500201264
+          ],
+          [
+            18.359722791289812,
+            49.680917790431096
+          ],
+          [
+            18.359721897184272,
+            49.680921440780146
+          ],
+          [
+            18.359676943545434,
+            49.68110692223787
+          ],
+          [
+            18.35964211735093,
+            49.68110419440655
+          ],
+          [
+            18.35963483089031,
+            49.6811365479834
+          ],
+          [
+            18.359614167299743,
+            49.68113505037351
+          ],
+          [
+            18.359611433088602,
+            49.68115384879187
+          ],
+          [
+            18.35961101170459,
+            49.68115707398188
+          ],
+          [
+            18.359607352786362,
+            49.681182949900204
+          ],
+          [
+            18.35963027232983,
+            49.68118421067723
+          ],
+          [
+            18.35962289246207,
+            49.68121195725802
+          ],
+          [
+            18.35958868870567,
+            49.68120872225956
+          ],
+          [
+            18.359587401394133,
+            49.68121325330311
+          ],
+          [
+            18.359526114980827,
+            49.681207626166575
+          ],
+          [
+            18.359529394324507,
+            49.68119210610623
+          ],
+          [
+            18.359339617135944,
+            49.681171560344254
+          ]
+        ]
+      ],
+      "areaM2": 1261.9349000004383,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Novodvorská 667, Frýdek-Místek, samostatný právní objekt SO20191626. Novodvorská 667, veřejná Sokolovna T. J. Sokol Frýdek-Místek, identita potvrzena oficiálním webem (https://prosokoly.sokol.eu/sokolovna/tj-sokol-frydek-mistek). Veřejné panoramatické snímky 09/2025 1MVvv6tjJSuNfuhXTUhltQ h120/h140, YzMBn1grqJgOsrmJwp0ovQ h90, 8YOXODhwX-MjDEE_yjGEFg h86, ykYq3u8qME4pImbE7ABScA h5. Členitá bílošedá hmota se světle hnědorůžovým soklem. Západní hlavní portikus se čtyřmi sloupy a stylizovanými dekorativními reliéfy, třemi horními dvojokny, vlastním typografickým označením T.J. SOKOL a menším HASIČÁRNA; široká nefunkční vizuální stupňovitá podesta (přibližná). Nižší západní dvoupodlažní hmota s rozlišitelnými pásy oken, tmavým dřevěným středovým panelem a nízkou předsazenou hmotou. Jižní vícepodlažní křídlo s viditelnými řadami oken, nižším jižním návratem s jednou plochou stříškou a přibližnou vnější hmotou. Východní a severní strany z veřejných snímků neověřené, neutrální. 11 rozlišených výškových zón střech podle nativní DMP .5m na jediném RÚIAN/WFS půdorysu; přechody aproximované, nikoli průzkum. Pouze veřejný exteriér, žádné interiérové, provozní, bezpečnostní ani skutečné přístupové parametry; neobsahuje sousední divadlo ani proměnlivou reklamu. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 68 paprsků otvorů po Blender reimportu, 5045 nativních DMP paprsků bez miss, P90 0.259m/max 9.683m s nízkými okrajovými návraty. Osm samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191626-novodvorska-667-studie-v1.glb.gz",
+      "compressedSHA256": "bb92b42c3b45838be4748deb8848ddceaf06fae5056ca6d17a4183254c2adb5c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274729",
+        "iou": 0.96217
+      }
+    }
+  ]
+}

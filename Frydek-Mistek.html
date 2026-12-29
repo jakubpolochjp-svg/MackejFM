@@ -314,7 +314,7 @@ h1{text-shadow:0 6px 50px #0008}
 <script defer charset="utf-8" src="fm-data/square-gfx-glass.js?v=vylohy4"></script>
 <script defer charset="utf-8" src="fm-data/square-block-runtime.js?v=facades8"></script>
 <script defer charset="utf-8" src="fm-data/city-stream-runtime.js?v=distance1"></script>
-<script defer charset="utf-8" src="fm-data/city-stream-catalog.js?v=city872"></script>
+<script defer charset="utf-8" src="fm-data/city-stream-catalog.js?v=city880"></script>
 <script defer charset="utf-8" src="fm-data/camaro.js?v=1795995310"></script>
 <script defer charset="utf-8" src="fm-data/octavia_estate.js?v=1"></script>
 <script defer charset="utf-8" src="fm-data/batch-car-exteriors.js?v=1"></script>
@@ -4882,6 +4882,10 @@ const FM_ZAMECKA_ACTIVE=new Map();
 function squareLanterns(){return [[293,123,1],[316,125,0],[341,129,1],[375,133,0],[377,171,0],[349,181,1],[313,176,1],[290,172,0],[279,137,1],[264,154,0]];}
 function squareEntryGround(x,z,model){
   const base=groundMesh(x,z);
+  // Ó. Lysohorského 705 and 706 share a wall. The two GLBs use
+  // separate surveyed elevation origins, but one common terrain datum.
+  if(model?.id==='OB.91730779'||model?.id==='OB.91730425')
+    return groundMesh(2356.23,1510.145)+(model.bpv-302.1398162841797);
   if(!model?.name?.startsWith('Zámecké nám.'))return base;
   // Castle passage paving is 18 cm below its local origin.
   if(model.id==='BU.29274925')return groundMesh(1045.6,1052.1)+.18+.019;

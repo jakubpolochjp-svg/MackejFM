@@ -25,7 +25,15 @@ def append(path,write=False,approve_composite=False):
     path=path.resolve(); assert path.is_relative_to(root/'incoming-models')
     index={item[1]:i for i,item in enumerate(items)}
     added=[]
-    for m in json.loads(path.read_text())['models']:
+    doc=json.loads(path.read_text())
+    pair={'BP-20192002':'OB.91730779','BP-20192011':'OB.91730425'}
+    if any(m['modelId'] in pair for m in doc['models']):
+        from hashlib import sha256
+        assert {m['modelId'] for m in doc['models']}==set(pair) and len(doc['models'])==2
+        report=(path.parent/'pair-geometry-qa.json').read_bytes()
+        assert sha256(report).hexdigest()=='7a2236313a6c459f374b958dae1ef26e061cccff4655f5ce3a195ae0d6b8d05b'
+        assert json.loads(report)['modelSHA256']=={m['modelId']:m['fingerprintSHA256'] for m in doc['models']}
+    for m in doc['models']:
         mid=m['modelId']; fp=m['fingerprintSHA256']
         assert mid not in keys and fp not in hashes,(mid,'duplicate source')
         p=Polygon([xy(*v) for v in m['footprintWGS84'][0]]);assert p.is_valid and p.area>0,mid
@@ -59,7 +67,8 @@ def append(path,write=False,approve_composite=False):
         # Individually reviewed Okružní 2724: map entirely inside legal footprint;
         # photographed vestibule/rear projection accounts for larger legal footprint.
         reviewed=(mid=='BP-20206071' and target=='OB.91730789' and .74<iou<.76 and cov>.74 and rev>.98 and len(candidates)==1 and approved['status']=='review')
-        assert (iou>.85 and approved['status']=='new' or reviewed) and approved['id']==target,(mid,approved,target,candidates[:3])
+        checked_pair=pair.get(mid)==target and approved['status']=='reviewed_pair_705_706'
+        assert (iou>.85 and (approved['status']=='new' or checked_pair) or reviewed) and approved['id']==target,(mid,approved,target,candidates[:3])
         x,z=xy(*m['pivotWGS84'])
         row=dict(modelId=mid,id=target,kind=kind,x=x,z=z,areaM2=m['areaM2'],iou=round(iou,5),sourceCoverage=round(cov,5),mapCoverage=round(rev,5),reviewedLowIoU=reviewed,solid=False,ring=ring,manifest=str(path.relative_to(root)),fingerprintSHA256=fp)
         added.append(row);keys.add(mid);hashes.add(fp);assigned.add(target)

@@ -70,7 +70,7 @@ html = html.replace(marker, (HERE / 'square-route.js').read_text() + prime_scrip
   window.squareRoute.stream=()=>{const active=FM_CITY_STREAM?.active||new Map();
     const wrong=[];for(const [id,m] of active){const l=m.fmSquareLOD;
       if(!m.parent||!OUTER_CULL.some(e=>e.o===m)||m.geometry!==(l.active?l.far:l.near)||
-        [...(FM_CITY_STREAM.fallback.get(id)||[])].some(o=>o.visible))wrong.push(id);}
+        FM_CITY_STREAM.mapIdsFor(id).some(key=>[...(FM_CITY_STREAM.fallback.get(key)||[])].some(o=>o.visible)))wrong.push(id);}
     return {active:[...active.keys()],loading:FM_CITY_STREAM?.loading||0,wrong};
   };
   window.squareRoute.fronts=()=>[...FM_SQUARE_BLOCK].filter(([id,m])=>m.name.includes('Zámecké nám.')).map(([id,m])=>{
@@ -429,6 +429,18 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         'dot-vysluni':('OB.115220278',[2686,1115,2701,1103,3.2,3]),
         'dot-ctvrt':('OB.115220701',[2870,1194,2856,1181,14,2])
     }
+    if '--dot880' in sys.argv:
+        dot_views={
+            'lysohorsky':('OB.91730779',[2350,1494,2356,1510,3.8,4]),
+            'sokolovna':('BU.29274729',[1950,1576,1984,1591,7,5]),
+            'nov3063':('OB.91730406',[2274,1743,2285,1704,10,12]),
+            'nov3071':('OB.91708517',[2377,1760,2395,1803,10,12]),
+            'nov3072':('OB.91730420',[2312,1727,2350,1715,11,12]),
+            'nov3075':('OB.91730113',[2404,1775,2395,1743,10,12]),
+            'nov3076':('OB.91730727',[2406,1726,2446,1734,11,12]),
+            'nov3076-front':('OB.91730727',[2487,1750,2446,1734,11,12])
+        }
+        shots={name:pose for name,(_,pose) in dot_views.items()}
     if '--dot' in sys.argv or '--dot-only' in sys.argv:
         selected={name:pose for name,(_,pose) in dot_views.items()}
         shots=selected if '--dot-only' in sys.argv else {**selected,**shots}
@@ -463,11 +475,16 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         page.wait_for_function('x=>squareRoute.snapshot().position[0]===x', arg=pose[0])
         page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')
         if '--stream' in sys.argv or name in dot_views:
+            if name in dot_views and not reference:
+                page.wait_for_function('id=>squareRoute.stream().active.includes(id)',arg=dot_views[name][0],timeout=60000)
             page.wait_for_timeout(600)
             page.wait_for_function('squareRoute.stream().loading===0')
         data[name]=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS(),stream:squareRoute.stream()})')
         if name in dot_views:
             assert (dot_views[name][0] in data[name]['stream']['active']) == (not reference),(name,data[name]['stream'])
+        if name=='lysohorsky' and not reference:
+            delta=page.evaluate("squareRoute.targetQA('OB.91730425').y-squareRoute.targetQA('OB.91730779').y")
+            assert abs(delta-.043243408203125)<.00001,delta
         if '--draws' in sys.argv:
             data[name]['draws']=page.evaluate('squareRoute.draws()')
         if name.startswith('nad-rybnikem-'):

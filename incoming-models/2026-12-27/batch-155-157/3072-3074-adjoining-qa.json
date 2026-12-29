@@ -1,0 +1,16 @@
+{
+  "sharedLegalEdgeM": 9.479419813583077,
+  "wallChecks": 108,
+  "wallProjectionAreas": {
+    "3072": 238.02258772910096,
+    "3074": 240.00527622014718
+  },
+  "differentWallHeightsAreaM2": 3.4852811928342335,
+  "maxWallPlaneDistanceM": 1.4324900499820414e-06,
+  "roofChecks": 36,
+  "minRoofSeamHeightDifferenceM": 0.22446218008240493,
+  "maxRoofSeamHeightDifferenceM": 0.3523515477067143,
+  "roofProjectionOverlapM2": 5.431177667061899e-06,
+  "gamePlanarPivotSeamEstimateMaxM": 0.013119994134130212,
+  "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+}

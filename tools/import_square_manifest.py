@@ -42,7 +42,7 @@ def load_lod():
   assert not (set(result)&set(part)),path
   result.update(part)
  return result
-def pack(m,target_id,source,target_ring=None,min_overlap=.75):
+def pack(m,target_id,source,target_ring=None,min_overlap=.75,*,target_rings=None):
  b=read_source(m,source);assert m['yaw']==0
  size=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+size]);raw=b[28+size:]
  def view(i):
@@ -80,6 +80,9 @@ def pack(m,target_id,source,target_ring=None,min_overlap=.75):
    i=acc(p['indices']).ravel();assert i.max()<len(pos)
    if 'scale' in node and np.prod(scale)<0:i=i.reshape(-1,3)[:,[0,2,1]].ravel()
    parts.setdefault(slot,[]).append((np.column_stack([pos,norm,color,uv]).astype('<f4'),i))
+ from novodvorska_detail import DETAIL,infill
+ if m["modelId"] in DETAIL:
+  parts.setdefault(0,[]).append(infill(m["modelId"]))
  verts=[];indices=[];groups=[];off=0;start=0
  for slot,pp in sorted(parts.items()):
   a=np.concatenate([p[0] for p in pp]);ix=[];v=0
@@ -88,16 +91,20 @@ def pack(m,target_id,source,target_ring=None,min_overlap=.75):
   verts.append(unique);indices.append(ix);groups.append([start,len(ix),slot]);off+=len(unique);start+=len(ix)
  a=np.concatenate(verts);ix=np.concatenate(indices);assert off<2**32 and np.isfinite(a).all(); index_type='<u4' if off>65535 else '<u2'
  x,z=xy(*m['pivotWGS84']);id=target_id
- ring=target_ring if target_ring is not None else next(b for b in world['buildings'] if b[0]==id)[2][0]
+ if target_rings is not None:
+  assert target_ring is None and len(target_rings)>1 and all(len(r)>=3 for r in target_rings)
+  rings=target_rings
+ else:
+  rings=[target_ring if target_ring is not None else next(b for b in world['buildings'] if b[0]==id)[2][0]]
  new=[xy(*p) for p in m['footprintWGS84'][0]]
  # grid overlap test on actual game coordinates
- bb=np.array(ring+new);xx,zz=np.meshgrid(np.arange(bb[:,0].min(),bb[:,0].max(),.2),np.arange(bb[:,1].min(),bb[:,1].max(),.2))
+ bb=np.array([v for ring in rings for v in ring]+new);xx,zz=np.meshgrid(np.arange(bb[:,0].min(),bb[:,0].max(),.2),np.arange(bb[:,1].min(),bb[:,1].max(),.2))
  def raster_mask(poly):
   inside=np.zeros(xx.shape,dtype=bool)
   for a,b in zip(poly,poly[1:]+poly[:1]):
    if a[1]!=b[1]:inside^=((a[1]>zz)!=(b[1]>zz)) & (xx<(b[0]-a[0])*(zz-a[1])/(b[1]-a[1])+a[0])
   return inside
- o=raster_mask(ring);n=raster_mask(new);both=int((o&n).sum());orig=int(o.sum());updated=int(n.sum())
+ o=np.logical_or.reduce([raster_mask(ring) for ring in rings]);n=raster_mask(new);both=int((o&n).sum());orig=int(o.sum());updated=int(n.sum())
  overlap=both/(orig+updated-both);assert overlap>min_overlap,(id,overlap)
  model=dict(id=id,modelId=m['modelId'],name=m['address'],x=x,z=z,bpv=m['kotvaBpv'],area=m['areaM2'],overlap=round(overlap,4),bounds=[a[:,:3].min(0).tolist(),a[:,:3].max(0).tolist()],p=enc(a[:,:3],'<f4'),n=enc(a[:,3:6],'<f4'),c=enc(a[:,6:9],'<f4'),uv=enc(a[:,9:],'<f4'),i=enc(ix,index_type),groups=groups,images=images,vertices=off,triangles=len(ix)//3)
  if index_type=='<u4':model['indexType']='u32'

@@ -58,8 +58,8 @@ window.CityStreamQA={
       window.FMSquareBlock.selectLOD(m,300*300,0);const farOk=m.geometry===l.far;
       window.FMSquareBlock.selectLOD(m,0,2);
       result.push({id,x,y,z,nearOk,farOk,visible:m.visible,parent:m.parent===scene,
-        fallbackCount:FM_CITY_STREAM.fallback.get(id)?.size||0,
-        fallbackHidden:[...(FM_CITY_STREAM.fallback.get(id)||[])].every(o=>!o.visible),
+        fallbackCount:Math.min(...FM_CITY_STREAM.mapIdsFor(id).map(k=>FM_CITY_STREAM.fallback.get(k)?.size||0)),
+        fallbackHidden:FM_CITY_STREAM.mapIdsFor(id).every(k=>[...(FM_CITY_STREAM.fallback.get(k)||[])].every(o=>!o.visible)),
         groups:near.groups.length,groupsValid:used.every(i=>i<materials.length),
         colorFinite:color.every(v=>Number.isFinite(v)&&v>=0&&v<=1.00001),
         textures:materials.filter(mat=>mat.map).map(mat=>({w:mat.map.image?.width||0,h:mat.map.image?.height||0,
@@ -68,7 +68,7 @@ window.CityStreamQA={
         frameTriangles:renderer.info.render.triangles,glError});
     }
     const before=[...c.meshes.keys()];FM_CITY_STREAM.forceUnload(name);
-    const restored=before.every(id=>!FM_CITY_STREAM.active.has(id)&&[...(FM_CITY_STREAM.fallback.get(id)||[])].every(o=>o.visible));
+    const restored=before.every(id=>!FM_CITY_STREAM.active.has(id)&&FM_CITY_STREAM.mapIdsFor(id).every(k=>[...(FM_CITY_STREAM.fallback.get(k)||[])].every(o=>o.visible)));
     return {name,ok:true,models:result,restored,active:FM_CITY_STREAM.active.size};
   }
 };
