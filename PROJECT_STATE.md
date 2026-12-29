@@ -1,4 +1,10 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Náměstí 6 — osazení domů na svahu
+- Hratelná verze 9857e8b. Kontrola přízemí používá finální terén po vyrovnání komunikací. Opraveno osazení 46 budov, zvlášť spodní část bočních dveří zámku. Průjezd zámkem a kolize zůstaly zachovány. Pro šest soklů se při sestavení modelů prodlouží spodní hrana. Stejné vrcholy se používají v obou stupních detailu.
+- dev/check-city.py JMÉNO --grade --qa-gc-before-shots --turn --drive změří 152 modelů a porovná vybrané body na 106 budovách včetně všech 31 na náměstí. V dev/grade-probes.json jsou adresa, index vrcholu a původní výška nad terénem v mm z verze a1a914f. Při výměně sítě ověřit indexy včetně OLD_TOWN_SKIRTS. Kontrolní body zahrnují dveře, rámy výloh, vrata a další prvky přízemí. Nejde o ověření každého otvoru včetně zadních traktů.
+- Původně bylo 38 bodů pod terénem. Po opravě je nejnižší 57 mm nad ním. Všech 763 kontrolovaných vrcholů spodního okraje soklů je alespoň 25 cm pod terénem. Prošlo 37 testů a ověření zdrojů, LOD a kolizí.
+- V Chromium prošlo 25 shodně nastavených pohledů, navíc záběr z uličky na Hlubokou 50, protože původní kamera byla ve zdi. Ověřeno otáčení a jízda 36,92 m v režimu Výkon. V režimu WebGL2 s alespoň 16 texturovými jednotkami se slučují neprůhledné textury, materiál omítky a nočních oken zůstává samostatný. Celkem 7 820 → 7 572 volání v 25 záběrech včetně zakrytého. Ve čtyřech pohledech se lišil počet trojúhelníků. Toto srovnání neurčuje změnu FPS na fyzické GPU.
+
 ## Šest domů DOT na Cihelní, Těšínské, Jiráskově a Žižkově
 - Větev daisy/podklady-pro-modelovani zůstává na 2797c238. Doplněny studie 411, 413 a 414 až 417. Ve hře je 154 z 390 evidovaných modelů DOT, celkem 886 individuálních modelů budov.
 - Cihelní 2913 a Těšínská 1095 mají vlastní buňky. Jiráskova 488 se načítá se Žižkovou 489 a Jiráskova 490 s číslem 491. Každá dvojice má společný výškový bod. U 491 je práh přizpůsoben chodníku, u všech šesti se spodní okraj základů prodlužuje podle svahu. Kolize zůstaly původní.

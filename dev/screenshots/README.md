@@ -36,3 +36,7 @@ Záběry z herního WebGL bez HUD, vždy ze stejného místa pro obě verze. Kli
 ## [Šest domů DOT ve verzi 886](dot886.jpg)
 
 Vlevo je původní hra 9c7395b, vpravo nové modely. Shora jsou Cihelní 2913, Těšínská 1095, Jiráskova 490, 491 a 488 a Žižkova 489. Tmavý oblouk nad soklem na Žižkově je podle podkladů ozdobná výplň.
+
+## [Náměstí 6 a okolní ulice](namesti6.jpg)
+
+Vlevo je a1a914f, vpravo 9857e8b. Shora jsou křižovatka Radniční a Příčné, Radniční 1242, Radniční 1238, Zámecká 52 a Hasičská 3030. [Hluboká 50 po úpravě z uličky](hluboka50.jpg).
