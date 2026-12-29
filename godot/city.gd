@@ -80,38 +80,38 @@ func nature():
 	for lamp in data[1]:
 		obstacle(Vector3(lamp[0],0,lamp[1])-ORIGIN,0.15)
 	obstacle(Vector3(data[0][0],0,data[0][1])-ORIGIN,3.15)
-	var trees=data[2]
-	for layer in 5:
-		var inst=MultiMeshInstance3D.new()
-		var mm=MultiMesh.new()
-		mm.transform_format=MultiMesh.TRANSFORM_3D
-		mm.use_colors=true
-		var m
-		if layer==0:
-			m=CylinderMesh.new()
-			m.radial_segments=7
-			m.top_radius=0.07
-			m.bottom_radius=0.12
-		else:
-			m=SphereMesh.new()
-			m.radial_segments=9
-			m.rings=5
-		var material=StandardMaterial3D.new()
-		material.vertex_color_use_as_albedo=true
-		m.material=material
-		mm.mesh=m
-		mm.instance_count=trees.size()
-		for j in trees.size():
-			var t=trees[j]
-			var p=on_floor(Vector3(t[0],0,t[1])-ORIGIN)
-			var h=clampf(t[2],3,16)
-			var scale3=Vector3(1.7,h*.29,1.7) if layer==0 else Vector3(h*.36,h*.31,h*.36)
-			var angle=layer*2.094+j
-			if layer>1:p+=Vector3(cos(angle),-.55,sin(angle))*h*.139
-			mm.set_instance_transform(j,Transform3D(Basis.from_scale(scale3),p+Vector3.UP*h*(.25 if layer==0 else .71)))
-			mm.set_instance_color(j,Color("503c29") if layer==0 else Color("354c24").lightened(.023*((j+layer)%5)))
-		inst.multimesh=mm
-		add_child(inst)
+	# Share the silhouette across the map and cull the leaf clusters by block.
+	var blocks={}
+	var canopy=[]
+	for t in data[2]:
+		var p=Vector3(t[0],0,t[1])-ORIGIN
+		p.y=ground(p.x,p.z)
+		var h=clampf(t[2],3,16)
+		var id=canopy.size()
+		var basis=Basis(Vector3.UP,id*2.4).scaled(Vector3(.83+.05*(id%5),1,.91)*h)
+		var instance=Transform3D(basis,p)
+		var cell=Vector2i(floori(p.x/32),floori(p.z/32))
+		if not blocks.has(cell):blocks[cell]=[]
+		blocks[cell].append(instance)
+		canopy.append(instance)
+		obstacle(p,h*.021)
+	tree_batch(assets.mesh("tree"),canopy,false)
+	var leaves=assets.mesh("leaves")
+	for batch in blocks.values():tree_batch(leaves,batch,true)
+
+func tree_batch(mesh,transforms,detail):
+	var inst=MultiMeshInstance3D.new()
+	var mm=MultiMesh.new()
+	mm.transform_format=MultiMesh.TRANSFORM_3D
+	mm.mesh=mesh
+	mm.instance_count=transforms.size()
+	for i in transforms.size():mm.set_instance_transform(i,transforms[i])
+	inst.multimesh=mm
+	if detail:
+		inst.visibility_range_end=66
+		inst.visibility_range_end_margin=7
+		inst.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(inst)
 
 func _ready():
 	var start=Time.get_ticks_msec()
@@ -274,7 +274,7 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  01"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  02"
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit po zastavení"%int(abs(speed)*3.6)
 	else:
