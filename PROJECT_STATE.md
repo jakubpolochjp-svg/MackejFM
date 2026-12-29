@@ -1,4 +1,10 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Rychlejší vykreslování města
+- Střední používá jeden vzorek na pixel a filtr kontrastních šikmých hran na výsledném snímku. Filtr textur vybraných povrchů má limit 2×. Vysoká zachovává MSAA po obnovení stránky. Jemné hrany se mohou ve Střední více třpytit. Zkušební úsporný filtr stínů způsoboval pruhy na severní straně náměstí, proto zůstává původní filtr.
+- Obloha se kreslí po neprůhledné scéně. Husté vrstvy města a terén se dělí na menší části. Čtyři zaparkované civilní vozy přepínají na lehčí model za 40 m a zpět pod 32 m. Řízené auto zůstává detailní.
+- Proti 710c16d prošlo 16 pohledů při pevném čase a jízda 37,38 m v režimu Výkon. V panoramatu se lišil počet načtených modelů. V Místku stoupl počet volání z 344 na 404. Všech 35 testů, kontrola dat, check-sky.py i check-edges.py prošly.
+- dev/check-city.py JMÉNO --draws --fps --qa-gc-before-shots --drive a dev/compare-fps.py PŘED PO. Chromium SwiftShader 1080 × 608, Střední, Auto FPS vypnuto, 8 s na záběr. Centrum 0,270 → 0,825 FPS, ulice 0,385 → 0,761, Místek 0,445 → 0,956 a Frýda 0,925 → 2,479. Harmonický průměr 0,416 → 1,006. Pouze 3–20 snímků na záběr, softwarový test statických kamer. Výkon při jízdě na fyzické GPU zbývá změřit.
+
 ## Frýda Drift · Na Poříčí
 - Start je u fialového Camara pod estakádou. E nastoupí, F spustí výzvu ve stojícím speciálu. Čas 75 sekund se začne počítat rozjezdem. Tyrkysová branka je aktuální, oranžová další. Smyk se boduje při průjezdu správným směrem, série se násobí až pětkrát. Rekord se ukládá v prohlížeči pro danou adresu hry pod klíčem fm-fryda-drift-v1.
 - Vůz vychází z původního Camara. Má samostatné nastavení řízení a přilnavosti, zadní křídlo a podsvícení. Kolize s pilíři se počítá pouze pro speciál na spodní úrovni.

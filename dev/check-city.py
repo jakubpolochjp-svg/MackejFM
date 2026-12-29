@@ -463,6 +463,8 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         (out/'drift.json').write_text(json.dumps(drift,indent=2))
         shots={'camaro':[1194,1677,1196.3,1670.4,1.3,.82],
                'slalom':[1190.4,1676,1215,1655,2.1,1.35]}
+    if '--fps' in sys.argv:
+        shots['slalom']=[1190.4,1676,1215,1655,2.1,1.35]
     for name, pose in shots.items():
         if name in hours:
             page.evaluate('t=>{window.qaTime=t}',hours[name])
@@ -485,6 +487,12 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
             page.wait_for_timeout(600)
             page.wait_for_function('squareRoute.stream().loading===0')
         data[name]=page.evaluate('({...squareRoute.snapshot(),...FM_RENDER_STATUS(),stream:squareRoute.stream()})')
+        if '--fps' in sys.argv and name in ('centrum','ulice','mistek','slalom'):
+            page.wait_for_function('squareRoute.stream().loading===0')
+            result=page.evaluate('FM_SQUARE_BENCH(8)')
+            print(name,result,flush=True)
+            data[name]['bench']=result
+            (out/'fps.json').write_text(json.dumps(data,indent=2))
         if name in dot_views:
             assert (dot_views[name][0] in data[name]['stream']['active']) == (not reference),(name,data[name]['stream'])
         if name=='lysohorsky' and not reference:
