@@ -24,6 +24,9 @@ var hint := Label.new()
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var busy = true
+var stats=false
+var economy=false
+var foliage=[]
 
 func ground(x,z):
 	var u = clampi(roundi(x)+174,0,384)
@@ -59,8 +62,11 @@ func lighting():
 	var env=Environment.new()
 	var sky=Sky.new()
 	var sky_mat=ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color=Color("3975ad")
-	sky_mat.sky_horizon_color=Color("d9e3eb")
+	sky_mat.sky_top_color=Color("245995")
+	sky_mat.sky_curve=.24
+	sky_mat.ground_bottom_color=Color("393438")
+	sky_mat.ground_horizon_color=Color("928679")
+	sky_mat.sky_horizon_color=Color("b8cee1")
 	sky.sky_material=sky_mat
 	env.sky=sky
 	env.background_mode=Environment.BG_SKY
@@ -68,13 +74,13 @@ func lighting():
 	env.ambient_light_color=Color("c5d6ef")
 	env.ambient_light_energy=0.36
 	env.fog_enabled=true
-	env.fog_density=0.0026
+	env.fog_density=0.0031
 	env.fog_light_color=Color("c3d6e5")
-	env.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED
+	env.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
 	camera.environment=env
-	sun.rotation_degrees=Vector3(-39,-38,0)
-	sun.light_energy=0.395
-	sun.light_color=Color("ffedce")
+	sun.rotation_degrees=Vector3(-33,-56,0)
+	sun.light_energy=0.38
+	sun.light_color=Color("ffe1bc")
 	sun.shadow_enabled=true
 	sun.directional_shadow_max_distance=96
 	add_child(sun)
@@ -112,10 +118,82 @@ func tree_batch(mesh,transforms,detail):
 	for i in transforms.size():mm.set_instance_transform(i,transforms[i])
 	inst.multimesh=mm
 	if detail:
+		foliage.append(inst)
 		inst.visibility_range_end=66
 		inst.visibility_range_end_margin=7
 		inst.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(inst)
+
+# Only one job touches the shared texture cache after initialization.
+# Attach physics and scene nodes on the main thread.
+var houses=[]
+var resident={}
+var queue=[]
+var worker=-1
+var pending=[]
+var prepared=[]
+var focus=Vector3.INF
+
+func location(row):
+	return Vector3(row[2],0,row[4])
+
+func pinned(row):
+	return row[1].begins_with("Zámecké nám.") or location(row).distance_to(START)<88
+
+func decode_house(row):
+	var walls=PackedVector3Array()
+	var mesh=assets.mesh(row[0],walls)
+	return [mesh,walls]
+
+func build_house(row):
+	prepared=decode_house(row)
+
+func attach_house(row,result):
+	var body=StaticBody3D.new()
+	body.position=Vector3(row[2],row[3],row[4])
+	var facade=MeshInstance3D.new()
+	facade.mesh=result[0]
+	facade.name=row[0]
+	body.add_child(facade)
+	if not result[1].is_empty():
+		var hull=ConcavePolygonShape3D.new()
+		hull.backface_collision=true
+		hull.set_faces(result[1])
+		shape(body,hull,Vector3.ZERO)
+	add_child(body)
+	resident[row[0]]=body
+
+func prioritize(point):
+	focus=Vector3(point.x,0,point.z)
+	queue.clear()
+	for row in houses:
+		var distance=location(row).distance_to(focus)
+		var key=row[0]
+		if resident.has(key):
+			if distance>218 and not pinned(row):
+				resident[key].queue_free()
+				resident.erase(key)
+		elif (distance<188 or pinned(row)) and (pending.is_empty() or key!=pending[0]):
+			queue.append(row)
+	queue.sort_custom(func(a,b):return location(a).distance_squared_to(focus)<location(b).distance_squared_to(focus))
+
+func stream(point):
+	if Vector3(point.x,0,point.z).distance_squared_to(focus)>36:
+		prioritize(point)
+	if worker!=-1:
+		if not WorkerThreadPool.is_task_completed(worker):return
+		WorkerThreadPool.wait_for_task_completion(worker)
+		if pinned(pending) or location(pending).distance_to(focus)<=218:
+			attach_house(pending,prepared)
+		prepared=[]
+		pending=[]
+		worker=-1
+	if not queue.is_empty():
+		pending=queue.pop_front()
+		worker=WorkerThreadPool.add_task(build_house.bind(pending))
+
+func _exit_tree():
+	if worker!=-1:WorkerThreadPool.wait_for_task_completion(worker)
 
 func _ready():
 	var start=Time.get_ticks_msec()
@@ -136,20 +214,11 @@ func _ready():
 	map.map_depth=307
 	map.map_data=heights
 	shape(land,map,Vector3(18,0,-23))
-	var houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
+	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
 	for row in houses:
-		var b=StaticBody3D.new()
-		add_child(b)
-		b.position=Vector3(row[2],row[3],row[4])
-		var faces=PackedVector3Array()
-		var facade=display_mesh(row[0],b,Vector3.ZERO,faces)
-		facade.visibility_range_end=245
-		facade.visibility_range_end_margin=12
-		if not faces.is_empty():
-			var hull=ConcavePolygonShape3D.new()
-			hull.backface_collision=true
-			hull.set_faces(faces)
-			shape(b,hull,Vector3.ZERO)
+		if pinned(row):
+			attach_house(row,decode_house(row))
+	prioritize(START)
 	display_mesh("props",self,Vector3.ZERO)
 	nature()
 	add_child(car)
@@ -158,6 +227,17 @@ func _ready():
 	box.size=Vector3(1.82,1.38,4.52)
 	shape(car,box,Vector3.UP*.71)
 	chassis=display_mesh("car",car,Vector3.ZERO)
+	# Surface order in octavia_estate.js, then the interior liner.
+	var finishes=[[.65,.06],[.24,.42],[.28,.76],[.105,.18],[.19,.25],[.24,.13],[.93,0.]]
+	for i in finishes.size():
+		var mat=assets.solid.duplicate()
+		mat.roughness=finishes[i][0]
+		mat.metallic=finishes[i][1]
+		if i==1:
+			mat.clearcoat_enabled=true
+			mat.clearcoat=.67
+			mat.clearcoat_roughness=.18
+		chassis.set_surface_override_material(i,mat)
 	for i in 4:
 		var axle=Vector3(-.779 if i<2 else .779,.317,-1.343 if i%2==0 else 1.343)
 		wheels.append(display_mesh("wheel"+str(i),car,axle))
@@ -173,7 +253,7 @@ func _ready():
 	reset()
 	interface()
 	if not test and not shots: Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
-	print("CITY READY ",houses.size()," houses in ",Time.get_ticks_msec()-start," ms")
+	print("CITY READY ",resident.size()," houses in ",Time.get_ticks_msec()-start," ms")
 	busy=false
 	if test or shots: verify()
 
@@ -280,11 +360,20 @@ func _unhandled_input(e):
 			KEY_R: reset()
 			KEY_E: interact()
 			KEY_F11: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
+			KEY_F3: stats=not stats
+			KEY_F4: quality(not economy)
 			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled
 	if e is InputEventMouseButton and e.pressed:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if e is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		heading-=e.relative.x*.003
 		pitch=clamp(pitch+e.relative.y*.003,-.15,.85)
+
+func quality(low):
+	economy=low
+	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
+	sun.directional_shadow_max_distance=48 if low else 96
+	for inst in foliage:inst.visibility_range_end=34 if low else 66
+	camera.environment.fog_density=.0042 if low else .0031
 
 func axis(a,b):
 	return float(Input.is_physical_key_pressed(a))-float(Input.is_physical_key_pressed(b))
@@ -344,7 +433,10 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  02"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  03"
+	if economy:hud.text+="    •    VÝKON"
+	if stats:
+		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1)]
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit po zastavení"%int(abs(speed)*3.6)
 	else:
@@ -353,10 +445,38 @@ func motion(dt,throttle,steer,brake,run):
 
 func _physics_process(dt):
 	if busy or test or shots:return
+	stream(car.position if driving else player.position)
 	var active=Input.mouse_mode==Input.MOUSE_MODE_CAPTURED
 	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,not active or Input.is_key_pressed(KEY_SPACE),Input.is_key_pressed(KEY_SHIFT))
 
+func settle(point):
+	prioritize(point)
+	while worker!=-1 or not queue.is_empty():
+		stream(point)
+		await get_tree().process_frame
+	for row in houses:
+		var distance=location(row).distance_to(focus)
+		var present=resident.has(row[0])
+		if (pinned(row) or distance<188) and not present:return false
+		if not pinned(row) and distance>218 and present:return false
+	print("STREAM ",focus," ",resident.size())
+	return true
+
 func verify():
+	if test:
+		quality(true)
+		if foliage.is_empty() or foliage[0].visibility_range_end!=34 or get_viewport().msaa_3d!=Viewport.MSAA_DISABLED:
+			get_tree().quit(1)
+			return
+		quality(false)
+		for point in [Vector3(175,0,-130),Vector3(-140,0,95),START]:
+			if not await settle(point):
+				get_tree().quit(1)
+				return
+	if shots:
+		# Prepare still views without submitting a rendered frame per streamed house.
+		for row in queue:attach_house(row,decode_house(row))
+		queue.clear()
 	await get_tree().physics_frame
 	for i in 12:
 		motion(1./60,0,0,false,false)
@@ -366,6 +486,9 @@ func verify():
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot0.jpg",.94)
 		for pose in [[10,16,5,12],[7,13,16,-4],[14,6,22,-4],[52,37,48,54],[18,-6,9,-26]]:
+			prioritize(Vector3(pose[0],0,pose[1]))
+			for row in queue:attach_house(row,decode_house(row))
+			queue.clear()
 			camera.position=on_floor(Vector3(pose[0],0,pose[1]))+Vector3.UP*2.15
 			camera.look_at(on_floor(Vector3(pose[2],0,pose[3]))+Vector3.UP*3.1)
 			await RenderingServer.frame_post_draw

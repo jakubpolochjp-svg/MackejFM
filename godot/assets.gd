@@ -1,9 +1,11 @@
 extends RefCounted
 
 var textures := {}
+var plaster := ShaderMaterial.new()
 var solid := StandardMaterial3D.new()
 
 func _init():
+	plaster.shader=preload("res://facade.gdshader")
 	solid.vertex_color_use_as_albedo = true
 	solid.vertex_color_is_srgb = true
 	solid.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -52,7 +54,9 @@ func mesh(id: String, walls = null) -> ArrayMesh:
 			a[Mesh.ARRAY_TEX_UV] = uv.to_vector2_array()
 		a[Mesh.ARRAY_INDEX] = read(stream).to_int32_array()
 		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
-		result.surface_set_material(part, material(read(stream)))
+		var mat=material(read(stream))
+		if walls!=null and mat==solid:mat=plaster
+		result.surface_set_material(part,mat)
 		if walls!=null:
 			var p: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 			var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]

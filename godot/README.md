@@ -22,7 +22,6 @@ godot --headless --script tools/test_assets.gd
 godot --headless -- --check
 mkdir -p build
 godot --headless --export-release "Windows Desktop" build/MackejFM.exe
-godot --headless --export-release Linux build/MackejFM.x86_64
 ```
 
 Herní soubory v world jsou hotové a k otevření projektu není potřeba Python. Nástroje pro převod pracují z kořene repozitáře. Použij Python s NumPy, Playwright a Chromium dle dev/check-city.py. Skript pack.py používá měření z Náměstí 6 uložená v tools/grades.json. Při změně geometrie proveď znovu kontrolu výšek. Scéna má počátek v bodě (1110, 41, 1070) původního světa.
@@ -40,3 +39,9 @@ Stromy mají sdílený kmen a korunu. Jemné listy mizí po blocích za hranicí
 Kombík stojí na dlažbě. Kola sledují výšku terénu, přední pár zatáčí a otáčení vychází z ujeté vzdálenosti. Náklon karoserie při jízdě je vizuální. Kolizní těleso zůstává vzpřímené. Test `--check` ověřuje i pohyb kol a zatáčení.
 
 Chůze a běh plynule interpolují 13 předpočítaných póz. Při zastavení se postava vrací do základního postoje.
+
+## Prototyp 03 pro Windows 64 bitů
+
+Rozbal celý ZIP a spusť MackejFM.exe. F3 ukazuje FPS, počet načtených domů a frontu. F4 přepíná režim Výkon. V něm se vypne MSAA, zkrátí dosah stínů na 48 metrů a detailních listů na 34 metrů. F2 samostatně vypíná stíny.
+
+Při startu zůstává připravené celé náměstí se zámkem a nejbližší okolí. Další budovy do 188 metrů se načítají postupně podle vzdálenosti. Za 218 metry se uvolní jejich geometrie a kolize, sdílené textury zůstávají v paměti. Při prvním načtení se vzdálené domy mohou krátce doplňovat. U netexturovaných fasád se sklo odhaduje z barvy a sklonu povrchu. Odlesky vycházejí z oblohy a směru pohledu.
