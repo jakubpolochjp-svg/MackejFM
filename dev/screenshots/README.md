@@ -27,3 +27,8 @@ Záběry z herního WebGL bez HUD, vždy ze stejného místa pro obě verze. Kli
 ![Rodinné domy z výšky](dot-ctvrt.jpg)
 
 [Stav jednotlivých adres a zdrojové dávky](../dot-2026-12-28.csv)
+
+## Frýda Drift pod estakádou
+
+![Driftovací Camaro u Frýdy](fryda-drift.jpg)
+![První dvě branky](fryda-slalom.jpg)

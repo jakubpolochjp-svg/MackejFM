@@ -458,6 +458,11 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
         print('diagnostic GC startup',gcQA['startup'],flush=True)
     planById={p['id']:p for p in json.loads((root/'tools/staged-map-plan.json').read_text())['models']}
     streamById={r['id']:r for r in json.loads((root/'tools/city-stream-registry.json').read_text())['models'].values()}
+    if '--drift' in sys.argv:
+        drift=page.evaluate('squareRoute.driftCheck()')
+        (out/'drift.json').write_text(json.dumps(drift,indent=2))
+        shots={'camaro':[1194,1677,1196.3,1670.4,1.3,.82],
+               'slalom':[1190.4,1676,1215,1655,2.1,1.35]}
     for name, pose in shots.items():
         if name in hours:
             page.evaluate('t=>{window.qaTime=t}',hours[name])
@@ -628,5 +633,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), qa['GameFiles']) as server, sync_playw
     browser.close()
     server.shutdown()
     assert not errors, errors
+    if '--drift' in sys.argv:
+        lap=drift['report']
+        assert lap['passes']==10 and lap['score']>0 and lap['score']==lap['record'] and lap['cleanup'] and lap['result']=='done',lap
+        assert drift['first']==1 and drift['speed']>5 and abs(drift['slip'])>.17 and drift['ready'],drift
+        assert drift['model']=='camaro' and drift['ordinary']==1.12 and drift['piers']>10 and not drift['atStart'] and not drift['blocked'],drift
     for v in data.values():
         assert len(set(v['near']+v['far']))==count and not v['mismatch'] and not v.get('stream',{}).get('wrong')

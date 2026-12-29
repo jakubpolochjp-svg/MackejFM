@@ -127,3 +127,79 @@ window.squareRoute.trauma=async car=>{
   return {x:state.x,z:state.z,hp:MS.hp,money:MS.money,dead:MS.dead,driving:state.driving,
     free:accessible(state.x,state.z),wing:hospitalNearest(state)?.[0],doors:[...hospitalLabels.keys()]};
 };
+
+window.squareRoute.driftCheck=()=>{
+  const car=parkedFleet.get('drift'),spec=fleet.drift;
+  if(!car||!spec||!MS.givers)throw Error('Missing drift garage');
+  const start=[car.x,car.z,car.yaw],blocked=[];
+  const test=(x,z,yaw)=>{
+    Object.assign(car,{x,z,yaw,vyaw:yaw,level:groundMesh(x,z)});
+    return vehicleBlocks(x,z,yaw,car);
+  };
+  const atStart=test(...start);
+  for(let i=0;i<DRIFT_GATES.length;i++){
+    const a=DRIFT_GATES[i],b=DRIFT_GATES[(i+1)%DRIFT_GATES.length];
+    const yaw=Math.atan2(b.x-a.x,a.z-b.z);
+    for(let j=0;j<20;j++){
+      const x=a.x+(b.x-a.x)*j/20,z=a.z+(b.z-a.z)*j/20;
+      const n=test(x,z,yaw);
+      if(n)blocked.push([i,j,x,z,n]);
+    }
+  }
+  test(...start);
+  const old=vehicle;
+  chooseVehicle(car);
+  const def=MISSIONS.find(m=>m.id==='fryda-drift');
+  const wasDriving=state.driving;
+  state.driving=true;
+  msStartMission(def);
+  const d=MS.active.data;
+  for(let i=0;i<120&&!d.passes;i++){
+    drive(1/60,1,0);
+    MS.stage.update(1/60);
+  }
+  const first=d.passes;
+  const speed=car.speed;
+  const testSlide=()=>{
+    keys.add('Space');
+    for(let j=0;j<12;j++)drive(1/60,1,1);
+    keys.delete('Space');
+    return car.slip;
+  };
+  const slip=testSlide();
+  msCleanup();
+  test(...start);
+  Object.assign(car,{speed:0,steer:0,slip:0,visPitch:0,visRoll:0,lastYaw:car.yaw});
+  syncVehicle(car);
+  msStartMission(def);
+  // Drive a lap through the ordinary physics and collision checks.
+  // Never teleport to a checkpoint or write to the score.
+  const lap=MS.active.data;
+  let result;
+  for(let i=0;i<2400&&lap.passes<10&&!result;i++){
+    const g=DRIFT_GATES[lap.passes],n=DRIFT_GATES[(lap.passes+1)%10];
+    let dx=g.x-car.x,dz=g.z-car.z;
+    const lead=Math.max(0,4-Math.hypot(dx,dz))/Math.hypot(n.x-g.x,n.z-g.z);
+    dx+=lead*(n.x-g.x);dz+=lead*(n.z-g.z);
+    const err=Math.atan2(dx,-dz)-car.yaw;
+    drive(1/60,car.speed<7?1:0,clamp(Math.atan2(Math.sin(err),Math.cos(err))*2,-1,1));
+    result=MS.stage.update(1/60);
+  }
+  const position=[car.x,car.z];
+  car.speed=0;
+  if(lap.passes===10){
+    for(let i=0;i<800&&!result;i++)result=MS.stage.update(.1);
+  }
+  if(result==='done')msNextStage();else msCleanup();
+  const record=Number(localStorage.getItem('fm-fryda-drift-v1'));
+  const cleanup=!MS.active&&!MS.stage&&!MS.pins.length&&!MS.onCrash;
+  const report={passes:lap.passes,score:lap.score,result,record,cleanup,position};
+  test(...start);
+  Object.assign(car,{speed:0,steer:0,slip:0,visPitch:0,visRoll:0,lastYaw:car.yaw});
+  syncVehicle(car);
+  msStartMission(def);
+  const ready=MS.pins.length===2;
+  state.driving=wasDriving;
+  chooseVehicle(old);
+  return {report,atStart,blocked,first,speed,slip,ready,piers:FRYDA_PIERS.length,model:spec.fm,ordinary:fleet.muscle.grip};
+};

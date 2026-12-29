@@ -26,7 +26,7 @@ script=r'''
 window.CityStreamQA={
   pose:null,
   inventory(){
-    return {targets:FM_CITY_STREAM.targets.size,eager:FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size,
+    return {piers:FRYDA_PIERS,targets:FM_CITY_STREAM.targets.size,eager:FM_SQUARE_BLOCK.size+FM_ZAMECKA_ACTIVE.size,
       fallback:[...FM_CITY_STREAM.fallback].map(([id,objects])=>[id,objects.size]),
       colliderIds:[...new Set([...buckets.values()].flatMap(list=>list.map(b=>b[0])))],
       cells:[...FM_CITY_STREAM.cells.keys()],gl:renderer.capabilities.isWebGL2};

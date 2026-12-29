@@ -1,4 +1,9 @@
 # MAČKEJ F-M — 20. 12. 2026
+## Frýda Drift · Na Poříčí
+- Start je u fialového Camara pod estakádou. E nastoupí, F spustí výzvu ve stojícím speciálu. Čas 75 sekund se začne počítat rozjezdem. Tyrkysová branka je aktuální, oranžová další. Smyk se boduje při průjezdu správným směrem, série se násobí až pětkrát. Rekord se ukládá v prohlížeči pro danou adresu hry pod klíčem fm-fryda-drift-v1.
+- Vůz vychází z původního Camara. Má samostatné nastavení řízení a přilnavosti, zadní křídlo a podsvícení. Kolize s pilíři se počítá pouze pro speciál na spodní úrovni.
+- dev/check-city.py drift2 --drift --night --qa-gc-before-shots ověřil rozjezd, úhel smyku 0,345 rad, 200 volných bodů na trase a kolo přes herní fyziku. Deset bran, 1066 bodů, uložený rekord a úklid po misi. dev/test.sh prošlo včetně 34 testů.
+
 ## CITY880 · Novodvorská a Ó. Lysohorského
 - Přibylo osm modelů DOT v šesti buňkách. Průchod obou úrovní detailu a obnova původních objektů ověřeny ve WebGL pro 59 buněk a 148 modelů. Pět složených budov přebírá 17 mapových objektů. Dvojdům 705/706 používá společnou výškovou základnu a rozdíl obou zaměřených počátků.
 - Dvorní okna a vstupy pod stříškami pěti bloků jsou herní doplněk podle původního rytmu oken. Zdrojové GLB zůstávají beze změn. Přehled v dev/dot-2026-12-28.csv aktualizován k 2797c23.

@@ -11222,6 +11222,7 @@ function vehicleBlocks(x,z,yaw,car=vehicle,limit=99){
   VB.front=VB.back=0;
   if(vehicleDeckDrop(x,z,car))return 99;   // never let the wedged-car recovery bypass a deck edge
   const spec=fleet[car.kind];
+  if(car.kind==='drift'&&Math.abs(x-1207)<100&&Math.abs(z-1675)<100&&driftPierHit(x,z,yaw,car.level,spec,FRYDA_PIERS))return 99;
   if(fryda183Blocks(x,z,yaw,car,spec))return 99;
   if(!inPerimeter(x,z,spec.length)||(!outerData()&&(x<2.4||z<2.4||x>W-2.4||z>D-2.4)))return 99;
   const [dx,dz]=forwardVector(yaw),rx=-dz,rz=dx;
@@ -11264,7 +11265,7 @@ function drive(dt,throttle,steer){
   const prevSpeed=vehicle.speed;
   vehicle.brakeLights.emissiveIntensity=hand||(throttle<0&&vehicle.speed>.4)?1.35:.30;
   vehicle.steer+=(steer-vehicle.steer)*(1-Math.exp(-dt*(steer?(hand?16:13):18)));
-  vehicle.speed=longitudinalSpeed(vehicle.speed,spec,dt,hand&&throttle>0?throttle*.35:throttle,false);
+  vehicle.speed=longitudinalSpeed(vehicle.speed,spec,dt,hand&&throttle>0?throttle*(spec.drift?.52:.35):throttle,false);
   if(spec.modes&&vehicle.speed>spec.top/3.6)vehicle.speed=approach(vehicle.speed,spec.top/3.6,dt*10);   // ride mode limiter (after switching down)
   if(hand)vehicle.speed=approach(vehicle.speed,0,dt*spec.brake*(Math.abs(vehicle.speed)>3?.32:.9));
   const steps=Math.max(1,Math.ceil(Math.abs(vehicle.speed)*dt/.23));
@@ -11281,12 +11282,14 @@ function drive(dt,throttle,steer){
       // cornering limit: above ~0.95 g the tyres start to slide
       const lat=speed*yawRate,maxLat=9.3*spec.grip;
       if(lat>maxLat)grip*=clamp(maxLat/lat,.35,1);
+      if(spec.drift&&throttle>0&&speed>5&&Math.abs(vehicle.steer)>.28)grip=Math.min(grip,3.8);
       if(hand){
         // locked rear wheels: the tail swings out, steering rotates the car much faster
-        grip=1.7;dyaw=Math.sign(angle)*Math.min(2.1,yawRate*1.45+Math.abs(vehicle.steer)*.55);
+        grip=spec.drift?1.38:1.7;dyaw=Math.sign(angle)*Math.min(2.1,yawRate*1.45+Math.abs(vehicle.steer)*.55);
       }else if(Math.abs(slip)>.22){
         // already sliding: throttle keeps the drift alive, counter-steer controls the angle
-        grip=throttle>0?2.6+spec.grip*.7:4.2;
+        grip=throttle>0?(spec.drift?2.2:2.6+spec.grip*.7):4.2;
+        if(spec.drift&&vehicle.steer*slip<0)grip=4.8;
         dyaw+=Math.sign(slip)*Math.min(.9,speed*.017)*(throttle>0?1:.35);
       }
     }else if(!fwd)grip=40;
@@ -11295,7 +11298,7 @@ function drive(dt,throttle,steer){
     if(Math.abs(wrap(yaw-vyaw))>1.2)vyaw=yaw-Math.sign(wrap(yaw-vyaw))*1.2;      // spin-out limit
     if(!fwd)vyaw=yaw;
     // sideways scrub costs speed
-    vehicle.speed*=1-Math.abs(Math.sin(wrap(yaw-vyaw)))*.55*h*(hand?1.2:1);
+    vehicle.speed*=1-Math.abs(Math.sin(wrap(yaw-vyaw)))*(spec.drift?.36:.55)*h*(hand?1.2:1);
     const [dx,dz]=forwardVector(fwd?vyaw:(yaw+vehicle.yaw)*.5);
     const mx=dx*step,mz=dz*step,x=vehicle.x+mx,z=vehicle.z+mz;
     let free=vehicleClear(x,z,yaw);
@@ -19214,7 +19217,7 @@ function polishFacadeMaterials(){
 }
 
 // ---------- elevated road piers (the flyover used to float in the air)
-const POL_PIERS=[];
+const POL_PIERS=[],FRYDA_PIERS=[];
 function polishPiers(){
   // round cream-yellow columns (user photos 10/2025, estakáda Na Příkopě / Na Poříčí)
   const B=batch(new THREE.MeshLambertMaterial({color:'#d9c487'})),cap=batch(new THREE.MeshLambertMaterial({color:'#b9b4a8'}));
@@ -19262,6 +19265,7 @@ function polishPiers(){
         const w=Math.min(1.35,.7+width*.06);
         for(const [x,z] of spots){
           const g=groundMesh(x,z);placed.push([x,z]);
+          if(Math.hypot(x-1207,z-1675)<165)FRYDA_PIERS.push({x,z,r:w*.55,deck,g});
           if(S.hi.length<400)S.hi.push([Math.round(x),Math.round(z),+(deck-g).toFixed(1)]);
           if(kol){
             column(kolConcrete,x,z,2.1,3.8,g-.45,deck-.32,yaw);
@@ -43590,7 +43594,7 @@ function msStartMission(def){
   MS.active={def,data:{},startedAt:performance.now()/1000};
   MS.stageIndex=-1;MS.carHp=100;
   for(const w of WEAPONS)if(!w.melee&&w.left<w.reserve*.5)w.left=Math.round(w.reserve*.5);
-  msCard(def.title,def.brief,'start');
+  if(def.id!=='fryda-drift')msCard(def.title,def.brief,'start');
   auSafe('ui',()=>auUi('start'));
   msNextStage();
 }
@@ -43606,7 +43610,8 @@ function msNextStage(){
 function msComplete(){
   const A=MS.active,reward=typeof A.def.reward==='function'?A.def.reward(A.data):A.def.reward;
   MS.money+=reward;MS.done[A.def.id]=(MS.done[A.def.id]||0)+1;msSave();
-  msCard('Mise splněna',A.def.title+' · odměna '+reward.toLocaleString('cs-CZ')+' Kč','ok');
+  if(A.def.id==='fryda-drift')msCard(A.data.record?'Nový rekord!':'Frýda Drift',A.data.score+' bodů · rekord '+driftBest+' · +'+reward+' Kč','ok');
+  else msCard('Mise splněna',A.def.title+' · odměna '+reward.toLocaleString('cs-CZ')+' Kč','ok');
   auSafe('ui',()=>{[0,4,7,12].forEach((s,i)=>setTimeout(()=>auTone(auMidi(67+s),.9,.08,'triangle',0,.6,.01),i*120));});
   msCleanup();
 }
@@ -43672,7 +43677,177 @@ function msOffset(p,r){const a=Math.random()*6.283;return [p[0]+Math.cos(a)*r,p[
 function msRoadSpot(p){const n=msNearest(msGraph(true),p[0],p[1]);return n?[n.p[0],n.p[1]]:p;}
 function msWalkSpot(p){const n=msNearest(msGraph(false),p[0],p[1]);return n?[n.p[0],n.p[1]]:p;}
 
+// FRÝDA • Slalom under the twin decks. Local axes follow the pier rows.
+// Gates are finite, directional segments. Sample the swept centre, so a
+// fast crossing is counted once even at a low frame rate.
+const driftPoint=(u,v)=>[1207.07+.75*u+.66144*v,1675.03-.66144*u+.75*v];
+const DRIFT_START=driftPoint(-5,-10.7);
+const DRIFT_GATES=[
+  [7,-10.9,4.6,0],[24.5,-8.7,3.55,0],[42,-9.6,3.55,0],
+  [52,0,4.9,1],[39,4.4,5.4,2],[26,.6,3.55,2],[10,6.6,4.1,2],
+  [-10,6.1,4,2],[-20,-2,4.6,3],[-11.8,-10.5,4.6,0]
+].map(([u,v,half,turn])=>{
+  const [x,z]=driftPoint(u,v),yaw=Math.atan2(.75,.66144)+turn*Math.PI/2;
+  return {x,z,half,yaw,dx:Math.sin(yaw),dz:-Math.cos(yaw)};
+});
+function driftRun(car){
+  return {x:car.x,z:car.z,score:0,chain:0,passes:0,pending:0,grace:0,left:75,hit:0,flash:0,last:0,started:false};
+}
+function driftCrash(d){
+  d.chain=d.pending=d.grace=d.last=0;d.hit=.85;d.flash=0;
+}
+function driftStep(d,c,dt){
+  const g=DRIFT_GATES[d.passes%DRIFT_GATES.length];
+  const mx=c.x-d.x,mz=c.z-d.z,dist=Math.hypot(mx,mz);
+  const a=(d.x-g.x)*g.dx+(d.z-g.z)*g.dz,b=a+mx*g.dx+mz*g.dz;
+  d.x=c.x;d.z=c.z;
+  if(!d.started&&Math.abs(c.speed)<.6)return;
+  d.started=true;
+  const time=Math.min(dt,d.left);
+  d.left-=time;
+  d.hit=Math.max(0,d.hit-time);d.flash=Math.max(0,d.flash-time);
+  if(dist>Math.max(3,dt*55)||Math.hypot(c.x-g.x,c.z-g.z)>55)return 'out';
+  const slip=Math.abs(c.slip||0);
+  const progress=mx*(g.x-c.x)+mz*(g.z-c.z);
+  if(!d.hit&&slip>=.17&&c.speed>=4&&(progress>0||a<0&&b>=0)&&dist>0){
+    // No stationary spinning or circling to accumulate a single gate.
+    d.pending=Math.min(600,d.pending+Math.min(dist,time*22)*Math.min(1,slip/.78)*32);
+    d.grace=1.35;
+  }else if((d.grace-=time)<=0)d.pending=0;
+  if(a<0&&b>=0&&c.speed>1){
+    const t=b/(b-a);
+    const side=(c.x-(1-t)*mx-g.x)*(-g.dz)+(c.z-(1-t)*mz-g.z)*g.dx;
+    if(Math.abs(side)<=g.half){
+      d.passes++;
+      d.chain=d.pending>=6?Math.min(5,d.chain+1):0;
+      d.last=d.chain?Math.round((100+d.pending)*d.chain):0;
+      d.score+=d.last;d.pending=d.grace=0;d.flash=1.3;
+    }
+  }
+  if(d.left<=0)return 'finish';
+}
+function driftPierHit(x,z,yaw,level,spec,piers){
+  const s=Math.sin(yaw),c=Math.cos(yaw);
+  for(const p of piers){
+    const dx=p.x-x,dz=p.z-z;
+    if(level>=p.deck||Math.abs(dx)>spec.length+2||Math.abs(dz)>spec.length+2)continue;
+    const a=Math.max(0,Math.abs(dx*s-dz*c)-spec.length);
+    const b=Math.max(0,Math.abs(dx*c+dz*s)-spec.width);
+    if(a*a+b*b<p.r*p.r)return true;
+  }
+  return false;
+}
+// End of drift rules.
+let driftBest=0;
+function driftGarage(){
+  try{const b=Number(localStorage.getItem('fm-fryda-drift-v1'));if(Number.isSafeInteger(b)&&b>0)driftBest=b;}catch{}
+  const spec={...fleet.muscle,name:'Camaro ’69 · Frýda Drift',top:172,accel:15.4,lock:.82,grip:.99,drift:true,body:'#342064'};
+  Object.defineProperty(fleet,'drift',{value:spec});
+  const [x,z]=DRIFT_START,yaw=DRIFT_GATES[0].yaw;
+  const {model,wheels,tail,head}=createCar('drift',spec.body);
+  const car={kind:'drift',x,z,yaw,vyaw:yaw,stationParking:[x,z,yaw],speed:0,steer:0,driven:0,level:groundMesh(x,z),mesh:model,wheels,brakeLights:tail,frontLights:head};
+  // The wing, sill strips and rear lights share a single instanced draw.
+  const trim=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({toneMapped:false}),13);
+  const neon=0x42ffef,carbon=0x171728;
+  let index=0;
+  function bar(x,y,z,w,h,d,color){
+    trim.setMatrixAt(index,new THREE.Matrix4().makeScale(w,h,d).setPosition(x,y,z));
+    trim.setColorAt(index++,new THREE.Color(color));
+  }
+  for(const s of [-1,1]){
+    bar(s*.91,.22,0,.045,.045,2.02,neon);
+    bar(s*.62,.99,1.96,.055,.29,.12,carbon);
+    for(let i=0;i<3;i++)bar(s*(.36+i*.135),.645,2.345,.113,.09,.055,0xff354b);
+  }
+  bar(0,1.14,1.96,1.92,.075,.29,carbon);
+  bar(0,1.13,2.11,1.89,.025,.02,neon);
+  bar(0,.23,2.25,1.62,.045,.04,neon);
+  model.add(trim);
+  // One additive footprint instead of a dynamic light or reflected render.
+  const pad=document.createElement('canvas');pad.width=96;pad.height=160;
+  const ctx=pad.getContext('2d');
+  ctx.scale(48,80);const grad=ctx.createRadialGradient(1,1,.28,1,1,1);
+  grad.addColorStop(0,'#2cfffade');grad.addColorStop(.48,'#00ffe2a6');grad.addColorStop(1,'#00aaff00');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,2,2);
+  const pool=new THREE.Mesh(new THREE.PlaneGeometry(5.5,8.4),new THREE.MeshBasicMaterial({
+    map:texture(pad),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));
+  pool.rotation.x=-Math.PI/2;pool.position.y=.052;pool.renderOrder=3;model.add(pool);
+  parkedFleet.set('drift',car);scene.add(model);syncVehicle(car);
+}
+function driftReturn(){
+  const car=parkedFleet.get('drift');
+  if(!car||state.driving&&vehicle===car||MS.active)return;
+  const [x,z,yaw]=car.stationParking;
+  if(Math.hypot(car.x-x,car.z-z)<2||Math.hypot(state.x-car.x,state.z-car.z)<35||
+    Math.hypot(state.x-x,state.z-z)>32||Math.hypot(state.x-x,state.z-z)<4)return;
+  if(!vehicleClear(x,z,yaw,car))return;
+  Object.assign(car,{x,z,yaw,vyaw:yaw,level:groundMesh(x,z),speed:0,slip:0,steer:0,visPitch:0,visRoll:0});
+  syncVehicle(car);
+}
+function driftStage(d){
+  let markers,shown=-1,tick=0;
+  function showGates(){
+    MS.pins=[];
+    markers.forEach((m,i)=>{
+      const g=DRIFT_GATES[(d.passes+i)%DRIFT_GATES.length],y=groundMesh(g.x,g.z);
+      m.position.set(g.x,y+.12,g.z);m.rotation.y=-g.yaw;
+      m.children[0].scale.x=2*g.half;
+      m.children[1].position.x=-g.half;m.children[2].position.x=g.half;
+      MS.pins.push([g.x,g.z]);
+    });
+    shown=d.passes;
+  }
+  return {text:'<b>FRÝDA DRIFT</b> · Rozjeď se a projeď tyrkysovou brankou smykem.',
+    enter(){
+      Object.assign(d,driftRun(vehicle));
+      MS.onCrash=()=>driftCrash(d);
+      markers=[0x35ffe1,0xffbc53].map((color,i)=>{
+        const m=new THREE.Group(),mat=new THREE.MeshBasicMaterial({color,toneMapped:false,transparent:true,opacity:i?.52:.94,depthWrite:false});
+        const geom=new THREE.BoxGeometry(1,1,1);
+        function add(x,y,z,w,h,l,a=0){
+          const o=new THREE.Mesh(geom,mat);o.position.set(x,y,z);o.scale.set(w,h,l);o.rotation.y=a;m.add(o);
+        }
+        add(0,0,0,1,.08,.23);
+        for(const s of [-1,1])add(s,1.15,0,.15,2.3,.15);
+        for(const s of [-1,1])add(s*.63,.025,-.75,1.65,.075,.24,-s*.64);
+        scene.add(m);return m;
+      });
+      showGates();
+    },
+    update(dt){
+      if(!state.driving||vehicle.kind!=='drift')return 'fail:Opustil jsi driftovací Camaro.';
+      if(Math.abs(vehicle.level-groundMesh(vehicle.x,vehicle.z))>2)return 'fail:Zůstaň pod estakádou.';
+      const result=driftStep(d,vehicle,dt);
+      if(result==='out')return 'fail:Odjel jsi z trati.';
+      if(result==='finish'){
+        if(!d.score)return 'fail:Bez bodů. V zatáčce krátce přibrzdi mezerníkem a projeď brankou ve smyku.';
+        d.record=d.score>driftBest;
+        if(d.record){driftBest=d.score;try{localStorage.setItem('fm-fryda-drift-v1',String(driftBest));}catch{}}
+        return 'done';
+      }
+      if(shown!==d.passes){
+        showGates();tick=0;
+        auSafe('ui',()=>auTone(d.last?520+70*d.chain:260,.14,.042,'sine',0,.1));
+      }
+      tick-=dt;
+      if(tick>0)return;
+      tick=.1;
+      const hint=d.hit?'Náraz · série přerušena':d.flash?(d.last?'+'+d.last+' bodů':'Bez smyku · série přerušena'):
+        d.pending>=6?'Smyk +'+Math.round(d.pending)+' · projeď brankou':'W + A/D · krátce mezerník';
+      msObjective('<b style="color:#51ffe2">FRÝDA DRIFT</b>　'+Math.ceil(d.left)+' s　<b>'+d.score+' b.</b>　×'+Math.max(1,d.chain)+
+        '<br><small>'+hint+' · Brána '+(d.passes%DRIFT_GATES.length+1)+'/10 · Rekord '+driftBest+'</small>');
+    },
+    exit(){
+      MS.onCrash=null;
+      for(const m of markers){scene.remove(m);m.children[0].geometry.dispose();m.children[0].material.dispose();}
+    }
+  };
+}
+
 const MISSIONS=[
+  {id:'fryda-drift',title:'Frýda Drift',giver:DRIFT_START,type:'Drift pod estakádou',
+    brief:'Na Poříčí u Frýdy. Nastup do fialového Camara. Za 75 s nasbírej co nejvíc bodů smykem v tyrkysových brankách. Oranžová je další. Série až ×5.',
+    reward:d=>Math.min(3500,Math.round(d.score*.4)),stages:[driftStage]},
   {id:'courier',title:'Křehká zásilka',giver:MS_SPOT.wolf,reward:1800,type:'Kurýr pod tlakem',
     brief:'Pan Wolf potřebuje dostat křehkou zásilku z Kauflandu na autobusové nádraží. Někdo o ní ví — počítej s pronásledovateli.',
     stages:[
@@ -43907,7 +44082,10 @@ function msGivers(){
     post.position.y=.08;g.add(post);
     const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,4,24,1,true),new THREE.MeshBasicMaterial({color:'#f2c94c',transparent:true,opacity:.12,blending:2,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
     pillar.position.y=2;g.add(pillar);
-    g.position.set(p[0],walkHeight(...p),p[1]);scene.add(g);return {m,g};});
+    if(m.id==='fryda-drift'){
+      post.scale.setScalar(3);pillar.visible=false;post.material.color.setHex(0x24dbcb);post.material.opacity=.09;
+    }
+    g.position.set(p[0],m.id==='fryda-drift'?groundMesh(...p):walkHeight(...p),p[1]);scene.add(g);return {m,g};});
 }
 
 // Lightweight optional street conversations; separate from jobs and combat.
@@ -44052,6 +44230,7 @@ function missionsInit(){
   list.innerHTML='<article><span class="cap">Práce ve městě</span><h2>Mise</h2><div id="msListBody"></div><button id="msListClose">Zavřít</button></article>';
   document.body.append(list);
   ms$('msListClose').onclick=()=>{list.hidden=true;};
+  driftGarage();
   msGivers();
   polGuard("street-talk",talk187Init);
   addEventListener('keydown',e=>{if(e.code==='KeyF')MS.holdF=true;});addEventListener('keyup',e=>{if(e.code==='KeyF')MS.holdF=false;});addEventListener('blur',()=>{MS.holdF=false;});
@@ -44068,7 +44247,7 @@ function missionsInit(){
 function msShowList(){
   const body=ms$('msListBody');
   body.innerHTML=MISSIONS.map(m=>{const n=MS.done[m.id]||0,d=msDist([msPlayer().x,msPlayer().z],m.giver);
-    return '<div class="msRow"><div><b>'+m.title+'</b><small>'+m.type+' · '+Math.round(d)+' m</small><p>'+m.brief+'</p></div><span class="'+(n?'ok':'')+'">'+(n?'✓ splněno'+(n>1?' ×'+n:''):(typeof m.reward==='number'?m.reward.toLocaleString('cs-CZ')+' Kč':'dle výkonu'))+'</span></div>';}).join('')
+    return '<div class="msRow"><div><b>'+m.title+'</b><small>'+m.type+' · '+Math.round(d)+' m</small><p>'+m.brief+(m.id==='fryda-drift'?' Rekord '+driftBest+' b.':'')+'</p></div><span class="'+(n?'ok':'')+'">'+(n?'✓ splněno'+(n>1?' ×'+n:''):(typeof m.reward==='number'?m.reward.toLocaleString('cs-CZ')+' Kč':'dle výkonu'))+'</span></div>';}).join('')
     +'<p class="msNote">Žluté sloupy ve městě označují zadavatele. Postav se do kruhu a stiskni <kbd>F</kbd>. Aktivní misi zrušíš <kbd>Shift</kbd>+<kbd>Backspace</kbd>.</p>';
   ms$('msList').hidden=false;
 }
@@ -44086,14 +44265,22 @@ function missionsFrame(dt){
   const money=MS.money.toLocaleString('cs-CZ')+' Kč';if(ms$('msMoney').textContent!==money)ms$('msMoney').textContent=money;
   // givers
   MS.offer=null;
+  driftReturn();
   const P=msPlayer();
   for(const {m,g} of MS.givers||[]){
     g.visible=!MS.active;
     if(MS.active)continue;
+    if(m.id==='fryda-drift'){
+      if(!MS.dead&&Math.hypot(P.x-m.giver[0],P.z-m.giver[1])<10&&Math.abs((P.level??groundMesh(P.x,P.z))-g.position.y)<2){
+        if(state.driving&&vehicle.kind==='drift'&&Math.abs(vehicle.speed)<2)MS.offer=m;
+        else msHint(state.driving&&vehicle.kind==='drift'?'Zastav u startu · Frýda Drift':'Frýda Drift · nastup do fialového Camara (E)');
+      }
+      continue;
+    }
     g.children[0].material.opacity=.55+.25*Math.sin(now*3);
     if(Math.hypot(P.x-m.giver[0],P.z-m.giver[1])<2.6)MS.offer=m;
   }
-  if(MS.offer)msHint('F · '+MS.offer.title+' ('+MS.offer.type+')');
+  if(MS.offer)msHint('F · '+MS.offer.title+(MS.offer.id==='fryda-drift'?' · rekord '+driftBest+' b.':' ('+MS.offer.type+')'));
   // active mission
   if(MS.active&&MS.stage){
     MS.t+=dt;
