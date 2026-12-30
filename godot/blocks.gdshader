@@ -2,10 +2,19 @@ shader_type spatial;
 render_mode cull_disabled;
 uniform float night=0.;
 varying float replacement_slot;
+varying vec2 finish_uv;
+uniform sampler2D roof_tiles : repeat_enable, filter_linear_mipmap;
+uniform sampler2D plaster_grain : repeat_enable, filter_linear_mipmap;
+uniform bool finishes=true;
 // UV2.x identifies the detailed replacement. Slot zero is always a plain block.
 uniform sampler2D replacements : filter_nearest, repeat_disable;
 void vertex(){
 	replacement_slot=UV2.x;
+	// Planar UVs from each face's tangent preserve the ridge direction.
+	vec2 slope=NORMAL.xz * inversesqrt(max(.00001,dot(NORMAL.xz,NORMAL.xz)));
+	vec2 tangent=vec2(slope.y,-slope.x);
+	finish_uv=UV.x< -1.5 ? vec2(dot(VERTEX.xz,tangent)/3.6,dot(VERTEX.xz,slope)/2.8)
+		: vec2(dot(VERTEX.xz,tangent)/4.5,VERTEX.y/9.);
 	if(UV2.x>.5 && textureLod(replacements,vec2((UV2.x+.5)/1024.,.5),0.).r>.5){
 		VERTEX=vec3(0.);
 	}
@@ -19,6 +28,17 @@ void fragment(){
 	NORMAL=n;
 	vec3 base=COLOR.rgb;
 	float detail=1.-smoothstep(24.,92.,length(VERTEX));
+	// Single-channel masks from the original HTML. Leave flat roof caps
+	// and all authored detailed buildings alone. Mipmaps filter grazing views.
+	if(finishes && detail>0.){
+		if(UV.x< -1.5){
+			float tile=texture(roof_tiles,finish_uv).r;
+			base*=mix(1.,clamp(tile*2.15,.58,1.42),detail);
+		}else if(UV.x>=0. || abs((INV_VIEW_MATRIX*vec4(n,0.)).y)<.2){
+			float plaster=texture(plaster_grain,finish_uv).r;
+			base*=mix(1.,clamp(plaster*2.0,.82,1.12),detail);
+		}
+	}
 	float pane=0.;
 	float glow=0.;
 	if(UV.x>=0.){

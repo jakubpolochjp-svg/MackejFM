@@ -672,6 +672,16 @@ var block_material=ShaderMaterial.new()
 func district_blocks():
 	block_material.shader=preload("res://blocks.gdshader")
 	block_material.set_shader_parameter("replacements",replacement_texture)
+	for key in ["roof_tiles","plaster_grain"]:
+		var mask=Image.new()
+		var status=mask.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/"+key+".fm"))
+		if status!=OK:
+			push_warning("Missing surface mask: "+key)
+			mask=Image.create(4,4,false,Image.FORMAT_R8)
+			mask.fill(Color(.5,.5,.5))
+		mask.convert(Image.FORMAT_R8)
+		mask.generate_mipmaps()
+		block_material.set_shader_parameter(key,ImageTexture.create_from_image(mask))
 	var records=JSON.parse_string(FileAccess.get_file_as_string("res://world/blocks.fm"))
 	for rec in records:
 		var b=StaticBody3D.new()
@@ -1709,6 +1719,7 @@ func _unhandled_input(e):
 		pitch=clamp(pitch+e.relative.y*.003,-.15,.85)
 
 func quality(low):
+	block_material.set_shader_parameter("finishes",not low)
 	economy=low
 	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
 	terrain.prioritize(actor,low)
@@ -2421,13 +2432,18 @@ func verify():
 			get_tree().quit(1)
 			return
 		quality(true)
-		if foliage.is_empty() or foliage[0].visibility_range_end!=34 or get_viewport().msaa_3d!=Viewport.MSAA_DISABLED:
+		if block_material.get_shader_parameter("finishes") or foliage.is_empty() or foliage[0].visibility_range_end!=34 or get_viewport().msaa_3d!=Viewport.MSAA_DISABLED:
 			get_tree().quit(1)
 			return
 		if not await settle(START):
 			get_tree().quit(1)
 			return
 		quality(false)
+		for key in ["roof_tiles","plaster_grain"]:
+			var tex=block_material.get_shader_parameter(key)
+			if not block_material.get_shader_parameter("finishes") or tex==null or tex.get_width()<128:
+				get_tree().quit(1)
+				return
 		for point in [Vector3(667,0,-1665),Vector3(1125,0,553),Vector3(-860,0,730),Vector3(715,0,-850),Vector3(590,0,-150),Vector3(420,0,65),Vector3(175,0,-130),Vector3(-140,0,95),START]:
 			if not await settle(point):
 				get_tree().quit(1)

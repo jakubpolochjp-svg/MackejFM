@@ -1545,3 +1545,11 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Přímý převod dvou původních exteriérových fasád ČSOB (984 trojúhelníků) s původními značkami; všech šest vnějších zkušebních paprsků k nápisům bez kolizního zakrytí.
 - Původní okresní soud 3206 včetně instancovaných vikýřů: 3 462 zdrojových trojúhelníků, po odstranění překryvu terasy (101 m²) a srovnání 16 původních žeber kupole na původní geometrii celkem 3 683 trojúhelníků. Zachován přesný původní právní mapový kolizní objem, jediný vizuální fallback nahrazen, žádný zásah do okolní zástavby. 6 paprsků na stěnách v Godot 30/60 Hz, veřejná terasa dosud bez samostatné podpory, Windows/GPU neověřeno.
 - Nadále se přenáší skutečná zdrojová geometrie a barvy před žádnou novou misi či rozšíření.
+
+## Blok 34.1 – povrchy zjednodušených budov a rozbalení textur
+
+- Dvě neutrální masky z původních rutin tileTexture a polPlaster (tools/capture_block_finishes.py). Jednokanálové textury s mipmapami. Vzor tašek běží podél hřebene ploch s UV značkou −2. Ploché střechy a detailní modely zůstávají beze změny. F4 v režimu Výkon obě vrstvy vypíná. Bez změny půdorysů, fyziky, dosahu mapy nebo misí.
+- Jedna příprava obrázku pro opakované odkazy téže budovy, samostatné materiály podle parametrů povrchu. Průchod slabými referencemi po 96 nových položkách. Test všech 903 detailních modelů zkontroloval 5 910 povrchů včetně 5 007 texturovaných a 3 103 unikátních map. Při samostatném dekódování každého z 751 okolních modelů bylo sdíleno 147 opakovaných odkazů.
+- Měření pomocí tools/benchmark_city_materials.gd v Godotu 4.7.2 bez vykreslování na jednom CPU s oknem 110 posledních modelů. Při shodných datech, 5 693 površích a pořadí ABBA BAAB činily časy A (01f71f2) 3,813 / 3,339 / 3,886 / 4,112 s, B 2,968 / 2,739 / 3,469 / 3,896 s. Průměr klesl o 13,7 %. Současně běžela další zátěž. Změnu FPS na Windows toto měření neurčuje.
+- Vykreslení v Godotu přes softwarový OpenGL Compatibility. Kontrola 15 původních pohledů a šesti stejných detailů před a po úpravě. Výběr je v screenshots/34.1. Test tools/test_finishes.gd potřebuje grafický režim a nastavený adresář TMPDIR.
+- Při kontrolní jízdě na 30 Hz s plnou dopravou zůstalo vzájemné čekání u Dobré na vzorcích 6666 a 809. Žádné boční kontakty, oba směry se nedokončily.

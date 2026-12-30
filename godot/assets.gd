@@ -1,6 +1,10 @@
 extends RefCounted
 
 var textures := {}
+# Scan weak entries periodically rather than on every cache miss.
+const PRUNE_INTERVAL=96
+var texture_prune_at=PRUNE_INTERVAL
+var variant_prune_at=PRUNE_INTERVAL
 var texture_lock=Mutex.new()
 var maps_lock=Mutex.new()
 var stats_lock=Mutex.new()
@@ -58,9 +62,10 @@ func cached_material(key):
 
 func trim_texture_cache():
 	texture_lock.lock()
-	if textures.size()>=96:
+	if textures.size()>=texture_prune_at:
 		for id in textures.keys():
 			if textures[id].get_ref()==null:textures.erase(id)
+		texture_prune_at=textures.size()+PRUNE_INTERVAL
 	texture_lock.unlock()
 
 func inline_key(data:PackedByteArray)->String:
@@ -148,9 +153,10 @@ func material_variant(base:Material,alpha:Dictionary,pbr:Dictionary)->Material:
 	if variants.has(key):
 		var cached=variants[key].get_ref()
 		if cached!=null:variant_hits+=1;return cached
-	if variants.size()>=96:
+	if variants.size()>=variant_prune_at:
 		for k in variants.keys():
 			if variants[k].get_ref()==null:variants.erase(k)
+		variant_prune_at=variants.size()+PRUNE_INTERVAL
 	var result=apply_pbr(apply_alpha(base,alpha),pbr)
 	variants[key]=weakref(result)
 	variant_creates+=1
@@ -181,6 +187,9 @@ func decode(id: String, walls = null):
 	var stream = StreamPeerBuffer.new()
 	stream.data_array = file.get_buffer(file.get_length()-8).decompress(size,FileAccess.COMPRESSION_DEFLATE)
 	var result = []
+	# Separate workers own separate batches. Materials can vary by surface,
+	# while the raw image only needs to be expanded once before upload.
+	var batch_images={}
 	var legacy_parts=[]
 	if legacy_facades.has(id):
 		var record=legacy_facades[id]
@@ -240,7 +249,14 @@ func decode(id: String, walls = null):
 				saved_faces+=int((near_ix.size()-far_ix.size())/3.)
 				stats_lock.unlock()
 		var tex_payload=read(stream)
-		var mat=decode_material(tex_payload)
+		var mat
+		if tex_payload.size()==25 and tex_payload[0]==64:
+			var image_key=tex_payload.slice(1).get_string_from_ascii()
+			if not batch_images.has(image_key):
+				batch_images[image_key]=decode_material(tex_payload)
+			mat=batch_images[image_key]
+		else:
+			mat=decode_material(tex_payload)
 		var props:Dictionary=alpha.get(str(part),{})
 		var pbr_props:Dictionary=pbr.get(str(part),{})
 		if not pbr_props.is_empty():
