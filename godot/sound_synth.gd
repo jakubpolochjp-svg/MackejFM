@@ -5,7 +5,7 @@ const SPECS={
 	"wind":[2.0,true], "engine":[1.0,true], "road":[1.0,true], "rail":[2.0,true],
 	"step_soft":[.18,false], "step_hard":[.18,false], "horn":[.38,false],
 	"brake":[.36,false], "ui":[.09,false], "pulse":[.19,false], "confirm":[.15,false],
-	"bump":[.27,false]
+	"bump":[.27,false], "rail_cabin":[2.0,true], "rail_door":[.62,false], "rail_brake":[.85,false]
 }
 static func make(name:String) -> AudioStreamWAV:
 	assert(SPECS.has(name))
@@ -35,6 +35,16 @@ static func make(name:String) -> AudioStreamWAV:
 			"rail":
 				var clack=exp(-fposmod(t,.25)*32.)
 				sample=.12*sin(TAU*42*t)+.18*slow_noise+.16*clack*smooth_noise+.09*clack*sin(TAU*155*t)
+			"rail_cabin":
+				var bump=exp(-fposmod(t,.5)*14.)
+				sample=.16*sin(TAU*38*t)+.06*sin(TAU*76*t)+.23*slow_noise+.10*bump*smooth_noise
+			"rail_door":
+				var slide=smoothstep(.02,.07,t)*(1.-smoothstep(.42,.52,t))
+				var latch=exp(-pow((t-.52)/.035,2.))
+				sample=.23*slide*smooth_noise+.10*slide*n+.24*latch*sin(TAU*112*t)
+			"rail_brake":
+				var release=smoothstep(.015,.05,t)*(1.-smoothstep(.48,.85,t))
+				sample=release*(.28*smooth_noise+.12*n+.085*sin(TAU*(780*t-180*t*t)))
 			"step_soft":sample=env*(.32*smooth_noise+.08*n+.15*sin(TAU*74*t)*exp(-t*18.))
 			"step_hard":sample=env*(.23*n+.28*smooth_noise+.10*sin(TAU*125*t)*exp(-t*22.))
 			"horn":sample=env*(.31*sin(TAU*420*t)+.18*sin(TAU*525*t)+.07*sin(TAU*840*t))

@@ -721,3 +721,25 @@ auty bez jejich kontaktu; max. odchylka 1,479 m.
 Rozpočet 2/1 aut a 9/5 chodců, nezávislé odpojení
 zachovává sousední populační zóny. Vizuální a Windows
 výkonová kontrola nadále zbývá.
+
+### Etapa 14 / cestující ve vlaku a zvuk Regionovy
+Ověřena celá existující služba Frýdek-Místek–Dobrá
+a zpět v hlavní scéně, skutečné volání train.tick,
+lokálního obyvatelstva, streamingu, cesty kamery a
+zvuku při pravidelném fyzikálním kroku 1/60 s.
+Obě délky 5 282,3445 m, dohromady 10 564,689 m.
+Simulovaný čas 311,13 s tam (počáteční čekání 4 s),
+332,28 s zpět (čekání 25 s), nejvyšší rychlost 79,992
+km/h. Nejde o ověřený skutečný jízdní řád. 643 kontrol
+kamery a poloh vozů podél celé trasy; nástup z mapy,
+zamítnutí výstupu za jízdy, bezpečné vystoupení a
+stání na podlaze obou nástupišť, zpáteční nástup.
+Služba ani její osa `service.fm` nezměněny.
+Tři další původní procedurální efekty: vnitřní ruch
+vlaku (2s smyčka), dveře (0,62s) a zastavovací
+brzdění (0,85s), celkem 15 efektů. Ve vlaku tlumený
+vnější vítr a železnice; mimo vůz se interiér ztiší.
+4 dveřní a 2 brzdové události při celém testu,
+bez opakování brzdového efektu v zastavení. Test
+PCM, smyček, dynamiky hlasitosti, poloh, pause/mute,
+poslech skutečného mixu a GPU/Windows stále neověřeny.

@@ -6,7 +6,7 @@ func run():
 	var s=preload("res://city_audio.gd").new()
 	root.add_child(s)
 	s.initialize()
-	assert(s.banks.size()==12 and s.emitters.size()==9)
+	assert(s.banks.size()==15 and s.emitters.size()==11)
 	for name in bank.SPECS:
 		var stream:AudioStreamWAV=s.banks[name]
 		var pcm=stream.data
@@ -41,6 +41,17 @@ func run():
 	assert(s.event_counts.get("step_hard",0)==1)
 	s.effect("pulse","world_fx",a,.5)
 	assert(s.event_counts.get("pulse",0)==1)
+	s.tick(.016,a,a,0.,false,t,12.,t,-1.,false,true,false,false,true)
+	assert(s.emitters.rail_cabin.volume_db>-20. and s.emitters.wind.volume_db< -20.)
+	assert(s.event_counts.get("rail_brake",0)==0)
+	s.tick(.016,a,a,0.,false,t,0.,t,-1.,false,true,false,false,true)
+	assert(s.event_counts.get("rail_brake",0)==1)
+	s.tick(.016,a,a,0.,false,t,0.,t,-1.,false,true,false,false,true)
+	assert(s.event_counts.rail_brake==1)
+	s.tick(.016,a,a,0.,false,t,0.,t,-1.,false,true,false,true,false)
+	assert(s.emitters.rail_cabin.volume_db<= -70.)
+	s.effect("rail_door","train_fx",t,.38)
+	assert(s.event_counts.get("rail_door",0)==1 and s.emitters.train_fx.position==t)
 	await process_frame
 	s.set_paused(true)
 	assert(s.paused)

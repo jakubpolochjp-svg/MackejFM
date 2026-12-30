@@ -1060,6 +1060,7 @@ func board(express):
 	player.collision_layer=0
 	player.collision_mask=0
 	train.riding=true
+	city_sound.effect("rail_door","train_fx",train.point(train.distance),.38)
 	heading=1.13
 	pitch=.22
 	prioritize(train.point(train.distance))
@@ -1067,6 +1068,7 @@ func board(express):
 func leave_train():
 	if train.dwell<=0:return
 	train.riding=false
+	city_sound.effect("rail_door","train_fx",train.point(train.distance),.38)
 	var stop=train.platform()
 	prioritize(stop)
 	player.position=stop+Vector3.UP*.51
@@ -1447,7 +1449,7 @@ func update_city_sound(dt,run=false,brake=false):
 	if patch!=null:
 		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
-	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and (driving or player.is_on_floor()))
+	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and (driving or player.is_on_floor()),train.riding)
 
 func _physics_process(dt):
 	flush_mask()
