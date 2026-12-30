@@ -1517,3 +1517,11 @@ bez brzdy a s vozidlem v příštích 2/4/6 metrech. Žádné úpravy
 3. Vychytávky a další mise až po fyzice a městě; dřívější úkoly se nerozbíjejí.
 
 První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturovaných povrchů, 107 771 trojúhelníků, celkem 900 detailních objektů. Pět atomických skupin, jednoznačná mapa, 28 fyzikálních průsečíků a 14 fyzických chodeckých kontaktů při 30 i 60 Hz; odnačtení a obnovení. Zdrojové GLB zůstávají nedotčeny. Nepřesnost maskových kolizních hmot je přiznaná, skutečný Windows/GPU render a 30 FPS neověřeny.
+
+## Blok 31 – opravy a parity s HTML
+- Přeneseny přesné původní AO a glass tagy všech 31 modelů náměstí, odstraněna domnělá plošná mřížka emisí a periodický šum. Přesná mapa vrcholů 1 038 988, sklo 6 728.
+- Původní Rubikova skutečně extrahovaná z funkčních rutin HTML: 50 802 portovaných trojúhelníků, horní plocha s původními stěnami a zábradlími, zachované spodní komunikace a odříznuté překryvy. Tři reálné trasy obou výšek při 30/60 Hz bez kontaktu.
+- Tři nové Novodvorská modely 3061/3062/3064, ve hře celkem 903 detailních objektů.
+- Q NEON na výslovný pokyn zcela zrušen; zlepšena reakce vysokorychlostního řízení, ruční brzda s maximálním mírným smykem .184 rad, měkčí originální provizorní zvuky.
+- Další priorita: vizuální shoda náměstí, Radniční1148 včetně veřejných exteriérových prvků, skutečné HTML assety/terén/detaily. Po funkčním městě fyzika dalších vozidel, žádná nová mise.
+- Dlouhá zpáteční jízda odhalila kontakt s horním okrajem původní spodní stěny. Upraven výhradně kolizní okraj 166 vrcholů pod skutečnou horní plochu dle původního HTML pravidla oddělení úrovní; viditelná geometrie nezměněna. Retest obou zpátečních jízd 6,597 km při 30/60 Hz, nulový boční kontakt, krátký podjezd i horní trasa znovu prošly.

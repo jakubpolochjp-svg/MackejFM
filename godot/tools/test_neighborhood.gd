@@ -23,6 +23,6 @@ func _init():
 			faces+=mesh.surface_get_array_index_len(i)/3
 		assert(faces==int(row[5]),row[0])
 		total+=faces
-	assert(total==1439751 and keys.size()==748 and proxy.size()==742)
+	assert(total==1461554 and keys.size()==751 and proxy.size()==745)
 	print("PASS additional models ",keys.size()," triangles ",total," LOD saving ",lib.saved_faces," mapped replacements ",proxy.size())
 	quit()

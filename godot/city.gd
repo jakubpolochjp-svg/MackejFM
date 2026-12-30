@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="30 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="31 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -17,6 +17,8 @@ var chassis:MeshInstance3D
 var rotation_wheel=0.
 var steering=0.
 var speed = 0.0
+var road_slip=0.
+const HANDBRAKE_SLIP_MAX=.184 # 20% of isolated drift controller max (.92 rad), game tuning only
 var traffic_wait=preload("res://traffic_wait.gd").new()
 var heading = 0.0
 var pitch = 0.15
@@ -127,7 +129,6 @@ var bus_pilot=preload("res://bus_pilot.gd").new()
 var mistek_square=preload("res://mistek_square.gd").new()
 var east=preload("res://outskirts.gd").new()
 var city_sound=preload("res://city_audio.gd").new()
-var practice=preload("res://arcade_range.gd").new()
 
 func patch_at(point:Vector2):
 	for entry in terrain_patches.values():
@@ -686,20 +687,31 @@ func district_blocks():
 var bridge_cells={}
 var bridge_check=Vector3.ZERO
 func bridges():
-	for cell in JSON.parse_string(FileAccess.get_file_as_string("res://world/bridge_cells.fm")):
+	for cell in JSON.parse_string(FileAccess.get_file_as_string("res://world/rubik_bridge_cells.fm")):
 		bridge_cells[Vector2i(cell[0],cell[1])]=true
 	var b=StaticBody3D.new()
 	b.collision_layer=5
 	add_child(b)
-	var deck=display_mesh("decks",b,Vector3.ZERO)
+	var deck=display_mesh("rubik_adjusted_decks",b,Vector3.ZERO)
 	var mat=ShaderMaterial.new()
 	mat.shader=preload("res://bridge.gdshader")
 	deck.material_override=mat
 	var collision=deck.mesh.create_trimesh_shape()
 	collision.backface_collision=true
 	shape(b,collision,Vector3.ZERO)
-	display_mesh("girders",self,Vector3.ZERO)
-	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/piers.fm"))
+	display_mesh("rubik_adjusted_girders",self,Vector3.ZERO)
+	# The precise upper plate exported from the existing HTML source, rather
+	# than overlapping interpolated ribbons. Original lower deck remains.
+	var plate=StaticBody3D.new();plate.name="RubikLegacyPlate";plate.collision_layer=5;add_child(plate)
+	var surface=display_mesh("rubik_plate",plate,Vector3.ZERO)
+	var exact_shape=surface.mesh.create_trimesh_shape();exact_shape.backface_collision=true;shape(plate,exact_shape,Vector3.ZERO)
+	var structure=StaticBody3D.new();structure.name="RubikLegacyStructures";add_child(structure)
+	display_mesh("rubik_structures",structure,Vector3.ZERO)
+	display_mesh("rubik_details",self,Vector3.ZERO)
+	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik_structure_collision.fm").to_vector3_array()
+	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
+	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)
+	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/rubik_piers.fm"))
 	bridge_check=Vector3(data[0][0],data[0][1],data[0][2])
 	var concrete=StandardMaterial3D.new()
 	concrete.albedo_color=Color("908c80")
@@ -1123,10 +1135,6 @@ func interface():
 	district.hide()
 	district.action_requested.connect(map_action)
 	district.visibility_changed.connect(map_visibility_changed)
-	layer.add_child(practice)
-	practice.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	practice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	practice.hide()
 	layer.add_child(settings)
 	settings.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	settings.initialize(self)
@@ -1165,7 +1173,6 @@ func reset():
 	life.external_bus=null
 	jump_requested=false
 	player.floor_snap_length=.45
-	practice.finish()
 	city_sound.reset_motion()
 	trail.clear()
 	rescue_requested=false
@@ -1203,6 +1210,7 @@ func reset():
 	rotation_wheel=0.
 	steering=0.
 	speed=0
+	road_slip=0.
 	suspension(1.,0.,0.)
 	heading=-.72
 	pitch=.16
@@ -1230,6 +1238,7 @@ func interact():
 		heading=car.rotation.y
 		pitch=.22
 	elif abs(speed)<.7:
+		road_slip=0.
 		for side in [-1,1]:
 			var exit_point=on_floor(car.position+car.basis.x*2*side)
 			var floor_hit=bridge_at(car.position+car.basis.x*2*side)
@@ -1603,15 +1612,6 @@ func _unhandled_input(e):
 	if settings.active:
 		if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode in [KEY_F10,KEY_ESCAPE]:settings.close()
 		return
-	if practice.active:
-		if e is InputEventKey and e.pressed and not e.echo:
-			match e.physical_keycode:
-				KEY_F6:city_sound.toggle_mute();save_preferences();return
-				KEY_F7:city_sound.set_volume(city_sound.volume-.1);save_preferences();return
-				KEY_F8:city_sound.set_volume(city_sound.volume+.1);save_preferences();return
-				KEY_F12:capture_gameplay();return
-		practice.handle_input(e)
-		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if district.visible and e.physical_keycode in [KEY_SPACE,KEY_E,KEY_G,KEY_BACKSPACE]:return
 		if district.visible and map_action(e.physical_keycode):return
@@ -1650,11 +1650,7 @@ func _unhandled_input(e):
 			KEY_F9: toggle_frame_benchmark()
 			KEY_F10: settings.open()
 			KEY_H:
-				if driving and not district.visible:city_sound.effect("horn","car_fx",car.position,.43)
-			KEY_Q:
-				if not driving and not train.riding and not bus_pilot.riding and not district.visible and not drift.active:
-					practice.begin(city_sound)
-					city_sound.set_paused(true,true)
+				if driving and not district.visible:city_sound.effect("horn","car_fx",car.position,.23)
 	if e is InputEventMouseButton and e.pressed and not district.visible:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if e is InputEventMouseMotion and not district.visible and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		heading-=e.relative.x*.003
@@ -1739,15 +1735,19 @@ func drive(dt,throttle,steer,brake):
 		else:drift_drive(dt,throttle,steer,brake)
 		return
 	var v=absf(speed)
-	var limit=lerpf(.53,.14,smoothstep(3.,19.,v))
-	steering=move_toward(steering,-steer*limit,dt*(1.9 if absf(steer)<.01 else 1.38))
+	var high=smoothstep(14.,22.,v)
+	var limit=lerpf(.53,.14,smoothstep(3.,19.,v))*lerpf(1.,.86,high)
+	var steer_rate=lerpf(1.38,.90,high)
+	var center_rate=lerpf(1.9,2.25,high)
+	steering=move_toward(steering,-steer*limit,dt*(center_rate if absf(steer)<.01 else steer_rate))
 	var opposing=throttle*speed<0
 	var forward=-car.basis.z
 	var front=road_height(car.position+forward*1.343)
 	var back=road_height(car.position-forward*1.343)
 	var slope=clampf((front-back)/2.686,-.32,.32)
+	var sliding=brake and absf(steer)>.15 and v>4. and speed>0.
 	if brake or opposing:
-		speed=move_toward(speed,0.,dt*(12.5 if brake else 8.))
+		speed=move_toward(speed,0.,dt*(10. if sliding else (12.5 if brake else 8.)))
 	else:
 		var acceleration=throttle*(5.8 if throttle>0 else 3.4)
 		var resistance=.58+.0095*v*v
@@ -1757,9 +1757,12 @@ func drive(dt,throttle,steer,brake):
 		speed=clampf(speed,-6.,22.)
 	var yaw=speed*tan(steering)/2.686
 	var grip=8.4/maxf(v,1.)
-	car.rotation.y+=clampf(yaw,-grip,grip)*dt
-	car.velocity=-car.basis.z*speed+Vector3.DOWN*2
-	if absf(speed)>1:heading=lerp_angle(heading,car.rotation.y,minf(dt*4,1))
+	var turn=clampf(yaw,-grip,grip)
+	car.rotation.y+=turn*dt
+	var slip_target=clampf(turn*.35,-HANDBRAKE_SLIP_MAX,HANDBRAKE_SLIP_MAX) if sliding else 0.
+	road_slip=move_toward(road_slip,slip_target,dt*(.65 if sliding else 1.1))
+	car.velocity=Vector3.FORWARD.rotated(Vector3.UP,car.rotation.y-road_slip)*speed+Vector3.DOWN*2
+	if absf(speed)>1:heading=lerp_angle(heading,car.rotation.y-road_slip*.35,minf(dt*4,1))
 
 # Playable union, not the bounding box. Five-metre safety apron
 # everywhere except an attached seam, where the base and extension join.
@@ -1865,7 +1868,7 @@ func motion(dt,throttle,steer,brake,run):
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit    Backspace  vyprostit"%int(abs(speed)*3.6)
 	else:
 		var dist=player.position.distance_to(car.position)
-		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     Q  arkáda     F10  pauza"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
+		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     F10  pauza"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
 
 		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
 
@@ -1914,6 +1917,7 @@ func recover():
 		car.position.y+=.04
 		car.velocity=Vector3.ZERO
 		speed=0.
+		road_slip=0.
 		steering=0.
 		heading=car.rotation.y
 		trail.resize(i+1)
@@ -1987,7 +1991,7 @@ func capture_gameplay():
 	var image=get_viewport().get_texture().get_image()
 	var base=screenshot.make_base(int(Time.get_unix_time_from_system()),Time.get_ticks_msec())
 	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
-	var mode="arcade" if practice.active else ("bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk")))
+	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
 	var meta={"gameBuild":BUILD_LABEL,"mode":mode,"economy":economy,"gameHour":cycle.hour,"actor":[actor.x,actor.y,actor.z],"camera":[camera.position.x,camera.position.y,camera.position.z],"windowPixels":[DisplayServer.window_get_size().x,DisplayServer.window_get_size().y]}
 	if screenshot.save_image(image,base,meta):
 		rescue_note="Snímek uložen • fm-screenshots/"+screenshot.last_path.get_file()
@@ -2009,7 +2013,7 @@ func _process(dt):
 	# before a cold broadphase query, even with multiple physics substeps.
 	if travel_phase==2:travel_phase=1
 	if not frame_monitor.enabled:return
-	var active=not district.visible and not settings.active and not practice.active and travel_phase==0 and not travel_resume_pending and not screenshot.pending
+	var active=not district.visible and not settings.active and travel_phase==0 and not travel_resume_pending and not screenshot.pending
 	if not active:
 		frame_monitor.pause();frame_hud.hide();return
 	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
@@ -2029,7 +2033,7 @@ func _physics_process(dt):
 		walk_marker.hide()
 		city_sound.set_paused(true)
 		return
-	task_hud.visible=show_tasks and not district.visible and not practice.active
+	task_hud.visible=show_tasks and not district.visible
 	task_refresh+=dt
 	if task_refresh>=.2:
 		task_refresh=0.
@@ -2037,12 +2041,6 @@ func _physics_process(dt):
 		var walk_message=walk_task.message(Vector3.FORWARD.rotated(Vector3.UP,heading))
 		var guidance=walk_message if not walk_message.is_empty() else road_message
 		task_hud.text=tasks.message()+("\n"+guidance if not guidance.is_empty() else "")
-	if practice.active:
-		traffic_wait.reset()
-		drive_dashboard.hide()
-		walk_marker.hide()
-		practice.tick(dt)
-		return
 	if district.visible:
 		traffic_wait.reset()
 		drive_dashboard.hide()

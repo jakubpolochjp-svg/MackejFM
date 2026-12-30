@@ -1,16 +1,19 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform float night=0.;
-varying vec3 pos;
+varying float replacement_slot;
 // UV2.x identifies the detailed replacement. Slot zero is always a plain block.
 uniform sampler2D replacements : filter_nearest, repeat_disable;
 void vertex(){
-	pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+	replacement_slot=UV2.x;
 	if(UV2.x>.5 && textureLod(replacements,vec2((UV2.x+.5)/1024.,.5),0.).r>.5){
 		VERTEX=vec3(0.);
 	}
 }
 void fragment(){
+	// Fragment guard also prevents a detailed model/fallback depth conflict
+	// if a Compatibility driver does not collapse a vertex as expected.
+	if(replacement_slot>.5 && texture(replacements,vec2((replacement_slot+.5)/1024.,.5)).r>.5)discard;
 	vec3 n=normalize(NORMAL);
 	if(!FRONT_FACING)n=-n;
 	NORMAL=n;
@@ -26,7 +29,8 @@ void fragment(){
 		float frame=(1.-edge.x)*(1.-edge.y)*step(.15,UV.y);
 		vec2 inner=smoothstep(vec2(.23,.26)-aa,vec2(.23,.26)+aa,d);
 		pane=(1.-inner.x)*(1.-inner.y)*step(.15,UV.y)*smoothstep(.0,.025+aa.x,d.x);
-		float lit=fract(dot(floor(pos/vec3(6.,3.2,6.)),vec3(.39,.73,.47)));
+		// A complete window has one seed; no world-grid divisions inside it.
+		float lit=fract(dot(floor(UV),vec2(.39,.73)));
 		glow=pane*night*step(.67,lit);
 		float sill=(1.-smoothstep(.26,.31,d.x))*(1.-smoothstep(.009,.028,abs(repeat_uv.y-.226)))*step(.15,UV.y);
 		float lintel=(1.-smoothstep(.25,.28,d.x))*(1.-smoothstep(.012,.065,abs(repeat_uv.y-.803)));
@@ -36,10 +40,8 @@ void fragment(){
 		base=mix(base,mix(vec3(.12,.17,.22),vec3(.31,.38,.43),repeat_uv.y),pane);
 		base*=mix(.58,1.,smoothstep(.05,.13,UV.y));
 	}else{
-		float tile=fract(pos.y*5.7);
-		float seam=1.-smoothstep(.03,.11,abs(tile-.5));
-		base*=.95+.045*sin(pos.z*5.+pos.x*3.);
-		if(UV.x< -1.5)base*=1.-detail*.19*seam;
+		// No fake stripes across solid gables, roof planes or blank facades.
+		base*=.97;
 	}
 	ALBEDO=base;
 	ROUGHNESS=mix(.91,.28,pane);

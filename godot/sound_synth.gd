@@ -3,7 +3,7 @@ extends RefCounted
 const RATE=22050
 const SPECS={
 	"wind":[2.0,true], "engine":[1.0,true], "road":[1.0,true], "rail":[2.0,true],
-	"step_soft":[.18,false], "step_hard":[.18,false], "horn":[.38,false],
+	"step_soft":[.20,false], "step_hard":[.18,false], "run_soft":[.19,false], "run_hard":[.18,false], "horn":[.42,false],
 	"brake":[.36,false], "ui":[.09,false], "pulse":[.19,false], "confirm":[.15,false],
 	"bump":[.27,false], "rail_cabin":[2.0,true], "rail_door":[.62,false], "rail_brake":[.85,false],
 	"bus_engine":[2.0,true], "bus_door":[.72,false], "bus_brake":[.58,false]
@@ -20,11 +20,15 @@ static func make(name:String) -> AudioStreamWAV:
 	samples.resize(count)
 	var smooth_noise=0.
 	var slow_noise=0.
+	var sole_noise=0.
+	var body_noise=0.
 	for i in count:
 		var t=float(i)/RATE
 		var n=rng.randf_range(-1.,1.)
 		smooth_noise=lerpf(smooth_noise,n,.15)
 		slow_noise=lerpf(slow_noise,n,.025)
+		sole_noise=lerpf(sole_noise,n,.23)
+		body_noise=lerpf(body_noise,n,.07)
 		var env=minf(1.,t/.009)*pow(maxf(0.,1.-t/duration),1.6) if not looping else 1.
 		var sample=0.
 		match name:
@@ -57,9 +61,22 @@ static func make(name:String) -> AudioStreamWAV:
 			"rail_brake":
 				var release=smoothstep(.015,.05,t)*(1.-smoothstep(.48,.85,t))
 				sample=release*(.28*smooth_noise+.12*n+.085*sin(TAU*(780*t-180*t*t)))
-			"step_soft":sample=env*(.32*smooth_noise+.08*n+.15*sin(TAU*74*t)*exp(-t*18.))
-			"step_hard":sample=env*(.23*n+.28*smooth_noise+.10*sin(TAU*125*t)*exp(-t*22.))
-			"horn":sample=env*(.31*sin(TAU*420*t)+.18*sin(TAU*525*t)+.07*sin(TAU*840*t))
+			"step_soft","step_hard","run_soft","run_hard":
+				# Rounded heel + toe contact; filtered sole scuff, no white-noise
+				# slap or sustained bright resonant ringing. Temporary original SFX.
+				var hard=name.ends_with("hard");var running=name.begins_with("run")
+				var heel=(1.-exp(-t*210.))*exp(-t*(28. if running else 23.))
+				var toe_t=maxf(0.,t-(.047 if running else .064))
+				var toe=(1.-exp(-toe_t*130.))*exp(-toe_t*37.)
+				var scuff=smoothstep(.018,.04,t)*(1.-smoothstep(.09,.17,t))
+				var thud=sin(TAU*(60.*t+110.*t*t))*exp(-t*47.)*(1.-exp(-t*180.))
+				sample=(.66*body_noise*heel+.30*sole_noise*toe+.08*thud+(.10 if hard else .18)*scuff*sole_noise)*(1.12 if running else .82)
+			"horn":
+				# Two gently saturated diaphragm tones with soft onset/release.
+				var horn_env=smoothstep(0.,.025,t)*(1.-smoothstep(.31,.42,t))
+				var f1=405.;var f2=492.
+				var tone=.23*sin(TAU*f1*t)+.20*sin(TAU*f2*t)+.075*sin(TAU*f1*2.*t)+.055*sin(TAU*f2*2.*t)+.035*sin(TAU*f1*3.*t)
+				sample=horn_env*tanh(tone*1.25)*(.96+.04*sin(TAU*8.*t))
 			"brake":sample=env*(.24*n+.22*smooth_noise+.12*sin(TAU*(620*t-180*t*t)))
 			"ui":sample=env*(.29*sin(TAU*640*t)+.08*smooth_noise)
 			"pulse":sample=env*(.34*sin(TAU*(185*t+1900*t*t))+.13*smooth_noise)
