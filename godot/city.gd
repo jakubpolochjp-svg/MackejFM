@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="42 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="43 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -749,6 +749,24 @@ func district_blocks():
 				court.mesh.surface_set_material(i,mat)
 			m.hide()
 
+func add_zamecke_retaining_wall():
+	var meta=JSON.parse_string(FileAccess.get_file_as_string("res://world/html_zamecke_wall_meta.fm"))
+	assert(meta.schema==1 and meta.id=="html_zamecke_wall")
+	assert(FileAccess.get_sha256("res://world/html_zamecke_wall.fm")==meta.packedSHA256)
+	var b=StaticBody3D.new();b.name="ZameckeRetainingWall"
+	add_child(b)
+	b.position=Vector3(meta.anchor[0],meta.anchor[1],meta.anchor[2])
+	var m=display_mesh(meta.id,b,Vector3.ZERO)
+	assert(m.mesh.surface_get_array_index_len(0)/3==int(meta.sourceFaces))
+	m.visibility_range_end=300.
+	m.visibility_range_end_margin=22.
+	var payload=FileAccess.get_file_as_bytes("res://world/html_zamecke_wall_collision.fm")
+	assert(assets.inline_key(payload)=="inline:"+String(meta.collisionSHA256))
+	var f=payload.to_vector3_array()
+	assert(f.size()==int(meta.collisionTriangles)*3)
+	var c=ConcavePolygonShape3D.new();c.set_faces(f);c.backface_collision=true
+	shape(b,c,Vector3.ZERO)
+
 var bridge_cells={}
 var bridge_check=Vector3.ZERO
 func bridges():
@@ -1086,6 +1104,7 @@ func _ready():
 		track.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.visibility_range_end=215
 	display_mesh("props",self,Vector3.ZERO)
+	add_zamecke_retaining_wall()
 	add_child(cycle)
 	add_child(streetlights)
 	streetlights.initialize(self)

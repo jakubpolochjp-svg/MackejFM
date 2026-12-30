@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 42 – Zámecké náměstí: inventura 250 m a dva původní maloobchodní exteriéry.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 43 – Zámecké náměstí: původní zámecká zeď a kontrola vlastních modelů.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -65,6 +65,14 @@ Přímý převod dvou skutečných původních HTML objektů: Kaufland na Revolu
 Samostatná fyzikální kontrola celé zóny skutečně načetla všech 135 detailních meshů (1 698 788 trojúhelníků a 139 texturovaných povrchů; souhrn, nikoli současné vykreslení všech modelů). Zámek samotný je stále původní 125 137trojúhelníkový model včetně původních barev a tagů. První fyzický test veřejného zámeckého průchodu odhalil nízký kolizní práh při konci původní vstupní trasy. Opravena pouze 3,04m zdrojový veřejný otvor, selektivně 24 kolmých podzemních základových trojúhelníků (6 zachovaných fragmentů mimo otvor); vlastní vizuální model a ostatní stěny beze změny. Skutečná původní trasa cca 15,1 m oběma směry po odnačtení a načtení, nikoli otevření neveřejných prostor.
 
 Podrobný rozsah a přesná vlastní ID: `tools/zamecke_zone_qa.json`, zdrojový převod `tools/zamecke_retail_qa.json`; další práce v této zóně pokračuje, žádné prohlášení o dokončeném 250m území.
+
+## Etapa 43 – zámecká zeď a ověření vlastních zdrojů
+
+Přímý převod skutečné původní `zam229Wall()` podél Zámecké: 19 úseků, 59,4 m původních staničení (61,94 m podél skutečné zdi), 771 kamenných čel, 279 železných prutů, 5 941 zdrojových trojúhelníků a původní barvy. Fyzický obal vychází přímo ze zdrojové bariéry ±0,32 m; odstup jeho hrany od osy silnice nejméně 3,408 m, bez zásahu do cizího mapového domu. 19 skutečných kolizních paprsků, tři zastavení skutečné pěší postavy a fyzická jízda autem cca 64,4 m tam i zpět bez boční kolize při 30/60 fyzikálních Hz. Původní kamenná zeď se již nevydává za pouhou plánovanou práci.
+
+Dodatečně prověřený uživatelův původní balík pracovních modelů z 19.–22.12. V aktuální zóně **113 z 113 odpovídajících modelů již bylo skutečným zdrojem aktivních modelů**; shodné model ID i počty trojúhelníků. Všech 61 texturovaných povrchů (69 974 texturovaných trojúhelníků) má v zabalených datech přesně stejné zdrojové obrazové bajty jako původní GLB. U těchto 61 povrchů s jednoznačnou zdrojovou identitou obnoven přesný původní roughness/metallic; ostatní zasklení a materiálové vlastnosti zůstávají zatím samostatná kontrola. Žádné privátní zálohy nebyly vloženy do repozitáře. Reprodukovatelná kontrola `tools/zamecke_source_archive_qa.json`, `tools/test_zamecke_source_archive.gd`.
+
+Počet budov v zóně se nemění: 135/163 detailů, 28 stále zástupných. Zeď je samostatný krajinný prvek. Pokračujeme pouze v této zóně, dokud není dotažena, bez dalších misí či změn rozsahu. Windows/GPU a min. 30 FPS stále nejsou ověřeny.
 
 ## Co vyzkoušet nejdřív
 

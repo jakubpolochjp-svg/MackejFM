@@ -43,6 +43,12 @@ func _init():
 		var pbr_data=JSON.parse_string(FileAccess.get_file_as_string("res://world/material_pbr.fm"))
 		assert(pbr_data.schema==1)
 		surface_pbr=pbr_data.models
+	if FileAccess.file_exists("res://world/zamecke_archived_texture_pbr.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_archived_texture_pbr.fm"))
+		assert(data.schema==1)
+		for id in data.models:
+			assert(not surface_pbr.has(id))
+		surface_pbr.merge(data.models)
 	if FileAccess.file_exists("res://world/daisy_import_pbr.fm"):
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/daisy_import_pbr.fm"))
 		assert(data.schema==1)
@@ -292,7 +298,9 @@ func decode(id: String, walls = null):
 		var props:Dictionary=alpha.get(str(part),{})
 		var pbr_props:Dictionary=pbr.get(str(part),{})
 		if not pbr_props.is_empty():
-			if pbr_props.imageKey==null:assert(tex_payload.is_empty(),id)
+			if pbr_props.has("inlineSHA256"):
+				assert(not tex_payload.is_empty() and inline_key(tex_payload)=="inline:"+String(pbr_props.inlineSHA256),id)
+			elif pbr_props.imageKey==null:assert(tex_payload.is_empty(),id)
 			else:assert(tex_payload.size()==25 and tex_payload.slice(1).get_string_from_ascii()==pbr_props.imageKey,id)
 		if props.is_empty() and pbr_props.is_empty() and (walls!=null or detail.has(id)) and mat is Material and mat==solid:mat=plaster
 		result.append([a,lods,mat,props,pbr_props])
