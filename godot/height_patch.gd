@@ -13,6 +13,16 @@ var rect=Rect2()
 var records={}
 var resident={}
 var data_cache={}
+# Keep a small immutable LRU of the expensive 2m mesh builds. Collision
+# height bytes still go through their source integrity check on every load.
+const DETAIL_CACHE_LIMIT=12
+var detail_cache={}
+var detail_order:Array[Vector2i]=[]
+var detail_cache_enabled=true
+var detail_fast_enabled=true
+static var dense_indices=PackedInt32Array()
+var detail_hits=0
+var detail_misses=0
 var distant={}
 var external_edges={}
 var last_cell=Vector2i(-999,-999)
@@ -157,23 +167,27 @@ func refresh_edge_meshes(edge:String):
 	var last_z=int(rect.size.y/96)-1
 	for key in records:
 		if not ((edge=="north" and key.y==0) or (edge=="south" and key.y==last_z) or (edge=="west" and key.x==0) or (edge=="east" and key.x==last_x)):continue
+		# External join normals changed. Never reuse an earlier edge mesh.
+		detail_cache.erase(key)
+		detail_order.erase(key)
 		if distant.has(key):
 			var mesh=mesh_for_tile(key,raw_tile(key),4)
 			if mesh==null:return false
 			distant[key].mesh=mesh
 		if resident.has(key) and resident[key].has_node("Surface"):
-			var mesh=mesh_for_tile(key,raw_tile(key))
+			var mesh=detail_mesh(key,raw_tile(key))
 			if mesh==null:return false
 			resident[key].get_node("Surface").mesh=mesh
 	return true
 
-func mesh_for_tile(key:Vector2i,values:PackedFloat32Array,step=1):
+func mesh_for_tile(key:Vector2i,values:PackedFloat32Array,step=1,fast=true):
 	var neighbours={}
 	for direction in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 		if records.has(key+direction):
 			var data=raw_tile(key+direction)
 			if data.size()!=NX*NZ:return null
 			neighbours[direction]=data
+	if step==1 and fast:return dense_mesh(key,values,neighbours)
 	var vertices=[]
 	var normals=[]
 	var uv=[]
@@ -235,6 +249,75 @@ func mesh_for_tile(key:Vector2i,values:PackedFloat32Array,step=1):
 	arrays[Mesh.ARRAY_INDEX]=indices
 	var mesh=ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+# The full-detail grid always uses the same row-major topology. Avoid
+# thousands of dictionary lookups, lambda calls and index-array allocations
+# on cold tile loads. This preserves the original exact vertex ordering.
+func dense_mesh(key:Vector2i,values:PackedFloat32Array,neighbours:Dictionary):
+	var vertices=PackedVector3Array()
+	var normals=PackedVector3Array()
+	var uv=PackedVector2Array()
+	vertices.resize(NX*NZ)
+	normals.resize(NX*NZ)
+	uv.resize(NX*NZ)
+	var left_tile:PackedFloat32Array=neighbours.get(Vector2i.LEFT,PackedFloat32Array())
+	var right_tile:PackedFloat32Array=neighbours.get(Vector2i.RIGHT,PackedFloat32Array())
+	var north_tile:PackedFloat32Array=neighbours.get(Vector2i.UP,PackedFloat32Array())
+	var south_tile:PackedFloat32Array=neighbours.get(Vector2i.DOWN,PackedFloat32Array())
+	for z in NZ:
+		for x in NX:
+			var i=z*NX+x
+			var center=values[i]
+			var left=values[i-1] if x>0 else (left_tile[z*NX+NX-2] if not left_tile.is_empty() else external_sample("west",key.y*(NZ-1)+z,center))
+			var right=values[i+1] if x<NX-1 else (right_tile[z*NX+1] if not right_tile.is_empty() else external_sample("east",key.y*(NZ-1)+z,center))
+			var north=values[i-NX] if z>0 else (north_tile[(NZ-2)*NX+x] if not north_tile.is_empty() else external_sample("north",key.x*(NX-1)+x,center))
+			var south=values[i+NX] if z<NZ-1 else (south_tile[NX+x] if not south_tile.is_empty() else external_sample("south",key.x*(NX-1)+x,center))
+			vertices[i]=Vector3(x*2-64,center,z*2-48)
+			normals[i]=Vector3(left-right,4.,north-south).normalized()
+			uv[i]=(Vector2(key)*SIZE+Vector2(x*2,z*2))/rect.size
+	if dense_indices.is_empty():
+		dense_indices.resize((NX-1)*(NZ-1)*6)
+		var k=0
+		for z in NZ-1:
+			for x in NX-1:
+				var i=z*NX+x
+				dense_indices[k]=i
+				dense_indices[k+1]=i+1
+				dense_indices[k+2]=i+NX
+				dense_indices[k+3]=i+1
+				dense_indices[k+4]=i+NX+1
+				dense_indices[k+5]=i+NX
+				k+=6
+	var arrays=[]
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=vertices
+	arrays[Mesh.ARRAY_NORMAL]=normals
+	arrays[Mesh.ARRAY_TEX_UV]=uv
+	arrays[Mesh.ARRAY_INDEX]=dense_indices
+	var mesh=ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+func clear_detail_cache():
+	detail_cache.clear()
+	detail_order.clear()
+
+func detail_mesh(key:Vector2i,values:PackedFloat32Array):
+	if values.size()!=NX*NZ:return null
+	if detail_cache_enabled and detail_cache.has(key):
+		detail_hits+=1
+		detail_order.erase(key)
+		detail_order.append(key)
+		return detail_cache[key]
+	detail_misses+=1
+	var mesh=mesh_for_tile(key,values,1,detail_fast_enabled)
+	if mesh==null or not detail_cache_enabled:return mesh
+	detail_cache[key]=mesh
+	detail_order.append(key)
+	while detail_order.size()>DETAIL_CACHE_LIMIT:
+		var old=detail_order.pop_front()
+		detail_cache.erase(old)
 	return mesh
 
 func build_distant() -> bool:
@@ -309,7 +392,7 @@ func follow(world:Vector2) -> bool:
 				if data.is_empty():return false
 				prepared[key]=data
 				if surface_material!=null:
-					var mesh=mesh_for_tile(key,data)
+					var mesh=detail_mesh(key,data)
 					if mesh==null:return false
 					meshes[key]=mesh
 	for key in resident.keys():

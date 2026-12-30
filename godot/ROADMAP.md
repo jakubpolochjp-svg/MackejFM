@@ -781,3 +781,37 @@ průsečíků, 583 objemových kontrol pěších tras, skutečný
 pohyb a 28 otočení, nejvýš 9/5 chodců, žádný nový místní
 okruh aut. Ostatní zdrojová doprava se nemění. Byte
 reprodukovatelný zdrojový balíček.
+
+### Etapa 14 / omezená paměť detailního terénu
+Zaveden LRU nejvýše 12 neměnných detailních 2m sítí
+na aktivní výřez. Data fyzikální výšky se nadále
+ověřují při každém načtení; žádný nový přístup mimo
+datový zdroj. Kolizní tělesa nadále maximálně 9 na
+výřez. Při změně společné hrany se její odvozené
+normály a cache invalidují; při deaktivaci výřezu
+cache odstraněna. Test porovnává přesně shodné vrcholy,
+normály a indexy s čerstvě vytvořenou sítí.
+Studené sestavení detailní sítě nyní používá přímo
+indexovaný mřížkový algoritmus místo slovníku a alokací
+malých polí. 480 terénních sítí všech 8 výřezů,
+1 528 800 vrcholů, 2 949 120 trojúhelníků: všechny
+vrcholy, normály, UV a indexy přesně shodné s původním.
+Opakovaný pohyb mezi třemi sousedními dlaždicemi na
+Selské, 48 změn polohy, dvě měření každého režimu bez
+souběžných testů. Původní algoritmus bez cache 150
+sestavení, průměr 17,227 a 16,417 ms, p95 21,502
+a 23,943 ms. Hustá mřížka bez cache: 7,536 a
+6,694 ms, p95 10,855 a 8,951 ms; s cache 132 zásahů
+a 18 sestavení: 1,721 a 1,779 ms, p95 6,816
+a 5,916 ms. Maxima původní 50,510/46,655 ms,
+studené husté 28,264/25,239 ms, s cache
+20,788/21,324 ms. Jde o čas volání načítání terénu
+při opakovaném pohybu bez grafického vykreslování,
+nikoli záruku FPS ani univerzální zrychlení. Studené
+přeskoky a kompletní render stále vyžadují QA.
+Testy: `godot --headless --fixed-fps 60 --script tools/test_patch_detail_cache.gd`
+a `godot --headless --script tools/test_dense_patch_equivalence.gd`.
+Čistý ZIP před touto změnou (9a415ed): 3 529 souborů
+všech přesně shodných s Gitovými objekty, CRC ověřeno,
+žádná EXE/DLL ani neplatný název pro Windows. Čerstvá
+extrakce, import a test hlavní scény úspěšné.

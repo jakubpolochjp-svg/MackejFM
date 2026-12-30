@@ -218,6 +218,7 @@ func disable_patch(key:String):
 	if not terrain_patches.has(key):return
 	var p=terrain_patches[key].node
 	p.follow(Vector2(9000,9000))
+	p.clear_detail_cache()
 	p.hide()
 	terrain_patches.erase(key)
 	for entry in terrain_patches.values():
