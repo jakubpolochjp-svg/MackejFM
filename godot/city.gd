@@ -67,6 +67,7 @@ var west_population=preload("res://south_population.gd").new()
 var westnorth_population=preload("res://south_population.gd").new()
 var riviera_population=preload("res://south_population.gd").new()
 var reast_population=preload("res://south_population.gd").new()
+var scentral_population=preload("res://south_population.gd").new()
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
@@ -256,6 +257,7 @@ func disable_patch(key:String):
 		district.scentral_available=false
 		if scentral_buildings_ready:scentral_buildings.follow(Vector2(9000,9000))
 		scentral_buildings.hide()
+		life.disable_population("scentral")
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -362,6 +364,7 @@ func nature():
 	if westnorth_ready and westnorth_population.ready:all_trees.append_array(westnorth_population.tree_rows)
 	if riviera_ready and riviera_population.ready:all_trees.append_array(riviera_population.tree_rows)
 	if reast_ready and reast_population.ready:all_trees.append_array(reast_population.tree_rows)
+	if scentral_ready and scentral_population.ready:all_trees.append_array(scentral_population.tree_rows)
 	for t in all_trees:
 		var p=Vector3(t[0],0,t[1])-ORIGIN
 		p.y=ground(p.x,p.z)
@@ -686,6 +689,10 @@ func _ready():
 		if reast_population.initialize("res://world/patches/rivieraeast14/life",reast,[riviera]):
 			life.extend_population(reast_population,"reast")
 		else:push_warning("Riviera east population rejected; retaining validated terrain and buildings")
+	if scentral_ready and scentral_buildings_ready:
+		if scentral_population.initialize("res://world/patches/southcentral14/life",scentral):
+			life.extend_population(scentral_population,"scentral")
+		else:push_warning("South-central population rejected; retaining validated terrain and buildings")
 	add_child(riviera_rail)
 	if riviera_ready and riviera_buildings_ready and riviera_population.ready:
 		if riviera_rail.initialize(self):district.rail_studies=riviera_rail.spans.duplicate()

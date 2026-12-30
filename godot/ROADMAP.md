@@ -659,3 +659,18 @@ pouze ve zdrojovém směru (nejde o určení právního režimu
 nejasně označené řady). Byte-identický terén a objemy.
 Větší část oblasti je nezastavěná. Zatím bez nové
 populace, vegetace a ověřených dalších mostních nájezdů.
+
+### Etapa 14 / jižní střed: vegetace a místní okruh
+369 zdrojových stromových vzorků, 324 po kontrole
+odstupů, 258 po redukci hustoty. Osm pěších cest
+(1 920 vzorků), 121 směrových silničních segmentů.
+Jeden 677m okruh z řad 282499049, 432646092, 1284575456;
+druhá překrývající se varianta zůstává zadržena.
+258 fyzikálních průsečíků kmenů, 304 objemových kontrol
+NPC (677,156 m pohybu, žádný zásah stavby/stromu), osm
+otočení chodců, max. 2/1 auta a 9/5 chodců. Živý 496m
+průjezd hráče v obou režimech 30/60 Hz bez kontaktu,
+max. odchylka 1,233 m, po přidání vegetace opakováno
+také 1 661 m silničních jízd bez bočního kontaktu.
+Zdrojový populační balíček byte-identicky reprodukován;
+neověřené mosty a jízdní řády nejsou doplněny.
