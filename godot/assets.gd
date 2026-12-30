@@ -18,6 +18,10 @@ var surface_alpha={}
 var surface_pbr={}
 var imported_pbr={}
 var legacy_facades={}
+var legacy_map_index={}
+# Eight shared source canvases need a stable base reference; material
+# variants otherwise outlive the weak base and upload the image twice.
+var legacy_materials={}
 var map_index=JSON.parse_string(FileAccess.get_file_as_string("res://world/map_index.fm"))
 var maps=FileAccess.open("res://world/maps.fm",FileAccess.READ)
 var saved_faces=0
@@ -38,6 +42,14 @@ func _init():
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/daisy_import_pbr.fm"))
 		assert(data.schema==1)
 		imported_pbr=data.models
+	if FileAccess.file_exists("res://world/legacy_import_pbr.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_import_pbr.fm"))
+		assert(data.schema==1)
+		imported_pbr.merge(data.models)
+	if FileAccess.file_exists("res://world/legacy_map_index.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_map_index.fm"))
+		assert(data.schema==1)
+		legacy_map_index=data.images
 	if FileAccess.file_exists("res://world/legacy_facades.fm"):
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_facades.fm"))
 		assert(data.schema==1)
@@ -56,7 +68,8 @@ func material(data: PackedByteArray):
 
 func cached_material(key):
 	texture_lock.lock()
-	var cached=textures[key].get_ref() if textures.has(key) else null
+	var cached=legacy_materials.get(key)
+	if cached==null:cached=textures[key].get_ref() if textures.has(key) else null
 	texture_lock.unlock()
 	return cached
 
@@ -84,11 +97,17 @@ func decode_material(data: PackedByteArray):
 	trim_texture_cache()
 
 	if shared:
-		var part=map_index[key]
-		maps_lock.lock()
-		maps.seek(int(part[0]))
-		data=maps.get_buffer(int(part[1]))
-		maps_lock.unlock()
+		if legacy_map_index.has(key):
+			assert(not map_index.has(key))
+			var info=legacy_map_index[key]
+			data=FileAccess.get_file_as_bytes("res://world/legacy_maps/"+key+".fm")
+			assert(data.size()==int(info.bytes) and inline_key(data)=="inline:"+String(info.sha256),key)
+		else:
+			var part=map_index[key]
+			maps_lock.lock()
+			maps.seek(int(part[0]))
+			data=maps.get_buffer(int(part[1]))
+			maps_lock.unlock()
 	var image = Image.new()
 	var result = image.load_png_from_buffer(data) if data[0]==137 else image.load_jpg_from_buffer(data)
 	assert(result==OK)
@@ -108,6 +127,7 @@ func upload_material(source):
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	texture_lock.lock()
 	textures[key]=weakref(mat)
+	if legacy_map_index.has(key):legacy_materials[key]=mat
 	texture_lock.unlock()
 	return mat
 

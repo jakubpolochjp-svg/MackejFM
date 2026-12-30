@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 34.1 – materiály města a rychlejší načítání modelů.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 35 – 14 původních domů náměstí Svobody a zachované úpravy 34.1.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -21,6 +21,10 @@ Z existujícího HTML přímo převedena původní osmiboká kašna, vodní ploc
 ## Etapa 34.1 – další původní exteriéry
 
 Přímý převod dvou zdrojových exteriérových fasád ČSOB (T.G. Masaryka 492 ve Frýdku a J.V. Sládka 41 v Místku), 984 trojúhelníků a původní nápisy a barvy; šest fyzických testů volné viditelnosti nápisů úspěšných. Dále původní model okresního soudu 3206, včetně původních instancovaných vikýřů, 3 462 zdrojových trojúhelníků. Při kontrole odstraněn původní překryv 101 m² koplanárních ploch terasy a 16 zjevně vyčnívajících linií na kupoli přizpůsobeno přesnému původnímu tvaru kupole; 3 683 výsledných trojúhelníků. Zachován původní právní mapový objem a jeho původní kolizní síť (zdrojové HTML rovněž používá katastrální obrys), šest fyzických průsečíků na stěnách ověřeno. Venkovní terasa zatím nemá samostatnou fyzikální podporu; pouze veřejný exteriér. Nejde o nové zaměření reality. Windows/GPU a 30 FPS stále neověřeny.
+
+## Etapa 35 – 14 domů náměstí Svobody
+
+Z původního fungujícího HTML přímo převzato **14 již detailně zpracovaných fasád a střech** severní, východní a jižní řady náměstí Svobody. Skutečné původní mesh díly podle mapových vlastníků (68 zdrojových meshů, 20 190 trojúhelníků, 54 texturovaných povrchů, 8 sdílených přesných původních PNG), nikoli nové odhadované fasády. Půdorysy 96,5–99,3 % IoU vůči stejnému mapovému zdroji, bez ztracené mapové plochy, základy již pod skutečným terénem. Čtyři původní fallback bloky zůstanou bytově shodné, jen maska konkrétního vlastníka se přepne při načtení jeho detailu. Zachována původní kolizní síť. Celkem 917 detailních objektů v registru (14 nových z již fungujícího HTML; nejde o další Daisy podklady). 28 kolizních paprsků a 14 skutečných zastavení chůze při 30 i 60 Hz, načtení/odnačtení/opětovné načtení každého domu, všech 8 sdílených obrazových textur ověřeno na stejných runtime texturách. Průchozí podloubí, kterým náleží zbývající domy, vyžadují zvláštní fyzikální převod, zatím nejsou přenášena slepě přes uzavřenou kolizní hmotu. Reprodukce ze zdroje etapy 34: `tools/capture_mistek_square_buildings.py`, `tools/prepare_mistek_parity_masks.py`, `tools/import_mistek_square_buildings.py`, `tools/test_mistek_square_buildings.gd`. Diagnostické rendery jsou z reálných přenesených dat, nikoli Windows/GPU render.
 
 ## Co vyzkoušet nejdřív
 

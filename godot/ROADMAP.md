@@ -1553,3 +1553,8 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Měření pomocí tools/benchmark_city_materials.gd v Godotu 4.7.2 bez vykreslování na jednom CPU s oknem 110 posledních modelů. Při shodných datech, 5 693 površích a pořadí ABBA BAAB činily časy A (01f71f2) 3,813 / 3,339 / 3,886 / 4,112 s, B 2,968 / 2,739 / 3,469 / 3,896 s. Průměr klesl o 13,7 %. Současně běžela další zátěž. Změnu FPS na Windows toto měření neurčuje.
 - Vykreslení v Godotu přes softwarový OpenGL Compatibility. Kontrola 15 původních pohledů a šesti stejných detailů před a po úpravě. Výběr je v screenshots/34.1. Test tools/test_finishes.gd potřebuje grafický režim a nastavený adresář TMPDIR.
 - Při kontrolní jízdě na 30 Hz s plnou dopravou zůstalo vzájemné čekání u Dobré na vzorcích 6666 a 809. Žádné boční kontakty, oba směry se nedokončily.
+
+## Blok 35 – 14 původních domů náměstí Svobody
+- Přímý převod skutečných zdrojových meshů 14 vlastníků (68 skupin, 20 190 trojúhelníků, 54 texturovaných povrchů) ze severní, východní a jižní řady. 8 přesných původních PNG načtených jedinou sdílenou instancí každé textury. Půdorysná shoda 96,5–99,3 %, základy pod skutečným terénem.
+- 4 bytově identické fallback bloky, nové 14 přesné masky konkrétních vlastníků, žádný zásah do kolizí ostatních domů. 917 detailních objektů v registru. 28 fyzikálních průsečíků + 14 fyzických zastavení postavy při 30/60 Hz, streamování i textury skutečně ověřeny.
+- Zatím záměrně bez převodu domů s původní průchozí arkádou, které vyžadují fyzicky vyříznout průchozí kapsu z existující kolizní hmoty. Žádné nové mise, Windows/GPU a 30 FPS neověřeno.
