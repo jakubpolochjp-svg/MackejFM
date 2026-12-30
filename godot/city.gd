@@ -101,6 +101,7 @@ var dobranorth_population=preload("res://south_population.gd").new()
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
+var mistek_square=preload("res://mistek_square.gd").new()
 var east=preload("res://outskirts.gd").new()
 var city_sound=preload("res://city_audio.gd").new()
 var practice=preload("res://arcade_range.gd").new()
@@ -685,6 +686,12 @@ func _ready():
 	add_child(ground_tiles)
 	ground_tiles.core=heights
 	ground_tiles.outer=east.samples
+	add_child(mistek_square)
+	if mistek_square.initialize(self):
+		district.mistek_center_available=true
+		district.mistek_square_start=mistek_square.pedestrian_start
+		district.mistek_square_polygon=mistek_square.polygon
+	else:push_warning("Mistek square study rejected; original terrain retained")
 	# All extension checks use the same immutable owner list for this scene.
 	var base_building_owners=south_buildings.existing_owners()
 	south_ready=register_patch("south",south,"res://world/patches/south14","north")
@@ -1134,6 +1141,18 @@ func visit(index):
 	interact()
 	suspension(1.,0.,0.)
 
+func visit_mistek_center():
+	if not mistek_square.valid:return
+	district.hide()
+	reset()
+	# Pedestrian start on the mapped square. The car remains on the
+	# separately mapped public residential street U Staré pošty.
+	car.position=on_floor(mistek_square.car_start)
+	car.rotation.y=mistek_square.car_yaw
+	player.position=on_floor(mistek_square.pedestrian_start)
+	prioritize(player.position)
+	suspension(1.,0.,0.)
+
 func visit_south():
 	if not south_ready or not south_buildings_ready:return
 	district.hide()
@@ -1339,6 +1358,7 @@ func map_action(key:int):
 		KEY_TAB:district.page=1-district.page;district.queue_redraw()
 		KEY_0:race()
 		KEY_9:board(true)
+		KEY_U:visit_mistek_center()
 		KEY_P:visit_south()
 		KEY_Z:visit_west()
 		KEY_X:visit_westnorth()

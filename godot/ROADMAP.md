@@ -1053,3 +1053,26 @@ průchod zdrojovou pěší cestou a přístupem až na kryté nástupiště,
 paprsek do zachované střechy, nástup, výstup, návrat k autu
 a opětovné nastoupení. Nejde o zaměřenou architekturu či
 ověřený aktuální vizuál skutečného nádraží; přístup je herní.
+
+
+### Etapa 14 / Místek centrum a zmrazení plochy
+Náměstí Svobody doloženo OSM way 26582889 v25, 2026-02-12,
+`place=square`, `surface=sett`; skutečný 65vrcholový polygon
+4 537,71085 m² se promítá z WGS84 do stávajícího rozsahu.
+Čistě zobrazovací kamenná plocha z přesně oříznutých 2m buněk,
+2 515 trojúhelníků, plocha 4 537,70331 m², chyba výšky proti
+terénu +65mm offset <0,000001m. Kolizní terén zůstává stejný.
+M → U nebo klik spustí postavu na náměstí, auto na zdrojové
+veřejné silnici U Staré pošty 26582894. Skutečná pěší cesta
+333 m přes náměstí, Farní náměstí a původní chodníky,
+nastoupení do auta a rozjezd 3,27 / 3,37 m při 60 / 30 Hz. Dvě přímé západní
+pěší vazby 1476786115 a 48246464 mají lokální blokaci
+u zástupné zástavby; nejsou deklarovány jako ověřeně průchozí.
+Mapa M má 25 položek na každé straně, přístup k novému
+pěšímu startu a jasné pojmenování Dobrá nádraží.
+Celkový terén zůstává 33,619968 km². Podle zadání
+z 15:06 se další plošné rozšiřování zastavuje.
+Zbývá rozvoj kvality stávající zástavby (neověřené fasády),
+bezpečný živý provoz u blokované křižovatky a pěší průchody,
+zvuk, vlak/MHD, vizuál, herní systémy a výkonnostní QA.
+Grafický render a FPS na Windows nejsou ověřeny.

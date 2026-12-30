@@ -2,14 +2,17 @@ extends Control
 signal action_requested(key:int)
 const PANEL_SIZE=Vector2(480,565)
 var pointer=Vector2(-1,-1)
+var mistek_center_available=false
+var mistek_square_start=Vector3.ZERO
+var mistek_square_polygon=PackedVector2Array()
 
 const STOPS=[
 	["Zámecké nám.",2.,13.,0.],
 	["Nádražní",499.70,863.195,-2.7022],
-	["Riegrova",-517.755,605.115,1.5992],
+	["Místek Riegrova",-517.755,605.115,1.5992],
 	["Hlavní třída",-32.51,700.225,-.85],
 	["Sadová",924.645,357.395,1.2375],
-	["Dobrá",4825.,1695.,.036],
+	["Dobrá nádraží",4825.,1695.,.036],
 	["Slezská",2311.,1049.64,-1.608],
 	["Bezručova",-28.24,1407.42,-.68],
 	["Lubojackého",-17.96,-745.29,-2.012],
@@ -129,7 +132,8 @@ func action_rows():
 		rows.append(r)
 	rows.append({"key":KEY_9,"label":"9  Vlak","rect":Rect2(16,410,145,20),"color":Color("ffce59")})
 	rows.append({"key":KEY_0,"label":"0  Drift","rect":Rect2(165,410,145,20),"color":Color("6bfbf2")})
-	rows.append({"key":KEY_TAB,"label":"TAB  Další ulice" if page==0 else "TAB  Hlavní ulice","rect":Rect2(16,437,295,23),"color":Color("d9efa5")})
+	if mistek_center_available:rows.append({"key":KEY_U,"label":"U  Místek centrum","rect":Rect2(314,410,145,20),"color":Color("d9efa5")})
+	rows.append({"key":KEY_TAB,"label":"TAB  Další ulice  1/2" if page==0 else "TAB  Hlavní ulice  2/2","rect":Rect2(16,437,295,23),"color":Color("d9efa5")})
 	rows.append({"key":KEY_M,"label":"M  Pokračovat","rect":Rect2(314,437,145,23),"color":Color("d9efa5")})
 	entries=street_actions()
 	for i in entries.size():
@@ -146,6 +150,7 @@ func selection_at(point:Vector2):
 		if row.rect.has_point(point):return int(row.key)
 	var entries=extension_actions()+street_actions()
 	entries.append({"key":KEY_0,"point":project(Vector3(86,0,600))})
+	if mistek_center_available:entries.append({"key":KEY_U,"point":project(mistek_square_start)})
 	var key=0
 	var best=9.5
 	for row in entries:
@@ -179,6 +184,10 @@ func _draw():
 		var r=map_image_rect(entry.rect)
 		draw_texture_rect(entry.texture,r,false,Color("d4d8cf"))
 		draw_rect(r,Color("d9efa5"),false,1.)
+	if mistek_center_available:
+		var plaza=PackedVector2Array()
+		for q in mistek_square_polygon:plaza.append(project(Vector3(q.x,0,q.y)))
+		if plaza.size()>2:draw_colored_polygon(plaza,Color("ddc8a9"))
 	for study in rail_studies:
 		var line=PackedVector2Array()
 		for p in study:line.append(project(p))
@@ -196,6 +205,7 @@ func _draw():
 	for entry in extension_actions():marker(font,entry,Color("d9efa5"))
 	for entry in street_actions():marker(font,entry,Color("ffe4a3"))
 	marker(font,{"point":project(Vector3(86,0,600)),"symbol":"0"},Color("6bfbf2"))
+	if mistek_center_available:marker(font,{"point":project(mistek_square_start),"symbol":"U"},Color("d9efa5"))
 	var p=project(actor)
 	var dir=Vector2(-sin(yaw),-cos(yaw))
 	var side=dir.orthogonal()
@@ -210,5 +220,5 @@ func _draw():
 		var hovered=row.rect.has_point(pointer)
 		draw_rect(row.rect,Color("33515d") if hovered else Color("172a32"))
 		draw_string(font,row.rect.position+Vector2(5,14),row.label,-1,-1,13,row.color)
-	draw_string(font,Vector2(322,425),"Strana %d/2"%(page+1),-1,-1,13,Color("bfcfd3"))
+	if not mistek_center_available:draw_string(font,Vector2(322,425),"Strana %d/2"%(page+1),-1,-1,13,Color("bfcfd3"))
 	draw_string(font,Vector2(16,551),"Pauza • klávesy i myš • M pokračovat",-1,-1,13,Color("bfcfd3"))

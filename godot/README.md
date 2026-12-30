@@ -1,4 +1,4 @@
-# MAČKEJ F-M 2.0 • Frýdek
+# MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
 Samostatný prototyp pro Godot 4.7.2, renderer Compatibility. Výchozí hra v HTML zůstává samostatná. Prototyp se otevírá ze souboru `godot/project.godot`. Hotová sestavení běží bez editoru i bez přístupu k síti.
 
@@ -40,6 +40,8 @@ Při načítání rozšíření se zrychlila kontrola překryvů mapové zástav
 Mapa M má nově klikatelné značky i názvy všech 12 rozšíření a 16 městských startů, vlak, drift a přepínání stran. Klávesy zůstávají stejné. Během mapy je simulace pozastavená; ovládání myší se obnoví podle stavu před otevřením. Rozložení, přesuny i vstup přes Godot viewport jsou ověřený headless test, skutečný Windows/GPU render ještě ne.
 
 **Místek a nádraží Dobrá.** Souvislá zkouška od Riegrovy v Místku až k nádraží v Dobré a zpět prošla 13,57 km při 30 i 60 fyzikálních krocích/s bez bočních kontaktů; jde o jízdy bez NPC. Vlak prošel 10,56 km tam i zpět. U Dobré je možné vystoupit z auta, projít po zdrojové pěší cestě a novém herním přístupu na nástupiště, nastoupit, vystoupit a vrátit se k autu. Opravena mylně plná výplň mapového přístřešku [OSM 321008766 (building=roof)](https://api.openstreetmap.org/api/0.6/way/321008766.json), zachována jeho střecha a okolní budovy. Herní rampa je funkční interpretace, nikoli zaměřený skutečný detail. Žádné nové plošné výřezy mimo požadované části.
+
+**M → U Místek centrum:** pěší start přímo na náměstí Svobody, auto na U Staré pošty. [OSM 26582889](https://api.openstreetmap.org/api/0.6/way/26582889/full.json) dokládá přesnou hranici náměstí a dlažbu sett (4 537,71 m²). Procedurální kamenná plocha sleduje původní terén, fyzická procházka 333 m přes náměstí a Farní náměstí k autu, nástup a rozjezd ověřeny při 30 i 60 Hz. M → 6 označuje Dobrá nádraží. Hlavní mapa zůstává na 33,62 km²; další plošné rozšíření se pozastavuje. Primární zástavba v Místku stále obsahuje zástupné fasády. Další cíl: kvalita a průjezdnost, zejména NPC křižovatka a neprůchodné západní pěší spoje náměstí.
 ## Prototyp 12 • Jízda napříč městem
 
 M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.
