@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="23 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="24 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -37,6 +37,7 @@ var task_train_target=-1
 var preferences=preload("res://game_preferences.gd").new()
 var settings=preload("res://settings_menu.gd").new()
 var frame_monitor=preload("res://frame_monitor.gd").new()
+var screenshot=preload("res://screenshot_capture.gd").new()
 var frame_hud=Label.new()
 var frame_hud_refresh=0.
 var travel_phase=0
@@ -1582,6 +1583,7 @@ func _unhandled_input(e):
 			KEY_BACKSPACE: rescue_requested=true
 			KEY_E:
 				if not drift.active:interact()
+			KEY_F12: capture_gameplay()
 			KEY_F11: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 			KEY_M:
 				district.page=0
@@ -1930,6 +1932,25 @@ func update_road_task(dt):
 	if not id.is_empty() and tasks.award_drive(id):city_sound.effect("confirm","ui",Vector3.ZERO,.45)
 	elif road_task.active and road_task.checkpoint>previous:city_sound.effect("ui","ui",Vector3.ZERO,.19)
 
+func capture_gameplay():
+	if screenshot.pending:return
+	if not screenshot.available():
+		rescue_note="Snímek: headless grafiku nevykresluje";note_left=3.;return
+	screenshot.pending=true
+	frame_monitor.pause()
+	# Capture only after the actual rendered viewport frame has completed.
+	await RenderingServer.frame_post_draw
+	if not is_inside_tree() or not screenshot.pending:return
+	var image=get_viewport().get_texture().get_image()
+	var base=screenshot.make_base(int(Time.get_unix_time_from_system()),Time.get_ticks_msec())
+	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
+	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
+	var meta={"gameBuild":BUILD_LABEL,"mode":mode,"economy":economy,"gameHour":cycle.hour,"actor":[actor.x,actor.y,actor.z],"camera":[camera.position.x,camera.position.y,camera.position.z],"windowPixels":[DisplayServer.window_get_size().x,DisplayServer.window_get_size().y]}
+	if screenshot.save_image(image,base,meta):
+		rescue_note="Snímek uložen • fm-screenshots/"+screenshot.last_path.get_file()
+	else:rescue_note="Snímek se nepodařilo uložit"
+	note_left=5.;screenshot.pending=false;frame_monitor.pause()
+
 func toggle_frame_benchmark():
 	if not frame_monitor.enabled:
 		rescue_note="FPS: v headless režimu se grafika neměří";note_left=3.
@@ -1945,7 +1966,7 @@ func _process(dt):
 	# before a cold broadphase query, even with multiple physics substeps.
 	if travel_phase==2:travel_phase=1
 	if not frame_monitor.enabled:return
-	var active=not district.visible and not settings.active and not practice.active and travel_phase==0 and not travel_resume_pending
+	var active=not district.visible and not settings.active and not practice.active and travel_phase==0 and not travel_resume_pending and not screenshot.pending
 	if not active:
 		frame_monitor.pause();frame_hud.hide();return
 	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))

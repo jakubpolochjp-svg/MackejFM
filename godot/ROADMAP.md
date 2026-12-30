@@ -1439,3 +1439,13 @@ staré transport, .drive, .walk, unikátní 50 bodů a výškový limit.
 Krátká UI odezva na postupný bod, nikoli nová externí hudba.
 Herní vizuál Windows, skutečné FPS a plné živé silniční průjezdy
 v obou směrech ještě čekají.
+
+### Etapa 24 / uživatelské snímky hry F12
+Pouze ruční F12 v ovládaném Godot viewportu, po frame_post_draw,
+uloží unikátní PNG a vlastní herní kontext JSON do user://fm-screenshots.
+Bez automatického zachycení/publikace, desktopu nebo přepisování.
+F9 přeruší měření jen na výslovný snímek a zápis; další aktivní snímek
+začne nový časový interval. Headless F12 explicitně odmítne fake render.
+Jednotkový test syntetické 8×6 fixture ověřil PNG pixely, JSON, cestu
+a ochranu před přepsáním; skutečný headless F12 potvrdil guard a
+nezměněnou fyziku. Natívní PNG skutečné grafické plochy zatím netestován.

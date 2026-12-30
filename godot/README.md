@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Vývojová větev, etapa 23 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Vývojová větev, etapa 24 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -50,6 +50,10 @@ U 145 přesně auditovaných PBR ploch Daisy vznikají nyní jen tři shodné sd
 **Dobrá:** M → 6, bezpečně zastav a E vystup; poblíž ověřeného přístupu se nabídne pěší úkol na nástupiště. Zelené body vedou po veřejném přístupu a přes oba konce herní rampy; vyžaduje se skutečné dosažení horní úrovně nástupiště, nestačí běžet pod ním. Za první dokončení 50 bodů (celkem nyní až 1 350), oddělené `.station` uložení zachová dřívější postup. Úkol funguje i po reálné jízdě autem z Místku, bez přesunu vlaku ani umělého přeskoku k nástupišti. Kontrolní body pěších/automobilových úkolů používají krátké originální UI upozornění, respektuje F6 a hlasitost.
 
 Fyzicky ověřeno 57 m od standardního mapového startu (při řízení podle ukazatele ~51 m) v živém městě; navíc spojitý výlet autem 6,93 km v klidném testovacím režimu, zabrzdění, normální výstup a dalších ~32 m pěšky se zapnutým provozem v Dobré. 30/60 Hz, žádné NPC kontakty, 250 + 50 bodů. Vlaková služba a velikost mapy beze změny. Tato nová funkce je zdrojová, nemění testovací vydání 18:00.
+
+## Vývoj po checkpointu 18:00 • etapa 24
+
+**F12:** ruční uložení skutečného snímku herního viewportu do `user://fm-screenshots/` (PNG + malý JSON s herním režimem, polohou, kamerou, časem a rozlišením). Žádné automatické snímání plochy ani upload. V Godot editoru Project → Open User Data Folder. F9 během záměrného zachycení a ukládání snímku nezapočítává tuto operaci. Headless žádný herní screenshot nevytváří; hlásí omezení. Ověřen zámek proti přepsání, formát a metadata na syntetické testovací fixture i skutečná F12 headless větev; grafické zachycení na Windows ještě vyžaduje playtest.
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 
