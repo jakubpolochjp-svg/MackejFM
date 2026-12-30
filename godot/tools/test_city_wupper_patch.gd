@@ -30,7 +30,7 @@ func run():
 	assert(game.terrain_patches.size()>=3 and game.district.extensions.size()==game.terrain_patches.size())
 	assert(game.terrain_patches.wupper.connections.east=="base" and game.terrain_patches.wupper.connections.south=="westnorth")
 	assert(game.terrain_patches.westnorth.connections.north=="wupper")
-	assert(game.district.map_rect==Rect2(-2094,-1808,8448 if game.dobraeast_ready else 7424,4608))
+	assert(game.district.map_rect==Rect2(-2094,-1808,8448 if game.dobraeast_ready or game.dobranorth_ready else 7424,4608))
 	assert(game.playable(Vector3(-1500,0,100)))
 	assert(game.playable(Vector3(-1500,0,495.)))
 	assert(game.playable(Vector3(-1500,0,496.)))

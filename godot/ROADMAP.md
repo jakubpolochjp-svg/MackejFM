@@ -964,3 +964,28 @@ jsou nezávislé. Test čistě vegetační zóny a
 prázdných datových souborů skutečně prošel.
 Byte-identická regenerace; opakované 3 484m jízdní
 testy po přidání vegetace při 30/60 Hz.
+
+### Etapa 14 / Dobrá-Vrchy sever
+Obdélník [6440, 30, 7464, 798] připojen západní
+hranou k původnímu městu a jižní k východní Dobré.
+Celkem 33,619968 km². 64 dlaždic, 112 vnitřních
+hran, 385 + 513 přesných hraničních výšek. Východní
+baked korekce max0,000035 m, společná jižní bez
+korekce. Překryvy mapových masek 6 144/6 144
+a 8 191/8 192 texelů přesných, max1/255; u
+západní hrany 2 párové silniční průřezy, jižní
+6 silničních a 2 vodní, pěší maska žádná.
+Jižní barevná hrana 511/512 (jeden rohový
+rozdíl 2/255), 513 vzdálených, 520 detailních
+normál přesně a 24 kolizních paprsků bez chyby.
+Pěší průchod po Dobrá-Vrchy mezi výřezy a
+odpojení obou stran ověřeno. 59 zástupných
+objemů z 64 kandidátů, 5 přesahů hold; 59
+střešních a 59 stěnových paprsků plus fyzický
+náraz postavy a automobilu. M → I na Dobré-Vrchách.
+Dvanáct jízd po šesti úsecích: 39370218 dvě
+hranice, 39524632, 39668078, 41571959 a 434825123
+(3 656 m při 30 i 60 Hz). Nebyl přidán umělý
+zpevněný povrch s neověřenou klasifikací. Všechny
+terénní a oba soubory objemů byte-identické.
+Nové lokální NPC zatím nedoplněny.

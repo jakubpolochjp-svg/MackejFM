@@ -12,7 +12,7 @@ func run():
 	game.busy=true
 	assert(game.dobraeast_ready and game.dobraeast_buildings_ready)
 	assert(game.district.map_rect==Rect2(-2094,-1808,8448,4608))
-	assert(game.terrain_patches.dobraeast.connections=={"west":"base"})
+	assert(game.terrain_patches.dobraeast.connections.west=="base")
 	assert(game.playable(Vector3(5700,0,142)))
 	assert(not game.playable(Vector3(6500,0,142)))
 	for z in range(-272,497,2):
@@ -53,6 +53,6 @@ func run():
 	game.disable_patch("dobraeast")
 	assert(not game.dobraeast_ready and not game.district.dobraeast_available)
 	assert(not game.playable(Vector3(5700,0,142)))
-	assert(game.district.map_rect==Rect2(-2094,-1808,7424,4608))
+	assert(game.district.map_rect==Rect2(-2094,-1808,8448 if game.dobranorth_ready else 7424,4608))
 	print("PASS Dobra east 385 exact seam samples, ",rays," collision rays error ",max_err," max resident ",max_live,", service path round trip, map bounds and defensive removal")
 	quit()

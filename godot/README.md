@@ -32,6 +32,8 @@ Desátý výřez k severozápadu uzavírá západní pás po celé původní dé
 
 Jedenáctý výřez rozšiřuje východní stranu Dobré (Vrchy); mapa má 32,83 km². M → O spustí auto na skutečné zdrojové komunikaci Dobrá - Vrchy. Přibylo 42 jednoduchých objemů, dohromady 2 523 v rozšířeních. Přes společnou hranici je ověřena obslužná komunikace bez uvedeného typu povrchu, pěšky i autem; tři další zdrojové komunikace ve výřezu včetně Dobré-Vrchů. Osm jízd / 3 484 m v každém režimu 30/60 Hz bez bočního kontaktu. 428 zástupných stromů podle zdrojových poloh. Graf 96 směrových silničních segmentů nemá bezpečný uzavřený okruh; zdroj nemá samostatné vhodné pěší trasy. Nový výřez proto nevkládá umělé NPC.
 
+Dvanáctý výřez severně od východní Dobré propojuje Druhou část Vrchů s předchozím výřezem i hlavním městem. Celkem 33,62 km². M → I spustí auto na Dobrá - Vrchy. Přibylo 59 zástupných mapových objemů, dohromady 2 582 v rozšířeních. Dvě napojení a dvanáct jízd / 3 656 m při 30 i 60 Hz na skutečných komunikačních řadách; pěší průchod po Dobré-Vrchách přes sousední hranu ověřen. Nová místní populace zatím čeká.
+
 ## Prototyp 12 • Jízda napříč městem
 
 M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.

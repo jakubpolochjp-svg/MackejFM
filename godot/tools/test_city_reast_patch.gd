@@ -65,6 +65,6 @@ func run():
 		game.disable_patch("reast")
 		assert(game.riviera_ready and game.playable(Vector3(1300,0,2080)))
 		assert(not game.riviera.external_edges.has("east"))
-	assert(game.terrain_patches.size()==4+(1 if game.scentral_ready else 0)+(1 if game.southgap_ready else 0)+(1 if game.wupper_ready else 0)+(1 if game.whigh_ready else 0)+(1 if game.wtop_ready else 0)+(1 if game.dobraeast_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
+	assert(game.terrain_patches.size()==4+(1 if game.scentral_ready else 0)+(1 if game.southgap_ready else 0)+(1 if game.wupper_ready else 0)+(1 if game.whigh_ready else 0)+(1 if game.wtop_ready else 0)+(1 if game.dobraeast_ready else 0)+(1 if game.dobranorth_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
 	print("PASS two seams 898 exact heights, 385 far and 392 detail normals, ",rays," collision rays error ",max_err," max resident ",max_live)
 	quit()
