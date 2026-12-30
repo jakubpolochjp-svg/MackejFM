@@ -1076,3 +1076,28 @@ Zbývá rozvoj kvality stávající zástavby (neověřené fasády),
 bezpečný živý provoz u blokované křižovatky a pěší průchody,
 zvuk, vlak/MHD, vizuál, herní systémy a výkonnostní QA.
 Grafický render a FPS na Windows nejsou ověřeny.
+
+
+### Etapa 16 / předvídání průjezdu hráče křižovatkou
+Při živém průjezdu Místek–Dobrá zablokování u Slezské
+(x805, z834, směrové řady 260209205, 487630490, 41602274).
+Zaznamenané trajektorie odhalily protínající se příjezdy
+NPC na původní trasu 193; NPC příliš pozdě reagovalo na
+aktuální polohu hráče. `street_life.gd` nyní bere v úvahu
+rychlost a orientaci jedoucího hráče, budoucí orientované
+obrysy po skutečné trase NPC a časový překryv příjezdů.
+Nejde o implementaci právních dopravních předpisů; stávající
+fyzický obrys a konečný test překryvu se nemění.
+`test_slezska_player_crossing.gd`: přesně zaznamenaná
+zdrojová trasa NPC 193 a hráčova jízdní dráha. Starší
+pravidlo 15/31 překryvových kroků při 30/60 Hz, nové
+0/0, min. vzdálenost středů 7,15/7,14 m. Obecná
+kolmá křižovatka: 16 rezervací, žádný překryv; stacionární,
+souběžný a výškově oddělený případ nepřidává rezervace.
+Úplná živá cesta při 60 Hz nyní projela původní blokaci
+a dosáhla 5 320 m, další konflikt u (3473, 1218) s NPC
+(zatím 5 kontaktních kroků). Není to doklad úplné
+průjezdnosti. Další krok je rozklad druhého konfliktu
+a bezpečné předvídání přednosti na obou stranách.
+Testy základních křižovatek, vedlejšího pruhu, životního
+cyklu, ovládání, audia a CHECK true prošly.

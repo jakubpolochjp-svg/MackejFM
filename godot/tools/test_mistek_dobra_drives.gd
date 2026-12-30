@@ -30,6 +30,7 @@ func run():
 		var forward=route[5]-route[0];car.rotation.y=atan2(-forward.x,-forward.z)
 		game.player.position=car.position+car.basis.x*2;game.interact()
 		assert(game.driving)
+		var conflict_samples=[]
 		var progress=0;var stuck=0;var frames=0;var air=0;var side=0;var npc=0;var peak_npc=0;var yield_ticks=0;var worst=0.;var actual=0.;var trace=[];var wall_flags=0
 		for tick in range(n*(24 if live else 12)*hz/60):
 			await physics_frame
@@ -70,12 +71,24 @@ func run():
 					if side<8:print("CONTACT ",index," ",progress," ",other.get_path()," normal ",c.get_normal()," at ",c.get_position())
 			if touched:side+=1
 			elif car.is_on_wall():wall_flags+=1
-			if tick%maxi(1,roundi(.5/dt))==0:trace.append([car.position.x,car.position.y,car.position.z])
+			if tick%maxi(1,roundi(.5/dt))==0:
+				trace.append([car.position.x,car.position.y,car.position.z])
+				if live:
+					var nearby=[]
+					for a in game.life.vehicles:
+						if a.root.position.distance_to(car.position)>35.:continue
+						var points=[]
+						for offset in range(-4,25,2):
+							var q=a.sample(a.at+float(offset));points.append([q.x,q.y,q.z])
+						nearby.append({"order":a.order,"routeIndex":a.route_index,"at":a.at,"speed":a.speed,"pos":[a.root.position.x,a.root.position.y,a.root.position.z],"forward":[a.forward.x,a.forward.y,a.forward.z],"samples":points,"crossLimit":game.life.crossing_limits.get(a,-1.)})
+					conflict_samples.append({"tick":tick,"progress":progress,"speed":game.speed,"target":target,"car":[car.position.x,car.position.y,car.position.z],"yaw":car.rotation.y,"nearby":nearby})
+					if npc==0 and conflict_samples.size()>32:conflict_samples.pop_front()
+					if conflict_samples.size()>110:conflict_samples.pop_back()
 		var end_gap=Vector2(car.position.x-route[-1].x,car.position.z-route[-1].z).length()
 		var success=progress>=n-3 and end_gap<4. and npc==0 and side==0
 		if not success:bad+=1
 		total+=progress
-		reports[str(index)]={"progress":progress,"samples":n,"endGap":end_gap,"actualM":actual,"deviation":worst,"air":air,"frames":frames,"sideContactFrames":side,"wallFlags":wall_flags,"npcContacts":npc,"npcPeak":peak_npc,"yieldTicks":yield_ticks,"trace":trace}
+		reports[str(index)]={"progress":progress,"samples":n,"endGap":end_gap,"actualM":actual,"deviation":worst,"air":air,"frames":frames,"sideContactFrames":side,"wallFlags":wall_flags,"npcContacts":npc,"npcPeak":peak_npc,"yieldTicks":yield_ticks,"trace":trace,"conflictSamples":conflict_samples}
 		print("DRIVE ",index," ",progress,"/",n," length ",actual," end gap ",end_gap," deviation ",worst," airborne ",air,"/",frames," side ",side," terrain flags ",wall_flags," NPC ",npc," peak ",peak_npc," yield ticks ",yield_ticks)
 	var path=OS.get_environment("MISTEK_DOBRA_TRACE")
 	if not path.is_empty():

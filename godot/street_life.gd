@@ -336,6 +336,36 @@ func predict_crossings():
 			var limit=maxf(0.,(remaining-2.5)*.8)
 			crossing_limits[yielding]=minf(crossing_limits.get(yielding,INF),limit)
 
+# Include an approaching *driven* player in the junction reservation.
+# Current-pose collision checks remain authoritative; this anticipates
+# an intersecting approach while the other vehicle still has room to brake.
+# The time-window rule is a conservative game rule, not traffic law.
+func predict_player_crossings(pose:Transform3D,player_speed:float):
+	if not is_finite(player_speed) or absf(player_speed)<1.6:return
+	var speed_abs=absf(player_speed)
+	var direction=-pose.basis.z*signf(player_speed)
+	direction.y=0.;direction=direction.normalized()
+	var player=[]
+	for j in CROSS_SAMPLES+1:
+		var future=pose
+		future.origin+=direction*j*CROSS_STEP
+		player.append(future)
+	for a in vehicles:
+		if a.root.position.distance_squared_to(pose.origin)>32.*32. or absf(a.root.position.y-pose.origin.y)>2.6:continue
+		if a.forward.dot(direction)>.84:continue
+		var path=forecast(a)
+		var earliest=CROSS_SAMPLES
+		for i in CROSS_SAMPLES:
+			var npc_time=i*CROSS_STEP/maxf(3.,a.speed)
+			for j in player.size():
+				var player_time=j*CROSS_STEP/speed_abs
+				if player_time>npc_time+.25 or npc_time-player_time>1.8:continue
+				if overlaps(path[i],player[j]):earliest=mini(earliest,i)
+		if earliest<CROSS_SAMPLES:
+			var remaining=earliest*CROSS_STEP
+			var limit=maxf(0.,(remaining-2.5)*.8)
+			crossing_limits[a]=minf(crossing_limits.get(a,INF),limit)
+
 func move_car(a,dt,actor,parked,train,parked_pose=null):
 	var pos=a.root.position
 	var dir=a.forward
@@ -415,7 +445,7 @@ func move_person(a,dt,actor,parked):
 		civilians.pose(a.root,a.variant,a.phase,moving)
 		a.next_pose=elapsed+(.032 if p.distance_squared_to(focus)<400 else .083)
 
-func tick(dt,point,actor,parked,train,night,low,parked_pose=null):
+func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.):
 	focus=point
 	elapsed+=dt
 	var jump=anchor.distance_squared_to(focus)>65*65
@@ -433,6 +463,7 @@ func tick(dt,point,actor,parked,train,night,low,parked_pose=null):
 	if crossing_refresh<=0 or jump:
 		crossing_refresh=.12
 		predict_crossings()
+		if parked_pose!=null:predict_player_crossings(parked_pose,player_speed)
 	for a in vehicles:move_car(a,dt,actor,parked,train,parked_pose)
 	for a in walkers:move_person(a,dt,actor,parked)
 
