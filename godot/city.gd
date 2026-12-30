@@ -685,10 +685,12 @@ func _ready():
 	add_child(ground_tiles)
 	ground_tiles.core=heights
 	ground_tiles.outer=east.samples
+	# All extension checks use the same immutable owner list for this scene.
+	var base_building_owners=south_buildings.existing_owners()
 	south_ready=register_patch("south",south,"res://world/patches/south14","north")
 	if south_ready:
 		add_child(south_buildings)
-		south_buildings_ready=south_buildings.initialize("res://world/patches/south14/buildings",south,block_material)
+		south_buildings_ready=south_buildings.initialize("res://world/patches/south14/buildings",south,block_material,{},base_building_owners)
 		district.south_available=south_buildings_ready
 		if not south_buildings_ready:
 			push_warning("South building source rejected; extension disabled until restart")
@@ -697,7 +699,7 @@ func _ready():
 	west_ready=register_patch("west",west,"res://world/patches/west14","east")
 	if west_ready:
 		add_child(west_buildings)
-		west_buildings_ready=west_buildings.initialize("res://world/patches/west14/buildings",west,block_material,south_buildings.records)
+		west_buildings_ready=west_buildings.initialize("res://world/patches/west14/buildings",west,block_material,south_buildings.records,base_building_owners)
 		district.west_available=west_buildings_ready
 		if not west_buildings_ready:
 			push_warning("West building source rejected; extension disabled until restart")
@@ -708,7 +710,7 @@ func _ready():
 		add_child(westnorth_buildings)
 		var owners=south_buildings.records.duplicate()
 		owners.merge(west_buildings.records)
-		westnorth_buildings_ready=westnorth_buildings.initialize("res://world/patches/westnorth14/buildings",westnorth,block_material,owners)
+		westnorth_buildings_ready=westnorth_buildings.initialize("res://world/patches/westnorth14/buildings",westnorth,block_material,owners,base_building_owners)
 		district.westnorth_available=westnorth_buildings_ready
 		if not westnorth_buildings_ready:
 			push_warning("Westnorth building source rejected; extension disabled until restart")
@@ -720,7 +722,7 @@ func _ready():
 		var owners=south_buildings.records.duplicate()
 		owners.merge(west_buildings.records)
 		owners.merge(westnorth_buildings.records)
-		riviera_buildings_ready=riviera_buildings.initialize("res://world/patches/riviera14/buildings",riviera,block_material,owners)
+		riviera_buildings_ready=riviera_buildings.initialize("res://world/patches/riviera14/buildings",riviera,block_material,owners,base_building_owners)
 		district.riviera_available=riviera_buildings_ready
 		if not riviera_buildings_ready:
 			push_warning("Riviera building source rejected; extension disabled until restart")
@@ -733,7 +735,7 @@ func _ready():
 		owners.merge(west_buildings.records)
 		owners.merge(westnorth_buildings.records)
 		owners.merge(riviera_buildings.records)
-		reast_buildings_ready=reast_buildings.initialize("res://world/patches/rivieraeast14/buildings",reast,block_material,owners)
+		reast_buildings_ready=reast_buildings.initialize("res://world/patches/rivieraeast14/buildings",reast,block_material,owners,base_building_owners)
 		district.reast_available=reast_buildings_ready
 		if not reast_buildings_ready:
 			push_warning("Riviera east buildings rejected; extension disabled until restart")
@@ -747,7 +749,7 @@ func _ready():
 		owners.merge(westnorth_buildings.records)
 		owners.merge(riviera_buildings.records)
 		owners.merge(reast_buildings.records)
-		scentral_buildings_ready=scentral_buildings.initialize("res://world/patches/southcentral14/buildings",scentral,block_material,owners)
+		scentral_buildings_ready=scentral_buildings.initialize("res://world/patches/southcentral14/buildings",scentral,block_material,owners,base_building_owners)
 		district.scentral_available=scentral_buildings_ready
 		if not scentral_buildings_ready:
 			push_warning("South-central buildings rejected; extension disabled until restart")
@@ -762,7 +764,7 @@ func _ready():
 		owners.merge(riviera_buildings.records)
 		owners.merge(reast_buildings.records)
 		owners.merge(scentral_buildings.records)
-		southgap_buildings_ready=southgap_buildings.initialize("res://world/patches/southgap14/buildings",southgap,block_material,owners)
+		southgap_buildings_ready=southgap_buildings.initialize("res://world/patches/southgap14/buildings",southgap,block_material,owners,base_building_owners)
 		district.southgap_available=southgap_buildings_ready
 		if not southgap_buildings_ready:
 			push_warning("South-gap buildings rejected; extension disabled until restart")
@@ -773,7 +775,7 @@ func _ready():
 		add_child(wupper_buildings)
 		var owners=south_buildings.records.duplicate()
 		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings]:owners.merge(b.records)
-		wupper_buildings_ready=wupper_buildings.initialize("res://world/patches/westupper14/buildings",wupper,block_material,owners)
+		wupper_buildings_ready=wupper_buildings.initialize("res://world/patches/westupper14/buildings",wupper,block_material,owners,base_building_owners)
 		district.wupper_available=wupper_buildings_ready
 		if not wupper_buildings_ready:
 			push_warning("West upper buildings rejected; extension disabled until restart")
@@ -784,7 +786,7 @@ func _ready():
 		add_child(whigh_buildings)
 		var owners=south_buildings.records.duplicate()
 		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings]:owners.merge(b.records)
-		whigh_buildings_ready=whigh_buildings.initialize("res://world/patches/westhigh14/buildings",whigh,block_material,owners)
+		whigh_buildings_ready=whigh_buildings.initialize("res://world/patches/westhigh14/buildings",whigh,block_material,owners,base_building_owners)
 		district.whigh_available=whigh_buildings_ready
 		if not whigh_buildings_ready:
 			push_warning("West high buildings rejected; extension disabled until restart")
@@ -795,7 +797,7 @@ func _ready():
 		add_child(wtop_buildings)
 		var owners=south_buildings.records.duplicate()
 		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings,whigh_buildings]:owners.merge(b.records)
-		wtop_buildings_ready=wtop_buildings.initialize("res://world/patches/westtop14/buildings",wtop,block_material,owners)
+		wtop_buildings_ready=wtop_buildings.initialize("res://world/patches/westtop14/buildings",wtop,block_material,owners,base_building_owners)
 		district.wtop_available=wtop_buildings_ready
 		if not wtop_buildings_ready:
 			push_warning("West top buildings rejected; extension disabled until restart")
@@ -806,7 +808,7 @@ func _ready():
 		add_child(dobraeast_buildings)
 		var owners=south_buildings.records.duplicate()
 		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings,whigh_buildings,wtop_buildings]:owners.merge(b.records)
-		dobraeast_buildings_ready=dobraeast_buildings.initialize("res://world/patches/dobraeast14/buildings",dobraeast,block_material,owners)
+		dobraeast_buildings_ready=dobraeast_buildings.initialize("res://world/patches/dobraeast14/buildings",dobraeast,block_material,owners,base_building_owners)
 		district.dobraeast_available=dobraeast_buildings_ready
 		if not dobraeast_buildings_ready:
 			push_warning("Dobra east buildings rejected; extension disabled until restart")
@@ -817,7 +819,7 @@ func _ready():
 		add_child(dobranorth_buildings)
 		var owners=south_buildings.records.duplicate()
 		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings,whigh_buildings,wtop_buildings,dobraeast_buildings]:owners.merge(b.records)
-		dobranorth_buildings_ready=dobranorth_buildings.initialize("res://world/patches/dobranorth14/buildings",dobranorth,block_material,owners)
+		dobranorth_buildings_ready=dobranorth_buildings.initialize("res://world/patches/dobranorth14/buildings",dobranorth,block_material,owners,base_building_owners)
 		district.dobranorth_available=dobranorth_buildings_ready
 		if not dobranorth_buildings_ready:
 			push_warning("Dobra north buildings rejected; extension disabled until restart")

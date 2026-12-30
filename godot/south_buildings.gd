@@ -39,7 +39,36 @@ func existing_owners():
 		for row in JSON.parse_string(FileAccess.get_file_as_string("res://world/"+name+".fm")):owners[row[0]]=true
 	return owners
 
-func initialize(path:String,height_patch,material:Material,extra_owners={}):
+# Closed bucket ranges (including both boundary cells) avoid omissions
+# from negative coordinates, cell edges, and multi-cell footprints. The
+# original Rect2.intersects and polygon intersection remain the final gates.
+const OVERLAP_CELL=32.
+func overlap_range(bounds:Rect2):
+	return [Vector2i((bounds.position/OVERLAP_CELL).floor()),Vector2i((bounds.end/OVERLAP_CELL).floor())]
+
+func build_overlap_bins(candidates:Dictionary,keys:Array):
+	var bins={}
+	for i in keys.size():
+		var cell_range=overlap_range(candidates[keys[i]].bounds)
+		for x in range(cell_range[0].x,cell_range[1].x+1):
+			for z in range(cell_range[0].y,cell_range[1].y+1):
+				var cell=Vector2i(x,z)
+				if not bins.has(cell):bins[cell]=[]
+				bins[cell].append(i)
+	return bins
+
+func overlap_indices(bounds:Rect2,bins:Dictionary,minimum=0):
+	var indices={}
+	var cell_range=overlap_range(bounds)
+	for x in range(cell_range[0].x,cell_range[1].x+1):
+		for z in range(cell_range[0].y,cell_range[1].y+1):
+			for i in bins.get(Vector2i(x,z),[]):
+				if i>=minimum:indices[i]=true
+	var ordered=indices.keys()
+	ordered.sort()
+	return ordered
+
+func initialize(path:String,height_patch,material:Material,extra_owners={},base_owners=null):
 	if not records.is_empty() or not views.is_empty():return false
 	patch=height_patch
 	var manifest=JSON.parse_string(FileAccess.get_file_as_string(path+"/manifest.json"))
@@ -59,15 +88,14 @@ func initialize(path:String,height_patch,material:Material,extra_owners={}):
 	var bounds=doc.rect
 	if bounds.size()!=4 or Rect2(Vector2(bounds[0],bounds[1]),Vector2(bounds[2]-bounds[0],bounds[3]-bounds[1]))!=patch.rect or manifest.rect!=bounds:return false
 	if doc.rows.size()!=manifest.count or doc.held!=manifest.held:return false
-	var ids=existing_owners()
-	for id in extra_owners:ids[id]=true
+	var ids=existing_owners() if base_owners==null else base_owners
 	var seen={}
 	var candidates={}
 	held=doc.held.duplicate()
 	for row in doc.rows:
 		if not row is Array or row.size()!=3:return false
 		var id=row[0]
-		if not id is String or not (id.begins_with("OB.") or (doc.schema==2 and id.begins_with("BU."))) or not id.substr(3).is_valid_int() or seen.has(id) or ids.has(id) or held.has(id):return false
+		if not id is String or not (id.begins_with("OB.") or (doc.schema==2 and id.begins_with("BU."))) or not id.substr(3).is_valid_int() or seen.has(id) or ids.has(id) or extra_owners.has(id) or held.has(id):return false
 		seen[id]=true
 		var height=float(row[1])*.1
 		if height<2.6 or height>72.:return false
@@ -95,18 +123,18 @@ func initialize(path:String,height_patch,material:Material,extra_owners={}):
 			held[id]="triangulation area mismatch"
 			continue
 		candidates[id]={"poly":poly,"tri":triangulation,"bounds":bounds2,"height":height,"area":footprint_area}
-	# Reject source-overlap conflicts as a pair; no arbitrary winner.
+	# Spatially index source polygons before exact overlap checks. Processing
+	# candidate pairs in original source order retains the same hold decisions.
 	var keys=candidates.keys()
+	var bins=build_overlap_bins(candidates,keys)
 	for i in keys.size():
 		var a=candidates[keys[i]]
-		for j in range(i+1,keys.size()):
+		for j in overlap_indices(a.bounds,bins,i+1):
 			var b=candidates[keys[j]]
 			if not a.bounds.intersects(b.bounds):continue
 			var overlap=0.
 			for poly in Geometry2D.intersect_polygons(a.poly,b.poly):overlap+=absf(area(poly))
 			if overlap>.08:
-				# The inner cadastral-map source is preferred over a
-				# conflicting outer fallback representation, never both.
 				if doc.schema==2 and keys[i].begins_with("BU.")!=keys[j].begins_with("BU."):
 					var outer=keys[j] if keys[i].begins_with("BU.") else keys[i]
 					held[outer]="overlapping inner map owner"
@@ -120,7 +148,8 @@ func initialize(path:String,height_patch,material:Material,extra_owners={}):
 			if other.size()<3:return false
 			var bounds2=Rect2(other[0],Vector2.ZERO)
 			for p in other:bounds2=bounds2.expand(p)
-			for id in candidates:
+			for index in overlap_indices(bounds2,bins):
+				var id=keys[index]
 				if not id.begins_with("OB.") or held.has(id):continue
 				var r=candidates[id]
 				if not bounds2.intersects(r.bounds):continue

@@ -989,3 +989,18 @@ hranice, 39524632, 39668078, 41571959 a 434825123
 zpevněný povrch s neověřenou klasifikací. Všechny
 terénní a oba soubory objemů byte-identické.
 Populace: 180 z 258 zdrojových kandidátů, 221 po kontrole odstupů; 180 fyzikálních průsečíků kmenů, max. 12 skupin. Jedna zdrojová pěší trasa (152 vzorků), ověřený pohyb i otočení, nejvýše 3/2 chodců. Bez bezpečného uzavřeného automobilového okruhu (146 místních a 248 společných směrových segmentů). Po aktivaci zopakováno všech 12 jízd při 30 i 60 Hz bez bočních kontaktů, všechny související regresní testy a CHECK true.
+
+
+### Etapa 14 / prostorový index půdorysů
+Místo procházení všech párů obdélníků se používají 32m buňky
+s původním přesným testem průsečíku a pořadím kandidátů.
+Základní seznam vlastníků se čte jen jednou při vytvoření scény.
+Test `tools/test_building_overlap_index.gd` porovnal 901 přesných
+párů a 17 dotazů hraničních vlastníků s úplným průchodem, včetně
+254 syntetických kandidátů na hranách a v záporných souřadnicích.
+Shodují se všechny záznamy 2 582 objemů, zadržené kandidáty,
+triangulace a SHA všech polí sítí s předchozím commitem 64f6aa5.
+Tři opakování kontroly párů celkem 159/160 ms úplný průchod,
+26/23 ms index v izolovaných bězích. Střídavé měření načtení
+celé scény starý/nový/nový/starý: 5,675 / 5,203 / 4,806 / 5,664 s.
+Nejde o vykreslovací FPS; výsledky platí pro tento headless běh.
