@@ -868,3 +868,25 @@ J. Šlosara, Krátká, Na drahách, bezejmenná spojka,
 Křižíkova), 3 112 m při 30 i 60 Hz bez bočního
 kontaktu. Byte-identické terénní a oba geometrické
 soubory. Zatím bez nové místní populace a vizuálního QA.
+
+### Etapa 14 / J. Šlosara, doprava a oprava ostrého kandidáta
+78 zdrojových stromů, 53 po odstupu, 52 vybraných;
+16 pěších tras (3 094 vzorků). V prvním návrhu 4
+okruhy / 2 405 m, ale praktická jízda na čtvrtém
+okruhu odhalila odchylku 2,8 m v ostrém oblouku,
+ačkoli kinematické NPC nekolidovalo. Nepovažuje se
+za ověřený okruh. Parametr generátoru `--min-turn-radius
+1.5` pro tento hustý výřez zadrží čtyři extrémně
+ostré kandidáty (min. lokální poloměry 0,404–0,894 m);
+nejde o zaručený poloměr otáčení skutečného auta.
+Znovu vybrána vzájemně oddělená trojice 635+507+473 m
+(1 615 m), jeden překrývající se kandidát stále hold.
+52 skutečných kmenových průsečíků a 876 objemových
+kontrol NPC, celý pohyb 1 615,343 m bez zásahu
+budovy/stromu, 16 otočení chodců, max. 6/3 auta a
+9/5 chodců. Po opravě kompletní hráčovy jízdy
+1 603 m v každém režimu 30/60 Hz se skutečným provozem,
+bez kontaktu, max. odchylka 1,192 m. Opakované
+silniční kontroly 3 112 m při 30/60 Hz bez boční
+kolize. Byte-identická reprodukce posledního balíčku.
+Grafické QA/Windows FPS nadále neověřeny.

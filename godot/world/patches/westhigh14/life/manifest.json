@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "rect": [
+    -984.0,
+    30.0,
+    40.0,
+    798.0
+  ],
+  "buildingSHA256": "0aefcbea9e148155b3d26870db2f6620b4724e65ace001eea1ff169b1d37c070",
+  "surfaceSHA256": "a0d88a9981df6781b389ed71cc1f6bc091cce44d7eba8e213a51e38bd9105744",
+  "trees": {
+    "candidate": 78,
+    "afterClearance": 53,
+    "accepted": 52,
+    "maxPer48mCell": 4
+  },
+  "traffic": {
+    "count": 3,
+    "samples": 1615,
+    "routes": [
+      {
+        "sourceRows": [
+          "306938946",
+          "29999620",
+          "306938948",
+          "306938942",
+          "261733850"
+        ],
+        "samples": 635
+      },
+      {
+        "sourceRows": [
+          "306941770",
+          "50799964",
+          "306941769",
+          "266284461"
+        ],
+        "samples": 507
+      },
+      {
+        "sourceRows": [
+          "164311568",
+          "306941765",
+          "164311563"
+        ],
+        "samples": 473
+      }
+    ],
+    "directedEdges": 474,
+    "rejected": {
+      "building": 14,
+      "tight": 1,
+      "water": 4
+    },
+    "heldTightCurvatureCandidates": [
+      {
+        "sourceRows": [
+          "91760982",
+          "91760987",
+          "306941769"
+        ],
+        "samples": 582,
+        "minimumRadiusM": 0.894
+      },
+      {
+        "sourceRows": [
+          "164311568",
+          "164311563",
+          "306941765"
+        ],
+        "samples": 473,
+        "minimumRadiusM": 0.472
+      },
+      {
+        "sourceRows": [
+          "306941769",
+          "266284461",
+          "306941770"
+        ],
+        "samples": 886,
+        "minimumRadiusM": 0.404
+      },
+      {
+        "sourceRows": [
+          "30000006",
+          "306941768",
+          "30000368",
+          "30000364",
+          "421545133"
+        ],
+        "samples": 411,
+        "minimumRadiusM": 0.71
+      }
+    ],
+    "minimumRadiusGateM": 1.5,
+    "heldSharedLoopCandidates": [
+      {
+        "sourceRows": [
+          "164311563",
+          "306941765",
+          "164311584",
+          "164311601"
+        ],
+        "samples": 368
+      }
+    ]
+  },
+  "footpaths": {
+    "count": 16,
+    "samples": 3094,
+    "routes": [
+      {
+        "sourceRow": "266278187",
+        "class": "footway",
+        "samples": 51
+      },
+      {
+        "sourceRow": "266278190",
+        "class": "footway",
+        "samples": 23
+      },
+      {
+        "sourceRow": "266429337",
+        "class": "footway",
+        "samples": 122
+      },
+      {
+        "sourceRow": "269703031",
+        "class": "footway",
+        "samples": 208
+      },
+      {
+        "sourceRow": "269703033",
+        "class": "footway",
+        "samples": 390
+      },
+      {
+        "sourceRow": "269703035",
+        "class": "footway",
+        "samples": 139
+      },
+      {
+        "sourceRow": "269703035",
+        "class": "footway",
+        "samples": 151
+      },
+      {
+        "sourceRow": "269703039",
+        "class": "footway",
+        "samples": 788
+      },
+      {
+        "sourceRow": "269703039",
+        "class": "footway",
+        "samples": 155
+      },
+      {
+        "sourceRow": "269703041",
+        "class": "footway",
+        "samples": 54
+      },
+      {
+        "sourceRow": "387223473",
+        "class": "footway",
+        "samples": 62
+      },
+      {
+        "sourceRow": "404312227",
+        "class": "footway",
+        "samples": 91
+      },
+      {
+        "sourceRow": "525782356",
+        "class": "path",
+        "samples": 484
+      },
+      {
+        "sourceRow": "685476122",
+        "class": "footway",
+        "samples": 50
+      },
+      {
+        "sourceRow": "1166003665",
+        "class": "path",
+        "samples": 81
+      },
+      {
+        "sourceRow": "404312219",
+        "class": "footway",
+        "samples": 245
+      }
+    ]
+  },
+  "files": {
+    "trees.json": {
+      "sha256": "ade6d5f53bc737c15475b58b7979cca9636dcdfc14a26f2ce1cc93cba29714db",
+      "bytes": 1102
+    },
+    "traffic.fm": {
+      "sha256": "3caa624f95bb085dbeb740bc3355e13c85cab8b8570eb617ff290245232bc27b",
+      "bytes": 19392
+    },
+    "footpaths.fm": {
+      "sha256": "8a74baf4b9f588589f66aef07d9135899f14de470348b680dbf466df892d654a",
+      "bytes": 37192
+    }
+  },
+  "worldSourceSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16"
+}

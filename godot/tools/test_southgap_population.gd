@@ -7,6 +7,7 @@ func run():
 	root.add_child(game)
 	await physics_frame
 	game.busy=true
+	if game.whigh_population.ready:game.life.disable_population("whigh")
 	if game.wupper_population.ready:game.life.disable_population("wupper")
 	var data=game.southgap_population
 	assert(game.southgap_ready and game.southgap_buildings_ready and data.ready)

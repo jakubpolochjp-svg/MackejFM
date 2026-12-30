@@ -193,7 +193,7 @@ def pedestrian_paths(data,h,mask,polys,trees):
     return paths,meta
 def pack(paths):
     return b''.join(struct.pack('<I',len(p))+np.asarray(p,dtype='<f4').tobytes() for p in paths)
-def run(source,world,out,world_source=None):
+def run(source,world,out,world_source=None,min_turn_radius=0.):
     global RECT,RAIL,ADAPTIVE
     raw=Path(source).read_bytes();data=json.loads(json.loads(raw.decode().split('JSON.parse(')[1].split(');')[0]))
     world=Path(world);out=Path(out);base=out.parent
@@ -241,6 +241,22 @@ def run(source,world,out,world_source=None):
     selected,tmeta=trees(data,polys,mask,old)
     h=patch_height(base)
     vehicles,vmeta,vstats=vehicle_routes(data,h,mask,polys,selected)
+    if min_turn_radius>0:
+        # A kinematic NPC could follow a cusp that the player's actual
+        # wheelbase cannot. Hold such candidates instead of inventing turns.
+        keep=[];tight=[]
+        for i,route in enumerate(vehicles):
+            p=np.asarray(route)[:,[0,2]].astype(float)
+            prev=np.roll(p,1,axis=0);nxt=np.roll(p,-1,axis=0)
+            a=p-prev;b=nxt-p
+            cross=np.abs(a[:,0]*b[:,1]-a[:,1]*b[:,0])
+            radius=np.linalg.norm(a,axis=1)*np.linalg.norm(b,axis=1)*np.linalg.norm(nxt-prev,axis=1)/np.maximum(2*cross,1.e-8)
+            worst=float(radius.min())
+            if worst<min_turn_radius:tight.append({**vmeta[i],'minimumRadiusM':round(worst,3)})
+            else:keep.append(i)
+        vehicles=[vehicles[i] for i in keep];vmeta=[vmeta[i] for i in keep]
+        vstats['heldTightCurvatureCandidates']=tight
+        vstats['minimumRadiusGateM']=min_turn_radius
     if ADAPTIVE:
         # Only activate mutually separated vehicle loops in the newly
         # opened area until its shared junctions have been upgraded.
@@ -263,4 +279,4 @@ def run(source,world,out,world_source=None):
     print('trees',tmeta,'vehicles',len(vehicles),sum(map(len,vehicles)),vstats,'people',len(people),sum(map(len,people)))
     return manifest
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('--source',required=True);a.add_argument('--world',required=True);a.add_argument('--world-source');a.add_argument('--out',required=True);p=a.parse_args();run(p.source,p.world,p.out,p.world_source)
+    a=argparse.ArgumentParser();a.add_argument('--source',required=True);a.add_argument('--world',required=True);a.add_argument('--world-source');a.add_argument('--out',required=True);a.add_argument('--min-turn-radius',type=float,default=0.);p=a.parse_args();run(p.source,p.world,p.out,p.world_source,p.min_turn_radius)
