@@ -485,3 +485,33 @@ větve Beskydské), 3 495 m při skutečné fyzice 30/60 Hz bez
 bočního kontaktu, max. odchylka 0,614 m. Směry jednosměrek
 zachovány. Poslední blok zatím bez nové vegetace a NPC;
 vizuál a cílové FPS ve Windows neověřeny.
+
+### Etapa 14 / první spojitý automobilový okruh přes dva výřezy
+V novém bloku bylo 73 zdrojových vzorků stromů z outer.js a
+world.js; 59 prošlo odstupem od cest, budov a dosud neověřené
+železnice, 51 vybráno po 30% redukci. 68 skutečných pěších
+cest, 5 549 m vzorků. Samostatný obdélník měl 404 směrových
+silničních segmentů, ale žádný uzavřený bezpečný okruh.
+Místo umělé otočky `tools/corridor_life.py` propojil dvě
+ověřené sousední plochy: 914 směrových segmentů, vybrán
+908m okruh z existujících zdrojových řad ulice 17. listopadu
+(164328380 a 27562763). Okruh přechází společnou hranici
+dvakrát, respektuje existující povrchy, budovy, stromy,
+železnici a odstup od aktivního západního okruhu. 
+Manifest váže přesné SHA výšek, povrchů, zástavby i populací
+obou bloků; loader kontroluje souvislý obdélník i skutečnou
+výšku každého vzorku v příslušném výřezu. Při výpadku
+západního souseda se odstraní i závislá populace, východní
+napojení a starší hra zůstávají. `tools/test_corridor_life.py`
+ověřil byte-identickou reprodukci a skutečné zdrojové třídy.
+`tools/test_westnorth_population.gd` ověřil 51 kmenových
+kolizí, všech 68 otočení chodců, celý 908m pohyb NPC přes
+oba výřezy, 400 skutečných kontrol objemu bez zásahu
+budovy či stromu, normální a úsporný rozpočet. Skutečný
+hráčův průjezd 496 m přes společnou hranu při 30 i 60 Hz
+bez kontaktů s NPC, max. odchylka 0,531 m. 
+Původní a ostatní rozšiřující populace, ovládání, mapa,
+skok, arkáda, 57 mostních průsečíků a kontrola hlavní scény
+prošly. Některé ukončovací testy dál hlásí únik objektů,
+nejde o změřený únik při hraní. Hratelná větev zůstává
+stabilní, grafické a Windows výkonové QA ještě nebylo provedeno.

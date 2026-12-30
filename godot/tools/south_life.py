@@ -212,7 +212,15 @@ def run(source,world,out,world_source=None):
             if len(points)>1 and np.all(points.max(0)>=RECT[:2]-5) and np.all(points.min(0)<=RECT[2:]+5):RAIL.append(points)
     bm=json.loads((base/'buildings/manifest.json').read_text());assert bm['sourceSHA256']==sha(raw)
     buildings=(base/'buildings/footprints.json').read_bytes();assert sha(buildings)==bm['sha256']
-    polys=[np.array(r[2]).reshape(-1,2)*.1 for r in json.loads(buildings)['rows']]
+    building_doc=json.loads(buildings)
+    scale=.01 if building_doc.get('units')=='centimetres' else .1
+    polys=[np.array(r[2]).reshape(-1,2)*scale for r in building_doc['rows']]
+    if building_doc['schema']==2:
+        assert inner is not None and building_doc['worldSourceSHA256']==sm['worldSourceSHA256']
+        polys.extend(np.array(r[1]).reshape(-1,2)*scale for r in building_doc.get('innerBoundaryOwners',[]))
+        # Prefer the same inner-map samples as the original city; the
+        # 4.5 m tree thinning will reject near duplicates from the outer set.
+        data['t']=inner['trees']+data['t']
     # Include held building footprints for clearance even though not rendered.
     for r in data['b']:
         p=np.array(r[0]).reshape(-1,2)*.1
@@ -224,7 +232,12 @@ def run(source,world,out,world_source=None):
             if len(p)>2 and np.all(p.max(0)>=RECT[:2]-3) and np.all(p.min(0)<=RECT[2:]+3):polys.append(p)
     roadbytes=(base/'surface/roads.png').read_bytes();assert sha(roadbytes)==sm['files']['roads.png']['sha256']
     mask=np.array(Image.open(base/'surface/roads.png').convert('RGB'))
-    old=np.array([r[:2] for r in json.loads((world/'groves.fm').read_text())+json.loads((world/'nature.fm').read_text())[2]])
+    old_rows=json.loads((world/'groves.fm').read_text())+json.loads((world/'nature.fm').read_text())[2]
+    if building_doc['schema']==2:
+        for path in (world/'patches').glob('*/life/trees.json'):
+            other=json.loads((path.parent/'manifest.json').read_text())
+            if not np.array_equal(other['rect'],RECT):old_rows+=json.loads(path.read_text())
+    old=np.array([r[:2] for r in old_rows])
     selected,tmeta=trees(data,polys,mask,old)
     h=patch_height(base)
     vehicles,vmeta,vstats=vehicle_routes(data,h,mask,polys,selected)
