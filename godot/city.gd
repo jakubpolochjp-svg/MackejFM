@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="41 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="42 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -687,6 +687,11 @@ func district_blocks():
 		mask.generate_mipmaps()
 		block_material.set_shader_parameter(key,ImageTexture.create_from_image(mask))
 	var records=JSON.parse_string(FileAccess.get_file_as_string("res://world/blocks.fm"))
+	var base_sources={}
+	if FileAccess.file_exists("res://world/zamecke_retail_collisions.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_retail_collisions.fm"))
+		assert(data.schema==1)
+		base_sources=data.blocks
 	for rec in records:
 		var b=StaticBody3D.new()
 		add_child(b)
@@ -694,9 +699,40 @@ func district_blocks():
 		m.material_override=block_material
 		m.visibility_range_end=335
 		m.visibility_range_end_margin=22
-		var collider=m.mesh.create_trimesh_shape()
-		collider.backface_collision=true
-		shape(b,collider,Vector3.ZERO)
+		if base_sources.has(rec[0]):
+			var row=base_sources[rec[0]]
+			b.name=rec[0]
+			var arrays=m.mesh.surface_get_arrays(0)
+			var v:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+			var ix:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+			var own:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV2]
+			assert(own.size()==v.size() and m.mesh.get_surface_count()==1)
+			var retained=PackedVector3Array()
+			var removed=0
+			for i in range(0,ix.size(),3):
+				var slot=int(own[ix[i]].x)
+				assert(slot==int(own[ix[i+1]].x) and slot==int(own[ix[i+2]].x))
+				if slot==int(row.slot):removed+=1;continue
+				retained.append(v[ix[i]]);retained.append(v[ix[i+1]]);retained.append(v[ix[i+2]])
+			assert(removed==int(row.removedFaces) and retained.size()==int(row.retainedFaces)*3)
+			if retained.is_empty():
+				assert(row.retainedSHA256=="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+			else:
+				assert(assets.inline_key(retained.to_byte_array())=="inline:"+String(row.retainedSHA256))
+				var retained_shape=ConcavePolygonShape3D.new()
+				retained_shape.set_faces(retained);retained_shape.backface_collision=true
+				shape(b,retained_shape,Vector3.ZERO)
+			var payload=FileAccess.get_file_as_bytes("res://world/"+row.file)
+			assert(assets.inline_key(payload)=="inline:"+String(row.sha256))
+			var source_faces=payload.to_vector3_array()
+			assert(source_faces.size()==int(row.triangles)*3)
+			var collider=ConcavePolygonShape3D.new()
+			collider.set_faces(source_faces);collider.backface_collision=true
+			var cs=CollisionShape3D.new();cs.name="Source_"+String(row.mapId).replace(".","_");cs.shape=collider;b.add_child(cs)
+		else:
+			var collider=m.mesh.create_trimesh_shape()
+			collider.backface_collision=true
+			shape(b,collider,Vector3.ZERO)
 		# The old HTML replaced the court's visual mass but explicitly used
 		# the original cadastral ring for exterior collision. Keep that
 		# existing Godot owner, never remove neighboring meshes/collision.
