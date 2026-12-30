@@ -228,3 +228,14 @@ headless import textur `tools/test_patch_surface_runtime.gd` prošly:
 39 966 silničních, 3 618 pěších a 16 297 vodních pixelů, rozdíl
 barvy na severní hranici 0. Manifest v tools/south_surface14_manifest.json.
 Není to ještě běžící ani sjízdná část hry.
+První blok terénu i povrchů je nyní součástí vývojových podkladů
+`world/patches/south14/{height,surface}`: 64 komprimovaných výškových
+dlaždic a mapové rastry, každý soubor kontrolován podle manifestu.
+Rozšířený experimentální loader vytvoří pro okolní dlaždice skutečné
+ArrayMesh s patch-wide UV a okolními výškovými vzorky pro normály,
+používá stejné analytické barvení cest/vody jako základní terén.
+`tools/test_patch_mesh.gd` ověřil 64 sítí, 203 840 vrcholů, 393 216
+trojúhelníků a 8 001 unikátních vzorků okrajů se shodnými výškami,
+normálami a UV; v okolí jsou současně nejvýše 9 sítí/kolizí.
+Vykreslení shaderu na fyzickém GPU a propojení do živého města dosud
+neověřeno. Není aktivní nový herní prostor.

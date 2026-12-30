@@ -6,6 +6,9 @@ const NX=65
 const NZ=49
 const SOURCE_ORIGIN=Vector2(1110,1070)
 var directory=""
+var source_sha=""
+var surface_material:ShaderMaterial
+var road_image:Image
 var rect=Rect2()
 var records={}
 var resident={}
@@ -45,7 +48,43 @@ func initialize(path:String) -> bool:
 		parsed[key]=row
 	if parsed.size()!=int(rect.size.x/128)*int(rect.size.y/96) or parsed.size()!=int(manifest.get("tileCount",-1)):return false
 	records=parsed
+	source_sha=manifest.get("sourceSHA256","")
 	return true
+
+# Surface data are optional until the city extension is connected. Validate
+# both PNG payloads and shared coordinate rectangle before allocating.
+func attach_surface(path:String) -> bool:
+	if not resident.is_empty() or records.is_empty():return false
+	var manifest=JSON.parse_string(FileAccess.get_file_as_string(path+"/manifest.json"))
+	if not manifest is Dictionary or manifest.get("sourceSHA256","")!=source_sha:return false
+	var b=manifest.get("rect",[])
+	if b.size()!=4 or Rect2(Vector2(b[0],b[1]),Vector2(b[2]-b[0],b[3]-b[1]))!=rect:return false
+	var images={}
+	for name in ["roads.png","fields.png"]:
+		var rec=manifest.files.get(name,{})
+		if rec.is_empty():return false
+		var bytes=FileAccess.get_file_as_bytes(path+"/"+name)
+		if digest(bytes)!=rec.sha256:return false
+		var img=Image.new()
+		if img.load_png_from_buffer(bytes)!=OK:return false
+		var expected=Vector2i(rect.size) if name=="roads.png" else Vector2i(rect.size*.5)
+		if img.get_size()!=expected:return false
+		images[name]=img
+	var atlas:Image=images["fields.png"]
+	atlas.generate_mipmaps()
+	road_image=images["roads.png"]
+	surface_material=ShaderMaterial.new()
+	surface_material.shader=preload("res://patch_surface.gdshader")
+	surface_material.set_shader_parameter("extent",rect.size)
+	surface_material.set_shader_parameter("streets",ImageTexture.create_from_image(road_image))
+	surface_material.set_shader_parameter("atlas",ImageTexture.create_from_image(atlas))
+	return true
+
+func is_water(world:Vector2):
+	if road_image==null:return null
+	var local=world+SOURCE_ORIGIN-rect.position
+	if local.x<0 or local.y<0 or local.x>=rect.size.x or local.y>=rect.size.y:return null
+	return road_image.get_pixel(floori(local.x),floori(local.y)).r>.9
 
 func cell_for(world:Vector2):
 	return Vector2i(((world+SOURCE_ORIGIN-rect.position)/SIZE).floor())
@@ -81,7 +120,44 @@ func sample_height(world:Vector2):
 	var v=local.y-j
 	return lerpf(lerpf(values[j*NX+i],values[j*NX+i+1],u),lerpf(values[(j+1)*NX+i],values[(j+1)*NX+i+1],u),v)
 
-func install(key:Vector2i,values:PackedFloat32Array) -> bool:
+# Normals use the adjacent tile's next interior sample so the shared edge
+# has the same normal from both sides of the mesh. Only exterior patch
+# edges use clamped one-sided samples pending neighbouring patches.
+func mesh_for_tile(key:Vector2i,values:PackedFloat32Array):
+	var neighbours={}
+	for direction in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+		if records.has(key+direction):
+			var data=raw_tile(key+direction)
+			if data.size()!=NX*NZ:return null
+			neighbours[direction]=data
+	var vertices=PackedVector3Array()
+	var normals=PackedVector3Array()
+	var uv=PackedVector2Array()
+	var indices=PackedInt32Array()
+	for z in NZ:
+		for x in NX:
+			var center=values[z*NX+x]
+			var left=values[z*NX+x-1] if x>0 else (neighbours[Vector2i.LEFT][z*NX+NX-2] if neighbours.has(Vector2i.LEFT) else center)
+			var right=values[z*NX+x+1] if x<NX-1 else (neighbours[Vector2i.RIGHT][z*NX+1] if neighbours.has(Vector2i.RIGHT) else center)
+			var north=values[(z-1)*NX+x] if z>0 else (neighbours[Vector2i.UP][(NZ-2)*NX+x] if neighbours.has(Vector2i.UP) else center)
+			var south=values[(z+1)*NX+x] if z<NZ-1 else (neighbours[Vector2i.DOWN][NX+x] if neighbours.has(Vector2i.DOWN) else center)
+			vertices.append(Vector3(x*2-64,center,z*2-48))
+			normals.append(Vector3(left-right,4.,north-south).normalized())
+			uv.append((Vector2(key)*SIZE+Vector2(x*2,z*2))/rect.size)
+			if x<NX-1 and z<NZ-1:
+				var a=z*NX+x
+				indices.append_array(PackedInt32Array([a,a+1,a+NX,a+1,a+NX+1,a+NX]))
+	var arrays=[]
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=vertices
+	arrays[Mesh.ARRAY_NORMAL]=normals
+	arrays[Mesh.ARRAY_TEX_UV]=uv
+	arrays[Mesh.ARRAY_INDEX]=indices
+	var mesh=ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+func install(key:Vector2i,values:PackedFloat32Array,mesh=null) -> bool:
 	if values.size()!=NX*NZ:return false
 	data_cache[key]=values
 	var half=PackedFloat32Array()
@@ -98,6 +174,12 @@ func install(key:Vector2i,values:PackedFloat32Array) -> bool:
 	var pos=rect.position+Vector2(key)*SIZE+SIZE*.5-SOURCE_ORIGIN
 	body.position=Vector3(pos.x,0,pos.y)
 	body.add_child(collider)
+	if mesh!=null:
+		var view=MeshInstance3D.new()
+		view.mesh=mesh
+		view.material_override=surface_material
+		view.name="Surface"
+		body.add_child(view)
 	add_child(body)
 	resident[key]=body
 	return true
@@ -107,6 +189,7 @@ func follow(world:Vector2) -> bool:
 	if center==last_cell:return true
 	# Preflight the complete destination before changing resident collision.
 	var prepared={}
+	var meshes={}
 	for x in range(center.x-1,center.x+2):
 		for z in range(center.y-1,center.y+2):
 			var key=Vector2i(x,z)
@@ -114,6 +197,10 @@ func follow(world:Vector2) -> bool:
 				var data=raw_tile(key)
 				if data.is_empty():return false
 				prepared[key]=data
+				if surface_material!=null:
+					var mesh=mesh_for_tile(key,data)
+					if mesh==null:return false
+					meshes[key]=mesh
 	for key in resident.keys():
 		if abs(key.x-center.x)>1 or abs(key.y-center.y)>1:
 			var body=resident[key]
@@ -122,6 +209,6 @@ func follow(world:Vector2) -> bool:
 			resident.erase(key)
 			data_cache.erase(key)
 	for key in prepared:
-		if not install(key,prepared[key]):return false
+		if not install(key,prepared[key],meshes.get(key)):return false
 	last_cell=center
 	return true
