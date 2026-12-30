@@ -24,6 +24,7 @@ var hint := Label.new()
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var district=preload("res://district_map.gd").new()
+var streetlights=preload("res://street_lights.gd").new()
 var cycle=preload("res://daylight.gd").new()
 var busy = true
 var stats=false
@@ -69,12 +70,14 @@ func obstacle(spot,r):
 func lighting():
 	var env=Environment.new()
 	var sky=Sky.new()
-	var sky_mat=ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color=Color("245995")
-	sky_mat.sky_curve=.24
-	sky_mat.ground_bottom_color=Color("393438")
-	sky_mat.ground_horizon_color=Color("928679")
-	sky_mat.sky_horizon_color=Color("b8cee1")
+	var sky_mat=ShaderMaterial.new()
+	sky_mat.shader=preload("res://horizon.gdshader")
+	var weather=Image.new()
+	weather.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/clouds.fm"))
+	weather.generate_mipmaps()
+	sky_mat.set_shader_parameter("weather",ImageTexture.create_from_image(weather))
+	sky.radiance_size=Sky.RADIANCE_SIZE_64
+	sky.process_mode=Sky.PROCESS_MODE_INCREMENTAL
 	sky.sky_material=sky_mat
 	env.sky=sky
 	env.background_mode=Environment.BG_SKY
@@ -82,6 +85,7 @@ func lighting():
 	env.ambient_light_color=Color("c5d6ef")
 	env.ambient_light_energy=0.36
 	env.fog_enabled=true
+	env.fog_sky_affect=.12
 	env.fog_density=0.0031
 	env.fog_light_color=Color("c3d6e5")
 	env.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
@@ -374,6 +378,8 @@ func _ready():
 		track.visibility_range_end=215
 	display_mesh("props",self,Vector3.ZERO)
 	add_child(cycle)
+	add_child(streetlights)
+	streetlights.initialize(self)
 	nature()
 	add_child(car)
 	car.collision_mask=3
@@ -577,7 +583,7 @@ func journey(dt):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=at+delta if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(at)>.05:camera.look_at(at)
-	hud.text="MAČKEJ  F-M    /    09    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
+	hud.text="MAČKEJ  F-M    /    10    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
 	if train.dwell>0:
 		hint.text="%s     •     odjezd za %d s     •     E vystoupit     •     M mapa"%[train.names[1-train.destination],ceili(train.dwell)]
 	else:
@@ -720,7 +726,7 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  09     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  10     •     "+cycle.time_text()+"   [T]     M mapa"
 	if district.visible:
 		district.train=train.point(train.distance)
 		district.actor=body.position
@@ -812,6 +818,7 @@ func district_stills():
 func local_life(dt):
 	var actor=car.position if driving else player.position
 	var center=train.point(train.distance) if train.riding else actor
+	streetlights.update_lights(center,cycle.night,economy)
 	life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy)
 
 func street_stills():
@@ -819,7 +826,7 @@ func street_stills():
 		visit(i)
 		var observer=car.position if driving else player.position
 		prepare_still(observer)
-		cycle.set_hour(16.)
+		cycle.set_hour(21. if "--night" in OS.get_cmdline_user_args() else 16.)
 		motion(.001,0,0,false,false)
 		local_life(.001)
 		for step in 90:local_life(1./60)
@@ -844,7 +851,26 @@ func street_stills():
 			get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(i)+"-"+str(kind)+".jpg",.94)
 	get_tree().quit()
 
+func sky_stills():
+	for i in [0,6,8]:
+		visit(i)
+		var observer=car.position if driving else player.position
+		prepare_still(observer)
+		for hour in [14,18,22]:
+			cycle.set_hour(hour)
+			motion(.016,0,0,false,false)
+			local_life(.016)
+			camera.position=observer+Vector3.UP*2.7+car.basis.z*6.
+			camera.look_at(observer+Vector3.UP*2.95)
+			for j in 3:await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(i)+"-"+str(hour)+".jpg",.94)
+	get_tree().quit()
+
 func verify():
+	if shots and "--skyshots" in OS.get_cmdline_user_args():
+		await get_tree().physics_frame
+		await sky_stills()
+		return
 	if shots and "--streetshots" in OS.get_cmdline_user_args():
 		await get_tree().physics_frame
 		await street_stills()

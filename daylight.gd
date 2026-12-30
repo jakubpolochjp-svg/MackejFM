@@ -66,13 +66,18 @@ func set_hour(value):
 	var gold=1.-smoothstep(.0,.54,abs(elevation))
 	night=1.-smoothstep(-.12,.13,elevation)
 	var sky=env.sky.sky_material
-	sky.sky_top_color=Color("07102a").lerp(Color("245995"),day)
-	sky.sky_horizon_color=Color("1c2b49").lerp(Color("b8cee1"),day).lerp(Color("f79763"),gold*.8)
-	sky.ground_horizon_color=Color("121b2c").lerp(Color("928679"),day)
-	env.fog_light_color=sky.sky_horizon_color
+	var haze=Color("213250").lerp(Color("aec9e1"),day).lerp(Color("fc9966"),gold*.81)
+	sky.set_shader_parameter("zenith",Color("061028").lerp(Color("195589"),day))
+	sky.set_shader_parameter("horizon",haze)
+	sky.set_shader_parameter("ground",Color("111929").lerp(Color("756857"),day))
+	sky.set_shader_parameter("daylight",day)
+	sky.set_shader_parameter("sunset",gold)
+	sky.set_shader_parameter("drift",hour/24.)
+	env.fog_light_color=haze
 	env.ambient_light_color=Color("819bdd").lerp(Color("c5d6ef"),day)
-	env.ambient_light_energy=lerpf(.16,.36,day)
+	env.ambient_light_energy=lerpf(.205,.36,day)
 	sun.rotation_degrees=Vector3(-maxf(5,abs(elevation)*47),34-hour*6,0)
+	sky.set_shader_parameter("solar",sun.basis.z)
 	sun.light_energy=lerpf(.065,.38,day)*(1.-gold*.26)
 	sun.light_color=Color("849fec").lerp(Color("ffe1bc"),day).lerp(Color("ff9f56"),gold)
 	windows.set_shader_parameter("night",night)
