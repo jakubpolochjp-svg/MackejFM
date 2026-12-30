@@ -19,7 +19,7 @@ var surface_pbr={}
 var imported_pbr={}
 var legacy_facades={}
 var legacy_map_index={}
-# Eight shared source canvases need a stable base reference; material
+# Shared source canvases need a stable base reference; material
 # variants otherwise outlive the weak base and upload the image twice.
 var legacy_materials={}
 var map_index=JSON.parse_string(FileAccess.get_file_as_string("res://world/map_index.fm"))

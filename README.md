@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 35 – 14 původních domů náměstí Svobody a zachované úpravy 34.1.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 39 – původní západní podloubí náměstí Svobody.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -25,6 +25,26 @@ Přímý převod dvou zdrojových exteriérových fasád ČSOB (T.G. Masaryka 49
 ## Etapa 35 – 14 domů náměstí Svobody
 
 Z původního fungujícího HTML přímo převzato **14 již detailně zpracovaných fasád a střech** severní, východní a jižní řady náměstí Svobody. Skutečné původní mesh díly podle mapových vlastníků (68 zdrojových meshů, 20 190 trojúhelníků, 54 texturovaných povrchů, 8 sdílených přesných původních PNG), nikoli nové odhadované fasády. Půdorysy 96,5–99,3 % IoU vůči stejnému mapovému zdroji, bez ztracené mapové plochy, základy již pod skutečným terénem. Čtyři původní fallback bloky zůstanou bytově shodné, jen maska konkrétního vlastníka se přepne při načtení jeho detailu. Zachována původní kolizní síť. Celkem 917 detailních objektů v registru (14 nových z již fungujícího HTML; nejde o další Daisy podklady). 28 kolizních paprsků a 14 skutečných zastavení chůze při 30 i 60 Hz, načtení/odnačtení/opětovné načtení každého domu, všech 8 sdílených obrazových textur ověřeno na stejných runtime texturách. Průchozí podloubí, kterým náleží zbývající domy, vyžadují zvláštní fyzikální převod, zatím nejsou přenášena slepě přes uzavřenou kolizní hmotu. Reprodukce ze zdroje etapy 34: `tools/capture_mistek_square_buildings.py`, `tools/prepare_mistek_parity_masks.py`, `tools/import_mistek_square_buildings.py`, `tools/test_mistek_square_buildings.gd`. Diagnostické rendery jsou z reálných přenesených dat, nikoli Windows/GPU render.
+
+## Etapa 36 – Jiřího z Poděbrad 714 a 715
+
+Dvě existující veřejné studie Daisy přeneseny atomicky, s původní přesnou společnou spárou, geometrií a materiály. Zde se starý mapový půdorys neshodoval (IoU 79,65 % a 90,88 %). Místo zachování chybného kolizního kvádru jsou odstraněny výhradně původní kolizní trojúhelníky těchto dvou vlastníků, vloženy skutečné zdrojové externí kolizní plochy a nízká hranice legálního půdorysu. Nezměněná kolizní geometrie všech ostatních budov v bloku byteově shodná v pořadí trojúhelníků. Ověřená původní veřejná studie a právní hranice, 220 vzorků bez konfliktu s mapovanou silnicí či vodou; dva nové body fyzicky funkční i tam, kde chyběl dřívější proxy půdorys. 2 293 detailních vizuálních trojúhelníků, celkem 919 detailních objektů v registru. Při 30/60 Hz čtyři skutečné kolizní dotazy a dvě chůze proti zdi, společné načtení/odnačtení. Zdrojové GLB beze změny. Windows/GPU a 30 FPS stále neověřeny.
+
+## Etapa 37 – Dobrovského 1950
+
+Veřejná existující samostatná pracovní studie Daisy, zdrojový GLB a gzip shoda SHA; zachováno 11 původních textur a sklo s původní roughness .23. Vizuální geometrie 430 trojúhelníků. Původní mapový proxy půdorys měl shodu IoU 91,24 %, proto je použit stejný přesný selektivní mechanismus jako u 714/715: pouze vlastní kolizní trojúhelníky nahrazeny 464 trojúhelníky zdrojového exteriéru a nízké obrysové hranice. 132 zdrojových kontrolních vzorků bez konfliktu s mapovanou silnicí či vodou, žádný překryv jiného mapového domu, kolizní geometrie ostatních vlastníků beze změny. Fyzický dotaz na střechu v oblasti chybějícího původního proxy, dotaz na zeď i skutečné zastavení chůze ověřeny při 30/60 Hz. Celkem 920 detailních objektů. Další dva modely ze stejného zdrojového manifestu jsou zadržené a nebyly importovány. Windows/GPU a 30 FPS neověřeno.
+
+## Etapa 38 – původní tři domy s podloubím náměstí Svobody
+
+Převzaty tři původní domy s ověřenou průchozí arkádou: východní řada č. 3 a 7 a jižní řada č. 14 (mapové ID OB.47678290, OB.47678336, OB.47658510). 2 145 přesných zobrazovaných i kolizních zdrojových trojúhelníků, zachované originální barvy, textury a průchozí otvory. Nahrazeny výhradně původní uzavřené kolize těchto vlastníků, okolní domy a terén zachovány. 6 skutečných vstupů a 6 souvislých průchodů podloubím včetně zpátečního směru po odnačtení a opětovném načtení ověřeny při 30 i 60 Hz. Celkem 923 detailních objektů. Zdroje západních 12 domů jsou skutečně připravené, ale průchod čeká vlastní fyzikální kontrolu.
+
+Při chůzi nyní funguje i bezpečný malý práh: pouze při chůzi na zemi, fyzikální test úplné kapsle nahoru, dopředu a ke skutečné podpěře; maximální stoupnutí 0,32 m, dopředná zkouška omezena na 0,25 m. Nejde o přeskočení stěny, nepoužívá se ve vzduchu ani ve vozidle. Zkušební obrubník 0,24 m překonán, vysoká stěna 0,70 m a nízký strop průchod blokují při 30/60 Hz. Stávající skok, kolize a mise zachovány. Windows/GPU a 30 FPS neověřeno.
+
+## Etapa 39 – západní řada náměstí Svobody
+
+Přímý převod dalších 12 původních historických domů, 51 zdrojových meshů a 23 366 trojúhelníků. Pouze střecha Tržní 25 byla přesně oříznuta k půdorysnému vlastníkovi, aby odstranila 35,18 m² překrytí sousedních střech, se zachováním původní roviny, textury a UV. Výsledných 23 370 zobrazovaných i kolizních trojúhelníků; všech dvanáct modelů po korekci 98,2–99,5 % shody s původním mapovým zdrojem. Přidána jedna nová sdílená původní textura (celkem 10 pro řady náměstí). Nahrazeny výhradně původní uzavřené kolize těchto 12 vlastníků, zachována ostatní zástavba. Celkem 935 detailních objektů, 174 přesných veřejných Daisy modelů; 29 původních detailních domů náměstí Svobody přeneseno z HTML.
+
+24 původních obloukových vstupů a výstupů skutečně fyzicky průchozích; souvislý severnější úsek západního podloubí zhruba 118 m skrze 11 domů, včetně opačného směru po odnačtení a opětovném načtení. Samostatný jižní dům č. 23 má ověřený vstup/výstup; spojovací část u Tržní 24 zatím nepopsána jako souvislá, vyžaduje samostatný převod původního sousedního domu. Zdrojové testy používají skutečnou chůzi a automatické streamování terénu. Skutečné Windows GPU, zvuky uživatele a min. 30 FPS zůstávají neověřené.
 
 ## Co vyzkoušet nejdřív
 

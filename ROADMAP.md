@@ -1558,3 +1558,25 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Přímý převod skutečných zdrojových meshů 14 vlastníků (68 skupin, 20 190 trojúhelníků, 54 texturovaných povrchů) ze severní, východní a jižní řady. 8 přesných původních PNG načtených jedinou sdílenou instancí každé textury. Půdorysná shoda 96,5–99,3 %, základy pod skutečným terénem.
 - 4 bytově identické fallback bloky, nové 14 přesné masky konkrétních vlastníků, žádný zásah do kolizí ostatních domů. 917 detailních objektů v registru. 28 fyzikálních průsečíků + 14 fyzických zastavení postavy při 30/60 Hz, streamování i textury skutečně ověřeny.
 - Zatím záměrně bez převodu domů s původní průchozí arkádou, které vyžadují fyzicky vyříznout průchozí kapsu z existující kolizní hmoty. Žádné nové mise, Windows/GPU a 30 FPS neověřeno.
+
+
+## Blok 36 – dvojice Jiřího z Poděbrad 714/715
+- Dvě již existující veřejné studie z přesné společné geometrické kontroly přidány jako atomická dvojice (2 293 vizuálních trojúhelníků). Kvůli nízkému IoU starých mapových hmot samostatně nahrazeny pouze kolize dvou vlastníků, podle původní WFS právní hranice a externí geometrie. 220 zdrojových kontrolních vzorků bez konfliktu s jízdním či vodním rastrem.
+- Ostatní kolizní trojúhelníky bloku zůstávají přesně shodné, oba zdrojové-only body mají skutečnou fyzickou střechu. 30/60 Hz: čtyři kolizní paprsky, dvě skutečná zastavení chůze, atomická viditelnost a opětovné načtení. 919 detailních modelů. Source-only veřejné studie, ne tvrzení o přesném zaměření reality.
+
+
+## Blok 37 – Dobrovského 1950
+- Poslední samostatná veřejná studie bez explicitního release gate z kontrolovaného indexu. 430 vizuálních trojúhelníků, 11 zdrojových obrazových textur a původní roughness skla .23. 464 selektivních zdrojových kolizních trojúhelníků, nulový cizí mapový překryv/132 vzorků bez kolize s rastry. Dva další členové manifestu zůstávají zadržení.
+- Fyzická střecha ve zdrojové-only oblasti a stěna, skutečné zastavení postavy 30/60 Hz a přesná zachovaná kolize ostatních budov v bloku. 920 detailních modelů. Žádné tvrzení o přesném as-built modelu nebo Windows FPS.
+
+
+## Blok 38 – tři původní východní a jižní arkády
+- Přímý převod původních tří veřejných arkádových domů s aktuální originální geometrií (2 145 trojúhelníků), přesná selektivní výměna kolize pouze jejich vlastních uzavřených fallbacků za skutečný zdrojový povrch. Šest vstupů a šest souvislých průchodů za sloupy a ven na náměstí, včetně opačného směru po odnačtení a načtení při 30/60 Hz. 923 detailních objektů.
+- Bezpečný malý fyzický práh pro chůzi na zemi; přesná zkouška kapsle nahoru, vpřed, dolů, skutečná podporovaná podlaha. 0,24m práh průchod, .70m stěna a nízký strop neprůchozí, obě frekvence. Skok zachován, bez asistence ve vzduchu či vozidle.
+- Západní původní podloubí (12 domů) připraveno ze zdrojového HTML, průchod zatím nepřenesen bez testu.
+
+
+## Blok 39 – 12 původních domů západního podloubí
+- Přímý převod 51 meshů / 23 366 zdrojových trojúhelníků. Tržní 25: přesné oříznutí jediné přesahující střešní plochy ke katastrálnímu vlastníkovi, 35,18 m² nežádoucího překrytí pryč, původní rovina a UV zachovány. 23 370 runtime trojúhelníků; 12 nových přesných masek a fyzických zdrojových kolizí.
+- 24 původních vstupů/výstupů jednotlivě fyzicky ověřeno 30/60 Hz, navíc cca 118 m souvislého veřejného průchodu v severnější západní řadě skrze 11 domů včetně zpátečního směru po stream reloadu. Samostatný jižní dům č.23 funkční; odlišná mezera přes Tržní24 zůstává samostatný úkol, nevydává se za hotovou.
+- 935 detailních objektů, 174 přesných Daisy modelů, 29 původních domů náměstí Svobody přeneseno přímo z HTML a všech 10 zdrojových plátěných textur drženo ve sdílené paměti. Žádné nové mise ani rozšiřování území.
