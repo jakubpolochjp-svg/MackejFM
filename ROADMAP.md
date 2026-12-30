@@ -1517,3 +1517,25 @@ bez brzdy a s vozidlem v příštích 2/4/6 metrech. Žádné úpravy
 3. Vychytávky a další mise až po fyzice a městě; dřívější úkoly se nerozbíjejí.
 
 První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturovaných povrchů, 107 771 trojúhelníků, celkem 900 detailních objektů. Pět atomických skupin, jednoznačná mapa, 28 fyzikálních průsečíků a 14 fyzických chodeckých kontaktů při 30 i 60 Hz; odnačtení a obnovení. Zdrojové GLB zůstávají nedotčeny. Nepřesnost maskových kolizních hmot je přiznaná, skutečný Windows/GPU render a 30 FPS neověřeny.
+
+## Blok 31 – opravy a parity s HTML
+- Přeneseny přesné původní AO a glass tagy všech 31 modelů náměstí, odstraněna domnělá plošná mřížka emisí a periodický šum. Přesná mapa vrcholů 1 038 988, sklo 6 728.
+- Původní Rubikova skutečně extrahovaná z funkčních rutin HTML: 50 802 portovaných trojúhelníků, horní plocha s původními stěnami a zábradlími, zachované spodní komunikace a odříznuté překryvy. Tři reálné trasy obou výšek při 30/60 Hz bez kontaktu.
+- Tři nové Novodvorská modely 3061/3062/3064, ve hře celkem 903 detailních objektů.
+- Q NEON na výslovný pokyn zcela zrušen; zlepšena reakce vysokorychlostního řízení, ruční brzda s maximálním mírným smykem .184 rad, měkčí originální provizorní zvuky.
+- Další priorita: vizuální shoda náměstí, Radniční1148 včetně veřejných exteriérových prvků, skutečné HTML assety/terén/detaily. Po funkčním městě fyzika dalších vozidel, žádná nová mise.
+- Dlouhá zpáteční jízda odhalila kontakt s horním okrajem původní spodní stěny. Upraven výhradně kolizní okraj 166 vrcholů pod skutečnou horní plochu dle původního HTML pravidla oddělení úrovní; viditelná geometrie nezměněna. Retest obou zpátečních jízd 6,597 km při 30/60 Hz, nulový boční kontakt, krátký podjezd i horní trasa znovu prošly.
+
+
+## Blok 32 – původní exteriér magistrátu
+- Přímý převod 166 původních síťových dílů (4 346 trojúhelníků, 16 povrchů, 4 původní textury) z mkMagistrat() v HTML, včetně původních stylizovaných soch, dveří, nápisu, vlajek a mozaiky. Správný převod osy V canvas textur ověřen Blender renderem.
+- Výška mozaiky upravena nejvýše o 2,7 cm, podpora veřejného venkovního schodiště kontrolována třemi paprsky a skutečnou chůzí při 30/60 Hz. Godot 4.7.2 import, hlavní CHECK true.
+- Další detail střechy a soch zůstává otevřený, Windows/GPU render ještě není ověřen. Žádné generování interiéru a žádné rozšiřování mapy či misí.
+
+
+## Blok 33 – původní náměstí Svobody
+- 9 přímo převzatých detailů ze zdrojového HTML: kašna, Mariánský sloup, 3 lavičky, 4 historické lampy. 17 546 trojúhelníků v 17 površích, zachované původní barvy a materiálové vlastnosti, voda a statické pramínky. Dynamické kapky zatím nepřeneseny.
+- Pozice a výšky srovnány se stávajícím terénem, max 0,075 m posun oproti původnímu zdroji. 9 fyzických kolizních dotazů i skutečný kontakt obou památek při 30/60 Hz. Ověření průchodu 337,3–337,4 m s živou NPC dopravou bez NPC kontaktu.
+- Jediná korekce existující pěší trasy: tři body mimo skutečné kolize; zachován počet kontrolních bodů, odměna i profil. Žádná nová mise.
+
+- Korekce z vizuální diagnostiky magistrátu: jediná úplně vnořená deska schodu s koplanární horní plochou (12 trojúhelníků) odstraněna; ostatní geometrie a všechna fyzikální data beze změny.

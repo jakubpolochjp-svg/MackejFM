@@ -212,10 +212,11 @@ func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,tr
 		var delta=Vector2(actor.x-previous.x,actor.z-previous.z).length()
 		if delta<4.:
 			walk_distance+=delta
-			var step_size=.94 if run else .69
+			var step_size=1.48 if run else 1.04
 			if walk_distance>=step_size:
 				walk_distance=fmod(walk_distance,step_size)
-				effect("step_hard" if hard_ground else "step_soft","foot",actor,.36)
+				var clip=("run_hard" if hard_ground else "run_soft") if run else ("step_hard" if hard_ground else "step_soft")
+				effect(clip,"foot",actor,.31 if run else .24)
 		else:walk_distance=0.
 	elif driving or not walking:walk_distance=0.
 	previous=actor

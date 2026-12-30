@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "legacyHTMLSHA256": "838456352295589c6427897c570f496fff01ddf878a6a2fa7a04ca4b6475e4ec",
+  "source": "direct actual Three.js scene extraction of original mkMagistrat() overlay, public exterior only; no interior or operation",
+  "sourceGroups": 166,
+  "sourceTriangles": 4346,
+  "runtimeTriangles": 4334,
+  "removedEmbeddedCoplanarTriangles": 12,
+  "runtimeSurfaces": 16,
+  "textures": 4,
+  "transparentSignSurfaces": 1,
+  "overlaySHA256": "78e6c42829b072fac435b492874feb58ca215b043fc7db359116bff238ec308d",
+  "materials": [
+    {
+      "faces": 582,
+      "vertexCount": 646,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 84,
+      "vertexCount": 168,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 624,
+      "vertexCount": 954,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 636,
+      "vertexCount": 978,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 240,
+      "vertexCount": 480,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 1064,
+      "vertexCount": 1472,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 12,
+      "vertexCount": 24,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 12,
+      "vertexCount": 24,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 6,
+      "vertexCount": 14,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 448,
+      "vertexCount": 396,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 2,
+      "vertexCount": 4,
+      "textured": true,
+      "transparent": true,
+      "opacity": 1.0,
+      "textureSHA256": "ed67064e9396d06607d2b9a70271a507b997336cec0d59b4709e347f0eb9a733"
+    },
+    {
+      "faces": 2,
+      "vertexCount": 4,
+      "textured": true,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": "86e7d5cb4cc5cd91b070c268587aca13d06c3a3b616e0aacbe21a000e6c77333"
+    },
+    {
+      "faces": 24,
+      "vertexCount": 48,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 2,
+      "vertexCount": 4,
+      "textured": true,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": "920226c281fcbc37d04ee3aa365d21004971ff3603ca9d9aeff37b2167c72a9b"
+    },
+    {
+      "faces": 380,
+      "vertexCount": 231,
+      "textured": false,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": null
+    },
+    {
+      "faces": 216,
+      "vertexCount": 640,
+      "textured": true,
+      "transparent": false,
+      "opacity": 1.0,
+      "textureSHA256": "d80d934f12d766e8fded2994e1d57dcf5e216cd4842ba47edeee30cf80883480"
+    }
+  ],
+  "mosaicTerrainFitMaxM": 0.0270259901314418,
+  "sourceSteps": {
+    "heightM": 1.2379407427810083,
+    "widthM": 4.2,
+    "runM": 1.58,
+    "bottom": [
+      222.26967647844003,
+      -4.281122152147853,
+      13.740909293959021
+    ],
+    "landing": [
+      223.52251246988385,
+      -3.043181409366845,
+      14.703614845279162
+    ],
+    "doorSide": [
+      224.88635924537994,
+      -3.043181409366845,
+      15.751623420134138
+    ],
+    "collisionSHA256": "864723110e438c4452c81c81518a77954a2411e266389ec8adff0b5f3c9aafb3"
+  },
+  "publicExteriorReferences": [
+    "https://www.visitfm.cz/cz/subjekt/magistrat-mesta-frydku-mistku",
+    "https://www.irozhlas.cz/zpravy-domov/ve-frydku-mistku-se-rozpadla-koalice-zastupitele-odvolali-z-vedeni-mesta_2403131702_mst",
+    "https://www.frydekmistek.cz/wp-content/uploads/2025/11/fm-11-2025-web.pdf#page=26"
+  ]
+}

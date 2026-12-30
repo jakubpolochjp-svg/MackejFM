@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "walk_mistek_square",
   "name": "Místek pěšky",
-  "source": "Verified gameplay waypoints in tools/test_mistek_square.gd; source square 26582889, footway 222827052, U Staré pošty 26582894",
+  "source": "Verified gameplay waypoints in tools/test_mistek_square.gd; source square 26582889, footway 222827052, U Staré pošty 26582894; three plaza points repositioned to avoid original source fountain and benches (stage 33).",
   "points": [
     [
       -451.0,
@@ -10,10 +10,10 @@
     ],
     [
       -466,
-      1139
+      1131
     ],
     [
-      -447,
+      -443,
       1125
     ],
     [
@@ -25,8 +25,8 @@
       1170
     ],
     [
-      -451,
-      1147
+      -440,
+      1144
     ],
     [
       -445.1,

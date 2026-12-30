@@ -9,6 +9,8 @@ var pedestrian_start=Vector3.ZERO
 var car_start=Vector3.ZERO
 var car_yaw=0.
 var valid=false
+var furnishings=[]
+var heritage_lamps=[]
 func area(points:PackedVector2Array):
 	var sum=0.;var origin=points[0]
 	for i in points.size():sum+=(points[i]-origin).cross(points[(i+1)%points.size()]-origin)
@@ -52,4 +54,35 @@ func initialize(game):
 	var material=ShaderMaterial.new();material.shader=preload("res://mistek_square.gdshader");surface.material_override=material
 	surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	surface.visibility_range_end=210.;surface.visibility_range_end_margin=15.
-	add_child(surface);valid=true;return true
+	add_child(surface);valid=true
+	_load_furnishings(game)
+	return true
+
+# Direct legacy HTML public plaza scene. Each mesh is in its authentic
+# local origin; adjust only its height to the streamed Godot ground.
+func _load_furnishings(game):
+	var d=JSON.parse_string(FileAccess.get_file_as_string("res://world/mistek_props.fm"))
+	assert(d.schema==1 and d.objects.size()==9)
+	for row in d.objects:
+		var loc=Vector3(row.x,0,row.z);assert(Geometry2D.is_point_in_polygon(Vector2(loc.x,loc.z),polygon))
+		loc.y=game.surface_height(loc)+.066
+		var body=StaticBody3D.new();body.name=row.id;add_child(body);body.position=loc
+		var display=game.display_mesh(row.id,body,Vector3.ZERO)
+		display.visibility_range_end=110. if row.kind=="column" else 85.
+		display.visibility_range_end_margin=12.
+		assert(display.mesh.get_surface_count()==row.materials.size())
+		for i in row.materials.size():
+			var q=row.materials[i]
+			var mat=game.assets.apply_pbr(display.mesh.surface_get_material(i),{"roughness":q.roughness,"metallic":q.metallic})
+			if q.transparent:mat=game.assets.apply_alpha(mat,{"mode":"BLEND","opacity":q.opacity,"textured":false})
+			display.mesh.surface_set_material(i,mat)
+		var collision=CollisionShape3D.new()
+		if row.kind=="bench":
+			var box=BoxShape3D.new();box.size=Vector3(1.7,.98,.46);collision.shape=box;collision.rotation.y=row.yaw;collision.position.y=.49
+		else:
+			var cylinder=CylinderShape3D.new();cylinder.radius=row.radius
+			cylinder.height=1.0 if row.kind=="fountain" else (2.65 if row.kind=="column" else 4.1)
+			collision.shape=cylinder;collision.position.y=cylinder.height*.5
+		body.add_child(collision)
+		if row.kind=="lamp":heritage_lamps.append(loc+Vector3.UP*4.06)
+		furnishings.append({"source":row,"body":body,"mesh":display,"heightDelta":loc.y-row.sourceY})

@@ -13,6 +13,7 @@ var owners={}
 var surface_alpha={}
 var surface_pbr={}
 var imported_pbr={}
+var legacy_facades={}
 var map_index=JSON.parse_string(FileAccess.get_file_as_string("res://world/map_index.fm"))
 var maps=FileAccess.open("res://world/maps.fm",FileAccess.READ)
 var saved_faces=0
@@ -33,6 +34,10 @@ func _init():
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/daisy_import_pbr.fm"))
 		assert(data.schema==1)
 		imported_pbr=data.models
+	if FileAccess.file_exists("res://world/legacy_facades.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_facades.fm"))
+		assert(data.schema==1)
+		legacy_facades=data.models
 	detail.merge(JSON.parse_string(FileAccess.get_file_as_string("res://world/new_lod.fm")))
 	for prefix in ["block","suburb"]:
 		owners.merge(JSON.parse_string(FileAccess.get_file_as_string("res://world/"+prefix+"_owners.fm")))
@@ -176,6 +181,13 @@ func decode(id: String, walls = null):
 	var stream = StreamPeerBuffer.new()
 	stream.data_array = file.get_buffer(file.get_length()-8).decompress(size,FileAccess.COMPRESSION_DEFLATE)
 	var result = []
+	var legacy_parts=[]
+	if legacy_facades.has(id):
+		var record=legacy_facades[id]
+		var payload=FileAccess.get_file_as_bytes("res://world/"+String(record.path))
+		assert(inline_key(payload)=="inline:"+String(record.sha256),id)
+		legacy_parts=JSON.parse_string(payload.get_string_from_utf8())
+		assert(legacy_parts.size()==count,id)
 	var alpha:Dictionary=surface_alpha.get(id,{})
 	var pbr:Dictionary=surface_pbr.get(id,imported_pbr.get(id,{}))
 	for part in count:
@@ -188,6 +200,16 @@ func decode(id: String, walls = null):
 		colors.resize(rgba.size()/4)
 		for j in colors.size():
 			colors[j] = Color8(rgba[4*j],rgba[4*j+1],rgba[4*j+2])
+		if not legacy_parts.is_empty():
+			var source=legacy_parts[part]
+			assert(int(source.vertices)==colors.size(),id)
+			var tags:PackedByteArray=Marshalls.base64_to_raw(source.payload).decompress(int(source.packedSize),FileAccess.COMPRESSION_DEFLATE)
+			assert(tags.size()==colors.size()*5,id)
+			var exact_glass=PackedVector2Array();exact_glass.resize(colors.size())
+			for k in colors.size():
+				colors[k]=Color8(tags[k*5],tags[k*5+1],tags[k*5+2])
+				exact_glass[k]=Vector2(float(tags[k*5+3])/255.,float(tags[k*5+4])/255.)
+			a[Mesh.ARRAY_TEX_UV2]=exact_glass
 		a[Mesh.ARRAY_COLOR] = colors
 		var uv: PackedByteArray = read(stream)
 		if not uv.is_empty():

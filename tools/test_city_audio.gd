@@ -6,7 +6,7 @@ func run():
 	var s=preload("res://city_audio.gd").new()
 	root.add_child(s)
 	s.initialize()
-	assert(s.banks.size()==18 and s.emitters.size()==15)
+	assert(s.banks.size()==20 and s.emitters.size()==15)
 	for name in bank.SPECS:
 		var stream:AudioStreamWAV=s.banks[name]
 		var pcm=stream.data
@@ -37,8 +37,11 @@ func run():
 	assert(s.event_counts.brake==1)
 	s.reset_motion()
 	s.tick(.016,a,a,0.,false,t,0.,t,-1.,false,true,false)
-	s.tick(.016,a+Vector3(1,0,0),a,0.,false,t,0.,t,-1.,false,true,false)
+	s.tick(.016,a+Vector3(1.1,0,0),a,0.,false,t,0.,t,-1.,false,true,false)
 	assert(s.event_counts.get("step_hard",0)==1)
+	s.reset_motion();s.tick(.016,a,a,0.,false,t,0.,t,-1.,true,true,false)
+	s.tick(.016,a+Vector3(1.5,0,0),a,0.,false,t,0.,t,-1.,true,true,false)
+	assert(s.event_counts.get("run_hard",0)==1)
 	s.effect("pulse","world_fx",a,.5)
 	assert(s.event_counts.get("pulse",0)==1)
 	s.tick(.016,a,a,0.,false,t,12.,t,-1.,false,true,false,false,true)
