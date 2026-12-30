@@ -24,6 +24,9 @@ var elapsed=0.
 var last_obstacle=""
 var limit_refresh=0.
 var cached_limit=INF
+var door_open=0.
+var door_closing=false
+var inside_view=false
 
 func initialize(game):
 	if valid:return true
@@ -61,13 +64,15 @@ func activate(game):
 	game.prioritize(initial.origin)
 	if shape_blocked(game,initial) or (game.life.has_method("bus_pose_occupied") and game.life.bus_pose_occupied(initial,game.car.transform)):
 		body.hide();body.collision_layer=0;last_obstacle="nástupní místo obsazeno";return false
-	active=true;riding=true;arrived=false;distance=0.;speed=0.;dwell=4.;elapsed=0.;blocked=false;last_obstacle="";limit_refresh=0.;cached_limit=INF
+	active=true;riding=true;arrived=false;distance=0.;speed=0.;dwell=4.;elapsed=0.;blocked=false;last_obstacle="";limit_refresh=0.;cached_limit=INF;door_open=1.;door_closing=false;inside_view=false
+	model.set_doors(1.)
 	body.show();body.collision_layer=2;body.transform=pose_at(0.)
 	game.prioritize(body.position)
 	return true
 
 func deactivate():
-	active=false;riding=false;arrived=false;distance=0.;speed=0.;dwell=0.;blocked=false
+	active=false;riding=false;arrived=false;distance=0.;speed=0.;dwell=0.;blocked=false;door_open=0.;inside_view=false
+	if is_instance_valid(model):model.set_doors(0.)
 	if is_instance_valid(body):body.hide();body.collision_layer=0
 
 func future():
@@ -80,10 +85,10 @@ func traffic_data():
 	if not active:return null
 	return {"pose":body.transform,"future":future(),"speed":speed}
 
-func can_leave():return riding and (arrived or dwell>0.) and speed<.1
+func can_leave():return riding and (arrived or dwell>0.) and speed<.1 and door_open>.9
 
 func can_board(p:Vector3):
-	if not active or riding or arrived or dwell<=0. or speed>.1:return false
+	if not active or riding or arrived or dwell<=0. or speed>.1 or door_open<.9:return false
 	var local=body.to_local(p)
 	if absf(local.y)>1.5 or local.x<1.4 or local.x>4.:return false
 	for z in [-5.15,.2,3.75]:
@@ -103,10 +108,17 @@ func tick(game,dt:float):
 	if not riding and game.player.position.distance_to(body.position)>100.:deactivate();return
 	if arrived:
 		speed=0.
+		door_open=move_toward(door_open,1.,dt/0.65);model.set_doors(door_open)
 		if not riding and game.player.position.distance_to(body.position)>100.:deactivate()
 		return
 	if dwell>0.:
-		dwell=maxf(0.,dwell-dt);speed=0.;return
+		dwell=maxf(0.,dwell-dt);speed=0.
+		if dwell<=.65:
+			if not door_closing:
+				door_closing=true
+				game.city_sound.effect("bus_door","bus_fx",body.position,.30)
+			door_open=clampf(dwell/.65,0.,1.);model.set_doors(door_open)
+		return
 	var remaining=float(LAST-FIRST)-distance
 	var target=minf(9.5,sqrt(maxf(0.,2.8*remaining)))
 	var a=pose_at(distance)

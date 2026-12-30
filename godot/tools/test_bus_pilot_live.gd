@@ -16,6 +16,9 @@ func run():
 	var bus=game.bus_pilot
 	press(game,KEY_E);assert(not bus.riding and game.player.visible)
 	press(game,KEY_E);assert(bus.riding and not game.player.visible)
+	press(game,KEY_V);await physics_frame;await physics_frame
+	assert(bus.inside_view and bus.body.to_local(game.camera.position).distance_to(Vector3(-.48,1.67,.6))<.01)
+	press(game,KEY_V);assert(not bus.inside_view)
 	press(game,KEY_M);assert(game.district.visible)
 	var before=bus.distance;var wait=bus.dwell
 	for i in 12:await physics_frame
@@ -44,6 +47,9 @@ func run():
 	if not dump.is_empty():var f=FileAccess.open(dump,FileAccess.WRITE);f.store_string(JSON.stringify({"distance":moved,"progress":bus.distance,"blocked":blocked,"peakNPC":peak,"overlaps":overlap,"trace":trace}));f.close()
 	print("BUS PILOT LIVE ",hz," Hz distance ",moved," progress ",bus.distance," peak ",peak," overlap ",overlap," blocked ",blocked," frames ",frames," min gap ",min_gap)
 	if not bus.arrived or overlap>0 or peak<1 or not denied:quit(1);return
+	assert(bus.door_open<=.01)
+	for i in roundi(.8*hz):await physics_frame
+	assert(bus.door_open>.99 and bus.can_leave())
 	press(game,KEY_E);assert(not bus.riding and game.player.visible and game.player.collision_layer==1)
 	for i in 20:await physics_frame
 	assert(game.player.is_on_floor())
@@ -52,5 +58,5 @@ func run():
 	game.reset();assert(not bus.active and bus.body.collision_layer==0)
 	press(game,KEY_M);press(game,KEY_Y);assert(bus.active and bus.body.get_instance_id()==body_id)
 	game.reset()
-	print("PASS integrated live bus pilot Frýdlantská -> Ostravská, map pause, curb boarding, arrival, routed door/air brake sounds, safe curb exit, reset")
+	print("PASS integrated live bus pilot Frýdlantská -> Ostravská, map pause, curb boarding, interior camera, animated doors, arrival, routed door/air brake sounds, safe curb exit, reset")
 	game.queue_free();await process_frame;quit()

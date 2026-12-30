@@ -1192,3 +1192,21 @@ procedurálních zvuků, přibyly bus engine, door a air brake;
 7 smyček, 6 pozičních jednorázových zdrojů a UI.
 PCM, kontinuální smyčka, routing, hlasitost a mute testovány,
 skutečná slyšitelná kvalita a Windows render stále neověřeny.
+
+
+### Etapa 16 / pilot: animované dveře a sedadlová kamera
+Blízký model má pravý bok s reálně otevřenými průřezy v
+třech pozicích dveří; šest křídel používá jedinou sdílenou
+síť, podle původního herního modelu posuv každého .42 m
+a vysunutí .12 m. Otevření .84 m, přesný návrat všech křídel.
+Celkem 2 592 trojúhelníků v blízkém detailu (2 160 statických
++ 432 instancovaných dveřních), 24 materiálových ploch
+včetně šesti křídel; vzdálený LOD 1 116/9 zůstává stejný.
+Dveře se zavřou během posledních .65 s pobytu, otevřou
+až po zastavení v cíli; E povoleno až při otevření.
+V přepíná skutečně vnitřní kameru a vnější pohled.
+30 i 60 Hz: plných 498,828 m v živém provozu s 14 NPC,
+0 překryvů, 0 blokovaných kroků; klik/klávesa, nastoupení,
+vnitřní kamera, zastávkové zvuky, animace, výstup a reset.
+Model interiéru a animace jsou původní herní interpretace,
+nikoli aktuální průzkum skutečného vozidla nebo ověřený renderer.

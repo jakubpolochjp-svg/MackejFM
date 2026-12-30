@@ -10,6 +10,7 @@ var materials={}
 var mesh:MeshInstance3D
 var signs=[]
 var detail=false
+var door_animation:Node3D
 
 func material(id,color:Color,roughness=.83,transparent=false,emission=0.):
 	var m=StandardMaterial3D.new();m.albedo_color=color;m.roughness=roughness
@@ -49,14 +50,20 @@ func initialize(line_id:String,line_color:Color,destination:String,detailed=true
 		material("seat",Color("2f6f63"),.77);material("seat2",Color("284a7a"),.77);material("pole",Color("e7c21c"),.5)
 	var hw=WIDTH*.5;var hl=LENGTH*.5;var top=2.62
 	for sx in [-1,1]:
-		box("body",Vector3(.06,1.,LENGTH),Vector3(sx*hw,.8,0))
-		box("stripe",Vector3(.07,.34,LENGTH-.2),Vector3(sx*(hw+.005),.47,0))
+		var panels=[Vector2(-hl,hl)]
+		# Near-detail right flank has actual openings under the moving leaves.
+		if detailed and sx==1:panels=[Vector2(-hl,-5.75),Vector2(-4.55,-.4),Vector2(.8,3.15),Vector2(4.35,hl)]
+		for panel in panels:
+			var span=panel.y-panel.x;var z=(panel.x+panel.y)*.5
+			box("body",Vector3(.06,1.,span),Vector3(sx*hw,.8,z))
+			box("stripe",Vector3(.07,.34,span),Vector3(sx*(hw+.005),.47,z))
+			box("glass",Vector3(.04,1.32,span),Vector3(sx*(hw-.01),1.66,z))
 		box("frame",Vector3(.07,.12,LENGTH),Vector3(sx*hw,.27,0))
 		box("body",Vector3(.06,.3,LENGTH),Vector3(sx*hw,top-.12,0))
-		box("glass",Vector3(.04,1.32,LENGTH-.4),Vector3(sx*(hw-.01),1.66,0))
 		for k in range(7 if detail else 5):
 			var z=lerpf(-hl+.8,hl-.4,float(k)/(6. if detail else 4.))
-			box("frame",Vector3(.075,1.36,.09),Vector3(sx*(hw+.01),1.66,z))
+			var doorway=detail and sx==1 and (absf(z+5.15)<.62 or absf(z-.2)<.62 or absf(z-3.75)<.62)
+			if not doorway:box("frame",Vector3(.075,1.36,.09),Vector3(sx*(hw+.01),1.66,z))
 	box("body",Vector3(WIDTH,.06,LENGTH),Vector3(0,top,0))
 	box("body",Vector3(WIDTH*.8,.32,5.4),Vector3(0,top+.19,.6))
 	box("metal",Vector3(WIDTH*.62,.24,1.6),Vector3(0,top+.15,4.6))
@@ -75,11 +82,12 @@ func initialize(line_id:String,line_color:Color,destination:String,detailed=true
 		for z in [-3.55,2.45]:
 			wheel("rubber",.5,.30,Vector3(sx*(hw-.18),.5,z),18 if detail else 10)
 			wheel("metal",.27,.32,Vector3(sx*(hw-.18),.5,z),12 if detail else 8)
-	# Right-hand doors (source locations); shut leaves for the exterior asset.
-	for z in [-5.15,.2,3.75]:
-		for dz in [-.59,0.,.59]:box("frame",Vector3(.065,2.2,.06),Vector3(hw+.045,FLOOR+1.1,z+dz))
-		for y in [FLOOR+.06,FLOOR+1.,FLOOR+2.16]:box("frame",Vector3(.07,.075,1.2),Vector3(hw+.045,y,z))
-		box("glass",Vector3(.035,2.02,1.06),Vector3(hw+.035,FLOOR+1.1,z))
+	# Far LOD keeps closed door graphics batched; near LOD uses shared leaves.
+	if not detail:
+		for z in [-5.15,.2,3.75]:
+			for dz in [-.59,0.,.59]:box("frame",Vector3(.065,2.2,.06),Vector3(hw+.045,FLOOR+1.1,z+dz))
+			for y in [FLOOR+.06,FLOOR+1.,FLOOR+2.16]:box("frame",Vector3(.07,.075,1.2),Vector3(hw+.045,y,z))
+			box("glass",Vector3(.035,2.02,1.06),Vector3(hw+.035,FLOOR+1.1,z))
 	box("dark",Vector3(WIDTH-.10,.05,LENGTH-.10),Vector3(0,FLOOR,0))
 	if detail:
 		for k in 10:
@@ -96,7 +104,13 @@ func initialize(line_id:String,line_color:Color,destination:String,detailed=true
 	var combined=ArrayMesh.new()
 	for id in parts:parts[id].commit(combined)
 	mesh=MeshInstance3D.new();mesh.mesh=combined;add_child(mesh)
+	if detail:
+		door_animation=preload("res://bus_door_leaves.gd").new();add_child(door_animation)
+		door_animation.initialize(materials.frame,materials.glass,hw,FLOOR)
 	make_sign(line_id+"  "+destination,Vector3(0,top-.15,-hl-.075),PI,.0032)
 	make_sign(line_id,Vector3(0,top-.15,hl+.075),0.,.0048)
 	if detail:make_sign(line_id+"  "+destination,Vector3(hw+.085,2.32,-3.2),PI/2.,.0028)
 	parts.clear();return true
+
+func set_doors(open:float):
+	if is_instance_valid(door_animation):door_animation.set_fraction(open)

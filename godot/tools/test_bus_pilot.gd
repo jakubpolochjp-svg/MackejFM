@@ -16,6 +16,7 @@ func run():
 		if bus.blocked:blocked+=1
 		if bus.distance>30. and not bus.arrived:assert(not bus.can_leave());denied=true
 		if bus.arrived:break
+	for i in roundi(.8*hz):bus.tick(game,dt);await physics_frame
 	assert(bus.arrived and bus.can_leave() and denied and blocked==0 and moved>490.,str([bus.distance,blocked,bus.last_obstacle]))
 	var release=bus.release_point(game);assert(release!=null,"no clear curb exit")
 	game.player.position=release;game.player.velocity=Vector3.ZERO

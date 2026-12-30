@@ -1195,16 +1195,21 @@ func bus_journey(dt):
 	block_material.set_shader_parameter("night",cycle.night)
 	var angle=bus_pilot.body.rotation.y+heading
 	var origin=at+Vector3.UP*2.7
-	var delta=Vector3(0,sin(pitch),cos(pitch)).rotated(Vector3.UP,angle)*17.
-	var ray=PhysicsRayQueryParameters3D.create(origin,origin+delta,1)
-	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
-	camera.position=origin+delta if hit.is_empty() else hit.position+hit.normal*.15
-	if camera.position.distance_to(origin)>.05:camera.look_at(origin)
+	if bus_pilot.inside_view:
+		camera.position=bus_pilot.body.to_global(Vector3(-.48,1.67,.6))
+		var ahead=Vector3(-sin(angle)*cos(pitch),sin(pitch),-cos(angle)*cos(pitch))
+		camera.look_at(camera.position+ahead)
+	else:
+		var delta=Vector3(0,sin(pitch),cos(pitch)).rotated(Vector3.UP,angle)*17.
+		var ray=PhysicsRayQueryParameters3D.create(origin,origin+delta,1)
+		var hit=get_world_3d().direct_space_state.intersect_ray(ray)
+		camera.position=origin+delta if hit.is_empty() else hit.position+hit.normal*.15
+		if camera.position.distance_to(origin)>.05:camera.look_at(origin)
 	hud.text="MHD 309 • "+bus_pilot.START_NAME.to_upper()+" → "+bus_pilot.END_NAME.to_upper()+" • ZKUŠEBNÍ ÚSEK"
-	if bus_pilot.arrived:hint.text=bus_pilot.END_NAME+" • E vystoupit • M mapa"
+	if bus_pilot.arrived:hint.text=bus_pilot.END_NAME+(" • E vystoupit • M mapa" if bus_pilot.door_open>.9 else " • otevírám dveře")
 	elif bus_pilot.dwell>0.:hint.text=bus_pilot.START_NAME+" • odjezd za %d s • E vystoupit"%ceili(bus_pilot.dwell)
 	elif bus_pilot.blocked:hint.text="Autobus čeká na volnou cestu • M mapa"
-	else:hint.text="%d km/h • zbývá %d m • myš kamera • M mapa"%[roundi(bus_pilot.speed*3.6),ceili(bus_pilot.LAST-bus_pilot.FIRST-bus_pilot.distance)]
+	else:hint.text="%d km/h • zbývá %d m • V pohled • myš kamera • M mapa"%[roundi(bus_pilot.speed*3.6),ceili(bus_pilot.LAST-bus_pilot.FIRST-bus_pilot.distance)]
 
 func visit_mistek_center():
 	if not mistek_square.valid:return
@@ -1466,6 +1471,9 @@ func _unhandled_input(e):
 			KEY_M:
 				district.page=0
 				district.visible=not district.visible
+			KEY_V:
+				if bus_pilot.riding:
+					bus_pilot.inside_view=not bus_pilot.inside_view;heading=0.;pitch=.05
 			KEY_T: cycle.set_hour(cycle.hour+3.)
 			KEY_F3: stats=not stats
 			KEY_F4: quality(not economy)
