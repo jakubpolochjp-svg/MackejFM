@@ -142,13 +142,24 @@ pack.write('rubik50_side_closure.fm',[mesh(sidewalls,[.37,.38,.36])])
 # original cut retaining rails that run along the lower corridor. Trim old grid
 # curb parapet above the actual surface; preserve slab fascia below.
 source=load_fields('rubik49_structures');removed={}
-def convert_clipped_faces(f,clamp_upper):
+movement=json.load(open(project/'tools/rubik50_movement_qa.json'))
+# Physically reproduced obstruction: old plate extrusion crosses N->S and
+# E->S in front of the south zebra. Clip only original internal slab faces
+# whose footprints intersect documented, distinct driving paths. Preserve
+# external fascia, concrete islands and supporting face below the road.
+drive_corridor=union_all([LineString(r['designXZ']).buffer(1.45) for r in movement['routes'] if r['level']=='upper']).difference(refuges.buffer(.25))
+def in_driving_lane(t):
+ return drive_corridor.covers(Point(t[:,[0,2]].mean(0)))
+
+def convert_clipped_faces(f,clamp_upper,only_lane=False):
  p=np.frombuffer(f[0],'<f4').reshape(-1,3).astype(float);n=np.frombuffer(f[1],'<f4').reshape(-1,3).astype(float)
  rgba=np.frombuffer(f[2],'u1').reshape(-1,4)[:,:3]/255.;col=np.where(rgba<=.04045,rgba/12.92,((rgba+.055)/1.055)**2.4)
  uv=np.frombuffer(f[3],'<f4').reshape(-1,2).astype(float);ix=np.frombuffer(f[4],'<i4').reshape(-1,3)[:,::-1]
  attrs=np.column_stack([p,n,col,uv]);out=[];clipped=0
  for ids in ix:
-  t=attrs[ids];h=np.array([at(a[[0,2]])+.035 for a in t]);ds=t[:,1]-h
+  t=attrs[ids]
+  if only_lane and not in_driving_lane(t):out.append(t);continue
+  h=np.array([at(a[[0,2]])+(-.035 if only_lane else .035) for a in t]);ds=t[:,1]-h
   if np.max(ds)<=0:out.append(t);continue
   clipped+=1;res=[]
   for i in range(3):
@@ -163,8 +174,8 @@ def convert_clipped_faces(f,clamp_upper):
 parts=[]
 for i,f in enumerate(source):
  if i in (13,16):removed[str(i)]=len(f[4])//12;continue
- if i==15:
-  meshdata,cut=convert_clipped_faces(f,True);removed['curb_triangles_clipped']=cut
+ if i in (14,15):
+  meshdata,cut=convert_clipped_faces(f,True,i==14);removed['internal_fascia_clipped' if i==14 else 'curb_triangles_clipped']=cut
   pack.write('rubik50_temp_kerb.fm',[meshdata]);f=load_fields('rubik50_temp_kerb')[0];(world/'rubik50_temp_kerb.fm').unlink()
  parts.append(f)
 store('rubik50_structures',parts)
@@ -182,10 +193,11 @@ for id in solid:
   for a in t:
    p=a[:,[0,2]].mean(0);keepmask.append(not (near.covers(Point(p)) and float(a[:,1].min())>at(p)-.38))
   keepmask=np.asarray(keepmask);removedcollision+=int((~keepmask).sum());t=t[keepmask]
- if id==40:
+ if id in (39,40):
   new=[]
   for a in t:
-   ds=a[:,1]-np.array([at(v[[0,2]])+.035 for v in a]);res=[]
+   if id==39 and not in_driving_lane(a):new.append(a);continue
+   ds=a[:,1]-np.array([at(v[[0,2]])+(-.035 if id==39 else .035) for v in a]);res=[]
    if ds.max()<=0:new.append(a);continue
    removedcollision+=1
    for j in range(3):
