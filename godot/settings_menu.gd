@@ -11,6 +11,7 @@ var economy_box=CheckButton.new()
 var shadows_box=CheckButton.new()
 var stats_box=CheckButton.new()
 var tasks_box=CheckButton.new()
+var traffic_box=CheckButton.new()
 var status=Label.new()
 var resume_button=Button.new()
 var defaults_button=Button.new()
@@ -21,7 +22,7 @@ func initialize(owner_game):
 	var backdrop=ColorRect.new();backdrop.color=Color("07141cbb")
 	add_child(backdrop);backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);backdrop.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	add_child(panel);panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.offset_left=-290;panel.offset_right=290;panel.offset_top=-280;panel.offset_bottom=280
+	panel.offset_left=-290;panel.offset_right=290;panel.offset_top=-307;panel.offset_bottom=307
 	var style=StyleBoxFlat.new();style.bg_color=Color("14242e");style.border_color=Color("739b91");style.set_border_width_all(2);style.set_corner_radius_all(16)
 	style.content_margin_left=26;style.content_margin_right=26;style.content_margin_top=20;style.content_margin_bottom=20
 	panel.add_theme_stylebox_override("panel",style)
@@ -33,7 +34,7 @@ func initialize(owner_game):
 	var cap=Label.new();cap.text="Hlasitost";row.add_child(cap)
 	volume_slider.min_value=0.;volume_slider.max_value=100.;volume_slider.step=5.;volume_slider.size_flags_horizontal=Control.SIZE_EXPAND_FILL;volume_slider.custom_minimum_size.x=200
 	row.add_child(volume_slider);volume_label.custom_minimum_size.x=48;row.add_child(volume_label)
-	for entry in [[mute_box,"Ztlumit zvuk"],[economy_box,"Úsporná grafika"],[shadows_box,"Dynamické stíny"],[stats_box,"Technické údaje a FPS"],[tasks_box,"Panel místních úkolů"]]:
+	for entry in [[mute_box,"Ztlumit zvuk"],[economy_box,"Úsporná grafika"],[shadows_box,"Dynamické stíny"],[stats_box,"Technické údaje a FPS"],[tasks_box,"Panel místních úkolů"],[traffic_box,"Živý provoz a chodci (vypnout pro test trasy)"]]:
 		entry[0].text=entry[1];box.add_child(entry[0])
 	var help=Label.new();help.text="WASD pohyb  •  E nastoupit/vystoupit  •  M mapa\nMezerník skok/brzda  •  F2 stíny  •  F4 kvalita\nF5 úkoly  •  F6 ztlumit  •  F7/F8 hlasitost\nF9 30 s měření výkonu do CSV"
 	help.add_theme_font_size_override("font_size",15)
@@ -47,6 +48,7 @@ func initialize(owner_game):
 	shadows_box.toggled.connect(func(v):if not syncing:game.sun.shadow_enabled=v)
 	stats_box.toggled.connect(func(v):if not syncing:game.stats=v)
 	tasks_box.toggled.connect(func(v):if not syncing:game.show_tasks=v)
+	traffic_box.toggled.connect(func(v):if not syncing:game.life.set_population_enabled(v))
 	defaults_button.pressed.connect(restore_defaults)
 	resume_button.pressed.connect(close)
 	hide()
@@ -58,6 +60,7 @@ func sync():
 	shadows_box.button_pressed=game.sun.shadow_enabled
 	stats_box.button_pressed=game.stats
 	tasks_box.button_pressed=game.show_tasks
+	traffic_box.button_pressed=game.life.population_enabled
 	syncing=false
 func _change_volume(v):
 	volume_label.text="%d %%"%roundi(v)

@@ -1,7 +1,7 @@
 extends RefCounted
 # Small local preferences, independent of mission progress and game data.
 const PATH="user://preferences_v1.cfg"
-const DEFAULTS={"volume":.8,"muted":false,"economy":false,"shadows":true,"stats":false,"tasks":true}
+const DEFAULTS={"volume":.8,"muted":false,"economy":false,"shadows":true,"stats":false,"tasks":true,"traffic":true}
 var path=""
 var values=DEFAULTS.duplicate()
 var saved=DEFAULTS.duplicate()
@@ -33,7 +33,7 @@ func _read(file:String):
 			found[k]=v
 	return found
 func capture(game):
-	values={"volume":game.city_sound.volume,"muted":game.city_sound.muted,"economy":game.economy,"shadows":game.sun.shadow_enabled,"stats":game.stats,"tasks":game.show_tasks}
+	values={"volume":game.city_sound.volume,"muted":game.city_sound.muted,"economy":game.economy,"shadows":game.sun.shadow_enabled,"stats":game.stats,"tasks":game.show_tasks,"traffic":game.life.population_enabled}
 func apply(game):
 	game.city_sound.muted=values.muted
 	game.city_sound.set_volume(values.volume)
@@ -41,6 +41,7 @@ func apply(game):
 	game.sun.shadow_enabled=values.shadows
 	game.stats=values.stats
 	game.show_tasks=values.tasks
+	game.life.set_population_enabled(values.traffic)
 	game.task_hud.visible=values.tasks
 func persist()->bool:
 	if path.is_empty() or values==saved:return true

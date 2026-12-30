@@ -1,5 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
+const BUILD_LABEL="18 • 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -1449,7 +1450,7 @@ func journey(dt):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=at+delta if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(at)>.05:camera.look_at(at)
-	hud.text="MAČKEJ  F-M    /    12    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
+	hud.text="MAČKEJ F-M    /    "+BUILD_LABEL+"    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
 	if train.dwell>0:
 		hint.text="%s     •     odjezd za %d s     •     E vystoupit     •     M mapa"%[train.names[1-train.destination],ceili(train.dwell)]
 	else:
@@ -1743,7 +1744,7 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     VÝVOJ  14     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ F-M 2.0    /    "+BUILD_LABEL+"    •    "+cycle.time_text()+"   [T]     M mapa"
 	if economy:hud.text+="    •    VÝKON"
 	if city_sound.muted:hud.text+="    •    BEZ ZVUKU"
 	if stats and not district.visible:

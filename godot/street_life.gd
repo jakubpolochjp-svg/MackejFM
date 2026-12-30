@@ -31,6 +31,7 @@ var nodes=[]
 var crossing_limits={}
 var crossing_refresh=0.
 var external_bus=null
+var population_enabled=true
 const CROSS_STEP=2.
 const CROSS_SAMPLES=10
 var loader=preload("res://assets.gd").new()
@@ -554,9 +555,25 @@ func move_person(a,dt,actor,parked):
 		civilians.pose(a.root,a.variant,a.phase,moving)
 		a.next_pose=elapsed+(.032 if p.distance_squared_to(focus)<400 else .083)
 
+# Opt-in test drive without NPC cars/walkers. The player's car, train
+# and pilot bus are separate actual systems and are not disabled.
+func set_population_enabled(value:bool):
+	if population_enabled==value:return
+	population_enabled=value
+	if not value:
+		for a in vehicles:
+			if is_instance_valid(a.root):
+				remove_child(a.root);pool.append(a)
+		for a in walkers:
+			if is_instance_valid(a.root):a.root.queue_free()
+		vehicles.clear();walkers.clear();crossing_limits.clear()
+	else:
+		anchor=Vector3.INF;refresh=0.;crossing_refresh=0.
+
 func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.,height_at:Callable=Callable(),bus_data=null):
 	focus=point
 	external_bus=bus_data
+	if not population_enabled:return
 	elapsed+=dt
 	var jump=anchor.distance_squared_to(focus)>65*65
 	refresh-=dt

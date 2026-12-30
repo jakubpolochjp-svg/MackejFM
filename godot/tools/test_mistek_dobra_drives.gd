@@ -11,6 +11,8 @@ func run():
 	var dt=1./hz
 	var cautious=preload("res://tools/cautious_drive.gd").new()
 	var live="--live-traffic" in OS.get_cmdline_user_args()
+	var free_drive="--free-drive" in OS.get_cmdline_user_args()
+	assert(not (live and free_drive))
 	var game=load("res://main.tscn").instantiate();root.add_child(game);await physics_frame;game.busy=true
 	var manifest=JSON.parse_string(FileAccess.get_file_as_string("res://tools/mistek_dobra.json"))
 	var lanes=live or "--lanes" in OS.get_cmdline_user_args()
@@ -27,6 +29,7 @@ func run():
 		var route=PackedVector3Array()
 		for i in n:route.append(Vector3(coords[i*2],0,coords[i*2+1]))
 		game.reset()
+		if free_drive:game.life.set_population_enabled(false)
 		var car=game.car
 		game.prioritize(route[0]);car.position=game.on_floor(route[0])+Vector3.UP*.1
 		var forward=route[5]-route[0];car.rotation.y=atan2(-forward.x,-forward.z)
@@ -38,8 +41,9 @@ func run():
 		for tick in range(n*(24 if live else 12)*hz/60):
 			await physics_frame
 			game.stream(car.position)
-			if live:
+			if live or free_drive:
 				game.train.tick(dt);game.local_life(dt);peak_npc=maxi(peak_npc,game.life.vehicles.size())
+				if free_drive:assert(game.life.vehicles.is_empty() and game.life.walkers.is_empty())
 			var p=car.position;var distance=INF;var last=progress
 			for j in range(maxi(0,progress-2),mini(progress+8,n)):
 				var d=Vector2(p.x-route[j].x,p.z-route[j].z).length()
@@ -101,5 +105,5 @@ func run():
 	var path=OS.get_environment("MISTEK_DOBRA_TRACE")
 	if not path.is_empty():
 		var out=FileAccess.open(path,FileAccess.WRITE);out.store_string(JSON.stringify(reports));out.close()
-	print("MISTEK DOBRA ",total," progressing m, failures ",bad," rate ",hz," traffic ",live)
+	print("MISTEK DOBRA ",total," progressing m, failures ",bad," rate ",hz," traffic ",live," free-drive ",free_drive)
 	game.queue_free();await process_frame;quit(1 if bad else 0)

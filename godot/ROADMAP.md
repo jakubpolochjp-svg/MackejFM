@@ -24,6 +24,14 @@ Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a ná
   mapu, jízdu, vlak, fallback, LOD, materiály a snímky v použitém rendereru. Pokud
   část QA chybí, zůstává pracovní změna ve zdrojové větvi; poslední hratelné vydání zachovat.
 
+**Checkpoint 18:00 dne 30.12.2026:** uživatel chce plnou aktuální
+verzi pro vlastní Windows playtest; vývoj poté pokračuje odděleně
+v godot-development. Před publikací čistý root ZIP, import a
+funkční regresní scéna; pokud skutečný grafický renderer není
+dostupný, jde výslovně o funkčně ověřený testovací checkpoint,
+nikoli o potvrzení min. 30 FPS nebo dokončeného vizuálního QA.
+Přesný commit zůstává reprodukovatelný i při dalších změnách.
+
 ## První blok 13
 Prototyp 12 z godot-hrat 4d939792be56649eef18f70e8085b28dbb15330a:
 čistý import v Godot 4.8 na Linuxu, headless `--check` prošel:
@@ -1289,3 +1297,21 @@ Jednotková kontrola známých intervalů, dlouhého záseku, pauzy,
 1% low a CSV; hlavní scéna při testovací injekci ověřila F9,
 pauzu mapy/nastavení, obnovení, uložení CSV. Injektované
 headless intervaly nejsou FPS skutečné grafiky.
+
+
+### Etapa 18 / volitelný klidný testovací režim
+F10 obsahuje přepínač „Živý provoz a chodci“; výchozí stav je
+aktivní. Pro samostatný test silnic bez zácp lze NPC auta i
+chodce vypnout. Existující fyzické auto hráče, vlak, pilotní
+autobus, terén i budovy zůstávají. NPC se bezpečně odeberou
+z aktivního okolí; opětovné zapnutí je obnoví běžnými pravidly
+vzniku bez přesunu hráče, profil zahrnuje volbu spolu s ostatním
+nastavením. Skutečné kliknutí, vypnutí, jízda a návrat výchozího
+živého provozu ověřeny; v testovacím režimu proběhlo plných
+13 566 postupových metrů v každé ze 30 a 60 Hz frekvencí,
+včetně běžícího vlaku, nulové NPC a nulové boční kontakty.
+Neznamená to vyřešení všech dopravních zácp v normálním režimu.
+Předběžný čistý root ZIP z 159f932 prošel importem a hlavním
+CHECK true také v oficiálním cílovém Godot 4.7.2-stable
+(ed1daf0bf; SHA256 staženého oficiálního linux ZIPu ověřen vůči
+metadata GitHub vydání). Windows/GPU render ještě nezměřen.
