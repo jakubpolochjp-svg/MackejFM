@@ -63,7 +63,7 @@ def meshes():
        k+=3
     runs.append(group if group!=[0,b] else [])
    if len(ix)!=len(far):assert k==len(far),key
-   write(key+'.fm',parts)
+   write(('model_' if key.startswith('AUX.') else '')+key+'.fm',parts)
    lods[key]=runs
    rows.append([key,m['name'],m['x']-1110,m['bpv'],m['z']-1070,len(ix)//3,m['modelId']])
   if j%20==0:print(j,len(rows),len(texture_ids),flush=True)

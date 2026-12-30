@@ -52,7 +52,9 @@ func read(stream: StreamPeerBuffer):
 	return stream.get_data(stream.get_u32())[1]
 
 func mesh(id: String, walls = null) -> ArrayMesh:
-	var file = FileAccess.open("res://world/"+id+".fm",FileAccess.READ)
+	# AUX is a reserved device on Windows, even before a filename extension.
+	var filename="model_"+id if id.begins_with("AUX.") else id
+	var file = FileAccess.open("res://world/"+filename+".fm",FileAccess.READ)
 	var size = file.get_32()
 	var count = file.get_32()
 	var stream = StreamPeerBuffer.new()

@@ -6,6 +6,10 @@ Samostatný prototyp pro Godot 4.7.2, renderer Compatibility. Výchozí hra v HT
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
 
+## Prototyp 11.1 • Oprava importu ve Windows
+
+Šest modelů dostalo bezpečný název pro Windows. Při chybě extrakce AUX stáhni aktuální ZIP a importuj ho do nové prázdné složky. Původní nepovedený import není potřeba upravovat.
+
 ## Prototyp 11 • Frýda Drift
 
 Na mapě stiskni M a pak horní číslici 0. Dostaneš se rovnou za volant upraveného kupé Hrom ’69 pod estakádou. Při běžné cestě městem se můžeš přiblížit ke svítícímu autu u Frýdy na 13 m a stisknout G.
