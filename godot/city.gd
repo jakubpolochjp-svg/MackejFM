@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="25 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="26 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -24,6 +24,7 @@ var jump_requested=false
 const WALK_GRAVITY=18.0
 const JUMP_SPEED=5.4
 var hud := Label.new()
+var drive_dashboard=preload("res://drive_dashboard.gd").new()
 var hint := Label.new()
 var task_hud := Label.new()
 var tasks=preload("res://transport_tasks.gd").new()
@@ -1087,6 +1088,11 @@ func interface():
 	travel_label.add_theme_font_size_override("font_size",24)
 	travel_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	travel_label.hide()
+	layer.add_child(drive_dashboard)
+	drive_dashboard.position=Vector2(22,524)
+	drive_dashboard.size=drive_dashboard.PANEL
+	drive_dashboard.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	drive_dashboard.hide()
 	layer.add_child(district)
 	district.position=Vector2(778,22)
 	district.size=district.PANEL_SIZE
@@ -1122,6 +1128,7 @@ func race():
 	pitch=.15
 
 func reset():
+	drive_dashboard.hide()
 	road_task.cancel()
 	walk_task.cancel()
 	walk_marker.hide()
@@ -1987,6 +1994,7 @@ func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
 	if settings.active:
+		drive_dashboard.hide()
 		walk_marker.hide()
 		city_sound.set_paused(true)
 		return
@@ -1999,15 +2007,18 @@ func _physics_process(dt):
 		var guidance=walk_message if not walk_message.is_empty() else road_message
 		task_hud.text=tasks.message()+("\n"+guidance if not guidance.is_empty() else "")
 	if practice.active:
+		drive_dashboard.hide()
 		walk_marker.hide()
 		practice.tick(dt)
 		return
 	if district.visible:
+		drive_dashboard.hide()
 		walk_marker.hide()
 		city_sound.set_paused(true)
 		map_frame()
 		return
 	if travel_phase>0:
+		drive_dashboard.hide()
 		city_sound.set_paused(true)
 		frame_monitor.pause()
 		if travel_phase==2:return
@@ -2034,12 +2045,14 @@ func _physics_process(dt):
 		bus_pilot.tick(self,dt)
 		if bus_pilot.arrived and not was_arrived:city_sound.effect("bus_door","bus_fx",bus_pilot.body.position,.35)
 	if bus_pilot.riding:
+		drive_dashboard.hide()
 		if walk_task.active:walk_task.cancel("Pěší úkol přerušen");update_walk_marker()
 		tasks.advance(bus_pilot.current_line,bus_pilot.distance,dt)
 		bus_journey(dt)
 		update_city_sound(dt)
 		return
 	if train.riding:
+		drive_dashboard.hide()
 		if walk_task.active:walk_task.cancel("Pěší úkol přerušen");update_walk_marker()
 		if task_train_target in [0,1]:
 			var task_line=tasks.RAIL_LINES[0 if task_train_target==1 else 1]
@@ -2052,6 +2065,8 @@ func _physics_process(dt):
 	var braking=not active or Input.is_key_pressed(KEY_SPACE)
 	var running=Input.is_key_pressed(KEY_SHIFT)
 	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,braking,running)
+	drive_dashboard.visible=driving and not drift.active
+	if drive_dashboard.visible:drive_dashboard.update_state(speed,braking)
 	update_road_task(dt)
 	update_walk_task(dt)
 	update_city_sound(dt,running,braking)

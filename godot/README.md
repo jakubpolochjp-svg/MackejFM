@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Vývojová větev, etapa 25 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Vývojová větev, etapa 26 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -58,6 +58,10 @@ Fyzicky ověřeno 57 m od standardního mapového startu (při řízení podle u
 ## Vývoj po checkpointu 18:00 • etapa 25
 
 **Q → T:** volitelná časovaná arkáda NEON 45 s čistě abstraktními svítícími kruhy na obrazovce, konec kola po 45 sekundách a nejlepší skóre uložené místně až po úplném kole. R volná hra, T opakování, Q/Esc návrat. Dva původní fiktivní efekty zůstávají, žádné NPC ani skutečný svět nejsou cílem minihry; čas i fyzika města jsou pozastavené. F6/F7/F8 fungují i v arkádě, F12 je ruční snímek viewportu pouze s dostupným rendererem. Časovka, neúplné a volné kolo, blokace po skončení, nové maximum, obnova zálohy i skutečný městský pause/resume prošly kontrolou. Grafický výstup na Windows ještě není ověřen.
+
+## Vývoj po checkpointu 18:00 • etapa 26
+
+Nativní malý rychloměr při jízdě vlastním autem: skutečná rychlost z fyziky v km/h, D/N/R podle směru pohybu, indikace brzdy a grafický pruh. Nejde o změnu rychlosti, mechaniky vozidla nebo převodovky. Automaticky se skryje pěšky, v MHD/vlaku, driftu, mapě, pauze a arkádě. V logickém viewportu 1280×720 nepřekrývá ovládací text a nevstupuje do myši; skutečný zobrazený vzhled na Windows čeká na test.
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 

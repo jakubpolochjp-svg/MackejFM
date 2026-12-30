@@ -1461,3 +1461,12 @@ interakce s NPC ani světem. Čas, hráč a vlak v městské hlavní scéně
 45 s nepokročily, návrat obnovil simulaci. F6/F7/F8 a bezpečný
 headless F12 guard i v minihře. Test záznamu, zálohy, původní
 arkády, městského audio a pause/resume prošel.
+
+### Etapa 26 / jízdní rychloměr
+Lehký nativní Control, 268 ×112, vlevo dole nad textem ovládání.
+Čte skutečnou rychlost (km/h), znaménko D/R/N, brzdu; barva a
+pruh, žádná změna pohybu/kolize/geometrie auta. Aktualizuje
+vizuální hodnoty jen při změně rychlosti o 0,5 km/h nebo stavu.
+Skrytí pěšky, mapa/pauza, MHD/vlak, náhled načítání a arkáda.
+Test skutečného startu jízdy, D/R/brzda, bounds a nepřekryv,
+mapa/F10 a mezní režimy prošel; skutečný GPU render neověřen.
