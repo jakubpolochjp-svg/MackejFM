@@ -30,7 +30,12 @@ var stats=false
 var economy=false
 var foliage=[]
 
+var ground_tiles=preload("res://ground_tiles.gd").new()
+var train=preload("res://rail_service.gd").new()
+var east=preload("res://outskirts.gd").new()
+
 func ground(x,z):
+	if x>978 or z>976:return east.height(x,z)
 	var u = clampi(roundi(x)+1070,0,2048)
 	var v = clampi(roundi(z)+1040,0,2016)
 	return heights[v*2049+u]
@@ -87,6 +92,31 @@ func lighting():
 	sun.directional_shadow_max_distance=96
 	add_child(sun)
 
+var tree_positions={}
+var tree_bodies={}
+var tree_cell=Vector2i(-999,-999)
+func nearby_trees(p):
+	var cell=Vector2i((Vector2(p.x,p.z)/48).floor())
+	if cell==tree_cell:return
+	tree_cell=cell
+	for key in tree_bodies.keys():
+		if abs(key.x-cell.x)>2 or abs(key.y-cell.y)>2:
+			tree_bodies[key].queue_free()
+			tree_bodies.erase(key)
+	for x in range(cell.x-1,cell.x+2):
+		for z in range(cell.y-1,cell.y+2):
+			var key=Vector2i(x,z)
+			if tree_bodies.has(key) or not tree_positions.has(key):continue
+			var body=StaticBody3D.new()
+			body.position=Vector3(x*48,0,z*48)
+			for item in tree_positions[key]:
+				var cylinder=CylinderShape3D.new()
+				cylinder.radius=item.w
+				cylinder.height=2.
+				shape(body,cylinder,Vector3(item.x,item.y+1.,item.z)-body.position)
+			add_child(body)
+			tree_bodies[key]=body
+
 func nature():
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/nature.fm"))
 	for lamp in data[1]:
@@ -98,18 +128,21 @@ func nature():
 	# Share the silhouette across the map and cull the leaf clusters by block.
 	var blocks={}
 	var canopy=[]
-	for t in data[2]:
+	for t in data[2]+JSON.parse_string(FileAccess.get_file_as_string("res://world/groves.fm")):
 		var p=Vector3(t[0],0,t[1])-ORIGIN
 		p.y=ground(p.x,p.z)
 		var h=clampf(t[2],3,16)
 		var id=canopy.size()
 		var basis=Basis(Vector3.UP,id*2.4).scaled(Vector3(.83+.05*(id%5),1,.91)*h)
 		var instance=Transform3D(basis,p)
-		var cell=Vector2i(floori(p.x/32),floori(p.z/32))
+		var cell=Vector2i(floori(p.x/48),floori(p.z/48))
 		if not blocks.has(cell):blocks[cell]=[]
 		blocks[cell].append(instance)
 		canopy.append(instance)
-		obstacle(p,h*.021)
+		if not tree_positions.has(cell):tree_positions[cell]=[]
+		tree_positions[cell].append(Vector4(p.x,p.y,p.z,h*.021))
+	tree_cell=Vector2i(-999,-999)
+	nearby_trees(START)
 	var trunks=assets.mesh("tree")
 	var leaves=assets.mesh("leaves")
 	for batch in blocks.values():
@@ -189,7 +222,10 @@ func index_house(row):
 func prioritize(point):
 	focus=Vector3(point.x,0,point.z)
 	terrain.prioritize(focus,economy)
+	ground_tiles.follow(focus)
+	nearby_trees(focus)
 	region.track(focus)
+	east.prioritize(focus)
 	queue.clear()
 	for key in resident.keys():
 		var row=by_id[key]
@@ -209,6 +245,7 @@ func stream(point):
 	if Vector3(point.x,0,point.z).distance_squared_to(focus)>36:
 		prioritize(point)
 	terrain.poll()
+	east.poll()
 	if worker!=-1:
 		if not WorkerThreadPool.is_task_completed(worker):return
 		WorkerThreadPool.wait_for_task_completion(worker)
@@ -284,17 +321,19 @@ func _ready():
 	lighting()
 	add_child(region)
 	heights=region.initialize(assets)
-	var land=StaticBody3D.new()
-	add_child(land)
+	add_child(east)
+	east.initialize(assets,region,block_material)
+	add_child(ground_tiles)
+	ground_tiles.core=heights
+	ground_tiles.outer=east.samples
 	add_child(terrain)
 	terrain.streets=region.streets
 	terrain.initialize(START)
-	district.atlas=region.atlas
-	var map=HeightMapShape3D.new()
-	map.map_width=2049
-	map.map_depth=2017
-	map.map_data=heights
-	shape(land,map,Vector3(-46,0,-32))
+	district.atlas=east.overview
+	add_child(train)
+	train.initialize(assets)
+	for i in range(0,train.route.size(),20):
+		district.rail.append(district.project(train.route[i]))
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
 	for row in houses:
 		index_house(row)
@@ -305,7 +344,7 @@ func _ready():
 	bridges()
 	var rail_mat=ShaderMaterial.new()
 	rail_mat.shader=preload("res://rails.gdshader")
-	for id in JSON.parse_string(FileAccess.get_file_as_string("res://world/track.fm")):
+	for id in JSON.parse_string(FileAccess.get_file_as_string("res://world/track.fm"))+JSON.parse_string(FileAccess.get_file_as_string("res://world/line.fm")):
 		var track=display_mesh(id,self,Vector3.ZERO)
 		track.material_override=rail_mat
 		track.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -408,6 +447,9 @@ func interface():
 	district.hide()
 
 func reset():
+	train.riding=false
+	ground_tiles.follow(START)
+	nearby_trees(START)
 	driving=false
 	player.visible=true
 	player.collision_layer=1
@@ -425,6 +467,12 @@ func reset():
 	pitch=.16
 
 func interact():
+	if train.riding:
+		leave_train()
+		return
+	if not driving and train.can_board(player.position):
+		board(false)
+		return
 	if not driving:
 		if player.position.distance_to(car.position)>4.4:return
 		driving=true
@@ -460,17 +508,75 @@ func visit(index):
 	var point=Vector3(stop[1],0,stop[2])
 	car.position=bridge_check+Vector3.UP*.1 if index==3 else on_floor(point)
 	car.rotation.y=stop[3]
+	prioritize(car.position)
 	player.position=car.position+car.basis.x*2
 	interact()
 	suspension(1.,0.,0.)
 
+func board(express):
+	if express:
+		var departure=1 if (car.position if driving else player.position).x>3000 else 0
+		reset()
+		train.depart_from(departure,4.)
+	elif driving or not train.can_board(player.position):return
+	district.hide()
+	player.visible=false
+	player.collision_layer=0
+	player.collision_mask=0
+	train.riding=true
+	heading=1.13
+	pitch=.22
+	prioritize(train.point(train.distance))
+
+func leave_train():
+	if train.dwell<=0:return
+	train.riding=false
+	var stop=train.platform()
+	prioritize(stop)
+	player.position=stop+Vector3.UP*.51
+	player.velocity=Vector3.ZERO
+	player.collision_layer=1
+	player.collision_mask=1
+	player.visible=true
+	heading=atan2(stop.x-train.point(train.distance).x,stop.z-train.point(train.distance).z)
+	pitch=.15
+
+func journey(dt):
+	var pos=train.point(train.distance)
+	stream(pos)
+	cycle.tick(dt,false,false)
+	block_material.set_shader_parameter("night",cycle.night)
+	var at=pos+Vector3.UP*2.15
+	var yaw=train.coaches[0].rotation.y+heading
+	var delta=Vector3(0,sin(pitch),cos(pitch)).rotated(Vector3.UP,yaw)*20.
+	var ray=PhysicsRayQueryParameters3D.create(at,at+delta,1)
+	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
+	camera.position=at+delta if hit.is_empty() else hit.position+hit.normal*.15
+	if camera.position.distance_to(at)>.05:camera.look_at(at)
+	hud.text="MAČKEJ  F-M    /    07    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
+	if train.dwell>0:
+		hint.text="%s     •     odjezd za %d s     •     E vystoupit     •     M mapa"%[train.names[1-train.destination],ceili(train.dwell)]
+	else:
+		hint.text="%d km/h     •     zbývá %d m     •     myš kamera     •     mezerník přeskočit jízdu     •     M mapa"%[roundi(train.speed*3.6),roundi(abs(train.stations[train.destination]-train.distance))]
+	if district.visible:
+		district.actor=pos
+		district.train=pos
+		district.yaw=yaw
+		district.queue_redraw()
+
 func _unhandled_input(e):
 	if busy or test or shots:return
 	if e is InputEventKey and e.pressed and not e.echo:
-		if district.visible and e.physical_keycode>=KEY_1 and e.physical_keycode<=KEY_5:
+		if district.visible and e.physical_keycode>=KEY_1 and e.physical_keycode<=KEY_8:
 			visit(e.physical_keycode-KEY_1)
 			return
 		match e.physical_keycode:
+			KEY_9:
+				if district.visible:board(true)
+			KEY_SPACE:
+				if train.riding and train.dwell==0:
+					train.depart_from(train.destination,25.)
+					prioritize(train.point(train.distance))
 			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 			KEY_R: reset()
 			KEY_E: interact()
@@ -499,6 +605,7 @@ func axis(a,b):
 # The collision body stays upright. Sample the one-metre terrain grid under
 # each tire and filter the visual pitch and roll separately from steering.
 func road_height(point):
+	if point.x>978 or point.z>976:return east.height(point.x,point.z)
 	var x=clampf(point.x+1070,0,2047.999)
 	var z=clampf(point.z+1040,0,2015.999)
 	var k=int(z)*2049+int(x)
@@ -568,14 +675,15 @@ func motion(dt,throttle,steer,brake,run):
 	body.move_and_slide()
 	var px=clampi(int((body.position.x+1070)*2),0,4095)
 	var pz=clampi(int((body.position.z+1040)*2),0,4031)
-	if region.network.get_pixel(px,pz).r>.9 and bridge_at(body.position).is_empty():
+	var wet=east.is_water(body.position) if body.position.x>978 or body.position.z>976 else region.network.get_pixel(px,pz).r>.9
+	if wet and bridge_at(body.position).is_empty():
 		body.position=last
 		body.velocity=Vector3.ZERO
 		speed=0.
 	if driving:
 		if body.is_on_wall():speed*=.4
 		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
-	if body.position.x < -1065 or body.position.x >973 or body.position.z < -1035 or body.position.z>971 or body.position.y < -100:
+	if body.position.x < -1065 or body.position.x >5325 or body.position.z < -1035 or body.position.z>2027 or body.position.y < -100:
 		reset()
 		return
 	var target=body.position+Vector3.UP*(1.55 if driving else 1.48)
@@ -584,23 +692,30 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  06     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  07     •     "+cycle.time_text()+"   [T]     M mapa"
 	if district.visible:
+		district.train=train.point(train.distance)
 		district.actor=body.position
 		district.yaw=car.rotation.y if driving else heading
 		district.behind_wheel=driving
 		district.queue_redraw()
 	if economy:hud.text+="    •    VÝKON"
 	if stats and not district.visible:
-		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/294    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
+		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1558    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit po zastavení"%int(abs(speed)*3.6)
 	else:
 		var dist=player.position.distance_to(car.position)
 		hint.text="W A S D  pohyb     Shift  běh     %s     R  návrat     F2  stíny"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
 
+		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
+
 func _physics_process(dt):
 	if busy or test or shots:return
+	train.tick(dt)
+	if train.riding:
+		journey(dt)
+		return
 	stream(car.position if driving else player.position)
 	var active=Input.mouse_mode==Input.MOUSE_MODE_CAPTURED
 	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,not active or Input.is_key_pressed(KEY_SPACE),Input.is_key_pressed(KEY_SHIFT))
@@ -626,12 +741,62 @@ func prepare_still(point):
 	# A still camera can teleport across the map without physics frames.
 	prioritize(point)
 	terrain.flush_still()
+	while not east.todo.is_empty():east.poll()
 	for row in queue:attach_house(row,decode_house(row))
 	queue.clear()
 
+func rail_stills():
+	board(true)
+	cycle.set_hour(15.)
+	for i in [309,650,1340,2700,4460,5591]:
+		if i==5591:train.depart_from(1,25.)
+		elif i!=309:
+			train.distance=i
+			train.dwell=0.
+			train.speed=train.limits[i]
+			train.place()
+		prepare_still(train.point(train.distance))
+		journey(1./60)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(i)+".jpg",.94)
+	get_tree().quit()
+
 func verify():
+	if shots and "--railshots" in OS.get_cmdline_user_args():
+		await rail_stills()
+		return
 	if test:
 		await get_tree().physics_frame
+		board(true)
+		train.tick(5.)
+		train.tick(.5)
+		leave_train()
+		if not train.riding or train.speed<=0.:
+			get_tree().quit(1)
+			return
+		for dest in [1,0]:
+			for i in 5500:
+				train.tick(.1)
+				if train.dwell>0 and train.destination!=dest:break
+			if train.dwell<=0 or abs(train.distance-train.stations[dest])>.02:
+				push_error("Missed station")
+				get_tree().quit(1)
+				return
+			journey(1./60)
+			leave_train()
+			for i in 15:
+				motion(1./60,0,0,false,false)
+				await get_tree().physics_frame
+			print("STATION ",dest," ",player.position," floor ",player.is_on_floor())
+			if not player.is_on_floor() or not train.can_board(player.position):
+				get_tree().quit(1)
+				return
+			interact()
+			if not train.riding:
+				get_tree().quit(1)
+				return
+		reset()
 		var river_hit=bridge_at(bridge_check)
 		if river_hit.is_empty() or absf(river_hit.position.y-bridge_check.y)>.15:
 			push_error("Bridge surface test failed")
@@ -640,11 +805,14 @@ func verify():
 		for i in range(1,district.STOPS.size()):
 			visit(i)
 			var start_point=car.position
+			var cpu=0
 			for step in 40:
+				var tick=Time.get_ticks_usec()
 				motion(1./60.,1.,0.,false,false)
+				cpu+=Time.get_ticks_usec()-tick
 				await get_tree().physics_frame
 			var moved=start_point.distance_to(car.position)
-			print("VISIT ",i," floor ",car.is_on_floor()," moved ",moved)
+			print("VISIT ",i," floor ",car.is_on_floor()," moved ",moved," motion us ",cpu/40.)
 			if not driving or not car.is_on_floor() or moved<.4:
 				get_tree().quit(1)
 				return
@@ -678,7 +846,7 @@ func verify():
 	if shots:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot0.jpg",.94)
-		for pose in [[10,16,5,12,17.7],[7,13,16,-4,21],[14,6,22,-4,21],[52,37,48,54,21],[18,-6,9,-26,21],[480,-125,528,-115,13],[430,106,435,82,16],[-392,202,-501,140,11,115],[-67,715,10,660,14,30],[54,648,160,590,12,17],[440,850,483,885,14,30],[-702,665,-681,688,13,35]]:
+		for pose in [[2311,1049,2350,1051,12,8],[10,16,5,12,17.7],[7,13,16,-4,21],[14,6,22,-4,21],[52,37,48,54,21],[18,-6,9,-26,21],[480,-125,528,-115,13],[430,106,435,82,16],[-392,202,-501,140,11,115],[-67,715,10,660,14,30],[54,648,160,590,12,17],[440,850,483,885,14,30],[-702,665,-681,688,13,35]]:
 			cycle.set_hour(pose[4])
 			district.visible=false
 			motion(0.001,0,0,false,false)

@@ -1,8 +1,9 @@
+uniform vec2 extent = vec2(2048.,2016.);
 uniform sampler2D streets : filter_nearest, repeat_disable;
 
 // R8 cartographic mask: paths 90, road 165, water 255.
 void surface(in vec2 metres, in vec3 view_dir, in vec3 normal, inout vec3 color, inout float rough){
-	float id=texture(streets,metres/vec2(2048.,2016.)).r;
+	float id=texture(streets,metres/extent).r;
 	if(id>.9){
 		float ripple=sin(dot(metres,vec2(.31,2.1))+TIME*1.3)+sin(dot(metres,vec2(2.4,.75))-TIME*.85);
 		float side=pow(1.-clamp(abs(dot(view_dir,normal)),0.,1.),3.);
