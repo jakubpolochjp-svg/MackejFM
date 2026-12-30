@@ -1,6 +1,12 @@
 extends RefCounted
 
 var textures := {}
+var texture_lock=Mutex.new()
+var maps_lock=Mutex.new()
+var stats_lock=Mutex.new()
+var variants={}
+var variant_hits=0
+var variant_creates=0
 var grid=PackedInt32Array()
 var detail=JSON.parse_string(FileAccess.get_file_as_string("res://world/detail.fm"))
 var owners={}
@@ -34,22 +40,34 @@ func _init():
 func material(data: PackedByteArray):
 	return upload_material(decode_material(data))
 
+func cached_material(key):
+	texture_lock.lock()
+	var cached=textures[key].get_ref() if textures.has(key) else null
+	texture_lock.unlock()
+	return cached
+
+func trim_texture_cache():
+	texture_lock.lock()
+	if textures.size()>=96:
+		for id in textures.keys():
+			if textures[id].get_ref()==null:textures.erase(id)
+	texture_lock.unlock()
+
 func decode_material(data: PackedByteArray):
 	if data.is_empty():
 		return solid
 	var shared=data.size()==25 and data[0]==64
 	var key=data.slice(1).get_string_from_ascii() if shared else hash(data)
-	if textures.has(key):
-		var cached=textures[key].get_ref()
-		if cached!=null:return cached
-	if textures.size()>=96:
-		for id in textures.keys():
-			if textures[id].get_ref()==null:textures.erase(id)
+	var cached=cached_material(key)
+	if cached!=null:return cached
+	trim_texture_cache()
 
 	if shared:
 		var part=map_index[key]
+		maps_lock.lock()
 		maps.seek(int(part[0]))
 		data=maps.get_buffer(int(part[1]))
+		maps_lock.unlock()
 	var image = Image.new()
 	var result = image.load_png_from_buffer(data) if data[0]==137 else image.load_jpg_from_buffer(data)
 	assert(result==OK)
@@ -59,16 +77,17 @@ func decode_material(data: PackedByteArray):
 func upload_material(source):
 	if not source is Array:return source
 	var key=source[0]
-	if textures.has(key):
-		var cached=textures[key].get_ref()
-		if cached!=null:return cached
+	var cached=cached_material(key)
+	if cached!=null:return cached
 	var image=source[1]
 	var mat = solid.duplicate()
 	mat.albedo_texture = ImageTexture.create_from_image(image)
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	if image.detect_alpha()!=Image.ALPHA_NONE:
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	texture_lock.lock()
 	textures[key]=weakref(mat)
+	texture_lock.unlock()
 	return mat
 
 func apply_alpha(material:Material,props:Dictionary) -> Material:
@@ -100,6 +119,27 @@ func apply_pbr(material:Material,props:Dictionary) -> Material:
 	result.metallic=float(props.metallic)
 	return result
 
+# Main-thread-only immutable material variants. Sharing is safe only when
+# base material identity and every applied shader property match. Weak refs
+# let streamed-out meshes and their textures be freed normally.
+func material_variant(base:Material,alpha:Dictionary,pbr:Dictionary)->Material:
+	if alpha.is_empty() and pbr.is_empty():return base
+	assert(base is StandardMaterial3D)
+	if not alpha.is_empty():assert((base.albedo_texture!=null)==bool(alpha.textured))
+	var a=[] if alpha.is_empty() else [alpha.mode,float(alpha.opacity),float(alpha.get("cutoff",0.))]
+	var b=[] if pbr.is_empty() else [float(pbr.roughness),float(pbr.metallic)]
+	var key=str(base.get_instance_id())+"|"+JSON.stringify(a,"",true,true)+"|"+JSON.stringify(b,"",true,true)
+	if variants.has(key):
+		var cached=variants[key].get_ref()
+		if cached!=null:variant_hits+=1;return cached
+	if variants.size()>=96:
+		for k in variants.keys():
+			if variants[k].get_ref()==null:variants.erase(k)
+	var result=apply_pbr(apply_alpha(base,alpha),pbr)
+	variants[key]=weakref(result)
+	variant_creates+=1
+	return result
+
 func read(stream: StreamPeerBuffer):
 	return stream.get_data(stream.get_u32())[1]
 
@@ -113,7 +153,7 @@ func upload(parts):
 	for part in parts.size():
 		var entry=parts[part]
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,entry[0],[],entry[1])
-		mesh.surface_set_material(part,apply_pbr(apply_alpha(upload_material(entry[2]),entry[3]),entry[4]))
+		mesh.surface_set_material(part,material_variant(upload_material(entry[2]),entry[3],entry[4]))
 	return mesh
 
 func decode(id: String, walls = null):
@@ -163,7 +203,9 @@ func decode(id: String, walls = null):
 				for r in range(0,runs.size(),2):
 					far_ix.append_array(near_ix.slice(int(runs[r]),int(runs[r]+runs[r+1])))
 				lods[.12]=far_ix
+				stats_lock.lock()
 				saved_faces+=int((near_ix.size()-far_ix.size())/3.)
+				stats_lock.unlock()
 		var tex_payload=read(stream)
 		var mat=decode_material(tex_payload)
 		var props:Dictionary=alpha.get(str(part),{})

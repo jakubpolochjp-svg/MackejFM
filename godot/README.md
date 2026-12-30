@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Vývojová větev, etapa 21 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Vývojová větev, etapa 22 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -38,6 +38,12 @@ Pro návrat zpětné vazby F9 je v nástrojích `python tools/fps_report.py cest
 **M → U:** pěší výlet na náměstí Svobody v Místku, Farním náměstím až k autu na U Staré pošty. Devět postupných bodů na fyzicky ověřené trase, zelený 3D ukazatel, zelená trasa v mapě a směr/vzdálenost v panelu F5. Běh i obyčejná chůze fungují; bod se počítá až na zemi a bez skoku po mapě. Za první skutečné dokončení 100 bodů, dohromady až 1 300. Oddělené `.walk` uložení zachová čitelnost dřívějšího profilu a automobilových bodů. Reset, přemístění nebo předčasný nástup úkol ruší. Mapa/F10 pauzuje.
 
 Zdrojově označené body se shodují s dříve fyzicky prošlou trasou; při 30/60 Hz se znovu prošlo 333 m s živými NPC (peak 14 aut a 13 chodců), nulový kontakt s NPC, funkční nástup do auta. Nejde o nové modely ani rozšíření mapy.
+
+## Vývoj po checkpointu 18:00 • etapa 22
+
+Oprava souběžného čtení sdílených textur při streamování: před úpravou se při zátěžovém testu čtyř dekódovacích vláken objevily tři nesouhlasící obrázky ze 768 načtení a varování nedokončeného JPEG. Čtení stejného souboru (seek/read) a slabá material cache jsou nyní uzamčené po krátkých kritických sekcích. Po opravě prošlo 768 přesných digestů 64 různých textur i 128 souběžných hlavních uploadů, bez změny zdrojových obrázků.
+
+U 145 přesně auditovaných PBR ploch Daisy vznikají nyní jen tři shodné sdílené varianty materiálu (místo 145 samostatných objektů), s identickou drsností, metalicitou, alfa režimem, barvami a texturou. Slabé reference umožní uvolnění streamovaných objektů. Ověření 886 modelů, 4 723 texturovaných ploch, 22 výslovných průhledných ploch a 154 přesných Daisy modelů. Izolovaná tvorba těchto variant v headless testu klesla přibližně z 27–37 na 2–3 ms; nejde o měření celé scény, GPU ani výsledných FPS. Na mapě a modelech se nic prostorově nemění.
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 

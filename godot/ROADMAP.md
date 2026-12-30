@@ -1402,3 +1402,23 @@ body ve vzduchu nesplní cíl. Nový `.walk` sidecar, původní
 dopravní i automobilové soubory v testu zůstaly byte-identické.
 Mapa a F10 pauza, panel bez překryvu. Žádné zvětšení mapy ani
 tvrzení o grafice Windows a cílových FPS.
+
+### Etapa 22 / synchronizace textur a sdílení PBR materiálů
+Při paralelním dekódování existovala společná pozice FileAccess
+pro maps.fm: zátěžová QA čtyř vláken na starém kódu prokázala
+3/768 nesouhlasících digestů, JPEG varování, assertion [0,1,1,1].
+Nová krátká mutex sekce chrání seek+read, další chrání slabé
+cache a diagnostické počítadlo. Nezamyká dekódování obrázku
+ani nevytváří render zdroje ve vlákně; main může uploadovat.
+Nový test: 768/768 přesných obrazových digestů z 64 map
+a 128 souběžných uploadů na hlavním vlákně, bez chyb.
+Slabá cache variant podle identity základního materiálu a
+plných alfa/PBR hodnot, bez mutace sdílené báze. Všech 145
+explicitních PBR ploch má totožné parametry; 145 unikátních
+specializovaných materiálů → 3, 142 opětovných použití.
+Dva izolované headless běhy tvorby variant: 26,678→2,225 ms
+a 37,215→3,332 ms (součet operací, ne FPS ani GPU měření).
+Celý katalog 886 modelů/5 609 ploch/4 723 texturovaných/
+401 LOD ploch/3 405 057 trojúhelníků, audit 154 Daisy modelů
+s 1 716 texturovanými a 145 scalar PBR plochami, 16 modelů
+22 BLEND ploch, všechny doložené kontroly prošly.
