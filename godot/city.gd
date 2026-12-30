@@ -36,6 +36,8 @@ var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
 var east=preload("res://outskirts.gd").new()
+var city_sound=preload("res://city_audio.gd").new()
+var practice=preload("res://arcade_range.gd").new()
 
 func ground(x,z):
 	if x>978 or z>976 or z< -1040:return east.height(x,z)
@@ -424,6 +426,8 @@ func _ready():
 	for body in [car,player]:
 		body.floor_snap_length=.45
 		body.floor_constant_speed=true
+	add_child(city_sound)
+	city_sound.initialize()
 	reset()
 	interface()
 	if not test and not shots: Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -487,6 +491,10 @@ func interface():
 	district.position=Vector2(778,22)
 	district.houses=houses
 	district.hide()
+	layer.add_child(practice)
+	practice.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	practice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	practice.hide()
 
 func race():
 	district.hide()
@@ -503,6 +511,8 @@ func race():
 	pitch=.15
 
 func reset():
+	practice.finish()
+	city_sound.reset_motion()
 	trail.clear()
 	rescue_requested=false
 	note_left=0.
@@ -625,6 +635,9 @@ func journey(dt):
 
 func _unhandled_input(e):
 	if busy or test or shots:return
+	if practice.active:
+		practice.handle_input(e)
+		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if district.visible and e.physical_keycode in [KEY_SPACE,KEY_E,KEY_G,KEY_BACKSPACE]:return
 		if district.visible and e.physical_keycode>=KEY_1 and e.physical_keycode<=KEY_8:
@@ -656,6 +669,15 @@ func _unhandled_input(e):
 			KEY_F3: stats=not stats
 			KEY_F4: quality(not economy)
 			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled
+			KEY_F6: city_sound.toggle_mute()
+			KEY_F7: city_sound.set_volume(city_sound.volume-.1)
+			KEY_F8: city_sound.set_volume(city_sound.volume+.1)
+			KEY_H:
+				if driving and not district.visible:city_sound.effect("horn","car_fx",car.position,.43)
+			KEY_Q:
+				if not driving and not train.riding and not district.visible and not drift.active:
+					practice.begin(city_sound)
+					city_sound.set_paused(true,true)
 	if e is InputEventMouseButton and e.pressed:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if e is InputEventMouseMotion and not district.visible and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		heading-=e.relative.x*.003
@@ -790,7 +812,9 @@ func motion(dt,throttle,steer,brake,run):
 					impact=true
 					break
 		if drift.active:drift.advance(last,body.position,speed,impact,dt)
-		if impact:speed*=.4
+		if impact:
+			city_sound.impact(car.position,absf(previous))
+			speed*=.4
 		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
 	if body.position.x < -1065 or body.position.x >5325 or body.position.z < -1803 or body.position.z>2027 or body.position.y < -100:
 		reset()
@@ -803,6 +827,7 @@ func motion(dt,throttle,steer,brake,run):
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
 	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  12     •     "+cycle.time_text()+"   [T]     M mapa"
 	if economy:hud.text+="    •    VÝKON"
+	if city_sound.muted:hud.text+="    •    BEZ ZVUKU"
 	if stats and not district.visible:
 		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1958    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
 	if stats and not district.visible:hud.text+="\nProvoz    %d aut    •    %d chodců"%[life.vehicles.size(),life.walkers.size()]
@@ -810,7 +835,7 @@ func motion(dt,throttle,steer,brake,run):
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit    Backspace  vyprostit"%int(abs(speed)*3.6)
 	else:
 		var dist=player.position.distance_to(car.position)
-		hint.text="W A S D  pohyb     Shift  běh     %s     R  návrat     F2  stíny"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
+		hint.text="W A S D  pohyb     Shift  běh     %s     R  návrat     Q  arkáda"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
 
 		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
 
@@ -876,10 +901,27 @@ func map_frame():
 	district.queue_redraw()
 	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    1–9 nebo 0 přesun"
 
+func update_city_sound(dt,run=false,brake=false):
+	var actor=train.point(train.distance) if train.riding else (car.position if driving else player.position)
+	var traffic_pos=actor
+	var traffic_speed=-1.
+	var nearest=70.*70.
+	for agent in life.vehicles:
+		var distance=agent.root.position.distance_squared_to(actor)
+		if distance<nearest:
+			nearest=distance
+			traffic_pos=agent.root.position
+			traffic_speed=agent.speed
+	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,city_sound.hard_surface(actor),brake,not train.riding)
+
 func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
+	if practice.active:
+		practice.tick(dt)
+		return
 	if district.visible:
+		city_sound.set_paused(true)
 		map_frame()
 		return
 	if rescue_requested:recover()
@@ -888,10 +930,14 @@ func _physics_process(dt):
 	local_life(dt)
 	if train.riding:
 		journey(dt)
+		update_city_sound(dt)
 		return
 	stream(car.position if driving else player.position)
 	var active=Input.mouse_mode==Input.MOUSE_MODE_CAPTURED
-	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,not active or Input.is_key_pressed(KEY_SPACE),Input.is_key_pressed(KEY_SHIFT))
+	var braking=not active or Input.is_key_pressed(KEY_SPACE)
+	var running=Input.is_key_pressed(KEY_SHIFT)
+	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,braking,running)
+	update_city_sound(dt,running,braking)
 	remember_position()
 	if note_left>0:hint.text=rescue_note
 

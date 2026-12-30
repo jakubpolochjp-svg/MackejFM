@@ -164,3 +164,29 @@ collision buněk po opuštění a odmítnutí poškozeného souboru bez
 zavedení části nové oblasti. Loader zatím **není připojen do city.gd**,
 protože chybí povrchové textury, silnice, budovy a skutečné grafické
 ověření nové oblasti.
+
+## Rozšíření zadání / zvuk a arkádový trénink
+Doplněno do vývojové scény: **12 originálních procedurálních zvuků**,
+bez nahrávek, chráněné hudby a hlasů. Pět omezených prostorových
+smyček (vítr, motor hráče, vozovka, vlak, nejbližší NPC auto), kroky
+podle přibližné masky cest a skutečného posunu, brzda, klakson, náraz a
+krátké UI/arkádové efekty. Tři vlastní audio sběrnice; F6 vypne zvuk,
+F7/F8 změní hlasitost, H klakson. Mapa pozastavuje městský zvuk.
+Zdroj generuje PCM 22050 Hz, 16 bit, s kontrolovanými smyčkami a
+špičkami; nejvyšší z kontrolovaných špiček byla 16257 ze 32767.
+`tools/test_city_audio.gd` kontroluje skutečné PCM, délky, smyčky,
+pozice, změnu výšky motoru, události a směrování sběrnic.
+Zvukový hardware ani poslechový mix v cloudové headless relaci
+nejsou ověřeny.
+
+Q na pěší postavě (mimo mapu, auto, vlak a drift) otevře první
+izolovaný **fiktivní arkádový trénink** s pěti pohyblivými
+geometrickými terči, dvěma stylizovanými energetickými režimy,
+oddělenými kapacitami, dobíjením, skóre a animací záblesku.
+1/2 vybere režim, F dobije energii, levé tlačítko vystřelí impuls,
+Q/Esc vystoupí. Během tréninku stojí město i vlak. Žádné skutečné
+zbraně, raycast proti NPC či herní střelba ve světě zatím nejsou
+součástí tohoto modulu. `tools/test_arcade_range.gd` a
+`tools/test_city_practice.gd` ověřily výběr, zásah, minutí, cooldown,
+dobití, oddělené zásoby, reset, skutečný vstup do režimu z města,
+pozastavení a návrat. Nejde o vizuální či poslechovou zkoušku.

@@ -1,0 +1,158 @@
+extends Node3D
+# Runtime SFX mixer. Headless routing tests do not imply audible playback.
+const Synth=preload("res://sound_synth.gd")
+const BUSES=["FM_Ambience","FM_Vehicles","FM_Effects"]
+var banks={}
+var emitters={}
+var started=false
+var muted=false
+var volume=0.8
+var paused=false
+var keep_effects=false
+var previous=Vector3.INF
+var walk_distance=0.
+var braking=false
+var impact_left=0.
+var event_counts={}
+var surface_core=Image.new()
+var surface_outer=Image.new()
+
+func initialize():
+	if started:return
+	for bus in BUSES:
+		if AudioServer.get_bus_index(bus)<0:
+			AudioServer.add_bus()
+			var index=AudioServer.bus_count-1
+			AudioServer.set_bus_name(index,bus)
+			AudioServer.set_bus_send(index,"Master")
+	for name in Synth.SPECS:banks[name]=Synth.make(name)
+	# Reuse existing categorical road/footway raster: nearest samples at 2m.
+	# Footway classification is approximate at narrow edges.
+	if surface_core.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/network.fm"))==OK:
+		surface_core.resize(1024,1008,Image.INTERPOLATE_NEAREST)
+	if surface_outer.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/routes.fm"))==OK:
+		surface_outer.resize(3200,1920,Image.INTERPOLATE_NEAREST)
+	# Four bounded loops and three reusable positional one-shot sources.
+	add_loop("wind","FM_Ambience",80.)
+	add_loop("engine","FM_Vehicles",55.)
+	add_loop("road","FM_Vehicles",35.)
+	add_loop("rail","FM_Vehicles",120.)
+	add_loop("traffic","FM_Vehicles",70.,"engine")
+	for name in ["foot","car_fx","world_fx"]:
+		var p=AudioStreamPlayer3D.new()
+		p.bus="FM_Effects"
+		p.unit_size=8.
+		p.max_distance=50.
+		add_child(p)
+		emitters[name]=p
+	var ui=AudioStreamPlayer.new()
+	ui.bus="FM_Effects"
+	add_child(ui)
+	emitters["ui"]=ui
+	started=true
+	set_volume(volume)
+
+func add_loop(name,bus,distance,clip=""):
+	var p=AudioStreamPlayer3D.new()
+	p.bus=bus
+	p.unit_size=12.
+	p.max_distance=distance
+	p.stream=banks[name if clip.is_empty() else clip]
+	p.volume_db=-80.
+	add_child(p)
+	emitters[name]=p
+
+func set_volume(v:float):
+	volume=clampf(v,0.,1.)
+	for bus in BUSES:
+		var i=AudioServer.get_bus_index(bus)
+		if i<0:continue
+		AudioServer.set_bus_volume_db(i,linear_to_db(maxf(volume,.0001)))
+		AudioServer.set_bus_mute(i,muted or (paused and not (keep_effects and bus=="FM_Effects")) or volume==0.)
+
+func toggle_mute():
+	muted=not muted
+	set_volume(volume)
+	return muted
+
+func set_paused(value:bool,allow_effects=false):
+	if paused==value and keep_effects==allow_effects:return
+	paused=value
+	keep_effects=allow_effects
+	for name in ["wind","engine","road","rail","traffic","foot","car_fx","world_fx"]:
+		if emitters.has(name):emitters[name].stream_paused=value
+	if value:previous=Vector3.INF
+	set_volume(volume)
+
+func loop(name,point,gain,pitch):
+	var p:AudioStreamPlayer3D=emitters[name]
+	p.position=point
+	p.pitch_scale=clampf(pitch,.45,2.4)
+	p.volume_db=linear_to_db(maxf(gain,.0001))
+	if gain>.002 and not p.playing:p.play()
+	elif gain<=.002 and p.playing:p.stop()
+
+func effect(clip:String,channel:String,point=Vector3.ZERO,gain=.45):
+	if not started or not banks.has(clip) or not emitters.has(channel):return
+	var p=emitters[channel]
+	p.stop()
+	p.stream=banks[clip]
+	if p is AudioStreamPlayer3D:p.position=point
+	p.volume_db=linear_to_db(maxf(.0001,gain))
+	p.pitch_scale=1.
+	p.play()
+	event_counts[clip]=int(event_counts.get(clip,0))+1
+
+func impact(point:Vector3,strength:float):
+	if impact_left>0. or strength<3.:return
+	impact_left=.35
+	effect("bump","car_fx",point,clampf(strength/18.,.18,.44))
+
+func reset_motion():
+	previous=Vector3.INF
+	walk_distance=0.
+	braking=false
+	impact_left=0.
+
+func hard_surface(point:Vector3):
+	var core=point.x>=-1070 and point.x<978 and point.z>=-1040 and point.z<976
+	var image=surface_core if core else surface_outer
+	if image.is_empty():return false
+	var x=floori((point.x+1070)/2.)
+	var z=floori((point.z+(1040 if core else 1808))/2.)
+	if x<0 or z<0 or x>=image.get_width() or z>=image.get_height():return false
+	var val=image.get_pixel(x,z).r
+	return val>.28 and val<.8
+
+func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,train_pos:Vector3,train_speed:float,traffic_pos:Vector3,traffic_speed:float,run:bool,hard_ground:bool,brake:bool,walking=true):
+	if not started:return
+	impact_left=maxf(0.,impact_left-dt)
+	set_paused(false)
+	var rate=absf(car_speed)
+	# Gain and pitch respond to the simulation, not keyboard repeat.
+	loop("wind",actor+Vector3.UP*2,.24,1.)
+	loop("engine",car_pos+Vector3.UP*.65,.47 if driving else 0.,.72+minf(rate/22.,1.)*1.05)
+	loop("road",car_pos,.34*minf(rate/18.,1.) if driving else 0.,.65+minf(rate/20.,1.)*.65)
+	loop("rail",train_pos+Vector3.UP*1.,.34 if train_speed>.4 else .06,.55+minf(train_speed/20.,1.)*.8)
+	loop("traffic",traffic_pos+Vector3.UP*.4,.26 if traffic_speed>=0. else 0.,.68+minf(maxf(traffic_speed,0.)/18.,1.)*.8)
+	if driving and brake and not braking and rate>2.:
+		effect("brake","car_fx",car_pos,.31)
+	braking=brake and driving
+	if walking and not driving and previous.is_finite():
+		var delta=Vector2(actor.x-previous.x,actor.z-previous.z).length()
+		if delta<4.:
+			walk_distance+=delta
+			var step_size=.94 if run else .69
+			if walk_distance>=step_size:
+				walk_distance=fmod(walk_distance,step_size)
+				effect("step_hard" if hard_ground else "step_soft","foot",actor,.36)
+		else:walk_distance=0.
+	elif driving or not walking:walk_distance=0.
+	previous=actor
+
+func _exit_tree():
+	for node in emitters.values():
+		node.stop()
+		node.stream=null
+	emitters.clear()
+	banks.clear()
