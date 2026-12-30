@@ -1,10 +1,14 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 45 – Zámecká zóna: dvě geometricky ověřené pracovní hmoty.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 46 – oprava tmavých obdélníků na fasádách.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
+
+## Etapa 46 – skutečná příčina fleků na fasádách
+
+Chyba nebyla ve stínech ani v texturách. V Godot rendereru Compatibility mají oboustranné materiály (`cull_disabled`) automatické obrácení normály odvrácené plochy. Naše dva shadery `facade.gdshader` a `blocks.gdshader` obracely normálu podruhé, čímž se některé plochy zcela nesprávně ztmavovaly. Opraveno bez změny zdrojové geometrie, originálních barev/AO, UV, textur, skla, LOD a kolizí. Stíny zůstávají zapnutelné a v porovnávacích renderech byly zapnuté. Přímý grafický A/B test v Godot 4.7.2 Compatibility na Mesa llvmpipe reprodukoval problém se stíny i bez nich a následně odstranění velkých tmavých plošných skvrn. Zdroj enginu: [scene.glsl, DO_SIDE_CHECK](https://github.com/godotengine/godot/blob/4.7.2-stable/drivers/gles3/shaders/scene.glsl#L2241-L2248), [material_storage.cpp, cull_disabled](https://github.com/godotengine/godot/blob/4.7.2-stable/drivers/gles3/storage/material_storage.cpp#L1410-L1416). Základní kontrola `tools/test_facade_normal_contract.gd`; framebufferový test `tools/test_facade_normals_render.gd` vyžaduje reálný renderer. Porovnání skutečných kamer `tools/render_facade_ab.gd` (nastav FM_VISUAL_QA na existující složku pro PNG výstup) používá izolovanou QA scénu. Žádné tvrzení o cílovém Windows GPU ani FPS. Pracuje se dále na Zámecké zóně; 135 detailních objektů a 28 fasád čekajících na dokončení zůstává stavem pokrytí.
 
 ## Etapa 45 – přesná geometrie před vymýšlením fasád
 

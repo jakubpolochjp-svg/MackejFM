@@ -24,8 +24,8 @@ void fragment(){
 	// if a Compatibility driver does not collapse a vertex as expected.
 	if(replacement_slot>.5 && texture(replacements,vec2((replacement_slot+.5)/1024.,.5)).r>.5)discard;
 	vec3 n=normalize(NORMAL);
-	if(!FRONT_FACING)n=-n;
-	NORMAL=n;
+	// Godot handles two-sided normals with cull_disabled. Do not flip
+	// them twice: that makes fallback facades look patchy.
 	vec3 base=COLOR.rgb;
 	float detail=1.-smoothstep(24.,92.,length(VERTEX));
 	// Single-channel masks from the original HTML. Leave flat roof caps
