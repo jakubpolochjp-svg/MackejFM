@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="46 • OPRAVA FASÁD 30.12.2026"
+const BUILD_LABEL="47 • PRACOVNÍ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -681,6 +681,22 @@ func _exit_tree():
 
 var block_material=ShaderMaterial.new()
 
+func add_measured_shell(row):
+	assert(row.status=="MEASURED_ROOF_AND_FOOTPRINT_ONLY_FACADE_PENDING")
+	assert(FileAccess.get_sha256("res://world/"+row.mesh+".fm")==row.meshSHA256)
+	var at=Vector3(row.anchor[0],row.anchor[1],row.anchor[2])
+	var body=StaticBody3D.new();body.name="Measured_"+String(row.id).replace(".","_");add_child(body);body.position=at
+	var measured=display_mesh(row.mesh,body,Vector3.ZERO)
+	measured.visibility_range_end=335;measured.visibility_range_end_margin=22
+	if row.has("surfaceTriangles"):
+		assert(measured.mesh.get_surface_count()==row.surfaceTriangles.size())
+		for j in row.surfaceTriangles.size():assert(measured.mesh.surface_get_array_index_len(j)==int(row.surfaceTriangles[j])*3)
+	else:
+		assert(measured.mesh.get_surface_count()==2)
+		assert(measured.mesh.surface_get_array_index_len(0)==int(row.roofTriangles)*3 and measured.mesh.surface_get_array_index_len(1)==int(row.wallTriangles)*3)
+	var collider=measured.mesh.create_trimesh_shape();collider.backface_collision=true
+	shape(body,collider,Vector3.ZERO)
+
 func district_blocks():
 	block_material.shader=preload("res://blocks.gdshader")
 	block_material.set_shader_parameter("replacements",replacement_texture)
@@ -706,6 +722,16 @@ func district_blocks():
 		assert(data.schema==1)
 		measured_shells=data.blocks
 	for rec in records:
+		# A validated sole-owner block needs no fallback mesh or old collider.
+		# Retain the immutable packed source in the project for provenance.
+		if measured_shells.has(rec[0]) and measured_shells[rec[0]].get("exclusiveBlock",false):
+			var row=measured_shells[rec[0]]
+			assert(rec[1]==[row.id] and not base_sources.has(rec[0]) and not assets.owners.has(rec[0]))
+			assert(FileAccess.get_sha256("res://world/"+rec[0]+".fm")==row.beforeBlockSHA256 and row.beforeBlockSHA256==row.afterBlockSHA256)
+			var original=assets.mesh(rec[0])
+			assert(original.get_surface_count()==1 and original.surface_get_array_index_len(0)==int(row.removedTriangles)*3 and int(row.retainedTriangles)==0)
+			add_measured_shell(row)
+			continue
 		var b=StaticBody3D.new()
 		add_child(b)
 		var m=display_mesh(rec[0],b,Vector3.ZERO)
@@ -746,7 +772,7 @@ func district_blocks():
 			var collider=m.mesh.create_trimesh_shape()
 			collider.backface_collision=true
 			shape(b,collider,Vector3.ZERO)
-		# These two permanent working shells replace only measured owners,
+		# Permanent working shells replace only measured owners,
 		# not their neighboring fallback geometry. Facades remain unverified.
 		if measured_shells.has(rec[0]):
 			assert(not base_sources.has(rec[0]))
@@ -759,15 +785,7 @@ func district_blocks():
 			var retained=PackedVector3Array()
 			for i in ix:retained.append(verts[i])
 			assert(retained.size()==int(row.retainedTriangles)*3 and assets.inline_key(retained.to_byte_array())=="inline:"+String(row.retainedSHA256))
-			assert(FileAccess.get_sha256("res://world/"+row.mesh+".fm")==row.meshSHA256)
-			var at=Vector3(row.anchor[0],row.anchor[1],row.anchor[2])
-			var body=StaticBody3D.new();body.name="Measured_"+String(row.id).replace(".","_");add_child(body);body.position=at
-			var measured=display_mesh(row.mesh,body,Vector3.ZERO)
-			measured.visibility_range_end=335;measured.visibility_range_end_margin=22
-			assert(measured.mesh.get_surface_count()==2)
-			assert(measured.mesh.surface_get_array_index_len(0)==int(row.roofTriangles)*3 and measured.mesh.surface_get_array_index_len(1)==int(row.wallTriangles)*3)
-			var collider=measured.mesh.create_trimesh_shape();collider.backface_collision=true
-			shape(body,collider,Vector3.ZERO)
+			add_measured_shell(row)
 		# The old HTML replaced the court's visual mass but explicitly used
 		# the original cadastral ring for exterior collision. Keep that
 		# existing Godot owner, never remove neighboring meshes/collision.
