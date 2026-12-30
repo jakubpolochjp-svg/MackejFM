@@ -190,3 +190,41 @@ součástí tohoto modulu. `tools/test_arcade_range.gd` a
 `tools/test_city_practice.gd` ověřily výběr, zásah, minutí, cooldown,
 dobití, oddělené zásoby, reset, skutečný vstup do režimu z města,
 pozastavení a návrat. Nejde o vizuální či poslechovou zkoušku.
+
+### Materiálová kontrola zdrojů Daisy
+Porovnání veřejného indexu Daisy (blob
+`c07e36ff563cea3514a14a8286ee20aad00634eb`, 390 studií),
+HTML stream registru a skutečného Godot neighborhood katalogu
+našlo **154 shod ID modelu, mapového ID a SHA původního GLB**.
+Šest má ve zdroji gate, již existují v katalogu; audit není nový
+souhlas s importem. Ostatní zdrojové studie nejsou tímto aktivované.
+`tools/audit_daisy_pbr.py` pro všech 154 rozbalil ověřené původní
+GLB, ověřil SHA komprese i zdroje, 1 716 obrázků a 2 011 materiálů.
+Skutečných 1 716 skupin s texturou mělo přesnou identitu obrázku po
+stejném převodu do 384 px, 998 unikátních sdílených textur ověřeno
+proti hashům. Žádné překreslování barev. Původní obrázkové materiály
+mají drsnost 0,84 a metalicitu 0,0. Původní barevné materiály mají
+drsnosti 0,23/0,30/0,32; 145 agregovaných barevných skupin prokazatelně
+homogenních ve vlastních zdrojových modelech dříve používalo obecný
+procedurální plášť. Nový `world/material_pbr.fm` pro ně obnovuje přesný
+skalární PBR a barvu vrcholů, bez přidávání neexistujících map či
+průhlednosti (všechny tyto zdrojové materiály jsou OPAQUE).
+`tools/test_daisy_textures.gd` v Godot 4.8 headless ověřil všech 154
+skutečně texturovaných modelů, 1 716 texturovaných ploch, 145 opravených
+barevných materiálů, pět LOD ploch a 180 823 trojúhelníků. Všech
+886 modelů prošlo původním datovým testem; 22 dříve opravených
+explicitně průhledných ploch jiných modelů zůstává funkční.
+Skutečný odraz oblohy a zobrazení ve Windows zatím vizuálně neověřeny.
+
+### Etapa 14 / povrch jižního bloku
+`tools/patch_surface.py` vytvořil pro stejný výškový obdélník (1024×768 m)
+barevný atlas 512×384, analytické masky silnic/chodníků/vody 1024×768
+a přehled. Přepočet osmimetrového kontrolního přesahu stávající atlas
+shodně reprodukoval v 8 190 z 8 192 pixelů; maximální rozdíl 1 pouze
+v jednom kanálu chodníku, kanály silnic a vody přesné. Dva silniční
+a jeden vodní průřez navazují. Barevný atlas má přesnou starou
+hranici 512 pixelů s 8m prolínáním. Dva analytické testy a skutečný
+headless import textur `tools/test_patch_surface_runtime.gd` prošly:
+39 966 silničních, 3 618 pěších a 16 297 vodních pixelů, rozdíl
+barvy na severní hranici 0. Manifest v tools/south_surface14_manifest.json.
+Není to ještě běžící ani sjízdná část hry.
