@@ -6,6 +6,10 @@ Samostatný prototyp pro Godot 4.7.2, renderer Compatibility. Výchozí hra v HT
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
 
+## Prototyp 10
+
+Stiskem T přidáš tři hodiny. Vyzkoušej přechod přes západ slunce do noci na náměstí i v ulicích. Obloha používá jednu sdílenou texturu oblačnosti a hvězd. Nad mapou přibylo 4 422 lamp ve skupinách podle ulic. Polohy jsou odhadnuté z průběhu komunikací, stožáry jsou bez kolize. Kromě historických luceren na náměstí svítí do vozovky vždy nejvýš šest nejbližších nových lamp, s F4 jen tři. Vzdálenější mají jen svítící těleso.
+
 ## Prototyp 09
 
 Ulice ožily. Ve standardním režimu je v okolí hráče nejvýš 14 aut a 13 chodců, s F4 nejvýš 7 aut a 6 chodců. Počty ukáže F3. Vyzkoušej první stránku mapy M → 7 a okolí náměstí. Čtyři druhy aut brzdí před překážkami a mají dvě úrovně detailu. Chodci používají 24 modelů s animací chůze a stání.
@@ -39,6 +43,8 @@ Vnitřní výřez 2 048 × 2 016 metrů je určený k ověření měřítka, vid
 Postava používá předpočítané pózy. Auto má jednoduché arkádové řízení. Provoz, mise, ekonomika, ostatní části města ani uložený postup se zatím nepřenášejí. Přehled zdrojů a licencí je v credits.txt.
 
 ## Ověření a export
+
+Pro verzi 10 spusť tools/lights.py po přípravě mapy. Rozpočty světel kontroluje `godot --headless --script tools/test_lights.gd`, porovnání tří časů pořizuje `godot -- --shots --skyshots`.
 
 Pro verzi 09 spusť postupně nástroje fleet.py, traffic.py a walkers.py z adresáře tools se stejnými zdroji jako pro mapu. Test provozu spustí `godot --headless --script tools/test_life.gd`. Záběry z ulice pořídí `godot -- --shots --streetshots`.
 
