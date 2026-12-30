@@ -5,14 +5,16 @@ func _init():call_deferred("run")
 func press(game,key):
 	var e=InputEventKey.new();e.physical_keycode=key;e.pressed=true;game._unhandled_input(e)
 func run():
-	var hz=60
+	var hz=60;var line_key="309"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--physics-hz="):hz=int(arg.get_slice("=",1))
+		elif arg.begins_with("--line="):line_key=arg.get_slice("=",1)
 	assert(hz in [30,60]);Engine.physics_ticks_per_second=hz;var dt=1./hz
 	var game=load("res://main.tscn").instantiate();root.add_child(game);await physics_frame
 	assert(game.district.bus_pilot_available)
 	press(game,KEY_M);assert(game.district.visible)
-	press(game,KEY_Y);assert(game.bus_pilot.riding and not game.district.visible and not game.player.visible)
+	if line_key=="310":press(game,KEY_TAB)
+	press(game,KEY_Y);assert(game.bus_pilot.current_line==line_key and game.bus_pilot.riding and not game.district.visible and not game.player.visible)
 	var bus=game.bus_pilot
 	press(game,KEY_E);assert(not bus.riding and game.player.visible)
 	press(game,KEY_E);assert(bus.riding and not game.player.visible)
@@ -56,7 +58,9 @@ func run():
 	assert(game.city_sound.event_counts.get("bus_door",0)>=5 and game.city_sound.event_counts.get("bus_brake",0)>=1)
 	var body_id=bus.body.get_instance_id()
 	game.reset();assert(not bus.active and bus.body.collision_layer==0)
-	press(game,KEY_M);press(game,KEY_Y);assert(bus.active and bus.body.get_instance_id()==body_id)
+	press(game,KEY_M)
+	if line_key=="310":press(game,KEY_TAB)
+	press(game,KEY_Y);assert(bus.active and bus.current_line==line_key and bus.body.get_instance_id()==body_id)
 	game.reset()
-	print("PASS integrated live bus pilot Frýdlantská -> Ostravská, map pause, curb boarding, interior camera, animated doors, arrival, routed door/air brake sounds, safe curb exit, reset")
+	print("PASS integrated live bus pilot ",line_key," ",bus.current_from," -> ",bus.current_to,", map pause, curb boarding, interior camera, animated doors, arrival, routed door/air brake sounds, safe curb exit, reset")
 	game.queue_free();await process_frame;quit()

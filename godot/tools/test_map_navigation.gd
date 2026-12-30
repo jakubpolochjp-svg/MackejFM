@@ -84,8 +84,13 @@ func run():
 			switches+=1
 	press(KEY_M);select(KEY_U);assert(not m.visible and not game.driving)
 	assert(Vector2(game.player.position.x,game.player.position.z).distance_to(Vector2(game.mistek_square.pedestrian_start.x,game.mistek_square.pedestrian_start.z))<.1)
-	press(KEY_M);select(KEY_Y);assert(game.bus_pilot.riding and not m.visible)
+	press(KEY_M);select(KEY_Y);assert(game.bus_pilot.riding and game.bus_pilot.current_line=="309" and not m.visible)
+	var bus_body_id=game.bus_pilot.body.get_instance_id()
 	game.reset();assert(not game.bus_pilot.active)
+	if m.bus_return_available:
+		press(KEY_M);select(KEY_TAB);assert(m.selected_bus_line()=="310");select(KEY_Y)
+		assert(game.bus_pilot.riding and game.bus_pilot.current_line=="310" and game.bus_pilot.body.get_instance_id()==bus_body_id and game.bus_pilot.model_line=="310")
+		game.reset()
 	press(KEY_M);select(KEY_9);assert(game.train.riding and not m.visible)
 	game.reset()
 	press(KEY_M);select(KEY_0);assert(game.drift.active and not m.visible)

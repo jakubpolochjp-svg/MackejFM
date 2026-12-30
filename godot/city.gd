@@ -897,8 +897,11 @@ func _ready():
 	if bus_pilot.initialize(self):
 		district.bus_pilot_available=true
 		district.bus_pilot_start=bus_pilot.point(0.)
-		for i in range(0,bus_pilot.LAST-bus_pilot.FIRST+1,4):district.bus_pilot_route.append(bus_pilot.point(float(i)))
-		district.bus_pilot_route.append(bus_pilot.point(bus_pilot.LAST-bus_pilot.FIRST))
+		district.bus_pilot_route=bus_pilot.preview_points("309")
+		district.bus_return_available=bus_pilot.route_options.has("310")
+		if district.bus_return_available:
+			district.bus_return_route=bus_pilot.preview_points("310")
+			district.bus_return_start=district.bus_return_route[0]
 	for i in range(0,train.route.size(),20):
 		district.rail_world.append(train.route[i])
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
@@ -1156,11 +1159,11 @@ func visit(index):
 	interact()
 	suspension(1.,0.,0.)
 
-func visit_bus_pilot():
+func visit_bus_pilot(line_key="309"):
 	if not bus_pilot.valid:return
 	district.hide()
 	reset()
-	if not bus_pilot.activate(self):
+	if not bus_pilot.activate(self,line_key):
 		rescue_note="MHD pilot: "+bus_pilot.last_obstacle;note_left=4.;return
 	enter_bus_pilot()
 
@@ -1205,11 +1208,11 @@ func bus_journey(dt):
 		var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 		camera.position=origin+delta if hit.is_empty() else hit.position+hit.normal*.15
 		if camera.position.distance_to(origin)>.05:camera.look_at(origin)
-	hud.text="MHD 309 • "+bus_pilot.START_NAME.to_upper()+" → "+bus_pilot.END_NAME.to_upper()+" • ZKUŠEBNÍ ÚSEK"
-	if bus_pilot.arrived:hint.text=bus_pilot.END_NAME+(" • E vystoupit • M mapa" if bus_pilot.door_open>.9 else " • otevírám dveře")
-	elif bus_pilot.dwell>0.:hint.text=bus_pilot.START_NAME+" • odjezd za %d s • E vystoupit"%ceili(bus_pilot.dwell)
+	hud.text="MHD "+bus_pilot.current_line+" • "+bus_pilot.current_from.to_upper()+" → "+bus_pilot.current_to.to_upper()+" • ZKUŠEBNÍ ÚSEK"
+	if bus_pilot.arrived:hint.text=bus_pilot.current_to+(" • E vystoupit • M mapa" if bus_pilot.door_open>.9 else " • otevírám dveře")
+	elif bus_pilot.dwell>0.:hint.text=bus_pilot.current_from+" • odjezd za %d s • E vystoupit"%ceili(bus_pilot.dwell)
 	elif bus_pilot.blocked:hint.text="Autobus čeká na volnou cestu • M mapa"
-	else:hint.text="%d km/h • zbývá %d m • V pohled • myš kamera • M mapa"%[roundi(bus_pilot.speed*3.6),ceili(bus_pilot.LAST-bus_pilot.FIRST-bus_pilot.distance)]
+	else:hint.text="%d km/h • zbývá %d m • V pohled • myš kamera • M mapa"%[roundi(bus_pilot.speed*3.6),ceili(bus_pilot.route_length()-bus_pilot.distance)]
 
 func visit_mistek_center():
 	if not mistek_square.valid:return
@@ -1428,7 +1431,7 @@ func map_action(key:int):
 		KEY_TAB:district.page=1-district.page;district.queue_redraw()
 		KEY_0:race()
 		KEY_9:board(true)
-		KEY_Y:visit_bus_pilot()
+		KEY_Y:visit_bus_pilot(district.selected_bus_line())
 		KEY_U:visit_mistek_center()
 		KEY_P:visit_south()
 		KEY_Z:visit_west()

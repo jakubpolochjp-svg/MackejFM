@@ -1210,3 +1210,21 @@ V přepíná skutečně vnitřní kameru a vnější pohled.
 vnitřní kamera, zastávkové zvuky, animace, výstup a reset.
 Model interiéru a animace jsou původní herní interpretace,
 nikoli aktuální průzkum skutečného vozidla nebo ověřený renderer.
+
+
+### Etapa 16 / pilot MHD oběma směry
+Druhá zmrazená zdrojová část 310 Ostravská → Frýdlantská
+(sample 501–1001 plus 3 vzorky na orientaci na každé straně),
+507 vzorků, SHA 9b02b5c1d363c29dd418858fab4dfdafc743d979e732f04f9b115be86ce05d38.
+M → Y na první straně mapy vybírá 309 Frýdlantská–Ostravská;
+TAB na druhou stranu, Y vybírá zpáteční pilot 310.
+Zdrojové trasy jsou samostatně ověřené úseky, nikoli
+teleportující autobus, automatický oběh ani úplné linky.
+Stejná fyzická karoserie se při záměrném přepnutí/resetu
+využívá znovu, mění se označení a zdrojová dráha.
+Skutečná jízda 309: 498,828 m při 30 i 60 Hz, 14 NPC,
+0 překryvů, 0 blokovaných kroků. 310: 500,205 m při
+30 i 60 Hz, 14 NPC, 0 překryvů, 0 blokovaných kroků.
+V obou směrech ověřeny nástup, dveře, V interiér,
+M pauza, zvuky, odmítnutí výstupu během jízdy, výstup na
+konci a bezpečný reset. Žádné rozšíření plochy mapy.
