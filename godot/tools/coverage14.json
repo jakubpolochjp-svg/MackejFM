@@ -1,0 +1,78 @@
+{
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "sourceBox": [
+    -6581.91,
+    -4214.19,
+    7980.84,
+    7676.88
+  ],
+  "sourceTerrainGrid": [
+    1458,
+    1191
+  ],
+  "currentRect": [
+    40.0,
+    -738.0,
+    6440.0,
+    3102.0
+  ],
+  "currentAreaKm2": 24.576,
+  "outerFootprintCentroids": {
+    "total": 13680,
+    "current": 6331,
+    "outside": 7349
+  },
+  "unlabelledBoundaryRings": [
+    {
+      "ring": 0,
+      "bounds": [
+        3850.8,
+        2960.8,
+        7475.8,
+        7176.4
+      ],
+      "sourceAreaKm2": 9.8521,
+      "currentAreaKm2": 0.04,
+      "currentAreaPct": 0.41,
+      "footprintCentroids": 995,
+      "currentCentroids": 0
+    },
+    {
+      "ring": 1,
+      "bounds": [
+        -6076.9,
+        -3713.7,
+        5505.7,
+        6316.8
+      ],
+      "sourceAreaKm2": 41.6914,
+      "currentAreaKm2": 15.6594,
+      "currentAreaPct": 37.56,
+      "footprintCentroids": 7457,
+      "currentCentroids": 4358
+    }
+  ],
+  "outerRoadLines": {
+    "sourceKm": 825.439,
+    "currentKm": 330.639,
+    "outsideKm": 494.801
+  },
+  "outerRailLines": {
+    "sourceKm": 46.06,
+    "currentKm": 11.552,
+    "outsideKm": 34.508
+  },
+  "outerWaterLines": {
+    "sourceKm": 188.992,
+    "currentKm": 51.052,
+    "outsideKm": 137.94
+  },
+  "targetBoundingRectWith96mPadOnTileGrid": [
+    -6232.0,
+    -3810.0,
+    7592.0,
+    7326.0
+  ],
+  "targetRectAreaKm2": 153.944,
+  "targetRectInsideSourceBox": true
+}

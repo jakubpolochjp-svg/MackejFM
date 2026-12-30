@@ -99,3 +99,37 @@ explicitně ověřen. Nový test vypisuje PHYSICS_HZ a nastavuje ho sám.
 - Opakování při výslovně nastavených 60 Hz: také 738 m, 1 349 kroků
   omezení, nula kontaktů, odchylka nejvýše 1,18 m a čtyři kroky
   mimo podlahu. Není zaručena přednost na všech skutečných křižovatkách.
+
+### Úplná zkouška dosavadního výřezu
+V Godot 4.8 headless s výslovně nastavenými 30 Hz, bez živého provozu,
+prošlo všech pět původních dlouhých jízd: 5 706 + 3 092 + 2 633 +
+3 767 + 1 561 = **16 759 postupových metrů**. Nejvyšší odchylka
+2,441 m; dva kroky mimo podlahu na první trase. Včetně kontroly
+57 mostních bodů, návazností terénu, 42 středových terénních dlaždic,
+294 oblastních dlaždic, 2 639 generických budov ve vnitřní oblasti,
+6 447 předměstských stop, trasy vlaku 5 630 vzorků, dvě stanice
+se vzdáleností 5 282,3 m, testu světel a drifta. Test drifta má při
+ukončení jeden varovný únik objektu (výsledek testu 0). Celkové
+hraní s veškerým živým provozem či vizuální výsledek neověřeny.
+
+## Etapa 14 / rozměrový audit podkladů
+`python godot/tools/coverage_audit.py` přečte existující `fm-data/outer.js`;
+výsledek tohoto zdroje je v `tools/coverage14.json`. Nepoužívá nový
+mapový podklad. Obdélník Godot 24,576 km² pokrývá 6 331 z 13 680
+centrů vnějších zdrojových půdorysů (7 349 mimo něj), 330,639 km
+z 825,439 km zdrojových silničních linií, 11,552 z 46,060 km
+kolejových linií a 51,052 z 188,992 km vodních linií. Jde o geometrický
+průnik podkladů, nikoli délky ověřených průjezdných cest.
+Dva nepojmenované hraniční prstence ve zdroji mají plochy 9,8521 a
+41,6914 km²; výřez pokrývá 0,41 % a 37,56 % jejich plochy.
+Identitu hranic je nutné ověřit před označením jako přesná správní území.
+Jejich společný obal s rezervou 96 m, zarovnaný na stávající síť
+128 × 96 m, činí cca 153,944 km² (uvnitř dostupného rastru).
+Nelze jej rozumně načíst jako jediný existující atlas.
+Další postup: přejít na parametrickou oblast a zónově dělené rastrové
+textury/výšky, nejprve souvislá kapsa na jih od dosavadní trasy k Dobré,
+pak západní a jižní Frýdek-Místek; uchovat přesné stávající spoje,
+vymezit měkké hranice a vytvářet kolize jen v okolí hráče.
+Průběžné testy: rasterové překryvy a společné okraje, vodní/železniční
+kontinuita, navazující přístupové trasy, počty stop a zdrojové SHA.
+Aktuální výřez zatím nezvětšen.
