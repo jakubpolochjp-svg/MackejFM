@@ -7,10 +7,10 @@ func run():
 	await physics_frame
 	game.busy=true
 	assert(game.riviera_ready and game.riviera_buildings_ready)
-	assert(game.terrain_patches.size()==4 and game.district.extensions.size()==4)
-	assert(game.terrain_patches.riviera.connections=={"north":"base"})
+	assert(game.terrain_patches.size()>=4 and game.district.extensions.size()==game.terrain_patches.size())
+	assert(game.terrain_patches.riviera.connections.north=="base")
 	assert(game.playable(Vector3(820,0,2080)))
-	assert(not game.playable(Vector3(1500,0,2080)))
+	assert(game.playable(Vector3(1500,0,2080))==game.reast_ready)
 	assert(not game.playable(Vector3(820,0,2798)))
 	for x in range(466,1491,2):
 		var p=Vector2(x,2032)
@@ -42,7 +42,7 @@ func run():
 	game.disable_patch("riviera")
 	assert(not game.riviera_ready and not game.district.riviera_available)
 	assert(not game.playable(Vector3(820,0,2080)))
-	assert(game.terrain_patches.size()==3 and game.district.extensions.size()==3)
+	assert(game.terrain_patches.size()==(4 if game.reast_ready else 3) and game.district.extensions.size()==game.terrain_patches.size())
 	assert(game.riviera.resident.is_empty() and game.riviera_buildings.resident.is_empty())
 	print("PASS Riviera 513 exact samples, ",rays," seam rays, error ",max_err," max resident ",max_live,", ",water," water samples, safe removal")
 	quit()

@@ -30,6 +30,9 @@ var map_scale=.07
 var west_available=false
 var westnorth_available=false
 var riviera_available=false
+var reast_available=false
+const REAST_START=Vector3(1604.5604,0,2084.7352)
+const REAST_YAW=-1.430850737556499
 const RIVIERA_START=Vector3(812.6174,0,2090)
 const RIVIERA_YAW=-2.912496226
 const WESTNORTH_START=Vector3(-1547.1135,0,1230.0000)
@@ -105,6 +108,10 @@ func _draw():
 		draw_circle(at,10,Color("193141"))
 		draw_string(font,at+Vector2(-4,5),"C",-1,-1,14,Color("d9efa5"))
 	draw_string(font,Vector2(16,45),"FRÝDEK-MÍSTEK    /    DOBRÁ" if page==0 else "FRÝDEK    /    DALŠÍ ULICE",-1,-1,22,Color("d9efa5"))
+	if reast_available:
+		var at=project(REAST_START)
+		draw_circle(at,10,Color("193141"))
+		draw_string(font,at+Vector2(-4,5),"V",-1,-1,14,Color("d9efa5"))
 	for i in 8:
 		var s=STOPS[i+page*8]
 		var at=project(Vector3(s[1],0,s[2]))
@@ -120,6 +127,7 @@ func _draw():
 	draw_circle(p,10,Color("112125"))
 	draw_colored_polygon(PackedVector2Array([p+dir*9,p-dir*5+side*6,p-dir*3,p-dir*5-side*6]),Color("eeff8d"))
 	if not rail_studies.is_empty():draw_string(font,Vector2(16,380),"Šedá trať: koleje bez provozu",-1,-1,12,Color("9fa8ad"))
+	if reast_available:draw_string(font,Vector2(300,380),"V Nová Skotňa",-1,-1,13,Color("d9efa5"))
 	draw_string(font,Vector2(16,400),"9 Vlak  •  0 Drift"+("  •  P Jih" if south_available else "")+("  •  Z Západ" if west_available else "")+("  •  X SZ" if westnorth_available else "")+("  •  C Riviéra" if riviera_available else ""), -1,-1,14,Color("ffce59"))
 	draw_string(font,Vector2(16,420),"FRÝDEK-MÍSTEK   •     sever nahoře     •     M zavřít",-1,-1,15)
 	draw_string(font,Vector2(16,470),"TAB    •    další ulice     1/2" if page==0 else "TAB    •    zpět na hlavní mapu     2/2",-1,-1,16,Color("d9efa5"))

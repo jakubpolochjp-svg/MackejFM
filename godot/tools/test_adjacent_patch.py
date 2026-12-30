@@ -3,24 +3,33 @@ import json,tempfile,pathlib,sys
 import numpy as np
 from adjacent_patch import run,load_grid
 from extension_patch import orient,baked_seam
-def verify(source,inner,world):
+def verify(source,inner,world,patch="westnorth14"):
  world=pathlib.Path(world)
- expected=world/'patches/westnorth14'
- neighbor=world/'patches/west14'
+ expected=world/'patches'/patch
+ neighbor=world/'patches'/('west14' if patch=='westnorth14' else 'riviera14')
  with tempfile.TemporaryDirectory() as td:
   dest=pathlib.Path(td)
-  h,s=run(source,inner,world,dest,(-984,1566,40,2334),neighbor)
-  assert h['exactOldSeamSamples']==385 and h['exactSharedTileEdges']==112
-  assert h['neighbors'][0]['exactOldSeamSamples']==513 and h['neighbors'][0]['correctionMaxM']==0
+  rect=(-984,1566,40,2334) if patch=="westnorth14" else (2600,3102,3624,3870)
+  h,s=run(source,inner,world,dest,rect,neighbor)
+  assert h['exactOldSeamSamples']==(385 if patch=='westnorth14' else 513) and h['exactSharedTileEdges']==112
+  assert h['neighbors'][0]['exactOldSeamSamples']==(513 if patch=='westnorth14' else 385) and h['neighbors'][0]['correctionMaxM']==0
   assert s['overlapMatchPercent']>99.9 and max(s['overlapChannelMaxDelta'])<=1
   n=s['neighbors'][0]
   assert n['overlapMatchPercent']>99.9 and max(n['overlapChannelMaxDelta'])<=1
-  assert n['crossings']['road']=={'old':13,'new':13,'paired':13}
-  assert n['crossings']['walk']=={'old':5,'new':5,'paired':5}
-  assert n['crossings']['water']=={'old':4,'new':4,'paired':4}
-  assert n['exactLandBoundaryPixels']==511 and n['landBoundaryPixels']==512
-  assert n['sharedCornerColorMaxDelta']==29
+  if patch=='westnorth14':
+   assert n['crossings']['road']=={'old':13,'new':13,'paired':13}
+   assert n['crossings']['walk']=={'old':5,'new':5,'paired':5}
+   assert n['crossings']['water']=={'old':4,'new':4,'paired':4}
+   assert n['exactLandBoundaryPixels']==511 and n['landBoundaryPixels']==512
+   assert n['sharedCornerColorMaxDelta']==29
+  else:
+   assert n['crossings']['road']=={'old':7,'new':7,'paired':7}
+   assert n['crossings']['walk']=={'old':3,'new':3,'paired':3}
+   assert n['crossings']['water']=={'old':1,'new':1,'paired':1}
+   assert n['exactLandBoundaryPixels']==383 and n['landBoundaryPixels']==384
+   assert n['sharedCornerColorMaxDelta']==4
+   assert n['exactOverlapPixels']==n['generatedOldOverlapPixels']==6144
   for p in dest.rglob('*'):
    if p.is_file():assert p.read_bytes()==(expected/p.relative_to(dest)).read_bytes(),str(p)
-  print('PASS 69 byte-identical dual seam files; 898 exact heights, 511/512 neighbor color samples (one double-edge corner conflict documented)')
-if __name__=='__main__':verify(sys.argv[1],sys.argv[2],sys.argv[3])
+  print(f'PASS 69 byte-identical {patch} dual seam files; 898 exact heights, documented neighbor corner conflict')
+if __name__=='__main__':verify(sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4] if len(sys.argv)>4 else "westnorth14")

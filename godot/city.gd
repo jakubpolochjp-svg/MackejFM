@@ -48,6 +48,10 @@ var riviera_ready=false
 var riviera_buildings=preload("res://south_buildings.gd").new()
 var riviera_buildings_ready=false
 var riviera_rail=preload("res://riviera_rail.gd").new()
+var reast=preload("res://height_patch.gd").new()
+var reast_ready=false
+var reast_buildings=preload("res://south_buildings.gd").new()
+var reast_buildings_ready=false
 var west_buildings=preload("res://south_buildings.gd").new()
 var west_buildings_ready=false
 const BASE_WORLD=Rect2(-1070,-1808,6400,3840)
@@ -235,6 +239,11 @@ func disable_patch(key:String):
 		life.disable_population("riviera")
 		riviera_rail.hide()
 		district.rail_studies.clear()
+	if key=="reast":
+		reast_ready=false
+		district.reast_available=false
+		if reast_buildings_ready:reast_buildings.follow(Vector2(9000,9000))
+		reast_buildings.hide()
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -460,6 +469,7 @@ func prioritize(point):
 	if west_ready and west_buildings_ready:west_buildings.follow(Vector2(focus.x,focus.z))
 	if westnorth_ready and westnorth_buildings_ready:westnorth_buildings.follow(Vector2(focus.x,focus.z))
 	if riviera_ready and riviera_buildings_ready:riviera_buildings.follow(Vector2(focus.x,focus.z))
+	if reast_ready and reast_buildings_ready:reast_buildings.follow(Vector2(focus.x,focus.z))
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
@@ -609,6 +619,19 @@ func _ready():
 			push_warning("Riviera building source rejected; extension disabled until restart")
 			disable_patch("riviera")
 	else:push_warning("Riviera extension unavailable; retaining previous city bounds")
+	reast_ready=register_patch("reast",reast,"res://world/patches/rivieraeast14","north")
+	if reast_ready:
+		add_child(reast_buildings)
+		var owners=south_buildings.records.duplicate()
+		owners.merge(west_buildings.records)
+		owners.merge(westnorth_buildings.records)
+		owners.merge(riviera_buildings.records)
+		reast_buildings_ready=reast_buildings.initialize("res://world/patches/rivieraeast14/buildings",reast,block_material,owners)
+		district.reast_available=reast_buildings_ready
+		if not reast_buildings_ready:
+			push_warning("Riviera east buildings rejected; extension disabled until restart")
+			disable_patch("reast")
+	else:push_warning("Riviera east extension unavailable; retaining previous city bounds")
 	add_child(terrain)
 	terrain.streets=region.streets
 	terrain.initialize(START)
@@ -809,6 +832,7 @@ func reset():
 	if west_buildings_ready:west_buildings.follow(Vector2(START.x,START.z))
 	if westnorth_buildings_ready:westnorth_buildings.follow(Vector2(START.x,START.z))
 	if riviera_buildings_ready:riviera_buildings.follow(Vector2(START.x,START.z))
+	if reast_buildings_ready:reast_buildings.follow(Vector2(START.x,START.z))
 	nearby_trees(START)
 	driving=false
 	player.visible=true
@@ -918,6 +942,17 @@ func visit_riviera():
 	interact()
 	suspension(1.,0.,0.)
 
+func visit_reast():
+	if not reast_ready or not reast_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.REAST_START)
+	car.rotation.y=district.REAST_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
 func board(express):
 	jump_requested=false
 	if express:
@@ -992,6 +1027,8 @@ func _unhandled_input(e):
 				if district.visible:visit_westnorth()
 			KEY_C:
 				if district.visible:visit_riviera()
+			KEY_V:
+				if district.visible:visit_reast()
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)

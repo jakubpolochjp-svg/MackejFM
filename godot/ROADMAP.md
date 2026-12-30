@@ -569,3 +569,27 @@ není povolen. Stávající `service.fm` a vlak Frýdek-Místek–
 Dobrá beze změny. Šedá linka na mapě je odlišena od
 žluté provozní trasy. Odstranění Riviéry vypne i pásy;
 vizuál rendereru a Windows výkon stále neověřeny.
+
+### Etapa 14 / Nová Skotňa a Pod Hůrkama
+Zdrojový obdélník [2600, 3102, 3624, 3870] připojený
+severní hranou k původnímu městu a západní k Riviéře.
+Celkem 28,508160 km², 64 dalších dlaždic, 112 vnitřních
+hran, 513 + 385 přesných hraničních výšek. V obou
+překryvech silničního atlasu 8 192/8 192 a 6 144/6 144
+pixelů shodných. Západní hranou 7 silničních, 3 pěší a
+1 vodní průřez spárované. Severní 3 silniční průřezy.
+Jeden společný rohový barevný texel se liší max. o 4/255;
+geometrie a normály přesně shodné. 385 vzdálených a 392
+detailních sdílených normál, 48 skutečných kolizních
+průsečíků s nulovou chybou a nezávislé odpojení obou
+výřezů, max. 6 rezidentních dlaždic při testu.
+144 zástupných objektů z 153 kandidátů, 9 přesahů
+zadrženo; 144 střešních a 144 stěnových průsečíků, pěší
+i auto fyzicky zastaveny u skutečné generované stěny.
+M → V je Nová Skotňa; čtyři skutečné ulice a pět
+zdrojových řad, 9 jízd 2 208 m při 30 i 60 Hz bez boční
+kolize, max. odchylka 0,653 m, jednosměrka zachována.
+Reprodukováno 69 souborů terénu a obě zástavby byte po
+bytu. Původní koleje a služba vlaku neovlivněny. Nový
+výřez zatím bez lokální populace; grafické QA a cílové FPS
+neověřeno.
