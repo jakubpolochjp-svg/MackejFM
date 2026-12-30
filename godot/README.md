@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 35 – 14 původních domů náměstí Svobody a zachované úpravy 34.1.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 36 – přesné dva společné modely Jiřího z Poděbrad.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -25,6 +25,10 @@ Přímý převod dvou zdrojových exteriérových fasád ČSOB (T.G. Masaryka 49
 ## Etapa 35 – 14 domů náměstí Svobody
 
 Z původního fungujícího HTML přímo převzato **14 již detailně zpracovaných fasád a střech** severní, východní a jižní řady náměstí Svobody. Skutečné původní mesh díly podle mapových vlastníků (68 zdrojových meshů, 20 190 trojúhelníků, 54 texturovaných povrchů, 8 sdílených přesných původních PNG), nikoli nové odhadované fasády. Půdorysy 96,5–99,3 % IoU vůči stejnému mapovému zdroji, bez ztracené mapové plochy, základy již pod skutečným terénem. Čtyři původní fallback bloky zůstanou bytově shodné, jen maska konkrétního vlastníka se přepne při načtení jeho detailu. Zachována původní kolizní síť. Celkem 917 detailních objektů v registru (14 nových z již fungujícího HTML; nejde o další Daisy podklady). 28 kolizních paprsků a 14 skutečných zastavení chůze při 30 i 60 Hz, načtení/odnačtení/opětovné načtení každého domu, všech 8 sdílených obrazových textur ověřeno na stejných runtime texturách. Průchozí podloubí, kterým náleží zbývající domy, vyžadují zvláštní fyzikální převod, zatím nejsou přenášena slepě přes uzavřenou kolizní hmotu. Reprodukce ze zdroje etapy 34: `tools/capture_mistek_square_buildings.py`, `tools/prepare_mistek_parity_masks.py`, `tools/import_mistek_square_buildings.py`, `tools/test_mistek_square_buildings.gd`. Diagnostické rendery jsou z reálných přenesených dat, nikoli Windows/GPU render.
+
+## Etapa 36 – Jiřího z Poděbrad 714 a 715
+
+Dvě existující veřejné studie Daisy přeneseny atomicky, s původní přesnou společnou spárou, geometrií a materiály. Zde se starý mapový půdorys neshodoval (IoU 79,65 % a 90,88 %). Místo zachování chybného kolizního kvádru jsou odstraněny výhradně původní kolizní trojúhelníky těchto dvou vlastníků, vloženy skutečné zdrojové externí kolizní plochy a nízká hranice legálního půdorysu. Nezměněná kolizní geometrie všech ostatních budov v bloku byteově shodná v pořadí trojúhelníků. Ověřená původní veřejná studie a právní hranice, 220 vzorků bez konfliktu s mapovanou silnicí či vodou; dva nové body fyzicky funkční i tam, kde chyběl dřívější proxy půdorys. 2 293 detailních vizuálních trojúhelníků, celkem 919 detailních objektů v registru. Při 30/60 Hz čtyři skutečné kolizní dotazy a dvě chůze proti zdi, společné načtení/odnačtení. Zdrojové GLB beze změny. Windows/GPU a 30 FPS stále neověřeny.
 
 ## Co vyzkoušet nejdřív
 

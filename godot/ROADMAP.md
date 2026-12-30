@@ -1558,3 +1558,8 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Přímý převod skutečných zdrojových meshů 14 vlastníků (68 skupin, 20 190 trojúhelníků, 54 texturovaných povrchů) ze severní, východní a jižní řady. 8 přesných původních PNG načtených jedinou sdílenou instancí každé textury. Půdorysná shoda 96,5–99,3 %, základy pod skutečným terénem.
 - 4 bytově identické fallback bloky, nové 14 přesné masky konkrétních vlastníků, žádný zásah do kolizí ostatních domů. 917 detailních objektů v registru. 28 fyzikálních průsečíků + 14 fyzických zastavení postavy při 30/60 Hz, streamování i textury skutečně ověřeny.
 - Zatím záměrně bez převodu domů s původní průchozí arkádou, které vyžadují fyzicky vyříznout průchozí kapsu z existující kolizní hmoty. Žádné nové mise, Windows/GPU a 30 FPS neověřeno.
+
+
+## Blok 36 – dvojice Jiřího z Poděbrad 714/715
+- Dvě již existující veřejné studie z přesné společné geometrické kontroly přidány jako atomická dvojice (2 293 vizuálních trojúhelníků). Kvůli nízkému IoU starých mapových hmot samostatně nahrazeny pouze kolize dvou vlastníků, podle původní WFS právní hranice a externí geometrie. 220 zdrojových kontrolních vzorků bez konfliktu s jízdním či vodním rastrem.
+- Ostatní kolizní trojúhelníky bloku zůstávají přesně shodné, oba zdrojové-only body mají skutečnou fyzickou střechu. 30/60 Hz: čtyři kolizní paprsky, dvě skutečná zastavení chůze, atomická viditelnost a opětovné načtení. 919 detailních modelů. Source-only veřejné studie, ne tvrzení o přesném zaměření reality.

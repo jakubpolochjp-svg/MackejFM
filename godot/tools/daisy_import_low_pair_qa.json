@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "sourceCommit": "2797c238e449a7c8bc57481793f96ec4e8dbb31f",
+  "baseProject": "da41172993a819002b61ba8084129b41533963da",
+  "modelSelection": "Manual special review of the exact 714/715 pair with documented lower map IoU and source geometric evidence. Both original fallback collision ranges are removed, replaced by exact imported exterior collision plus low legal-envelope barrier; no source gates changed. Unseen facades remain neutral.",
+  "groups": [
+    [
+      "OB.91730238",
+      "OB.91730025"
+    ]
+  ],
+  "pairGeometryQA": {
+    "sharedLegalEdgeM": 8.88166651039148,
+    "wallChecks": 108,
+    "wallProjectionAreas": {
+      "714": 58.246407182825465,
+      "715": 58.24641952601748
+    },
+    "wallSymmetricDifferenceM2": 4.0820255948376045e-05,
+    "maxWallPlaneDistanceM": 1.6274455969522705e-06,
+    "roofChecks": 36,
+    "maxRoofSeamHeightDifferenceM": 9.293811173094468e-06,
+    "roofProjectionOverlapM2": 6.608345914815811e-06,
+    "gamePlanarPivotSeamEstimateMaxM": 0.0021462979025912345,
+    "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion.",
+    "modelSHA256": {
+      "BP-20192096": "aa4fad10d5e0c2772fddd49c94c30f19c79d861b4bff6ab6e1d104d9e3eeabeb",
+      "BP-20192100": "5663532245b06d6eb5c1dec58d1fdbd11a1060e8ee9f2b178c8f15777c0b703f"
+    }
+  },
+  "sourceGroupQA": {
+    "batch-103": {
+      "pairReview": {
+        "pairIds": [
+          "BP-20192096",
+          "BP-20192100"
+        ],
+        "qaFile": "pair-geometry-qa.json",
+        "qaSHA256": "81a0d2ebd5cd3a7e8d579233b75feecf5ef8b4b5b786c774c806af1c7dd0da64"
+      }
+    }
+  },
+  "changedFallbackBlocks": [
+    "suburb_24_16"
+  ],
+  "models": [
+    {
+      "mapId": "OB.91730238",
+      "modelId": "BP-20192096",
+      "address": "Jiřího z Poděbrad 714, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "aa4fad10d5e0c2772fddd49c94c30f19c79d861b4bff6ab6e1d104d9e3eeabeb",
+      "gzipSHA256": "a586027773aa32d3058ea12bbf5ddf05f67dd7a37be630ab5147448df341f91b",
+      "packedSHA256": "274f5851bba443120b908baf0415b415b992d33f1514fa04d1c4b8e503c94ecb",
+      "slot": 766,
+      "pivot": [
+        1272.2213975789286,
+        -19.40070343017578,
+        494.0869845340237
+      ],
+      "mapIoU": 0.796504809457486,
+      "otherOverlaps": [
+        [
+          "OB.91730025",
+          0.019302313386892967
+        ]
+      ],
+      "terrainOffsetM": 0.0,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 13,
+      "texturedSurfaces": 12,
+      "triangles": 1155,
+      "farTriangles": 1155,
+      "bounds": [
+        -5.2221879959106445,
+        -0.3500610291957855,
+        -8.021923065185547,
+        5.902245044708252,
+        7.929208755493164,
+        6.511061191558838
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "replacementCollision": {
+        "mapId": "OB.91730238",
+        "slot": 766,
+        "pivot": [
+          1272.2213975789286,
+          -19.40070343017578,
+          494.0869845340237
+        ],
+        "file": "collision_OB.91730238.fm",
+        "sha256": "9a39c1ec2b6a3e70b5720470658a1be6a46a2f11d56de06fab99081e7622d57a",
+        "triangles": 1179,
+        "sourceOnlyAreaM2": 17.85394255405253,
+        "oldOnlyAreaM2": 2.811796336327656,
+        "sourceOnlyProbeXZ": [
+          1272.1380216925781,
+          490.0802464184137
+        ],
+        "roadMaskSamplesClear": 99
+      },
+      "roofProbeXZ": [
+        1273.0522727272728,
+        495.0999999999999
+      ],
+      "wallProbeXZ": [
+        [
+          1265.7372590809946,
+          496.17134514620534
+        ],
+        [
+          1270.67516061267,
+          495.38576990252955
+        ]
+      ],
+      "wallEdgeXZ": [
+        1268.6999999999998,
+        495.6999999999998
+      ],
+      "fallbackHeightM": 3.4000000000000004
+    },
+    {
+      "mapId": "OB.91730025",
+      "modelId": "BP-20192100",
+      "address": "Jiřího z Poděbrad 715, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "5663532245b06d6eb5c1dec58d1fdbd11a1060e8ee9f2b178c8f15777c0b703f",
+      "gzipSHA256": "e6341420c1f3ac1fef87d0a9463ebf2e17ab3dba6292f9ce295410810d3b3a65",
+      "packedSHA256": "87b18a6669db682a22d47281f1a88442af30db97fa17cb09de48553b26d194a0",
+      "slot": 767,
+      "pivot": [
+        1263.9659361256286,
+        -19.40076446533203,
+        493.9991779878949
+      ],
+      "mapIoU": 0.9087921475122906,
+      "otherOverlaps": [],
+      "terrainOffsetM": 0.04779815673828125,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 13,
+      "texturedSurfaces": 12,
+      "triangles": 1138,
+      "farTriangles": 1138,
+      "bounds": [
+        -4.968380451202393,
+        -0.3499999940395355,
+        -8.847196578979492,
+        5.280906677246094,
+        7.9058332443237305,
+        7.926392078399658
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "replacementCollision": {
+        "mapId": "OB.91730025",
+        "slot": 767,
+        "pivot": [
+          1263.9659361256286,
+          -19.40076446533203,
+          493.9991779878949
+        ],
+        "file": "collision_OB.91730025.fm",
+        "sha256": "255b367bafe236fd1508076d8ea1333a0fe3418555f8662d1db748b44f1d0a58",
+        "triangles": 1156,
+        "sourceOnlyAreaM2": 5.869997919732455,
+        "oldOnlyAreaM2": 5.594372908973557,
+        "sourceOnlyProbeXZ": [
+          1259.8576869038934,
+          496.5364079992246
+        ],
+        "roadMaskSamplesClear": 121
+      },
+      "roofProbeXZ": [
+        1264.378693181818,
+        496.3499999999999
+      ],
+      "wallProbeXZ": [
+        [
+          1257.082208791347,
+          497.4384237012782
+        ],
+        [
+          1262.0285274724356,
+          496.7077175324812
+        ]
+      ],
+      "wallEdgeXZ": [
+        1260.0500000000002,
+        497.0
+      ],
+      "fallbackHeightM": 3.4000000000000004
+    }
+  ]
+}
