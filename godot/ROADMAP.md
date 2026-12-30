@@ -55,3 +55,18 @@ Jde o kontrolu dekódovaných dat, ne vizuální potvrzení odlesků ani render.
   `tools/test_alpha_materials.gd` ověřuje skutečně nastavené ArrayMesh
   materiály. Zde se nedoplňuje chybějící drsnost, metalicita nebo normálové
   mapy odhadem. Nutná následná vizuální kontrola transparentního skla.
+
+### Diagnostika živého provozu (headless, Godot 4.8, 30 Hz)
+- Nový přepínač `--live-traffic` zapne skutečné pohyby NPC a vlaku
+  během fyzikální trasy a testovací řidič reaguje na auto před sebou.
+  Dva původní nájezdy `--approaches --live-traffic` prošly 487 m,
+  nejvýše 3 NPC auta, 0 kontaktů; na této trase nebylo nutné ustupovat.
+- `--traffic-short --live-traffic` je diagnostika tří 250m úseků,
+  po pravé straně od původní střednice (1,22 m). Dva úseky dokončeny,
+  třetí stojí na bodě 110 před křižovatkou v lokálních souřadnicích
+  cca (-90, 9.5, -690). Celkem 602 postupových metrů, až 14 NPC,
+  3 308 kroků s omezením rychlosti, **0 kontaktů s NPC**, ale jeden
+  nedokončený úsek (test exit 1). Diagnostika ukazuje kolonu vozů,
+  které se navzájem blokují. Neoznačovat za průjezdný úsek.
+  Cíl dalšího bloku: skutečná přednost na křižovatce a bezpečné
+  uvolňování blokace bez přeskakování hráče a bez průjezdu přes vozidla.
