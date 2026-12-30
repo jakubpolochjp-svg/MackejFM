@@ -1,5 +1,5 @@
 extends SceneTree
-# Exercise actual city physics at the two real road crossings, not a standalone
+# Exercise actual city physics at a vehicle seam and a pedestrian path, not a standalone
 # patch. The dummy display cannot certify a graphical or Windows run.
 func _init():call_deferred("run")
 func step(game,throttle,run=false):
@@ -40,7 +40,7 @@ func run():
 		assert(visual.visible and visual.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()<500)
 	var max_resident=0
 	var max_error=0.
-	for x in [4662.,5027.]:
+	for x in [4662.]:
 		var old=game.east.height(x,2032.)
 		assert(absf(old-game.ground(x,2032.))<.01)
 		assert(game.south.surface_at(Vector2(x,2032.)).g>=.5)
@@ -77,6 +77,24 @@ func run():
 			if car.position.z<2022.:break
 		assert(car.position.z<2022. and car.is_on_floor(),"drive return "+str(car.position))
 		print("PASS seam at x=",x," pedestrian and car round trip")
+	# The second service spur ends right at the boundary. Follow the
+	# mapped adjacent pedestrian path 69434628 instead of driving off-road
+	# into a newly present building. Start at its old-side bend.
+	var foot=await place(game,5021.35,2029.45,false)
+	var a=Vector2(5021.35,2029.45)
+	var b=Vector2(4989.77,2042.75)
+	var direction=(b-a).normalized()
+	game.heading=atan2(-direction.x,-direction.y)
+	for i in 400:
+		await step(game,1.,true)
+		if foot.position.z>2040.:break
+	assert(foot.position.z>2040. and foot.is_on_floor(),"path across "+str(foot.position))
+	game.heading+=PI
+	for i in 400:
+		await step(game,1.,true)
+		if foot.position.z<2030.:break
+	assert(foot.position.z<2030. and foot.is_on_floor(),"path return "+str(foot.position))
+	print("PASS mapped pedestrian path seam 69434628")
 	# Actual water mask routing for old and new areas.
 	var water_count=0
 	for z in range(2032,2500,17):

@@ -37,6 +37,8 @@ var foliage=[]
 
 var south=preload("res://height_patch.gd").new()
 var south_ready=false
+var south_buildings=preload("res://south_buildings.gd").new()
+var south_buildings_ready=false
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
@@ -263,6 +265,8 @@ func prioritize(point):
 		push_error("South patch streaming failed; extension disabled until restart")
 		south_ready=false
 		district.patch_atlas=null
+		district.south_available=false
+	if south_ready and south_buildings_ready:south_buildings.follow(Vector2(focus.x,focus.z))
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
@@ -373,7 +377,15 @@ func _ready():
 	ground_tiles.outer=east.samples
 	add_child(south)
 	south_ready=south.initialize("res://world/patches/south14/height") and south.attach_surface("res://world/patches/south14/surface") and south.build_distant()
-	if south_ready:district.patch_atlas=south.overview
+	if south_ready:
+		district.patch_atlas=south.overview
+		add_child(south_buildings)
+		south_buildings_ready=south_buildings.initialize("res://world/patches/south14/buildings",south,block_material)
+		district.south_available=south_buildings_ready
+		if not south_buildings_ready:
+			push_warning("South building source rejected; extension disabled until restart")
+			south_ready=false
+			district.patch_atlas=null
 	else:push_warning("South extension unavailable; retaining previous city bounds")
 	add_child(terrain)
 	terrain.streets=region.streets
@@ -545,6 +557,7 @@ func reset():
 	train.riding=false
 	ground_tiles.follow(START)
 	if south_ready:south.follow(Vector2(START.x,START.z))
+	if south_buildings_ready:south_buildings.follow(Vector2(START.x,START.z))
 	nearby_trees(START)
 	driving=false
 	player.visible=true
@@ -605,6 +618,17 @@ func visit(index):
 	var point=Vector3(stop[1],0,stop[2])
 	car.position=bridge_check+Vector3.UP*.1 if index==3 else on_floor(point)
 	car.rotation.y=stop[3]
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_south():
+	if not south_ready or not south_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.SOUTH_START)
+	car.rotation.y=district.SOUTH_YAW
 	prioritize(car.position)
 	player.position=car.position+car.basis.x*2
 	interact()
@@ -676,6 +700,8 @@ func _unhandled_input(e):
 				if drift.active or (not train.riding and (car.position if driving else player.position).distance_to(drift.origin)<13.):race()
 			KEY_9:
 				if district.visible:board(true)
+			KEY_P:
+				if district.visible:visit_south()
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)
@@ -894,6 +920,7 @@ func motion(dt,throttle,steer,brake,run):
 	if stats and not district.visible:
 		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1958    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
 	if stats and not district.visible and south_ready:hud.text+="\nJižní terén    %d / 9 kolizních dlaždic"%south.resident.size()
+	if stats and not district.visible and south_buildings_ready:hud.text+="    •    %d bloků zástavby"%south_buildings.resident.size()
 	if stats and not district.visible:hud.text+="\nProvoz    %d aut    •    %d chodců"%[life.vehicles.size(),life.walkers.size()]
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit    Backspace  vyprostit"%int(abs(speed)*3.6)

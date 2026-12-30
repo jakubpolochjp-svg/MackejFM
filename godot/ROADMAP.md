@@ -270,3 +270,38 @@ ověřuje skutečné město, pěší i automobilovou cestu tam a zpět přes
 obě napojení na jihu (x 4662 a 5027), mapu, masku vody a okraj.
 Stále chybí kompletní zástavba, navazující provoz a ověření
 skutečného grafického zobrazení, takže zatím pouze godot-development.
+
+### Etapa 14 / zástavba a průjezd jižním výřezem
+`tools/patch_buildings.py` z přesné kopie existujícího veřejného
+`fm-data/outer.js` vybral 364 mapových centroidů; 360 celých
+půdorysů (2,7–12,4 m zdrojová výška) bez konfliktu s původními ID,
+čtyři přesahující hranici ponechány mimo. Nebyla stažena nová
+data ani přeneseny soukromé modely Daisy. Zdrojová polygonová
+geometrie a výška jsou zachovány, kolineární mezivrcholy jsou
+odstraněny beze změny půdorysu. Nový loader ověří hash, vlastníky,
+triangulaci, geometrické překryvy a výšku vůči terénu. Ploché
+střechy, barevné fasádní vzory a okna jsou obecná dočasná grafika,
+ne ověřená skutečná architektura. Kolize a zobrazení mají 46
+skupin, dohromady 5 856 trojúhelníků, nejvýš 9 místních skupin kolizí.
+V testu `tools/test_south_buildings.gd` prošlo 360 střešních a
+360 bočních paprsků (max. odchylka výšky střechy 0,000052 m) a
+skutečný pohyb pěší postavy se zastavil na budově. M → P přidává
+nový start na obytné komunikaci; skutečný mapový vstup, rozjezd
+a bezpečný návrat ověřeny v headless.
+`tools/test_patch_buildings.py` ověřuje identickou reprodukci
+36kB datového souboru z existující zdrojové mapy.
+`tools/south_routes.py` a `tools/test_south_routes.gd` zkontrolovaly
+čtyři skutečné zdrojové komunikace v obou směrech, jedna přes
+severní hranici a tři obytné v novém výřezu. Při 30Hz a 60Hz
+všech 8 jízd dokončilo 2 032 m vzorkovaného postupu; při 30Hz
+bez bočního kontaktu, při 60Hz dva jednotlivé krátké kontakty
+s výškovým terénem (ne se zástavbou), takže přísný 60Hz test
+ještě není splněn. Maximální odchylka přibližně 0,64 m.
+Další práce: nerovnosti kontaktu auta, živý provoz a vegetace.
+Druhá krátká obslužná větev pouze končí u hranice; nebyla
+uměle prodloužena. Pěší cesta 69434628 skutečně překračuje
+hranici a je fyzikálně ověřena tam i zpět. Předešlé přímé
+testy v místě obslužné větve neznamenaly skutečné průjezdné
+silniční spojení. Regrese původních ovládacích prvků, mapy,
+vlaku, skoku, arkády a `--check` prošly. Vizuální a cílové
+výkonové QA nadále čeká, hratelná větev nezměněna.

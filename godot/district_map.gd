@@ -18,6 +18,9 @@ const STOPS=[
 	["M. Alše",1528.86,169.69,1.242],
 	["Střelniční",815.78,-391.94,-2.375]
 ]
+const SOUTH_START=Vector3(4244.5458,0,2471.9716)
+const SOUTH_YAW=.258583663
+var south_available=false
 var page=0
 var houses=[]
 var atlas:Texture2D
@@ -46,6 +49,10 @@ func _draw():
 		var spot=project(Vector3(row[2],0,row[4]))
 		draw_rect(Rect2(spot-Vector2(1,1),Vector2(2,2)),Color("674739"))
 	var font=ThemeDB.fallback_font
+	if south_available:
+		var at=project(SOUTH_START)
+		draw_circle(at,10,Color("193141"))
+		draw_string(font,at+Vector2(-4,5),"P",-1,-1,14,Color("d9efa5"))
 	draw_string(font,Vector2(16,45),"FRÝDEK-MÍSTEK    /    DOBRÁ" if page==0 else "FRÝDEK    /    DALŠÍ ULICE",-1,-1,22,Color("d9efa5"))
 	for i in 8:
 		var s=STOPS[i+page*8]
@@ -61,7 +68,7 @@ func _draw():
 	var side=dir.orthogonal()
 	draw_circle(p,10,Color("112125"))
 	draw_colored_polygon(PackedVector2Array([p+dir*9,p-dir*5+side*6,p-dir*3,p-dir*5-side*6]),Color("eeff8d"))
-	draw_string(font,Vector2(16,400),"9   Regionova      •      0   Frýda Drift", -1,-1,17,Color("ffce59"))
+	draw_string(font,Vector2(16,400),"9  Regionova    •    0  Frýda Drift"+("    •    P  Jih" if south_available else ""), -1,-1,16,Color("ffce59"))
 	draw_string(font,Vector2(16,420),"FRÝDEK-MÍSTEK   •     sever nahoře     •     M zavřít",-1,-1,15)
 	draw_string(font,Vector2(16,470),"TAB    •    další ulice     1/2" if page==0 else "TAB    •    zpět na hlavní mapu     2/2",-1,-1,16,Color("d9efa5"))
 	draw_string(font,Vector2(16,440),"Číslem 1–8 se přesuň na vybrané místo.",-1,-1,13)
