@@ -988,4 +988,4 @@ hranice, 39524632, 39668078, 41571959 a 434825123
 (3 656 m při 30 i 60 Hz). Nebyl přidán umělý
 zpevněný povrch s neověřenou klasifikací. Všechny
 terénní a oba soubory objemů byte-identické.
-Nové lokální NPC zatím nedoplněny.
+Populace: 180 z 258 zdrojových kandidátů, 221 po kontrole odstupů; 180 fyzikálních průsečíků kmenů, max. 12 skupin. Jedna zdrojová pěší trasa (152 vzorků), ověřený pohyb i otočení, nejvýše 3/2 chodců. Bez bezpečného uzavřeného automobilového okruhu (146 místních a 248 společných směrových segmentů). Po aktivaci zopakováno všech 12 jízd při 30 i 60 Hz bez bočních kontaktů, všechny související regresní testy a CHECK true.

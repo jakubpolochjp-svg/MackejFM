@@ -6,6 +6,7 @@ func run():
 	root.add_child(game)
 	await physics_frame
 	game.busy=true
+	if game.dobranorth_population.ready:game.life.disable_population("dobranorth")
 	if game.dobraeast_population.ready:game.life.disable_population("dobraeast")
 	if game.wtop_population.ready:game.life.disable_population("wtop")
 	if game.whigh_population.ready:game.life.disable_population("whigh")
