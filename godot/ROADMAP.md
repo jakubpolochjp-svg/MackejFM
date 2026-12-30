@@ -1370,3 +1370,21 @@ v aktuálním úseku kontrolních bodů, hledá pokračování
 45 vzorků dopředu (orientační šipku, nikoli dopravní pokyn).
 Při vzdálení přes 65 m vyzve k otevření mapy a v cíli k
 zastavení. Přerušení se zobrazí pět aktivních sekund.
+
+### Etapa 20 / audit všech 22 MHD úseků a třetí pilot
+Dva archivní směry 309/310 mají 22 úseků délky 17 165,39 m.
+Statické 2,70 × 2,50 × 12,13 m dotazy po vzorcích: 17 úseků bez
+průniku, tři prošly i maskou silnice a vodních ploch, poloměrem
+nejméně 5 m a tříděním sklonů. Dva byly aktivní dříve.
+309 Anenská–Krytý bazén byl fyzikálně přístupný, ale v obou
+živých bězích se zablokoval (327/343 m bez kontaktu), zadržen.
+310 Krytý bazén–Anenská měl dvě hraniční vzorkovací místa
+v masce. Bounded cosine posun 15 bodů až 0,45 m, minimum G=141,
+min. poloměr 5,24 m, přesný hash reprodukován. V hlavní scéně
+M → H projel 537 m při 30 i 60 Hz s 14 NPC, žádný překryv,
+bezpečný nástup/výstup, dveře a interiér. Zkušební jízda bez
+bodů, starší 309/310 mise a lokální profil nemění.
+F9 CSV report: čtyři jednotkové testy a fixture vytvořený
+Godotem s injektovanými intervaly; stejné min/avg/P95/1% low,
+segmentace podle režimu/kvality/rozlišení, validace vstupů.
+Dosud nejde o měření výkonu na Windows. Terén zůstává 33,62 km².

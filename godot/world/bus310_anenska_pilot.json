@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "line": "310_anenska",
+  "from": "Krytý bazén",
+  "to": "Anenská",
+  "first": 7602,
+  "last": 8139,
+  "buffer": 3,
+  "samples": 544,
+  "sourceStudySHA256": "911cc1b1ab90a1d935c64ab704dda5ad11a24957eb1bcfd2f4a20d1d0548353c",
+  "pilotSHA256": "768b7a2b99d023243bb5a9bde89a4461ba39c2ffa53f31c303b8d3f067cbf73f",
+  "sourceTrip": "865310 1",
+  "maxSourceShiftM": 0.45,
+  "affectedSourceSamples": 15,
+  "minRasterG": 141,
+  "minCurvatureRadiusM": 5.2375,
+  "notice": "Game-only verified trial leg, not a current full route or official lane center. Bounded cosine normal shift centered near sample 7866, 8m radius, no source changes."
+}

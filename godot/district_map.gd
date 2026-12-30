@@ -12,6 +12,9 @@ var bus_pilot_route=PackedVector3Array()
 var bus_return_available=false
 var bus_return_start=Vector3.ZERO
 var bus_return_route=PackedVector3Array()
+var bus_extra_available=false
+var bus_extra_start=Vector3.ZERO
+var bus_extra_route=PackedVector3Array()
 var bus_pilot_active=false
 var bus_pilot_position=Vector3.ZERO
 var mistek_square_start=Vector3.ZERO
@@ -157,6 +160,7 @@ func action_rows():
 		r.rect=Rect2(16+(i%3)*149,467+floori(i/3.)*22,145,21)
 		r.color=Color("ffe4a3")
 		rows.append(r)
+	if bus_extra_available:rows.append({"key":KEY_H,"label":"H  MHD 310 test","rect":Rect2(314,511,145,21),"color":Color("dfb3ff")})
 	return rows
 
 func selection_at(point:Vector2):
@@ -168,6 +172,7 @@ func selection_at(point:Vector2):
 	entries.append({"key":KEY_0,"point":project(Vector3(86,0,600))})
 	if mistek_center_available:entries.append({"key":KEY_U,"point":project(mistek_square_start)})
 	if bus_pilot_available:entries.append({"key":KEY_Y,"point":project(selected_bus_start())})
+	if bus_extra_available:entries.append({"key":KEY_H,"point":project(bus_extra_start)})
 	var key=0
 	var best=9.5
 	for row in entries:
@@ -229,7 +234,12 @@ func _draw():
 		for q in selected_bus_route():bus_line.append(project(q))
 		draw_polyline(bus_line,Color("352a45"),3.,true)
 		draw_polyline(bus_line,Color("dfb3ff"),1.5,true)
-		if bus_pilot_active:draw_circle(project(bus_pilot_position),5,Color("dfb3ff"))
+	if bus_extra_available and bus_extra_route.size()>1:
+		var extra_line=PackedVector2Array()
+		for q in bus_extra_route:extra_line.append(project(q))
+		draw_polyline(extra_line,Color("352a45"),3.,true)
+		draw_polyline(extra_line,Color("dfb3ff"),1.5,true)
+	if bus_pilot_active:draw_circle(project(bus_pilot_position),5,Color("dfb3ff"))
 	for row in houses:
 		var spot=project(Vector3(row[2],0,row[4]))
 		draw_rect(Rect2(spot-Vector2(1,1),Vector2(2,2)),Color("674739"))
@@ -239,6 +249,7 @@ func _draw():
 	marker(font,{"point":project(Vector3(86,0,600)),"symbol":"0"},Color("6bfbf2"))
 	if mistek_center_available:marker(font,{"point":project(mistek_square_start),"symbol":"U"},Color("d9efa5"))
 	if bus_pilot_available:marker(font,{"point":project(selected_bus_start()),"symbol":"Y"},Color("ffce59"))
+	if bus_extra_available:marker(font,{"point":project(bus_extra_start),"symbol":"H"},Color("dfb3ff"))
 	var p=project(actor)
 	var dir=Vector2(-sin(yaw),-cos(yaw))
 	var side=dir.orthogonal()

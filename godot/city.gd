@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="19 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="20 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -923,6 +923,10 @@ func _ready():
 		if district.bus_return_available:
 			district.bus_return_route=bus_pilot.preview_points("310")
 			district.bus_return_start=district.bus_return_route[0]
+		district.bus_extra_available=bus_pilot.route_options.has(bus_pilot.EXTRA_KEY)
+		if district.bus_extra_available:
+			district.bus_extra_route=bus_pilot.preview_points(bus_pilot.EXTRA_KEY)
+			district.bus_extra_start=district.bus_extra_route[0]
 	for i in range(0,train.route.size(),20):
 		district.rail_world.append(train.route[i])
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
@@ -1263,7 +1267,7 @@ func bus_journey(dt):
 		var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 		camera.position=origin+delta if hit.is_empty() else hit.position+hit.normal*.15
 		if camera.position.distance_to(origin)>.05:camera.look_at(origin)
-	hud.text="MHD "+bus_pilot.current_line+" • "+bus_pilot.current_from.to_upper()+" → "+bus_pilot.current_to.to_upper()+" • ZKUŠEBNÍ ÚSEK"
+	hud.text="MHD "+bus_pilot.line_number()+" • "+bus_pilot.current_from.to_upper()+" → "+bus_pilot.current_to.to_upper()+" • ZKUŠEBNÍ ÚSEK"+(" / bez bodů" if bus_pilot.current_line==bus_pilot.EXTRA_KEY else "")
 	if bus_pilot.arrived:hint.text=bus_pilot.current_to+(" • E vystoupit • M mapa" if bus_pilot.door_open>.9 else " • otevírám dveře")
 	elif bus_pilot.dwell>0.:hint.text=bus_pilot.current_from+" • odjezd za %d s • E vystoupit"%ceili(bus_pilot.dwell)
 	elif bus_pilot.blocked:hint.text="Autobus čeká na volnou cestu • M mapa"
@@ -1504,6 +1508,8 @@ func map_action(key:int):
 		KEY_0:race()
 		KEY_9:board(true)
 		KEY_Y:visit_bus_pilot(district.selected_bus_line())
+		KEY_H:
+			if district.bus_extra_available:visit_bus_pilot(bus_pilot.EXTRA_KEY)
 		KEY_U:visit_mistek_center()
 		KEY_P:visit_south()
 		KEY_Z:visit_west()

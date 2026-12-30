@@ -1,7 +1,8 @@
 extends Node3D
-# One deliberately limited passenger pilot, not the full archived line.
-# Only 309 Frýdlantská -> Ostravská was checked as a 12 m swept envelope.
+# Deliberately limited passenger pilots, not full archived lines.
 const EXPECTED_SHA="0296cf24ef3163ad0aa107f6eeea21fe9b3e96d2bbe2b1b6fbd135ac0b5698b3"
+const EXTRA_KEY="310_anenska"
+const EXTRA_SHA="768b7a2b99d023243bb5a9bde89a4461ba39c2ffa53f31c303b8d3f067cbf73f"
 const RETURN_SHA="9b02b5c1d363c29dd418858fab4dfdafc743d979e732f04f9b115be86ce05d38"
 const FIRST=7400
 const LAST=7899
@@ -57,10 +58,14 @@ func initialize(game):
 	route_options[LINE]=outbound
 	var inbound=load_leg(game,"310",RETURN_SHA,501,1001,"Ostravská","Frýdlantská")
 	if not inbound.is_empty():route_options["310"]=inbound
+	var extra=load_leg(game,EXTRA_KEY,EXTRA_SHA,7602,8139,"Krytý bazén","Anenská")
+	if not extra.is_empty():route_options[EXTRA_KEY]=extra
 	route=outbound.points
 	envelope=BoxShape3D.new();envelope.size=Vector3(2.55,2.5,12.)
 	upper=BoxShape3D.new();upper.size=Vector3(2.70,2.50,12.13)
 	valid=true;return true
+
+func line_number()->String:return "310" if current_line==EXTRA_KEY else current_line
 
 func route_length():return active_last-active_first
 
@@ -89,7 +94,7 @@ func activate(game,key=LINE):
 		add_child(body)
 	if not is_instance_valid(model) or model_line!=key:
 		if is_instance_valid(model):body.remove_child(model);model.queue_free()
-		model=preload("res://bus_model.gd").new();body.add_child(model);model.initialize(key,Color("3a9a46"),current_to,true);model_line=key
+		model=preload("res://bus_model.gd").new();body.add_child(model);model.initialize(line_number(),Color("3a9a46"),current_to,true);model_line=key
 	var initial=pose_at(0.)
 	game.prioritize(initial.origin)
 	if shape_blocked(game,initial) or (game.life.has_method("bus_pose_occupied") and game.life.bus_pose_occupied(initial,game.car.transform)):
