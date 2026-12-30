@@ -1,4 +1,7 @@
 extends Control
+signal action_requested(key:int)
+const PANEL_SIZE=Vector2(480,565)
+var pointer=Vector2(-1,-1)
 
 const STOPS=[
 	["Zámecké nám.",2.,13.,0.],
@@ -26,7 +29,7 @@ const WEST_YAW=-1.843
 const BASE_RECT=Rect2(-1070,-1808,6400,3840)
 var extensions={}
 var map_rect=BASE_RECT
-var map_scale=.07
+var map_scale=minf(.07,minf(448./BASE_RECT.size.x,246./BASE_RECT.size.y))
 var west_available=false
 var westnorth_available=false
 var riviera_available=false
@@ -73,7 +76,7 @@ var train=Vector3.ZERO
 func rebuild_bounds():
 	map_rect=BASE_RECT
 	for entry in extensions.values():map_rect=map_rect.merge(entry.rect)
-	map_scale=minf(.07,minf(448./map_rect.size.x,322./map_rect.size.y))
+	map_scale=minf(.07,minf(448./map_rect.size.x,246./map_rect.size.y))
 
 func set_extension(key:String,rect:Rect2,texture:Texture2D):
 	extensions[key]={"rect":rect,"texture":texture}
@@ -91,9 +94,87 @@ func project(point):
 func map_image_rect(rect:Rect2):
 	return Rect2(project(Vector3(rect.position.x,0,rect.position.y)),rect.size*map_scale)
 
+func extension_actions():
+	var entries=[]
+	for row in [
+		[KEY_P,"P","Jih",SOUTH_START,"south_available"],
+		[KEY_Z,"Z","V. Martínka",WEST_START,"west_available"],
+		[KEY_X,"X","17. listopadu",WESTNORTH_START,"westnorth_available"],
+		[KEY_C,"C","Stará Riviéra",RIVIERA_START,"riviera_available"],
+		[KEY_V,"V","Nová Skotňa",REAST_START,"reast_available"],
+		[KEY_B,"B","Jihovýchod",SCENTRAL_START,"scentral_available"],
+		[KEY_N,"N","Jižní spoj",SOUTHGAP_START,"southgap_available"],
+		[KEY_J,"J","Selská",WUPPER_START,"wupper_available"],
+		[KEY_L,"L","J. Šlosara",WHIGH_START,"whigh_available"],
+		[KEY_K,"K","Křižíkova",WTOP_START,"wtop_available"],
+		[KEY_O,"O","Dobrá-Vrchy",DOBRAEAST_START,"dobraeast_available"],
+		[KEY_I,"I","Vrchy sever",DOBRANORTH_START,"dobranorth_available"]]:
+		if get(row[4]):entries.append({"key":row[0],"symbol":row[1],"label":row[1]+"  "+row[2],"point":project(row[3])})
+	return entries
+
+func street_actions():
+	var entries=[]
+	for i in 8:
+		var s=STOPS[i+page*8]
+		entries.append({"key":KEY_1+i,"symbol":str(i+1),"label":str(i+1)+"  "+s[0],"point":project(Vector3(s[1],0,s[2]))})
+	return entries
+
+func action_rows():
+	var rows=[]
+	var entries=extension_actions()
+	for i in entries.size():
+		var r=entries[i].duplicate()
+		r.rect=Rect2(16+(i%3)*149,331+floori(i/3.)*19,145,18)
+		r.color=Color("d9efa5")
+		rows.append(r)
+	rows.append({"key":KEY_9,"label":"9  Vlak","rect":Rect2(16,410,145,20),"color":Color("ffce59")})
+	rows.append({"key":KEY_0,"label":"0  Drift","rect":Rect2(165,410,145,20),"color":Color("6bfbf2")})
+	rows.append({"key":KEY_TAB,"label":"TAB  Další ulice" if page==0 else "TAB  Hlavní ulice","rect":Rect2(16,437,295,23),"color":Color("d9efa5")})
+	rows.append({"key":KEY_M,"label":"M  Pokračovat","rect":Rect2(314,437,145,23),"color":Color("d9efa5")})
+	entries=street_actions()
+	for i in entries.size():
+		var r=entries[i].duplicate()
+		r.rect=Rect2(16+(i%3)*149,467+floori(i/3.)*22,145,21)
+		r.color=Color("ffe4a3")
+		rows.append(r)
+	return rows
+
+func selection_at(point:Vector2):
+	# List entries are nonoverlapping exact hit regions. Crowded markers
+	# select the nearest center, with the list as an unambiguous alternative.
+	for row in action_rows():
+		if row.rect.has_point(point):return int(row.key)
+	var entries=extension_actions()+street_actions()
+	entries.append({"key":KEY_0,"point":project(Vector3(86,0,600))})
+	var key=0
+	var best=9.5
+	for row in entries:
+		var distance=row.point.distance_to(point)
+		if distance<best:
+			best=distance
+			key=int(row.key)
+	return key
+
+func _gui_input(event):
+	if not visible:return
+	if event is InputEventMouseMotion:
+		pointer=event.position
+		queue_redraw()
+	elif event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+		var key=selection_at(event.position)
+		accept_event()
+		if key!=0:action_requested.emit(key)
+
+func marker(font,entry,color:Color):
+	var at=entry.point
+	draw_circle(at,9,Color("193141"))
+	draw_circle(at,9,color,false,1.,true)
+	draw_string(font,at+Vector2(-4,4),entry.symbol,-1,-1,12,color)
+
 func _draw():
-	draw_rect(Rect2(0,0,480,565),Color("0c1a21ee"))
-	draw_texture_rect(atlas,map_image_rect(BASE_RECT),false,Color("d4d8cf"))
+	draw_rect(Rect2(Vector2.ZERO,PANEL_SIZE),Color("0c1a21ee"))
+	if atlas:
+		draw_texture_rect(atlas,map_image_rect(BASE_RECT),false,Color("d4d8cf"))
 	for entry in extensions.values():
 		var r=map_image_rect(entry.rect)
 		draw_texture_rect(entry.texture,r,false,Color("d4d8cf"))
@@ -112,81 +193,22 @@ func _draw():
 		var spot=project(Vector3(row[2],0,row[4]))
 		draw_rect(Rect2(spot-Vector2(1,1),Vector2(2,2)),Color("674739"))
 	var font=ThemeDB.fallback_font
-	if south_available:
-		var at=project(SOUTH_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"P",-1,-1,14,Color("d9efa5"))
-	if west_available:
-		var at=project(WEST_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"Z",-1,-1,14,Color("d9efa5"))
-	if westnorth_available:
-		var at=project(WESTNORTH_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"X",-1,-1,14,Color("d9efa5"))
-	if riviera_available:
-		var at=project(RIVIERA_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"C",-1,-1,14,Color("d9efa5"))
-	draw_string(font,Vector2(16,45),"FRÝDEK-MÍSTEK    /    DOBRÁ" if page==0 else "FRÝDEK    /    DALŠÍ ULICE",-1,-1,22,Color("d9efa5"))
-	if reast_available:
-		var at=project(REAST_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"V",-1,-1,14,Color("d9efa5"))
-	if scentral_available:
-		var at=project(SCENTRAL_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"B",-1,-1,14,Color("d9efa5"))
-	if southgap_available:
-		var at=project(SOUTHGAP_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"N",-1,-1,14,Color("d9efa5"))
-	if wupper_available:
-		var at=project(WUPPER_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"J",-1,-1,14,Color("d9efa5"))
-	if whigh_available:
-		var at=project(WHIGH_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"L",-1,-1,14,Color("d9efa5"))
-	if wtop_available:
-		var at=project(WTOP_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"K",-1,-1,14,Color("d9efa5"))
-	if dobraeast_available:
-		var at=project(DOBRAEAST_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"O",-1,-1,14,Color("d9efa5"))
-	if dobranorth_available:
-		var at=project(DOBRANORTH_START)
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),"I",-1,-1,14,Color("d9efa5"))
-	for i in 8:
-		var s=STOPS[i+page*8]
-		var at=project(Vector3(s[1],0,s[2]))
-		draw_circle(at,10,Color("193141"))
-		draw_string(font,at+Vector2(-4,5),str(i+1),HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("ffe4a3"))
-		draw_string(font,Vector2(16+(i%3)*149,490+floori(i/3.)*21),str(i+1)+"  "+s[0],HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("ffe4a3"))
-	var race=project(Vector3(86,0,600))
-	draw_circle(race,8,Color("102c33"))
-	draw_string(font,race+Vector2(-4,4),"0",-1,-1,12,Color("6bfbf2"))
+	for entry in extension_actions():marker(font,entry,Color("d9efa5"))
+	for entry in street_actions():marker(font,entry,Color("ffe4a3"))
+	marker(font,{"point":project(Vector3(86,0,600)),"symbol":"0"},Color("6bfbf2"))
 	var p=project(actor)
 	var dir=Vector2(-sin(yaw),-cos(yaw))
 	var side=dir.orthogonal()
 	draw_circle(p,10,Color("112125"))
 	draw_colored_polygon(PackedVector2Array([p+dir*9,p-dir*5+side*6,p-dir*3,p-dir*5-side*6]),Color("eeff8d"))
-	if not rail_studies.is_empty():draw_string(font,Vector2(16,380),"Šedá trať: koleje bez provozu",-1,-1,12,Color("9fa8ad"))
-	if dobranorth_available:draw_string(font,Vector2(300,328),"I Vrchy sever",-1,-1,13,Color("d9efa5"))
-	if dobraeast_available:draw_string(font,Vector2(300,345),"O Dobrá-Vrchy",-1,-1,13,Color("d9efa5"))
-	if wtop_available:draw_string(font,Vector2(165,345),"K Křižíkova",-1,-1,13,Color("d9efa5"))
-	if whigh_available:draw_string(font,Vector2(16,345),"L J. Šlosara",-1,-1,13,Color("d9efa5"))
-	if wupper_available:draw_string(font,Vector2(165,362),"J Selská",-1,-1,13,Color("d9efa5"))
-	if southgap_available:draw_string(font,Vector2(16,362),"N Jižní spoj",-1,-1,13,Color("d9efa5"))
-	if scentral_available:draw_string(font,Vector2(300,362),"B Jihovýchod",-1,-1,13,Color("d9efa5"))
-	if reast_available:draw_string(font,Vector2(300,380),"V Nová Skotňa",-1,-1,13,Color("d9efa5"))
-	draw_string(font,Vector2(16,400),"9 Vlak  •  0 Drift"+("  •  P Jih" if south_available else "")+("  •  Z Západ" if west_available else "")+("  •  X SZ" if westnorth_available else "")+("  •  C Riviéra" if riviera_available else ""), -1,-1,14,Color("ffce59"))
-	draw_string(font,Vector2(16,420),"FRÝDEK-MÍSTEK   •     sever nahoře     •     M zavřít",-1,-1,15)
-	draw_string(font,Vector2(16,470),"TAB    •    další ulice     1/2" if page==0 else "TAB    •    zpět na hlavní mapu     2/2",-1,-1,16,Color("d9efa5"))
-	draw_string(font,Vector2(16,440),"Číslem 1–8 se přesuň na vybrané místo.",-1,-1,13)
-	draw_line(Vector2(460-1000*map_scale,438),Vector2(460,438),Color.WHITE,2)
-	draw_string(font,Vector2(404,455),"1 km",-1,-1,13)
+	draw_string(font,Vector2(16,34),"FRÝDEK-MÍSTEK  /  DOBRÁ",-1,-1,22,Color("d9efa5"))
+	draw_string(font,Vector2(16,51),"Sever nahoře • klikni na značku nebo název",-1,-1,12,Color("bfcfd3"))
+	if not rail_studies.is_empty():draw_string(font,Vector2(16,322),"Šedá trať: koleje bez provozu",-1,-1,12,Color("9fa8ad"))
+	draw_line(Vector2(458-1000*map_scale,318),Vector2(458,318),Color.WHITE,2)
+	draw_string(font,Vector2(380-1000*map_scale,322),"1 km",-1,-1,12)
+	for row in action_rows():
+		var hovered=row.rect.has_point(pointer)
+		draw_rect(row.rect,Color("33515d") if hovered else Color("172a32"))
+		draw_string(font,row.rect.position+Vector2(5,14),row.label,-1,-1,13,row.color)
+	draw_string(font,Vector2(322,425),"Strana %d/2"%(page+1),-1,-1,13,Color("bfcfd3"))
+	draw_string(font,Vector2(16,551),"Pauza • klávesy i myš • M pokračovat",-1,-1,13,Color("bfcfd3"))

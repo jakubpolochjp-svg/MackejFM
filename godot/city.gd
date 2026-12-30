@@ -1016,8 +1016,12 @@ func interface():
 	hint.position=Vector2(22,650)
 	layer.add_child(district)
 	district.position=Vector2(778,22)
+	district.size=district.PANEL_SIZE
+	district.mouse_filter=Control.MOUSE_FILTER_STOP
 	district.houses=houses
 	district.hide()
+	district.action_requested.connect(map_action)
+	district.visibility_changed.connect(map_visibility_changed)
 	layer.add_child(practice)
 	practice.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	practice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1311,6 +1315,45 @@ func journey(dt):
 	else:
 		hint.text="%d km/h     •     zbývá %d m     •     myš kamera     •     mezerník přeskočit jízdu     •     M mapa"%[roundi(train.speed*3.6),roundi(abs(train.stations[train.destination]-train.distance))]
 
+var map_previous_mouse=Input.MOUSE_MODE_VISIBLE
+func map_visibility_changed():
+	if district.visible:
+		map_previous_mouse=Input.mouse_mode
+		district.pointer=Vector2(-1,-1)
+		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode=map_previous_mouse
+
+func map_action(key:int):
+	if busy or test or shots or not district.visible:return false
+	if key in [KEY_P,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_J,KEY_L,KEY_K,KEY_O,KEY_I]:
+		var available=false
+		for entry in district.extension_actions():
+			if entry.key==key:available=true;break
+		if not available:return true
+	if key>=KEY_1 and key<=KEY_8:
+		visit(key-KEY_1+district.page*8)
+		return true
+	match key:
+		KEY_M:district.hide()
+		KEY_TAB:district.page=1-district.page;district.queue_redraw()
+		KEY_0:race()
+		KEY_9:board(true)
+		KEY_P:visit_south()
+		KEY_Z:visit_west()
+		KEY_X:visit_westnorth()
+		KEY_C:visit_riviera()
+		KEY_V:visit_reast()
+		KEY_B:visit_scentral()
+		KEY_N:visit_southgap()
+		KEY_J:visit_wupper()
+		KEY_L:visit_whigh()
+		KEY_K:visit_wtop()
+		KEY_O:visit_dobraeast()
+		KEY_I:visit_dobranorth()
+		_:return false
+	return true
+
 func _unhandled_input(e):
 	if busy or test or shots:return
 	if practice.active:
@@ -1318,42 +1361,10 @@ func _unhandled_input(e):
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if district.visible and e.physical_keycode in [KEY_SPACE,KEY_E,KEY_G,KEY_BACKSPACE]:return
-		if district.visible and e.physical_keycode>=KEY_1 and e.physical_keycode<=KEY_8:
-			visit(e.physical_keycode-KEY_1+district.page*8)
-			return
+		if district.visible and map_action(e.physical_keycode):return
 		match e.physical_keycode:
-			KEY_TAB:
-				if district.visible:district.page=1-district.page
-			KEY_0:
-				if district.visible:race()
 			KEY_G:
 				if drift.active or (not train.riding and (car.position if driving else player.position).distance_to(drift.origin)<13.):race()
-			KEY_9:
-				if district.visible:board(true)
-			KEY_P:
-				if district.visible:visit_south()
-			KEY_Z:
-				if district.visible:visit_west()
-			KEY_X:
-				if district.visible:visit_westnorth()
-			KEY_C:
-				if district.visible:visit_riviera()
-			KEY_V:
-				if district.visible:visit_reast()
-			KEY_B:
-				if district.visible:visit_scentral()
-			KEY_N:
-				if district.visible:visit_southgap()
-			KEY_J:
-				if district.visible:visit_wupper()
-			KEY_L:
-				if district.visible:visit_whigh()
-			KEY_K:
-				if district.visible:visit_wtop()
-			KEY_O:
-				if district.visible:visit_dobraeast()
-			KEY_I:
-				if district.visible:visit_dobranorth()
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)
@@ -1382,7 +1393,7 @@ func _unhandled_input(e):
 				if not driving and not train.riding and not district.visible and not drift.active:
 					practice.begin(city_sound)
 					city_sound.set_paused(true,true)
-	if e is InputEventMouseButton and e.pressed:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	if e is InputEventMouseButton and e.pressed and not district.visible:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if e is InputEventMouseMotion and not district.visible and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		heading-=e.relative.x*.003
 		pitch=clamp(pitch+e.relative.y*.003,-.15,.85)
@@ -1655,7 +1666,7 @@ func map_frame():
 	district.yaw=train.coaches[0].rotation.y+heading if train.riding else (car.rotation.y if driving else heading)
 	district.behind_wheel=driving and not train.riding
 	district.queue_redraw()
-	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    číselné klávesy, P jih, Z západ, X severozápad, C Riviéra"
+	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    klikni na cíl nebo použij jeho klávesu"
 
 func update_city_sound(dt,run=false,brake=false):
 	var actor=train.point(train.distance) if train.riding else (car.position if driving else player.position)

@@ -1004,3 +1004,19 @@ Tři opakování kontroly párů celkem 159/160 ms úplný průchod,
 26/23 ms index v izolovaných bězích. Střídavé měření načtení
 celé scény starý/nový/nový/starý: 5,675 / 5,203 / 4,806 / 5,664 s.
 Nejde o vykreslovací FPS; výsledky platí pro tento headless běh.
+
+
+### Etapa 14 / čitelnější interaktivní mapa
+Mapový prostor má přesnou maximální výšku 246 px, oddělený
+od názvů, kontrolovaných u všech 12 rozšíření. Klávesy M,
+TAB, 1–9, 0 a písmena zachovány. Kliknutí na seznam nebo
+značku využívá stejnou funkci jako klávesa, zablokovaný
+výřez se nenabízí a nelze ho aktivovat ani klávesou.
+Mapa dočasně uvolní kurzor a vrátí předchozí režim myši.
+`tools/test_map_navigation.gd`: 24 nepřekrývajících se
+obdélníků na každé straně, šířky skutečného fallback fontu,
+28 kliknutí přes Godot root viewport na všech 12 rozšíření
+a 16 starších startů, samostatné kliknutí na značku I,
+vlak, drift, zavření, tab, pauza, zadržený neaktivní výřez.
+Všechny testy 12 výřezů, skok, ovládání, zvuk, arkáda a
+`CHECK true` prošly. Hardware myši a vykreslení není ověřeno.

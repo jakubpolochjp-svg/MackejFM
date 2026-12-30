@@ -36,6 +36,8 @@ Dvanáctý výřez severně od východní Dobré propojuje Druhou část Vrchů 
 
 
 Při načítání rozšíření se zrychlila kontrola překryvů mapové zástavby. Prostorový index nemění výběr ani geometrii: u 2 582 objemů se shodují záznamy, zadržené kandidáty a všechna pole sítí. Ve dvou izolovaných měřeních načtení scény bez vykreslování trvalo 5,66–5,68 s před změnou a 4,81–5,20 s po změně. Nejde o měření FPS.
+
+Mapa M má nově klikatelné značky i názvy všech 12 rozšíření a 16 městských startů, vlak, drift a přepínání stran. Klávesy zůstávají stejné. Během mapy je simulace pozastavená; ovládání myší se obnoví podle stavu před otevřením. Rozložení, přesuny i vstup přes Godot viewport jsou ověřený headless test, skutečný Windows/GPU render ještě ne.
 ## Prototyp 12 • Jízda napříč městem
 
 M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.
