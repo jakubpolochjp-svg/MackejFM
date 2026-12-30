@@ -1020,3 +1020,36 @@ a 16 starších startů, samostatné kliknutí na značku I,
 vlak, drift, zavření, tab, pauza, zadržený neaktivní výřez.
 Všechny testy 12 výřezů, skok, ovládání, zvuk, arkáda a
 `CHECK true` prošly. Hardware myši a vykreslení není ověřeno.
+
+
+### Etapa 14 / Místek – nádraží Dobrá, uzavření plošného rozšiřování
+Nové zadání 30.12.2026: dokončit hlavní Místek a nádraží Dobrá,
+propojit je průjezdnou silnicí a vlakem, poté nerozšiřovat mapu
+a věnovat se zástavbě, provozu, vizuálu a herním systémům.
+`tools/mistek_dobra_route.py` odvodil skutečné směrové cesty
+z existujících mapových dat: Riegrova–Dobrá 6 953,673 m
+a zpět 6 615,386 m; 66 a 61 zdrojových silničních řad.
+`test_mistek_dobra_drives.gd`: 13 566 postupových metrů v každém
+30/60Hz režimu, bez bočních kontaktů a koncová odchylka < 2,31 m.
+Tyto dva běhy bez NPC. První diagnostika jízdy po střednici
+s provozem skončila na 184 m před protijedoucím NPC; oddělená
+pravostranná zkušební trasa odpovídá stávajícímu generátoru
+provozu a při 60 Hz dojela 2 585 m, poté zablokování a čtyři
+kontaktní kroky s NPC u (805, 834). Úplná jízda s provozem
+ení ověřená; konkrétní křižovatka je cíl dopravní regrese.
+Train service: 5 282,3445 m v každém směru, celkem
+10 564,689 m; ověřené nastoupení, výstup na obou koncích,
+zamítnutí výstupu během pohybu, stejná zdrojová trasa.
+U Dobré fyzikální test původně zjistil blokaci pěší cesty
+436173770 o bok nástupiště; doplněn krátký neutrální herní
+přístup s rovným zakončením. Následně odhalen plný objem
+přístřešku OB.321008766, doložené OSM `building=roof` (v1,
+2015-01-08, https://api.openstreetmap.org/api/0.6/way/321008766.json).
+Osm svislých trojúhelníků odstraněno, dvě střešní plochy
+a všechny ostatní prvky stejné, včetně sousedního stavědla.
+`tools/fix_dobra_canopy.py`, SHA a přesné indexy v `tools/dobra_canopy.json`.
+Test skutečné fyziky 30/60 Hz potvrzuje opuštění auta,
+průchod zdrojovou pěší cestou a přístupem až na kryté nástupiště,
+paprsek do zachované střechy, nástup, výstup, návrat k autu
+a opětovné nastoupení. Nejde o zaměřenou architekturu či
+ověřený aktuální vizuál skutečného nádraží; přístup je herní.

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "osm": {
+    "id": 321008766,
+    "building": "roof",
+    "version": 1,
+    "timestamp": "2015-01-08T18:01:20Z",
+    "url": "https://api.openstreetmap.org/api/0.6/way/321008766.json"
+  },
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "originalMeshSHA256": "04d12907fce9b437aa79759e7ff2339e00366723f8b4104a1b5c5912308264a9",
+  "correctedMeshSHA256": "0c9c4e3e063c2401681dac623a625476b30f19c27c483cfcb1c5175b15acfabb",
+  "mesh": "suburb_61_28",
+  "sourceOwner": "OB.321008766",
+  "roofHeightM": 13.287067413330078,
+  "roofTrianglesRetained": [
+    147,
+    148
+  ],
+  "removedWallTriangles": [
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146
+  ],
+  "originalTriangleCount": 159,
+  "correctedTriangleCount": 151,
+  "geometryNote": "Only eight vertical triangles of the tagged roof owner removed; all other triangles and vertex attributes retained. Existing roof has no inferred walls or posts."
+}

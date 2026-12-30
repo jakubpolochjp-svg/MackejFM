@@ -10,12 +10,14 @@ var dwell=0.
 var speed=0.
 var riding=false
 var limits=PackedFloat32Array()
+var dobra_access={}
+var dobra_access_body:StaticBody3D
 
 func point(s):
 	var u=clampf(s,0.,route.size()-1.001)
 	return route[int(u)].lerp(route[int(u)+1],u-int(u))
 
-func initialize(lib):
+func initialize(lib,game=null):
 	for kind in ["814","914"]:
 		var car=MeshInstance3D.new()
 		car.mesh=lib.mesh("unit"+kind)
@@ -35,8 +37,8 @@ func initialize(lib):
 		limits[i]=minf(limits[i],sqrt(limits[i-1]*limits[i-1]+1.1))
 	for i in range(limits.size()-2,-1,-1):
 		limits[i]=minf(limits[i],sqrt(limits[i+1]*limits[i+1]+1.1))
-	build_platform(0)
-	build_platform(1)
+	build_platform(0,game)
+	build_platform(1,game)
 	depart_from(0,40.)
 
 func depart_from(index,wait):
@@ -93,7 +95,7 @@ func platform_part(parent,size,offset,color,solid=false):
 		parent.add_child(shape)
 	return block
 
-func build_platform(index):
+func build_platform(index,game=null):
 	var s=stations[index]
 	var along=(point(s+12)-point(s-12)).normalized()
 	var facing=Basis.looking_at(along,Vector3.UP,true)
@@ -104,6 +106,7 @@ func build_platform(index):
 	platform_part(stop,Vector3(3.24,1.45,39),Vector3(0,-.335,0),"a9a69d",true)
 	platform_part(stop,Vector3(.17,.015,39),Vector3(-1.22*sign_to_building,.395,0),"f4c142")
 	platform_part(stop,Vector3(.22,.022,39),Vector3(-1.51*sign_to_building,.395,0),"ddd9cf")
+	if index==1 and game!=null:build_dobra_access(game,stop)
 	for end in [-1,1]:
 		var ramp=StaticBody3D.new()
 		ramp.rotation.x=end*.19
@@ -123,3 +126,40 @@ func build_platform(index):
 			label.rotation.y=side*PI/2.
 			label.position=center+Vector3(.068*side,0,0)
 			stop.add_child(label)
+
+
+func build_dobra_access(game,stop:StaticBody3D):
+	# Gameplay accessibility repair, not surveyed ramp geometry: source
+	# footway 436173770 intersects the stylized platform's outer edge.
+	# Keep the real footway alignment, use a small neutral sloped connector,
+	# and do not extend into the tracks or alter the train's service route.
+	var a=stop.to_local(Vector3(4817.6,stop.position.y,1680.97))
+	var b=stop.to_local(Vector3(4824.76,stop.position.y,1653.95))
+	var t=(-1.62-a.x)/(b.x-a.x)
+	if not is_finite(t) or t<0. or t>1.:return
+	var z=lerpf(a.z,b.z,t)
+	if absf(z)>17.8:return
+	var vertices=PackedVector3Array()
+	var normals=PackedVector3Array()
+	var indices=PackedInt32Array()
+	# A short flat landing beyond the vertical platform edge avoids a
+	# centimeter-scale lip in CharacterBody3D's continuous motion.
+	for x in [-5.62,-1.92,-1.42]:
+		for zz in [z-.92,z+.92]:
+			var p=stop.to_global(Vector3(x,.40,zz))
+			if x< -5.:p.y=game.surface_height(p)+.015
+			vertices.append(p)
+			normals.append(Vector3.UP)
+	for i in [0,2]:indices.append_array(PackedInt32Array([i,i+1,i+2,i+1,i+3,i+2]))
+	var arrays=[];arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=vertices
+	arrays[Mesh.ARRAY_NORMAL]=normals
+	arrays[Mesh.ARRAY_INDEX]=indices
+	var mesh=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	var surface=MeshInstance3D.new();surface.mesh=mesh
+	var material=StandardMaterial3D.new();material.albedo_color=Color("a9a69d");material.roughness=.83;material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	surface.material_override=material
+	dobra_access_body=StaticBody3D.new();dobra_access_body.name="DobraFootwayAccess"
+	var collider=CollisionShape3D.new();var shape=mesh.create_trimesh_shape();shape.backface_collision=true;collider.shape=shape
+	dobra_access_body.add_child(collider);dobra_access_body.add_child(surface);add_child(dobra_access_body)
+	dobra_access={"lower":(vertices[0]+vertices[1])*.5,"landing":(vertices[4]+vertices[5])*.5,"points":vertices,"source":"436173770"}

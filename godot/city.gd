@@ -884,7 +884,7 @@ func _ready():
 		if riviera_rail.initialize(self):district.rail_studies=riviera_rail.spans.duplicate()
 		else:push_warning("Riviera rail study rejected; service unchanged")
 	add_child(train)
-	train.initialize(assets)
+	train.initialize(assets,self)
 	for i in range(0,train.route.size(),20):
 		district.rail_world.append(train.route[i])
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))

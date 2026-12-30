@@ -38,6 +38,8 @@ Dvanáctý výřez severně od východní Dobré propojuje Druhou část Vrchů 
 Při načítání rozšíření se zrychlila kontrola překryvů mapové zástavby. Prostorový index nemění výběr ani geometrii: u 2 582 objemů se shodují záznamy, zadržené kandidáty a všechna pole sítí. Ve dvou izolovaných měřeních načtení scény bez vykreslování trvalo 5,66–5,68 s před změnou a 4,81–5,20 s po změně. Nejde o měření FPS.
 
 Mapa M má nově klikatelné značky i názvy všech 12 rozšíření a 16 městských startů, vlak, drift a přepínání stran. Klávesy zůstávají stejné. Během mapy je simulace pozastavená; ovládání myší se obnoví podle stavu před otevřením. Rozložení, přesuny i vstup přes Godot viewport jsou ověřený headless test, skutečný Windows/GPU render ještě ne.
+
+**Místek a nádraží Dobrá.** Souvislá zkouška od Riegrovy v Místku až k nádraží v Dobré a zpět prošla 13,57 km při 30 i 60 fyzikálních krocích/s bez bočních kontaktů; jde o jízdy bez NPC. Vlak prošel 10,56 km tam i zpět. U Dobré je možné vystoupit z auta, projít po zdrojové pěší cestě a novém herním přístupu na nástupiště, nastoupit, vystoupit a vrátit se k autu. Opravena mylně plná výplň mapového přístřešku [OSM 321008766 (building=roof)](https://api.openstreetmap.org/api/0.6/way/321008766.json), zachována jeho střecha a okolní budovy. Herní rampa je funkční interpretace, nikoli zaměřený skutečný detail. Žádné nové plošné výřezy mimo požadované části.
 ## Prototyp 12 • Jízda napříč městem
 
 M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.
