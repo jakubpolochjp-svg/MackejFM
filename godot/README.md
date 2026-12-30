@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 32 – magistrát a přímý převod detailů HTML 30. 12. 2026.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 33 – magistrát, mobiliář Místku a přímý převod detailů HTML 30. 12. 2026.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -9,6 +9,10 @@
 ## Etapa 32 – Radniční 1148 (magistrát)
 
 Přímo přenesena původní zobrazená geometrie funkce HTML `mkMagistrat()`: šest sloupů, portál a velké dřevěné dveře, obě původní stylizované sousoší, zlatý nápis MAGISTRÁT MĚSTA, prapory, štít a mozaika. Celkem 4 346 trojúhelníků v 16 materiálových skupinách a 4 původní obrazové textury, správná orientace canvas UV v Godotu. Podchod a starší model zůstávají, rozloha mapy se nemění. Veřejný exteriér; žádný interiér. Tři kolizní vzorky schodiště a fyzické vyjití postavy přibližně 1,14–1,17 m při 30 a 60 Hz ověřeny v Godot 4.7.2. Blender diagnostický render potvrzuje převod nápisu a vlajek, ne skutečné zobrazení Windows GPU; skutečná podoba soch a střecha vyžadují další detailní práci. Zdrojové HTML zůstává beze změny. Reprodukce a test: `tools/capture_magistrat.py`, `tools/import_magistrat_overlay.py`, `tools/test_magistrat_html.gd`, `tools/magistrat_html_qa.json`.
+
+## Etapa 33 – původní mobiliář náměstí Svobody
+
+Z existujícího HTML přímo převedena původní osmiboká kašna, vodní plocha a čtyři statické pramínky, Mariánský sloup, tři lavičky a čtyři historické lampy. Devět objektů, 17 546 trojúhelníků a 17 materiálových povrchů; původní barvy, průhlednost a PBR, správná transformace normál včetně neuniformního měřítka. 48 pohyblivých kapek původního HTML zatím nepřeneseno. Pozice X/Z nezměněny; výška dosazena podle současného terénu (posun nejvýše 7,5 cm). Všech devět objektů má kolize a lampy používají stávající omezený pool světel. Ověřená skutečná chůze a kontakt s kašnou/sloupem při 30/60 Hz, původní průchozí trasa 337,3–337,4 m kolem nových objektů s pěší i automobilovou NPC dopravou bez NPC kolizí. Stávající pěší trasa má tři odpovídajícím způsobem přemístěné body, stále stejných 17 bodů, 9 kontrolních bodů a původní odměnu. Žádné nové mise ani rozšiřování mapy. Godot 4.7.2 import, hlavní CHECK true. Diagnostické rendery v Blenderu nezastupují Windows GPU a výkon. Reprodukce: `tools/capture_mistek_furnishings.py`, `tools/import_mistek_furnishings.py`, `tools/test_mistek_props.gd`, `tools/mistek_props_qa.json`.
 
 ## Co vyzkoušet nejdřív
 

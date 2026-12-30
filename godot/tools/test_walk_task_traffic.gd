@@ -26,7 +26,7 @@ func run():
 	var initial=game.player.position
 	for i in 20:game.motion(dt,0.,0.,false,false);await physics_frame
 	assert(game.player.is_on_floor())
-	var trace=[];var targets=[Vector2(-466,1139),Vector2(-447,1125),Vector2(-429,1152),Vector2(-449,1170),Vector2(-451,1147),Vector2(-445.1,1111.8),Vector2(-445.2,1104.5),Vector2(-443.9,1098.0),Vector2(-438.9,1094.8),Vector2(-455.1,1068.0),Vector2(-456.9,1064.9),Vector2(-470.6,1040.8),Vector2(-479.9,1025.1),Vector2(-495.8,1019.3),Vector2(-509.9,1053.4),Vector2(-517.4,1074.9)]
+	var trace=[];var targets=[Vector2(-466,1131),Vector2(-443,1125),Vector2(-429,1152),Vector2(-449,1170),Vector2(-440,1144),Vector2(-445.1,1111.8),Vector2(-445.2,1104.5),Vector2(-443.9,1098.0),Vector2(-438.9,1094.8),Vector2(-455.1,1068.0),Vector2(-456.9,1064.9),Vector2(-470.6,1040.8),Vector2(-479.9,1025.1),Vector2(-495.8,1019.3),Vector2(-509.9,1053.4),Vector2(-517.4,1074.9)]
 	var distance=0.;var peak_cars=0;var peak_walkers=0;var npc_contacts=0
 	for target in targets:
 		# First five targets are within the source plaza; remaining targets

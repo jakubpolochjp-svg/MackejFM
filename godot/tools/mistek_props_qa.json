@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "objects": [
+    {
+      "id": "mistek_prop_00",
+      "kind": "fountain",
+      "x": -448.6,
+      "z": 1123.5500000000002,
+      "sourceY": -30.087909999999972,
+      "radius": 2.5,
+      "yaw": 0.0,
+      "materials": [
+        {
+          "faces": 1402,
+          "vertices": 2893,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.92,
+          "metallic": 0
+        },
+        {
+          "faces": 8,
+          "vertices": 9,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.37,
+          "metallic": 0.13
+        },
+        {
+          "faces": 160,
+          "vertices": 448,
+          "transparent": true,
+          "opacity": 0.36,
+          "roughness": 0.84,
+          "metallic": 0
+        },
+        {
+          "faces": 992,
+          "vertices": 784,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.91,
+          "metallic": 0
+        },
+        {
+          "faces": 112,
+          "vertices": 128,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.82,
+          "metallic": 0
+        }
+      ],
+      "sha256": "04a228a48e46bf2aaa1ba2648f07eeff45415740db56b2a71627b8047c03f25c"
+    },
+    {
+      "id": "mistek_prop_01",
+      "kind": "column",
+      "x": -453.25,
+      "z": 1162.35,
+      "sourceY": -30.446359999999984,
+      "radius": 1.48,
+      "yaw": 0.0,
+      "materials": [
+        {
+          "faces": 7864,
+          "vertices": 6300,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0
+        }
+      ],
+      "sha256": "e887bbfc84ced1ba404ece819b19be85dc20f0b63c7867b627eca868b9561930"
+    },
+    {
+      "id": "mistek_prop_02",
+      "kind": "bench",
+      "x": -460.9090909090909,
+      "z": 1140,
+      "sourceY": -30.16508909090909,
+      "radius": 0.0,
+      "yaw": 0.4,
+      "materials": [
+        {
+          "faces": 48,
+          "vertices": 96,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0
+        }
+      ],
+      "sha256": "c3ce38480f714e9cf12223a0827b9a6abe61c075245361bcf1caf35d0ab067c3"
+    },
+    {
+      "id": "mistek_prop_03",
+      "kind": "bench",
+      "x": -451.81818181818176,
+      "z": 1165.4545454545455,
+      "sourceY": -30.48712363636362,
+      "radius": 0.0,
+      "yaw": 2.6,
+      "materials": [
+        {
+          "faces": 48,
+          "vertices": 96,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0
+        }
+      ],
+      "sha256": "4443706701bd8191b22c770473c24381e2994edb92d3f65039d21e7c0dd25d04"
+    },
+    {
+      "id": "mistek_prop_04",
+      "kind": "bench",
+      "x": -435.4545454545455,
+      "z": 1152.7272727272725,
+      "sourceY": -30.843868181818163,
+      "radius": 0.0,
+      "yaw": -1.1,
+      "materials": [
+        {
+          "faces": 48,
+          "vertices": 96,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0
+        }
+      ],
+      "sha256": "3deba0501937e45f2d4625c020730a7e9eb4707b03301a40a020fe280e80858b"
+    },
+    {
+      "id": "mistek_prop_05",
+      "kind": "lamp",
+      "x": -475.4545454545455,
+      "z": 1140,
+      "sourceY": -30.173824545454544,
+      "radius": 0.245,
+      "yaw": 0.0,
+      "materials": [
+        {
+          "faces": 1608,
+          "vertices": 1781,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0
+        },
+        {
+          "faces": 108,
+          "vertices": 119,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.3,
+          "metallic": 0
+        }
+      ],
+      "sha256": "db3e03573ac607d1f7f1927d82ed633ae0031fe0ceb9e2d9916ea85da5edc8a8"
+    },
+    {
+      "id": "mistek_prop_06",
+      "kind": "lamp",
+      "x": -431.81818181818176,
+      "z": 1134.5454545454545,
+      "sourceY": -31.00523363636362,
+      "radius": 0.245,
+      "yaw": 0.0,
+      "materials": [
+        {
+          "faces": 1608,
+          "vertices": 1781,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0
+        },
+        {
+          "faces": 108,
+          "vertices": 119,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.3,
+          "metallic": 0
+        }
+      ],
+      "sha256": "730ba1e1082daa7e2d1f05eb56737f872378060b2a9c735d78707f6d28964d0b"
+    },
+    {
+      "id": "mistek_prop_07",
+      "kind": "lamp",
+      "x": -453.6363636363636,
+      "z": 1174.5454545454545,
+      "sourceY": -30.605287272727274,
+      "radius": 0.245,
+      "yaw": 0.0,
+      "materials": [
+        {
+          "faces": 1608,
+          "vertices": 1781,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0
+        },
+        {
+          "faces": 108,
+          "vertices": 119,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.3,
+          "metallic": 0
+        }
+      ],
+      "sha256": "db3e03573ac607d1f7f1927d82ed633ae0031fe0ceb9e2d9916ea85da5edc8a8"
+    },
+    {
+      "id": "mistek_prop_08",
+      "kind": "lamp",
+      "x": -439.0909090909091,
+      "z": 1165.4545454545455,
+      "sourceY": -30.75395090909089,
+      "radius": 0.245,
+      "yaw": 0.0,
+      "materials": [
+        {
+          "faces": 1608,
+          "vertices": 1781,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0
+        },
+        {
+          "faces": 108,
+          "vertices": 119,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.3,
+          "metallic": 0
+        }
+      ],
+      "sha256": "25298658e3ea4e42515d3f52886a710e93922c3399da7d3dfe3fe714a8f62a6e"
+    }
+  ],
+  "legacyHTMLSHA256": "838456352295589c6427897c570f496fff01ddf878a6a2fa7a04ca4b6475e4ec",
+  "sourceMeshes": 379,
+  "sourceTriangles": 17546,
+  "animatedInstancedDroplets": "48 dynamic source particles excluded; original static water jets and pool preserved",
+  "kindCounts": {
+    "fountain": 1,
+    "column": 1,
+    "bench": 3,
+    "lamp": 4
+  },
+  "source": "direct runtime extraction of mkFountain, mkMarian19, mkBench, mkOldLamp19 from original user HTML"
+}

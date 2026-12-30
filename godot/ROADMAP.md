@@ -1531,3 +1531,9 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Přímý převod 166 původních síťových dílů (4 346 trojúhelníků, 16 povrchů, 4 původní textury) z mkMagistrat() v HTML, včetně původních stylizovaných soch, dveří, nápisu, vlajek a mozaiky. Správný převod osy V canvas textur ověřen Blender renderem.
 - Výška mozaiky upravena nejvýše o 2,7 cm, podpora veřejného venkovního schodiště kontrolována třemi paprsky a skutečnou chůzí při 30/60 Hz. Godot 4.7.2 import, hlavní CHECK true.
 - Další detail střechy a soch zůstává otevřený, Windows/GPU render ještě není ověřen. Žádné generování interiéru a žádné rozšiřování mapy či misí.
+
+
+## Blok 33 – původní náměstí Svobody
+- 9 přímo převzatých detailů ze zdrojového HTML: kašna, Mariánský sloup, 3 lavičky, 4 historické lampy. 17 546 trojúhelníků v 17 površích, zachované původní barvy a materiálové vlastnosti, voda a statické pramínky. Dynamické kapky zatím nepřeneseny.
+- Pozice a výšky srovnány se stávajícím terénem, max 0,075 m posun oproti původnímu zdroji. 9 fyzických kolizních dotazů i skutečný kontakt obou památek při 30/60 Hz. Ověření průchodu 337,3–337,4 m s živou NPC dopravou bez NPC kontaktu.
+- Jediná korekce existující pěší trasy: tři body mimo skutečné kolize; zachován počet kontrolních bodů, odměna i profil. Žádná nová mise.

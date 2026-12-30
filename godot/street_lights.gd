@@ -105,3 +105,10 @@ func update_lights(point,night,economy):
 		if light.visible:
 			light.position=selected[i]
 			light.light_energy=night*8.6*(1.-smoothstep(36,69,point.distance_to(light.position)))
+
+
+# Reuse the same bounded night-light pool for the four historical plaza lamps.
+func register_heritage(point:Vector3):
+	var key=cell(point)
+	if not cells.has(key):cells[key]=[]
+	cells[key].append(point)
