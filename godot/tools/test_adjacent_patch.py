@@ -6,10 +6,10 @@ from extension_patch import orient,baked_seam
 def verify(source,inner,world,patch="westnorth14"):
  world=pathlib.Path(world)
  expected=world/'patches'/patch
- neighbor=world/'patches'/('west14' if patch=='westnorth14' else 'riviera14')
+ neighbor=world/'patches'/({'westnorth14':'west14','rivieraeast14':'riviera14','southcentral14':'rivieraeast14'}[patch])
  with tempfile.TemporaryDirectory() as td:
   dest=pathlib.Path(td)
-  rect=(-984,1566,40,2334) if patch=="westnorth14" else (2600,3102,3624,3870)
+  rect={"westnorth14":(-984,1566,40,2334),"rivieraeast14":(2600,3102,3624,3870),"southcentral14":(3624,3102,4648,3870)}[patch]
   h,s=run(source,inner,world,dest,rect,neighbor)
   assert h['exactOldSeamSamples']==(385 if patch=='westnorth14' else 513) and h['exactSharedTileEdges']==112
   assert h['neighbors'][0]['exactOldSeamSamples']==(513 if patch=='westnorth14' else 385) and h['neighbors'][0]['correctionMaxM']==0
@@ -22,12 +22,19 @@ def verify(source,inner,world,patch="westnorth14"):
    assert n['crossings']['water']=={'old':4,'new':4,'paired':4}
    assert n['exactLandBoundaryPixels']==511 and n['landBoundaryPixels']==512
    assert n['sharedCornerColorMaxDelta']==29
-  else:
+  elif patch=='rivieraeast14':
    assert n['crossings']['road']=={'old':7,'new':7,'paired':7}
    assert n['crossings']['walk']=={'old':3,'new':3,'paired':3}
    assert n['crossings']['water']=={'old':1,'new':1,'paired':1}
    assert n['exactLandBoundaryPixels']==383 and n['landBoundaryPixels']==384
    assert n['sharedCornerColorMaxDelta']==4
+   assert n['exactOverlapPixels']==n['generatedOldOverlapPixels']==6144
+  else:
+   assert n['crossings']['road']=={'old':3,'new':4,'paired':3}
+   assert n['crossings']['walk']=={'old':0,'new':0,'paired':0}
+   assert n['crossings']['water']=={'old':1,'new':1,'paired':1}
+   assert n['exactLandBoundaryPixels']==383 and n['landBoundaryPixels']==384
+   assert n['sharedCornerColorMaxDelta']==12
    assert n['exactOverlapPixels']==n['generatedOldOverlapPixels']==6144
   for p in dest.rglob('*'):
    if p.is_file():assert p.read_bytes()==(expected/p.relative_to(dest)).read_bytes(),str(p)

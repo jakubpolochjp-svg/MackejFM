@@ -634,3 +634,28 @@ zakázaný název Windows, žádné EXE/DLL, case konflikty
 ani chybějící soubory. Čistý import v Godot 4.8 bez chyby,
 `--check` v čerstvém projektu úspěšný. Neověřuje to
 skutečný import na Windows ani věrnost grafického renderu.
+
+### Etapa 14 / jižní střední mezera
+Zdrojový obdélník [3624, 3102, 4648, 3870] připojen
+severní hranou k původnímu městu, západní k Nové Skotni.
+Celkem 29,294592 km². 64 dlaždic, 112 vnitřních hran,
+513 + 385 přesných hraničních výšek. Původní překryv
+8 191/8 192 texelů přesných, max. 1/255; u souseda
+6 144/6 144 shodných. Západní 3 párové silniční průřezy
+(4 nové, jeden zatím nespárovaný), 1 vodní; severní
+4 staré/5 nové silniční průřezy, párová shoda po rozdělení.
+3 vodní a 4 pěší průřezy na severní hraně. Jeden rohový
+barevný texel max. 12/255, geometrie i normály přesně
+shodné. 385 vzdálených, 392 detailních normál, 48
+skutečných průsečíků bez výškové chyby při obou směrech
+odpojení. 13 jednoduchých zdrojových objemů, všechny
+uvnitř plochy, 13 střešních a 13 stěnových fyzikálních
+průsečíků + fyzický náraz postavy i auta do skutečné
+generované stěny. M → B na silnici zdrojové řady
+282499049; další souběžné řady 728022430 a 728022431.
+Čtyři kontrolní průjezdy, 1 661 m při 30/60 Hz bez
+bočního kontaktu, hlavní souběžné komunikace ověřeny
+pouze ve zdrojovém směru (nejde o určení právního režimu
+nejasně označené řady). Byte-identický terén a objemy.
+Větší část oblasti je nezastavěná. Zatím bez nové
+populace, vegetace a ověřených dalších mostních nájezdů.

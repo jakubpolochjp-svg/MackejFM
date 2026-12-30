@@ -20,6 +20,8 @@ Jižní blok Stará Riviera přidává další 0,786 km², celkem 27,72 km². M 
 
 V pátém výřezu východně od Riviéry je dalších 0,786 km², celkově 28,51 km². M → V spustí auto na Nové Skotni. Nová Skotňa, Jamnická, Pod Křížovou a Pod Hůrkama jsou napojené přes původní terén i přes Riviéru. Devět jízd po existujících zdrojových komunikacích (2 208 m v každém režimu 30/60 Hz) proběhlo bez bočního kontaktu, jednosměrka respektována. Přibylo 144 zástupných mapových objemů, 9 přesahů je zadrženo; celkově 1 255 nových zástupných objemů. V pátém výřezu je 73 stromů a čtyři pěší cesty. Zdrojový okruh 1 066 m spojuje Riviéru a Novou Skotňu, využívá pět existujících řad (včetně Pod Hůrkama) bez umělých otoček. Dvě současná NPC auta, v úsporném režimu jedno, a nejvýš devět/pět chodců; 496 m skutečné hráčovy jízdy s provozem při 30 i 60 Hz bez kontaktu.
 
+Šestý výřez směrem na jihovýchod přidává 0,786 km², celkově 29,29 km². M → B spustí auto na existující zdrojové silnici třetí třídy bez uvedeného názvu. Přibylo 13 zástupných mapových objemů, dohromady 1 268 v rozšířeních. Čtyři kontrolní průjezdy (1 661 m při 30 i 60 Hz) po zdrojové silnici a dvou souběžných hlavních komunikacích bez bočních kontaktů. U souběžných řad je test pouze ve zdrojovém směru, nikoli nová právní klasifikace jednosměrek. Mosty a další křížení mimo ověřené úseky, nové NPC a vegetace dosud chybějí.
+
 ## Prototyp 12 • Jízda napříč městem
 
 M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.
