@@ -33,7 +33,7 @@ func run():
 	for row in qa.records:
 		if row.active and row.asset:remaining[row.id]=row
 		else:assert(not row.active and not row.asset)
-	assert(remaining.size()==135 and int(qa.count.total)==163)
+	assert(remaining.size()==135 and int(qa.count.total)==163 and int(qa.count.measured_shell_pending_facade)==2)
 	var detail_faces=0;var textured=0;var mesh_count=0;var positions=[]
 	var focus=Vector3.ZERO
 	while not remaining.is_empty():
@@ -92,5 +92,5 @@ func run():
 			assert(await walk(way[i]),"source castle gate point "+str(i)+" actual "+str(game.player.position))
 			distance+=previous.distance_to(game.player.position)
 		distances.append(distance)
-	print("PASS Zamecke 135 actual meshes, original castle gate in both directions after reload ",distances," at ",hz," Hz; remaining 28 fallback owners")
+	print("PASS Zamecke 135 actual meshes, original castle gate in both directions after reload ",distances," at ",hz," Hz; remaining 28 facade-pending owners, including two measured shells")
 	game.queue_free();await process_frame;quit()

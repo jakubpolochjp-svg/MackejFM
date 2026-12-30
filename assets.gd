@@ -57,6 +57,11 @@ func _init():
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_import_pbr.fm"))
 		assert(data.schema==1)
 		imported_pbr.merge(data.models)
+	if FileAccess.file_exists("res://world/zamecke_measured_shells_pbr.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_measured_shells_pbr.fm"))
+		assert(data.schema==1)
+		for id in data.models:assert(not imported_pbr.has(id))
+		imported_pbr.merge(data.models)
 	if FileAccess.file_exists("res://world/legacy_map_index.fm"):
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_map_index.fm"))
 		assert(data.schema==1)
