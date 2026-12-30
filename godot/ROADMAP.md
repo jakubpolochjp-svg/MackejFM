@@ -154,3 +154,13 @@ na vygenerovaných datech skutečně vytvořil 64 HeightMapShape3D a osm
 navazujících existujících dlaždic. 312 fyzikálních paprsků ve středech,
 společných hranách a starém severním spoji prošlo; max chyba
 0,000000477 m. Nejde o nové osazení v živé scéně ani kontrolu renderu.
+Připraven samostatný `height_patch.gd` loader: načítá pouze okolí
+3 × 3 dlaždic (max. 9 collision buněk), kontroluje SHA-256 komprimovaných
+i rozbalených dat, před změnou aktivních buněk ověřuje celý další
+výběr a nepřevádí dotaz mimo rozšíření na hranici.
+`tools/test_height_patch_stream.gd` projel středy všech 64 buněk
+(64 raycastů, max chyba 0,000000477 m), otestoval uvolnění všech
+collision buněk po opuštění a odmítnutí poškozeného souboru bez
+zavedení části nové oblasti. Loader zatím **není připojen do city.gd**,
+protože chybí povrchové textury, silnice, budovy a skutečné grafické
+ověření nové oblasti.
