@@ -92,6 +92,7 @@ var southgap_population=preload("res://south_population.gd").new()
 var wupper_population=preload("res://south_population.gd").new()
 var whigh_population=preload("res://south_population.gd").new()
 var wtop_population=preload("res://south_population.gd").new()
+var dobraeast_population=preload("res://south_population.gd").new()
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
@@ -312,6 +313,7 @@ func disable_patch(key:String):
 		district.dobraeast_available=false
 		if dobraeast_buildings_ready:dobraeast_buildings.follow(Vector2(9000,9000))
 		dobraeast_buildings.hide()
+		life.disable_population("dobraeast")
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -423,6 +425,7 @@ func nature():
 	if wupper_ready and wupper_population.ready:all_trees.append_array(wupper_population.tree_rows)
 	if whigh_ready and whigh_population.ready:all_trees.append_array(whigh_population.tree_rows)
 	if wtop_ready and wtop_population.ready:all_trees.append_array(wtop_population.tree_rows)
+	if dobraeast_ready and dobraeast_population.ready:all_trees.append_array(dobraeast_population.tree_rows)
 	for t in all_trees:
 		var p=Vector3(t[0],0,t[1])-ORIGIN
 		p.y=ground(p.x,p.z)
@@ -842,6 +845,10 @@ func _ready():
 		if wtop_population.initialize("res://world/patches/westtop14/life",wtop):
 			life.extend_population(wtop_population,"wtop")
 		else:push_warning("West top population rejected; retaining validated terrain and buildings")
+	if dobraeast_ready and dobraeast_buildings_ready:
+		if dobraeast_population.initialize("res://world/patches/dobraeast14/life",dobraeast):
+			life.extend_population(dobraeast_population,"dobraeast")
+		else:push_warning("Dobra east population rejected; retaining validated terrain and buildings")
 	add_child(riviera_rail)
 	if riviera_ready and riviera_buildings_ready and riviera_population.ready:
 		if riviera_rail.initialize(self):district.rail_studies=riviera_rail.spans.duplicate()

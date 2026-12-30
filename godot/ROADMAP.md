@@ -951,3 +951,16 @@ zdrojových komunikacích (303497953, 39370218,
 69 + 2 souborů byte-identicky reprodukováno.
 Nová místní populace zatím čeká, neověřené detaily
 budov a grafické QA zůstávají.
+
+### Etapa 14 / Dobrá-Vrchy, vegetace bez vymyšlených tras
+612 stromových vzorků, 571 po kontrole odstupů,
+428 vybraných, nejvýš 3 v 48m buňce. 428 skutečných
+kmenových fyzikálních průsečíků, max. 12 rezidentních
+stromových skupin. Zdroj 96 směrových silničních
+segmentů neposkytl bezpečný okruh, žádné vhodné
+zdrojové pěší trasy uvnitř výřezu. Proto nulový
+lokální rozpočet NPC aut i chodců; ostatní zóny
+jsou nezávislé. Test čistě vegetační zóny a
+prázdných datových souborů skutečně prošel.
+Byte-identická regenerace; opakované 3 484m jízdní
+testy po přidání vegetace při 30/60 Hz.

@@ -6,6 +6,7 @@ func run():
 	root.add_child(game)
 	await physics_frame
 	game.busy=true
+	if game.dobraeast_population.ready:game.life.disable_population("dobraeast")
 	var data=game.wtop_population
 	assert(game.wtop_ready and game.wtop_buildings_ready and data.ready)
 	assert(data.tree_rows.size()==131 and data.vehicle_routes.is_empty() and data.pedestrian_routes.size()==3)

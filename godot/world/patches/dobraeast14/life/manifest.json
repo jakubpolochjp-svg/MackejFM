@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "rect": [
+    6440.0,
+    798.0,
+    7464.0,
+    1566.0
+  ],
+  "buildingSHA256": "2320299c38a7651f9c35e353a742d4302d1a89f75bf26880ba60de891e14a085",
+  "surfaceSHA256": "32121259c3be19ce4842adcc5ded175304c000059557abac9b6548aaf51bc52b",
+  "trees": {
+    "candidate": 612,
+    "afterClearance": 571,
+    "accepted": 428,
+    "maxPer48mCell": 3
+  },
+  "traffic": {
+    "count": 0,
+    "samples": 0,
+    "routes": [],
+    "directedEdges": 96,
+    "rejected": {},
+    "heldTightCurvatureCandidates": [],
+    "minimumRadiusGateM": 1.5,
+    "heldSharedLoopCandidates": []
+  },
+  "footpaths": {
+    "count": 0,
+    "samples": 0,
+    "routes": []
+  },
+  "files": {
+    "trees.json": {
+      "sha256": "1821fa3494a77fb815ecc4205dc95744aded9599f3fdb0cef81a09d7e376ac71",
+      "bytes": 9571
+    },
+    "traffic.fm": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "footpaths.fm": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "worldSourceSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16"
+}

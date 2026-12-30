@@ -30,7 +30,7 @@ Devátý výřez severně od Selské přidává další zástavbu kolem ulic J. 
 
 Desátý výřez k severozápadu uzavírá západní pás po celé původní délce 3 840 m. Celkový terén 32,05 km². M → K je start na Křižíkově. Přibylo 175 dočasných mapových objemů, dohromady 2 481 v rozšířeních. Pod Šimlem a Křižíkova byly projeté ve čtyřech testech (898 m při 30 i 60 Hz bez bočního kontaktu). Pěší průchod po Křižíkově ověřen oběma směry. Přibylo 131 stromů a tři pěší cesty; zdrojový graf zde zatím neposkytuje bezpečný uzavřený automobilový okruh, takže další NPC auta nepřidáváme.
 
-Jedenáctý výřez rozšiřuje východní stranu Dobré (Vrchy); mapa má 32,83 km². M → O spustí auto na skutečné zdrojové komunikaci Dobrá - Vrchy. Přibylo 42 jednoduchých objemů, dohromady 2 523 v rozšířeních. Přes společnou hranici je ověřena obslužná komunikace bez uvedeného typu povrchu, pěšky i autem; tři další zdrojové komunikace ve výřezu včetně Dobré-Vrchů. Osm jízd / 3 484 m v každém režimu 30/60 Hz bez bočního kontaktu. Lokální populace zatím čeká.
+Jedenáctý výřez rozšiřuje východní stranu Dobré (Vrchy); mapa má 32,83 km². M → O spustí auto na skutečné zdrojové komunikaci Dobrá - Vrchy. Přibylo 42 jednoduchých objemů, dohromady 2 523 v rozšířeních. Přes společnou hranici je ověřena obslužná komunikace bez uvedeného typu povrchu, pěšky i autem; tři další zdrojové komunikace ve výřezu včetně Dobré-Vrchů. Osm jízd / 3 484 m v každém režimu 30/60 Hz bez bočního kontaktu. 428 zástupných stromů podle zdrojových poloh. Graf 96 směrových silničních segmentů nemá bezpečný uzavřený okruh; zdroj nemá samostatné vhodné pěší trasy. Nový výřez proto nevkládá umělé NPC.
 
 ## Prototyp 12 • Jízda napříč městem
 

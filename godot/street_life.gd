@@ -86,11 +86,12 @@ func extend_population(data,key="south"):
 		person_zones[paths.size()]=key
 		append_route(route,paths,people_at,17)
 	var cap=mini(8,data.vehicle_routes.size()*2)
+	var people_cap=0 if data.pedestrian_routes.is_empty() else 9
 	var traffic_rect=rect
 	if data.manifest.has("trafficRect"):
 		var r=data.manifest.trafficRect
 		traffic_rect=Rect2(Vector2(r[0]-1110,r[1]-1070),Vector2(r[2]-r[0],r[3]-r[1]))
-	population_zones[key]={"rect":rect,"traffic_rect":traffic_rect,"car_begin":start_car,"car_end":lanes.size(),"person_begin":start_person,"person_end":paths.size(),"cars":cap,"cars_low":mini(4,ceili(cap*.5)),"people":9,"people_low":5}
+	population_zones[key]={"rect":rect,"traffic_rect":traffic_rect,"car_begin":start_car,"car_end":lanes.size(),"person_begin":start_person,"person_end":paths.size(),"cars":cap,"cars_low":mini(4,ceili(cap*.5)),"people":people_cap,"people_low":mini(5,people_cap)}
 	if key=="south":
 		south_lane_start=start_car
 		south_path_start=start_person
