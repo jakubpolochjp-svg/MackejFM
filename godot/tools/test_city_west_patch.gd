@@ -7,14 +7,14 @@ func run():
 	await physics_frame
 	game.busy=true
 	assert(game.south_ready and game.west_ready)
-	assert(game.terrain_patches.size()==2 and game.district.extensions.size()==2)
+	assert(game.terrain_patches.size()>=2 and game.district.extensions.size()==game.terrain_patches.size())
 	assert(game.district.map_rect==Rect2(-2094,-1808,7424,4608))
 	assert(absf(game.district.map_scale-448./7424.)<.00001)
 	assert(game.district.project(Vector3(-2094,0,-1808))==Vector2(16,62))
 	assert(game.playable(Vector3(-1150,0,1800)))
 	assert(game.playable(Vector3(-1069,0,1800)))
 	assert(game.playable(Vector3(-1066,0,1800)))
-	assert(not game.playable(Vector3(-1500,0,1000)))
+	assert(not game.playable(Vector3(-1500,0,450)))
 	assert(not game.playable(Vector3(-2091,0,1800)))
 	assert(not game.playable(Vector3(-1500,0,2030)))
 	assert(game.playable(Vector3(4662,0,2050)))

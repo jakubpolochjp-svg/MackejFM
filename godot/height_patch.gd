@@ -14,6 +14,7 @@ var records={}
 var resident={}
 var data_cache={}
 var distant={}
+var external_edges={}
 var last_cell=Vector2i(-999,-999)
 
 func digest(bytes:PackedByteArray):
@@ -135,6 +136,37 @@ func sample_height(world:Vector2):
 # Normals use the adjacent tile's next interior sample so the shared edge
 # has the same normal from both sides of the mesh. Only exterior patch
 # edges use clamped one-sided samples pending neighbouring patches.
+func external_sample(edge:String,index:int,default:float):
+	if external_edges.has(edge) and index<external_edges[edge].size():return external_edges[edge][index]
+	return default
+
+func set_external_edge(edge:String,values:PackedFloat32Array):
+	var needed=int(rect.size.x/2)+1 if edge in ["north","south"] else int(rect.size.y/2)+1
+	if values.size()!=needed:return false
+	for value in values:
+		if not is_finite(value):return false
+	external_edges[edge]=values
+	return refresh_edge_meshes(edge)
+
+func clear_external_edge(edge:String):
+	external_edges.erase(edge)
+	refresh_edge_meshes(edge)
+
+func refresh_edge_meshes(edge:String):
+	var last_x=int(rect.size.x/128)-1
+	var last_z=int(rect.size.y/96)-1
+	for key in records:
+		if not ((edge=="north" and key.y==0) or (edge=="south" and key.y==last_z) or (edge=="west" and key.x==0) or (edge=="east" and key.x==last_x)):continue
+		if distant.has(key):
+			var mesh=mesh_for_tile(key,raw_tile(key),4)
+			if mesh==null:return false
+			distant[key].mesh=mesh
+		if resident.has(key) and resident[key].has_node("Surface"):
+			var mesh=mesh_for_tile(key,raw_tile(key))
+			if mesh==null:return false
+			resident[key].get_node("Surface").mesh=mesh
+	return true
+
 func mesh_for_tile(key:Vector2i,values:PackedFloat32Array,step=1):
 	var neighbours={}
 	for direction in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
@@ -154,10 +186,10 @@ func mesh_for_tile(key:Vector2i,values:PackedFloat32Array,step=1):
 		var coord=Vector2i(x,z)
 		if vertex_ids.has(coord):return vertex_ids[coord]
 		var center=values[z*NX+x]
-		var left=values[z*NX+x-1] if x>0 else (neighbours[Vector2i.LEFT][z*NX+NX-2] if neighbours.has(Vector2i.LEFT) else center)
-		var right=values[z*NX+x+1] if x<NX-1 else (neighbours[Vector2i.RIGHT][z*NX+1] if neighbours.has(Vector2i.RIGHT) else center)
-		var north=values[(z-1)*NX+x] if z>0 else (neighbours[Vector2i.UP][(NZ-2)*NX+x] if neighbours.has(Vector2i.UP) else center)
-		var south=values[(z+1)*NX+x] if z<NZ-1 else (neighbours[Vector2i.DOWN][NX+x] if neighbours.has(Vector2i.DOWN) else center)
+		var left=values[z*NX+x-1] if x>0 else (neighbours[Vector2i.LEFT][z*NX+NX-2] if neighbours.has(Vector2i.LEFT) else external_sample("west",key.y*(NZ-1)+z,center))
+		var right=values[z*NX+x+1] if x<NX-1 else (neighbours[Vector2i.RIGHT][z*NX+1] if neighbours.has(Vector2i.RIGHT) else external_sample("east",key.y*(NZ-1)+z,center))
+		var north=values[(z-1)*NX+x] if z>0 else (neighbours[Vector2i.UP][(NZ-2)*NX+x] if neighbours.has(Vector2i.UP) else external_sample("north",key.x*(NX-1)+x,center))
+		var south=values[(z+1)*NX+x] if z<NZ-1 else (neighbours[Vector2i.DOWN][NX+x] if neighbours.has(Vector2i.DOWN) else external_sample("south",key.x*(NX-1)+x,center))
 		var id=vertices.size()
 		vertices.append(Vector3(x*2-64,center,z*2-48))
 		normals.append(Vector3(left-right,4.,north-south).normalized())

@@ -39,6 +39,10 @@ var south=preload("res://height_patch.gd").new()
 var south_ready=false
 var west=preload("res://height_patch.gd").new()
 var west_ready=false
+var westnorth=preload("res://height_patch.gd").new()
+var westnorth_ready=false
+var westnorth_buildings=preload("res://south_buildings.gd").new()
+var westnorth_buildings_ready=false
 var west_buildings=preload("res://south_buildings.gd").new()
 var west_buildings_ready=false
 const BASE_WORLD=Rect2(-1070,-1808,6400,3840)
@@ -64,48 +68,122 @@ func patch_height(x,z):
 	var patch=patch_at(Vector2(x,z))
 	return null if patch==null else patch.sample_height(Vector2(x,z))
 
-# A rectangular patch may attach on any one of the four original edges.
-# Validate the old baked samples exactly rather than trust manifest counts.
+# Return the exact directed seam from a new rectangle to an old one.
+# This stage permits a whole new edge contained in the older rectangle.
+func seam_line(rect:Rect2,other:Rect2,seam:String):
+	match seam:
+		"north":
+			if rect.position.y==other.end.y and rect.position.x>=other.position.x and rect.end.x<=other.end.x:return [rect.position,Vector2(2,0),int(rect.size.x/2)+1,Vector2(0,-2)]
+		"south":
+			if rect.end.y==other.position.y and rect.position.x>=other.position.x and rect.end.x<=other.end.x:return [Vector2(rect.position.x,rect.end.y),Vector2(2,0),int(rect.size.x/2)+1,Vector2(0,2)]
+		"east":
+			if rect.end.x==other.position.x and rect.position.y>=other.position.y and rect.end.y<=other.end.y:return [Vector2(rect.end.x,rect.position.y),Vector2(0,2),int(rect.size.y/2)+1,Vector2(2,0)]
+		"west":
+			if rect.position.x==other.end.x and rect.position.y>=other.position.y and rect.end.y<=other.end.y:return [rect.position,Vector2(0,2),int(rect.size.y/2)+1,Vector2(-2,0)]
+	return []
+
+func opposite_edge(seam:String):
+	return {"north":"south","south":"north","east":"west","west":"east"}[seam]
+
+func actual_seam(rect:Rect2,other:Rect2):
+	for seam in ["north","south","east","west"]:
+		if not seam_line(rect,other,seam).is_empty():return seam
+	return ""
+
+# Validate the old baked seam and each declared adjacent patch's manifest
+# and actual heights. No implicit overlap, no phantom join.
 func register_patch(key:String,patch,path:String,seam:String):
 	add_child(patch)
 	if not patch.initialize(path+"/height") or not patch.attach_surface(path+"/surface"):return false
 	var rect=Rect2(patch.rect.position-patch.SOURCE_ORIGIN,patch.rect.size)
 	if terrain_patches.has(key) or BASE_WORLD.intersects(rect):return false
-	for entry in terrain_patches.values():
+	var base_line=seam_line(rect,BASE_WORLD,seam)
+	if base_line.is_empty():return false
+	var hbytes=FileAccess.get_file_as_bytes(path+"/height/manifest.json")
+	var sbytes=FileAccess.get_file_as_bytes(path+"/surface/manifest.json")
+	var hm=JSON.parse_string(hbytes.get_string_from_utf8())
+	var sm=JSON.parse_string(sbytes.get_string_from_utf8())
+	var neighbor_rows=hm.get("neighbors",[])
+	var surfaces=sm.get("neighbors",[])
+	if neighbor_rows.size()!=surfaces.size():return false
+	var connections={seam:"base"}
+	var joins=[]
+	for neighbor_key in terrain_patches:
+		var entry=terrain_patches[neighbor_key]
 		if entry.rect.intersects(rect) or entry.node.source_sha!=patch.source_sha:return false
-	var line_start=Vector2.ZERO
-	var step=Vector2.ZERO
-	var count=0
-	match seam:
-		"north":
-			if rect.position.y!=BASE_WORLD.end.y or rect.position.x<BASE_WORLD.position.x or rect.end.x>BASE_WORLD.end.x:return false
-			line_start=rect.position;step=Vector2(2,0);count=int(rect.size.x/2)+1
-		"south":
-			if rect.end.y!=BASE_WORLD.position.y or rect.position.x<BASE_WORLD.position.x or rect.end.x>BASE_WORLD.end.x:return false
-			line_start=Vector2(rect.position.x,rect.end.y);step=Vector2(2,0);count=int(rect.size.x/2)+1
-		"east":
-			if rect.end.x!=BASE_WORLD.position.x or rect.position.y<BASE_WORLD.position.y or rect.end.y>BASE_WORLD.end.y:return false
-			line_start=Vector2(rect.end.x,rect.position.y);step=Vector2(0,2);count=int(rect.size.y/2)+1
-		"west":
-			if rect.position.x!=BASE_WORLD.end.x or rect.position.y<BASE_WORLD.position.y or rect.end.y>BASE_WORLD.end.y:return false
-			line_start=rect.position;step=Vector2(0,2);count=int(rect.size.y/2)+1
-		_:return false
-	var valid=true
+		var shared=actual_seam(rect,entry.rect)
+		# Refuse unsupported partial joins as well; do not silently open
+		# an apron unless both full edge spans have validated samples.
+		if shared.is_empty():
+			if not actual_seam(entry.rect,rect).is_empty():return false
+			continue
+		var line=seam_line(rect,entry.rect,shared)
+		var inverse=seam_line(entry.rect,rect,opposite_edge(shared))
+		if inverse.is_empty() or inverse[2]!=line[2]:return false
+		var declaration={}
+		var surf={}
+		for row in neighbor_rows:
+			if row.patch==entry.asset_id:declaration=row
+		for row in surfaces:
+			if row.patch==entry.asset_id:surf=row
+		if declaration.is_empty() or surf.is_empty() or declaration.seamSide!=shared or surf.seamSide!=shared:return false
+		if declaration.heightManifestSHA256!=entry.height_sha or surf.surfaceManifestSHA256!=entry.surface_sha:return false
+		if declaration.exactOldSeamSamples!=line[2] or connections.has(shared):return false
+		connections[shared]=neighbor_key
+		joins.append({"key":neighbor_key,"line":line,"edge":shared})
+	if joins.size()!=neighbor_rows.size():return false
 	for tile in patch.records:
 		var data=patch.raw_tile(tile)
 		if data.is_empty():
-			valid=false;break
+			patch.data_cache.clear()
+			return false
 		patch.data_cache[tile]=data
-	if valid:
-		for i in count:
-			var p=line_start+step*i
-			var grid=Vector2i(((p-BASE_WORLD.position)*.5).round())
-			var expect=east.samples[grid.y*3201+grid.x]
-			if patch.sample_height(p)!=expect:
-				valid=false;break
+	for i in base_line[2]:
+		var p=base_line[0]+base_line[1]*i
+		var grid=Vector2i(((p-BASE_WORLD.position)*.5).round())
+		var expect=east.samples[grid.y*3201+grid.x]
+		if patch.sample_height(p)!=expect:
+			patch.data_cache.clear()
+			return false
+	# Compute exact central-difference exterior samples on both sides
+	# before building or refreshing either visual mesh.
+	for join in joins:
+		var other=terrain_patches[join.key].node
+		var prior=other.data_cache.duplicate()
+		var valid=true
+		for tile in other.records:
+			var data=other.raw_tile(tile)
+			if data.is_empty():valid=false;break
+			other.data_cache[tile]=data
+		var outer=PackedFloat32Array()
+		var inner=PackedFloat32Array()
+		var line=join.line
+		if valid:
+			for i in line[2]:
+				var p=line[0]+line[1]*i
+				if patch.sample_height(p)!=other.sample_height(p):
+					valid=false;break
+				outer.append(other.sample_height(p+line[3]))
+				inner.append(patch.sample_height(p-line[3]))
+		other.data_cache=prior
+		if not valid:
+			patch.data_cache.clear()
+			return false
+		join["outer"]=outer
+		join["inner"]=inner
 	patch.data_cache.clear()
-	if not valid or not patch.build_distant():return false
-	terrain_patches[key]={"node":patch,"rect":rect,"seam":seam}
+	for join in joins:
+		if not patch.set_external_edge(join.edge,join.outer):return false
+	if not patch.build_distant():return false
+	for join in joins:
+		var other=terrain_patches[join.key]
+		if not other.node.set_external_edge(opposite_edge(join.edge),join.inner):
+			for previous in joins:
+				terrain_patches[previous.key].node.clear_external_edge(opposite_edge(previous.edge))
+			patch.hide()
+			return false
+		other.connections[opposite_edge(join.edge)]=key
+	terrain_patches[key]={"node":patch,"rect":rect,"seam":seam,"asset_id":path.get_file(),"height_sha":patch.digest(hbytes),"surface_sha":patch.digest(sbytes),"connections":connections}
 	district.set_extension(key,rect,patch.overview)
 	return true
 
@@ -115,6 +193,11 @@ func disable_patch(key:String):
 	p.follow(Vector2(9000,9000))
 	p.hide()
 	terrain_patches.erase(key)
+	for entry in terrain_patches.values():
+		for edge in entry.connections.keys():
+			if entry.connections[edge]==key:
+				entry.connections.erase(edge)
+				entry.node.clear_external_edge(edge)
 	district.remove_extension(key)
 	if key=="south":
 		south_ready=false
@@ -128,6 +211,11 @@ func disable_patch(key:String):
 		if west_buildings_ready:west_buildings.follow(Vector2(9000,9000))
 		west_buildings.hide()
 		life.disable_population("west")
+	if key=="westnorth":
+		westnorth_ready=false
+		district.westnorth_available=false
+		if westnorth_buildings_ready:westnorth_buildings.follow(Vector2(9000,9000))
+		westnorth_buildings.hide()
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -349,6 +437,7 @@ func prioritize(point):
 			disable_patch(key)
 	if south_ready and south_buildings_ready:south_buildings.follow(Vector2(focus.x,focus.z))
 	if west_ready and west_buildings_ready:west_buildings.follow(Vector2(focus.x,focus.z))
+	if westnorth_ready and westnorth_buildings_ready:westnorth_buildings.follow(Vector2(focus.x,focus.z))
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
@@ -475,6 +564,17 @@ func _ready():
 			push_warning("West building source rejected; extension disabled until restart")
 			disable_patch("west")
 	else:push_warning("West extension unavailable; retaining previous city bounds")
+	westnorth_ready=register_patch("westnorth",westnorth,"res://world/patches/westnorth14","east")
+	if westnorth_ready:
+		add_child(westnorth_buildings)
+		var owners=south_buildings.records.duplicate()
+		owners.merge(west_buildings.records)
+		westnorth_buildings_ready=westnorth_buildings.initialize("res://world/patches/westnorth14/buildings",westnorth,block_material,owners)
+		district.westnorth_available=westnorth_buildings_ready
+		if not westnorth_buildings_ready:
+			push_warning("Westnorth building source rejected; extension disabled until restart")
+			disable_patch("westnorth")
+	else:push_warning("Westnorth extension unavailable; retaining previous city bounds")
 	add_child(terrain)
 	terrain.streets=region.streets
 	terrain.initialize(START)
@@ -661,6 +761,7 @@ func reset():
 	for entry in terrain_patches.values():entry.node.follow(Vector2(START.x,START.z))
 	if south_buildings_ready:south_buildings.follow(Vector2(START.x,START.z))
 	if west_buildings_ready:west_buildings.follow(Vector2(START.x,START.z))
+	if westnorth_buildings_ready:westnorth_buildings.follow(Vector2(START.x,START.z))
 	nearby_trees(START)
 	driving=false
 	player.visible=true
@@ -748,6 +849,17 @@ func visit_west():
 	interact()
 	suspension(1.,0.,0.)
 
+func visit_westnorth():
+	if not westnorth_ready or not westnorth_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.WESTNORTH_START)
+	car.rotation.y=district.WESTNORTH_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
 func board(express):
 	jump_requested=false
 	if express:
@@ -818,6 +930,8 @@ func _unhandled_input(e):
 				if district.visible:visit_south()
 			KEY_Z:
 				if district.visible:visit_west()
+			KEY_X:
+				if district.visible:visit_westnorth()
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)
@@ -958,13 +1072,15 @@ func playable(p:Vector3):
 	if BASE_WORLD.grow(-5.).has_point(point):return true
 	for entry in terrain_patches.values():
 		var r=entry.rect.grow(-5.)
-		match entry.seam:
-			"north":
-				r.position.y-=10.;r.size.y+=10.
-			"south":r.size.y+=10.
-			"west":
-				r.position.x-=10.;r.size.x+=10.
-			"east":r.size.x+=10.
+		for edge in entry.connections:
+			if entry.connections[edge]!="base" and not terrain_patches.has(entry.connections[edge]):continue
+			match edge:
+				"north":
+					r.position.y-=10.;r.size.y+=10.
+				"south":r.size.y+=10.
+				"west":
+					r.position.x-=10.;r.size.x+=10.
+				"east":r.size.x+=10.
 		if r.has_point(point):return true
 	return false
 
@@ -1117,7 +1233,7 @@ func map_frame():
 	district.yaw=train.coaches[0].rotation.y+heading if train.riding else (car.rotation.y if driving else heading)
 	district.behind_wheel=driving and not train.riding
 	district.queue_redraw()
-	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    číselné klávesy, P jih, Z západ"
+	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    číselné klávesy, P jih, Z západ, X severozápad"
 
 func update_city_sound(dt,run=false,brake=false):
 	var actor=train.point(train.distance) if train.riding else (car.position if driving else player.position)

@@ -19,10 +19,10 @@ func area(poly:PackedVector2Array):
 	for i in poly.size():signed+=(poly[i]-origin).cross(poly[(i+1)%poly.size()]-origin)
 	return signed*.5
 
-func local_ring(flat:Array):
+func local_ring(flat:Array,scale=.1):
 	var out=PackedVector2Array()
 	for i in range(0,flat.size(),2):
-		out.append(Vector2(float(flat[i])*.1,float(flat[i+1])*.1)-patch.SOURCE_ORIGIN)
+		out.append(Vector2(float(flat[i])*scale,float(flat[i+1])*scale)-patch.SOURCE_ORIGIN)
 	return out
 
 func ring_center(poly:PackedVector2Array):
@@ -43,11 +43,19 @@ func initialize(path:String,height_patch,material:Material,extra_owners={}):
 	if not records.is_empty() or not views.is_empty():return false
 	patch=height_patch
 	var manifest=JSON.parse_string(FileAccess.get_file_as_string(path+"/manifest.json"))
-	if not manifest is Dictionary or manifest.get("schema",0)!=1 or manifest.get("sourceSHA256","")!=patch.source_sha:return false
+	if not manifest is Dictionary or int(manifest.get("schema",0)) not in [1,2] or manifest.get("sourceSHA256","")!=patch.source_sha:return false
 	var bytes=FileAccess.get_file_as_bytes(path+"/footprints.json")
 	if patch.digest(bytes)!=manifest.get("sha256",""):return false
 	var doc=JSON.parse_string(bytes.get_string_from_utf8())
-	if not doc is Dictionary or doc.schema!=1 or doc.sourceSHA256!=patch.source_sha or doc.units!="decimetres":return false
+	if not doc is Dictionary or doc.schema!=manifest.schema or doc.sourceSHA256!=patch.source_sha:return false
+	var scale=.1
+	if doc.schema==1:
+		if doc.units!="decimetres":return false
+	else:
+		if doc.units!="centimetres" or doc.heightUnits!="decimetres" or doc.worldSourceSHA256!=manifest.worldSourceSHA256:return false
+		var sm=JSON.parse_string(FileAccess.get_file_as_string(path.get_base_dir()+"/surface/manifest.json"))
+		if not sm is Dictionary or sm.get("worldSourceSHA256","")!=doc.worldSourceSHA256:return false
+		scale=.01
 	var bounds=doc.rect
 	if bounds.size()!=4 or Rect2(Vector2(bounds[0],bounds[1]),Vector2(bounds[2]-bounds[0],bounds[3]-bounds[1]))!=patch.rect or manifest.rect!=bounds:return false
 	if doc.rows.size()!=manifest.count or doc.held!=manifest.held:return false
@@ -59,7 +67,7 @@ func initialize(path:String,height_patch,material:Material,extra_owners={}):
 	for row in doc.rows:
 		if not row is Array or row.size()!=3:return false
 		var id=row[0]
-		if not id is String or not id.begins_with("OB.") or not id.substr(3).is_valid_int() or seen.has(id) or ids.has(id) or held.has(id):return false
+		if not id is String or not (id.begins_with("OB.") or (doc.schema==2 and id.begins_with("BU."))) or not id.substr(3).is_valid_int() or seen.has(id) or ids.has(id) or held.has(id):return false
 		seen[id]=true
 		var height=float(row[1])*.1
 		if height<2.6 or height>72.:return false
@@ -67,7 +75,7 @@ func initialize(path:String,height_patch,material:Material,extra_owners={}):
 		if not flat is Array or flat.size()<6 or flat.size()%2!=0:return false
 		for v in flat:
 			if not is_finite(v) or float(v)!=floorf(v):return false
-		var poly=local_ring(flat)
+		var poly=local_ring(flat,scale)
 		var bounds2=Rect2(poly[0],Vector2.ZERO)
 		for p in poly:
 			if not patch.contains(p):return false
@@ -97,8 +105,28 @@ func initialize(path:String,height_patch,material:Material,extra_owners={}):
 			var overlap=0.
 			for poly in Geometry2D.intersect_polygons(a.poly,b.poly):overlap+=absf(area(poly))
 			if overlap>.08:
-				held[keys[i]]="overlapping source footprints"
-				held[keys[j]]="overlapping source footprints"
+				# The inner cadastral-map source is preferred over a
+				# conflicting outer fallback representation, never both.
+				if doc.schema==2 and keys[i].begins_with("BU.")!=keys[j].begins_with("BU."):
+					var outer=keys[j] if keys[i].begins_with("BU.") else keys[i]
+					held[outer]="overlapping inner map owner"
+				else:
+					held[keys[i]]="overlapping source footprints"
+					held[keys[j]]="overlapping source footprints"
+	if doc.schema==2:
+		for row in doc.get("innerBoundaryOwners",[]):
+			if not row is Array or row.size()!=2:return false
+			var other=local_ring(row[1],scale)
+			if other.size()<3:return false
+			var bounds2=Rect2(other[0],Vector2.ZERO)
+			for p in other:bounds2=bounds2.expand(p)
+			for id in candidates:
+				if not id.begins_with("OB.") or held.has(id):continue
+				var r=candidates[id]
+				if not bounds2.intersects(r.bounds):continue
+				var overlap=0.
+				for poly in Geometry2D.intersect_polygons(r.poly,other):overlap+=absf(area(poly))
+				if overlap>.08:held[id]="overlapping clipped or existing inner map owner"
 	# Cache the checked sample tiles temporarily; no permanent second terrain.
 	for key in patch.records:
 		var data=patch.raw_tile(key)

@@ -30,8 +30,8 @@ def unorient(a,edge):
     if edge=='west':return np.swapaxes(a,0,1)
     if edge=='east':return np.swapaxes(a[::-1],0,1)
     raise ValueError(edge)
-def baked_seam(a,rect,edge,spacing,inclusive):
-    x0,z0,x1,z1=rect;ox,oz,ex,ez=OLD
+def baked_seam(a,rect,edge,spacing,inclusive,old_bounds=OLD):
+    x0,z0,x1,z1=rect;ox,oz,ex,ez=old_bounds
     extra=1 if inclusive else 0
     if edge in ['north','south']:
         start=(x0-ox)//spacing;end=(x1-ox)//spacing+extra
@@ -41,8 +41,8 @@ def baked_seam(a,rect,edge,spacing,inclusive):
 def expand_overlap(rect,edge):
     x0,z0,x1,z1=rect
     return {'north':(x0,z0-HALO,x1,z1),'south':(x0,z0,x1,z1+HALO),'west':(x0-HALO,z0,x1,z1),'east':(x0,z0,x1+HALO,z1)}[edge]
-def old_overlap(a,rect,edge):
-    x0,z0,x1,z1=rect;ox,oz,ex,ez=OLD
+def old_overlap(a,rect,edge,old_bounds=OLD):
+    x0,z0,x1,z1=rect;ox,oz,ex,ez=old_bounds
     if edge in ('north','south'):
         start=x0-ox;end=x1-ox
         p=a[-HALO:,start:end] if edge=='north' else a[:HALO,start:end]

@@ -437,3 +437,51 @@ v obou režimech zůstaly bez kontaktů; sedm západních
 propojení 1 899 m rovněž zůstalo průjezdných. Vývoj pokračuje,
 nejde o hotovou simulaci skutečného provozu nebo detaily
 všech mostů a železnice.
+
+### Etapa 14 / třetí výřez se dvěma sousedními hranami
+Zdrojový obdélník [-984,1566,40,2334], dalších 0,786432 km²,
+celkový souvislý nepravidelný terén 26,935296 km². Vedle hrany
+původního města připojen celý jižní okraj k west14. Nový
+`tools/adjacent_patch.py` nemění starší data a respektuje oba
+manifesty. Východní hrana 385 shodných výšek, jižní hrana 513,
+112 vnitřních společných hran. Původní 10m vzorky interpolované
+na 2m. Maximální korekce na staré hraně 0,141 m, jižní soused
+korekce 0. Silniční/pěší analytický rastr v překryvu se starým
+městem 6 139/6 144 pixelů shodných, max. 1 krok kanálu;
+překryv se západním sousedem 8 191/8 192, nový výřez při obou
+výpočtech identický. Masky: 10 silničních průřezů proti starému
+městu; 13 silničních, 5 pěších a 4 vodních proti západnímu bloku.
+Nejde o tvrzení, že byly všechny průřezy projeté.
+Barevná 2m hrana proti starému městu přesná, proti západnímu
+sousedovi 511/512 pixelů; u jediného společného rohu jsou
+původní barevné středy různé (max. 29/255 v modrém kanálu),
+ponechána priorita původní hranice, žádná skrytá změna starších
+textur. Výšky jsou na obou hranách shodné. 
+Registry města ověřují sousední manifesty i skutečné vzorky
+a otevírají pouze platné spoje. Sdílené okraje sousedních
+rozšíření mají nyní stejné středové normály i plné 2m okraje
+v levné 8m síti; kolizní síť se při obnově normál nemění.
+`tools/test_city_westnorth_patch.gd` ověřil 513 společných
+vzdálených a 520 detailních výšek/normál, 24 fyzikálních
+paprsků na obou stranách jižní hrany s nulovou odchylkou,
+mapu M→X, skutečný rozjezd a pěší přechod 17. listopadu tam
+i zpět. Při odebrání jednoho souseda zůstane druhý připojený
+ke starému městu a neplatný okraj se uzavře. 
+
+`tools/mixed_patch_buildings.py` kombinuje 157 vnějších a 18
+vnitřních mapových identifikátorů; souřadnice vnitřní mapy
+zachovány na 1 cm (zdrojová přesnost, nikoli nová geodetická
+certifikace). Aktivních 163 zástupných objektů včetně 14 BU,
+2 vnější zdrojové reprezentace zadrženy kvůli kolizi s vnitřním
+mapovým vlastníkem, 10 dalších zdrojových holds na hranici či
+stávajícím vlastnictví. Celkem 25 skupin, 3 223 trojúhelníků;
+163 střech a 163 exponovaných stěn fyzikálně ověřeno,
+max. odchylka výšky 0,000052 m. Pěší/automobilový pohyb
+zastavila skutečná kolize. 835 zástupných objemů v nových
+blocích celkem, původních 886 detailních modelů zachováno.
+`tools/test_westnorth_routes.gd` ověřil 12 jízd po 7 zdrojových
+komunikacích (17. listopadu, Raisova, Kollárova, jednosměrné
+větve Beskydské), 3 495 m při skutečné fyzice 30/60 Hz bez
+bočního kontaktu, max. odchylka 0,614 m. Směry jednosměrek
+zachovány. Poslední blok zatím bez nové vegetace a NPC;
+vizuál a cílové FPS ve Windows neověřeny.
