@@ -205,7 +205,7 @@ func decode_house(row):
 	var walls=PackedVector3Array()
 	# Existing solids stay authoritative while the visual LOD changes.
 	var proxy=row.size()>=8 and not row[0].begins_with("AUX.")
-	var mesh=assets.mesh(row[0],null if proxy else walls)
+	var mesh=assets.decode(row[0],null if proxy else walls)
 	return [mesh,walls]
 
 func build_house(row):
@@ -215,7 +215,7 @@ func attach_house(row,result):
 	var body=StaticBody3D.new()
 	body.position=Vector3(row[2],row[3],row[4])
 	var facade=MeshInstance3D.new()
-	facade.mesh=result[0]
+	facade.mesh=assets.upload(result[0])
 	facade.name=row[0]
 	body.add_child(facade)
 	if not result[1].is_empty():
@@ -302,8 +302,11 @@ func district_blocks():
 		collider.backface_collision=true
 		shape(b,collider,Vector3.ZERO)
 
+var bridge_cells={}
 var bridge_check=Vector3.ZERO
 func bridges():
+	for cell in JSON.parse_string(FileAccess.get_file_as_string("res://world/bridge_cells.fm")):
+		bridge_cells[Vector2i(cell[0],cell[1])]=true
 	var b=StaticBody3D.new()
 	b.collision_layer=5
 	add_child(b)
@@ -386,8 +389,14 @@ func _ready():
 	car.collision_mask=3
 	add_child(player)
 	var box=BoxShape3D.new()
-	box.size=Vector3(1.82,1.38,4.52)
-	shape(car,box,Vector3.UP*.71)
+	# The shell handles lateral impacts. A round contact avoids catching the
+	# corners of the upright body on triangle edges and shallow changes of grade.
+	box.size=Vector3(1.82,1.05,4.52)
+	shape(car,box,Vector3.UP*.88)
+	var support=SphereShape3D.new()
+	support.radius=.65
+	shape(car,support,Vector3.UP*.65)
+	car.safe_margin=.004
 	chassis=display_mesh("car",car,Vector3.ZERO)
 	# Surface order in octavia_estate.js, then the interior liner.
 	var finishes=[[.65,.06],[.24,.42],[.28,.76],[.105,.18],[.19,.25],[.24,.13],[.93,0.]]
@@ -494,6 +503,10 @@ func race():
 	pitch=.15
 
 func reset():
+	trail.clear()
+	rescue_requested=false
+	note_left=0.
+	district.hide()
 	drift.active=false
 	drift.coupe.hide()
 	chassis.show()
@@ -604,20 +617,16 @@ func journey(dt):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=at+delta if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(at)>.05:camera.look_at(at)
-	hud.text="MAČKEJ  F-M    /    11.1    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
+	hud.text="MAČKEJ  F-M    /    12    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
 	if train.dwell>0:
 		hint.text="%s     •     odjezd za %d s     •     E vystoupit     •     M mapa"%[train.names[1-train.destination],ceili(train.dwell)]
 	else:
 		hint.text="%d km/h     •     zbývá %d m     •     myš kamera     •     mezerník přeskočit jízdu     •     M mapa"%[roundi(train.speed*3.6),roundi(abs(train.stations[train.destination]-train.distance))]
-	if district.visible:
-		district.actor=pos
-		district.train=pos
-		district.yaw=yaw
-		district.queue_redraw()
 
 func _unhandled_input(e):
 	if busy or test or shots:return
 	if e is InputEventKey and e.pressed and not e.echo:
+		if district.visible and e.physical_keycode in [KEY_SPACE,KEY_E,KEY_G,KEY_BACKSPACE]:return
 		if district.visible and e.physical_keycode>=KEY_1 and e.physical_keycode<=KEY_8:
 			visit(e.physical_keycode-KEY_1+district.page*8)
 			return
@@ -636,6 +645,7 @@ func _unhandled_input(e):
 					prioritize(train.point(train.distance))
 			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 			KEY_R: reset()
+			KEY_BACKSPACE: rescue_requested=true
 			KEY_E:
 				if not drift.active:interact()
 			KEY_F11: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -647,7 +657,7 @@ func _unhandled_input(e):
 			KEY_F4: quality(not economy)
 			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled
 	if e is InputEventMouseButton and e.pressed:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
-	if e is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
+	if e is InputEventMouseMotion and not district.visible and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		heading-=e.relative.x*.003
 		pitch=clamp(pitch+e.relative.y*.003,-.15,.85)
 
@@ -664,15 +674,18 @@ func axis(a,b):
 
 # The collision body stays upright. Sample the one-metre terrain grid under
 # each tire and filter the visual pitch and roll separately from steering.
-func road_height(point):
+func surface_height(point):
 	if point.x>978 or point.z>976 or point.z< -1040:return east.height(point.x,point.z)
 	var x=clampf(point.x+1070,0,2047.999)
 	var z=clampf(point.z+1040,0,2015.999)
 	var k=int(z)*2049+int(x)
 	var top=lerpf(heights[k],heights[k+1],x-int(x))
 	var bottom=lerpf(heights[k+2049],heights[k+2050],x-int(x))
-	var y=lerpf(top,bottom,z-int(z))
-	if point.z>270 and point.x>-370:
+	return lerpf(top,bottom,z-int(z))
+
+func road_height(point):
+	var y=surface_height(point)
+	if bridge_cells.has(Vector2i(floori(point.x/24.),floori(point.z/24.))):
 		var hit=bridge_at(point)
 		if not hit.is_empty():return maxf(hit.position.y,y)
 	return y
@@ -769,8 +782,15 @@ func motion(dt,throttle,steer,brake,run):
 		body.velocity=Vector3.ZERO
 		speed=0.
 	if driving:
-		if drift.active:drift.advance(last,body.position,speed,body.is_on_wall(),dt)
-		if body.is_on_wall():speed*=.4
+		var impact=false
+		if body.is_on_wall():
+			for i in body.get_slide_collision_count():
+				var normal=body.get_slide_collision(i).get_normal()
+				if absf(normal.y)<.69 and normal.dot(-car.basis.z*signf(speed))<-.16:
+					impact=true
+					break
+		if drift.active:drift.advance(last,body.position,speed,impact,dt)
+		if impact:speed*=.4
 		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
 	if body.position.x < -1065 or body.position.x >5325 or body.position.z < -1803 or body.position.z>2027 or body.position.y < -100:
 		reset()
@@ -781,19 +801,13 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  11.1     •     "+cycle.time_text()+"   [T]     M mapa"
-	if district.visible:
-		district.train=train.point(train.distance)
-		district.actor=body.position
-		district.yaw=car.rotation.y if driving else heading
-		district.behind_wheel=driving
-		district.queue_redraw()
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  12     •     "+cycle.time_text()+"   [T]     M mapa"
 	if economy:hud.text+="    •    VÝKON"
 	if stats and not district.visible:
 		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1958    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
 	if stats and not district.visible:hud.text+="\nProvoz    %d aut    •    %d chodců"%[life.vehicles.size(),life.walkers.size()]
 	if driving:
-		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit po zastavení"%int(abs(speed)*3.6)
+		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit    Backspace  vyprostit"%int(abs(speed)*3.6)
 	else:
 		var dist=player.position.distance_to(car.position)
 		hint.text="W A S D  pohyb     Shift  běh     %s     R  návrat     F2  stíny"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
@@ -806,9 +820,61 @@ func motion(dt,throttle,steer,brake,run):
 	elif body.position.distance_to(drift.origin)<13.:
 		hint.text="G    •    Frýda Drift    /    Hrom ’69    /    rekord %d"%drift.best
 
+var trail=[]
+var rescue_requested=false
+var rescue_note=""
+var note_left=0.
+
+func remember_position():
+	if not driving or drift.active or not car.is_on_floor() or car.is_on_wall():return
+	if not trail.is_empty() and car.position.distance_squared_to(trail.back().origin)<16.:return
+	trail.append(car.transform)
+	if trail.size()>7:trail.pop_front()
+
+func recover():
+	rescue_requested=false
+	if not driving or train.riding or drift.active:return
+	var query=PhysicsShapeQueryParameters3D.new()
+	query.shape=car.get_child(0).shape if car.get_child(0) is CollisionShape3D else null
+	if query.shape==null:return
+	query.collision_mask=3
+	query.exclude=[car.get_rid()]
+	note_left=2.
+	rescue_note="Zatím není volné místo pro návrat"
+	for i in range(trail.size()-1,-1,-1):
+		var place=trail[i]
+		if place.origin.distance_to(car.position)<5.:continue
+		query.transform=place*car.get_child(0).transform
+		if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():continue
+		car.transform=place
+		car.position.y+=.04
+		car.velocity=Vector3.ZERO
+		speed=0.
+		steering=0.
+		heading=car.rotation.y
+		trail.resize(i+1)
+		prioritize(car.position)
+		suspension(1.,0.,0.)
+		rescue_note="Auto je zpět na trase"
+		return
+
+func map_frame():
+	var at=train.point(train.distance)
+	district.train=at
+	district.actor=at if train.riding else (car.position if driving else player.position)
+	district.yaw=train.coaches[0].rotation.y+heading if train.riding else (car.rotation.y if driving else heading)
+	district.behind_wheel=driving and not train.riding
+	district.queue_redraw()
+	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    1–9 nebo 0 přesun"
+
 func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
+	if district.visible:
+		map_frame()
+		return
+	if rescue_requested:recover()
+	note_left=maxf(0.,note_left-dt)
 	train.tick(dt)
 	local_life(dt)
 	if train.riding:
@@ -817,6 +883,8 @@ func _physics_process(dt):
 	stream(car.position if driving else player.position)
 	var active=Input.mouse_mode==Input.MOUSE_MODE_CAPTURED
 	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,not active or Input.is_key_pressed(KEY_SPACE),Input.is_key_pressed(KEY_SHIFT))
+	remember_position()
+	if note_left>0:hint.text=rescue_note
 
 func settle(point):
 	prioritize(point)
@@ -953,6 +1021,7 @@ func lap_check():
 	var collisions=0
 	var last_gate=0
 	for frame in 2000:
+		stream(car.position)
 		var g=drift.gates[drift.passes%10]
 		var delta=g[0]-car.position
 		delta.y=0.
@@ -963,7 +1032,12 @@ func lap_check():
 		var throttle=clampf((desired-speed)*.7,-1.,1.)
 		motion(1./60,throttle,clampf(-turn*2.35,-1.,1.),false,false)
 		await get_tree().physics_frame
-		if car.is_on_wall():collisions+=1
+		if car.is_on_wall():
+			collisions+=1
+			if collisions==1:
+				for k in car.get_slide_collision_count():
+					var contact=car.get_slide_collision(k)
+					print("Contact ",contact.get_collider().get_path()," ",contact.get_normal()," ",contact.get_position()," ",contact.get_collider_shape().shape)
 		if drift.passes>last_gate:
 			last_gate=drift.passes
 			print("Gate ",last_gate," pos ",car.position," score ",drift.score," collisions ",collisions)

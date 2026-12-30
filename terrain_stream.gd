@@ -13,7 +13,7 @@ var active={}
 var requests=[]
 var pending=-1
 var job=-1
-var result:ArrayMesh
+var result
 var center=Vector2.INF
 var radius=96.
 var streets:Texture2D
@@ -44,9 +44,10 @@ func initialize(point):
 		install(i,read_tile(i))
 
 func read_tile(i):
-	return loader.mesh("land"+(str(i) if i else ""))
+	return loader.decode("land"+(str(i) if i else ""))
 
-func install(i,mesh):
+func install(i,parts):
+	var mesh=loader.upload(parts)
 	var mat=ShaderMaterial.new()
 	mat.shader=far_material.shader
 	mat.set_shader_parameter("streets",streets)

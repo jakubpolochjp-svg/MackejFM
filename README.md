@@ -6,6 +6,12 @@ Hratelný projekt pro Godot 4.7.2 na Windows. Po importu už hra nepotřebuje p�
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
 
+## Prototyp 12 • Jízda napříč městem
+
+M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.
+
+Auto teď používá samostatný zaoblený kontakt s vozovkou a zvlášť kolizi karoserie. Kola sledují mosty i mimo centrum. Přibylo 36 odvozených mostních profilů, opravené nájezdy na J. Opletala a Revoluční i napojení Hlavní třídy. Výšky doplněných mostů vycházejí z okolního terénu. Přesná geometrie všech křížení a podjezdů dosud není ověřená.
+
 ## Prototyp 11.1 • Oprava importu ve Windows
 
 Šest modelů dostalo bezpečný název pro Windows. Při chybě extrakce AUX stáhni aktuální ZIP a importuj ho do nové prázdné složky. Původní nepovedený import není potřeba upravovat.
