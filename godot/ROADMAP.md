@@ -769,3 +769,15 @@ po čtyřech úsecích / 1 772 m při 30 i 60 Hz bez
 bočního kontaktu. 69 terénních/povrchových a oba
 geometrické soubory byte-identicky reprodukovány.
 Neověřená vizuální QA, nová místní populace čeká.
+
+### Etapa 14 / západ, vegetace a pěší trasy
+29 zdrojových kandidátů stromů, 17 po kontrole odstupů
+a všech 17 vybraných; max. 2 na 48m buňku. 28 skutečných
+pěších cest, 3 441 vzorků. Lokální 232 směrových
+silničních segmentů a zkouška společného grafu 639
+segmentů s jižním sousedem neposkytly bezpečný uzavřený
+okruh. Nevkládá se umělá otočka. 17 skutečných kmenových
+průsečíků, 583 objemových kontrol pěších tras, skutečný
+pohyb a 28 otočení, nejvýš 9/5 chodců, žádný nový místní
+okruh aut. Ostatní zdrojová doprava se nemění. Byte
+reprodukovatelný zdrojový balíček.

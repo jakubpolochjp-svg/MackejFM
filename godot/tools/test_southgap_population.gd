@@ -7,6 +7,7 @@ func run():
 	root.add_child(game)
 	await physics_frame
 	game.busy=true
+	if game.wupper_population.ready:game.life.disable_population("wupper")
 	var data=game.southgap_population
 	assert(game.southgap_ready and game.southgap_buildings_ready and data.ready)
 	assert(data.tree_rows.size()==146 and data.vehicle_routes.size()==1 and data.pedestrian_routes.size()==5)

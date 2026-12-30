@@ -24,7 +24,7 @@ V pátém výřezu východně od Riviéry je dalších 0,786 km², celkově 28,5
 
 Sedmý, poloviční výřez uzavírá mezeru mezi jižním středem a starším jihovýchodním blokem: spojitý jižní pás má 4 608 × 768 m, celý terén 29,69 km². M → N spustí auto na skutečné rezidenční komunikaci. Západní a východní silnice ověřeny ve čtyřech jízdách (1 080 m při 30 i 60 Hz), severní mapová pěší cesta ověřena tam i zpět. Přibylo 43 zástupných mapových objemů, jeden přesah zadržen; celkem 1 311 nových zástupných objemů. Pěší cesta není vydávána za silnici. V novém výřezu je 146 stromů, pět pěších tras a jeden bezpečně odvozený místní okruh 419 m (jeden konfliktní kandidát zadržen), 396 m živé jízdy s NPC při 30 i 60 Hz bez kontaktu.
 
-Osmý výřez rozšiřuje severní část západního Místku, celkem 30,47 km² pokrytého terénu. M → J je start na Selské. Přibylo 367 jednoduchých prostorových objemů včetně sedmi přesnějších BU půdorysů; dvě překrývající se vnější náhrady byly zadrženy. Celkem 1 678 nových zástupných objemů. Selská a Ondrášova prošly osmi kontrolními jízdami (1 772 m při 30 i 60 Hz bez bočního kontaktu). Nový výřez zatím bez lokální populace.
+Osmý výřez rozšiřuje severní část západního Místku, celkem 30,47 km² pokrytého terénu. M → J je start na Selské. Přibylo 367 jednoduchých prostorových objemů včetně sedmi přesnějších BU půdorysů; dvě překrývající se vnější náhrady byly zadrženy. Celkem 1 678 nových zástupných objemů. Selská a Ondrášova prošly osmi kontrolními jízdami (1 772 m při 30 i 60 Hz bez bočního kontaktu). Nový výřez má 17 stromů a 28 pěších cest. Samostatný ani společný bezpečný automobilový okruh v dostupných zdrojových segmentech nevznikl, takže nově přidaná lokální NPC auta zatím nejsou.
 
 ## Prototyp 12 • Jízda napříč městem
 

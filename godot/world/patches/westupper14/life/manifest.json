@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "rect": [
+    -984.0,
+    798.0,
+    40.0,
+    1566.0
+  ],
+  "buildingSHA256": "c00d0d4108023ed0a9f6bcc21f5ef06b1ea6e560c10d0e4ce287874a1da63825",
+  "surfaceSHA256": "43b9154628232e551b267f1b582bb862bcfc95a298036a3a097549b2373c1e04",
+  "trees": {
+    "candidate": 29,
+    "afterClearance": 17,
+    "accepted": 17,
+    "maxPer48mCell": 2
+  },
+  "traffic": {
+    "count": 0,
+    "samples": 0,
+    "routes": [],
+    "directedEdges": 232,
+    "rejected": {},
+    "heldSharedLoopCandidates": []
+  },
+  "footpaths": {
+    "count": 28,
+    "samples": 3441,
+    "routes": [
+      {
+        "sourceRow": "260960696",
+        "class": "footway",
+        "samples": 379
+      },
+      {
+        "sourceRow": "266278186",
+        "class": "footway",
+        "samples": 46
+      },
+      {
+        "sourceRow": "266278187",
+        "class": "footway",
+        "samples": 39
+      },
+      {
+        "sourceRow": "266278188",
+        "class": "footway",
+        "samples": 121
+      },
+      {
+        "sourceRow": "266278190",
+        "class": "footway",
+        "samples": 168
+      },
+      {
+        "sourceRow": "266429320",
+        "class": "footway",
+        "samples": 180
+      },
+      {
+        "sourceRow": "266429323",
+        "class": "footway",
+        "samples": 28
+      },
+      {
+        "sourceRow": "266429333",
+        "class": "footway",
+        "samples": 28
+      },
+      {
+        "sourceRow": "266429335",
+        "class": "footway",
+        "samples": 59
+      },
+      {
+        "sourceRow": "266429342",
+        "class": "footway",
+        "samples": 54
+      },
+      {
+        "sourceRow": "266429345",
+        "class": "footway",
+        "samples": 105
+      },
+      {
+        "sourceRow": "266429348",
+        "class": "footway",
+        "samples": 82
+      },
+      {
+        "sourceRow": "266429350",
+        "class": "footway",
+        "samples": 58
+      },
+      {
+        "sourceRow": "269703031",
+        "class": "footway",
+        "samples": 273
+      },
+      {
+        "sourceRow": "269703035",
+        "class": "footway",
+        "samples": 131
+      },
+      {
+        "sourceRow": "421545141",
+        "class": "footway",
+        "samples": 40
+      },
+      {
+        "sourceRow": "670870737",
+        "class": "footway",
+        "samples": 458
+      },
+      {
+        "sourceRow": "1166003668",
+        "class": "footway",
+        "samples": 18
+      },
+      {
+        "sourceRow": "1166003668",
+        "class": "footway",
+        "samples": 103
+      },
+      {
+        "sourceRow": "1228284104",
+        "class": "footway",
+        "samples": 41
+      },
+      {
+        "sourceRow": "1228284110",
+        "class": "footway",
+        "samples": 40
+      },
+      {
+        "sourceRow": "1247252022",
+        "class": "path",
+        "samples": 26
+      },
+      {
+        "sourceRow": "1524380621",
+        "class": "path",
+        "samples": 90
+      },
+      {
+        "sourceRow": "1524380623",
+        "class": "footway",
+        "samples": 22
+      },
+      {
+        "sourceRow": "1526775073",
+        "class": "path",
+        "samples": 17
+      },
+      {
+        "sourceRow": "201967912",
+        "class": "footway",
+        "samples": 443
+      },
+      {
+        "sourceRow": "201967913",
+        "class": "footway",
+        "samples": 84
+      },
+      {
+        "sourceRow": "244333895",
+        "class": "path",
+        "samples": 308
+      }
+    ]
+  },
+  "files": {
+    "trees.json": {
+      "sha256": "7b25df7312490d7dc33e5de32672ce35e2c393d131eba5615da8cfa4fdb95a25",
+      "bytes": 370
+    },
+    "traffic.fm": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "footpaths.fm": {
+      "sha256": "019bf3abdd460794e99ecaf5f629580bed81e44febf0861bb15583750e97eab8",
+      "bytes": 41404
+    }
+  },
+  "worldSourceSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16"
+}

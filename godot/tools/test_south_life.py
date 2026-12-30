@@ -18,8 +18,9 @@ def verify(source,world,patch="south14",inner=None):
             other=json.loads(json.loads(pathlib.Path(inner).read_text().split('JSON.parse(')[1].split(');')[0]))
             lookup.update({str(r[-1]):r for r in other['roads']})
         source_trees={tuple(r) for r in src['t']}
+        if inner:source_trees.update(tuple(r) for r in other['trees'])
         trees=json.loads((out/'trees.json').read_text())
-        count={"south14":259,"west14":89,"riviera14":212,"southcentral14":258,"southgap14":146}[patch]
+        count={"south14":259,"west14":89,"riviera14":212,"southcentral14":258,"southgap14":146,"westupper14":17}[patch]
         assert len(trees)==count and len({tuple(r) for r in trees})==count
         assert all(tuple(r) in source_trees for r in trees)
         for r in m['traffic']['routes']:
