@@ -612,3 +612,25 @@ otočení chodců, fungující spawn na obou stranách.
 496 m hráčovy cesty s aktivním provozem při 30/60 Hz
 bez kontaktů (max. odchylka 0,625 m). Žádný nový jízdní
 řád ani úplná simulace předností. Grafické QA neověřeno.
+
+### Etapa 14 / měření CPU a čistý import
+Na 496m průjezdu přes Riviéru a Novou Skotňu, běh
+Godot 4.8 headless s 60 fyzikálními kroky/s, 4 620 vzorků
+v každém režimu. Čas zahrnuje volání streamingu, vlaku,
+lokálního obyvatelstva a pohybu, nikoli čekání na
+fyzikální snímek, grafické vykreslování nebo jiné smyčky.
+Běžný režim p50 0,750 ms, p95 1,098 ms, p99 1,474 ms,
+maximum 18,595 ms; úsporný p50 0,737 ms, p95 1,068 ms,
+p99 1,686 ms, maximum 15,430 ms. Oba bez kontaktu NPC;
+2/1 auto, max. 9 aktivních terénních skupin, 7 zástaveb,
+2 stromové skupiny. Jde o jeden běh na režim v cloudovém
+prostředí, rozdíl nelze považovat za stabilní zrychlení.
+Test: `godot --headless --fixed-fps 60 --script tools/test_reast_live_drives.gd -- --physics-hz=60 --profile-headless`
+(přidej `--economy` pro úsporný režim).
+Čistý ZIP zdrojového projektu před přidáním profilovacího
+testu (commit db1b72a) sestaven z 3 314 souborů přesně
+shodných s Gitovými objekty; CRC a extrakce prošly, žádný
+zakázaný název Windows, žádné EXE/DLL, case konflikty
+ani chybějící soubory. Čistý import v Godot 4.8 bez chyby,
+`--check` v čerstvém projektu úspěšný. Neověřuje to
+skutečný import na Windows ani věrnost grafického renderu.

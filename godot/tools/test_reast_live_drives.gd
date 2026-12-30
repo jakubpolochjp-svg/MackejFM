@@ -13,6 +13,13 @@ func run():
 	root.add_child(game)
 	await physics_frame
 	game.busy=true
+	var profile="--profile-headless" in OS.get_cmdline_user_args()
+	var low="--economy" in OS.get_cmdline_user_args()
+	game.quality(low)
+	var timings=PackedInt64Array()
+	var resident_peak=0
+	var building_peak=0
+	var tree_peak=0
 	assert(game.reast_population.ready)
 	var contacts=0
 	var peak=0
@@ -36,9 +43,11 @@ func run():
 		var old_total=contacts
 		for i in range(route.size()*50):
 			await physics_frame
+			var start_us=Time.get_ticks_usec()
 			game.stream(car.position)
 			game.train.tick(dt)
 			game.local_life(dt)
+			var first_us=Time.get_ticks_usec()-start_us
 			peak=maxi(peak,game.life.vehicles.size())
 			var p=car.position
 			var distance=INF
@@ -71,7 +80,18 @@ func run():
 					var safe=maxf(0.,(along-6.5)*.8)
 					if safe<target:yielding+=1
 					target=minf(safe,target)
+			start_us=Time.get_ticks_usec()
 			game.motion(dt,clampf((target-game.speed)*.8,-1.,1.),clampf(-turn*3.1,-1.,1.),false,false)
+			if profile:
+				timings.append(first_us+Time.get_ticks_usec()-start_us)
+				var terrain_count=0
+				for entry in game.terrain_patches.values():terrain_count+=entry.node.resident.size()
+				resident_peak=maxi(resident_peak,terrain_count)
+				var building_count=0
+				for group in [game.south_buildings,game.west_buildings,game.westnorth_buildings,game.riviera_buildings,game.reast_buildings]:
+					building_count+=group.resident.size()
+				building_peak=maxi(building_peak,building_count)
+				tree_peak=maxi(tree_peak,game.tree_bodies.size())
 			for k in car.get_slide_collision_count():
 				var c=car.get_slide_collision(k)
 				if c.get_collider() is AnimatableBody3D and c.get_collider().collision_layer==2:contacts+=1
@@ -79,5 +99,8 @@ func run():
 		if progress<route.size()-4:fails+=1
 		total+=progress
 	print("REAST LIVE hz ",Engine.physics_ticks_per_second," distance ",total," failures ",fails," peak cars ",peak," yields ",yielding," contacts ",contacts)
+	if profile and not timings.is_empty():
+		timings.sort()
+		print("HEADLESS CPU active callback microseconds, not rendered FPS: mode ",("economy" if low else "normal")," samples ",timings.size()," p50 ",timings[int(timings.size()*.5)]," p95 ",timings[int(timings.size()*.95)]," p99 ",timings[int(timings.size()*.99)]," max ",timings[-1]," peak summed terrain ",resident_peak," building ",building_peak," tree groups ",tree_peak)
 	if peak==0 or contacts>0:fails+=1
 	quit(1 if fails else 0)
