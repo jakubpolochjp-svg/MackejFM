@@ -533,9 +533,20 @@ func prioritize(point):
 				if location(row).distance_squared_to(focus)<188*188:queue.append(row)
 	queue.sort_custom(func(a,b):return location(a).distance_squared_to(focus)<location(b).distance_squared_to(focus))
 
+var stream_previous=Vector2.INF
+var terrain_prefetch_enabled=true
 func stream(point):
+	var p=Vector2(point.x,point.z)
+	var delta=p-stream_previous
+	stream_previous=p
 	if Vector3(point.x,0,point.z).distance_squared_to(focus)>36:
 		prioritize(point)
+	elif terrain_prefetch_enabled and delta.is_finite() and delta.length_squared()>.0004 and delta.length_squared()<36.:
+		var ahead=p+delta.normalized()*48.
+		# Never stack cold construction on a real prioritize tick.
+		# One opportunistic immutable mesh globally, no extra collider.
+		for entry in terrain_patches.values():
+			if entry.rect.grow(128.).has_point(ahead) and entry.node.prefetch_detail(ahead):break
 	terrain.poll()
 	east.poll()
 	if worker!=-1:

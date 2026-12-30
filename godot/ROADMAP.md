@@ -815,3 +815,27 @@ a `godot --headless --script tools/test_dense_patch_equivalence.gd`.
 všech přesně shodných s Gitovými objekty, CRC ověřeno,
 žádná EXE/DLL ani neplatný název pro Windows. Čerstvá
 extrakce, import a test hlavní scény úspěšné.
+
+### Etapa 14 / rozložení studeného načítání
+Při běžném pohybu je možné vyrobit jednu detailní síť
+dopředu, jen pokud v daném kroku neprobíhá prioritní
+přesun. Předstih 48 m, jedna síť globálně za krok,
+stále nejvýš 12 v cache každého výřezu. Fyzika,
+kolizní tělesa a skutečná poloha hráče se dopředu
+nevytvářejí. Při skoku polohy se přednačítání
+vynechá. Stejná diagnostická cesta 479 kroků po 2 m
+a sedm aktivací dlaždic. Bez přednačtení nejvyšší
+čas aktivace 7,782 / 6,478 ms; s přednačtením
+1,367 / 1,496 ms a 18 předem připravených sítí.
+Maximum libovolného měřeného kroku 2,327 / 2,221 ms,
+celkem průměr 0,089 / 0,090 ms oproti 0,082 /
+0,079 bez přednačtení. Přesná stejná data, žádné
+kolize dopředu, limit cache i rezidentů dodržen.
+Samostatný skutečný 496m průjezd s NPC, 4 620 vzorků
+callback CPU: bez přednačtení p95 1,176 ms, p99
+2,101 ms, max12,862 ms; s přednačtením p95 1,238 ms,
+p99 2,941 ms, max10,608 ms, 12 sítí připraveno.
+Oba bez kontaktu NPC. Je to kompromis: vyšší běžná
+režie za menší pozorovanou špičku, jeden běh.
+Nejde o vykreslovací FPS ani o záruku na Windows.
+Test: `godot --headless --fixed-fps 60 --script tools/test_patch_prefetch.gd`.

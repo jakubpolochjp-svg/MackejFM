@@ -23,6 +23,7 @@ var detail_fast_enabled=true
 static var dense_indices=PackedInt32Array()
 var detail_hits=0
 var detail_misses=0
+var prefetch_builds=0
 var distant={}
 var external_edges={}
 var last_cell=Vector2i(-999,-999)
@@ -319,6 +320,30 @@ func detail_mesh(key:Vector2i,values:PackedFloat32Array):
 		var old=detail_order.pop_front()
 		detail_cache.erase(old)
 	return mesh
+
+# Prepare at most one upcoming mesh, never its physics collider. The
+# caller shares one request across all patches per quiet streaming tick.
+func prefetch_detail(ahead:Vector2) -> bool:
+	if not detail_cache_enabled or surface_material==null:return false
+	var center=cell_for(ahead)
+	if center==last_cell:return false
+	var best=Vector2i(-999,-999)
+	var distance=INF
+	for x in range(center.x-1,center.x+2):
+		for z in range(center.y-1,center.y+2):
+			var key=Vector2i(x,z)
+			if not records.has(key) or resident.has(key) or detail_cache.has(key):continue
+			var pos=rect.position+Vector2(key)*SIZE+SIZE*.5-SOURCE_ORIGIN
+			var d=pos.distance_squared_to(ahead)
+			if d<distance:
+				best=key
+				distance=d
+	if not records.has(best):return false
+	var data=raw_tile(best)
+	if data.is_empty():return false
+	if detail_mesh(best,data)==null:return false
+	prefetch_builds+=1
+	return true
 
 func build_distant() -> bool:
 	if surface_material==null or not distant.is_empty() or not resident.is_empty():return false

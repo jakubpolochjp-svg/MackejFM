@@ -16,6 +16,7 @@ func run():
 	var profile="--profile-headless" in OS.get_cmdline_user_args()
 	var low="--economy" in OS.get_cmdline_user_args()
 	game.quality(low)
+	game.terrain_prefetch_enabled=not ("--no-terrain-prefetch" in OS.get_cmdline_user_args())
 	var timings=PackedInt64Array()
 	var resident_peak=0
 	var building_peak=0
@@ -101,6 +102,8 @@ func run():
 	print("REAST LIVE hz ",Engine.physics_ticks_per_second," distance ",total," failures ",fails," peak cars ",peak," yields ",yielding," contacts ",contacts)
 	if profile and not timings.is_empty():
 		timings.sort()
-		print("HEADLESS CPU active callback microseconds, not rendered FPS: mode ",("economy" if low else "normal")," samples ",timings.size()," p50 ",timings[int(timings.size()*.5)]," p95 ",timings[int(timings.size()*.95)]," p99 ",timings[int(timings.size()*.99)]," max ",timings[-1]," peak summed terrain ",resident_peak," building ",building_peak," tree groups ",tree_peak)
+		var builds=0
+		for entry in game.terrain_patches.values():builds+=entry.node.prefetch_builds
+		print("HEADLESS CPU active callback microseconds, not rendered FPS: prefetch ",game.terrain_prefetch_enabled," builds ",builds," mode ",("economy" if low else "normal")," samples ",timings.size()," p50 ",timings[int(timings.size()*.5)]," p95 ",timings[int(timings.size()*.95)]," p99 ",timings[int(timings.size()*.99)]," max ",timings[-1]," peak summed terrain ",resident_peak," building ",building_peak," tree groups ",tree_peak)
 	if peak==0 or contacts>0:fails+=1
 	quit(1 if fails else 0)
