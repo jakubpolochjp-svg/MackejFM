@@ -28,8 +28,11 @@ def verify(outer,inner,world,patch="westnorth14"):
   elif patch=='westupper14':
    assert counts=={'OB':362,'BU':7}
    assert doc['centroidCandidates']==382 and len(doc['held'])==13 and len(doc['innerBoundaryOwners'])==4
-  else:
+  elif patch=='westhigh14':
    assert counts=={'OB':629,'BU':7}
    assert doc['centroidCandidates']==648 and len(doc['held'])==12 and len(doc['innerBoundaryOwners'])==3
+  else:
+   assert counts=={'OB':179,'BU':0}
+   assert doc['centroidCandidates']==193 and len(doc['held'])==14 and len(doc['innerBoundaryOwners'])==1
   print(f'PASS {sum(counts.values())} exact source records, including {counts["BU"]} inner BU at centimetre precision; {len(doc["held"])} source holds; byte-identical rebuild')
 if __name__=='__main__':verify(*sys.argv[1:])

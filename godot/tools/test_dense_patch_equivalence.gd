@@ -25,6 +25,6 @@ func run():
 			triangles+=fast[Mesh.ARRAY_INDEX].size()/3
 		patch.data_cache=prior
 		assert(patch.detail_cache.size()<=patch.DETAIL_CACHE_LIMIT)
-	assert(tiles==544)
+	assert(tiles==608)
 	print("PASS all ",tiles," dense terrain meshes, ",verts," vertices and ",triangles," triangles exactly equal original topology, normals and UV")
 	quit()

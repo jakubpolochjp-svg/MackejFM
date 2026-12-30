@@ -21,7 +21,7 @@ func run():
 	await physics_frame
 	game.busy=true
 	assert(game.scentral_ready and game.scentral_buildings_ready and game.reast_ready)
-	assert(game.terrain_patches.size()==6+(1 if game.southgap_ready else 0)+(1 if game.wupper_ready else 0)+(1 if game.whigh_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
+	assert(game.terrain_patches.size()==6+(1 if game.southgap_ready else 0)+(1 if game.wupper_ready else 0)+(1 if game.whigh_ready else 0)+(1 if game.wtop_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
 	assert(game.terrain_patches.scentral.connections.north=="base" and game.terrain_patches.scentral.connections.west=="reast")
 	assert(game.terrain_patches.reast.connections.east=="scentral")
 	for x in range(2514,3539,2):
@@ -65,6 +65,6 @@ func run():
 		game.disable_patch("scentral")
 		assert(game.reast_ready and game.playable(Vector3(2300,0,2080)))
 		assert(not game.reast.external_edges.has("east"))
-	assert(game.terrain_patches.size()==5+(1 if game.southgap_ready else 0)+(1 if game.wupper_ready else 0)+(1 if game.whigh_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
+	assert(game.terrain_patches.size()==5+(1 if game.southgap_ready else 0)+(1 if game.wupper_ready else 0)+(1 if game.whigh_ready else 0)+(1 if game.wtop_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
 	print("PASS two seams 898 exact heights, 385 far and 392 detail normals, ",rays," collision rays error ",max_err," max resident ",max_live)
 	quit()

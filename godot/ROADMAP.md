@@ -890,3 +890,27 @@ bez kontaktu, max. odchylka 1,192 m. Opakované
 silniční kontroly 3 112 m při 30/60 Hz bez boční
 kolize. Byte-identická reprodukce posledního balíčku.
 Grafické QA/Windows FPS nadále neověřeny.
+
+### Etapa 14 / Pod Šimlem a Křižíkova, severozápad
+Obdélník [-984, -738, 40, 30], východní hranou k
+původnímu městu, jižní k J. Šlosara. Západní pás nyní
+souvislý 1 024 × 3 840 m. Celkem 32,047104 km² terénu.
+64 dlaždic, 112 vnitřních hran, 385 + 513 přesných
+hraničních výšek. Východní korekce max0,1183 m,
+společná jižní bez korekce. Východní maska
+6 143/6 144 přesných texelů a jižní 8 192/8 192.
+Východní 3 silniční, 1 vodní průřez, jižní 8 silničních,
+3 pěší a 2 vodní průřezy, všechny párově shodné.
+Jižní barevná hrana 512/512 přesně; 513 vzdálených
+a 520 detailních normál, 24 přesných kolizních paprsků,
+max. 9 aktivních dlaždic v testu. Obě deaktivace
+nezávislé a pěší průchod po Křižíkově tam i zpět.
+192 vnějších a 1 vnitřní kandidát, 179 uložených,
+14 source holdů, 4 další překryvné runtime holdy;
+175 aktivních objemů (3 112 trojúhelníků), 175
+střešních a 175 bočních fyzikálních průsečíků
+a skutečná kolize postavy/auta na vhodném přístupu.
+M → K na zdrojové Křižíkově 182523881, také Pod
+Šimlem 91760984, 4 jízdy / 898 m při 30/60 Hz
+bez bočního kontaktu. Byte-identické zdrojové
+terénní a geometrické soubory. Nové místní NPC čekají.

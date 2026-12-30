@@ -35,6 +35,9 @@ var scentral_available=false
 var southgap_available=false
 var wupper_available=false
 var whigh_available=false
+var wtop_available=false
+const WTOP_START=Vector3(-1312.6991,0,-1119.9913)
+const WTOP_YAW=-2.6508853274766175
 const WHIGH_START=Vector3(-1638.2699,0,-350.1117)
 const WHIGH_YAW=2.4552791662214486
 const WUPPER_START=Vector3(-1119.8121,0,45.7222)
@@ -140,6 +143,10 @@ func _draw():
 		var at=project(WHIGH_START)
 		draw_circle(at,10,Color("193141"))
 		draw_string(font,at+Vector2(-4,5),"L",-1,-1,14,Color("d9efa5"))
+	if wtop_available:
+		var at=project(WTOP_START)
+		draw_circle(at,10,Color("193141"))
+		draw_string(font,at+Vector2(-4,5),"K",-1,-1,14,Color("d9efa5"))
 	for i in 8:
 		var s=STOPS[i+page*8]
 		var at=project(Vector3(s[1],0,s[2]))
@@ -155,6 +162,7 @@ func _draw():
 	draw_circle(p,10,Color("112125"))
 	draw_colored_polygon(PackedVector2Array([p+dir*9,p-dir*5+side*6,p-dir*3,p-dir*5-side*6]),Color("eeff8d"))
 	if not rail_studies.is_empty():draw_string(font,Vector2(16,380),"Šedá trať: koleje bez provozu",-1,-1,12,Color("9fa8ad"))
+	if wtop_available:draw_string(font,Vector2(165,345),"K Křižíkova",-1,-1,13,Color("d9efa5"))
 	if whigh_available:draw_string(font,Vector2(16,345),"L J. Šlosara",-1,-1,13,Color("d9efa5"))
 	if wupper_available:draw_string(font,Vector2(165,362),"J Selská",-1,-1,13,Color("d9efa5"))
 	if southgap_available:draw_string(font,Vector2(16,362),"N Jižní spoj",-1,-1,13,Color("d9efa5"))

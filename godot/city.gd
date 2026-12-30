@@ -68,6 +68,10 @@ var whigh=preload("res://height_patch.gd").new()
 var whigh_ready=false
 var whigh_buildings=preload("res://south_buildings.gd").new()
 var whigh_buildings_ready=false
+var wtop=preload("res://height_patch.gd").new()
+var wtop_ready=false
+var wtop_buildings=preload("res://south_buildings.gd").new()
+var wtop_buildings_ready=false
 var west_buildings=preload("res://south_buildings.gd").new()
 var west_buildings_ready=false
 const BASE_WORLD=Rect2(-1070,-1808,6400,3840)
@@ -292,6 +296,11 @@ func disable_patch(key:String):
 		if whigh_buildings_ready:whigh_buildings.follow(Vector2(9000,9000))
 		whigh_buildings.hide()
 		life.disable_population("whigh")
+	if key=="wtop":
+		wtop_ready=false
+		district.wtop_available=false
+		if wtop_buildings_ready:wtop_buildings.follow(Vector2(9000,9000))
+		wtop_buildings.hide()
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -527,6 +536,7 @@ func prioritize(point):
 	if southgap_ready and southgap_buildings_ready:southgap_buildings.follow(Vector2(focus.x,focus.z))
 	if wupper_ready and wupper_buildings_ready:wupper_buildings.follow(Vector2(focus.x,focus.z))
 	if whigh_ready and whigh_buildings_ready:whigh_buildings.follow(Vector2(focus.x,focus.z))
+	if wtop_ready and wtop_buildings_ready:wtop_buildings.follow(Vector2(focus.x,focus.z))
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
@@ -751,6 +761,17 @@ func _ready():
 			push_warning("West high buildings rejected; extension disabled until restart")
 			disable_patch("whigh")
 	else:push_warning("West high extension unavailable; retaining previous city bounds")
+	wtop_ready=register_patch("wtop",wtop,"res://world/patches/westtop14","east")
+	if wtop_ready:
+		add_child(wtop_buildings)
+		var owners=south_buildings.records.duplicate()
+		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings,whigh_buildings]:owners.merge(b.records)
+		wtop_buildings_ready=wtop_buildings.initialize("res://world/patches/westtop14/buildings",wtop,block_material,owners)
+		district.wtop_available=wtop_buildings_ready
+		if not wtop_buildings_ready:
+			push_warning("West top buildings rejected; extension disabled until restart")
+			disable_patch("wtop")
+	else:push_warning("West top extension unavailable; retaining previous city bounds")
 	add_child(terrain)
 	terrain.streets=region.streets
 	terrain.initialize(START)
@@ -976,6 +997,7 @@ func reset():
 	if southgap_buildings_ready:southgap_buildings.follow(Vector2(START.x,START.z))
 	if wupper_buildings_ready:wupper_buildings.follow(Vector2(START.x,START.z))
 	if whigh_buildings_ready:whigh_buildings.follow(Vector2(START.x,START.z))
+	if wtop_buildings_ready:wtop_buildings.follow(Vector2(START.x,START.z))
 	nearby_trees(START)
 	driving=false
 	player.visible=true
@@ -1140,6 +1162,17 @@ func visit_whigh():
 	interact()
 	suspension(1.,0.,0.)
 
+func visit_wtop():
+	if not wtop_ready or not wtop_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.WTOP_START)
+	car.rotation.y=district.WTOP_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
 func board(express):
 	jump_requested=false
 	if express:
@@ -1226,6 +1259,8 @@ func _unhandled_input(e):
 				if district.visible:visit_wupper()
 			KEY_L:
 				if district.visible:visit_whigh()
+			KEY_K:
+				if district.visible:visit_wtop()
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)
