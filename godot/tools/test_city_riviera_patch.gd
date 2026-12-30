@@ -42,7 +42,7 @@ func run():
 	game.disable_patch("riviera")
 	assert(not game.riviera_ready and not game.district.riviera_available)
 	assert(not game.playable(Vector3(820,0,2080)))
-	assert(game.terrain_patches.size()==(4 if game.reast_ready else 3)+(1 if game.scentral_ready else 0)+(1 if game.southgap_ready else 0)+(1 if game.wupper_ready else 0)+(1 if game.whigh_ready else 0)+(1 if game.wtop_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
+	assert(game.terrain_patches.size()==(4 if game.reast_ready else 3)+(1 if game.scentral_ready else 0)+(1 if game.southgap_ready else 0)+(1 if game.wupper_ready else 0)+(1 if game.whigh_ready else 0)+(1 if game.wtop_ready else 0)+(1 if game.dobraeast_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
 	assert(game.riviera.resident.is_empty() and game.riviera_buildings.resident.is_empty())
 	print("PASS Riviera 513 exact samples, ",rays," seam rays, error ",max_err," max resident ",max_live,", ",water," water samples, safe removal")
 	quit()

@@ -927,3 +927,27 @@ objemových vzorků chodců, 3 skutečná otočení a pohyb.
 Max. 9/5 chodců, starší populace beze změny. Zdrojový
 balíček byte-identický, opakované 898m silniční testy
 po vegetaci a severozápadní pěší napojení ověřeny.
+
+### Etapa 14 / Dobrá-Vrchy, východní výřez
+Obdélník [6440, 798, 7464, 1566], západní hranou
+k původnímu městu; celkem 32,833536 km². Rozšířené
+celkové mapové měřítko pro obě strany města. 64
+dlaždic, 112 vnitřních hran, 385 přesných hraničních
+výšek, korekce max0,00005 m. 6 142/6 144 přesných
+texelů překryvu, max1/255; jeden ověřený silniční
+průřez, žádný nový párový pěší/vodní průřez.
+24 skutečných kolizních paprsků přes západní hranu
+bez výškové chyby, max. 6 rezidentů; ověřené bezpečné
+odpojení i přepočet mapy. Pěší průchod po zdrojové
+obslužné komunikaci 303497953 tam a zpět; povrch
+v mapových datech není uveden, netvrdí se asfalt.
+42 aktivních zástupných objemů z 44 půdorysů,
+2 přesahy hold; 42 střešních a 42 bočních průsečíků
+a skutečná kolize postavy/automobilu s budovou.
+M → O na Dobrá - Vrchy (39370218). Ověřeno
+osm průjezdů / 3 484 m při 30 i 60 Hz na čtyřech
+zdrojových komunikacích (303497953, 39370218,
+41571959, 434825120), bez bočních kontaktů.
+69 + 2 souborů byte-identicky reprodukováno.
+Nová místní populace zatím čeká, neověřené detaily
+budov a grafické QA zůstávají.

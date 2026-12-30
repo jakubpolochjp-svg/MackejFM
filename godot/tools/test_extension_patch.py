@@ -31,17 +31,22 @@ def reproduce(source,inner,world,patch='west14'):
     expected=world/'patches'/patch
     with tempfile.TemporaryDirectory() as td:
         dest=pathlib.Path(td)
-        rect=(-984,2334,40,3102) if patch=='west14' else (1576,3102,2600,3870)
+        rect={'west14':(-984,2334,40,3102),'riviera14':(1576,3102,2600,3870),'dobraeast14':(6440,798,7464,1566)}[patch]
         h,s=run(source,inner,world,dest,rect)
-        assert h['tileCount']==64 and h['exactOldSeamSamples']==(385 if patch=='west14' else 513) and h['exactSharedTileEdges']==112
+        assert h['tileCount']==64 and h['exactOldSeamSamples']==(385 if patch in ('west14','dobraeast14') else 513) and h['exactSharedTileEdges']==112
         assert s['overlapMatchPercent']>99.9 and max(s['overlapChannelMaxDelta'])<=1
         if patch=='west14':
             assert s['roadSeamSegmentsOld']==s['roadSeamSegmentsNew']==s['roadSeamSegmentsPaired']==14
             assert s['walkSeamSegmentsOld']==s['walkSeamSegmentsNew']==s['walkSeamSegmentsPaired']==8
-        else:
+        elif patch=='riviera14':
             assert s['roadSeamSegmentsOld']==s['roadSeamSegmentsNew']==s['roadSeamSegmentsPaired']==7
             assert s['walkSeamSegmentsOld']==s['walkSeamSegmentsNew']==12 and s['walkSeamSegmentsPaired']==10
             assert s['waterSeamSegmentsOld']==s['waterSeamSegmentsNew']==s['waterSeamSegmentsPaired']==3
+        else:
+            assert s['roadSeamSegmentsOld']==s['roadSeamSegmentsNew']==s['roadSeamSegmentsPaired']==1
+            assert s['walkSeamSegmentsOld']==s['walkSeamSegmentsNew']==s['walkSeamSegmentsPaired']==0
+            assert s['waterSeamSegmentsOld']==s['waterSeamSegmentsNew']==s['waterSeamSegmentsPaired']==0
+            assert s['exactOverlapPixels']==6142 and s['generatedOldOverlapPixels']==6144
         for p in dest.rglob('*'):
             if p.is_file():assert p.read_bytes()==(expected/p.relative_to(dest)).read_bytes(),str(p)
         print(f'PASS 69 byte-identical {patch} terrain/surface files, exact height seams and verified mask crossings')

@@ -72,6 +72,10 @@ var wtop=preload("res://height_patch.gd").new()
 var wtop_ready=false
 var wtop_buildings=preload("res://south_buildings.gd").new()
 var wtop_buildings_ready=false
+var dobraeast=preload("res://height_patch.gd").new()
+var dobraeast_ready=false
+var dobraeast_buildings=preload("res://south_buildings.gd").new()
+var dobraeast_buildings_ready=false
 var west_buildings=preload("res://south_buildings.gd").new()
 var west_buildings_ready=false
 const BASE_WORLD=Rect2(-1070,-1808,6400,3840)
@@ -303,6 +307,11 @@ func disable_patch(key:String):
 		if wtop_buildings_ready:wtop_buildings.follow(Vector2(9000,9000))
 		wtop_buildings.hide()
 		life.disable_population("wtop")
+	if key=="dobraeast":
+		dobraeast_ready=false
+		district.dobraeast_available=false
+		if dobraeast_buildings_ready:dobraeast_buildings.follow(Vector2(9000,9000))
+		dobraeast_buildings.hide()
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -540,6 +549,7 @@ func prioritize(point):
 	if wupper_ready and wupper_buildings_ready:wupper_buildings.follow(Vector2(focus.x,focus.z))
 	if whigh_ready and whigh_buildings_ready:whigh_buildings.follow(Vector2(focus.x,focus.z))
 	if wtop_ready and wtop_buildings_ready:wtop_buildings.follow(Vector2(focus.x,focus.z))
+	if dobraeast_ready and dobraeast_buildings_ready:dobraeast_buildings.follow(Vector2(focus.x,focus.z))
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
@@ -775,6 +785,17 @@ func _ready():
 			push_warning("West top buildings rejected; extension disabled until restart")
 			disable_patch("wtop")
 	else:push_warning("West top extension unavailable; retaining previous city bounds")
+	dobraeast_ready=register_patch("dobraeast",dobraeast,"res://world/patches/dobraeast14","west")
+	if dobraeast_ready:
+		add_child(dobraeast_buildings)
+		var owners=south_buildings.records.duplicate()
+		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings,whigh_buildings,wtop_buildings]:owners.merge(b.records)
+		dobraeast_buildings_ready=dobraeast_buildings.initialize("res://world/patches/dobraeast14/buildings",dobraeast,block_material,owners)
+		district.dobraeast_available=dobraeast_buildings_ready
+		if not dobraeast_buildings_ready:
+			push_warning("Dobra east buildings rejected; extension disabled until restart")
+			disable_patch("dobraeast")
+	else:push_warning("Dobra east extension unavailable; retaining previous city bounds")
 	add_child(terrain)
 	terrain.streets=region.streets
 	terrain.initialize(START)
@@ -1005,6 +1026,7 @@ func reset():
 	if wupper_buildings_ready:wupper_buildings.follow(Vector2(START.x,START.z))
 	if whigh_buildings_ready:whigh_buildings.follow(Vector2(START.x,START.z))
 	if wtop_buildings_ready:wtop_buildings.follow(Vector2(START.x,START.z))
+	if dobraeast_buildings_ready:dobraeast_buildings.follow(Vector2(START.x,START.z))
 	nearby_trees(START)
 	driving=false
 	player.visible=true
@@ -1180,6 +1202,17 @@ func visit_wtop():
 	interact()
 	suspension(1.,0.,0.)
 
+func visit_dobraeast():
+	if not dobraeast_ready or not dobraeast_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.DOBRAEAST_START)
+	car.rotation.y=district.DOBRAEAST_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
 func board(express):
 	jump_requested=false
 	if express:
@@ -1268,6 +1301,8 @@ func _unhandled_input(e):
 				if district.visible:visit_whigh()
 			KEY_K:
 				if district.visible:visit_wtop()
+			KEY_O:
+				if district.visible:visit_dobraeast()
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)
