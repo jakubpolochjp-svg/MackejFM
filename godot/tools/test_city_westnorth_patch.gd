@@ -28,14 +28,14 @@ func run():
 	game.busy=true
 	assert(game.south_ready and game.west_ready and game.westnorth_ready)
 	assert(game.terrain_patches.size()>=3 and game.district.extensions.size()==game.terrain_patches.size())
-	assert(game.terrain_patches.westnorth.connections=={"east":"base","south":"west"})
+	assert(game.terrain_patches.westnorth.connections.east=="base" and game.terrain_patches.westnorth.connections.south=="west")
 	assert(game.terrain_patches.west.connections.north=="westnorth")
 	assert(game.district.map_rect==Rect2(-2094,-1808,7424,4608))
 	assert(game.playable(Vector3(-1500,0,1000)))
 	assert(game.playable(Vector3(-1500,0,1263.)))
 	assert(game.playable(Vector3(-1500,0,1264.)))
 	assert(game.playable(Vector3(-1500,0,1265.)))
-	assert(not game.playable(Vector3(-1500,0,450)))
+	assert(game.playable(Vector3(-1500,0,450))==game.wupper_ready)
 	for z in range(496,1265,2):
 		var p=Vector2(-1070,z)
 		assert(game.westnorth.sample_height(p)==game.east.samples[int((z+1808)/2)*3201])

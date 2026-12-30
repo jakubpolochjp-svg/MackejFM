@@ -26,7 +26,7 @@ func run():
 	await physics_frame
 	game.busy=true
 	assert(game.southgap_ready and game.southgap_buildings_ready)
-	assert(game.terrain_patches.size()==7 and game.district.extensions.size()==7)
+	assert(game.terrain_patches.size()==7+(1 if game.wupper_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
 	assert(game.terrain_patches.southgap.connections=={"north":"base","west":"scentral","east":"south"})
 	for x in range(3538,4051,2):
 		var p=Vector2(x,2032)
@@ -95,6 +95,6 @@ func run():
 		game.disable_patch("southgap")
 		assert(game.scentral_ready and game.south_ready)
 		assert(not game.scentral.external_edges.has("east") and not game.south.external_edges.has("west"))
-	assert(game.terrain_patches.size()==6 and game.district.extensions.size()==6)
+	assert(game.terrain_patches.size()==6+(1 if game.wupper_ready else 0) and game.district.extensions.size()==game.terrain_patches.size())
 	print("PASS three seams 1027 exact heights, 770 distant/784 detailed normal pairs, ",rays," collision rays error ",max_err," max resident ",max_live,", pedestrian north round trip")
 	quit()

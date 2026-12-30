@@ -743,3 +743,29 @@ vnější vítr a železnice; mimo vůz se interiér ztiší.
 bez opakování brzdového efektu v zastavení. Test
 PCM, smyček, dynamiky hlasitosti, poloh, pause/mute,
 poslech skutečného mixu a GPU/Windows stále neověřeny.
+
+### Etapa 14 / Selská a Ondrášova, další západní výřez
+Obdélník [-984, 798, 40, 1566], východní hranou k
+původnímu městu, jižní k západnímu severnímu výřezu.
+Celkem 30,474240 km² terénu. 64 dlaždic a 112 vnitřních
+hran, 385 + 513 přesných hraničních výšek. Východní
+baked korekce max0,6703 m s přechodem 40 m; společná
+jižní hrana bez korekce. Východní maska 6 141/6 144
+přesných pixelů, max1/255, 6 silničních, 2 pěší a
+2 vodní spárované průřezy. U souseda 8 192/8 192
+přesně, 4 silniční, 2 ze 3 pěších a 1 vodní průřez,
+511/512 barevných pixelů, jeden rohový rozdíl 1/255.
+513 vzdálených a 520 detailních normál, 24 skutečných
+kolizních paprsků přes sousední hranu bez výškové chyby;
+ověřeno odstranění obou sousedů a pěší cesta po Ondrášově.
+374 vnějších a 8 vnitřních kandidátů, 369 uložených
+rekordů včetně 7 vnitřních BU v cm, 13 zdrojových holdů
++ 2 vnější překryvné náhrady zadržené runtime, 367
+aktivních dočasných objektů. 367 střešních a 367 stěnových
+průsečíků i skutečné zastavení pěší postavy a auta.
+M → J na Selskou. Dvě komunikace ze skutečných vnitřních
+zdrojových řad 27610506, 30000347, 30000344: 8 jízd
+po čtyřech úsecích / 1 772 m při 30 i 60 Hz bez
+bočního kontaktu. 69 terénních/povrchových a oba
+geometrické soubory byte-identicky reprodukovány.
+Neověřená vizuální QA, nová místní populace čeká.

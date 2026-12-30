@@ -14,7 +14,7 @@ func run():
 	assert(game.playable(Vector3(-1150,0,1800)))
 	assert(game.playable(Vector3(-1069,0,1800)))
 	assert(game.playable(Vector3(-1066,0,1800)))
-	assert(not game.playable(Vector3(-1500,0,450)))
+	assert(game.playable(Vector3(-1500,0,450))==game.wupper_ready)
 	assert(not game.playable(Vector3(-2091,0,1800)))
 	assert(not game.playable(Vector3(-1500,0,2030)))
 	assert(game.playable(Vector3(4662,0,2050)))

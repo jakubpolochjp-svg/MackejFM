@@ -3,8 +3,8 @@ import json,tempfile,pathlib,sys,shutil
 import numpy as np
 from patch_buildings import clean
 from mixed_patch_buildings import run
-def verify(outer,inner,world):
- world=pathlib.Path(world);expected=world/'patches/westnorth14/buildings'
+def verify(outer,inner,world,patch="westnorth14"):
+ world=pathlib.Path(world);expected=world/'patches'/patch/'buildings'
  with tempfile.TemporaryDirectory() as td:
   root=pathlib.Path(td)
   for name in ['height','surface']:shutil.copytree(expected.parent/name,root/name)
@@ -22,7 +22,11 @@ def verify(outer,inner,world):
    else:
     r=wm[id];p=clean(np.rint(np.array(r[2][0])*100).astype(int).reshape(-1).tolist())
     assert flat==[v for a,b in p for v in (a,b)] and h==round((r[4]-r[3])*10,4)
-  assert counts=={'OB':151,'BU':14}
-  assert doc['centroidCandidates']==175 and len(doc['held'])==10 and len(doc['innerBoundaryOwners'])==9
-  print('PASS 165 exact source records, including 14 inner BU at centimetre precision; 10 source holds; byte-identical rebuild')
-if __name__=='__main__':verify(*sys.argv[1:4])
+  if patch=='westnorth14':
+   assert counts=={'OB':151,'BU':14}
+   assert doc['centroidCandidates']==175 and len(doc['held'])==10 and len(doc['innerBoundaryOwners'])==9
+  else:
+   assert counts=={'OB':362,'BU':7}
+   assert doc['centroidCandidates']==382 and len(doc['held'])==13 and len(doc['innerBoundaryOwners'])==4
+  print(f'PASS {sum(counts.values())} exact source records, including {counts["BU"]} inner BU at centimetre precision; {len(doc["held"])} source holds; byte-identical rebuild')
+if __name__=='__main__':verify(*sys.argv[1:])
