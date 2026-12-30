@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 37 – původní model Dobrovského 1950.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 38 – původní východní a jižní podloubí, bezpečný výstup na nízký práh.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -33,6 +33,12 @@ Dvě existující veřejné studie Daisy přeneseny atomicky, s původní přesn
 ## Etapa 37 – Dobrovského 1950
 
 Veřejná existující samostatná pracovní studie Daisy, zdrojový GLB a gzip shoda SHA; zachováno 11 původních textur a sklo s původní roughness .23. Vizuální geometrie 430 trojúhelníků. Původní mapový proxy půdorys měl shodu IoU 91,24 %, proto je použit stejný přesný selektivní mechanismus jako u 714/715: pouze vlastní kolizní trojúhelníky nahrazeny 464 trojúhelníky zdrojového exteriéru a nízké obrysové hranice. 132 zdrojových kontrolních vzorků bez konfliktu s mapovanou silnicí či vodou, žádný překryv jiného mapového domu, kolizní geometrie ostatních vlastníků beze změny. Fyzický dotaz na střechu v oblasti chybějícího původního proxy, dotaz na zeď i skutečné zastavení chůze ověřeny při 30/60 Hz. Celkem 920 detailních objektů. Další dva modely ze stejného zdrojového manifestu jsou zadržené a nebyly importovány. Windows/GPU a 30 FPS neověřeno.
+
+## Etapa 38 – původní tři domy s podloubím náměstí Svobody
+
+Převzaty tři původní domy s ověřenou průchozí arkádou: východní řada č. 3 a 7 a jižní řada č. 14 (mapové ID OB.47678290, OB.47678336, OB.47658510). 2 145 přesných zobrazovaných i kolizních zdrojových trojúhelníků, zachované originální barvy, textury a průchozí otvory. Nahrazeny výhradně původní uzavřené kolize těchto vlastníků, okolní domy a terén zachovány. 6 skutečných vstupů a 6 souvislých průchodů podloubím včetně zpátečního směru po odnačtení a opětovném načtení ověřeny při 30 i 60 Hz. Celkem 923 detailních objektů. Zdroje západních 12 domů jsou skutečně připravené, ale průchod čeká vlastní fyzikální kontrolu.
+
+Při chůzi nyní funguje i bezpečný malý práh: pouze při chůzi na zemi, fyzikální test úplné kapsle nahoru, dopředu a ke skutečné podpěře; maximální stoupnutí 0,32 m, dopředná zkouška omezena na 0,25 m. Nejde o přeskočení stěny, nepoužívá se ve vzduchu ani ve vozidle. Zkušební obrubník 0,24 m překonán, vysoká stěna 0,70 m a nízký strop průchod blokují při 30/60 Hz. Stávající skok, kolize a mise zachovány. Windows/GPU a 30 FPS neověřeno.
 
 ## Co vyzkoušet nejdřív
 

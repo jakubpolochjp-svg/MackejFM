@@ -1568,3 +1568,9 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 ## Blok 37 – Dobrovského 1950
 - Poslední samostatná veřejná studie bez explicitního release gate z kontrolovaného indexu. 430 vizuálních trojúhelníků, 11 zdrojových obrazových textur a původní roughness skla .23. 464 selektivních zdrojových kolizních trojúhelníků, nulový cizí mapový překryv/132 vzorků bez kolize s rastry. Dva další členové manifestu zůstávají zadržení.
 - Fyzická střecha ve zdrojové-only oblasti a stěna, skutečné zastavení postavy 30/60 Hz a přesná zachovaná kolize ostatních budov v bloku. 920 detailních modelů. Žádné tvrzení o přesném as-built modelu nebo Windows FPS.
+
+
+## Blok 38 – tři původní východní a jižní arkády
+- Přímý převod původních tří veřejných arkádových domů s aktuální originální geometrií (2 145 trojúhelníků), přesná selektivní výměna kolize pouze jejich vlastních uzavřených fallbacků za skutečný zdrojový povrch. Šest vstupů a šest souvislých průchodů za sloupy a ven na náměstí, včetně opačného směru po odnačtení a načtení při 30/60 Hz. 923 detailních objektů.
+- Bezpečný malý fyzický práh pro chůzi na zemi; přesná zkouška kapsle nahoru, vpřed, dolů, skutečná podporovaná podlaha. 0,24m práh průchod, .70m stěna a nízký strop neprůchozí, obě frekvence. Skok zachován, bez asistence ve vzduchu či vozidle.
+- Západní původní podloubí (12 domů) připraveno ze zdrojového HTML, průchod zatím nepřenesen bez testu.

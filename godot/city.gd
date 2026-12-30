@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="37 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="38 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -1856,9 +1856,34 @@ func wet_at(p:Vector3):
 	var pz=clampi(int((p.z+1040)*2),0,4031)
 	return region.network.get_pixel(px,pz).r>.9
 
+# Physical small exterior thresholds: only grounded walking, full capsule
+# clearance up/forward/down and a genuine supported landing. No wall
+# teleport, no jump assist, no car/train change.
+func try_walk_threshold(direction:Vector3,remaining:float)->bool:
+	if remaining<.006 or not player.is_on_floor():return false
+	var origin=player.transform
+	var obstacle=KinematicCollision3D.new()
+	if not player.test_move(origin,direction*maxf(remaining,.13),obstacle) or obstacle.get_normal().y>=.71:return false
+	var lifted=origin;lifted.origin+=Vector3.UP*.32
+	if player.test_move(origin,Vector3.UP*.32):return false
+	var forward=direction*minf(remaining+.18,.25)
+	if player.test_move(lifted,forward):return false
+	lifted.origin+=forward
+	var down=KinematicCollision3D.new()
+	if not player.test_move(lifted,Vector3.DOWN*.43,down):return false
+	if down.get_normal().y<.71:return false
+	var landing=lifted.origin+down.get_travel()
+	var rise=landing.y-origin.origin.y
+	if rise<.018 or rise>.32:return false
+	player.position=landing
+	player.velocity=Vector3.DOWN*2.
+	player.move_and_slide()
+	return player.is_on_floor()
+
 func motion(dt,throttle,steer,brake,run):
 	var body=car if driving else player
 	var previous=speed
+	var step_dir=Vector3.ZERO;var step_budget=0.
 	if driving:
 		jump_requested=false
 		drive(dt,throttle,steer,brake)
@@ -1867,6 +1892,8 @@ func motion(dt,throttle,steer,brake,run):
 		var vertical=player.velocity.y
 		var grounded=player.is_on_floor()
 		var launched=jump_requested and grounded
+		if grounded and not launched and dir.length_squared()>.1:
+			step_dir=dir;step_budget=(5.6 if run else 2.45)*dt
 		jump_requested=false
 		if launched:
 			vertical=JUMP_SPEED
@@ -1885,6 +1912,9 @@ func motion(dt,throttle,steer,brake,run):
 	block_material.set_shader_parameter("night",cycle.night)
 	var last=body.position
 	body.move_and_slide()
+	if not driving and step_budget>0.:
+		var remaining=step_budget-maxf(0.,(player.position-last).dot(step_dir))
+		try_walk_threshold(step_dir,remaining)
 	var wet=wet_at(body.position)
 	if wet and bridge_at(body.position).is_empty():
 		body.position=last

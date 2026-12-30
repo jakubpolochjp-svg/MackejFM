@@ -44,6 +44,12 @@ func initialize(loader,region,material):
 	if FileAccess.file_exists("res://world/daisy_collision_sources.fm"):
 		var d=JSON.parse_string(FileAccess.get_file_as_string("res://world/daisy_collision_sources.fm"))
 		assert(d.schema==1);owner_collision_records=d.blocks
+	if FileAccess.file_exists("res://world/legacy_arcade_collision_sources.fm"):
+		var d=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_arcade_collision_sources.fm"))
+		assert(d.schema==1)
+		for key in d.blocks:
+			assert(not owner_collision_records.has(key),key)
+			owner_collision_records[key]=d.blocks[key]
 	for rec in JSON.parse_string(FileAccess.get_file_as_string("res://world/suburbs.fm")):
 		var parts=rec[0].split("_")
 		populated[Vector2i(int(parts[1]),int(parts[2]))]=rec[0]
