@@ -1609,3 +1609,8 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Aktuální WFS ČÚZK: všech 28 zbývajících mapových vlastníků přesně přiřazeno právnímu objektu. Nový DMP OK nativní 0,5 m (série 2024–2025), nikoli nepřesná interpolace původní DMP1G 2009–2013.
 - RÚIAN 99622751 a Na Štěpnici 2138: trvale opravený právní obrys a dominantní střecha, 54/60 a 671/719 nativních vzorků do 20 cm od roviny. 44 nových trojúhelníků, 68 chybných odstraněno, 71 sousedních v původním pořadí beze změny. Geometricky a fyzicky ověřené pracovní hmoty se dvěma neutrálními materiály; fasády zůstávají neověřené.
 - Ověření Godot: 4 paprsky, 2 zastavení postavy při 30 a 60 Hz; nepočítat mezi 135 registrovaných detailních objektů. Zóna 163 vlastníků, 135 detailů, 2 pracovní měřené hmoty a 26 ostatních zástupných objektů; všech 28 k fasádnímu dopracování. Zámecká zóna stále aktivní; další konkrétní kontrola Hasičská 3036 a Na Štěpnici 1265.
+
+## Blok 46 – odstranění plošných fleků, hlášených uživatelem
+- Stejná skutečná scéna Godot 4.7.2 Compatibility: fleky zůstaly při vypnutých stínech i bez AO vertex barev, ze stejné geometrie zmizely po opravě druhého ručního obrácení normály v shaderech. Engine automaticky řeší `cull_disabled` + `DO_SIDE_CHECK`. Opraveny detailní a blokové fasády, jejich původní materiálové vlastnosti beze změny.
+- Grafické fixované kamery v Zámecké zóně na Mesa llvmpipe s původními texturami a stíny. Přidána grafická regrese protilehlého windingu, která umí znovu reprodukovat historickou chybu. Žádné tvrzení o výkonu cílového GPU/Windows.
+- Práce na městě nepřeskakuje: 135 detailních registrovaných objektů, 28 fasád stále čeká na dopracování. Rozpracovaná přesná víceúrovňová střecha Hasičská 3036 zůstává samostatný pracovní krok.

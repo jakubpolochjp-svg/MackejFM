@@ -17,8 +17,8 @@ void vertex() {
 
 void fragment() {
 	vec3 n = normalize(NORMAL);
-	if (!FRONT_FACING) n = -n;
-	NORMAL = n;
+	// With cull_disabled, Godot already flips back-facing normals before
+	// fragment(). A second inversion darkens entire wall polygons.
 	vec3 reflection = mat3(INV_VIEW_MATRIX) * reflect(-VIEW,n);
 	float facing = clamp(dot(n,VIEW),0.0,1.0);
 	float edge = pow(1.0-facing,4.0);
