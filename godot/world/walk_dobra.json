@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "walk_dobra_platform",
+  "name": "Dobrá nástupiště",
+  "source": "Verified current map stop 6 car exit; archived test_dobra_station_access.gd and test_dobra_map_walk.gd; footway 436173770 and fitted game platform, not a surveyed ramp",
+  "mapCarExit": [
+    4823.001,
+    10.86409,
+    1695.072
+  ],
+  "roadCarExit": [
+    4825.47,
+    10.78692,
+    1680.02
+  ],
+  "approach": [
+    4817.6,
+    10.62,
+    1680.97
+  ],
+  "lower": [
+    4822.919,
+    10.54266,
+    1660.646
+  ],
+  "landing": [
+    4824.058,
+    11.06399,
+    1656.603
+  ],
+  "platform": [
+    4834.007,
+    11.1235,
+    1658.075
+  ],
+  "reward": 50
+}

@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Vývojová větev, etapa 22 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Vývojová větev, etapa 23 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -44,6 +44,12 @@ Zdrojově označené body se shodují s dříve fyzicky prošlou trasou; při 30
 Oprava souběžného čtení sdílených textur při streamování: před úpravou se při zátěžovém testu čtyř dekódovacích vláken objevily tři nesouhlasící obrázky ze 768 načtení a varování nedokončeného JPEG. Čtení stejného souboru (seek/read) a slabá material cache jsou nyní uzamčené po krátkých kritických sekcích. Po opravě prošlo 768 přesných digestů 64 různých textur i 128 souběžných hlavních uploadů, bez změny zdrojových obrázků.
 
 U 145 přesně auditovaných PBR ploch Daisy vznikají nyní jen tři shodné sdílené varianty materiálu (místo 145 samostatných objektů), s identickou drsností, metalicitou, alfa režimem, barvami a texturou. Slabé reference umožní uvolnění streamovaných objektů. Ověření 886 modelů, 4 723 texturovaných ploch, 22 výslovných průhledných ploch a 154 přesných Daisy modelů. Izolovaná tvorba těchto variant v headless testu klesla přibližně z 27–37 na 2–3 ms; nejde o měření celé scény, GPU ani výsledných FPS. Na mapě a modelech se nic prostorově nemění.
+
+## Vývoj po checkpointu 18:00 • etapa 23
+
+**Dobrá:** M → 6, bezpečně zastav a E vystup; poblíž ověřeného přístupu se nabídne pěší úkol na nástupiště. Zelené body vedou po veřejném přístupu a přes oba konce herní rampy; vyžaduje se skutečné dosažení horní úrovně nástupiště, nestačí běžet pod ním. Za první dokončení 50 bodů (celkem nyní až 1 350), oddělené `.station` uložení zachová dřívější postup. Úkol funguje i po reálné jízdě autem z Místku, bez přesunu vlaku ani umělého přeskoku k nástupišti. Kontrolní body pěších/automobilových úkolů používají krátké originální UI upozornění, respektuje F6 a hlasitost.
+
+Fyzicky ověřeno 57 m od standardního mapového startu (při řízení podle ukazatele ~51 m) v živém městě; navíc spojitý výlet autem 6,93 km v klidném testovacím režimu, zabrzdění, normální výstup a dalších ~32 m pěšky se zapnutým provozem v Dobré. 30/60 Hz, žádné NPC kontakty, 250 + 50 bodů. Vlaková služba a velikost mapy beze změny. Tato nová funkce je zdrojová, nemění testovací vydání 18:00.
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 

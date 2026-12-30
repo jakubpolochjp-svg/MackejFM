@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="22 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="23 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -1077,7 +1077,7 @@ func interface():
 	task_hud.add_theme_font_size_override("font_size",14)
 	task_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	task_hud.text=tasks.message()
-	frame_hud.position=Vector2(830,330)
+	frame_hud.position=Vector2(830,352)
 	frame_hud.add_theme_font_size_override("font_size",14)
 	frame_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	frame_hud.hide()
@@ -1215,6 +1215,9 @@ func interact():
 			player.visible=true
 			driving=false
 			speed=0
+			if walk_task.begin_station(player.position,train.dobra_access):
+				road_task.cancel()
+				update_walk_marker()
 			break
 
 func visit(index):
@@ -1298,6 +1301,7 @@ func visit_mistek_center():
 	car.rotation.y=mistek_square.car_yaw
 	player.position=on_floor(mistek_square.pedestrian_start)
 	prioritize(player.position)
+	walk_task.initialize()
 	walk_task.begin(player.position)
 	update_walk_marker()
 	suspension(1.,0.,0.)
@@ -1908,18 +1912,23 @@ func update_walk_marker():
 		walk_marker.hide();walk_marker_index=-1;return
 	if walk_marker_index!=walk_task.index:
 		walk_marker_index=walk_task.index
-		walk_marker.position=on_floor(walk_task.next_point())+Vector3.UP*2.35
+		var p=walk_task.next_point()
+		walk_marker.position=(p if walk_task.task_id==walk_task.STATION_ID else on_floor(p))+Vector3.UP*2.35
 		walk_marker.text="◆  %d/%d"%[walk_task.index+1,walk_task.checkpoints.size()]
 	walk_marker.visible=not district.visible
 
 func update_walk_task(dt):
+	var previous=walk_task.index
 	var id=walk_task.advance(player.position,not driving and not train.riding and not bus_pilot.riding and not drift.active,player.is_on_floor(),dt)
 	if not id.is_empty() and tasks.award_walk(id):city_sound.effect("confirm","ui",Vector3.ZERO,.45)
+	elif walk_task.active and walk_task.index>previous:city_sound.effect("ui","ui",Vector3.ZERO,.19)
 	update_walk_marker()
 
 func update_road_task(dt):
+	var previous=road_task.checkpoint
 	var id=road_task.advance(car.position,driving,speed,dt)
 	if not id.is_empty() and tasks.award_drive(id):city_sound.effect("confirm","ui",Vector3.ZERO,.45)
+	elif road_task.active and road_task.checkpoint>previous:city_sound.effect("ui","ui",Vector3.ZERO,.19)
 
 func toggle_frame_benchmark():
 	if not frame_monitor.enabled:

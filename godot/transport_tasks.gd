@@ -5,6 +5,7 @@ const BUS_LINES=["309","310"]
 const RAIL_LINES=["rail_fm_dobra","rail_dobra_fm"]
 const DRIVE_LINES=["car_mistek_dobra","car_dobra_mistek"]
 const WALK_LINES=["walk_mistek_square"]
+const STATION_LINES=["walk_dobra_platform"]
 const LINES=BUS_LINES+RAIL_LINES
 const REWARD=80
 const RAIL_REWARD=150
@@ -14,6 +15,7 @@ const SAVE_PATH="user://transport_progress_v1.cfg"
 var completed: Array[String]=[]
 var drive_completed: Array[String]=[]
 var walk_completed: Array[String]=[]
+var station_completed: Array[String]=[]
 var active_line=""
 var start_distance=0.
 var previous_distance=0.
@@ -23,15 +25,18 @@ var notice=""
 var save_ok=true
 var drive_save_ok=true
 var walk_save_ok=true
+var station_save_ok=true
 var path=""
 var drive_path=""
 var walk_path=""
+var station_path=""
 func configure(save_path:String):
 	path=save_path
 	drive_path="" if path.is_empty() else path+".drive"
 	walk_path="" if path.is_empty() else path+".walk"
-	completed.clear();drive_completed.clear();walk_completed.clear()
-	save_ok=true;drive_save_ok=true;walk_save_ok=true
+	station_path="" if path.is_empty() else path+".station"
+	completed.clear();drive_completed.clear();walk_completed.clear();station_completed.clear()
+	save_ok=true;drive_save_ok=true;walk_save_ok=true;station_save_ok=true
 	cancel()
 	notice=""
 	if path.is_empty():return
@@ -58,6 +63,13 @@ func configure(save_path:String):
 			if walks!=null:notice="Pěší postup obnoven ze zálohy"
 		if walks!=null:walk_completed=walks
 		else:notice="Pěší postup nelze načíst";walk_save_ok=false
+	if FileAccess.file_exists(station_path) or FileAccess.file_exists(station_path+".bak"):
+		var stations=_read_file(station_path,STATION_LINES)
+		if stations==null:
+			stations=_read_file(station_path+".bak",STATION_LINES)
+			if stations!=null:notice="Postup nástupiště obnoven ze zálohy"
+		if stations!=null:station_completed=stations
+		else:notice="Postup nástupiště nelze načíst";station_save_ok=false
 
 func points()->int:
 	var bus_count=0
@@ -66,7 +78,7 @@ func points()->int:
 	for line in completed:
 		if line in BUS_LINES:bus_count+=1
 		elif line in RAIL_LINES:rail_count+=1
-	return bus_count*REWARD+rail_count*RAIL_REWARD+(TOUR_BONUS if bus_count==2 else 0)+(RAIL_BONUS if rail_count==2 else 0)+drive_count*250+(100 if drive_count==2 else 0)+walk_completed.size()*100
+	return bus_count*REWARD+rail_count*RAIL_REWARD+(TOUR_BONUS if bus_count==2 else 0)+(RAIL_BONUS if rail_count==2 else 0)+drive_count*250+(100 if drive_count==2 else 0)+walk_completed.size()*100+station_completed.size()*50
 
 func _read_file(file:String,allowed:Array):
 	var cfg=ConfigFile.new()
@@ -165,6 +177,14 @@ func award_drive(id:String)->bool:
 	return true
 
 func award_walk(id:String)->bool:
+	if id in STATION_LINES:
+		if id in station_completed:
+			if not station_save_ok:station_save_ok=_save_ids(station_path,station_completed,STATION_LINES)
+			return false
+		station_completed.append(id);station_save_ok=_save_ids(station_path,station_completed,STATION_LINES)
+		notice="+50 bodů • Dobrá nástupiště"
+		if not station_save_ok:notice+=" • uložení se nezdařilo"
+		return true
 	if not id in WALK_LINES:return false
 	if id in walk_completed:
 		if not walk_save_ok:walk_save_ok=_save_ids(walk_path,walk_completed,WALK_LINES)
@@ -183,6 +203,7 @@ func message()->String:
 	var car_in="✓" if DRIVE_LINES[1] in drive_completed else "○"
 	var lines="MÍSTNÍ ÚKOLY  •  %d bodů  •  F5 skrýt\n%s 309 Frýdlantská → Ostravská\n%s 310 Ostravská → Frýdlantská\n%s Vlak Frýdek-Místek → Dobrá\n%s Vlak Dobrá → Frýdek-Místek\n%s Auto Místek → Dobrá\n%s Auto Dobrá → Místek"%[points(),outbound,inbound,railway_out,railway_in,car_out,car_in]
 	lines+="\n%s Pěšky náměstí Svobody → auto"%("✓" if WALK_LINES[0] in walk_completed else "○")
+	lines+="\n%s Pěšky Dobrá nástupiště"%("✓" if STATION_LINES[0] in station_completed else "○")
 	if not active_line.is_empty() and not invalid:
 		lines+="\nProbíhá: %s • %.0f m"%["vlak" if active_line in RAIL_LINES else active_line,ridden]
 	elif not notice.is_empty():lines+="\n"+notice

@@ -1422,3 +1422,20 @@ Celý katalog 886 modelů/5 609 ploch/4 723 texturovaných/
 401 LOD ploch/3 405 057 trojúhelníků, audit 154 Daisy modelů
 s 1 716 texturovanými a 145 scalar PBR plochami, 16 modelů
 22 BLEND ploch, všechny doložené kontroly prošly.
+
+### Etapa 23 / dostupné nástupiště Dobrá jako pěší mise
+Po běžném výstupu z auta nabídka pěšího úkolu pouze u ověřeného
+přístupu 436173770. 5 bodů od mapové pozice, 4 od přímého
+příjezdu k přístupu; poslední dva konce rampy mají těsnější
+poloměry .8/.65 m, v cíli musí postava dosáhnout horní úrovně
+(±.25 m). Neprojde prostým přesunem pod nástupiště.
+30/60 Hz s 14 NPC od M→6 a E: 57,18/57,09 m po zdrojových
+bodech, 50,71/50,67 m podle skutečného ukazatele, bez kontaktů.
+Spojitá jízda z Místku ~6 930 m bez NPC, zabrzdění a normální
+výstup, další 31,99/32,00 m živou chůzí na nástupiště s až 14 NPC;
+250+50 bodů a žádné boční/NPC kontakty při 30 i 60 Hz.
+Nový oddělený `.station` soubor; unit test ověřil byte-identické
+staré transport, .drive, .walk, unikátní 50 bodů a výškový limit.
+Krátká UI odezva na postupný bod, nikoli nová externí hudba.
+Herní vizuál Windows, skutečné FPS a plné živé silniční průjezdy
+v obou směrech ještě čekají.
