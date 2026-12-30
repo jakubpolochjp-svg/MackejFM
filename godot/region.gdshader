@@ -3,10 +3,11 @@ render_mode cull_disabled;
 #include "res://network.gdshaderinc"
 uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D relief : filter_linear, repeat_disable;
+uniform float north = 1040.;
 uniform float spacing = 1.;
 varying vec2 world_uv;
 void vertex() {
-	vec2 metres=(MODEL_MATRIX*vec4(VERTEX,1.)).xz+vec2(1070.,1040.);
+	vec2 metres=(MODEL_MATRIX*vec4(VERTEX,1.)).xz+vec2(1070.,north);
 	vec2 texel=vec2(1.)/vec2(textureSize(relief,0));
 	vec2 uv=(metres/spacing+.5)*texel;
 	VERTEX.y=textureLod(relief,uv,0.).r;

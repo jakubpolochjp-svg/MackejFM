@@ -6,6 +6,12 @@ Samostatný prototyp pro Godot 4.7.2, renderer Compatibility. Výchozí hra v HT
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
 
+## Prototyp 08
+
+Stiskni M a pak Tab. Otevřeš druhou stránku mapy. Číslem 1 vybereš Lubojackého, 2 Zátiší, 3 Horní, 4 Okružní, 5 Jiřího z Poděbrad, 6 Těšínskou, 7 Mikoláše Alše a 8 Střelniční. Mapa má celkem 16 startovních bodů. Vlak je stále pod číslem 9.
+
+Výřez má 6 400 × 3 840 m (24,58 km²). Z původní hry přibylo 734 modelů včetně podkladů DOT, dohromady je v projektu 886 detailních modelů. Na dálku je nahrazují jednoduché objemy, u šesti doplňkových staveb se vykresluje jen blízký model. Při načítání se nová fasáda může objevit s krátkým zpožděním. Kolize běžných budov zůstávají na mapovém půdorysu. Ne všechny domy mají zpracovaný vchod. Tvary 1 708 střech u jednoduchých objemů jsou odhadem. Většina Dobré a Místku stále používá zjednodušené fasády.
+
 ## Prototyp 07
 
 M → 9 spustí jízdu Regionovou z Frýdku-Místku. Na východě mapy vlak vyráží z Dobré. Myš otáčí kameru, mezerník za jízdy přeskočí zbytek cesty a E při stání vystoupí nebo znovu nastoupí v blízkosti soupravy. Vlak jezdí i bez hráče. Po příjezdu stojí 25 sekund. Jde o herní interval, skutečný jízdní řád se nepoužívá.
@@ -35,6 +41,7 @@ godot --headless --editor --quit
 godot --headless --script tools/test_assets.gd
 godot --headless --script tools/test_terrain.gd
 godot --headless --script tools/test_region.gd
+godot --headless --script tools/test_neighborhood.gd
 godot --headless --script tools/test_corridor.gd
 godot --headless -- --check
 mkdir -p build
@@ -77,7 +84,7 @@ Celý den trvá 24 minut. Klávesou T posuneš čas o tři hodiny, takže ze sta
 Budovy se vyhledávají v sektorech po 96 metrech. Vzdálené varianty vynechávají drobné části podle původních dat hry. Blízké plochy terénu mají vlastní textury a načítají se na pozadí. Podrobnost se zvýší do 96 m od okraje dílu (62 m v režimu Výkon) a klesá s rezervou dalších 24 m. Mapa a vzdálené díly sdílejí menší přehledovou texturu. Fyzika používá stejnou výškovou mapu v obou režimech. Při obnově dat terénu vyžaduje land.py také SciPy a Pillow.
 
 
-## Obnova dat 06 a 07
+## Obnova dat 06 až 08
 
 Z kořene repozitáře po přípravě původního centra použij také Shapely 2.1, SciPy a Pillow. Všechny výsledky potřebné pro hraní jsou součástí projektu.
 
@@ -91,6 +98,9 @@ python godot/tools/bridges.py
 python godot/tools/corridor.py
 python godot/tools/east.py
 python godot/tools/clearance.py
+python godot/tools/streets.py
+python godot/tools/neighborhood.py
+python godot/tools/locations.py
 python godot/tools/train.py
 python godot/tools/unit.py
 ```
@@ -98,3 +108,8 @@ python godot/tools/unit.py
 ### Měření kolizí
 
 Ve verzi 07 pracuje fyzika s okolními díly 32 × 24 metrů. Srovnávací běh použil stejné soubory světa a stejných sedm startů autem. Každý start měří 40 kroků funkce motion při pevném kroku 1/60 s. Godot 4.7.2 běžel bez vykreslování v pořadí malé díly, velké díly, velké díly, malé díly. Průměr dvou běhů vyšel na 1,16 ms pro díly 32 × 24 m a 3,78 ms pro 128 × 96 m. Čas neobsahuje vykreslování, přípravu oblastí ani kompletní fyzikální krok enginu. Celkové FPS na Windows nejsou změřené.
+
+
+### Kontrola modelů 08
+
+Převod ověřuje SHA-256 každé z 251 buněk a ukládá sdílené textury do maps.fm. Zdrojové soubory zůstávají beze změny. Pro hru se barevné textury zmenšují nejvýše na 384 pixelů po delší straně. Kontrola zahrnuje načtení všech 734 modelů, jejich 1 331 980 trojúhelníků a přepínání detailu. Patnáct kamer v screenshots/08/pred a po má stejné souřadnice a denní čas. Pohledy -1 a 666 byly ve verzi 07 mimo hratelný prostor.

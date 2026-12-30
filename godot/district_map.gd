@@ -8,8 +8,17 @@ const STOPS=[
 	["Sadová",924.645,357.395,1.2375],
 	["Dobrá",4825.,1695.,.036],
 	["Slezská",2311.,1049.64,-1.608],
-	["Bezručova",-28.24,1407.42,-.68]
+	["Bezručova",-28.24,1407.42,-.68],
+	["Lubojackého",-17.96,-745.29,-2.012],
+	["Zátiší",665.94,-1667.9,1.801],
+	["Horní",-1.13,-1119.49,-.886],
+	["Okružní",1225.03,-194.74,-2.269],
+	["Jiřího z Pod.",1124.68,553.11,-1.092],
+	["Těšínská",233.54,91.57,-2.607],
+	["M. Alše",1528.86,169.69,1.242],
+	["Střelniční",815.78,-391.94,-2.375]
 ]
+var page=0
 var houses=[]
 var atlas:Texture2D
 var actor:Vector3
@@ -19,22 +28,22 @@ var rail=PackedVector2Array()
 var train=Vector3.ZERO
 
 func project(point):
-	return Vector2(16+(point.x+1070)*.07,102+(point.z+1040)*.07)
+	return Vector2(16+(point.x+1070)*.07,62+(point.z+1808)*.07)
 
 func _draw():
 	draw_rect(Rect2(0,0,480,565),Color("0c1a21ee"))
-	draw_texture_rect(atlas,Rect2(16,102,448,215),false,Color("d4d8cf"))
+	draw_texture_rect(atlas,Rect2(16,62,448,269),false,Color("d4d8cf"))
 	if rail.size()>1:
 		draw_polyline(rail,Color("263942"),4,true)
 		draw_polyline(rail,Color("ffc144"),2,true)
 		draw_circle(project(train),5,Color("ffcc36"))
 	for row in houses:
 		var spot=project(Vector3(row[2],0,row[4]))
-		draw_rect(Rect2(spot-Vector2(3,3),Vector2(6,6)),Color("674739"))
+		draw_rect(Rect2(spot-Vector2(1,1),Vector2(2,2)),Color("674739"))
 	var font=ThemeDB.fallback_font
-	draw_string(font,Vector2(16,54),"FRÝDEK-MÍSTEK    /    DOBRÁ",-1,-1,22,Color("d9efa5"))
-	for i in STOPS.size():
-		var s=STOPS[i]
+	draw_string(font,Vector2(16,45),"FRÝDEK-MÍSTEK    /    DOBRÁ" if page==0 else "FRÝDEK    /    DALŠÍ ULICE",-1,-1,22,Color("d9efa5"))
+	for i in 8:
+		var s=STOPS[i+page*8]
 		var at=project(Vector3(s[1],0,s[2]))
 		draw_circle(at,10,Color("193141"))
 		draw_string(font,at+Vector2(-4,5),str(i+1),HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("ffe4a3"))
@@ -46,6 +55,7 @@ func _draw():
 	draw_colored_polygon(PackedVector2Array([p+dir*9,p-dir*5+side*6,p-dir*3,p-dir*5-side*6]),Color("eeff8d"))
 	draw_string(font,Vector2(16,350),"9   Regionova    •    nastoupit do vlaku", -1,-1,17,Color("ffce59"))
 	draw_string(font,Vector2(16,383),"FRÝDEK-MÍSTEK   •     sever nahoře     •     M zavřít",-1,-1,15)
+	draw_string(font,Vector2(16,450),"TAB    •    další ulice     1/2" if page==0 else "TAB    •    zpět na hlavní mapu     2/2",-1,-1,16,Color("d9efa5"))
 	draw_string(font,Vector2(16,410),"Číslem 1–8 se přesuň na vybrané místo.",-1,-1,13)
 	draw_line(Vector2(390,405),Vector2(460,405),Color.WHITE,2)
 	draw_string(font,Vector2(404,425),"1 km",-1,-1,13)

@@ -6,21 +6,21 @@ O=json.loads(json.loads((src/'outer.js').read_text().split('JSON.parse(')[1].spl
 def pairs(row):return np.array(row).reshape(-1,2)/10.
 def relief():
  data=arr(O['h'],'<i2').reshape(O['gr'],O['gc']).astype('f')*.01-41
- z,x=np.indices((1537,3201),dtype='f')
- y=map_coordinates(data,[(2*z+30-O['box'][1])/10,(2*x+40-O['box'][0])/10],order=1)
+ z,x=np.indices((1921,3201),dtype='f')
+ y=map_coordinates(data,[(2*z-738-O['box'][1])/10,(2*x+40-O['box'][0])/10],order=1)
  # Match the exact district boundary and feather to the outer survey.
- w=np.clip(1.-np.hypot(np.maximum(x-1024,0),np.maximum(z-1008,0))/20,0,1)
- base=np.pad(H[::2,::2],((0,528),(0,2176)),mode='edge')
+ w=np.clip(1.-np.hypot(np.maximum(x-1024,0),np.maximum(np.maximum(z-1392,384-z),0))/20,0,1)
+ base=np.pad(H[::2,::2],((384,528),(0,2176)),mode='edge')
  y+=(base-y)*w
- y[:1009,:1025]=base[:1009,:1025]
+ y[384:1393,:1025]=base[384:1393,:1025]
  print('height',y.min(),y.max(),np.abs(np.diff(y)).max(),flush=True)
  (out/'outer.fm').write_bytes(zlib.compress(y.astype('<f4').tobytes(),4))
  return y
 def maps():
- base=Image.new('RGB',(6400,3072),'#99ab72')
+ base=Image.new('RGB',(6400,3840),'#99ab72')
  mask=Image.new('L',base.size)
  pen=ImageDraw.Draw(mask);land=ImageDraw.Draw(base)
- def px(points):return [(round(x-40),round(z-30)) for x,z in points]
+ def px(points):return [(round(x-40),round(z+738)) for x,z in points]
  area=dict(g='#87a457',k='#aaa99e',r='#b8b2a1',a='#b7ad76',f='#537338',p='#8da060',s='#89ae70',i='#a19d94',o='#819952',c='#76914f',h='#969d72',y='#b2a994')
  for k,row in O['a']:
   land.polygon(px(pairs(row)),area[k])
@@ -34,18 +34,18 @@ def maps():
   w=width or (max(3,min(18,lanes*3)) if lanes else widths[kind])
   pen.line(px(line),90 if kind in ('footway','path','pedestrian','steps','cycleway') else 165,width=max(1,round(w)),joint='curve')
  mask.save(out/'routes.fm','PNG')
- base.resize((3200,1536),Image.Resampling.LANCZOS).save(out/'fields.fm','JPEG',quality=91)
+ base.resize((3200,1920),Image.Resampling.LANCZOS).save(out/'fields.fm','JPEG',quality=91)
  overview=base.copy()
  for val,col in [(90,'#c9c1b2'),(165,'#686664'),(255,'#3b829c')]:
   overview.paste(col,(0,0,*base.size),mask.point(lambda x:255 if x==val else 0))
- overview.paste(Image.open(out/'district.fm').resize((2048,2016)),(0,0))
- overview.resize((1600,768),Image.Resampling.LANCZOS).save(out/'overview.fm','JPEG',quality=92)
+ overview.paste(Image.open(out/'district.fm').resize((2048,2016)),(0,768))
+ overview.resize((1600,960),Image.Resampling.LANCZOS).save(out/'overview.fm','JPEG',quality=92)
 def railway(y):
  line=LineString(load(region/'transport.json')['rail'])
  start,end=[line.project(Point(*p)) for p in [(1585,1945),(5945,2724.6)]]
  points=np.array([line.interpolate(i).coords[0] for i in range(math.ceil(line.length))])
  x,z=points.T
- alt=map_coordinates(y,[(z-30)/2,(x-40)/2],order=1)
+ alt=map_coordinates(y,[(z+738)/2,(x-40)/2],order=1)
  v=np.column_stack([x-1110,alt+.1,z-1070]).astype('<f4')
  (out/'service.fm').write_bytes(v.tobytes())
  print('train',start,end,points[round(end)],np.abs(np.diff(alt)).max())

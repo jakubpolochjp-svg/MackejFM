@@ -1,7 +1,7 @@
 extends Node3D
 # Bounds in metres, relative to world origin. Collision samples every 2 m.
 const W=3201
-const D=1537
+const D=1921
 var samples:PackedFloat32Array
 var water=Image.new()
 var populated={}
@@ -20,18 +20,19 @@ func initialize(loader,region,material):
 	var relief=Image.create_from_data(W,D,false,Image.FORMAT_RF,bytes)
 	var mat=ShaderMaterial.new()
 	mat.shader=preload("res://region.gdshader")
-	var status=water.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/routes.fm"))
+	var status=water.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/roads.fm"))
 	assert(status==OK)
-	water.convert(Image.FORMAT_R8)
 	mat.set_shader_parameter("streets",ImageTexture.create_from_image(water))
+	water.convert(Image.FORMAT_R8)
 	mat.set_shader_parameter("atlas",loader.material(FileAccess.get_file_as_bytes("res://world/fields.fm")).albedo_texture)
 	mat.set_shader_parameter("relief",ImageTexture.create_from_image(relief))
-	mat.set_shader_parameter("extent",Vector2(6400,3072))
+	mat.set_shader_parameter("extent",Vector2(6400,3840))
 	mat.set_shader_parameter("spacing",2.)
+	mat.set_shader_parameter("north",1808.)
 	overview=loader.material(FileAccess.get_file_as_bytes("res://world/overview.fm")).albedo_texture
-	for z in 32:
+	for z in range(-8,32):
 		for x in 50:
-			if z<21 and x<16:continue
+			if z>=0 and z<21 and x<16:continue
 			var tile=MeshInstance3D.new()
 			tile.position=Vector3(-1070+x*128,0,-1040+z*96)
 			tile.mesh=region.low
@@ -45,12 +46,12 @@ func initialize(loader,region,material):
 
 func height(x,z):
 	var u=clampf((x+1070)*.5,0,3199.999)
-	var v=clampf((z+1040)*.5,0,1535.999)
+	var v=clampf((z+1808)*.5,0,1919.999)
 	var i=int(v)*W+int(u)
 	return lerpf(lerpf(samples[i],samples[i+1],u-int(u)),lerpf(samples[i+W],samples[i+W+1],u-int(u)),v-int(v))
 
 func is_water(p):
-	return water.get_pixel(clampi(int(p.x+1070),0,6399),clampi(int(p.z+1040),0,3071)).r>.9
+	return water.get_pixel(clampi(int(p.x+1070),0,6399),clampi(int(p.z+1808),0,3839)).r>.9
 
 func distance_sq(cell):
 	return (Vector2(cell)*96+Vector2(48,48)).distance_squared_to(focus)

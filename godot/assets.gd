@@ -3,11 +3,17 @@ extends RefCounted
 var textures := {}
 var grid=PackedInt32Array()
 var detail=JSON.parse_string(FileAccess.get_file_as_string("res://world/detail.fm"))
+var owners={}
+var map_index=JSON.parse_string(FileAccess.get_file_as_string("res://world/map_index.fm"))
+var maps=FileAccess.open("res://world/maps.fm",FileAccess.READ)
 var saved_faces=0
 var plaster := ShaderMaterial.new()
 var solid := StandardMaterial3D.new()
 
 func _init():
+	detail.merge(JSON.parse_string(FileAccess.get_file_as_string("res://world/new_lod.fm")))
+	for prefix in ["block","suburb"]:
+		owners.merge(JSON.parse_string(FileAccess.get_file_as_string("res://world/"+prefix+"_owners.fm")))
 	plaster.shader=preload("res://facade.gdshader")
 	solid.vertex_color_use_as_albedo = true
 	solid.vertex_color_is_srgb = true
@@ -17,7 +23,8 @@ func _init():
 func material(data: PackedByteArray):
 	if data.is_empty():
 		return solid
-	var key = hash(data)
+	var shared=data.size()==25 and data[0]==64
+	var key=data.slice(1).get_string_from_ascii() if shared else hash(data)
 	if textures.has(key):
 		var cached=textures[key].get_ref()
 		if cached!=null:return cached
@@ -25,6 +32,10 @@ func material(data: PackedByteArray):
 		for id in textures.keys():
 			if textures[id].get_ref()==null:textures.erase(id)
 
+	if shared:
+		var part=map_index[key]
+		maps.seek(int(part[0]))
+		data=maps.get_buffer(int(part[1]))
 	var image = Image.new()
 	var result = image.load_png_from_buffer(data) if data[0]==137 else image.load_jpg_from_buffer(data)
 	assert(result==OK)
@@ -66,6 +77,14 @@ func mesh(id: String, walls = null) -> ArrayMesh:
 			if grid.is_empty():
 				grid=FileAccess.get_file_as_bytes("res://world/grid.fm").decompress(128*96*6*4,FileAccess.COMPRESSION_DEFLATE).to_int32_array()
 			a[Mesh.ARRAY_INDEX]=grid
+		if owners.has(id):
+			var runs=owners[id]
+			var slots=PackedVector2Array()
+			slots.resize(colors.size())
+			for i in range(0,runs.size(),2):
+				var end=int(runs[i+2]) if i+2<runs.size() else slots.size()
+				for j in range(int(runs[i]),end):slots[j]=Vector2(runs[i+1],0)
+			a[Mesh.ARRAY_TEX_UV2]=slots
 		var lods={}
 		if detail.has(id):
 			var runs=detail[id][part]
@@ -78,7 +97,7 @@ func mesh(id: String, walls = null) -> ArrayMesh:
 				saved_faces+=int((near_ix.size()-far_ix.size())/3.)
 		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a,[],lods)
 		var mat=material(read(stream))
-		if walls!=null and mat==solid:mat=plaster
+		if (walls!=null or detail.has(id)) and mat==solid:mat=plaster
 		result.surface_set_material(part,mat)
 		if walls!=null:
 			var p: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
