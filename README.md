@@ -2,4 +2,4 @@
 
 [Stáhnout hru pro Windows](https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/windows-hrat/MackejFM-Windows.zip)
 
-Rozbal ZIP a spusť MackejFM.exe. Prototyp 04. E pro nastoupení, M pro mapu, F4 pro výkon.
+Rozbal ZIP a spusť MackejFM.exe. Prototyp 05. E pro nastoupení, M pro mapu, F4 pro výkon.
