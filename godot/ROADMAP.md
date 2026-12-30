@@ -1388,3 +1388,17 @@ F9 CSV report: čtyři jednotkové testy a fixture vytvořený
 Godotem s injektovanými intervaly; stejné min/avg/P95/1% low,
 segmentace podle režimu/kvality/rozlišení, validace vstupů.
 Dosud nejde o měření výkonu na Windows. Terén zůstává 33,62 km².
+
+### Etapa 21 / pěší výlet v Místku
+M → U naváže na již ověřený veřejný pěší přístup náměstím
+Svobody, Farním náměstím a U Staré pošty. Zdroj 17 bodů,
+9 postupných cílů, 336,07 m plánovaná polyline; SHA-256
+6c9d9dc629be235168f0cfb083d4957885c7d261ed4935b9402e72473781af1f.
+Ověřeno chůzí v hlavní scéně při 30 a 60 Hz: 333,15/332,93 m,
+14/13 NPC aut/chodců na špičce, nulové NPC kontakty, vstup
+do auta na závěr. Zelený 3D ukazatel a mapa, HUD šipka k bodu.
+Odměna 100 bodů pouze poprvé; teleport, nástup před cílem a
+body ve vzduchu nesplní cíl. Nový `.walk` sidecar, původní
+dopravní i automobilové soubory v testu zůstaly byte-identické.
+Mapa a F10 pauza, panel bez překryvu. Žádné zvětšení mapy ani
+tvrzení o grafice Windows a cílových FPS.

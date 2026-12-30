@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Vývojová větev, etapa 20 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Vývojová větev, etapa 21 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -32,6 +32,12 @@ Po mapovém přesunu pěšky/autem se krátce zobrazí načítání okolí. Výs
 Úplný audit 22 archivních úseků 309/310 (17,165 km): 17 bez statického kontaktu, pouze tři splnily i zdrojové masky a křivost, dva už provozujeme. Nový 310 pilot je odvozen s malou ověřenou herní korekcí (15 vzorků, nejvýše 0,45 m). Zdrojové archivní trasy se nemění. Podrobnosti `tools/bus_full_leg_qa_summary.json`, reprodukce `tools/extract_bus_extra_pilot.py`, `tools/audit_all_bus_legs.gd` a `tools/bus_leg_mask_qa.py`.
 
 Pro návrat zpětné vazby F9 je v nástrojích `python tools/fps_report.py cesta-k-CSV` (volba `--json`), odděluje režimy a skutečné rozměry okna, počítá minimum, 1% low, P95 a propady pod 30 FPS a odmítá vadná data. Jen naměřené snímky; netvrdí výkon mimo záznam.
+
+## Vývoj po checkpointu 18:00 • etapa 21
+
+**M → U:** pěší výlet na náměstí Svobody v Místku, Farním náměstím až k autu na U Staré pošty. Devět postupných bodů na fyzicky ověřené trase, zelený 3D ukazatel, zelená trasa v mapě a směr/vzdálenost v panelu F5. Běh i obyčejná chůze fungují; bod se počítá až na zemi a bez skoku po mapě. Za první skutečné dokončení 100 bodů, dohromady až 1 300. Oddělené `.walk` uložení zachová čitelnost dřívějšího profilu a automobilových bodů. Reset, přemístění nebo předčasný nástup úkol ruší. Mapa/F10 pauzuje.
+
+Zdrojově označené body se shodují s dříve fyzicky prošlou trasou; při 30/60 Hz se znovu prošlo 333 m s živými NPC (peak 14 aut a 13 chodců), nulový kontakt s NPC, funkční nástup do auta. Nejde o nové modely ani rozšíření mapy.
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 

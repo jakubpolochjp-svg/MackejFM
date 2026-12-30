@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="20 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="21 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -28,6 +28,9 @@ var hint := Label.new()
 var task_hud := Label.new()
 var tasks=preload("res://transport_tasks.gd").new()
 var road_task=preload("res://road_trip_task.gd").new()
+var walk_task=preload("res://walk_task.gd").new()
+var walk_marker=Label3D.new()
+var walk_marker_index=-1
 var show_tasks=true
 var task_refresh=0.
 var task_train_target=-1
@@ -999,6 +1002,15 @@ func _ready():
 	city_sound.initialize()
 	tasks.configure("" if test or shots or DisplayServer.get_name()=="headless" else tasks.SAVE_PATH)
 	road_task.initialize()
+	walk_task.initialize()
+	add_child(walk_marker)
+	walk_marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	walk_marker.font_size=42
+	walk_marker.pixel_size=.018
+	walk_marker.outline_size=8
+	walk_marker.modulate=Color("d9efa5")
+	walk_marker.visibility_range_end=85.
+	walk_marker.hide()
 	reset()
 	interface()
 	preferences.configure("" if test or shots or DisplayServer.get_name()=="headless" else preferences.PATH)
@@ -1110,6 +1122,9 @@ func race():
 
 func reset():
 	road_task.cancel()
+	walk_task.cancel()
+	walk_marker.hide()
+	walk_marker_index=-1
 	travel_resume_pending=false
 	travel_phase=0
 	travel_label.hide()
@@ -1283,6 +1298,8 @@ func visit_mistek_center():
 	car.rotation.y=mistek_square.car_yaw
 	player.position=on_floor(mistek_square.pedestrian_start)
 	prioritize(player.position)
+	walk_task.begin(player.position)
+	update_walk_marker()
 	suspension(1.,0.,0.)
 
 func visit_south():
@@ -1857,6 +1874,9 @@ func map_frame():
 	district.drive_route_active=road_task.active
 	district.drive_route_world=road_task.preview if road_task.active else PackedVector3Array()
 	district.drive_next=road_task.next_point()
+	district.walk_route_active=walk_task.active
+	district.walk_route_world=walk_task.points if walk_task.active else PackedVector3Array()
+	district.walk_next=walk_task.next_point()
 	district.bus_pilot_active=bus_pilot.active
 	if bus_pilot.active:district.bus_pilot_position=bus_pilot.body.position
 	district.actor=bus_pilot.body.position if bus_pilot.riding else (at if train.riding else (car.position if driving else player.position))
@@ -1882,6 +1902,20 @@ func update_city_sound(dt,run=false,brake=false):
 		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
 	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding)
+
+func update_walk_marker():
+	if not walk_task.active:
+		walk_marker.hide();walk_marker_index=-1;return
+	if walk_marker_index!=walk_task.index:
+		walk_marker_index=walk_task.index
+		walk_marker.position=on_floor(walk_task.next_point())+Vector3.UP*2.35
+		walk_marker.text="◆  %d/%d"%[walk_task.index+1,walk_task.checkpoints.size()]
+	walk_marker.visible=not district.visible
+
+func update_walk_task(dt):
+	var id=walk_task.advance(player.position,not driving and not train.riding and not bus_pilot.riding and not drift.active,player.is_on_floor(),dt)
+	if not id.is_empty() and tasks.award_walk(id):city_sound.effect("confirm","ui",Vector3.ZERO,.45)
+	update_walk_marker()
 
 func update_road_task(dt):
 	var id=road_task.advance(car.position,driving,speed,dt)
@@ -1917,6 +1951,7 @@ func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
 	if settings.active:
+		walk_marker.hide()
 		city_sound.set_paused(true)
 		return
 	task_hud.visible=show_tasks and not district.visible and not practice.active
@@ -1924,11 +1959,15 @@ func _physics_process(dt):
 	if task_refresh>=.2:
 		task_refresh=0.
 		var road_message=road_task.message(-car.basis.z)
-		task_hud.text=tasks.message()+("\n"+road_message if not road_message.is_empty() else "")
+		var walk_message=walk_task.message(Vector3.FORWARD.rotated(Vector3.UP,heading))
+		var guidance=walk_message if not walk_message.is_empty() else road_message
+		task_hud.text=tasks.message()+("\n"+guidance if not guidance.is_empty() else "")
 	if practice.active:
+		walk_marker.hide()
 		practice.tick(dt)
 		return
 	if district.visible:
+		walk_marker.hide()
 		city_sound.set_paused(true)
 		map_frame()
 		return
@@ -1959,11 +1998,13 @@ func _physics_process(dt):
 		bus_pilot.tick(self,dt)
 		if bus_pilot.arrived and not was_arrived:city_sound.effect("bus_door","bus_fx",bus_pilot.body.position,.35)
 	if bus_pilot.riding:
+		if walk_task.active:walk_task.cancel("Pěší úkol přerušen");update_walk_marker()
 		tasks.advance(bus_pilot.current_line,bus_pilot.distance,dt)
 		bus_journey(dt)
 		update_city_sound(dt)
 		return
 	if train.riding:
+		if walk_task.active:walk_task.cancel("Pěší úkol přerušen");update_walk_marker()
 		if task_train_target in [0,1]:
 			var task_line=tasks.RAIL_LINES[0 if task_train_target==1 else 1]
 			tasks.advance(task_line,absf(train.distance-train.stations[1-task_train_target]),dt)
@@ -1976,6 +2017,7 @@ func _physics_process(dt):
 	var running=Input.is_key_pressed(KEY_SHIFT)
 	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,braking,running)
 	update_road_task(dt)
+	update_walk_task(dt)
 	update_city_sound(dt,running,braking)
 	remember_position()
 	if note_left>0:hint.text=rescue_note
