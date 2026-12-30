@@ -1449,3 +1449,15 @@ začne nový časový interval. Headless F12 explicitně odmítne fake render.
 Jednotkový test syntetické 8×6 fixture ověřil PNG pixely, JSON, cestu
 a ochranu před přepsáním; skutečný headless F12 potvrdil guard a
 nezměněnou fyziku. Natívní PNG skutečné grafické plochy zatím netestován.
+
+### Etapa 25 / NEON 45
+Q otevře izolovanou abstraktní 2D minihru, T časované 45s kolo,
+R původní volný režim. Po konci zobrazen výsledek, případný
+nový rekord a nabídka opakování, bez dalších vstupů do kola.
+Uložení verzovaného místního maxima se zálohou pouze za
+dokončenou časovku; volný trénink/předčasný odchod nemění maximum.
+Dva původní fiktivní herní efekty a ne-lidské kruhy zůstávají, žádné
+interakce s NPC ani světem. Čas, hráč a vlak v městské hlavní scéně
+45 s nepokročily, návrat obnovil simulaci. F6/F7/F8 a bezpečný
+headless F12 guard i v minihře. Test záznamu, zálohy, původní
+arkády, městského audio a pause/resume prošel.

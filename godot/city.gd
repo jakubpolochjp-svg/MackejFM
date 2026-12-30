@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="24 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="25 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -1562,6 +1562,12 @@ func _unhandled_input(e):
 		if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode in [KEY_F10,KEY_ESCAPE]:settings.close()
 		return
 	if practice.active:
+		if e is InputEventKey and e.pressed and not e.echo:
+			match e.physical_keycode:
+				KEY_F6:city_sound.toggle_mute();save_preferences();return
+				KEY_F7:city_sound.set_volume(city_sound.volume-.1);save_preferences();return
+				KEY_F8:city_sound.set_volume(city_sound.volume+.1);save_preferences();return
+				KEY_F12:capture_gameplay();return
 		practice.handle_input(e)
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
@@ -1944,7 +1950,7 @@ func capture_gameplay():
 	var image=get_viewport().get_texture().get_image()
 	var base=screenshot.make_base(int(Time.get_unix_time_from_system()),Time.get_ticks_msec())
 	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
-	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
+	var mode="arcade" if practice.active else ("bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk")))
 	var meta={"gameBuild":BUILD_LABEL,"mode":mode,"economy":economy,"gameHour":cycle.hour,"actor":[actor.x,actor.y,actor.z],"camera":[camera.position.x,camera.position.y,camera.position.z],"windowPixels":[DisplayServer.window_get_size().x,DisplayServer.window_get_size().y]}
 	if screenshot.save_image(image,base,meta):
 		rescue_note="Snímek uložen • fm-screenshots/"+screenshot.last_path.get_file()
