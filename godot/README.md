@@ -1,10 +1,14 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 31 – přímý převod detailů HTML a opravy z Windows playtestu 30. 12. 2026.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 32 – magistrát a přímý převod detailů HTML 30. 12. 2026.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
+
+## Etapa 32 – Radniční 1148 (magistrát)
+
+Přímo přenesena původní zobrazená geometrie funkce HTML `mkMagistrat()`: šest sloupů, portál a velké dřevěné dveře, obě původní stylizované sousoší, zlatý nápis MAGISTRÁT MĚSTA, prapory, štít a mozaika. Celkem 4 346 trojúhelníků v 16 materiálových skupinách a 4 původní obrazové textury, správná orientace canvas UV v Godotu. Podchod a starší model zůstávají, rozloha mapy se nemění. Veřejný exteriér; žádný interiér. Tři kolizní vzorky schodiště a fyzické vyjití postavy přibližně 1,14–1,17 m při 30 a 60 Hz ověřeny v Godot 4.7.2. Blender diagnostický render potvrzuje převod nápisu a vlajek, ne skutečné zobrazení Windows GPU; skutečná podoba soch a střecha vyžadují další detailní práci. Zdrojové HTML zůstává beze změny. Reprodukce a test: `tools/capture_magistrat.py`, `tools/import_magistrat_overlay.py`, `tools/test_magistrat_html.gd`, `tools/magistrat_html_qa.json`.
 
 ## Co vyzkoušet nejdřív
 

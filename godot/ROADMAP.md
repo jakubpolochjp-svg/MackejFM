@@ -1525,3 +1525,9 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Q NEON na výslovný pokyn zcela zrušen; zlepšena reakce vysokorychlostního řízení, ruční brzda s maximálním mírným smykem .184 rad, měkčí originální provizorní zvuky.
 - Další priorita: vizuální shoda náměstí, Radniční1148 včetně veřejných exteriérových prvků, skutečné HTML assety/terén/detaily. Po funkčním městě fyzika dalších vozidel, žádná nová mise.
 - Dlouhá zpáteční jízda odhalila kontakt s horním okrajem původní spodní stěny. Upraven výhradně kolizní okraj 166 vrcholů pod skutečnou horní plochu dle původního HTML pravidla oddělení úrovní; viditelná geometrie nezměněna. Retest obou zpátečních jízd 6,597 km při 30/60 Hz, nulový boční kontakt, krátký podjezd i horní trasa znovu prošly.
+
+
+## Blok 32 – původní exteriér magistrátu
+- Přímý převod 166 původních síťových dílů (4 346 trojúhelníků, 16 povrchů, 4 původní textury) z mkMagistrat() v HTML, včetně původních stylizovaných soch, dveří, nápisu, vlajek a mozaiky. Správný převod osy V canvas textur ověřen Blender renderem.
+- Výška mozaiky upravena nejvýše o 2,7 cm, podpora veřejného venkovního schodiště kontrolována třemi paprsky a skutečnou chůzí při 30/60 Hz. Godot 4.7.2 import, hlavní CHECK true.
+- Další detail střechy a soch zůstává otevřený, Windows/GPU render ještě není ověřen. Žádné generování interiéru a žádné rozšiřování mapy či misí.

@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="31 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="32 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -729,6 +729,23 @@ func bridges():
 		pier.scale.y=row[3]
 		obstacle(Vector3(row[0],0,row[2]),1.)
 
+# Source HTML exterior: monumental portal, statues, sign, flags, roof and
+# sidewalk mosaic. No replacement of the existing city building.
+func magistrat_exterior():
+	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/magistrat_html_meta.fm"))
+	assert(data.schema==1)
+	var display=display_mesh("magistrat_html_overlay",self,Vector3.ZERO)
+	display.visibility_range_end=160.
+	display.visibility_range_end_margin=15.
+	assert(display.mesh.get_surface_count()==data.materials.size())
+	for i in data.materials.size():
+		var p=data.materials[i]
+		if p.transparent:
+			display.mesh.surface_set_material(i,assets.apply_alpha(display.mesh.surface_get_material(i),{"mode":"BLEND","opacity":p.opacity,"textured":p.textured}))
+	var steps=StaticBody3D.new();steps.name="MagistratExteriorSteps";add_child(steps)
+	var step_faces=FileAccess.get_file_as_bytes("res://world/magistrat_steps_collision.fm").to_vector3_array()
+	var stair=ConcavePolygonShape3D.new();stair.backface_collision=true;stair.set_faces(step_faces);shape(steps,stair,Vector3.ZERO)
+
 func bridge_at(point):
 	var ray=PhysicsRayQueryParameters3D.create(point+Vector3.UP*.66,point-Vector3.UP*1.35,4)
 	ray.hit_back_faces=true
@@ -977,6 +994,7 @@ func _ready():
 	prioritize(START)
 	district_blocks()
 	bridges()
+	magistrat_exterior()
 	var rail_mat=ShaderMaterial.new()
 	rail_mat.shader=preload("res://rails.gdshader")
 	for id in JSON.parse_string(FileAccess.get_file_as_string("res://world/track.fm"))+JSON.parse_string(FileAccess.get_file_as_string("res://world/line.fm")):
