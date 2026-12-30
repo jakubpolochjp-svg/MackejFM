@@ -160,3 +160,15 @@ Ve verzi 07 pracuje fyzika s okolními díly 32 × 24 metrů. Srovnávací běh 
 ### Kontrola modelů 08
 
 Převod ověřuje SHA-256 každé z 251 buněk a ukládá sdílené textury do maps.fm. Zdrojové soubory zůstávají beze změny. Pro hru se barevné textury zmenšují nejvýše na 384 pixelů po delší straně. Kontrola zahrnuje načtení všech 734 modelů, jejich 1 331 980 trojúhelníků a přepínání detailu. Patnáct kamer v screenshots/08/pred a po má stejné souřadnice a denní čas. Pohledy -1 a 666 byly ve verzi 07 mimo hratelný prostor.
+
+### Průhlednost modelů (pracovní větev 13)
+
+Po převedení zdrojů pomocí `pack.py` a `neighborhood.py` spusť
+`python godot/tools/material_alpha.py` z kořene repozitáře. Zachová
+výslovný režim BLEND/MASK a opacitu z `extraMaterials` ve
+`world/material_alpha.fm`. Nemění geometrii ani obrazové textury.
+`godot --headless --script tools/test_alpha_materials.gd` testuje
+vlastnosti skutečných materiálů na vytvořených sítích; test
+`tools/test_model_materials.gd` samostatně ověří UV, obrázky, indexy a LOD.
+PBR mapy, které původní převod neobsahuje, nejsou automaticky doplněny.
+Před zveřejněním nové hratelné verze zbývá vizuální kontrola v rendereru.

@@ -39,3 +39,19 @@ UV, materiály, obrázky, mipmapy a LOD všech 886 modelů:
 729 texturovaných modelů, 5 609 ploch (4 723 texturovaných, 886 procedurálních/barevných),
 3 004 unikátních mapových klíčů, 401 LOD ploch a 3 405 057 trojúhelníků.
 Jde o kontrolu dekódovaných dat, ne vizuální potvrzení odlesků ani render.
+
+## Blok 13 / kontrola průjezdnosti a materiálů
+- Test 57 mostních kontrolních bodů: žádná chybějící vozovka. Dvě
+  fyzikálně projeté nájezdové trasy 487 postupových metrů, největší
+  boční odchylka 0,506 m, čtyři kroky bez podlahy na první trase;
+  nejde o úplné ověření mostů ani všech silnic.
+- Převod dříve zahazoval výslovný režim chování průhlednosti ze zdrojového
+  `extraMaterials`. Nový `tools/material_alpha.py` prochází 886 modelů
+  a 5 609 jejich povrchů, kontroluje počty a pořadí indexů, identitu
+  cíle a SHA buněk. Zapisuje pouze doložená nastavení do
+  `world/material_alpha.fm`, bez změny geometrie nebo obrazových textur.
+- 16 modelů, 22 povrchů BLEND (11 bez textury, 11 s texturou) má vlastní
+  materiál s doloženou opacitou. Neovlivňuje sdílený neprůhledný materiál.
+  `tools/test_alpha_materials.gd` ověřuje skutečně nastavené ArrayMesh
+  materiály. Zde se nedoplňuje chybějící drsnost, metalicita nebo normálové
+  mapy odhadem. Nutná následná vizuální kontrola transparentního skla.
