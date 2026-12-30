@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "objects": [
+    {
+      "id": "html_soud",
+      "anchor": [
+        97.85793086512501,
+        -35.46677080898532,
+        734.4925712495425
+      ],
+      "sourceMeshes": 140,
+      "sourceFaces": 3462,
+      "correctedDomeRibs": 16,
+      "runtimeFaces": 3683,
+      "removedCoplanarTerraceM2": 101.00543396005783,
+      "materials": [
+        {
+          "faces": 3549,
+          "vertices": 3976,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0,
+          "textured": false,
+          "textureSHA256": null
+        },
+        {
+          "faces": 86,
+          "vertices": 96,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0,
+          "textured": true,
+          "textureSHA256": "28021a4ed1dfd6ba832b3555d02432721bf97189b5030f565728a6ff696479c1"
+        },
+        {
+          "faces": 40,
+          "vertices": 80,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0,
+          "textured": true,
+          "textureSHA256": "0c922132689681bf2da9ebb22b69e51ec6b6ddabbbb28783f3272c412c6dce23"
+        },
+        {
+          "faces": 8,
+          "vertices": 16,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0,
+          "textured": true,
+          "textureSHA256": "1c8a327ecd7bf345237bb89466df80d53fa3ba58e27acaf96bdff242e269e883"
+        }
+      ],
+      "sha256": "97922306b40719182c5f68d0f26a88bc181e708a84942a3a622d8ad060efeacc",
+      "owner": "BU.29276320",
+      "fallback": "block_12_18"
+    }
+  ],
+  "legacyHTMLSHA256": "838456352295589c6427897c570f496fff01ddf878a6a2fa7a04ca4b6475e4ec",
+  "source": "direct mkSoud() public exterior only; no interior, including original instanced dormers. HTML indexBuilding originally retains legal ring. Existing legal block collision retained."
+}
