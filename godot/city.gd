@@ -700,6 +700,11 @@ func district_blocks():
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_retail_collisions.fm"))
 		assert(data.schema==1)
 		base_sources=data.blocks
+	var measured_shells={}
+	if FileAccess.file_exists("res://world/zamecke_measured_shells.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_measured_shells.fm"))
+		assert(data.schema==1)
+		measured_shells=data.blocks
 	for rec in records:
 		var b=StaticBody3D.new()
 		add_child(b)
@@ -741,6 +746,28 @@ func district_blocks():
 			var collider=m.mesh.create_trimesh_shape()
 			collider.backface_collision=true
 			shape(b,collider,Vector3.ZERO)
+		# These two permanent working shells replace only measured owners,
+		# not their neighboring fallback geometry. Facades remain unverified.
+		if measured_shells.has(rec[0]):
+			assert(not base_sources.has(rec[0]))
+			var row=measured_shells[rec[0]]
+			assert(row.id in rec[1] and row.status=="MEASURED_ROOF_AND_FOOTPRINT_ONLY_FACADE_PENDING")
+			assert(FileAccess.get_sha256("res://world/"+rec[0]+".fm")==row.afterBlockSHA256)
+			var a=m.mesh.surface_get_arrays(0)
+			var verts:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+			var ix:PackedInt32Array=a[Mesh.ARRAY_INDEX]
+			var retained=PackedVector3Array()
+			for i in ix:retained.append(verts[i])
+			assert(retained.size()==int(row.retainedTriangles)*3 and assets.inline_key(retained.to_byte_array())=="inline:"+String(row.retainedSHA256))
+			assert(FileAccess.get_sha256("res://world/"+row.mesh+".fm")==row.meshSHA256)
+			var at=Vector3(row.anchor[0],row.anchor[1],row.anchor[2])
+			var body=StaticBody3D.new();body.name="Measured_"+String(row.id).replace(".","_");add_child(body);body.position=at
+			var measured=display_mesh(row.mesh,body,Vector3.ZERO)
+			measured.visibility_range_end=335;measured.visibility_range_end_margin=22
+			assert(measured.mesh.get_surface_count()==2)
+			assert(measured.mesh.surface_get_array_index_len(0)==int(row.roofTriangles)*3 and measured.mesh.surface_get_array_index_len(1)==int(row.wallTriangles)*3)
+			var collider=measured.mesh.create_trimesh_shape();collider.backface_collision=true
+			shape(body,collider,Vector3.ZERO)
 		# The old HTML replaced the court's visual mass but explicitly used
 		# the original cadastral ring for exterior collision. Keep that
 		# existing Godot owner, never remove neighboring meshes/collision.

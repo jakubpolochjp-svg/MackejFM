@@ -1,10 +1,14 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 44 – Zámecká zóna: park a terasy Na Půstkách.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 45 – Zámecká zóna: dvě geometricky ověřené pracovní hmoty.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
+
+## Etapa 45 – přesná geometrie před vymýšlením fasád
+
+V okruhu Zámeckého náměstí a zámku +250 m zůstává 135/163 detailních registrovaných objektů a 28 fasád čekajících na dokončení. U všech 28 nalezena aktuální veřejná právní stopa ČÚZK (IoU 98,0–99,7 %). Dvě původní zástupné hmoty byly trvale nahrazeny pracovním exteriérem s právním půdorysem a dominantní střechou podle DMP OK 2024–2025 (nativní 0,5 m, místní datum pořízení zatím neověřeno): drobný objekt RÚIAN 99622751 a Na Štěpnici 2138. U střech 54/60 a 671/719 vzorků do 0,20 m od robustní roviny; sklon 5,07° a 9,80°. DMR 2 m je používán pouze jako místní výškový referenční bod, nikoli nová přesnější zem. Dva neutrální povrchy na model, žádná vymyšlená okna, dveře, obchody či interiéry. Fasády záměrně nejsou označeny jako hotové. Odstraněno pouze 68 starých trojúhelníků dvou vlastníků, všech 71 sousedních trojúhelníků v původním pořadí a ostatní pole sítě zůstaly přesně zachovány. 44 nových vizuálních i fyzických trojúhelníků, čtyři fyzické paprsky a dvě skutečná zastavení chůze při 30 i 60 Hz. Zdrojové podklady: `tools/zamecke_measured_evidence.json`, `tools/import_zamecke_measured_shells.py`, `tools/test_zamecke_measured_shells.gd`. Bez rozšiřování mapy a bez misí, FPS na cílovém PC neověřeno.
 
 ## Etapa 34.1 – povrchy domů a načítání
 

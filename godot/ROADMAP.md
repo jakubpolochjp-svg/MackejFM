@@ -1604,3 +1604,8 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 ## Blok 44 – Na Půstkách
 - Přímý převod původního parku a terasové stavby, 7 510 zdrojových trojúhelníků, 2 650 přesných podlahových trojúhelníků a 5 330 fyzikálních kolizních trojúhelníků a 198 doplněných neutrálních obvodových kamenných trojúhelníků proti viditelným spárám pod původními terasami. Původní projektové podlahy jsou místy až 2,64 m nad starým rastrem, výška a kolize jsou nyní skutečné. Rampa i vozidlo používají správnou výšku.
 - 72 fyzických kontrol podlahy s max 1,843 cm odchylkou od zdrojové analytické plochy, dvě 129m pěší smyčky v obou směrných konfiguracích, retaining wall fyzicky blokuje chůzi, obě rampy autem v obou směrech. Původní zdrojový přesun stromu. Zámecká zóna stále 28 objektů k detailnímu dopracování; mapa a mise beze změny.
+
+## Blok 45 – ověřené střechy, nikoli hotové fasády
+- Aktuální WFS ČÚZK: všech 28 zbývajících mapových vlastníků přesně přiřazeno právnímu objektu. Nový DMP OK nativní 0,5 m (série 2024–2025), nikoli nepřesná interpolace původní DMP1G 2009–2013.
+- RÚIAN 99622751 a Na Štěpnici 2138: trvale opravený právní obrys a dominantní střecha, 54/60 a 671/719 nativních vzorků do 20 cm od roviny. 44 nových trojúhelníků, 68 chybných odstraněno, 71 sousedních v původním pořadí beze změny. Geometricky a fyzicky ověřené pracovní hmoty se dvěma neutrálními materiály; fasády zůstávají neověřené.
+- Ověření Godot: 4 paprsky, 2 zastavení postavy při 30 a 60 Hz; nepočítat mezi 135 registrovaných detailních objektů. Zóna 163 vlastníků, 135 detailů, 2 pracovní měřené hmoty a 26 ostatních zástupných objektů; všech 28 k fasádnímu dopracování. Zámecká zóna stále aktivní; další konkrétní kontrola Hasičská 3036 a Na Štěpnici 1265.

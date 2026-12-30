@@ -77,6 +77,7 @@
     "total": 163,
     "detailed": 135,
     "fallback": 28,
+    "measured_shell_pending_facade": 2,
     "substantial_fallback": 23
   },
   "records": [
@@ -1081,7 +1082,8 @@
       "active": false,
       "asset": false,
       "activeSourceId": null,
-      "publicModels": []
+      "publicModels": [],
+      "measuredShell": "MEASURED_ROOF_AND_FOOTPRINT_ONLY_FACADE_PENDING"
     },
     {
       "id": "BU.29276217",
@@ -1727,7 +1729,8 @@
       "active": false,
       "asset": false,
       "activeSourceId": null,
-      "publicModels": []
+      "publicModels": [],
+      "measuredShell": "MEASURED_ROOF_AND_FOOTPRINT_ONLY_FACADE_PENDING"
     },
     {
       "id": "BU.29274286",
