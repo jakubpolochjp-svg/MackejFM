@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="47 • PRACOVNÍ 30.12.2026"
+const BUILD_LABEL="48 • RUBIKOVA 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -839,11 +839,21 @@ func bridges():
 	# The precise upper plate exported from the existing HTML source, rather
 	# than overlapping interpolated ribbons. Original lower deck remains.
 	var plate=StaticBody3D.new();plate.name="RubikLegacyPlate";plate.collision_layer=5;add_child(plate)
-	var surface=display_mesh("rubik_plate",plate,Vector3.ZERO)
+	var surface=display_mesh("rubik48_plate",plate,Vector3.ZERO)
+	mat.set_shader_parameter("rubik_asphalt",surface.mesh.surface_get_material(0).albedo_texture)
 	var exact_shape=surface.mesh.create_trimesh_shape();exact_shape.backface_collision=true;shape(plate,exact_shape,Vector3.ZERO)
 	var structure=StaticBody3D.new();structure.name="RubikLegacyStructures";add_child(structure)
 	display_mesh("rubik_structures",structure,Vector3.ZERO)
-	display_mesh("rubik_details",self,Vector3.ZERO)
+	display_mesh("rubik48_lower_details",self,Vector3.ZERO)
+	# Exact original top plus orthophoto-traced paving and road paint.
+	# Gap infill is a physical continuation of the upper road; paint is visual only.
+	var infill=display_mesh("rubik48_infill",plate,Vector3.ZERO)
+	var infill_shape=infill.mesh.create_trimesh_shape();infill_shape.backface_collision=true;shape(plate,infill_shape,Vector3.ZERO)
+	display_mesh("rubik48_paving",self,Vector3.ZERO)
+	display_mesh("rubik48_paint",self,Vector3.ZERO)
+	display_mesh("rubik48_fascia",self,Vector3.ZERO)
+	var rail=display_mesh("rubik48_guardrail",structure,Vector3.ZERO)
+	var rail_shape=rail.mesh.create_trimesh_shape();rail_shape.backface_collision=true;shape(structure,rail_shape,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)

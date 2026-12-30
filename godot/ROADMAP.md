@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Etapa 48 – cílený návrat k Rubikově
+Priorita dle uživatele: souvislá horní křižovatka, spodní průjezdný tunel, samostatný železniční most, ortofoto a skutečný grafický výstup. Po kontrole pokračovat v již domluvené systematické zóně Zámeckého náměstí; nepřeskakovat na mise ani další herní systémy.
+
 | Etapa | Priorita | Kritérium přijetí |
 |---|---|---|
 | 13 | Průjezdnost, mosty, podjezdy a zotavení | Regresní jízdy, přechod chůze/auto/vlak, bezpečný návrat, kontrola mapy a kolizí. |
