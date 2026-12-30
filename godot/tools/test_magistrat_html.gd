@@ -19,7 +19,7 @@ func run():
 		assert((m.albedo_texture!=null)==src.textured)
 		if m.albedo_texture!=null:textured+=1
 		if m.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA:alpha+=1;assert(src.transparent and m.albedo_texture.get_image().detect_alpha()!=Image.ALPHA_NONE)
-	assert(faces==4346 and textured==4 and alpha==1)
+	assert(faces==4334 and faces==int(data.runtimeTriangles) and textured==4 and alpha==1)
 	var bottom=v(data.steps.bottom);var landing=v(data.steps.landing);var door=v(data.steps.doorSide);var approach=(landing-bottom);approach.y=0.;approach=approach.normalized()
 	g.prioritize(bottom);await physics_frame
 	for i in 12:await physics_frame

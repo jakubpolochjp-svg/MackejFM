@@ -16,6 +16,10 @@ for i,j in enumerate(data):
   # elevation to the already-existing Godot road/ground grid to avoid z-fight.
   for v in p:
    h=ground(v[0]+1110,v[2]+1070)+.07;max_mosaic_delta=max(max_mosaic_delta,abs(h-v[1]));v[1]=h
+ # Source landing cap (mesh 68) lies wholly within the union of
+ # podium 67 and first step 69, including exactly coplanar top faces.
+ # Remove only this invisible embedded piece to eliminate z-fighting.
+ if i==68:continue
  groups.setdefault(key,{'parts':[],'tex':tex})['parts'].append((p,n,uv,ix))
 parts=[];meta=[]
 for key,value in groups.items():
@@ -23,7 +27,7 @@ for key,value in groups.items():
  for p,n,uv,ix in value['parts']:
   verts.append(np.column_stack([p,n,uv]));indices.append(ix+off);off+=len(p)
  q=np.concatenate(verts);uniq,inv=np.unique(q,axis=0,return_inverse=True);ix=inv[np.concatenate(indices)];parts.append((uniq[:,:3],uniq[:,3:6],np.broadcast_to(color,uniq[:,:3].shape),uniq[:,6:8],ix,value['tex']));meta.append({'faces':len(ix)//3,'vertexCount':len(uniq),'textured':bool(value['tex']),'transparent':alpha,'opacity':opacity,'textureSHA256':texture})
-assert sum(m['faces'] for m in meta)==source_faces and map_count==4 and alpha_count==1 and max_mosaic_delta<1.0;pack.write('magistrat_html_overlay.fm',parts)
+assert sum(m['faces'] for m in meta)==source_faces-12 and map_count==4 and alpha_count==1 and max_mosaic_delta<1.0;pack.write('magistrat_html_overlay.fm',parts)
 # The exact historical model carries its own shallow stairs. Provide a smooth
 # exterior-only walking support matching the visible steps without exposing
 # or generating any interior. The existing detailed building wall still
@@ -37,5 +41,5 @@ def vertex(u,o,y):
  q=center+d*u+out*o;return [q[0]-1110,y,q[1]-1070]
 verts=[vertex(-width/2,outside,lo),vertex(width/2,outside,lo),vertex(width/2,inner,landing),vertex(-width/2,inner,landing),vertex(width/2,door,landing),vertex(-width/2,door,landing)]
 faces=np.asarray([verts[i] for i in [0,1,2,0,2,3,3,2,4,3,4,5]],dtype='<f4');(world/'magistrat_steps_collision.fm').write_bytes(faces.tobytes())
-report={'schema':1,'legacyHTMLSHA256':sha((r/'Frydek-Mistek.html').read_bytes()),'source':'direct actual Three.js scene extraction of original mkMagistrat() overlay, public exterior only; no interior or operation','sourceGroups':len(data),'sourceTriangles':source_faces,'runtimeSurfaces':len(parts),'textures':map_count,'transparentSignSurfaces':alpha_count,'overlaySHA256':sha((world/'magistrat_html_overlay.fm').read_bytes()),'materials':meta,'mosaicTerrainFitMaxM':max_mosaic_delta,'sourceSteps':{'heightM':landing-lo,'widthM':width,'runM':outside-inner,'bottom':vertex(0,outside,lo),'landing':vertex(0,inner,landing),'doorSide':vertex(0,door,landing),'collisionSHA256':sha(faces.tobytes())},'publicExteriorReferences':['https://www.visitfm.cz/cz/subjekt/magistrat-mesta-frydku-mistku','https://www.irozhlas.cz/zpravy-domov/ve-frydku-mistku-se-rozpadla-koalice-zastupitele-odvolali-z-vedeni-mesta_2403131702_mst','https://www.frydekmistek.cz/wp-content/uploads/2025/11/fm-11-2025-web.pdf#page=26']}
-(project/'tools/magistrat_html_qa.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n');(world/'magistrat_html_meta.fm').write_text(json.dumps({'schema':1,'materials':meta,'overlaySHA256':report['overlaySHA256'],'steps':report['sourceSteps']},separators=(',',':')));print('source',len(data),'meshes',source_faces,'faces','runtime',len(parts),'surfaces','textures',map_count,'transparent',alpha_count,'mosaic adjustment',max_mosaic_delta,'step rise',landing-lo)
+report={'schema':1,'legacyHTMLSHA256':sha((r/'Frydek-Mistek.html').read_bytes()),'source':'direct actual Three.js scene extraction of original mkMagistrat() overlay, public exterior only; no interior or operation','sourceGroups':len(data),'sourceTriangles':source_faces,'runtimeTriangles':source_faces-12,'removedEmbeddedCoplanarTriangles':12,'runtimeSurfaces':len(parts),'textures':map_count,'transparentSignSurfaces':alpha_count,'overlaySHA256':sha((world/'magistrat_html_overlay.fm').read_bytes()),'materials':meta,'mosaicTerrainFitMaxM':max_mosaic_delta,'sourceSteps':{'heightM':landing-lo,'widthM':width,'runM':outside-inner,'bottom':vertex(0,outside,lo),'landing':vertex(0,inner,landing),'doorSide':vertex(0,door,landing),'collisionSHA256':sha(faces.tobytes())},'publicExteriorReferences':['https://www.visitfm.cz/cz/subjekt/magistrat-mesta-frydku-mistku','https://www.irozhlas.cz/zpravy-domov/ve-frydku-mistku-se-rozpadla-koalice-zastupitele-odvolali-z-vedeni-mesta_2403131702_mst','https://www.frydekmistek.cz/wp-content/uploads/2025/11/fm-11-2025-web.pdf#page=26']}
+(project/'tools/magistrat_html_qa.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n');(world/'magistrat_html_meta.fm').write_text(json.dumps({'schema':1,'materials':meta,'runtimeTriangles':source_faces-12,'overlaySHA256':report['overlaySHA256'],'steps':report['sourceSteps']},separators=(',',':')));print('source',len(data),'meshes',source_faces,'faces','runtime',len(parts),'surfaces','textures',map_count,'transparent',alpha_count,'mosaic adjustment',max_mosaic_delta,'step rise',landing-lo)

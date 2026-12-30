@@ -4,10 +4,12 @@
   "source": "direct actual Three.js scene extraction of original mkMagistrat() overlay, public exterior only; no interior or operation",
   "sourceGroups": 166,
   "sourceTriangles": 4346,
+  "runtimeTriangles": 4334,
+  "removedEmbeddedCoplanarTriangles": 12,
   "runtimeSurfaces": 16,
   "textures": 4,
   "transparentSignSurfaces": 1,
-  "overlaySHA256": "f09658bffac2ad8581646202a8acae04e783ef1b568078cfa4da8243d6cb9047",
+  "overlaySHA256": "78e6c42829b072fac435b492874feb58ca215b043fc7db359116bff238ec308d",
   "materials": [
     {
       "faces": 582,
@@ -18,8 +20,8 @@
       "textureSHA256": null
     },
     {
-      "faces": 96,
-      "vertexCount": 192,
+      "faces": 84,
+      "vertexCount": 168,
       "textured": false,
       "transparent": false,
       "opacity": 1.0,

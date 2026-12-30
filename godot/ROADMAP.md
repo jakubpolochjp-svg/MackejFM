@@ -1537,3 +1537,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - 9 přímo převzatých detailů ze zdrojového HTML: kašna, Mariánský sloup, 3 lavičky, 4 historické lampy. 17 546 trojúhelníků v 17 površích, zachované původní barvy a materiálové vlastnosti, voda a statické pramínky. Dynamické kapky zatím nepřeneseny.
 - Pozice a výšky srovnány se stávajícím terénem, max 0,075 m posun oproti původnímu zdroji. 9 fyzických kolizních dotazů i skutečný kontakt obou památek při 30/60 Hz. Ověření průchodu 337,3–337,4 m s živou NPC dopravou bez NPC kontaktu.
 - Jediná korekce existující pěší trasy: tři body mimo skutečné kolize; zachován počet kontrolních bodů, odměna i profil. Žádná nová mise.
+
+- Korekce z vizuální diagnostiky magistrátu: jediná úplně vnořená deska schodu s koplanární horní plochou (12 trojúhelníků) odstraněna; ostatní geometrie a všechna fyzikální data beze změny.
