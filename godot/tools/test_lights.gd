@@ -5,7 +5,7 @@ func run():
 	var system=preload("res://street_lights.gd").new()
 	root.add_child(system)
 	system.initialize(self)
-	assert(system.count==4422)
+	assert(system.count==4420)
 	for group in system.cells.values():
 		var p=group[0]
 		system.update_lights(p,1.,false)

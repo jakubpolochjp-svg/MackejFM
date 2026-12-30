@@ -24,6 +24,7 @@ var hint := Label.new()
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var district=preload("res://district_map.gd").new()
+var drift=preload("res://drift.gd").new()
 var streetlights=preload("res://street_lights.gd").new()
 var cycle=preload("res://daylight.gd").new()
 var busy = true
@@ -409,6 +410,8 @@ func _ready():
 	player.add_child(avatar)
 	prepare_avatar()
 	cycle.initialize(camera,sun,assets.plaster,car,chassis)
+	add_child(drift)
+	drift.initialize(self)
 	for body in [car,player]:
 		body.floor_snap_length=.45
 		body.floor_constant_speed=true
@@ -476,7 +479,25 @@ func interface():
 	district.houses=houses
 	district.hide()
 
+func race():
+	district.hide()
+	reset()
+	car.position=drift.origin
+	car.rotation.y=drift.start_yaw
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	drift.begin()
+	drift.coupe.show()
+	chassis.hide()
+	suspension(1.,0.,0.)
+	pitch=.15
+
 func reset():
+	drift.active=false
+	drift.coupe.hide()
+	chassis.show()
+	drift.refresh()
 	train.riding=false
 	ground_tiles.follow(START)
 	nearby_trees(START)
@@ -583,7 +604,7 @@ func journey(dt):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=at+delta if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(at)>.05:camera.look_at(at)
-	hud.text="MAČKEJ  F-M    /    10    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
+	hud.text="MAČKEJ  F-M    /    11    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
 	if train.dwell>0:
 		hint.text="%s     •     odjezd za %d s     •     E vystoupit     •     M mapa"%[train.names[1-train.destination],ceili(train.dwell)]
 	else:
@@ -603,6 +624,10 @@ func _unhandled_input(e):
 		match e.physical_keycode:
 			KEY_TAB:
 				if district.visible:district.page=1-district.page
+			KEY_0:
+				if district.visible:race()
+			KEY_G:
+				if drift.active or (not train.riding and (car.position if driving else player.position).distance_to(drift.origin)<13.):race()
 			KEY_9:
 				if district.visible:board(true)
 			KEY_SPACE:
@@ -611,7 +636,8 @@ func _unhandled_input(e):
 					prioritize(train.point(train.distance))
 			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 			KEY_R: reset()
-			KEY_E: interact()
+			KEY_E:
+				if not drift.active:interact()
 			KEY_F11: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 			KEY_M:
 				district.page=0
@@ -666,9 +692,37 @@ func suspension(dt,accel,distance):
 	chassis.position.y=lerpf(chassis.position.y,levels.dot(Vector4.ONE)*.25,blend)
 	chassis.rotation.x=lerpf(chassis.rotation.x,atan2(rise,2.686)+clampf(accel*.002,-.033,.02),blend)
 	chassis.rotation.z=lerpf(chassis.rotation.z,atan2(crossfall,1.558)+steering*minf(abs(speed)*.007,.102),blend)
+	if drift.active:drift.coupe.transform=chassis.transform
 
 # Kinematic bicycle, steering travel, engine drag, braking and hill resistance.
+func drift_drive(dt,throttle,steer,brake):
+	var v=absf(speed)
+	var lock_angle=lerpf(.65,.32,smoothstep(4.,18.,v))
+	steering=move_toward(steering,-steer*lock_angle,dt*2.9)
+	var torque=throttle*(8.9 if throttle>0 else 5.2)
+	if throttle*speed<0:torque=throttle*12.
+	if brake:torque*=.32
+	speed=clampf(move_toward(speed+torque*dt,0.,dt*(.85+.017*v*v+(5.2 if brake else 0.))),-5.,21.)
+	var limit=1.95 if brake else 1.36
+	var turn=clampf(speed*tan(steering)/2.7,-limit,limit)
+	var grip=8.
+	if speed>4.:
+		if brake:grip=1.48
+		elif throttle>0 and absf(steering)>.14:grip=2.65
+		elif throttle>0 and absf(drift.slip)>.17:grip=3.45
+		if steering*drift.slip<0:grip=6.
+	drift.slip=clampf((drift.slip+turn*dt)*exp(-dt*grip),-.92,.92)
+	car.rotation.y+=turn*dt
+	car.velocity=Vector3.FORWARD.rotated(Vector3.UP,car.rotation.y-drift.slip)*speed+Vector3.DOWN*2
+	heading=lerp_angle(heading,car.rotation.y-drift.slip*.71,minf(1.,dt*6.))
+
 func drive(dt,throttle,steer,brake):
+	if drift.active:
+		if not drift.result.is_empty():
+			speed=0.
+			car.velocity=Vector3.DOWN*2
+		else:drift_drive(dt,throttle,steer,brake)
+		return
 	var v=absf(speed)
 	var limit=lerpf(.53,.14,smoothstep(3.,19.,v))
 	steering=move_toward(steering,-steer*limit,dt*(1.9 if absf(steer)<.01 else 1.38))
@@ -715,6 +769,7 @@ func motion(dt,throttle,steer,brake,run):
 		body.velocity=Vector3.ZERO
 		speed=0.
 	if driving:
+		if drift.active:drift.advance(last,body.position,speed,body.is_on_wall(),dt)
 		if body.is_on_wall():speed*=.4
 		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
 	if body.position.x < -1065 or body.position.x >5325 or body.position.z < -1803 or body.position.z>2027 or body.position.y < -100:
@@ -726,7 +781,7 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  10     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  11     •     "+cycle.time_text()+"   [T]     M mapa"
 	if district.visible:
 		district.train=train.point(train.distance)
 		district.actor=body.position
@@ -744,6 +799,12 @@ func motion(dt,throttle,steer,brake,run):
 		hint.text="W A S D  pohyb     Shift  běh     %s     R  návrat     F2  stíny"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
 
 		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
+
+	if drift.active:
+		hud.text=drift.status(car.position,car.rotation.y)
+		hint.text="%d km/h    •    W A S D    •    mezerník ruční brzda    •    G znovu     R návrat"%int(abs(speed)*3.6)
+	elif body.position.distance_to(drift.origin)<13.:
+		hint.text="G    •    Frýda Drift    /    Hrom ’69    /    rekord %d"%drift.best
 
 func _physics_process(dt):
 	flush_mask()
@@ -819,7 +880,12 @@ func local_life(dt):
 	var actor=car.position if driving else player.position
 	var center=train.point(train.distance) if train.riding else actor
 	streetlights.update_lights(center,cycle.night,economy)
-	life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy)
+	drift.parked.visible=not drift.active and center.distance_squared_to(drift.origin)<115*115
+	if life.visible==drift.active:
+		life.visible=not drift.active
+		for vehicle in life.vehicles:
+			vehicle.root.collision_layer=0 if drift.active else 2
+	if not drift.active:life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy)
 
 func street_stills():
 	for i in [0,1,6,8,11,12,13,14,15]:
@@ -866,7 +932,72 @@ func sky_stills():
 			get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(i)+"-"+str(hour)+".jpg",.94)
 	get_tree().quit()
 
+func drift_check():
+	race()
+	prepare_still(car.position)
+	cycle.set_hour(20.)
+	for frame in 130:
+		motion(1./60,1 if frame>=15 else 0,1 if frame>=110 else 0,frame>=110,false)
+		await get_tree().physics_frame
+		if shots and frame in [12,90,129]:
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot11-"+str(frame)+".jpg",.94)
+	print("DRIFT ",drift.origin," to ",car.position," slip ",drift.slip," gate count ",drift.passes," floor ",car.is_on_floor()," wall ",car.is_on_wall())
+	var valid=car.is_on_floor() and drift.passes>0 and absf(drift.slip)>.17
+	reset()
+	return valid and not drift.active and chassis.visible and not drift.coupe.visible
+
+func lap_check():
+	race()
+	prepare_still(car.position)
+	var collisions=0
+	var last_gate=0
+	for frame in 2000:
+		var g=drift.gates[drift.passes%10]
+		var delta=g[0]-car.position
+		delta.y=0.
+		var target=delta+g[1]*2.2
+		var yaw=atan2(-target.x,-target.z)
+		var turn=wrapf(yaw-car.rotation.y,-PI,PI)
+		var desired=7.8 if absf(turn)<.6 else 5.1
+		var throttle=clampf((desired-speed)*.7,-1.,1.)
+		motion(1./60,throttle,clampf(-turn*2.35,-1.,1.),false,false)
+		await get_tree().physics_frame
+		if car.is_on_wall():collisions+=1
+		if drift.passes>last_gate:
+			last_gate=drift.passes
+			print("Gate ",last_gate," pos ",car.position," score ",drift.score," collisions ",collisions)
+		if last_gate>=10 or collisions>10 or not drift.result.is_empty():break
+	print("LAP ",last_gate," score ",drift.score," collisions ",collisions," pos ",car.position)
+	return last_gate>=10 and collisions==0 and drift.score>0
+
+func race_stills():
+	race()
+	prepare_still(car.position)
+	for i in 4:
+		cycle.set_hour([15,17,20,22][i])
+		motion(.016,0,0,false,false)
+		local_life(.016)
+		if i in [1,2]:
+			camera.position=car.to_global(Vector3(3.55,1.46,-4.8 if i==1 else 4.85))
+			camera.look_at(car.position+Vector3.UP*.82)
+		for j in 3:await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot11-"+str(i)+".jpg",.94)
+	get_tree().quit()
+
 func verify():
+	if shots and "--racephotos" in OS.get_cmdline_user_args():
+		await get_tree().physics_frame
+		await race_stills()
+		return
+	if "--lap" in OS.get_cmdline_user_args():
+		var ok_lap=await lap_check()
+		get_tree().quit(0 if ok_lap else 1)
+		return
+	if "--drift" in OS.get_cmdline_user_args():
+		var success=await drift_check()
+		get_tree().quit(0 if success else 1)
+		return
 	if shots and "--skyshots" in OS.get_cmdline_user_args():
 		await get_tree().physics_frame
 		await sky_stills()
@@ -1022,5 +1153,7 @@ func verify():
 		await get_tree().physics_frame
 	print("Street population ",life.vehicles.size()," / ",life.walkers.size())
 	ok=ok and not life.vehicles.is_empty() and not life.walkers.is_empty()
+	var drift_ok=await drift_check()
+	ok=ok and drift_ok
 	print("CHECK ",ok)
 	get_tree().quit(0 if ok else 1)

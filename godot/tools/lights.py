@@ -28,6 +28,9 @@ def lighting():
    u,v=math.cos(theta),math.sin(theta)
    x,z=p.x+u*(w*.5+.95),p.y+v*(w*.5+.95)
    if not (50<x<6430 and -728<z<3092) or (x-1110)**2+(z-1070)**2<72**2:continue
+   # The two original road-edge candidates here would protrude through the viaduct.
+   dx,dz=x-1207.07,z-1675.03
+   if -28<.75*dx-.66144*dz<61 and -20<.66144*dx+.75*dz<17:continue
    if roads[int(z+738),int(x-40)]>=145 or trees.query([x,z])[0]<1.9:continue
    if len(tree.query(Point(x,z),predicate='dwithin',distance=1.6)):continue
    points.append([x,z,-u,-v])
