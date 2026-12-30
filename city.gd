@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="33 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="34 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -672,6 +672,16 @@ var block_material=ShaderMaterial.new()
 func district_blocks():
 	block_material.shader=preload("res://blocks.gdshader")
 	block_material.set_shader_parameter("replacements",replacement_texture)
+	for key in ["roof_tiles","plaster_grain"]:
+		var mask=Image.new()
+		var status=mask.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/"+key+".fm"))
+		if status!=OK:
+			push_warning("Missing surface mask: "+key)
+			mask=Image.create(4,4,false,Image.FORMAT_R8)
+			mask.fill(Color(.5,.5,.5))
+		mask.convert(Image.FORMAT_R8)
+		mask.generate_mipmaps()
+		block_material.set_shader_parameter(key,ImageTexture.create_from_image(mask))
 	var records=JSON.parse_string(FileAccess.get_file_as_string("res://world/blocks.fm"))
 	for rec in records:
 		var b=StaticBody3D.new()
@@ -683,6 +693,21 @@ func district_blocks():
 		var collider=m.mesh.create_trimesh_shape()
 		collider.backface_collision=true
 		shape(b,collider,Vector3.ZERO)
+		# The old HTML replaced the court's visual mass but explicitly used
+		# the original cadastral ring for exterior collision. Keep that
+		# existing Godot owner, never remove neighboring meshes/collision.
+		if rec[0]=="block_12_18" and rec[1]==["BU.29276320"]:
+			b.name="SoudLegalBlock"
+			var d=JSON.parse_string(FileAccess.get_file_as_string("res://world/html_soud_meta.fm")).objects[0]
+			assert(d.owner=="BU.29276320" and d.fallback==rec[0])
+			var court=display_mesh(d.id,b,Vector3(d.anchor[0],d.anchor[1],d.anchor[2]))
+			court.visibility_range_end=200.;court.visibility_range_end_margin=15.
+			assert(court.mesh.get_surface_count()==d.materials.size())
+			for i in d.materials.size():
+				var prop=d.materials[i]
+				var mat=assets.apply_pbr(court.mesh.surface_get_material(i),{"roughness":prop.roughness,"metallic":prop.metallic})
+				court.mesh.surface_set_material(i,mat)
+			m.hide()
 
 var bridge_cells={}
 var bridge_check=Vector3.ZERO
@@ -745,6 +770,23 @@ func magistrat_exterior():
 	var steps=StaticBody3D.new();steps.name="MagistratExteriorSteps";add_child(steps)
 	var step_faces=FileAccess.get_file_as_bytes("res://world/magistrat_steps_collision.fm").to_vector3_array()
 	var stair=ConcavePolygonShape3D.new();stair.backface_collision=true;stair.set_faces(step_faces);shape(steps,stair,Vector3.ZERO)
+
+# Direct legacy HTML public façade additions. Existing map-owned block
+# collision is unchanged; these are the original cosmetic facade details.
+func csob_exteriors():
+	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/html_csob_meta.fm"))
+	assert(data.schema==1 and data.objects.size()==2)
+	for obj in data.objects:
+		var loc=Vector3(obj.anchor[0],obj.anchor[1],obj.anchor[2])
+		var display=display_mesh(obj.id,self,loc)
+		display.visibility_range_end=140.
+		display.visibility_range_end_margin=15.
+		assert(display.mesh.get_surface_count()==obj.materials.size())
+		for i in obj.materials.size():
+			var m=obj.materials[i]
+			var mat=assets.apply_pbr(display.mesh.surface_get_material(i),{"roughness":m.roughness,"metallic":m.metallic})
+			if m.transparent:mat=assets.apply_alpha(mat,{"mode":"BLEND","opacity":m.opacity,"textured":m.textured})
+			display.mesh.surface_set_material(i,mat)
 
 func bridge_at(point):
 	var ray=PhysicsRayQueryParameters3D.create(point+Vector3.UP*.66,point-Vector3.UP*1.35,4)
@@ -995,6 +1037,7 @@ func _ready():
 	district_blocks()
 	bridges()
 	magistrat_exterior()
+	csob_exteriors()
 	var rail_mat=ShaderMaterial.new()
 	rail_mat.shader=preload("res://rails.gdshader")
 	for id in JSON.parse_string(FileAccess.get_file_as_string("res://world/track.fm"))+JSON.parse_string(FileAccess.get_file_as_string("res://world/line.fm")):
@@ -1676,6 +1719,7 @@ func _unhandled_input(e):
 		pitch=clamp(pitch+e.relative.y*.003,-.15,.85)
 
 func quality(low):
+	block_material.set_shader_parameter("finishes",not low)
 	economy=low
 	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
 	terrain.prioritize(actor,low)
@@ -2388,13 +2432,18 @@ func verify():
 			get_tree().quit(1)
 			return
 		quality(true)
-		if foliage.is_empty() or foliage[0].visibility_range_end!=34 or get_viewport().msaa_3d!=Viewport.MSAA_DISABLED:
+		if block_material.get_shader_parameter("finishes") or foliage.is_empty() or foliage[0].visibility_range_end!=34 or get_viewport().msaa_3d!=Viewport.MSAA_DISABLED:
 			get_tree().quit(1)
 			return
 		if not await settle(START):
 			get_tree().quit(1)
 			return
 		quality(false)
+		for key in ["roof_tiles","plaster_grain"]:
+			var tex=block_material.get_shader_parameter(key)
+			if not block_material.get_shader_parameter("finishes") or tex==null or tex.get_width()<128:
+				get_tree().quit(1)
+				return
 		for point in [Vector3(667,0,-1665),Vector3(1125,0,553),Vector3(-860,0,730),Vector3(715,0,-850),Vector3(590,0,-150),Vector3(420,0,65),Vector3(175,0,-130),Vector3(-140,0,95),START]:
 			if not await settle(point):
 				get_tree().quit(1)

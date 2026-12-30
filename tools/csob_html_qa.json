@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "objects": [
+    {
+      "id": "html_csob_frydek",
+      "anchor": [
+        525.5306873182238,
+        -14.937804936944385,
+        217.2616067490153
+      ],
+      "sourceMeshes": 67,
+      "sourceFaces": 764,
+      "materials": [
+        {
+          "faces": 756,
+          "vertices": 1512,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0,
+          "textured": false,
+          "textureSHA256": null
+        },
+        {
+          "faces": 6,
+          "vertices": 12,
+          "transparent": true,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0,
+          "textured": true,
+          "textureSHA256": "f616517c06d32246dfe22e91ef034c5b061ed941b5956b5b95dce4540643cc91"
+        },
+        {
+          "faces": 2,
+          "vertices": 4,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0,
+          "textured": true,
+          "textureSHA256": "ad30266d455b669fc62156b295d7c809d4757b77131da370ac28a60edbd64826"
+        }
+      ],
+      "sha256": "289e36eb936248411a729bf374e342849f2573cc2213aa87d3c9e877e79c1bb7",
+      "owner": "BU.31929359"
+    },
+    {
+      "id": "html_csob_mistek",
+      "anchor": [
+        -596.753657596428,
+        -30.755970000000012,
+        1059.1825114218582
+      ],
+      "sourceMeshes": 20,
+      "sourceFaces": 220,
+      "materials": [
+        {
+          "faces": 216,
+          "vertices": 432,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0,
+          "textured": false,
+          "textureSHA256": null
+        },
+        {
+          "faces": 4,
+          "vertices": 8,
+          "transparent": false,
+          "opacity": 1,
+          "roughness": 0.84,
+          "metallic": 0,
+          "textured": true,
+          "textureSHA256": "ad30266d455b669fc62156b295d7c809d4757b77131da370ac28a60edbd64826"
+        }
+      ],
+      "sha256": "19783994731ec617b947eb8089b8674542366f56f50edc23a7bdf15a6eb9471e",
+      "owner": "OB.47487156"
+    }
+  ],
+  "legacyHTMLSHA256": "838456352295589c6427897c570f496fff01ddf878a6a2fa7a04ca4b6475e4ec",
+  "source": "direct mkCsob() public exterior only; no interior, existing source geometry and canvas logos"
+}
