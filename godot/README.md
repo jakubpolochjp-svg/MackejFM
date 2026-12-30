@@ -48,6 +48,8 @@ Mapa M má nově klikatelné značky i názvy všech 12 rozšíření a 16 měst
 
 **Nastavení a pauza:** F10 otevře panel, Esc/F10 nebo tlačítko Pokračovat jej zavře. Hlasitost, ztlumení, úsporná grafika, stíny, FPS/technické údaje a panel úkolů se ukládají do samostatného místního profilu. Původní klávesy F2–F8 fungují dál. Otevření nastavení pozastaví simulaci města a zvuk; při návratu do mapy zůstává město pozastavené. Testováno skutečným klikáním přes viewport v headless Godotu, ne grafickým renderem.
 
+**Měření výkonu na vlastním PC:** F3 zapne údaje o výkonu, včetně skutečných časů vykreslovacího procesu, minima FPS, 1% low a počtu snímků pod 30 FPS z posledních cca 10 sekund. F9 zaznamená 30 aktivních sekund (další F9 měření ukončí dříve) do CSV ve složce uživatelských dat Godotu. Pauza, mapa a arkáda se nezapočítávají; headless měření je vypnuté. V editoru otevři složku přes Project → Open User Data Folder, ve Windows obvykle %APPDATA%/Godot/app_userdata/MAČKEJ F-M 2.0. Funkce měří časy snímků, ne izolovaný GPU čas. Zatím není doložen výsledek min. 30 FPS na cílovém PC.
+
 ## Prototyp 12 • Jízda napříč městem
 
 M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.

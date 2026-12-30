@@ -35,7 +35,7 @@ func initialize(owner_game):
 	row.add_child(volume_slider);volume_label.custom_minimum_size.x=48;row.add_child(volume_label)
 	for entry in [[mute_box,"Ztlumit zvuk"],[economy_box,"Úsporná grafika"],[shadows_box,"Dynamické stíny"],[stats_box,"Technické údaje a FPS"],[tasks_box,"Panel místních úkolů"]]:
 		entry[0].text=entry[1];box.add_child(entry[0])
-	var help=Label.new();help.text="WASD pohyb  •  E nastoupit/vystoupit  •  M mapa\nMezerník skok/brzda  •  F2 stíny  •  F4 kvalita\nF5 úkoly  •  F6 ztlumit  •  F7/F8 hlasitost"
+	var help=Label.new();help.text="WASD pohyb  •  E nastoupit/vystoupit  •  M mapa\nMezerník skok/brzda  •  F2 stíny  •  F4 kvalita\nF5 úkoly  •  F6 ztlumit  •  F7/F8 hlasitost\nF9 30 s měření výkonu do CSV"
 	help.add_theme_font_size_override("font_size",15)
 	box.add_child(help);box.add_child(status)
 	var foot=HBoxContainer.new();box.add_child(foot)

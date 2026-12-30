@@ -1276,3 +1276,16 @@ jízdy, uložený profil i klávesové přepínače prošly.
 Ukončení audio výslovně uvolňuje zdroje, test po 12 ukončovacích
 snímcích bez dřívějšího varování 10 uniklých audio objektů.
 Headless kontrola není grafický snímek ani měření FPS.
+
+
+### Etapa 18 / měření výkonu na cílovém PC
+F3: cca 10 sekund skutečných wall-clock časů process snímků,
+průměr, minimum, 1% low, P95 ms a počet snímků delších než
+33,333 ms; nejpomalejší snímky se nezahazují. F9: 30 aktivních
+sekund nebo ruční ukončení do unikátního CSV s časem, režimem,
+kvalitou, rozlišením a počty NPC. Mapa, nastavení a arkáda
+se nezapočítávají. Headless a automatické testy monitor vypínají.
+Jednotková kontrola známých intervalů, dlouhého záseku, pauzy,
+1% low a CSV; hlavní scéna při testovací injekci ověřila F9,
+pauzu mapy/nastavení, obnovení, uložení CSV. Injektované
+headless intervaly nejsou FPS skutečné grafiky.

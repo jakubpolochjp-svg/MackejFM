@@ -31,6 +31,9 @@ var task_refresh=0.
 var task_train_target=-1
 var preferences=preload("res://game_preferences.gd").new()
 var settings=preload("res://settings_menu.gd").new()
+var frame_monitor=preload("res://frame_monitor.gd").new()
+var frame_hud=Label.new()
+var frame_hud_refresh=0.
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var district=preload("res://district_map.gd").new()
@@ -623,7 +626,9 @@ func stream(point):
 		worker=WorkerThreadPool.add_task(build_house.bind(pending))
 
 func _notification(what):
-	if what==NOTIFICATION_WM_CLOSE_REQUEST and not busy and not test and not shots:save_preferences()
+	if what==NOTIFICATION_WM_CLOSE_REQUEST and not busy and not test and not shots:
+		save_preferences()
+		if frame_monitor.recording:frame_monitor.stop_benchmark()
 
 func _exit_tree():
 	if worker!=-1:WorkerThreadPool.wait_for_task_completion(worker)
@@ -987,6 +992,7 @@ func _ready():
 	interface()
 	preferences.configure("" if test or shots or DisplayServer.get_name()=="headless" else preferences.PATH)
 	preferences.apply(self)
+	frame_monitor.configure(not test and not shots and DisplayServer.get_name()!="headless")
 	if not test and not shots: Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	print("CITY READY ",resident.size()," houses in ",Time.get_ticks_msec()-start," ms")
 	busy=false
@@ -1028,7 +1034,7 @@ func animate_walk(dt,moving,run):
 func interface():
 	var layer=CanvasLayer.new()
 	add_child(layer)
-	for label in [hud,hint,task_hud]:
+	for label in [hud,hint,task_hud,frame_hud]:
 		layer.add_child(label)
 		var panel=StyleBoxFlat.new()
 		panel.bg_color=Color("0c1a21dd")
@@ -1048,6 +1054,10 @@ func interface():
 	task_hud.add_theme_font_size_override("font_size",14)
 	task_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	task_hud.text=tasks.message()
+	frame_hud.position=Vector2(830,276)
+	frame_hud.add_theme_font_size_override("font_size",14)
+	frame_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	frame_hud.hide()
 	layer.add_child(district)
 	district.position=Vector2(778,22)
 	district.size=district.PANEL_SIZE
@@ -1529,6 +1539,7 @@ func _unhandled_input(e):
 			KEY_F6: city_sound.toggle_mute();save_preferences()
 			KEY_F7: city_sound.set_volume(city_sound.volume-.1);save_preferences()
 			KEY_F8: city_sound.set_volume(city_sound.volume+.1);save_preferences()
+			KEY_F9: toggle_frame_benchmark()
 			KEY_F10: settings.open()
 			KEY_H:
 				if driving and not district.visible:city_sound.effect("horn","car_fx",car.position,.43)
@@ -1831,6 +1842,28 @@ func update_city_sound(dt,run=false,brake=false):
 		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
 	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding)
+
+func toggle_frame_benchmark():
+	if not frame_monitor.enabled:
+		rescue_note="FPS: v headless režimu se grafika neměří";note_left=3.
+		return
+	if frame_monitor.recording:frame_monitor.stop_benchmark()
+	else:
+		var file="user://fps-check-%s-%s.csv"%[str(int(Time.get_unix_time_from_system())),str(Time.get_ticks_msec())]
+		frame_monitor.begin_benchmark(file)
+
+func _process(dt):
+	if busy or test or shots or not frame_monitor.enabled:return
+	var active=not district.visible and not settings.active and not practice.active
+	if not active:
+		frame_monitor.pause();frame_hud.hide();return
+	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
+	frame_monitor.observe(Time.get_ticks_usec(),true,mode,economy,Vector2i(get_viewport().get_visible_rect().size),life.vehicles.size(),life.walkers.size())
+	frame_hud.visible=frame_monitor.enabled and (stats or frame_monitor.recording or frame_monitor.notice_left>0.)
+	frame_hud_refresh+=dt
+	if frame_hud_refresh>=.25:
+		frame_hud_refresh=0.
+		if frame_hud.visible:frame_hud.text=frame_monitor.label_text()
 
 func _physics_process(dt):
 	flush_mask()
