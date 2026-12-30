@@ -6,6 +6,12 @@ Samostatný prototyp pro Godot 4.7.2, renderer Compatibility. Výchozí hra v HT
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
 
+## Prototyp 12 • Jízda napříč městem
+
+M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.
+
+Auto teď používá samostatný zaoblený kontakt s vozovkou a zvlášť kolizi karoserie. Kola sledují mosty i mimo centrum. Přibylo 36 odvozených mostních profilů, opravené nájezdy na J. Opletala a Revoluční i napojení Hlavní třídy. Výšky doplněných mostů vycházejí z okolního terénu. Přesná geometrie všech křížení a podjezdů dosud není ověřená.
+
 ## Prototyp 11.1 • Oprava importu ve Windows
 
 Šest modelů dostalo bezpečný název pro Windows. Při chybě extrakce AUX stáhni aktuální ZIP a importuj ho do nové prázdné složky. Původní nepovedený import není potřeba upravovat.
@@ -57,6 +63,17 @@ Vnitřní výřez 2 048 × 2 016 metrů je určený k ověření měřítka, vid
 Postava používá předpočítané pózy. Auto má jednoduché arkádové řízení. Provoz, mise, ekonomika, ostatní části města ani uložený postup se zatím nepřenášejí. Přehled zdrojů a licencí je v credits.txt.
 
 ## Ověření a export
+
+Po přípravě terénu a dat dopravy spusť tools/bridges.py a tools/road_test.py. V Godotu 4.7.2 spusť v adresáři projektu následující příkazy.
+
+```
+python tools/windows_paths.py
+godot --headless --script tools/test_bridges.gd
+godot --headless --fixed-fps 60 --script tools/test_controls.gd
+godot --headless --fixed-fps 30 --physics-ticks-per-second 30 --script tools/test_drives.gd
+```
+
+Dlouhá zkouška používá běžné řízení, fyziku a načítání okolí bez dalších aut a chodců. Pět jízd vedlo ze Zámeckého náměstí do Dobré, z Lubojackého na Bezručovu, z Riegrovy na Nádražní, z Bezručovy na Slezskou a z Nádražní na náměstí. Průběh po trasách vzorkovaných po metru dal 16 759 m včetně společných úseků. Test toleruje odchylku do šesti metrů a končí do čtyř vzorků od cíle. Přepínač `-- --approaches` kontroluje dva kratší nájezdy. ZIP zkontroluje `python tools/windows_paths.py cesta-k-archivu.zip`.
 
 Model kupé vytvoří tools/coupe.py z fm-data/camaro.js. Kontrolu bodování a lokálního rekordu spouští `godot --headless --script tools/test_drift.gd`. Celé kolo projede `godot --headless --fixed-fps 60 -- --check --lap`. Snímky ze startu pořizuje `godot -- --shots --racephotos`. Všechny testy s jízdou ponechají osobní rekord hráče beze změny.
 

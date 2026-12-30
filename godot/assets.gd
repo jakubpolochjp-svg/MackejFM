@@ -21,6 +21,9 @@ func _init():
 	solid.roughness = 0.84
 
 func material(data: PackedByteArray):
+	return upload_material(decode_material(data))
+
+func decode_material(data: PackedByteArray):
 	if data.is_empty():
 		return solid
 	var shared=data.size()==25 and data[0]==64
@@ -40,6 +43,15 @@ func material(data: PackedByteArray):
 	var result = image.load_png_from_buffer(data) if data[0]==137 else image.load_jpg_from_buffer(data)
 	assert(result==OK)
 	image.generate_mipmaps()
+	return [key,image]
+
+func upload_material(source):
+	if not source is Array:return source
+	var key=source[0]
+	if textures.has(key):
+		var cached=textures[key].get_ref()
+		if cached!=null:return cached
+	var image=source[1]
 	var mat = solid.duplicate()
 	mat.albedo_texture = ImageTexture.create_from_image(image)
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
@@ -52,6 +64,19 @@ func read(stream: StreamPeerBuffer):
 	return stream.get_data(stream.get_u32())[1]
 
 func mesh(id: String, walls = null) -> ArrayMesh:
+	return upload(decode(id,walls))
+
+# Workers may decompress, decode images and extract collision faces. Only
+# the main thread touches rendering resources when the request is current.
+func upload(parts):
+	var mesh=ArrayMesh.new()
+	for part in parts.size():
+		var entry=parts[part]
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,entry[0],[],entry[1])
+		mesh.surface_set_material(part,upload_material(entry[2]))
+	return mesh
+
+func decode(id: String, walls = null):
 	# AUX is a reserved device on Windows, even before a filename extension.
 	var filename="model_"+id if id.begins_with("AUX.") else id
 	var file = FileAccess.open("res://world/"+filename+".fm",FileAccess.READ)
@@ -59,7 +84,7 @@ func mesh(id: String, walls = null) -> ArrayMesh:
 	var count = file.get_32()
 	var stream = StreamPeerBuffer.new()
 	stream.data_array = file.get_buffer(file.get_length()-8).decompress(size,FileAccess.COMPRESSION_DEFLATE)
-	var result = ArrayMesh.new()
+	var result = []
 	for part in count:
 		var a = []
 		a.resize(Mesh.ARRAY_MAX)
@@ -97,10 +122,9 @@ func mesh(id: String, walls = null) -> ArrayMesh:
 					far_ix.append_array(near_ix.slice(int(runs[r]),int(runs[r]+runs[r+1])))
 				lods[.12]=far_ix
 				saved_faces+=int((near_ix.size()-far_ix.size())/3.)
-		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a,[],lods)
-		var mat=material(read(stream))
-		if (walls!=null or detail.has(id)) and mat==solid:mat=plaster
-		result.surface_set_material(part,mat)
+		var mat=decode_material(read(stream))
+		if (walls!=null or detail.has(id)) and mat is Material and mat==solid:mat=plaster
+		result.append([a,lods,mat])
 		if walls!=null:
 			var p: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 			var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]
