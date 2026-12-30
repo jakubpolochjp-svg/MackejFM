@@ -4,17 +4,21 @@ from shapely import Polygon, constrained_delaunay_triangles
 from shapely.geometry.polygon import orient
 from collections import defaultdict
 
-def blocks(h):
+def blocks(h,extra=None):
  groups=defaultdict(list)
  detail={r[0] for r in load(out/'houses.fm')}
  palette=np.array([[.74,.65,.51],[.64,.52,.39],[.57,.57,.53],[.83,.77,.64],[.58,.65,.64],[.71,.48,.36],[.81,.70,.46],[.68,.64,.59]])
  roofs=np.array([[.27,.09,.047],[.24,.15,.11],[.14,.16,.18],[.32,.15,.08]])
- for ident,name,poly,base,top,flag in world['buildings']:
+ prefix='block' if extra is None else 'suburb'
+ source=world['buildings'] if extra is None else extra
+ for ident,name,poly,base,top,flag in source:
   if ident in detail:continue
   shape=Polygon(poly[0],poly[1:]).buffer(0)
   if shape.is_empty:continue
   x,z=shape.centroid.coords[0]
-  if not (40<=x<=2088 and 30<=z<=2046):continue
+  if extra is None:
+   if not (40<=x<=2088 and 30<=z<=2046):continue
+  elif not (40<x<6440 and 30<z<3102 and (x>2088 or z>2046)):continue
   groups[int(x/96),int(z/96)].append((ident,shape,base,top))
  records=[]
  for (cx,cz),items in sorted(groups.items()):
@@ -30,7 +34,8 @@ def blocks(h):
    for piece in ([shape] if shape.geom_type=='Polygon' else shape.geoms):
     piece=orient(piece,sign=1.)
     outer=np.array(piece.exterior.coords)
-    ys=h[np.clip(np.rint(outer[:,1]-30).astype(int),0,2016),np.clip(np.rint(outer[:,0]-40).astype(int),0,2048)]
+    if extra is not None:outer=(outer+[40,30])*.5
+    ys=h[np.clip(np.rint(outer[:,1]-30).astype(int),0,h.shape[0]-1),np.clip(np.rint(outer[:,0]-40).astype(int),0,h.shape[1]-1)]
     grade=float(np.median(ys))
     lo=float(ys.min())-1.6
     height=max(2.6,min(72,top-base))
@@ -49,9 +54,9 @@ def blocks(h):
     for tri in constrained_delaunay_triangles(piece).geoms:
      add([(x,hi,z) for x,z in orient(tri,sign=-1.).exterior.coords[:3]],roof,[(-1,-1)]*3)
   if not verts:continue
-  key=f'block_{cx}_{cz}'
+  key=f'{prefix}_{cx}_{cz}'
   write(key+'.fm',[(np.array(verts)-[1110,0,1070],None,rgb,uv,ix,b'')])
   records.append([key,ids])
- (out/'blocks.fm').write_text(json.dumps(records))
+ (out/(prefix+'s.fm')).write_text(json.dumps(records))
  print('Parcels',sum(len(r[1]) for r in records),'blocks',len(records))
 if __name__=='__main__':blocks(np.frombuffer(zlib.decompress((out/'region.fm').read_bytes()),'<f4').reshape(2017,2049))

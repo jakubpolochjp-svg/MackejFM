@@ -1,0 +1,89 @@
+extends Node3D
+# Bounds in metres, relative to world origin. Collision samples every 2 m.
+const W=3201
+const D=1537
+var samples:PackedFloat32Array
+var water=Image.new()
+var populated={}
+var live={}
+var todo=[]
+var focus=Vector2.INF
+var library
+var facade
+var overview
+
+func initialize(loader,region,material):
+	library=loader
+	facade=material
+	var bytes=FileAccess.get_file_as_bytes("res://world/outer.fm").decompress(W*D*4,FileAccess.COMPRESSION_DEFLATE)
+	samples=bytes.to_float32_array()
+	var relief=Image.create_from_data(W,D,false,Image.FORMAT_RF,bytes)
+	var mat=ShaderMaterial.new()
+	mat.shader=preload("res://region.gdshader")
+	var status=water.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/routes.fm"))
+	assert(status==OK)
+	water.convert(Image.FORMAT_R8)
+	mat.set_shader_parameter("streets",ImageTexture.create_from_image(water))
+	mat.set_shader_parameter("atlas",loader.material(FileAccess.get_file_as_bytes("res://world/fields.fm")).albedo_texture)
+	mat.set_shader_parameter("relief",ImageTexture.create_from_image(relief))
+	mat.set_shader_parameter("extent",Vector2(6400,3072))
+	mat.set_shader_parameter("spacing",2.)
+	overview=loader.material(FileAccess.get_file_as_bytes("res://world/overview.fm")).albedo_texture
+	for z in 32:
+		for x in 50:
+			if z<21 and x<16:continue
+			var tile=MeshInstance3D.new()
+			tile.position=Vector3(-1070+x*128,0,-1040+z*96)
+			tile.mesh=region.low
+			tile.material_override=mat
+			tile.custom_aabb=AABB(Vector3(0,-100,0),Vector3(128,200,96))
+			region.tiles[Vector2i(x,z)]=tile
+			add_child(tile)
+	for rec in JSON.parse_string(FileAccess.get_file_as_string("res://world/suburbs.fm")):
+		var parts=rec[0].split("_")
+		populated[Vector2i(int(parts[1]),int(parts[2]))]=rec[0]
+
+func height(x,z):
+	var u=clampf((x+1070)*.5,0,3199.999)
+	var v=clampf((z+1040)*.5,0,1535.999)
+	var i=int(v)*W+int(u)
+	return lerpf(lerpf(samples[i],samples[i+1],u-int(u)),lerpf(samples[i+W],samples[i+W+1],u-int(u)),v-int(v))
+
+func is_water(p):
+	return water.get_pixel(clampi(int(p.x+1070),0,6399),clampi(int(p.z+1040),0,3071)).r>.9
+
+func distance_sq(cell):
+	return (Vector2(cell)*96+Vector2(48,48)).distance_squared_to(focus)
+
+func prioritize(p):
+	focus=Vector2(p.x+1110,p.z+1070)
+	for cell in live.keys():
+		if distance_sq(cell)>500*500:
+			live[cell].queue_free()
+			live.erase(cell)
+	todo.clear()
+	var sector=Vector2i((focus/96).floor())
+	for x in range(sector.x-5,sector.x+6):
+		for z in range(sector.y-5,sector.y+6):
+			var cell=Vector2i(x,z)
+			if populated.has(cell) and not live.has(cell) and distance_sq(cell)<435*435:
+				todo.append(cell)
+	todo.sort_custom(func(a,b):return distance_sq(a)>distance_sq(b))
+	while not todo.is_empty() and distance_sq(todo.back())<135*135:poll()
+
+func poll():
+	if todo.is_empty():return
+	var cell=todo.pop_back()
+	var body=StaticBody3D.new()
+	var m=MeshInstance3D.new()
+	m.mesh=library.mesh(populated[cell])
+	m.material_override=facade
+	m.visibility_range_end=335
+	m.visibility_range_end_margin=22
+	body.add_child(m)
+	var collision=CollisionShape3D.new()
+	collision.shape=m.mesh.create_trimesh_shape()
+	collision.shape.backface_collision=true
+	body.add_child(collision)
+	add_child(body)
+	live[cell]=body
