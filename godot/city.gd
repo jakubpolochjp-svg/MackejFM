@@ -843,9 +843,18 @@ func recover():
 	rescue_note="Zatím není volné místo pro návrat"
 	for i in range(trail.size()-1,-1,-1):
 		var place=trail[i]
-		if place.origin.distance_to(car.position)<5.:continue
+		# Trail points are recorded every four metres, but a long fall or
+		# unloaded area can make an old point stale. Never jump across town.
+		var distance=place.origin.distance_to(car.position)
+		if distance<5. or distance>30.:continue
 		query.transform=place*car.get_child(0).transform
+		query.transform.origin.y+=.04
 		if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():continue
+		# Ensure a recent trail point still has a supporting road or terrain.
+		# Layer 1 is the world and layer 4 is the dedicated bridge ray body.
+		var ground_ray=PhysicsRayQueryParameters3D.create(place.origin+Vector3.UP*.85,place.origin-Vector3.UP*.65,5,[car.get_rid()])
+		var ground_hit=get_world_3d().direct_space_state.intersect_ray(ground_ray)
+		if ground_hit.is_empty() or ground_hit.normal.y<.60:continue
 		car.transform=place
 		car.position.y+=.04
 		car.velocity=Vector3.ZERO

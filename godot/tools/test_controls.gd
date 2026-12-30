@@ -48,6 +48,15 @@ func run():
 	block.queue_free()
 	print(game.rescue_note," ",p.distance_to(game.car.position))
 	assert(game.car.position.distance_to(p)>4.8 and absf(game.speed)<.5)
+	# Stale trail from an earlier location must not teleport the player.
+	var saved=game.car.position
+	game.trail=[Transform3D(Basis.IDENTITY,saved+Vector3(250,0,0))]
+	game.recover()
+	assert(game.car.position==saved and game.rescue_note=="Zatím není volné místo pro návrat")
+	# Empty history must also keep the current transform unchanged.
+	game.trail.clear()
+	game.recover()
+	assert(game.car.position==saved)
 	press(KEY_R)
 	assert(game.trail.is_empty())
 	press(KEY_M)
