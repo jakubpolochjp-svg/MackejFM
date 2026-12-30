@@ -9,7 +9,7 @@ def verify(source,world,patch="south14"):
         doc=run(source,world,out)
         for name in ['manifest.json','footprints.json']:
             assert (out/name).read_bytes()==(expected/name).read_bytes(),name
-        total,accepted,held=(364,360,4) if patch=='south14' else (329,312,17)
+        total,accepted,held={'south14':(364,360,4),'west14':(329,312,17),'riviera14':(292,276,16)}[patch]
         assert doc['centroidCandidates']==total and len(doc['rows'])==accepted and len(doc['held'])==held
         raw=pathlib.Path(source).read_bytes()
         src=json.loads(json.loads(raw.decode().split('JSON.parse(')[1].split(');')[0]))

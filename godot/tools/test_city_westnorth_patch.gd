@@ -27,7 +27,7 @@ func run():
 	await physics_frame
 	game.busy=true
 	assert(game.south_ready and game.west_ready and game.westnorth_ready)
-	assert(game.terrain_patches.size()==3 and game.district.extensions.size()==3)
+	assert(game.terrain_patches.size()>=3 and game.district.extensions.size()==game.terrain_patches.size())
 	assert(game.terrain_patches.westnorth.connections=={"east":"base","south":"west"})
 	assert(game.terrain_patches.west.connections.north=="westnorth")
 	assert(game.district.map_rect==Rect2(-2094,-1808,7424,4608))
@@ -107,12 +107,12 @@ func run():
 	# Disable the new patch; west base remains and its north apron is closed.
 	if "--disable-west" in OS.get_cmdline_user_args():
 		game.disable_patch("west")
-		assert(game.westnorth_ready and game.terrain_patches.size()==2)
+		assert(game.westnorth_ready and game.terrain_patches.size()>=2)
 		assert(not game.terrain_patches.westnorth.connections.has("south") and not game.westnorth.external_edges.has("south"))
 		assert(not game.playable(Vector3(-1500,0,1268.)))
 	else:
 		game.disable_patch("westnorth")
-		assert(game.west_ready and game.terrain_patches.size()==2)
+		assert(game.west_ready and game.terrain_patches.size()>=2)
 		assert(not game.terrain_patches.west.connections.has("north") and not game.west.external_edges.has("north"))
 		assert(not game.playable(Vector3(-1500,0,1260.)))
 	print("PASS three-patch registry, base 385 + adjacent 513 exact samples, 513 far/520 detail normals match, ",rays," seam rays, error ",max_error," max resident ",max_groups," map X and pedestrian round trip")

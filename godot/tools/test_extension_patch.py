@@ -26,20 +26,26 @@ class OrientationTests(unittest.TestCase):
         w=old_overlap(a,(6440,-738,7464,30),'west')
         self.assertTrue(np.array_equal(e[:,0,0],np.arange(7,-1,-1)))
         self.assertTrue(np.array_equal(w[:,0,0],np.arange(8)))
-def reproduce(source,inner,world):
+def reproduce(source,inner,world,patch='west14'):
     world=pathlib.Path(world)
-    expected=world/'patches/west14'
+    expected=world/'patches'/patch
     with tempfile.TemporaryDirectory() as td:
         dest=pathlib.Path(td)
-        h,s=run(source,inner,world,dest,(-984,2334,40,3102))
-        assert h['tileCount']==64 and h['exactOldSeamSamples']==385 and h['exactSharedTileEdges']==112
+        rect=(-984,2334,40,3102) if patch=='west14' else (1576,3102,2600,3870)
+        h,s=run(source,inner,world,dest,rect)
+        assert h['tileCount']==64 and h['exactOldSeamSamples']==(385 if patch=='west14' else 513) and h['exactSharedTileEdges']==112
         assert s['overlapMatchPercent']>99.9 and max(s['overlapChannelMaxDelta'])<=1
-        assert s['roadSeamSegmentsOld']==s['roadSeamSegmentsNew']==s['roadSeamSegmentsPaired']==14
-        assert s['walkSeamSegmentsOld']==s['walkSeamSegmentsNew']==s['walkSeamSegmentsPaired']==8
+        if patch=='west14':
+            assert s['roadSeamSegmentsOld']==s['roadSeamSegmentsNew']==s['roadSeamSegmentsPaired']==14
+            assert s['walkSeamSegmentsOld']==s['walkSeamSegmentsNew']==s['walkSeamSegmentsPaired']==8
+        else:
+            assert s['roadSeamSegmentsOld']==s['roadSeamSegmentsNew']==s['roadSeamSegmentsPaired']==7
+            assert s['walkSeamSegmentsOld']==s['walkSeamSegmentsNew']==12 and s['walkSeamSegmentsPaired']==10
+            assert s['waterSeamSegmentsOld']==s['waterSeamSegmentsNew']==s['waterSeamSegmentsPaired']==3
         for p in dest.rglob('*'):
             if p.is_file():assert p.read_bytes()==(expected/p.relative_to(dest)).read_bytes(),str(p)
-        print('PASS 69 byte-identical west terrain/surface files, exact height seams, 14 road and 8 pedestrian mask crossings')
+        print(f'PASS 69 byte-identical {patch} terrain/surface files, exact height seams and verified mask crossings')
 if __name__=='__main__':
     suite=unittest.defaultTestLoader.loadTestsFromTestCase(OrientationTests)
     assert unittest.TextTestRunner().run(suite).wasSuccessful()
-    reproduce(sys.argv[1],sys.argv[2],sys.argv[3])
+    reproduce(sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4] if len(sys.argv)>4 else 'west14')

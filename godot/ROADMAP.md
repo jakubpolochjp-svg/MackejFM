@@ -515,3 +515,27 @@ skok, arkáda, 57 mostních průsečíků a kontrola hlavní scény
 prošly. Některé ukončovací testy dál hlásí únik objektů,
 nejde o změřený únik při hraní. Hratelná větev zůstává
 stabilní, grafické a Windows výkonové QA ještě nebylo provedeno.
+
+### Etapa 14 / Stará Riviera
+Čtvrtý výřez [1576, 3102, 2600, 3870] zdrojových metrů,
+nově pokryto 27,721728 km². Přesná 513bodová výšková
+severní hrana, 112 vnitřních sdílených hran 64 dlaždic.
+Překryv rastrového povrchu 8 184/8 192 texelů přesných,
+maximální kanálová odchylka 1/255; 512 hraničních texelů
+barvy přesných. Sedm silničních a tři vodní průřezy párově
+shodné, deset z dvanácti pěších párových průřezů; dva
+nespárované se neprohlašují za průchozí trasy.
+276 prostorových náhrad z 292 kandidátů, 16 přesahů mimo
+výřez. 276 střech a 276 bočních kolizních paprsků, fyzické
+zastavení hráče i auta u stěny. Osm průjezdů / 1 512 m
+po Stará Riviera, 28. října, Říční a Jamnická odehráno
+při 30 i 60 Hz bez bočních kontaktů. M → C je nový start.
+Byte-identická regenerace 69 souborů terénu i obou souborů
+objemů. Původní detailní modely zůstaly zachované.
+Audit železnice `tools/riviera_rail_audit.py` identifikoval
+680,74 m zdrojové osy (263 m starý, 418 m nový výřez);
+samostatně označil spojovací řady, vodní a silniční masky.
+Výšky jsou výšky terénu, nikoli zaměřená niveleta kolejí.
+Mosty, přejezdy, bezpečné vedení skutečné trati a ověření
+provozu jsou samostatná další práce; žádný nový vlakový
+provoz v této revizi. Grafické QA a FPS ve Windows neověřeny.
