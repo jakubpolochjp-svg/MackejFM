@@ -1,10 +1,65 @@
-# MAČKEJ F-M 2.0 • Frýdek
+# MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-Hratelný projekt pro Godot 4.7.2 na Windows. Po importu už hra nepotřebuje připojení k internetu.
+**Testovací checkpoint 30. 12. 2026, etapa 18.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
+
+## Co vyzkoušet nejdřív
+
+- **M → U:** náměstí Svobody v Místku, pěšky k autu. **M → 6:** Dobrá nádraží.
+- **M → 9:** vlak Frýdek-Místek ↔ Dobrá. **M → Y:** pilot MHD 309; Tab v mapě, poté Y: 310 zpět. E nástup/výstup, V interiér autobusu. Pro body zůstaň uvnitř celou jízdu a vystup v cíli.
+- **Q:** izolovaná fiktivní arkáda. **M → 0:** Frýda Drift. **WASD:** pohyb/řízení, mezerník skok pěšky nebo brzda v autě. R návrat, Backspace vyproštění auta.
+- **F10:** pauza/nastavení, F3 výkon, F4 úsporná grafika, F5 úkoly, F6 mute, F7/F8 hlasitost, F9 zaznamená 30 aktivních sekund FPS do CSV.
+
+Pokud chceš testovat souvislou trasu bez zácp, v F10 vypni „Živý provoz a chodci“; vlastní auto, vlak a pilotní autobus zůstávají. Výchozí režim je normální živé město.
+
+Mapa má zmrazený rozsah 33,62 km²; nejde o celé správní území. 18 herních zvukových efektů, čtyři transportní úkoly (600 bodů), místní uložení a 2 krátké zkušební úseky MHD. Vlak je funkční v obou směrech. Některé budovy mají pouze zástupné fasády. Celá silniční cesta mezi Místkem a Dobrou funguje bez NPC, s živým provozem v opačném směru a při některých fyzikálních frekvencích zůstávají zácpy. Aktuální výsledek min. 30 FPS na tvém PC ani grafika Windows nejsou ještě ověřeny; F3/F9 jsou tu právě pro tento test. Podrobnosti viz [ROADMAP](ROADMAP.md) a [kontrola vydání a návod k playtestu](RELEASE-2026-12-30-1800.md).
+
+## Vývojová větev 14 • Jižní a západní rozšíření
+
+Tato pracovní verze v `godot-development` rozšiřuje souvislý výškový terén o 1 024 × 768 m (0,786 km²) na jihu východního výřezu. Podkladové silnice, chodníky, voda a mapa navazují na původní hranici. Pěší postava i auto v automatizovaném fyzikálním testu projely hlavní silniční napojení tam i zpět; samostatnou mapovou pěší cestu lze projít přes hranici. Druhá krátká obslužná větev končí u hranice, není průjezdnou silnicí. Nedokončené okraje zastaví hráče místo přechodu do prázdna. Podrobná kolizní a zobrazovací síť se načítá v nejvýše devíti okolních dlaždicích; levnější vzdálené sítě mají shodné 2m okraje. Přibylo 360 jednoduchých prostorových objemů se skutečným mapovým půdorysem a výškou z existujícího zdroje, nikoli nových ručně ověřených modelů Daisy. Čtyři přesahující půdorysy čekají na další terén. Fasády, okna a ploché střechy jsou dočasné stylizace. M → P tě přesune autem do nového výřezu na existující obytnou komunikaci. V novém bloku je 259 zástupných stromů z původní mapy, tři okruhy aut (1 138 m) a 15 pěších tras (2 326 m). Kvůli krátkým částečně společným okruhům je jižní provoz omezen na šest aut a devět chodců, v úsporném režimu tři a pět; mimo výřez zůstává původní rozpočet. Nejde o reálný jízdní řád ani přesně ověřené jednotlivé dřeviny. Celkový pokrytý terén je nepravidelný celek 25,36 km², nikoli celý Frýdek-Místek a Dobrá.
+
+Vývojová větev také přidává pěší skok mezerníkem, 18 původních zvukových efektů (F6 vypnout, F7/F8 hlasitost, H klakson; ve vlaku interiérový ruch, dveře a brzdění; v MHD motor, dveře a vzduchová brzda) a samostatnou fiktivní arkádu Q na pěší postavě. V autě mezerník stále brzdí. Stávající vlak Frýdek-Místek–Dobrá prošel celým 10,56km testem obou směrů s nástupem a výstupem na obou koncích; nové koleje na Riviéře zůstávají pouze vizuální. Testy běží bez grafického okna; vizuál, kvalita zvukového mixu a 30 FPS na cílovém PC ještě nejsou ověřeny. V průběhu zdrojového vývoje zůstávala hratelná větev na prototypu 12; další ověřený checkpoint je etapa 18. Ve zdrojové verzi je ověřeno 360 střešních a 360 bočních fyzikálních průsečíků i zablokování postavy na skutečné generované stěně. Čtyři mapové trasy byly dokončeny oběma směry při 30 i 60 fyzikálních krocích/s (2 032 m v každém režimu); Po úpravě spodních hran kolizního obalu auta proběhly všechny nové trasy při 30 i 60 Hz bez bočního kontaktu; několik příznaků stěny odpovídalo téměř svislým podlahovým normálám. Ověřen je také skutečný náraz do stěny, který zastaví auto. Toto není měření FPS ani dokončené vizuální QA.
+
+Západní výřez v Místku rozšiřuje souvislý terén o dalších 1 024 × 768 m (0,786 km²); celkem nyní 26,15 km² v nepravidelném obrysu. Západní hranu původního terénu propojuje 385 shodných výškových vzorků, 14 párů silničních a osm pěších průřezů mapové masky. M → Z přenese auto na Vojtěcha Martínka v novém západním bloku. Ověřeny byly Vojtěcha Martínka, Kvapilova, dvě jednosměrné větve Beskydské a Příborská ve zdrojovém směru (7 průjezdů / 1 899 m při 30 i 60 Hz bez bočních kontaktů). V západním bloku je dalších 312 zástupných mapových objemů, 17 přesahujících hranici čeká na další terén. Pěší a automobilové kolize a 624 střešních/bočních průsečíků ověřeny v headless. Jde o geometrické podklady, ne ověřené fasády; západní výřez má 89 zástupných stromů, 59 pěších tras (5 244 m) a jeden první automobilový okruh (366 m). Druhý kandidátní okruh je zadržen kvůli koliznímu konfliktu na sdíleném uzlu, proto max. dvě současná auta; detailní mosty a úplný provoz dosud chybějí. Mapa automaticky přepočítá měřítko pro obě rozšíření.
+
+Severně od západního výřezu přibylo dalších 0,786 km², celkem 26,94 km² terénu. Nový blok je připojen ke starému městu i k západnímu výřezu, s 898 shodnými výškovými vzorky; společné normály sousedních 2m/8m sítí jsou ověřeny v datech. M → X přesune auto na ulici 17. listopadu. Ověřeno 12 jízd po zdrojových komunikacích 17. listopadu, Raisova, Kollárova a dvě větve Beskydské, 3 495 m při 30 i 60 Hz bez bočního kontaktu. V novém výřezu je 163 dočasných prostorových objemů; 14 využívá vnitřní mapové půdorysy BU v centimetrové přesnosti, dvě překrývající se vnější náhrady zůstaly mimo. 326 kontrol střešních a bočních průsečíků i pěší/automobilová kolize prošly. U jediného společného rohového texelu atlasu přetrvává rozdíl barev; terénní výšky a kolize jsou na obou hranách přesné. Poslední blok má 51 stromů, 68 pěších tras (5 549 m) a první spojitý okruh aut 908 m na ulici 17. listopadu propojující oba západní výřezy. Jeden bezpečný okruh je potvrzen skutečným pohybem NPC i hráčovým průjezdem s provozem při 30/60 Hz; další křižovatky a úplná dopravní logika zatím čekají.
+
+Jižní blok Stará Riviera přidává další 0,786 km², celkem 27,72 km². M → C přesune auto na Stará Riviera. 513 výškových vzorků navazuje přesně na původní terén; sedm silničních a tři vodní průřezy masky jsou spárované. Čtyři existující komunikace (Stará Riviera, 28. října, Říční a Jamnická) prošly osmi jízdami v obou ověřovaných fyzikálních frekvencích (1 512 m v každé, bez bočních kontaktů). Přibylo 276 jednoduchých mapových objemů; dalších 16 přesahuje hranici. Celkem 1 111 nových zástupných objemů v rozšířeních, nikoli nových detailních modelů. První železniční audit potvrzuje zdrojovou osu délky 680,74 m přes starý a nový terén, ale mosty, křížení a skutečný výškový profil ještě čekají na ověření; V terénu a šedě na mapě je zatím 979,74 m pouze vizuálních úseků, čtyři oddělené části mimo neověřená křížení. Nejde o provozní trať; původní vlak Frýdek-Místek–Dobrá zůstává beze změny. Na Riviéře přibylo 212 stromů a 41 pěších cest (4 774 vzorků), ověřených průsečíky a pohybem chodců; 192 směrových silničních segmentů zatím neposkytuje žádný bezpečný uzavřený okruh. Místo umělého místního okruhu je nyní část Riviéry obsluhována skutečným zdrojovým okruhem přes sousední výřez Nová Skotňa.
+
+V pátém výřezu východně od Riviéry je dalších 0,786 km², celkově 28,51 km². M → V spustí auto na Nové Skotni. Nová Skotňa, Jamnická, Pod Křížovou a Pod Hůrkama jsou napojené přes původní terén i přes Riviéru. Devět jízd po existujících zdrojových komunikacích (2 208 m v každém režimu 30/60 Hz) proběhlo bez bočního kontaktu, jednosměrka respektována. Přibylo 144 zástupných mapových objemů, 9 přesahů je zadrženo; celkově 1 255 nových zástupných objemů. V pátém výřezu je 73 stromů a čtyři pěší cesty. Zdrojový okruh 1 066 m spojuje Riviéru a Novou Skotňu, využívá pět existujících řad (včetně Pod Hůrkama) bez umělých otoček. Dvě současná NPC auta, v úsporném režimu jedno, a nejvýš devět/pět chodců; 496 m skutečné hráčovy jízdy s provozem při 30 i 60 Hz bez kontaktu.
+
+Šestý výřez směrem na jihovýchod přidává 0,786 km², celkově 29,29 km². M → B spustí auto na existující zdrojové silnici třetí třídy bez uvedeného názvu. Přibylo 13 zástupných mapových objemů, dohromady 1 268 v rozšířeních. Čtyři kontrolní průjezdy (1 661 m při 30 i 60 Hz) po zdrojové silnici a dvou souběžných hlavních komunikacích bez bočních kontaktů. U souběžných řad je test pouze ve zdrojovém směru, nikoli nová právní klasifikace jednosměrek. Přibylo 258 stromů, osm pěších cest a jeden místní 677m automobilový okruh, jeho druhá překrývající se varianta je zadržena. V živém 496m průjezdu s NPC při 30 i 60 Hz nebyl kontakt. Mosty a další křížení mimo ověřené úseky dosud čekají.
+
+Sedmý, poloviční výřez uzavírá mezeru mezi jižním středem a starším jihovýchodním blokem: spojitý jižní pás má 4 608 × 768 m, celý terén 29,69 km². M → N spustí auto na skutečné rezidenční komunikaci. Západní a východní silnice ověřeny ve čtyřech jízdách (1 080 m při 30 i 60 Hz), severní mapová pěší cesta ověřena tam i zpět. Přibylo 43 zástupných mapových objemů, jeden přesah zadržen; celkem 1 311 nových zástupných objemů. Pěší cesta není vydávána za silnici. V novém výřezu je 146 stromů, pět pěších tras a jeden bezpečně odvozený místní okruh 419 m (jeden konfliktní kandidát zadržen), 396 m živé jízdy s NPC při 30 i 60 Hz bez kontaktu.
+
+Osmý výřez rozšiřuje severní část západního Místku, celkem 30,47 km² pokrytého terénu. M → J je start na Selské. Přibylo 367 jednoduchých prostorových objemů včetně sedmi přesnějších BU půdorysů; dvě překrývající se vnější náhrady byly zadrženy. Celkem 1 678 nových zástupných objemů. Selská a Ondrášova prošly osmi kontrolními jízdami (1 772 m při 30 i 60 Hz bez bočního kontaktu). Nový výřez má 17 stromů a 28 pěších cest. Samostatný ani společný bezpečný automobilový okruh v dostupných zdrojových segmentech nevznikl, takže nově přidaná lokální NPC auta zatím nejsou.
+
+Devátý výřez severně od Selské přidává další zástavbu kolem ulic J. Šlosara, Do polí, Krátké, Na drahách, Křižíkovy a Ostravské. Celkem 31,26 km². M → L spustí auto na J. Šlosara. Přibylo 628 zástupných mapových objemů včetně 7 přesnějších BU půdorysů; celkem 2 306 nových objemů v rozšířeních. Ověřeno 14 jízd (3 112 m při 30 i 60 Hz bez bočního kontaktu). 52 stromů, 16 pěších tras a tři bezpečněji odvozené jízdní okruhy celkem 1 615 m. Příliš ostré kandidáty zadrženy po praktickém testu; 1 603 m průjezdu hráče s NPC při 30 i 60 Hz bez kontaktu.
+
+Desátý výřez k severozápadu uzavírá západní pás po celé původní délce 3 840 m. Celkový terén 32,05 km². M → K je start na Křižíkově. Přibylo 175 dočasných mapových objemů, dohromady 2 481 v rozšířeních. Pod Šimlem a Křižíkova byly projeté ve čtyřech testech (898 m při 30 i 60 Hz bez bočního kontaktu). Pěší průchod po Křižíkově ověřen oběma směry. Přibylo 131 stromů a tři pěší cesty; zdrojový graf zde zatím neposkytuje bezpečný uzavřený automobilový okruh, takže další NPC auta nepřidáváme.
+
+Jedenáctý výřez rozšiřuje východní stranu Dobré (Vrchy); mapa má 32,83 km². M → O spustí auto na skutečné zdrojové komunikaci Dobrá - Vrchy. Přibylo 42 jednoduchých objemů, dohromady 2 523 v rozšířeních. Přes společnou hranici je ověřena obslužná komunikace bez uvedeného typu povrchu, pěšky i autem; tři další zdrojové komunikace ve výřezu včetně Dobré-Vrchů. Osm jízd / 3 484 m v každém režimu 30/60 Hz bez bočního kontaktu. 428 zástupných stromů podle zdrojových poloh. Graf 96 směrových silničních segmentů nemá bezpečný uzavřený okruh; zdroj nemá samostatné vhodné pěší trasy. Nový výřez proto nevkládá umělé NPC.
+
+Dvanáctý výřez severně od východní Dobré propojuje Druhou část Vrchů s předchozím výřezem i hlavním městem. Celkem 33,62 km². M → I spustí auto na Dobrá - Vrchy. Přibylo 59 zástupných mapových objemů, dohromady 2 582 v rozšířeních. Dvě napojení a dvanáct jízd / 3 656 m při 30 i 60 Hz na skutečných komunikačních řadách; pěší průchod po Dobré-Vrchách přes sousední hranu ověřen. Přibylo 180 stromů podle zdrojových poloh a jedna pěší cesta (152 vzorků). Nejvýše tři chodci (dva v úsporném režimu); 146 místních a 248 společných směrových segmentů nedává bezpečný automobilový okruh, takže další NPC auta nepřidáváme. Všechny 12 silničních jízd opakovány po přidání stromů bez bočních kontaktů.
+
+
+Při načítání rozšíření se zrychlila kontrola překryvů mapové zástavby. Prostorový index nemění výběr ani geometrii: u 2 582 objemů se shodují záznamy, zadržené kandidáty a všechna pole sítí. Ve dvou izolovaných měřeních načtení scény bez vykreslování trvalo 5,66–5,68 s před změnou a 4,81–5,20 s po změně. Nejde o měření FPS.
+
+Mapa M má nově klikatelné značky i názvy všech 12 rozšíření a 16 městských startů, vlak, drift a přepínání stran. Klávesy zůstávají stejné. Během mapy je simulace pozastavená; ovládání myší se obnoví podle stavu před otevřením. Rozložení, přesuny i vstup přes Godot viewport jsou ověřený headless test, skutečný Windows/GPU render ještě ne.
+
+**Místek a nádraží Dobrá.** Souvislá zkouška od Riegrovy v Místku až k nádraží v Dobré a zpět prošla 13,57 km při 30 i 60 fyzikálních krocích/s bez bočních kontaktů; jde o jízdy bez NPC. Vlak prošel 10,56 km tam i zpět. U Dobré je možné vystoupit z auta, projít po zdrojové pěší cestě a novém herním přístupu na nástupiště, nastoupit, vystoupit a vrátit se k autu. Opravena mylně plná výplň mapového přístřešku [OSM 321008766 (building=roof)](https://api.openstreetmap.org/api/0.6/way/321008766.json), zachována jeho střecha a okolní budovy. Herní rampa je funkční interpretace, nikoli zaměřený skutečný detail. Žádné nové plošné výřezy mimo požadované části.
+
+**M → U Místek centrum:** pěší start přímo na náměstí Svobody, auto na U Staré pošty. [OSM 26582889](https://api.openstreetmap.org/api/0.6/way/26582889/full.json) dokládá přesnou hranici náměstí a dlažbu sett (4 537,71 m²). Procedurální kamenná plocha sleduje původní terén, fyzická procházka 333 m přes náměstí a Farní náměstí k autu, nástup a rozjezd ověřeny při 30 i 60 Hz. M → 6 označuje Dobrá nádraží. Hlavní mapa zůstává na 33,62 km²; další plošné rozšíření se pozastavuje. Primární zástavba v Místku stále obsahuje zástupné fasády. Další cíl: kvalita a průjezdnost, zejména NPC křižovatky a neprůchodné západní pěší spoje náměstí. V první dopravní regresi nová rezerva pohybu předvídá příjezd hráče: Slezská i následující klesající křižovatka jsou opravené. Celý směr Místek → Dobrá s živým provozem (6,95 km, 14 NPC, žádný kontakt při 60 Hz) prošel. Při 30 Hz a v opačném směru zůstávají blokace bez nárazu; nejsou deklarovány jako plně průjezdné.
+
+**MHD – pracovní podklady:** přenesený model autobusu z původního projektu má blízký a vzdálený detail (2 592 / 1 116 trojúhelníků). Podle archivovaného GTFS v repozitáři jsou zastávky linek 302, 309 a 310 uvnitř zmrazeného rozsahu; 306, 307 a 320 mají části mimo něj. Pro 309 a 310 jsou odvozené smyčky 8,46 a 8,68 km na zdrojových silnicích, nikoli oficiální GTFS tvary. Kvůli ostrým zatáčkám jsou zatím zadržené, 302 zatím nemá ověřený uzavřený okruh. Tři přímé úseky mezi zastávkami (1,52 km) už prošly prostorovou kontrolou 12m autobusové obálky proti skutečné scéně bez kontaktu. Celé linky nejsou aktivní a archivovaný itinerář není aktuální jízdní řád. **M → Y MHD pilot:** strana mapy 1/2 = 309 Frýdlantská → Ostravská (499 m), TAB na 2/2 = 310 Ostravská → Frýdlantská (500 m). Oba zvlášť zmrazené úseky používají ověřené zdrojové dráhy, funkční posuvné dveře, nástup/výstup E ve stanici, V pohled z interiéru, pauzu M a živé NPC v okolí. Oba směry prošly při 30 i 60 Hz bez překryvu se 14 NPC; nejde o úplné linky ani aktuální jízdní řád.
+**Místní úkoly (etapa 17):** dva první bodované úkoly MHD, 80 bodů za každý skutečně absolvovaný úsek a 40 bodů za oba směry. Klávesou F5 ve hře lze skrýt/přepnout panel úkolů. Jízda se započítá teprve při bezpečném výstupu v cíli; opakování, předčasný výstup a reset body nepřidají. Dokončené úkoly se ukládají do místního profilu Godotu (samostatný soubor a záloha). Dva další úkoly vedou vlakem Frýdek-Místek ↔ Dobrá: 150 bodů za směr, 100 za oba, celkem 400. M → 9 otevře vlak; mezerník zůstává rychlým přeskočením, ale bez odměny. Za všechny čtyři úkoly je nejvýše 600 bodů. Nejde zatím o ekonomiku ani kompletní příběhové mise.
+
+**Nastavení a pauza:** F10 otevře panel, Esc/F10 nebo tlačítko Pokračovat jej zavře. Hlasitost, ztlumení, úsporná grafika, stíny, FPS/technické údaje, panel úkolů a volitelný testovací režim bez NPC se ukládají do samostatného místního profilu. Původní klávesy F2–F8 fungují dál. Otevření nastavení pozastaví simulaci města a zvuk; při návratu do mapy zůstává město pozastavené. Testováno skutečným klikáním přes viewport v headless Godotu, ne grafickým renderem.
+
+**Měření výkonu na vlastním PC:** F3 zapne údaje o výkonu, včetně skutečných časů vykreslovacího procesu, minima FPS, 1% low a počtu snímků pod 30 FPS z posledních cca 10 sekund. F9 zaznamená 30 aktivních sekund (další F9 měření ukončí dříve) do CSV ve složce uživatelských dat Godotu. Pauza, mapa a arkáda se nezapočítávají; headless měření je vypnuté. V editoru otevři složku přes Project → Open User Data Folder, ve Windows obvykle %APPDATA%/Godot/app_userdata/MAČKEJ F-M 2.0. Funkce měří časy snímků, ne izolovaný GPU čas. Zatím není doložen výsledek min. 30 FPS na cílovém PC.
 
 ## Prototyp 12 • Jízda napříč městem
 
@@ -54,11 +109,121 @@ M otevře mapu. Na ní vyber číslicí 1 Zámecké náměstí, 2 Nádražní, 3
 
 ## Jak hrát
 
-Začínáš na Zámeckém náměstí vedle kombíku. W, A, S, D ovládají postavu i auto. Myší se rozhlížíš. Shift zapne běh. Klávesou E nastoupíš nebo po zastavení vystoupíš. Mezerník brzdí. R tě vrátí i s autem na náměstí. Esc uvolní myš a kliknutí ji zachytí. F2 přepíná stíny a F11 celou obrazovku. Alt+F4 zavře hru.
+Začínáš na Zámeckém náměstí vedle kombíku. W, A, S, D ovládají postavu i auto. Myší se rozhlížíš. Shift zapne běh. Klávesou E nastoupíš nebo po zastavení vystoupíš. Mezerník v autě brzdí (ve vývojové větvi pěšky skáče). R tě vrátí i s autem na náměstí. Esc uvolní myš a kliknutí ji zachytí. F2 přepíná stíny a F11 celou obrazovku. Alt+F4 zavře hru.
 
 ## Rozsah
 
 Vnitřní výřez 2 048 × 2 016 metrů je určený k ověření měřítka, viditelnosti, ovládání a kolizí. Obsahuje 152 modelů z verze Náměstí 6, včetně všech 31 budov Zámeckého náměstí. Dalších 2 642 půdorysů (2 639 identifikátorů budov) má generované fasády. Přibyly silnice, mosty, voda a koleje. U břehů a nájezdů na mosty může být vidět přechod povrchů. Okraje výřezu jsou nedokončené a po opuštění oblasti se vrátíš na start. Výšková mapa má krok jeden metr, mimo centrum je dopočítaná z dvoumetrových vzorků. Výšky domů vycházejí z měření ve WebGL. Godot používá zjednodušené kolizní plochy. Při přechodu mezi enginy se mohou lišit jednotlivé prahy, materiály a světlo.
 
-Postava používá předpočítané pózy. Auto má jednoduché arkádové řízení. Provoz, mise, ekonomika, ostatní části města ani uložený postup se zatím nepřenášejí. Přehled zdrojů a licencí je v credits.txt.
+Postava používá předpočítané pózy. Auto má jednoduché arkádové řízení. Toto je historický stav původního prototypu; vývojová větev obsahuje živý provoz a dílčí transportní úkoly s vlastním uložením. Plná ekonomika a příběhové mise zatím chybí. Přehled zdrojů a licencí je v credits.txt.
 
+## Ověření a export
+
+Po přípravě terénu a dat dopravy spusť tools/bridges.py a tools/road_test.py. V Godotu 4.7.2 spusť v adresáři projektu následující příkazy.
+
+```
+python tools/windows_paths.py
+godot --headless --script tools/test_bridges.gd
+godot --headless --fixed-fps 60 --script tools/test_controls.gd
+godot --headless --fixed-fps 30 --physics-ticks-per-second 30 --script tools/test_drives.gd
+```
+
+Dlouhá zkouška používá běžné řízení, fyziku a načítání okolí bez dalších aut a chodců. Pět jízd vedlo ze Zámeckého náměstí do Dobré, z Lubojackého na Bezručovu, z Riegrovy na Nádražní, z Bezručovy na Slezskou a z Nádražní na náměstí. Průběh po trasách vzorkovaných po metru dal 16 759 m včetně společných úseků. Test toleruje odchylku do šesti metrů a končí do čtyř vzorků od cíle. Přepínač `-- --approaches` kontroluje dva kratší nájezdy. ZIP zkontroluje `python tools/windows_paths.py cesta-k-archivu.zip`.
+
+Model kupé vytvoří tools/coupe.py z fm-data/camaro.js. Kontrolu bodování a lokálního rekordu spouští `godot --headless --script tools/test_drift.gd`. Celé kolo projede `godot --headless --fixed-fps 60 -- --check --lap`. Snímky ze startu pořizuje `godot -- --shots --racephotos`. Všechny testy s jízdou ponechají osobní rekord hráče beze změny.
+
+Pro verzi 10 spusť tools/lights.py po přípravě mapy. Rozpočty světel kontroluje `godot --headless --script tools/test_lights.gd`, porovnání tří časů pořizuje `godot -- --shots --skyshots`.
+
+Pro verzi 09 spusť postupně nástroje fleet.py, traffic.py a walkers.py z adresáře tools se stejnými zdroji jako pro mapu. Test provozu spustí `godot --headless --script tools/test_life.gd`. Záběry z ulice pořídí `godot -- --shots --streetshots`.
+
+Z adresáře godot spusť s odpovídajícími exportními šablonami
+
+```sh
+godot --headless --editor --quit
+godot --headless --script tools/test_assets.gd
+godot --headless --script tools/test_terrain.gd
+godot --headless --script tools/test_region.gd
+godot --headless --script tools/test_neighborhood.gd
+godot --headless --script tools/test_corridor.gd
+godot --headless -- --check
+mkdir -p build
+godot --headless --export-release "Windows Desktop" build/MackejFM.exe
+```
+
+Herní soubory v world jsou hotové a k otevření projektu není potřeba Python. Nástroje pro převod pracují z kořene repozitáře. Použij Python s NumPy, Playwright a Chromium dle dev/check-city.py. Skript pack.py používá měření z Náměstí 6 uložená v tools/grades.json. Při změně geometrie proveď znovu kontrolu výšek. Scéna má počátek v bodě (1110, 41, 1070) původního světa.
+
+```sh
+python godot/tools/pack.py
+python godot/tools/build_lod.py
+python godot/tools/capture.py gd04 --qa-small-viewport
+python godot/tools/land.py
+```
+
+## Prototyp 02
+
+Stromy mají sdílený kmen a korunu. Jemné listy mizí po blocích za hranicí 66 metrů s rezervou 7 metrů. Kmeny mají kolizi. Tráva a dlažba používají oddělené stínování. Pro obnovu stromů z kořene projektu spusť `python godot/tools/trees.py`.
+
+Kombík stojí na dlažbě. Kola sledují výšku terénu, přední pár zatáčí a otáčení vychází z ujeté vzdálenosti. Náklon karoserie při jízdě je vizuální. Kolizní těleso zůstává vzpřímené. Test `--check` ověřuje i pohyb kol a zatáčení.
+
+Chůze a běh plynule interpolují 13 předpočítaných póz. Při zastavení se postava vrací do základního postoje.
+
+## Prototyp 03 pro Windows 64 bitů
+
+Rozbal celý ZIP a spusť MackejFM.exe. F3 ukazuje FPS, počet načtených domů a frontu. F4 přepíná režim Výkon. V něm se vypne MSAA, zkrátí dosah stínů na 48 metrů a detailních listů na 34 metrů. F2 samostatně vypíná stíny.
+
+Při startu zůstává připravené celé náměstí se zámkem a nejbližší okolí. Další budovy do 188 metrů se načítají postupně podle vzdálenosti. Za 218 metry se uvolní jejich geometrie a kolize, sdílené textury zůstávají v paměti. Při prvním načtení se vzdálené domy mohou krátce doplňovat. U netexturovaných fasád se sklo odhaduje z barvy a sklonu povrchu. Odlesky vycházejí z oblohy a směru pohledu.
+
+## Prototyp 04 pro Windows 64 bitů
+
+M otevře mapu s polohou hráče a body budov. Nový výřez zahrnuje části Husovy, Mánesovy, Bruzovské i třídy T. G. Masaryka. Mezi dodanými modely zůstávají volná místa. Mapa zobrazuje povrch terénu a středy domů.
+
+Celý den trvá 24 minut. Klávesou T posuneš čas o tři hodiny, takže ze startu v 15 hodin se dvěma stisky dostaneš do noci. Za soumraku se zapnou lampy na náměstí a při jízdě také světlomety. Rozsvícená okna se vybírají podle materiálu a polohy.
+
+Řízení počítá s rozvorem 2,686 metru, rychlostí zatáčení kol, omezenou přilnavostí, odporem a sklonem. S při jízdě vpřed nejdřív brzdí a po zastavení zařadí zpátečku. Mezerník brzdí bez změny směru.
+
+## Prototyp 05 pro Windows 64 bitů
+
+Budovy se vyhledávají v sektorech po 96 metrech. Vzdálené varianty vynechávají drobné části podle původních dat hry. Blízké plochy terénu mají vlastní textury a načítají se na pozadí. Podrobnost se zvýší do 96 m od okraje dílu (62 m v režimu Výkon) a klesá s rezervou dalších 24 m. Mapa a vzdálené díly sdílejí menší přehledovou texturu. Fyzika používá stejnou výškovou mapu v obou režimech. Při obnově dat terénu vyžaduje land.py také SciPy a Pillow.
+
+
+## Obnova dat 06 až 08
+
+Z kořene repozitáře po přípravě původního centra použij také Shapely 2.1, SciPy a Pillow. Všechny výsledky potřebné pro hraní jsou součástí projektu.
+
+```sh
+python godot/tools/region.py gd06 --qa-mini-viewport
+python godot/tools/transport.py gd06 --qa-mini-viewport
+python godot/tools/district.py
+python godot/tools/blocks.py
+python godot/tools/transport_geometry.py
+python godot/tools/bridges.py
+python godot/tools/corridor.py
+python godot/tools/east.py
+python godot/tools/clearance.py
+python godot/tools/streets.py
+python godot/tools/neighborhood.py
+python godot/tools/locations.py
+python godot/tools/train.py
+python godot/tools/unit.py
+```
+
+### Měření kolizí
+
+Ve verzi 07 pracuje fyzika s okolními díly 32 × 24 metrů. Srovnávací běh použil stejné soubory světa a stejných sedm startů autem. Každý start měří 40 kroků funkce motion při pevném kroku 1/60 s. Godot 4.7.2 běžel bez vykreslování v pořadí malé díly, velké díly, velké díly, malé díly. Průměr dvou běhů vyšel na 1,16 ms pro díly 32 × 24 m a 3,78 ms pro 128 × 96 m. Čas neobsahuje vykreslování, přípravu oblastí ani kompletní fyzikální krok enginu. Celkové FPS na Windows nejsou změřené.
+
+
+### Kontrola modelů 08
+
+Převod ověřuje SHA-256 každé z 251 buněk a ukládá sdílené textury do maps.fm. Zdrojové soubory zůstávají beze změny. Pro hru se barevné textury zmenšují nejvýše na 384 pixelů po delší straně. Kontrola zahrnuje načtení všech 734 modelů, jejich 1 331 980 trojúhelníků a přepínání detailu. Patnáct kamer v screenshots/08/pred a po má stejné souřadnice a denní čas. Pohledy -1 a 666 byly ve verzi 07 mimo hratelný prostor.
+
+### Průhlednost modelů (pracovní větev 13)
+
+Po převedení zdrojů pomocí `pack.py` a `neighborhood.py` spusť
+`python godot/tools/material_alpha.py` z kořene repozitáře. Zachová
+výslovný režim BLEND/MASK a opacitu z `extraMaterials` ve
+`world/material_alpha.fm`. Nemění geometrii ani obrazové textury.
+`godot --headless --script tools/test_alpha_materials.gd` testuje
+vlastnosti skutečných materiálů na vytvořených sítích; test
+`tools/test_model_materials.gd` samostatně ověří UV, obrázky, indexy a LOD.
+PBR mapy, které původní převod neobsahuje, nejsou automaticky doplněny.
+Před zveřejněním nové hratelné verze zbývá vizuální kontrola v rendereru.

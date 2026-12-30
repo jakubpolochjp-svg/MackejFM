@@ -1,0 +1,1332 @@
+# MAČKEJ F-M 2.0 — vývojový cíl
+30. 12. 2026: navazujeme na prototyp 12. Neopakujeme hotové části 06–11.
+Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
+živá doprava, věrohodnější exteriéry a stabilní výkon.
+
+| Etapa | Priorita | Kritérium přijetí |
+|---|---|---|
+| 13 | Průjezdnost, mosty, podjezdy a zotavení | Regresní jízdy, přechod chůze/auto/vlak, bezpečný návrat, kontrola mapy a kolizí. |
+| 14 | Terén, silnice, řeka, železnice a rozsah | Souvislé pokrytí v mapě, kontrolované napojení a výšky; přiznané nedokončené okraje. |
+| 15 | Budovy, materiály, odlesky, LOD a vegetace | Ověřené zdrojové hashe a mapová ID, žádné duplikáty, funkční materiály i přepínání detailu a fallback. |
+| 16 | Doprava, chodci, MHD a vlaky | Křižovatky, bezpečné odstupy a přechody, funkční stanice, řízené limity zátěže. |
+| 17 | Herní systémy | Smysluplné místní úkoly, odměny, uložený postup a regresní zkoušky. |
+| 18 | Výkon a hratelné vydání | Čistý Windows ZIP import bez exe, ověřený start a hraní, stejné denní/noční pohledy, měření na cílovém PC min. 30 FPS. |
+
+## Zásady vydávání
+- Zdrojové commity pouze na godot-development, hratelný projekt pouze godot-hrat.
+  Main a development (HTML) neměnit. Průběžný checkpoint každých 15–20 min práce.
+- Godot 4.7.2 Compatibility je deklarovaný cílový engine; ověření provedené jinou verzí
+  výslovně označit. Headless ověření není render ani fyzické FPS.
+- 21:00 Europe/Prague: zkontrolovat změny zdrojové větve Daisy, ověřit manifesty,
+  páry, releaseGate, WGS84, SHA a mapová ID. Přenášet jen ověřené novinky,
+  nikdy bez kontroly detailu, textury a kolizí. Modelové pracovní studie nejsou certifikované.
+- Před vydáním ověřit čistý ZIP (bez cache a EXE), import, vstup do skutečné scény,
+  mapu, jízdu, vlak, fallback, LOD, materiály a snímky v použitém rendereru. Pokud
+  část QA chybí, zůstává pracovní změna ve zdrojové větvi; poslední hratelné vydání zachovat.
+
+**Checkpoint 18:00 dne 30.12.2026:** uživatel chce plnou aktuální
+verzi pro vlastní Windows playtest; vývoj poté pokračuje odděleně
+v godot-development. Před publikací čistý root ZIP, import a
+funkční regresní scéna; pokud skutečný grafický renderer není
+dostupný, jde výslovně o funkčně ověřený testovací checkpoint,
+nikoli o potvrzení min. 30 FPS nebo dokončeného vizuálního QA.
+Přesný commit zůstává reprodukovatelný i při dalších změnách.
+
+## První blok 13
+Prototyp 12 z godot-hrat 4d939792be56649eef18f70e8085b28dbb15330a:
+čistý import v Godot 4.8 na Linuxu, headless `--check` prošel:
+2 vlakové stanice, 15 jízdních startů, 9 streamovacích bodů,
+jízda z centra a drift; skutečný Windows/GPU render ještě nezměřen.
+Původní `test_assets` 152 modelů a 31 na náměstí; `test_neighborhood` 734 modelů,
+728 náhrad a LOD. Kontrola Windows názvů souborů prošla.
+Oprava zotavení: nevracet vůz na vzdálený zastaralý bod (>30m),
+vyžadovat podpěrný povrch a volné místo na výšce návratu; test blokovaného,
+zastaralého a prázdného návratu, mapy, vlaku a resetu prošel headless.
+Nový `tools/test_model_materials.gd` ověřil dekódovanou geometrii, indexy,
+UV, materiály, obrázky, mipmapy a LOD všech 886 modelů:
+729 texturovaných modelů, 5 609 ploch (4 723 texturovaných, 886 procedurálních/barevných),
+3 004 unikátních mapových klíčů, 401 LOD ploch a 3 405 057 trojúhelníků.
+Jde o kontrolu dekódovaných dat, ne vizuální potvrzení odlesků ani render.
+
+## Blok 13 / kontrola průjezdnosti a materiálů
+- Test 57 mostních kontrolních bodů: žádná chybějící vozovka. Dvě
+  fyzikálně projeté nájezdové trasy 487 postupových metrů, největší
+  boční odchylka 0,506 m, čtyři kroky bez podlahy na první trase;
+  nejde o úplné ověření mostů ani všech silnic.
+- Převod dříve zahazoval výslovný režim chování průhlednosti ze zdrojového
+  `extraMaterials`. Nový `tools/material_alpha.py` prochází 886 modelů
+  a 5 609 jejich povrchů, kontroluje počty a pořadí indexů, identitu
+  cíle a SHA buněk. Zapisuje pouze doložená nastavení do
+  `world/material_alpha.fm`, bez změny geometrie nebo obrazových textur.
+- 16 modelů, 22 povrchů BLEND (11 bez textury, 11 s texturou) má vlastní
+  materiál s doloženou opacitou. Neovlivňuje sdílený neprůhledný materiál.
+  `tools/test_alpha_materials.gd` ověřuje skutečně nastavené ArrayMesh
+  materiály. Zde se nedoplňuje chybějící drsnost, metalicita nebo normálové
+  mapy odhadem. Nutná následná vizuální kontrola transparentního skla.
+
+### Původní diagnostika živého provozu (headless, Godot 4.8)
+
+Původní příkaz nastavoval pevné FPS; skutečný fyzikální krok nebyl
+explicitně ověřen. Nový test vypisuje PHYSICS_HZ a nastavuje ho sám.
+- Nový přepínač `--live-traffic` zapne skutečné pohyby NPC a vlaku
+  během fyzikální trasy a testovací řidič reaguje na auto před sebou.
+  Dva původní nájezdy `--approaches --live-traffic` prošly 487 m,
+  nejvýše 3 NPC auta, 0 kontaktů; na této trase nebylo nutné ustupovat.
+- `--traffic-short --live-traffic` je diagnostika tří 250m úseků,
+  po pravé straně od původní střednice (1,22 m). Dva úseky dokončeny,
+  třetí stojí na bodě 110 před křižovatkou v lokálních souřadnicích
+  cca (-90, 9.5, -690). Celkem 602 postupových metrů, až 14 NPC,
+  3 308 kroků s omezením rychlosti, **0 kontaktů s NPC**, ale jeden
+  nedokončený úsek (test exit 1). Diagnostika ukazuje kolonu vozů,
+  které se navzájem blokují. Neoznačovat za průjezdný úsek.
+  Cíl dalšího bloku: skutečná přednost na křižovatce a bezpečné
+  uvolňování blokace bez přeskakování hráče a bez průjezdu přes vozidla.
+
+### Blok 13 / rezervace průjezdu a skutečný obrys vozidla
+- Blokace dvou protijedoucích zatáčejících NPC vznikala na společné
+  části jejich budoucích drah. Nyní se po 0,12 s porovnávají vzorkované
+  orientované obrysy vozidel po jejich skutečně zakřivené trase, i u
+  protisměrných příjezdů. Přednost má bližší konflikt, při shodě pořadí
+  vytvoření vozidla (herní pravidlo, nikoli dopravní předpis).
+  Stávající kontrola překryvu před pohybem zůstává.
+- Vůz hráče je překážkou podle skutečné orientace, ne podle původního
+  5,2m kruhu, který zastavoval provoz i ve vedlejším jízdním pruhu.
+  Test vedlejšího pruhu projel bez překryvu, stejný pruh zůstal stát
+  zhruba 6,68 m před vozidlem. Zvláštní test dvou kolmých tras ověřil
+  jejich průjezd křižovatkou bez vzájemného překryvu, 29 vzorků přednosti.
+- Diagnostika tří krátkých úseků, která dříve uvázla na bodě 110,
+  nyní dokončila všechny tři (738 postupových metrů, až 14 NPC,
+  žádný kontakt s NPC). Nový parametr testu `--physics-hz=30` explicitně
+  nastavuje fyziku na 30 Hz a výsledek tiskne, aby nebyla pevná FPS
+  zaměňována za fyzikální kroky. Test na 30 Hz: 700 kroků omezení
+  rychlosti, maximální odchylka 1,16 m, dva kroky mimo podlahu.
+  Není to doklad plynulosti rendereru ani průjezdnosti všech tras.
+- Provozní kontrola čtyř lokalit a 2 200 kroků: bez překryvu NPC,
+  14 aut/13 chodců v plném režimu, 24 typů chodců. Stávající testy
+  ovládání, 57 mostních bodů, 886 modelů a jejich materiálů prošly.
+- Opakování při výslovně nastavených 60 Hz: také 738 m, 1 349 kroků
+  omezení, nula kontaktů, odchylka nejvýše 1,18 m a čtyři kroky
+  mimo podlahu. Není zaručena přednost na všech skutečných křižovatkách.
+
+### Úplná zkouška dosavadního výřezu
+V Godot 4.8 headless s výslovně nastavenými 30 Hz, bez živého provozu,
+prošlo všech pět původních dlouhých jízd: 5 706 + 3 092 + 2 633 +
+3 767 + 1 561 = **16 759 postupových metrů**. Nejvyšší odchylka
+2,441 m; dva kroky mimo podlahu na první trase. Včetně kontroly
+57 mostních bodů, návazností terénu, 42 středových terénních dlaždic,
+294 oblastních dlaždic, 2 639 generických budov ve vnitřní oblasti,
+6 447 předměstských stop, trasy vlaku 5 630 vzorků, dvě stanice
+se vzdáleností 5 282,3 m, testu světel a drifta. Test drifta má při
+ukončení jeden varovný únik objektu (výsledek testu 0). Celkové
+hraní s veškerým živým provozem či vizuální výsledek neověřeny.
+
+## Etapa 14 / rozměrový audit podkladů
+`python godot/tools/coverage_audit.py` přečte existující `fm-data/outer.js`;
+výsledek tohoto zdroje je v `tools/coverage14.json`. Nepoužívá nový
+mapový podklad. Obdélník Godot 24,576 km² pokrývá 6 331 z 13 680
+centrů vnějších zdrojových půdorysů (7 349 mimo něj), 330,639 km
+z 825,439 km zdrojových silničních linií, 11,552 z 46,060 km
+kolejových linií a 51,052 z 188,992 km vodních linií. Jde o geometrický
+průnik podkladů, nikoli délky ověřených průjezdných cest.
+Dva nepojmenované hraniční prstence ve zdroji mají plochy 9,8521 a
+41,6914 km²; výřez pokrývá 0,41 % a 37,56 % jejich plochy.
+Identitu hranic je nutné ověřit před označením jako přesná správní území.
+Jejich společný obal s rezervou 96 m, zarovnaný na stávající síť
+128 × 96 m, činí cca 153,944 km² (uvnitř dostupného rastru).
+Nelze jej rozumně načíst jako jediný existující atlas.
+Další postup: přejít na parametrickou oblast a zónově dělené rastrové
+textury/výšky, nejprve souvislá kapsa na jih od dosavadní trasy k Dobré,
+pak západní a jižní Frýdek-Místek; uchovat přesné stávající spoje,
+vymezit měkké hranice a vytvářet kolize jen v okolí hráče.
+Průběžné testy: rasterové překryvy a společné okraje, vodní/železniční
+kontinuita, navazující přístupové trasy, počty stop a zdrojové SHA.
+Aktuální výřez zatím nezvětšen.
+
+### První experimentální jižní výškový blok
+`tools/patch_height.py fm-data/outer.js godot/world/outer.fm VÝSTUP`
+generuje obdélník (5160, 3102) až (6184, 3870) ve zdrojové metrické
+soustavě, přímo navazující na jižní hranu stávající oblasti směrem
+k sídlu Dobrá. Rozloha **0,786432 km²**, 64 samostatných dlaždic
+128 × 96 m, 2m interpolační mřížka z 10m zdrojové výškové mřížky.
+Kontrola všech 112 společných hran dlaždic a 513 bodů starého severního
+spoje: přesná numerická shoda. Před vyrovnáním se spoj lišil max
+0,000059 m; 40m plynulý přechod. Potenciální zdrojový inventář
+v obdélníku: 364 centroidů půdorysů a 12,076 km silničních linií.
+Úplný manifest s kontrolními součty je v `tools/south_patch14_manifest.json`.
+Tři analytické testy generátoru prošly. Jde o výšková data mimo běžící
+hru; žádné nové domy, splavné řeky, sjízdné cesty ani rozšířená plocha
+zatím nejsou implementované. Další krok je datově řízený loader a
+kolizní napojení tile patch, následně povrchy a silnice.
+Izolovaný test Godot `tools/test_patch_height_runtime.gd -- --patch-dir=...`
+na vygenerovaných datech skutečně vytvořil 64 HeightMapShape3D a osm
+navazujících existujících dlaždic. 312 fyzikálních paprsků ve středech,
+společných hranách a starém severním spoji prošlo; max chyba
+0,000000477 m. Nejde o nové osazení v živé scéně ani kontrolu renderu.
+Připraven samostatný `height_patch.gd` loader: načítá pouze okolí
+3 × 3 dlaždic (max. 9 collision buněk), kontroluje SHA-256 komprimovaných
+i rozbalených dat, před změnou aktivních buněk ověřuje celý další
+výběr a nepřevádí dotaz mimo rozšíření na hranici.
+`tools/test_height_patch_stream.gd` projel středy všech 64 buněk
+(64 raycastů, max chyba 0,000000477 m), otestoval uvolnění všech
+collision buněk po opuštění a odmítnutí poškozeného souboru bez
+zavedení části nové oblasti. Loader zatím **není připojen do city.gd**,
+protože chybí povrchové textury, silnice, budovy a skutečné grafické
+ověření nové oblasti.
+
+## Rozšíření zadání / zvuk a arkádový trénink
+Doplněno do vývojové scény: **12 originálních procedurálních zvuků**,
+bez nahrávek, chráněné hudby a hlasů. Pět omezených prostorových
+smyček (vítr, motor hráče, vozovka, vlak, nejbližší NPC auto), kroky
+podle přibližné masky cest a skutečného posunu, brzda, klakson, náraz a
+krátké UI/arkádové efekty. Tři vlastní audio sběrnice; F6 vypne zvuk,
+F7/F8 změní hlasitost, H klakson. Mapa pozastavuje městský zvuk.
+Zdroj generuje PCM 22050 Hz, 16 bit, s kontrolovanými smyčkami a
+špičkami; nejvyšší z kontrolovaných špiček byla 16257 ze 32767.
+`tools/test_city_audio.gd` kontroluje skutečné PCM, délky, smyčky,
+pozice, změnu výšky motoru, události a směrování sběrnic.
+Zvukový hardware ani poslechový mix v cloudové headless relaci
+nejsou ověřeny.
+
+Q na pěší postavě (mimo mapu, auto, vlak a drift) otevře první
+izolovaný **fiktivní arkádový trénink** s pěti pohyblivými
+geometrickými terči, dvěma stylizovanými energetickými režimy,
+oddělenými kapacitami, dobíjením, skóre a animací záblesku.
+1/2 vybere režim, F dobije energii, levé tlačítko vystřelí impuls,
+Q/Esc vystoupí. Během tréninku stojí město i vlak. Žádné skutečné
+zbraně, raycast proti NPC či herní střelba ve světě zatím nejsou
+součástí tohoto modulu. `tools/test_arcade_range.gd` a
+`tools/test_city_practice.gd` ověřily výběr, zásah, minutí, cooldown,
+dobití, oddělené zásoby, reset, skutečný vstup do režimu z města,
+pozastavení a návrat. Nejde o vizuální či poslechovou zkoušku.
+
+### Materiálová kontrola zdrojů Daisy
+Porovnání veřejného indexu Daisy (blob
+`c07e36ff563cea3514a14a8286ee20aad00634eb`, 390 studií),
+HTML stream registru a skutečného Godot neighborhood katalogu
+našlo **154 shod ID modelu, mapového ID a SHA původního GLB**.
+Šest má ve zdroji gate, již existují v katalogu; audit není nový
+souhlas s importem. Ostatní zdrojové studie nejsou tímto aktivované.
+`tools/audit_daisy_pbr.py` pro všech 154 rozbalil ověřené původní
+GLB, ověřil SHA komprese i zdroje, 1 716 obrázků a 2 011 materiálů.
+Skutečných 1 716 skupin s texturou mělo přesnou identitu obrázku po
+stejném převodu do 384 px, 998 unikátních sdílených textur ověřeno
+proti hashům. Žádné překreslování barev. Původní obrázkové materiály
+mají drsnost 0,84 a metalicitu 0,0. Původní barevné materiály mají
+drsnosti 0,23/0,30/0,32; 145 agregovaných barevných skupin prokazatelně
+homogenních ve vlastních zdrojových modelech dříve používalo obecný
+procedurální plášť. Nový `world/material_pbr.fm` pro ně obnovuje přesný
+skalární PBR a barvu vrcholů, bez přidávání neexistujících map či
+průhlednosti (všechny tyto zdrojové materiály jsou OPAQUE).
+`tools/test_daisy_textures.gd` v Godot 4.8 headless ověřil všech 154
+skutečně texturovaných modelů, 1 716 texturovaných ploch, 145 opravených
+barevných materiálů, pět LOD ploch a 180 823 trojúhelníků. Všech
+886 modelů prošlo původním datovým testem; 22 dříve opravených
+explicitně průhledných ploch jiných modelů zůstává funkční.
+Skutečný odraz oblohy a zobrazení ve Windows zatím vizuálně neověřeny.
+
+### Etapa 14 / povrch jižního bloku
+`tools/patch_surface.py` vytvořil pro stejný výškový obdélník (1024×768 m)
+barevný atlas 512×384, analytické masky silnic/chodníků/vody 1024×768
+a přehled. Přepočet osmimetrového kontrolního přesahu stávající atlas
+shodně reprodukoval v 8 190 z 8 192 pixelů; maximální rozdíl 1 pouze
+v jednom kanálu chodníku, kanály silnic a vody přesné. Dva silniční
+a jeden vodní průřez navazují. Barevný atlas má přesnou starou
+hranici 512 pixelů s 8m prolínáním. Dva analytické testy a skutečný
+headless import textur `tools/test_patch_surface_runtime.gd` prošly:
+39 966 silničních, 3 618 pěších a 16 297 vodních pixelů, rozdíl
+barvy na severní hranici 0. Manifest v tools/south_surface14_manifest.json.
+Není to ještě běžící ani sjízdná část hry.
+První blok terénu i povrchů je nyní součástí vývojových podkladů
+`world/patches/south14/{height,surface}`: 64 komprimovaných výškových
+dlaždic a mapové rastry, každý soubor kontrolován podle manifestu.
+Rozšířený experimentální loader vytvoří pro okolní dlaždice skutečné
+ArrayMesh s patch-wide UV a okolními výškovými vzorky pro normály,
+používá stejné analytické barvení cest/vody jako základní terén.
+`tools/test_patch_mesh.gd` ověřil 64 sítí, 203 840 vrcholů, 393 216
+trojúhelníků a 8 001 unikátních vzorků okrajů se shodnými výškami,
+normálami a UV; v okolí jsou současně nejvýše 9 sítí/kolizí.
+Vykreslení shaderu na fyzickém GPU a propojení do živého města dosud
+neověřeno. Není aktivní nový herní prostor.
+
+### Pěší skok (dodatečný požadavek)
+Při běžné chůzi a zachycené myši mezerník zařadí jednorázový
+pěší skok. Pěší těleso nově zachovává svislou rychlost ve vzduchu
+a gravitaci; při odrazu vypíná přichycení k podlaze, při dopadu se
+vrací k dosavadnímu režimu přichycení. Stisk ve vzduchu nepřidá
+dvojskok. Pohyb vodorovně zůstává, zvuk kroků se nepouští ve
+vzduchu. V autě mezerník stále brzdí, ve vlaku zachovává původní
+funkci. Mapa a samostatný arkádový režim mají přednost.
+`tools/test_jump.gd` v reálné scéně headless při 60 fyzikálních
+krocích/s ověřil vrchol skoku 0,856 m, 37 kroků ve vzduchu,
+bez druhého skoku a bezpečné dosednutí na původní výšku. V dummy
+okně je případně vstupní událost ověřena přes stejnou interní frontu;
+fyzický stisk ve Windows a vizuální animace ještě neověřeny.
+
+### Etapa 14 / propojení jižního bloku do scény
+Rozšíření 1 024 × 768 m (0,786432 km²) je aktivní ve vývojové
+scéně. Plocha souvislého terénu 24,576 + 0,786432 = 25,362432 km²
+není obdélník. Mapa M zobrazuje skutečný nový výřez v odpovídajícím
+měřítku. Výška pod nohama/koly, voda, hard-surface zvuk kroků a
+bezpečné okraje používají nový rastr. Mimo sjednocený obrys není
+hráč vpuštěn do prázdna. Při chybě kontrolního součtu se rozšíření
+neaktivuje, při chybě nového streamu je vypnuto do restartu.
+Vzdálená 8m síť má všech 64 dlaždic a 41 984 trojúhelníků;
+při aktivaci blízké 2m sítě se vzdálená skryje. Obě LOD mají
+shodné úplné okraje (14 336 porovnaných vzorků). Maximálně 9
+okolních kolizí/detailních sítí. `tools/test_city_south_patch.gd`
+ověřuje skutečné město, pěší i automobilovou cestu tam a zpět přes
+obě napojení na jihu (x 4662 a 5027), mapu, masku vody a okraj.
+Stále chybí kompletní zástavba, navazující provoz a ověření
+skutečného grafického zobrazení, takže zatím pouze godot-development.
+
+### Etapa 14 / zástavba a průjezd jižním výřezem
+`tools/patch_buildings.py` z přesné kopie existujícího veřejného
+`fm-data/outer.js` vybral 364 mapových centroidů; 360 celých
+půdorysů (2,7–12,4 m zdrojová výška) bez konfliktu s původními ID,
+čtyři přesahující hranici ponechány mimo. Nebyla stažena nová
+data ani přeneseny soukromé modely Daisy. Zdrojová polygonová
+geometrie a výška jsou zachovány, kolineární mezivrcholy jsou
+odstraněny beze změny půdorysu. Nový loader ověří hash, vlastníky,
+triangulaci, geometrické překryvy a výšku vůči terénu. Ploché
+střechy, barevné fasádní vzory a okna jsou obecná dočasná grafika,
+ne ověřená skutečná architektura. Kolize a zobrazení mají 46
+skupin, dohromady 5 856 trojúhelníků, nejvýš 9 místních skupin kolizí.
+V testu `tools/test_south_buildings.gd` prošlo 360 střešních a
+360 bočních paprsků (max. odchylka výšky střechy 0,000052 m) a
+skutečný pohyb pěší postavy se zastavil na budově. M → P přidává
+nový start na obytné komunikaci; skutečný mapový vstup, rozjezd
+a bezpečný návrat ověřeny v headless.
+`tools/test_patch_buildings.py` ověřuje identickou reprodukci
+36kB datového souboru z existující zdrojové mapy.
+`tools/south_routes.py` a `tools/test_south_routes.gd` zkontrolovaly
+čtyři skutečné zdrojové komunikace v obou směrech, jedna přes
+severní hranici a tři obytné v novém výřezu. Při 30Hz a 60Hz
+všech 8 jízd dokončilo 2 032 m vzorkovaného postupu; při 30Hz
+bez bočního kontaktu, při 60Hz dva jednotlivé krátké kontakty
+s výškovým terénem (ne se zástavbou), takže přísný 60Hz test
+ještě není splněn. Maximální odchylka přibližně 0,64 m.
+Další práce: nerovnosti kontaktu auta, živý provoz a vegetace.
+Druhá krátká obslužná větev pouze končí u hranice; nebyla
+uměle prodloužena. Pěší cesta 69434628 skutečně překračuje
+hranici a je fyzikálně ověřena tam i zpět. Předešlé přímé
+testy v místě obslužné větve neznamenaly skutečné průjezdné
+silniční spojení. Regrese původních ovládacích prvků, mapy,
+vlaku, skoku, arkády a `--check` prošly. Vizuální a cílové
+výkonové QA nadále čeká, hratelná větev nezměněna.
+
+### Etapa 14 / odstranění zachytávání podvozku
+Opakovaný test potvrdil kontakt právě původního BoxShape3D
+spodního rohu karoserie s vnitřní hranou výškové sítě; podpěrná
+koule nebyla zdrojem tohoto bočního kontaktu. Nový konvexní
+kolizní obal zachovává plnou horní šířku 1,82 m a délku 4,52 m,
+dolní rohy jsou šikmé (spodní prstenec y=0,355 m, horní
+y=1,405 m). Podpěrná koule, vizuální model, pohyb a řízení
+se nemění. Nejde o odstranění kolizí: skutečný pěší i automobilový
+náraz proti mapové budově postavu/auto zastavil mimo půdorys.
+V novém bloku 8 jízd při 30 Hz a 8 při 60 Hz prošlo bez
+bočního kontaktu, 2 032 m v obou režimech. Původních 5 dlouhých
+tras při 30 Hz: 16 759 m, 0 neúspěšných; živé nájezdy 487 m,
+0 kontaktů s NPC; tři krátké trasy 738 m při 30 i 60 Hz se
+14 aktivními auty, 0 kontaktů s NPC. Regrese ovládání, skoku,
+arkády, 57 mostních paprsků, mapy, vlaku a `--check` prošly.
+Toto jsou fyzikální testy; fyzické Windows FPS a vizuální QA
+zůstávají otevřené. Vydání godot-hrat beze změny.
+
+### Etapa 14 / jižní vegetace a živý provoz
+`tools/south_life.py` reprodukovatelně vybírá původní veřejné
+mapové záznamy, nikoli nová geodetická data. Z 371 kandidátů
+326 prošlo odstupem od vody, půdorysů i cest, zůstalo 259
+po prostorově rovnoměrném omezení hustoty přibližně o 30 %.
+Sdílený strom používá standardní blízkou listovou vrstvu,
+vzdálenější siluetu a streamované kmenové kolize. 259 skutečných
+kmenových paprsků ve scéně prošlo, nejvýš 12 přítomných skupin.
+Skutečné dřeviny ani přesná místa jednotlivých stromů nejsou
+ověřena; jde o stávající mapové vzorky vegetace.
+
+Z 314 směrových silničních segmentů vyšly 3 spojité okruhy,
+1 138 jednometrových vzorků. Šest kandidátů zadrženo pro
+blízkost staveb, jeden pro ostrý/úzký průběh. Chodci mají 15
+samostatných tras, 2 326 vzorků z veřejných pěších cest; pěší
+cesty nejsou používány automobily. Vše ověřeno vůči vodní masce,
+terénní výšce, půdorysům a stromům. Nové soubory v
+`world/patches/south14/life` mají hash zdrojové mapy, povrchů,
+půdorysů a vlastních souborů; loader kontroluje součty, hranice,
+délku tras a výšku. Chybná data populaci nezapojí. Pokud se
+rozšíření zakáže během hry, nové trasy a NPC se uvolní, původní
+indexy zůstanou.
+
+`tools/test_south_population.gd` projel všechny 3 NPC okruhy
+(1 138 m), 651 fyzikálních kontrol objemu bez zásahu stromu či
+budovy, pohyb po snímku do 0,194 m; chodci se na konci všech
+15 tras skutečně otočí bez přeskoku. Běžný jižní rozpočet 6 aut
+a 9 chodců, úsporný 3/5, max. 2 auta na okruh. Hustší původní
+test 14 aut měl vzájemné blokování na sdíleném uzlu, proto
+oddělený menší rozpočet odpovídá velikosti výřezu. Původní
+limit 14/13 mimo nový výřez zůstává. `tools/test_south_live_drives.gd`
+ověřil 3 průjezdy 738 m s aktivní dopravou při 30 a 60 Hz,
+nejvýš 4 současná auta při těchto jízdách, 0 dotyků s NPC,
+maximální odchylka 0,91 m. V běžné simulaci ověřen limit 6/9
+a zmenšení v úsporném režimu. Při fyzikálním testu povrchu
+a budov zůstaly předchozí kolize funkční. Zatím žádné nové
+linkové autobusy, semafory ani certifikace reálné dopravní logiky.
+Grafická kvalita, slyšitelný mix a výkon na Windows stále
+neověřeny; hratelná větev nezměněna.
+
+### Etapa 14 / druhý připojitelný výřez, západní Místek
+Nový připojitelný obdélník zdrojových souřadnic
+[-984,2334,40,3102] (1 024 × 768 m) navazuje na západní hranu
+původní mapy. Celkem 26,148864 km² terénu v nepravidelném
+obrysu. `tools/extension_patch.py` zobecňuje přípravu na čtyři
+orientace hran. Původní 10m vzorky se interpolují na 2m síť,
+385 vzorků společné východní hrany nového výřezu je bitově
+shodných s původním výřezem, 112 společných hran dlaždic též.
+Max. korekce na hraně 0,000052 m. Při rekonstrukci pouze z
+outer.js se starý přesah shodoval jen 97,40 %; správný původní
+sjednocený zdroj world.js + outer.js dal 6 141 z 6 144 pixelů
+shodných (99,9512 %), max. rozdíl jednoho kroku zeleného kanálu.
+14 silničních a osm pěších průřezů analytické masky se páruje
+na hraně. Toto není tvrzení, že byly všechny průřezy projeté.
+Barevná 2m hrana má 384 shodných pixelů. Podklady přinášejí
+24,675 km čar silnic/cest zdroje, nikoli délku všech sjízdných
+komunikací. `tools/test_extension_patch.py` ověřil všechny čtyři
+orientace a 69 byte-identických souborů; `test_extension_runtime.gd`
+ověřil 88 skutečných fyzikálních paprsků (max. chyba 0 m),
+385 starých hraničních výšek, mapové masky a barvu. Oba výřezy
+mají samostatné plné 2m a lehké 8m sítě; registry validují
+společnou hranici, neumožňují překryv plochy, společný obrys
+má bezpečné okraje. Mapa přizpůsobí měřítko a přepočítá vlakovou
+trasu ze světových souřadnic; přibyl M → Z na Vojtěcha Martínka.
+`tools/test_city_west_patch.gd` ověřil živou scénu, dvě rozšíření,
+mapový přesun, rozjezd auta a pěší přechod hranice tam i zpět.
+
+Nových 312 zástupných mapových objemů (329 centroidů, 17 přesahů
+pozastaveno) ze stejných veřejných podkladů; žádné duplikáty
+původních ani jižních ID. Nejsou to ručně ověřené modely Daisy.
+50 skupin, 5 271 trojúhelníků, maximálně devět kolizních
+skupin. Nový test `tools/test_west_buildings.gd` ověřil 312
+střešních a 312 exponovaných bočních průsečíků; u sdílených
+stěn se nekontroluje zakrytá hrana jako veřejná fasáda.
+Skutečný hráč/auto zastaven na stěně. Zdroj přesný půdorys a
+výška 2,7–22,0 m, dočasná barevnost a ploché střechy. Celkem
+672 zástupných objemů v obou nových blocích, 886 původních
+detailních modelů zůstalo beze změny.
+
+`tools/west_routes.py` zachovává skutečné zdrojové směry
+jednosměrných větví. `tools/test_west_routes.gd` v živé scéně
+ověřil Vojtěcha Martínka, Kvapilovu, dvě větve Beskydské a
+Příborskou; 7 jízd 1 899 m při 30 i 60 fyzikálních krocích/s,
+nulový boční kontakt, odchylka nejvýše 0,52 m. Západní
+nová vegetace, živý provoz, navazující mosty a další vnější
+úseky zatím čekají. Vizuální a cílové výkonové QA není hotové,
+hratelná větev zůstává stabilní.
+
+### Etapa 14 / první západní vegetace a provoz
+Generátor populací nyní čte obdélník z manifestu a pro západ
+stejné sloučené zdroje world.js/outer.js jako raster cest.
+Při výběru se drží odstup i od zatím neověřené železnice.
+Z 128 vstupních vzorků vegetace vybráno 89 (30% redukce,
+max. 2 na 48m buňku), 59 skutečných pěších tras o 5 244 m,
+jeden oddělený automobilový okruh 366 m. Dva další kandidáty
+vyřadila voda, jeden další sdílený okruh (213 m) je zadržen
+mimo provoz po živém testu, který odhalil vzájemné blokování
+a kontakty. Povolený okruh není umělou spojkou ani pěší trasou.
+Západní rozpočet 2 auta/9 chodců, úsporný 1/5; jižní 6/9
+a původní 14/13 nezměněny. Registry tras nyní podporují
+samostatná rozšíření; při odebrání jednoho zůstávají indexy
+a NPC druhého i starého města stabilní.
+`tools/test_west_population.gd` v živé scéně ověřil 89 kmenů,
+366 m NPC okruh, 179 fyzikálních průsečíků bez stromu či
+budovy, všech 59 pěších tras s otočením na konci, normální
+a úsporné limity a bezpečné odebrání obou rozšíření.
+`tools/test_west_live_drives.gd` ověřil 246 m s dvěma aktivními
+NPC při 30 i 60Hz, nulový kontakt; největší odchylka na ohybu
+2,35 m, tedy ještě místo k vyladění. Jižní živé průjezdy 738 m
+v obou režimech zůstaly bez kontaktů; sedm západních
+propojení 1 899 m rovněž zůstalo průjezdných. Vývoj pokračuje,
+nejde o hotovou simulaci skutečného provozu nebo detaily
+všech mostů a železnice.
+
+### Etapa 14 / třetí výřez se dvěma sousedními hranami
+Zdrojový obdélník [-984,1566,40,2334], dalších 0,786432 km²,
+celkový souvislý nepravidelný terén 26,935296 km². Vedle hrany
+původního města připojen celý jižní okraj k west14. Nový
+`tools/adjacent_patch.py` nemění starší data a respektuje oba
+manifesty. Východní hrana 385 shodných výšek, jižní hrana 513,
+112 vnitřních společných hran. Původní 10m vzorky interpolované
+na 2m. Maximální korekce na staré hraně 0,141 m, jižní soused
+korekce 0. Silniční/pěší analytický rastr v překryvu se starým
+městem 6 139/6 144 pixelů shodných, max. 1 krok kanálu;
+překryv se západním sousedem 8 191/8 192, nový výřez při obou
+výpočtech identický. Masky: 10 silničních průřezů proti starému
+městu; 13 silničních, 5 pěších a 4 vodních proti západnímu bloku.
+Nejde o tvrzení, že byly všechny průřezy projeté.
+Barevná 2m hrana proti starému městu přesná, proti západnímu
+sousedovi 511/512 pixelů; u jediného společného rohu jsou
+původní barevné středy různé (max. 29/255 v modrém kanálu),
+ponechána priorita původní hranice, žádná skrytá změna starších
+textur. Výšky jsou na obou hranách shodné. 
+Registry města ověřují sousední manifesty i skutečné vzorky
+a otevírají pouze platné spoje. Sdílené okraje sousedních
+rozšíření mají nyní stejné středové normály i plné 2m okraje
+v levné 8m síti; kolizní síť se při obnově normál nemění.
+`tools/test_city_westnorth_patch.gd` ověřil 513 společných
+vzdálených a 520 detailních výšek/normál, 24 fyzikálních
+paprsků na obou stranách jižní hrany s nulovou odchylkou,
+mapu M→X, skutečný rozjezd a pěší přechod 17. listopadu tam
+i zpět. Při odebrání jednoho souseda zůstane druhý připojený
+ke starému městu a neplatný okraj se uzavře. 
+
+`tools/mixed_patch_buildings.py` kombinuje 157 vnějších a 18
+vnitřních mapových identifikátorů; souřadnice vnitřní mapy
+zachovány na 1 cm (zdrojová přesnost, nikoli nová geodetická
+certifikace). Aktivních 163 zástupných objektů včetně 14 BU,
+2 vnější zdrojové reprezentace zadrženy kvůli kolizi s vnitřním
+mapovým vlastníkem, 10 dalších zdrojových holds na hranici či
+stávajícím vlastnictví. Celkem 25 skupin, 3 223 trojúhelníků;
+163 střech a 163 exponovaných stěn fyzikálně ověřeno,
+max. odchylka výšky 0,000052 m. Pěší/automobilový pohyb
+zastavila skutečná kolize. 835 zástupných objemů v nových
+blocích celkem, původních 886 detailních modelů zachováno.
+`tools/test_westnorth_routes.gd` ověřil 12 jízd po 7 zdrojových
+komunikacích (17. listopadu, Raisova, Kollárova, jednosměrné
+větve Beskydské), 3 495 m při skutečné fyzice 30/60 Hz bez
+bočního kontaktu, max. odchylka 0,614 m. Směry jednosměrek
+zachovány. Poslední blok zatím bez nové vegetace a NPC;
+vizuál a cílové FPS ve Windows neověřeny.
+
+### Etapa 14 / první spojitý automobilový okruh přes dva výřezy
+V novém bloku bylo 73 zdrojových vzorků stromů z outer.js a
+world.js; 59 prošlo odstupem od cest, budov a dosud neověřené
+železnice, 51 vybráno po 30% redukci. 68 skutečných pěších
+cest, 5 549 m vzorků. Samostatný obdélník měl 404 směrových
+silničních segmentů, ale žádný uzavřený bezpečný okruh.
+Místo umělé otočky `tools/corridor_life.py` propojil dvě
+ověřené sousední plochy: 914 směrových segmentů, vybrán
+908m okruh z existujících zdrojových řad ulice 17. listopadu
+(164328380 a 27562763). Okruh přechází společnou hranici
+dvakrát, respektuje existující povrchy, budovy, stromy,
+železnici a odstup od aktivního západního okruhu. 
+Manifest váže přesné SHA výšek, povrchů, zástavby i populací
+obou bloků; loader kontroluje souvislý obdélník i skutečnou
+výšku každého vzorku v příslušném výřezu. Při výpadku
+západního souseda se odstraní i závislá populace, východní
+napojení a starší hra zůstávají. `tools/test_corridor_life.py`
+ověřil byte-identickou reprodukci a skutečné zdrojové třídy.
+`tools/test_westnorth_population.gd` ověřil 51 kmenových
+kolizí, všech 68 otočení chodců, celý 908m pohyb NPC přes
+oba výřezy, 400 skutečných kontrol objemu bez zásahu
+budovy či stromu, normální a úsporný rozpočet. Skutečný
+hráčův průjezd 496 m přes společnou hranu při 30 i 60 Hz
+bez kontaktů s NPC, max. odchylka 0,531 m. 
+Původní a ostatní rozšiřující populace, ovládání, mapa,
+skok, arkáda, 57 mostních průsečíků a kontrola hlavní scény
+prošly. Některé ukončovací testy dál hlásí únik objektů,
+nejde o změřený únik při hraní. Hratelná větev zůstává
+stabilní, grafické a Windows výkonové QA ještě nebylo provedeno.
+
+### Etapa 14 / Stará Riviera
+Čtvrtý výřez [1576, 3102, 2600, 3870] zdrojových metrů,
+nově pokryto 27,721728 km². Přesná 513bodová výšková
+severní hrana, 112 vnitřních sdílených hran 64 dlaždic.
+Překryv rastrového povrchu 8 184/8 192 texelů přesných,
+maximální kanálová odchylka 1/255; 512 hraničních texelů
+barvy přesných. Sedm silničních a tři vodní průřezy párově
+shodné, deset z dvanácti pěších párových průřezů; dva
+nespárované se neprohlašují za průchozí trasy.
+276 prostorových náhrad z 292 kandidátů, 16 přesahů mimo
+výřez. 276 střech a 276 bočních kolizních paprsků, fyzické
+zastavení hráče i auta u stěny. Osm průjezdů / 1 512 m
+po Stará Riviera, 28. října, Říční a Jamnická odehráno
+při 30 i 60 Hz bez bočních kontaktů. M → C je nový start.
+Byte-identická regenerace 69 souborů terénu i obou souborů
+objemů. Původní detailní modely zůstaly zachované.
+Audit železnice `tools/riviera_rail_audit.py` identifikoval
+680,74 m zdrojové osy (263 m starý, 418 m nový výřez);
+samostatně označil spojovací řady, vodní a silniční masky.
+Výšky jsou výšky terénu, nikoli zaměřená niveleta kolejí.
+Mosty, přejezdy, bezpečné vedení skutečné trati a ověření
+provozu jsou samostatná další práce; žádný nový vlakový
+provoz v této revizi. Grafické QA a FPS ve Windows neověřeny.
+
+### Etapa 14 / Riviéra, vegetace a pěší pohyb
+303 skutečných zdrojových stromových vzorků, 262 po kontrole
+odstupů, 212 po redukci hustoty. Nejvýše 3 ve 48m buňce.
+41 pěších tras a 4 774 vzorků respektuje skutečné zdrojové
+třídy, přístup, odstup zástavby, stromů a neověřené železnice.
+192 směrových silničních segmentů bez bezpečného uzavřeného
+okruhu; nulový lokální rozpočet NPC aut je záměrný, nikoli
+chybějící soubor. Loader bezpečně přijímá SHA-256 prázdného
+souboru, současně odmítá chybějící soubor.
+212 kmenových průsečíků, 812 objemových kontrol pěších tras,
+41 otočení a skutečný průběžný pohyb, max. 9 chodců / 5 v
+úsporném režimu. Při odstranění Riviéry zůstávají všechny
+ostatní populace nedotčené. Projekční vizuál neověřen.
+
+### Etapa 14 / Riviéra, první železniční vizuál
+Zdrojové řady 83 a 1: čtyři samostatné suché části,
+979,743 m, 984 vzorků. Osa přesně odpovídá zdrojovým
+úsečkám, bez rekonstrukce chybějících spojů. Vizuální
+pás je položen 0,13 m nad terénem, není zaměřenou
+niveletou a nemá nový kolizní objekt. Dvanáct síťových
+skupin, 3 920 trojúhelníků, stávající shader kolejí.
+1 960 skutečných fyzikálních průsečíků s podkladovým
+terénem potvrdilo rozdíl 0,1290–0,1303 m. Vyloučeny
+silnice, cesty, voda, blízké stromy a zastavěné plochy.
+Křížení a mosty zůstávají zadržené, průjezd nového vlaku
+není povolen. Stávající `service.fm` a vlak Frýdek-Místek–
+Dobrá beze změny. Šedá linka na mapě je odlišena od
+žluté provozní trasy. Odstranění Riviéry vypne i pásy;
+vizuál rendereru a Windows výkon stále neověřeny.
+
+### Etapa 14 / Nová Skotňa a Pod Hůrkama
+Zdrojový obdélník [2600, 3102, 3624, 3870] připojený
+severní hranou k původnímu městu a západní k Riviéře.
+Celkem 28,508160 km², 64 dalších dlaždic, 112 vnitřních
+hran, 513 + 385 přesných hraničních výšek. V obou
+překryvech silničního atlasu 8 192/8 192 a 6 144/6 144
+pixelů shodných. Západní hranou 7 silničních, 3 pěší a
+1 vodní průřez spárované. Severní 3 silniční průřezy.
+Jeden společný rohový barevný texel se liší max. o 4/255;
+geometrie a normály přesně shodné. 385 vzdálených a 392
+detailních sdílených normál, 48 skutečných kolizních
+průsečíků s nulovou chybou a nezávislé odpojení obou
+výřezů, max. 6 rezidentních dlaždic při testu.
+144 zástupných objektů z 153 kandidátů, 9 přesahů
+zadrženo; 144 střešních a 144 stěnových průsečíků, pěší
+i auto fyzicky zastaveny u skutečné generované stěny.
+M → V je Nová Skotňa; čtyři skutečné ulice a pět
+zdrojových řad, 9 jízd 2 208 m při 30 i 60 Hz bez boční
+kolize, max. odchylka 0,653 m, jednosměrka zachována.
+Reprodukováno 69 souborů terénu a obě zástavby byte po
+bytu. Původní koleje a služba vlaku neovlivněny. Nový
+výřez zatím bez lokální populace; grafické QA a cílové FPS
+neověřeno.
+
+### Etapa 14 / Riviéra – Nová Skotňa: společný okruh
+105 zdrojových stromů, 91 po odstupu, 73 po redukci,
+4 pěší trasy (485 vzorků), lokální 132 směrových segmentů
+bez uzavřeného okruhu. Dvě sousední oblasti poskytují
+335 segmentů, z nichž jeden skutečný okruh délky 1 066 m
+využívá 5 zdrojových řad: 38072237, 258027264, 38072236,
+38072234 a 9623289. Výšky, skutečné povrchy, vodní masky,
+budovy, stromy, neověřená železnice a odstup od dalších
+okruhů zkontrolovány. Hashy obou balíčků výšek/povrchů/
+budov/populace ověřuje loader; bez souseda se okruh vypne.
+Rozpočet aut (2/1) platí pro oba výřezy, pěší rozpočet
+zůstává lokální (9/5). 73 fyzikálních průsečíků kmenů;
+1 066,107 m pohyb NPC ověřený 480 kontrolami objemu,
+bez zásahu budovy či stromu; skutečná změna zóny, čtyři
+otočení chodců, fungující spawn na obou stranách.
+496 m hráčovy cesty s aktivním provozem při 30/60 Hz
+bez kontaktů (max. odchylka 0,625 m). Žádný nový jízdní
+řád ani úplná simulace předností. Grafické QA neověřeno.
+
+### Etapa 14 / měření CPU a čistý import
+Na 496m průjezdu přes Riviéru a Novou Skotňu, běh
+Godot 4.8 headless s 60 fyzikálními kroky/s, 4 620 vzorků
+v každém režimu. Čas zahrnuje volání streamingu, vlaku,
+lokálního obyvatelstva a pohybu, nikoli čekání na
+fyzikální snímek, grafické vykreslování nebo jiné smyčky.
+Běžný režim p50 0,750 ms, p95 1,098 ms, p99 1,474 ms,
+maximum 18,595 ms; úsporný p50 0,737 ms, p95 1,068 ms,
+p99 1,686 ms, maximum 15,430 ms. Oba bez kontaktu NPC;
+2/1 auto, max. 9 aktivních terénních skupin, 7 zástaveb,
+2 stromové skupiny. Jde o jeden běh na režim v cloudovém
+prostředí, rozdíl nelze považovat za stabilní zrychlení.
+Test: `godot --headless --fixed-fps 60 --script tools/test_reast_live_drives.gd -- --physics-hz=60 --profile-headless`
+(přidej `--economy` pro úsporný režim).
+Čistý ZIP zdrojového projektu před přidáním profilovacího
+testu (commit db1b72a) sestaven z 3 314 souborů přesně
+shodných s Gitovými objekty; CRC a extrakce prošly, žádný
+zakázaný název Windows, žádné EXE/DLL, case konflikty
+ani chybějící soubory. Čistý import v Godot 4.8 bez chyby,
+`--check` v čerstvém projektu úspěšný. Neověřuje to
+skutečný import na Windows ani věrnost grafického renderu.
+
+### Etapa 14 / jižní střední mezera
+Zdrojový obdélník [3624, 3102, 4648, 3870] připojen
+severní hranou k původnímu městu, západní k Nové Skotni.
+Celkem 29,294592 km². 64 dlaždic, 112 vnitřních hran,
+513 + 385 přesných hraničních výšek. Původní překryv
+8 191/8 192 texelů přesných, max. 1/255; u souseda
+6 144/6 144 shodných. Západní 3 párové silniční průřezy
+(4 nové, jeden zatím nespárovaný), 1 vodní; severní
+4 staré/5 nové silniční průřezy, párová shoda po rozdělení.
+3 vodní a 4 pěší průřezy na severní hraně. Jeden rohový
+barevný texel max. 12/255, geometrie i normály přesně
+shodné. 385 vzdálených, 392 detailních normál, 48
+skutečných průsečíků bez výškové chyby při obou směrech
+odpojení. 13 jednoduchých zdrojových objemů, všechny
+uvnitř plochy, 13 střešních a 13 stěnových fyzikálních
+průsečíků + fyzický náraz postavy i auta do skutečné
+generované stěny. M → B na silnici zdrojové řady
+282499049; další souběžné řady 728022430 a 728022431.
+Čtyři kontrolní průjezdy, 1 661 m při 30/60 Hz bez
+bočního kontaktu, hlavní souběžné komunikace ověřeny
+pouze ve zdrojovém směru (nejde o určení právního režimu
+nejasně označené řady). Byte-identický terén a objemy.
+Větší část oblasti je nezastavěná. Zatím bez nové
+populace, vegetace a ověřených dalších mostních nájezdů.
+
+### Etapa 14 / jižní střed: vegetace a místní okruh
+369 zdrojových stromových vzorků, 324 po kontrole
+odstupů, 258 po redukci hustoty. Osm pěších cest
+(1 920 vzorků), 121 směrových silničních segmentů.
+Jeden 677m okruh z řad 282499049, 432646092, 1284575456;
+druhá překrývající se varianta zůstává zadržena.
+258 fyzikálních průsečíků kmenů, 304 objemových kontrol
+NPC (677,156 m pohybu, žádný zásah stavby/stromu), osm
+otočení chodců, max. 2/1 auta a 9/5 chodců. Živý 496m
+průjezd hráče v obou režimech 30/60 Hz bez kontaktu,
+max. odchylka 1,233 m, po přidání vegetace opakováno
+také 1 661 m silničních jízd bez bočního kontaktu.
+Zdrojový populační balíček byte-identicky reprodukován;
+neověřené mosty a jízdní řády nejsou doplněny.
+
+### Etapa 14 / půlšířkový jižní spoj
+Nový výřez [4648, 3102, 5160, 3870] vede napříč dosud
+chybějící 512m mezerou mezi jižním středem a prvním
+jihovýchodním výřezem. Jižní pás od x=466 do 5074
+herních metrů je souvislý (4 608 × 768 m), celkem
+29,687808 km² výškového terénu. Rozšíření generátoru
+ověřuje několik společných hran bez přepsání dříve
+ověřených. U legacy jižního balíčku je zapojení povrchu
+povoleno jen pokud sloučení vnitřních mapových dat
+nezmění jeho rastrový okraj. 32 dlaždic, 52 vnitřních
+hran, 257 + 385 + 385 přesných hraničních výšek.
+Severní maska 4 095/4 096 a západní 6 143/6 144
+přesných texelů (max.1/255), východní 6 144/6 144.
+Obě sousední barevné hrany 384/384 přesně. Západní
+4 silniční, 3 pěší z 4 a 2 vodní průřezy, východní
+4 silniční, severní 1 silniční maska, 1 pěší a 2 vodní.
+Neověřená nezpevněná cesta se nevydává za vozovku.
+43 zástupných objektů z 44 kandidátů, jeden přesah
+zadržen, 43 střešních a 43 stěnových průsečíků plus
+fyzický náraz postavy i vozu do exteriéru. 770 sdílených
+vzdálených a 784 detailních normál, 60 přesných
+kolizních paprsků, tři nezávislé scénáře odpojení.
+Zdrojová cesta 233241870 na severní hraně prošla
+pěším průchodem tam i zpět. Západní zdrojová silnice
+233244916 a východní 233241925: 4 jízdy / 1 080 m
+při 30 i 60 Hz bez bočního kontaktu, max. odchylka
+0,919 m. M → N je start na druhé uvedené komunikaci.
+37 souborů terénu/povrchu a obě JSON zástavby
+byte-identicky reprodukovány, předchozí dvouhranný
+výřez stále reprodukovatelný. Nové místní NPC čekají.
+
+### Etapa 14 / jižní spoj: život v úzkém výřezu
+209 zdrojových stromů, 181 po kontrole odstupů a
+146 vybraných, nejvýš 3 v 48m buňce. 5 pěších cest
+873 vzorků. Z 50 směrových silničních segmentů vybrán
+jeden lokální 419m okruh z řad 282499004, 292654079,
+292654077, 292654071 a 1250758920. Jeden kandidát
+je zadržen kvůli konfliktu s půdorysem. Zdrojový
+balíček byte-identicky reprodukován. 146 kmenových
+průsečíků, 199 kontrol objemu NPC, skutečný pohyb
+419,131 m bez kontaktu budovy/stromu, pět otočení
+chodců. Živý 396m průjezd hráče při 30 i 60 Hz s 2 NPC
+auty bez jejich kontaktu; max. odchylka 1,479 m.
+Rozpočet 2/1 aut a 9/5 chodců, nezávislé odpojení
+zachovává sousední populační zóny. Vizuální a Windows
+výkonová kontrola nadále zbývá.
+
+### Etapa 14 / cestující ve vlaku a zvuk Regionovy
+Ověřena celá existující služba Frýdek-Místek–Dobrá
+a zpět v hlavní scéně, skutečné volání train.tick,
+lokálního obyvatelstva, streamingu, cesty kamery a
+zvuku při pravidelném fyzikálním kroku 1/60 s.
+Obě délky 5 282,3445 m, dohromady 10 564,689 m.
+Simulovaný čas 311,13 s tam (počáteční čekání 4 s),
+332,28 s zpět (čekání 25 s), nejvyšší rychlost 79,992
+km/h. Nejde o ověřený skutečný jízdní řád. 643 kontrol
+kamery a poloh vozů podél celé trasy; nástup z mapy,
+zamítnutí výstupu za jízdy, bezpečné vystoupení a
+stání na podlaze obou nástupišť, zpáteční nástup.
+Služba ani její osa `service.fm` nezměněny.
+Tři další původní procedurální efekty: vnitřní ruch
+vlaku (2s smyčka), dveře (0,62s) a zastavovací
+brzdění (0,85s), celkem 15 efektů. Ve vlaku tlumený
+vnější vítr a železnice; mimo vůz se interiér ztiší.
+4 dveřní a 2 brzdové události při celém testu,
+bez opakování brzdového efektu v zastavení. Test
+PCM, smyček, dynamiky hlasitosti, poloh, pause/mute,
+poslech skutečného mixu a GPU/Windows stále neověřeny.
+
+### Etapa 14 / Selská a Ondrášova, další západní výřez
+Obdélník [-984, 798, 40, 1566], východní hranou k
+původnímu městu, jižní k západnímu severnímu výřezu.
+Celkem 30,474240 km² terénu. 64 dlaždic a 112 vnitřních
+hran, 385 + 513 přesných hraničních výšek. Východní
+baked korekce max0,6703 m s přechodem 40 m; společná
+jižní hrana bez korekce. Východní maska 6 141/6 144
+přesných pixelů, max1/255, 6 silničních, 2 pěší a
+2 vodní spárované průřezy. U souseda 8 192/8 192
+přesně, 4 silniční, 2 ze 3 pěších a 1 vodní průřez,
+511/512 barevných pixelů, jeden rohový rozdíl 1/255.
+513 vzdálených a 520 detailních normál, 24 skutečných
+kolizních paprsků přes sousední hranu bez výškové chyby;
+ověřeno odstranění obou sousedů a pěší cesta po Ondrášově.
+374 vnějších a 8 vnitřních kandidátů, 369 uložených
+rekordů včetně 7 vnitřních BU v cm, 13 zdrojových holdů
++ 2 vnější překryvné náhrady zadržené runtime, 367
+aktivních dočasných objektů. 367 střešních a 367 stěnových
+průsečíků i skutečné zastavení pěší postavy a auta.
+M → J na Selskou. Dvě komunikace ze skutečných vnitřních
+zdrojových řad 27610506, 30000347, 30000344: 8 jízd
+po čtyřech úsecích / 1 772 m při 30 i 60 Hz bez
+bočního kontaktu. 69 terénních/povrchových a oba
+geometrické soubory byte-identicky reprodukovány.
+Neověřená vizuální QA, nová místní populace čeká.
+
+### Etapa 14 / západ, vegetace a pěší trasy
+29 zdrojových kandidátů stromů, 17 po kontrole odstupů
+a všech 17 vybraných; max. 2 na 48m buňku. 28 skutečných
+pěších cest, 3 441 vzorků. Lokální 232 směrových
+silničních segmentů a zkouška společného grafu 639
+segmentů s jižním sousedem neposkytly bezpečný uzavřený
+okruh. Nevkládá se umělá otočka. 17 skutečných kmenových
+průsečíků, 583 objemových kontrol pěších tras, skutečný
+pohyb a 28 otočení, nejvýš 9/5 chodců, žádný nový místní
+okruh aut. Ostatní zdrojová doprava se nemění. Byte
+reprodukovatelný zdrojový balíček.
+
+### Etapa 14 / omezená paměť detailního terénu
+Zaveden LRU nejvýše 12 neměnných detailních 2m sítí
+na aktivní výřez. Data fyzikální výšky se nadále
+ověřují při každém načtení; žádný nový přístup mimo
+datový zdroj. Kolizní tělesa nadále maximálně 9 na
+výřez. Při změně společné hrany se její odvozené
+normály a cache invalidují; při deaktivaci výřezu
+cache odstraněna. Test porovnává přesně shodné vrcholy,
+normály a indexy s čerstvě vytvořenou sítí.
+Studené sestavení detailní sítě nyní používá přímo
+indexovaný mřížkový algoritmus místo slovníku a alokací
+malých polí. 480 terénních sítí všech 8 výřezů,
+1 528 800 vrcholů, 2 949 120 trojúhelníků: všechny
+vrcholy, normály, UV a indexy přesně shodné s původním.
+Opakovaný pohyb mezi třemi sousedními dlaždicemi na
+Selské, 48 změn polohy, dvě měření každého režimu bez
+souběžných testů. Původní algoritmus bez cache 150
+sestavení, průměr 17,227 a 16,417 ms, p95 21,502
+a 23,943 ms. Hustá mřížka bez cache: 7,536 a
+6,694 ms, p95 10,855 a 8,951 ms; s cache 132 zásahů
+a 18 sestavení: 1,721 a 1,779 ms, p95 6,816
+a 5,916 ms. Maxima původní 50,510/46,655 ms,
+studené husté 28,264/25,239 ms, s cache
+20,788/21,324 ms. Jde o čas volání načítání terénu
+při opakovaném pohybu bez grafického vykreslování,
+nikoli záruku FPS ani univerzální zrychlení. Studené
+přeskoky a kompletní render stále vyžadují QA.
+Testy: `godot --headless --fixed-fps 60 --script tools/test_patch_detail_cache.gd`
+a `godot --headless --script tools/test_dense_patch_equivalence.gd`.
+Čistý ZIP před touto změnou (9a415ed): 3 529 souborů
+všech přesně shodných s Gitovými objekty, CRC ověřeno,
+žádná EXE/DLL ani neplatný název pro Windows. Čerstvá
+extrakce, import a test hlavní scény úspěšné.
+
+### Etapa 14 / rozložení studeného načítání
+Při běžném pohybu je možné vyrobit jednu detailní síť
+dopředu, jen pokud v daném kroku neprobíhá prioritní
+přesun. Předstih 48 m, jedna síť globálně za krok,
+stále nejvýš 12 v cache každého výřezu. Fyzika,
+kolizní tělesa a skutečná poloha hráče se dopředu
+nevytvářejí. Při skoku polohy se přednačítání
+vynechá. Stejná diagnostická cesta 479 kroků po 2 m
+a sedm aktivací dlaždic. Bez přednačtení nejvyšší
+čas aktivace 7,782 / 6,478 ms; s přednačtením
+1,367 / 1,496 ms a 18 předem připravených sítí.
+Maximum libovolného měřeného kroku 2,327 / 2,221 ms,
+celkem průměr 0,089 / 0,090 ms oproti 0,082 /
+0,079 bez přednačtení. Přesná stejná data, žádné
+kolize dopředu, limit cache i rezidentů dodržen.
+Samostatný skutečný 496m průjezd s NPC, 4 620 vzorků
+callback CPU: bez přednačtení p95 1,176 ms, p99
+2,101 ms, max12,862 ms; s přednačtením p95 1,238 ms,
+p99 2,941 ms, max10,608 ms, 12 sítí připraveno.
+Oba bez kontaktu NPC. Je to kompromis: vyšší běžná
+režie za menší pozorovanou špičku, jeden běh.
+Nejde o vykreslovací FPS ani o záruku na Windows.
+Test: `godot --headless --fixed-fps 60 --script tools/test_patch_prefetch.gd`.
+
+### Etapa 14 / J. Šlosara, Ostravská a Křižíkova
+Zdrojový obdélník [-984, 30, 40, 798] připojený
+východní hranou k původnímu městu, jižní k Selské.
+Celková plocha 31,260672 km², 64 dlaždic, 112
+vnitřních hran, 385 + 513 přesných hraničních výšek.
+Východní korekce max0,4448 m s přechodem 40 m,
+sousední hrana bez korekce. Východní maska 6 143/6 144,
+jižní 8 191/8 192 texelů přesných, max.1/255.
+Východní 7 silničních a 1 vodní průřez, jižní
+8 silničních, 6 pěších a 1 vodní průřez. Jižní
+barevná hrana 511/512, jediný sdílený rohový texel
+max5/255 rozdíl. Normály 513 vzdálených a 520
+detailních, 24 fyzikálních průsečíků přes sousední
+hranu přesně a oba scénáře odpojení; pěší průchod
+po J. Šlosara tam i zpět. 641 vnějších a 7 vnitřních
+kandidátů; 636 uložených, 12 source holdů a 8 dalších
+runtime překryvů zadrženo. 628 aktivních mapových
+objemů, 7 přesnějších BU půdorysů, 11 398 trojúhelníků;
+628 střešních, 627 vystavených bočních paprsků a
+u OB.266901482 ověřeno celé společné obvodové sousedství
+s navazujícími objemy (nemá volnou vnější stěnu).
+Skutečný náraz postavy i automobilu do generované
+stěny. M → L na J. Šlosara. 14 jízd po 7 zdrojových
+řadách vnějších/vnitřních map (Ostravská, Do polí,
+J. Šlosara, Krátká, Na drahách, bezejmenná spojka,
+Křižíkova), 3 112 m při 30 i 60 Hz bez bočního
+kontaktu. Byte-identické terénní a oba geometrické
+soubory. Zatím bez nové místní populace a vizuálního QA.
+
+### Etapa 14 / J. Šlosara, doprava a oprava ostrého kandidáta
+78 zdrojových stromů, 53 po odstupu, 52 vybraných;
+16 pěších tras (3 094 vzorků). V prvním návrhu 4
+okruhy / 2 405 m, ale praktická jízda na čtvrtém
+okruhu odhalila odchylku 2,8 m v ostrém oblouku,
+ačkoli kinematické NPC nekolidovalo. Nepovažuje se
+za ověřený okruh. Parametr generátoru `--min-turn-radius
+1.5` pro tento hustý výřez zadrží čtyři extrémně
+ostré kandidáty (min. lokální poloměry 0,404–0,894 m);
+nejde o zaručený poloměr otáčení skutečného auta.
+Znovu vybrána vzájemně oddělená trojice 635+507+473 m
+(1 615 m), jeden překrývající se kandidát stále hold.
+52 skutečných kmenových průsečíků a 876 objemových
+kontrol NPC, celý pohyb 1 615,343 m bez zásahu
+budovy/stromu, 16 otočení chodců, max. 6/3 auta a
+9/5 chodců. Po opravě kompletní hráčovy jízdy
+1 603 m v každém režimu 30/60 Hz se skutečným provozem,
+bez kontaktu, max. odchylka 1,192 m. Opakované
+silniční kontroly 3 112 m při 30/60 Hz bez boční
+kolize. Byte-identická reprodukce posledního balíčku.
+Grafické QA/Windows FPS nadále neověřeny.
+
+### Etapa 14 / Pod Šimlem a Křižíkova, severozápad
+Obdélník [-984, -738, 40, 30], východní hranou k
+původnímu městu, jižní k J. Šlosara. Západní pás nyní
+souvislý 1 024 × 3 840 m. Celkem 32,047104 km² terénu.
+64 dlaždic, 112 vnitřních hran, 385 + 513 přesných
+hraničních výšek. Východní korekce max0,1183 m,
+společná jižní bez korekce. Východní maska
+6 143/6 144 přesných texelů a jižní 8 192/8 192.
+Východní 3 silniční, 1 vodní průřez, jižní 8 silničních,
+3 pěší a 2 vodní průřezy, všechny párově shodné.
+Jižní barevná hrana 512/512 přesně; 513 vzdálených
+a 520 detailních normál, 24 přesných kolizních paprsků,
+max. 9 aktivních dlaždic v testu. Obě deaktivace
+nezávislé a pěší průchod po Křižíkově tam i zpět.
+192 vnějších a 1 vnitřní kandidát, 179 uložených,
+14 source holdů, 4 další překryvné runtime holdy;
+175 aktivních objemů (3 112 trojúhelníků), 175
+střešních a 175 bočních fyzikálních průsečíků
+a skutečná kolize postavy/auta na vhodném přístupu.
+M → K na zdrojové Křižíkově 182523881, také Pod
+Šimlem 91760984, 4 jízdy / 898 m při 30/60 Hz
+bez bočního kontaktu. Byte-identické zdrojové
+terénní a geometrické soubory. Nové místní NPC čekají.
+
+### Etapa 14 / severozápadní populace
+188 zdrojových stromů, 173 po kontrole odstupů a
+131 vybraných, nejvýš 3 v 48m buňce. 3 pěší cesty,
+339 vzorků. Lokální 123 a společný graf 606 směrových
+segmentů neposkytl bezpečný uzavřený okruh; zachováno
+bez nového místního automobilového provozu. Kritérium
+extrémně ostrých oblouků použito i při zkoušce společného
+okruhu. 131 fyzikálních průsečíků kmenů, 58 ověřených
+objemových vzorků chodců, 3 skutečná otočení a pohyb.
+Max. 9/5 chodců, starší populace beze změny. Zdrojový
+balíček byte-identický, opakované 898m silniční testy
+po vegetaci a severozápadní pěší napojení ověřeny.
+
+### Etapa 14 / Dobrá-Vrchy, východní výřez
+Obdélník [6440, 798, 7464, 1566], západní hranou
+k původnímu městu; celkem 32,833536 km². Rozšířené
+celkové mapové měřítko pro obě strany města. 64
+dlaždic, 112 vnitřních hran, 385 přesných hraničních
+výšek, korekce max0,00005 m. 6 142/6 144 přesných
+texelů překryvu, max1/255; jeden ověřený silniční
+průřez, žádný nový párový pěší/vodní průřez.
+24 skutečných kolizních paprsků přes západní hranu
+bez výškové chyby, max. 6 rezidentů; ověřené bezpečné
+odpojení i přepočet mapy. Pěší průchod po zdrojové
+obslužné komunikaci 303497953 tam a zpět; povrch
+v mapových datech není uveden, netvrdí se asfalt.
+42 aktivních zástupných objemů z 44 půdorysů,
+2 přesahy hold; 42 střešních a 42 bočních průsečíků
+a skutečná kolize postavy/automobilu s budovou.
+M → O na Dobrá - Vrchy (39370218). Ověřeno
+osm průjezdů / 3 484 m při 30 i 60 Hz na čtyřech
+zdrojových komunikacích (303497953, 39370218,
+41571959, 434825120), bez bočních kontaktů.
+69 + 2 souborů byte-identicky reprodukováno.
+Nová místní populace zatím čeká, neověřené detaily
+budov a grafické QA zůstávají.
+
+### Etapa 14 / Dobrá-Vrchy, vegetace bez vymyšlených tras
+612 stromových vzorků, 571 po kontrole odstupů,
+428 vybraných, nejvýš 3 v 48m buňce. 428 skutečných
+kmenových fyzikálních průsečíků, max. 12 rezidentních
+stromových skupin. Zdroj 96 směrových silničních
+segmentů neposkytl bezpečný okruh, žádné vhodné
+zdrojové pěší trasy uvnitř výřezu. Proto nulový
+lokální rozpočet NPC aut i chodců; ostatní zóny
+jsou nezávislé. Test čistě vegetační zóny a
+prázdných datových souborů skutečně prošel.
+Byte-identická regenerace; opakované 3 484m jízdní
+testy po přidání vegetace při 30/60 Hz.
+
+### Etapa 14 / Dobrá-Vrchy sever
+Obdélník [6440, 30, 7464, 798] připojen západní
+hranou k původnímu městu a jižní k východní Dobré.
+Celkem 33,619968 km². 64 dlaždic, 112 vnitřních
+hran, 385 + 513 přesných hraničních výšek. Východní
+baked korekce max0,000035 m, společná jižní bez
+korekce. Překryvy mapových masek 6 144/6 144
+a 8 191/8 192 texelů přesných, max1/255; u
+západní hrany 2 párové silniční průřezy, jižní
+6 silničních a 2 vodní, pěší maska žádná.
+Jižní barevná hrana 511/512 (jeden rohový
+rozdíl 2/255), 513 vzdálených, 520 detailních
+normál přesně a 24 kolizních paprsků bez chyby.
+Pěší průchod po Dobrá-Vrchy mezi výřezy a
+odpojení obou stran ověřeno. 59 zástupných
+objemů z 64 kandidátů, 5 přesahů hold; 59
+střešních a 59 stěnových paprsků plus fyzický
+náraz postavy a automobilu. M → I na Dobré-Vrchách.
+Dvanáct jízd po šesti úsecích: 39370218 dvě
+hranice, 39524632, 39668078, 41571959 a 434825123
+(3 656 m při 30 i 60 Hz). Nebyl přidán umělý
+zpevněný povrch s neověřenou klasifikací. Všechny
+terénní a oba soubory objemů byte-identické.
+Populace: 180 z 258 zdrojových kandidátů, 221 po kontrole odstupů; 180 fyzikálních průsečíků kmenů, max. 12 skupin. Jedna zdrojová pěší trasa (152 vzorků), ověřený pohyb i otočení, nejvýše 3/2 chodců. Bez bezpečného uzavřeného automobilového okruhu (146 místních a 248 společných směrových segmentů). Po aktivaci zopakováno všech 12 jízd při 30 i 60 Hz bez bočních kontaktů, všechny související regresní testy a CHECK true.
+
+
+### Etapa 14 / prostorový index půdorysů
+Místo procházení všech párů obdélníků se používají 32m buňky
+s původním přesným testem průsečíku a pořadím kandidátů.
+Základní seznam vlastníků se čte jen jednou při vytvoření scény.
+Test `tools/test_building_overlap_index.gd` porovnal 901 přesných
+párů a 17 dotazů hraničních vlastníků s úplným průchodem, včetně
+254 syntetických kandidátů na hranách a v záporných souřadnicích.
+Shodují se všechny záznamy 2 582 objemů, zadržené kandidáty,
+triangulace a SHA všech polí sítí s předchozím commitem 64f6aa5.
+Tři opakování kontroly párů celkem 159/160 ms úplný průchod,
+26/23 ms index v izolovaných bězích. Střídavé měření načtení
+celé scény starý/nový/nový/starý: 5,675 / 5,203 / 4,806 / 5,664 s.
+Nejde o vykreslovací FPS; výsledky platí pro tento headless běh.
+
+
+### Etapa 14 / čitelnější interaktivní mapa
+Mapový prostor má přesnou maximální výšku 246 px, oddělený
+od názvů, kontrolovaných u všech 12 rozšíření. Klávesy M,
+TAB, 1–9, 0 a písmena zachovány. Kliknutí na seznam nebo
+značku využívá stejnou funkci jako klávesa, zablokovaný
+výřez se nenabízí a nelze ho aktivovat ani klávesou.
+Mapa dočasně uvolní kurzor a vrátí předchozí režim myši.
+`tools/test_map_navigation.gd`: 24 nepřekrývajících se
+obdélníků na každé straně, šířky skutečného fallback fontu,
+28 kliknutí přes Godot root viewport na všech 12 rozšíření
+a 16 starších startů, samostatné kliknutí na značku I,
+vlak, drift, zavření, tab, pauza, zadržený neaktivní výřez.
+Všechny testy 12 výřezů, skok, ovládání, zvuk, arkáda a
+`CHECK true` prošly. Hardware myši a vykreslení není ověřeno.
+
+
+### Etapa 14 / Místek – nádraží Dobrá, uzavření plošného rozšiřování
+Nové zadání 30.12.2026: dokončit hlavní Místek a nádraží Dobrá,
+propojit je průjezdnou silnicí a vlakem, poté nerozšiřovat mapu
+a věnovat se zástavbě, provozu, vizuálu a herním systémům.
+`tools/mistek_dobra_route.py` odvodil skutečné směrové cesty
+z existujících mapových dat: Riegrova–Dobrá 6 953,673 m
+a zpět 6 615,386 m; 66 a 61 zdrojových silničních řad.
+`test_mistek_dobra_drives.gd`: 13 566 postupových metrů v každém
+30/60Hz režimu, bez bočních kontaktů a koncová odchylka < 2,31 m.
+Tyto dva běhy bez NPC. První diagnostika jízdy po střednici
+s provozem skončila na 184 m před protijedoucím NPC; oddělená
+pravostranná zkušební trasa odpovídá stávajícímu generátoru
+provozu a při 60 Hz dojela 2 585 m, poté zablokování a čtyři
+kontaktní kroky s NPC u (805, 834). Úplná jízda s provozem
+ení ověřená; konkrétní křižovatka je cíl dopravní regrese.
+Train service: 5 282,3445 m v každém směru, celkem
+10 564,689 m; ověřené nastoupení, výstup na obou koncích,
+zamítnutí výstupu během pohybu, stejná zdrojová trasa.
+U Dobré fyzikální test původně zjistil blokaci pěší cesty
+436173770 o bok nástupiště; doplněn krátký neutrální herní
+přístup s rovným zakončením. Následně odhalen plný objem
+přístřešku OB.321008766, doložené OSM `building=roof` (v1,
+2015-01-08, https://api.openstreetmap.org/api/0.6/way/321008766.json).
+Osm svislých trojúhelníků odstraněno, dvě střešní plochy
+a všechny ostatní prvky stejné, včetně sousedního stavědla.
+`tools/fix_dobra_canopy.py`, SHA a přesné indexy v `tools/dobra_canopy.json`.
+Test skutečné fyziky 30/60 Hz potvrzuje opuštění auta,
+průchod zdrojovou pěší cestou a přístupem až na kryté nástupiště,
+paprsek do zachované střechy, nástup, výstup, návrat k autu
+a opětovné nastoupení. Nejde o zaměřenou architekturu či
+ověřený aktuální vizuál skutečného nádraží; přístup je herní.
+
+
+### Etapa 14 / Místek centrum a zmrazení plochy
+Náměstí Svobody doloženo OSM way 26582889 v25, 2026-02-12,
+`place=square`, `surface=sett`; skutečný 65vrcholový polygon
+4 537,71085 m² se promítá z WGS84 do stávajícího rozsahu.
+Čistě zobrazovací kamenná plocha z přesně oříznutých 2m buněk,
+2 515 trojúhelníků, plocha 4 537,70331 m², chyba výšky proti
+terénu +65mm offset <0,000001m. Kolizní terén zůstává stejný.
+M → U nebo klik spustí postavu na náměstí, auto na zdrojové
+veřejné silnici U Staré pošty 26582894. Skutečná pěší cesta
+333 m přes náměstí, Farní náměstí a původní chodníky,
+nastoupení do auta a rozjezd 3,27 / 3,37 m při 60 / 30 Hz. Dvě přímé západní
+pěší vazby 1476786115 a 48246464 mají lokální blokaci
+u zástupné zástavby; nejsou deklarovány jako ověřeně průchozí.
+Mapa M má 25 položek na každé straně, přístup k novému
+pěšímu startu a jasné pojmenování Dobrá nádraží.
+Celkový terén zůstává 33,619968 km². Podle zadání
+z 15:06 se další plošné rozšiřování zastavuje.
+Zbývá rozvoj kvality stávající zástavby (neověřené fasády),
+bezpečný živý provoz u blokované křižovatky a pěší průchody,
+zvuk, vlak/MHD, vizuál, herní systémy a výkonnostní QA.
+Grafický render a FPS na Windows nejsou ověřeny.
+
+
+### Etapa 16 / předvídání průjezdu hráče křižovatkou
+Při živém průjezdu Místek–Dobrá zablokování u Slezské
+(x805, z834, směrové řady 260209205, 487630490, 41602274).
+Zaznamenané trajektorie odhalily protínající se příjezdy
+NPC na původní trasu 193; NPC příliš pozdě reagovalo na
+aktuální polohu hráče. `street_life.gd` nyní bere v úvahu
+rychlost a orientaci jedoucího hráče, budoucí orientované
+obrysy po skutečné trase NPC a časový překryv příjezdů.
+Nejde o implementaci právních dopravních předpisů; stávající
+fyzický obrys a konečný test překryvu se nemění.
+`test_slezska_player_crossing.gd`: přesně zaznamenaná
+zdrojová trasa NPC 193 a hráčova jízdní dráha. Starší
+pravidlo 15/31 překryvových kroků při 30/60 Hz, nové
+0/0, min. vzdálenost středů 7,15/7,14 m. Obecná
+kolmá křižovatka: 16 rezervací, žádný překryv; stacionární,
+souběžný a výškově oddělený případ nepřidává rezervace.
+Úplná živá cesta při 60 Hz nyní projela původní blokaci
+a dosáhla 5 320 m, další konflikt u (3473, 1218) s NPC
+(zatím 5 kontaktních kroků). Není to doklad úplné
+průjezdnosti. Další krok je rozklad druhého konfliktu
+a bezpečné předvídání přednosti na obou stranách.
+Testy základních křižovatek, vedlejšího pruhu, životního
+cyklu, ovládání, audia a CHECK true prošly.
+
+
+### Etapa 16 / výškový profil křižovatky a bezpečný pomalý průjezd
+Druhý konflikt v (3473, 1218) na styku zdrojových řad
+44394699, 1280622853, 161864961: přijíždějící vozidla
+mají různou aktuální výšku, ale v křižovatce se profily
+setkají. Predikce příjezdu hráče používá `road_height`
+podél odhadované dráhy, skutečná výšková ochrana zůstává.
+Diagnostický řidič předvídá protínající se orientované
+obrysy po obou drahách, včas zpomalí, běžné vstupy hráče
+ani ovládání auta se tím nemění (`tools/cautious_drive.gd`).
+Přesně zachycený fyzikální scénář klesající křižovatky
+prošel při 30 i 60 Hz bez kontaktu NPC, min. mezera středů
+6,14 / 5,99 m. Úplný test Místek → Dobrá při 60 Hz s provozem
+dokázal 6 952 postupových m, 6 935,29 skutečných m, 14 NPC,
+0 bočních kontaktů, 0 NPC kontaktů, odchylka na konci 2,11 m.
+Zůstává 30Hz blokace bez kontaktu po 5 758 m a 60Hz
+blokace v obráceném směru po 804 m; průjezd celého města
+s provozem není potvrzen. Další záznamy jsou v regresích.
+Při průjezdu kolem stojícího hráče konzervativní obrys
+odhalil některé falešné blokace. Nová pomalá výjimka
+max. 1,2 m/s jen na téměř rovném povrchu a pouze pokud
+celých dalších 8 m má střetově volný skutečný obrys
+vozidel s 6cm přirážkou. Každý krok znovu kontroluje
+obrys; neumožňuje průjezd skrz vozidlo. Dva konkrétní
+zaznamenané případy (trasy 72 a 20) projedou bezpečně
+4,0 m, třetí fyzicky obsazený případ zůstává stát.
+Adaptivní vyhlazení jízdního pruhu s omezením offsetu
+na ostrých obloucích je oddělený neaktivní pracovní
+projekt, původní 60Hz ověřená trasa je byte-identická.
+
+### Etapa 16 / MHD – první zdrojové podklady bez aktivace
+Historická uživatelská GTFS data `fm-data/bus_data.js`
+obsahují 6 linek, žádný GTFS shape. 302, 309 a 310 mají
+všechny zastávky ve zmrazeném rozsahu; 306 má 25/31,
+307 23/25, 320 18/20. Nenahrazujeme chybějící území.
+`tools/bus_route_study.py` odvodil dva souvislé uzavřené
+itineráře 309 (8 463,03 m) a 310 (8 677,01 m), dohromady
+17 140,04 m; 17 193 ověřených vzorků v aktivním rozsahu
+a 24 událostí zastávek v pořadí, maximální odchylka 10,32 m.
+Zadrženy kvůli 60 + 45 vzorkům s odhadovaným poloměrem
+pod 5 m; 302 zadržena bez uzavřené bezpečné směrové cesty.
+Nejde o aktuální jízdní řád, GNSS trasu ani provozní linky.
+`bus_model.gd` je port původní 12m herní předlohy,
+transparentní skla/detail interiéru, dveře, kola a displeje.
+Blízký LOD 2 340 trojúhelníků ve 12 materiálových plochách,
+vzdálený LOD 1 116 v 9, fyzické rozměry ověřeny v polích
+sítí. Zatím žádná nová autobusová služba ve scéně;
+další krok: skutečná šířková a kolizní prověrka trasy
+a plynulý provoz mezi zastávkami.
+
+
+### Etapa 16 / první fyzická prověrka autobusových úseků
+`bus_clearance_audit.py` porovnal odvozenou stopu a 12m
+obrys proti původnímu silničnímu rastru. Vyhlazení 4,5 m
+zlepšuje poloměry, ale zvyšuje počet vzorků obrysu mimo
+masku z 928/966 na 1 385/1 371; trasy zůstávají zadrženy.
+Maska není kolizní síť ani doklad aktuálního provozu.
+`test_bus_leg_clearance.gd`: skutečný model a orientovaný
+horní obrys 2,70 × 2,50 × 12,13 m proti skutečným kolizním
+tělům světa, 1m vzorky. 309 Anenská → Krytý bazén 522,66 m;
+309 Frýdlantská → Ostravská 498,83 m; 310 Ostravská →
+Frýdlantská 500,21 m. Celkem 1 521,69 m, 1 525 dotazů,
+0 kontaktů. Jde o geometrickou prověrku bez provozu,
+ne o funkční celý autobusový spoj či nové plošné rozšíření.
+
+
+### Etapa 16 / zkušební cestující MHD ve scéně
+První aktivní pilot 309 Frýdlantská → Ostravská v rozsahu
+stávající mapy: 499 m, M → Y. Samostatný binární výřez
+`world/bus309_pilot.fm` (506 vzorků včetně přesahu pro
+orientaci) je byte-identická část ověřené zdrojové smyčky,
+SHA 0296cf24ef3163ad0aa107f6eeea21fe9b3e96d2bbe1b6fbd135ac0b5698b3.
+Celé zatím zadržené linky se neaktivují. Pilotní bus má
+12m obrys, NPC testuje jeho rozměry a budoucí příjezd
+odlišně od osobního auta; autobus zároveň čeká před
+obsazenou dráhou. Nástupní místo nesmí být obsazené.
+Rychlost a zastavení probíhají spojitě po 1m vzorcích,
+žádná teleportace během jízdy. M pauza, E výstup pouze
+ve stání; u odjezdu lze znovu nastoupit od pravých dveří,
+R ukončuje pilot a odstraňuje kolizi. Zkušební úsek
+Anenská → Krytý bazén zůstává pozastavený kvůli živé
+frontě u J. Opletala i přes čistou statickou geometrii.
+Integrovaná zkouška skutečné `_physics_process` 30/60 Hz:
+498,828 m oběma kroky, až 14 živých NPC, žádný překryv
+ani blokace, bezpečné vystoupení, pauza, opětovný nástup
+ve stání, odmítnutí výstupu během jízdy. 18 původních
+procedurálních zvuků, přibyly bus engine, door a air brake;
+7 smyček, 6 pozičních jednorázových zdrojů a UI.
+PCM, kontinuální smyčka, routing, hlasitost a mute testovány,
+skutečná slyšitelná kvalita a Windows render stále neověřeny.
+
+
+### Etapa 16 / pilot: animované dveře a sedadlová kamera
+Blízký model má pravý bok s reálně otevřenými průřezy v
+třech pozicích dveří; šest křídel používá jedinou sdílenou
+síť, podle původního herního modelu posuv každého .42 m
+a vysunutí .12 m. Otevření .84 m, přesný návrat všech křídel.
+Celkem 2 592 trojúhelníků v blízkém detailu (2 160 statických
++ 432 instancovaných dveřních), 24 materiálových ploch
+včetně šesti křídel; vzdálený LOD 1 116/9 zůstává stejný.
+Dveře se zavřou během posledních .65 s pobytu, otevřou
+až po zastavení v cíli; E povoleno až při otevření.
+V přepíná skutečně vnitřní kameru a vnější pohled.
+30 i 60 Hz: plných 498,828 m v živém provozu s 14 NPC,
+0 překryvů, 0 blokovaných kroků; klik/klávesa, nastoupení,
+vnitřní kamera, zastávkové zvuky, animace, výstup a reset.
+Model interiéru a animace jsou původní herní interpretace,
+nikoli aktuální průzkum skutečného vozidla nebo ověřený renderer.
+
+
+### Etapa 16 / pilot MHD oběma směry
+Druhá zmrazená zdrojová část 310 Ostravská → Frýdlantská
+(sample 501–1001 plus 3 vzorky na orientaci na každé straně),
+507 vzorků, SHA 9b02b5c1d363c29dd418858fab4dfdafc743d979e732f04f9b115be86ce05d38.
+M → Y na první straně mapy vybírá 309 Frýdlantská–Ostravská;
+TAB na druhou stranu, Y vybírá zpáteční pilot 310.
+Zdrojové trasy jsou samostatně ověřené úseky, nikoli
+teleportující autobus, automatický oběh ani úplné linky.
+Stejná fyzická karoserie se při záměrném přepnutí/resetu
+využívá znovu, mění se označení a zdrojová dráha.
+Skutečná jízda 309: 498,828 m při 30 i 60 Hz, 14 NPC,
+0 překryvů, 0 blokovaných kroků. 310: 500,205 m při
+30 i 60 Hz, 14 NPC, 0 překryvů, 0 blokovaných kroků.
+V obou směrech ověřeny nástup, dveře, V interiér,
+M pauza, zvuky, odmítnutí výstupu během jízdy, výstup na
+konci a bezpečný reset. Žádné rozšíření plochy mapy.
+
+
+### Etapa 17 / první místní úkoly a uložený postup
+Dva ověřené pilotní úseky MHD se změnily na volitelné úkoly:
+309 a 310 po 80 bodech, dokončení obou +40, celkem 200.
+V hlavní scéně se sleduje skutečný spojitý postup od nástupu
+po bezpečný výstup; neudělují se body při otevření mapy,
+zrušení nebo opakování. F5 přepíná panel, mapa i arkáda ho
+skrývají, potvrzovací zvuk pouze při nové odměně.
+Lokální profil obsahuje známá ID splněných úkolů a verzi,
+body se počítají z ID; dočasný soubor a záloha chrání před
+přerušeným zápisem. Poškozený primární profil lze obnovit
+z poslední platné zálohy. Headless testy bez explicitně
+zadané testovací cesty nezapisují reálný profil.
+Jednotkový test: předčasný výstup, skok vzdálenosti,
+změna linky, opakování, uložení/načtení i poškozený soubor.
+Integrovaná jízda oběma směry při 30 a 60 Hz: 80 → 200 bodů,
+panel F5, M pauza, E výstup, reset a opětovné načtení.
+Žádná změna rozlohy, žádný Windows/GPU render ani FPS.
+
+
+### Etapa 17 / vlakové úkoly
+Frýdek-Místek → Dobrá a Dobrá → Frýdek-Místek: 150 bodů
+za každý dokončený směr, 100 za oba. Celkem 400 za vlak,
+600 za všechny čtyři dopravní úkoly. Uložení prvních MHD
+úkolů je nadále kompatibilní. Sledován celý skutečný
+úsek 5 282,3445 m v každém směru, nikoli odjezd z mapy
+nebo teleport mezerníkem; kredit až při výstupu v cíli.
+Pro pokračování bez výstupu do opačného směru zůstává
+starý úkol neodměněn; otevření mapy pozastaví simulaci.
+Aktualizovaný jednotkový test pro smíšené profily a
+integrované kontroly fyziky, výstupu a opětovného nástupu.
+
+
+### Etapa 17 / nabídka pauzy a uložené nastavení
+F10: nativní panel Godotu, zavření F10/Esc/tlačítkem.
+Hlasitost 0–100 %, mute, úsporná kvalita, stíny, FPS a HUD
+úkolů. Původní klávesy F2–F8 fungují a ukládají změny.
+Nastavení má vlastní verzovaný profil se zálohou, oddělený
+od úkolů; vadné typy a hlasitost mimo rozsah se odmítnou.
+Při otevření se zastaví fyzika města včetně vlaku i MHD,
+ztlumí/pauzne zvuk; zavření nad mapou nezruší pauzu mapy.
+Rozložení [350,80,580,560] ve viewportu 1280×720, skutečné
+klikání na ovládací prvky, reset výchozích hodnot, obnovení
+jízdy, uložený profil i klávesové přepínače prošly.
+Ukončení audio výslovně uvolňuje zdroje, test po 12 ukončovacích
+snímcích bez dřívějšího varování 10 uniklých audio objektů.
+Headless kontrola není grafický snímek ani měření FPS.
+
+
+### Etapa 18 / měření výkonu na cílovém PC
+F3: cca 10 sekund skutečných wall-clock časů process snímků,
+průměr, minimum, 1% low, P95 ms a počet snímků delších než
+33,333 ms; nejpomalejší snímky se nezahazují. F9: 30 aktivních
+sekund nebo ruční ukončení do unikátního CSV s časem, režimem,
+kvalitou, rozměrem skutečného klientského okna a počty NPC. Mapa, nastavení a arkáda
+se nezapočítávají. Headless a automatické testy monitor vypínají.
+Jednotková kontrola známých intervalů, dlouhého záseku, pauzy,
+1% low a CSV; hlavní scéna při testovací injekci ověřila F9,
+pauzu mapy/nastavení, obnovení, uložení CSV. Injektované
+headless intervaly nejsou FPS skutečné grafiky.
+
+
+### Etapa 18 / volitelný klidný testovací režim
+F10 obsahuje přepínač „Živý provoz a chodci“; výchozí stav je
+aktivní. Pro samostatný test silnic bez zácp lze NPC auta i
+chodce vypnout. Existující fyzické auto hráče, vlak, pilotní
+autobus, terén i budovy zůstávají. NPC se bezpečně odeberou
+z aktivního okolí; opětovné zapnutí je obnoví běžnými pravidly
+vzniku bez přesunu hráče, profil zahrnuje volbu spolu s ostatním
+nastavením. Skutečné kliknutí, vypnutí, jízda a návrat výchozího
+živého provozu ověřeny; v testovacím režimu proběhlo plných
+13 566 postupových metrů v každé ze 30 a 60 Hz frekvencí,
+včetně běžícího vlaku, nulové NPC a nulové boční kontakty.
+Neznamená to vyřešení všech dopravních zácp v normálním režimu.
+Předběžný čistý root ZIP z 159f932 prošel importem a hlavním
+CHECK true také v oficiálním cílovém Godot 4.7.2-stable
+(ed1daf0bf; SHA256 staženého oficiálního linux ZIPu ověřen vůči
+metadata GitHub vydání). Windows/GPU render ještě nezměřen.
+
+### Etapa 18 / předvydávací regrese
+Čistý kořenový projekt `159f932` (Godot 4.8 headless) 121
+scénářů: 115 prošlo přímo, 4 opakována se správnými
+parametry izolovaných fixture a prošla, 2 známé dlouhé
+jízdy s provozem zadrženy, tedy 119/121. Novější `ec5d9b9`
+v oficiálním cílovém Godot 4.7.2: 24/24 základních a 95/97
+doplňkových scénářů, celkem 119/121. Pouze dvě známé zácpy,
+ne chyba importu. Obě jízdy bez NPC po 13 566 postupových
+metrech při 30 a 60 Hz, normal forward60 6 952 m s 14 NPC,
+0 bočních/NPC kontaktů. F9 ukládá skutečnou velikost okna.
+Návod, pokrytí, limity a výsledek kontrol v
+`RELEASE-2026-12-30-1800.md`; reprodukční ZIP auditor
+`tools/release_audit.py` byl ověřen proti přesnému root a
+prefixovanému GitHub-style ZIPu i záměrně vadnému balíčku.

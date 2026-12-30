@@ -1,0 +1,91 @@
+{
+  "status": "surface_data_only_no_runtime_import",
+  "rect": [
+    6440,
+    30,
+    7464,
+    798
+  ],
+  "seamSide": "west",
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "worldSourceSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16",
+  "generatedOldOverlapPixels": 6144,
+  "exactOverlapPixels": 6144,
+  "overlapMatchPercent": 100.0,
+  "overlapChannelMaxDelta": [
+    0,
+    0,
+    0
+  ],
+  "exactLandBoundaryPixels": 384,
+  "landColorDeltaBeforeFadeMax": 60,
+  "landFadeM": 8,
+  "roadSeamSegmentsOld": 2,
+  "roadSeamSegmentsNew": 2,
+  "roadSeamSegmentsPaired": 2,
+  "waterSeamSegmentsOld": 0,
+  "waterSeamSegmentsNew": 0,
+  "waterSeamSegmentsPaired": 0,
+  "walkSeamSegmentsOld": 0,
+  "walkSeamSegmentsNew": 0,
+  "walkSeamSegmentsPaired": 0,
+  "roadPixels": 18223,
+  "walkPixels": 220,
+  "waterPixels": 5616,
+  "files": {
+    "fields.png": {
+      "bytes": 45605,
+      "sha256": "5398329ab55e48b5ee5960a41d64ea070c583af1161c0639cba3491450bd3fab"
+    },
+    "overview.png": {
+      "bytes": 136969,
+      "sha256": "30696d42d81f123fcc473d4483fe39a9616946098b5bb277cf3bbb385d5492bd"
+    },
+    "roads.png": {
+      "bytes": 43404,
+      "sha256": "86498c34634cc12e98905e064a33d67b62104163462233f00945b0c5403026cd"
+    }
+  },
+  "neighbors": [
+    {
+      "patch": "dobraeast14",
+      "rect": [
+        6440,
+        798,
+        7464,
+        1566
+      ],
+      "seamSide": "south",
+      "surfaceManifestSHA256": "04ed2c1cef06f8ad1cc893f6245de1c2d3dc323aa0dfce4bb01538392fc275ea",
+      "generatedOldOverlapPixels": 8192,
+      "exactOverlapPixels": 8191,
+      "overlapMatchPercent": 99.9878,
+      "overlapChannelMaxDelta": [
+        0,
+        1,
+        0
+      ],
+      "newInteriorMaxDelta": 0,
+      "crossings": {
+        "road": {
+          "old": 6,
+          "new": 6,
+          "paired": 6
+        },
+        "walk": {
+          "old": 0,
+          "new": 0,
+          "paired": 0
+        },
+        "water": {
+          "old": 2,
+          "new": 2,
+          "paired": 2
+        }
+      },
+      "exactLandBoundaryPixels": 511,
+      "landBoundaryPixels": 512,
+      "sharedCornerColorMaxDelta": 2
+    }
+  ]
+}

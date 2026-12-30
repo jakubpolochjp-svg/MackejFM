@@ -1,0 +1,28 @@
+{
+  "exactSourceModels": 154,
+  "source": {
+    "images": 1716,
+    "materials": 2011,
+    "alpha_OPAQUE": 2011,
+    "baseColorTexture": 1716
+  },
+  "roughnessHistogram": {
+    "0.23": 2,
+    "0.3": 12,
+    "0.32": 281,
+    "0.84": 1716
+  },
+  "metallicHistogram": {
+    "0.0": 2011
+  },
+  "runtime": {
+    "surfaces": 1861,
+    "noSharedTexture": 145,
+    "homogeneousColourCandidates": 145,
+    "colourWouldChangeScalar": 145,
+    "sharedTexture": 1716,
+    "exactScalarCandidates": 1716
+  },
+  "validatedRuntimeTextureKeys": 998,
+  "candidateModels": 145
+}

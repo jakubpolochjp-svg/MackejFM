@@ -1,0 +1,129 @@
+{
+  "routeSHA256": "911cc1b1ab90a1d935c64ab704dda5ad11a24957eb1bcfd2f4a20d1d0548353c",
+  "roadsSHA256": "4a4dfa35cf455df41d1fd98a222b068bc04f1bd47278a3a7c86532c98ce2fc0b",
+  "note": "Road-mask footprint check using 12m x 2.55m source bus approximate footprint; masks omit vertical bridge layers and cannot certify bus collision or legal traffic access.",
+  "lines": [
+    {
+      "line": "309",
+      "samples": 8498,
+      "variants": [
+        {
+          "sigmaM": 0.0,
+          "lengthM": 8463.03,
+          "minRadiusM": 0.702,
+          "tightBelow5": 60,
+          "centerOutsideRoadMask": 0,
+          "footprintOutsideRoadMask": 928,
+          "footprintOverWaterMask": 31,
+          "maxShiftM": 0.0,
+          "status": "HOLD_NO_PHYSICS_QA"
+        },
+        {
+          "sigmaM": 1.5,
+          "lengthM": 8458.38,
+          "minRadiusM": 0.959,
+          "tightBelow5": 61,
+          "centerOutsideRoadMask": 0,
+          "footprintOutsideRoadMask": 1000,
+          "footprintOverWaterMask": 31,
+          "maxShiftM": 0.308,
+          "status": "HOLD_NO_PHYSICS_QA"
+        },
+        {
+          "sigmaM": 2.5,
+          "lengthM": 8451.41,
+          "minRadiusM": 1.335,
+          "tightBelow5": 57,
+          "centerOutsideRoadMask": 0,
+          "footprintOutsideRoadMask": 1114,
+          "footprintOverWaterMask": 31,
+          "maxShiftM": 0.734,
+          "status": "HOLD_NO_PHYSICS_QA"
+        },
+        {
+          "sigmaM": 3.5,
+          "lengthM": 8442.71,
+          "minRadiusM": 1.783,
+          "tightBelow5": 44,
+          "centerOutsideRoadMask": 0,
+          "footprintOutsideRoadMask": 1240,
+          "footprintOverWaterMask": 31,
+          "maxShiftM": 1.24,
+          "status": "HOLD_NO_PHYSICS_QA"
+        },
+        {
+          "sigmaM": 4.5,
+          "lengthM": 8432.93,
+          "minRadiusM": 2.263,
+          "tightBelow5": 32,
+          "centerOutsideRoadMask": 6,
+          "footprintOutsideRoadMask": 1385,
+          "footprintOverWaterMask": 31,
+          "maxShiftM": 1.789,
+          "status": "HOLD_NO_PHYSICS_QA"
+        }
+      ]
+    },
+    {
+      "line": "310",
+      "samples": 8695,
+      "variants": [
+        {
+          "sigmaM": 0.0,
+          "lengthM": 8677.01,
+          "minRadiusM": 0.522,
+          "tightBelow5": 45,
+          "centerOutsideRoadMask": 0,
+          "footprintOutsideRoadMask": 966,
+          "footprintOverWaterMask": 35,
+          "maxShiftM": 0.0,
+          "status": "HOLD_NO_PHYSICS_QA"
+        },
+        {
+          "sigmaM": 1.5,
+          "lengthM": 8671.59,
+          "minRadiusM": 0.764,
+          "tightBelow5": 41,
+          "centerOutsideRoadMask": 0,
+          "footprintOutsideRoadMask": 1018,
+          "footprintOverWaterMask": 35,
+          "maxShiftM": 0.291,
+          "status": "HOLD_NO_PHYSICS_QA"
+        },
+        {
+          "sigmaM": 2.5,
+          "lengthM": 8663.53,
+          "minRadiusM": 1.121,
+          "tightBelow5": 29,
+          "centerOutsideRoadMask": 0,
+          "footprintOutsideRoadMask": 1093,
+          "footprintOverWaterMask": 35,
+          "maxShiftM": 0.704,
+          "status": "HOLD_NO_PHYSICS_QA"
+        },
+        {
+          "sigmaM": 3.5,
+          "lengthM": 8653.46,
+          "minRadiusM": 1.56,
+          "tightBelow5": 16,
+          "centerOutsideRoadMask": 0,
+          "footprintOutsideRoadMask": 1206,
+          "footprintOverWaterMask": 35,
+          "maxShiftM": 1.2,
+          "status": "HOLD_NO_PHYSICS_QA"
+        },
+        {
+          "sigmaM": 4.5,
+          "lengthM": 8642.11,
+          "minRadiusM": 2.038,
+          "tightBelow5": 7,
+          "centerOutsideRoadMask": 2,
+          "footprintOutsideRoadMask": 1371,
+          "footprintOverWaterMask": 35,
+          "maxShiftM": 1.745,
+          "status": "HOLD_NO_PHYSICS_QA"
+        }
+      ]
+    }
+  ]
+}

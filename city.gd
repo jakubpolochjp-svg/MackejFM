@@ -1,5 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
+const BUILD_LABEL="18 • 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -19,8 +20,21 @@ var speed = 0.0
 var heading = 0.0
 var pitch = 0.15
 var stride = 0.0
+var jump_requested=false
+const WALK_GRAVITY=18.0
+const JUMP_SPEED=5.4
 var hud := Label.new()
 var hint := Label.new()
+var task_hud := Label.new()
+var tasks=preload("res://transport_tasks.gd").new()
+var show_tasks=true
+var task_refresh=0.
+var task_train_target=-1
+var preferences=preload("res://game_preferences.gd").new()
+var settings=preload("res://settings_menu.gd").new()
+var frame_monitor=preload("res://frame_monitor.gd").new()
+var frame_hud=Label.new()
+var frame_hud_refresh=0.
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var district=preload("res://district_map.gd").new()
@@ -32,12 +46,302 @@ var stats=false
 var economy=false
 var foliage=[]
 
+var south=preload("res://height_patch.gd").new()
+var south_ready=false
+var west=preload("res://height_patch.gd").new()
+var west_ready=false
+var westnorth=preload("res://height_patch.gd").new()
+var westnorth_ready=false
+var westnorth_buildings=preload("res://south_buildings.gd").new()
+var westnorth_buildings_ready=false
+var riviera=preload("res://height_patch.gd").new()
+var riviera_ready=false
+var riviera_buildings=preload("res://south_buildings.gd").new()
+var riviera_buildings_ready=false
+var riviera_rail=preload("res://riviera_rail.gd").new()
+var reast=preload("res://height_patch.gd").new()
+var reast_ready=false
+var reast_buildings=preload("res://south_buildings.gd").new()
+var reast_buildings_ready=false
+var scentral=preload("res://height_patch.gd").new()
+var scentral_ready=false
+var scentral_buildings=preload("res://south_buildings.gd").new()
+var scentral_buildings_ready=false
+var southgap=preload("res://height_patch.gd").new()
+var southgap_ready=false
+var southgap_buildings=preload("res://south_buildings.gd").new()
+var southgap_buildings_ready=false
+var wupper=preload("res://height_patch.gd").new()
+var wupper_ready=false
+var wupper_buildings=preload("res://south_buildings.gd").new()
+var wupper_buildings_ready=false
+var whigh=preload("res://height_patch.gd").new()
+var whigh_ready=false
+var whigh_buildings=preload("res://south_buildings.gd").new()
+var whigh_buildings_ready=false
+var wtop=preload("res://height_patch.gd").new()
+var wtop_ready=false
+var wtop_buildings=preload("res://south_buildings.gd").new()
+var wtop_buildings_ready=false
+var dobraeast=preload("res://height_patch.gd").new()
+var dobraeast_ready=false
+var dobraeast_buildings=preload("res://south_buildings.gd").new()
+var dobraeast_buildings_ready=false
+var dobranorth=preload("res://height_patch.gd").new()
+var dobranorth_ready=false
+var dobranorth_buildings=preload("res://south_buildings.gd").new()
+var dobranorth_buildings_ready=false
+var west_buildings=preload("res://south_buildings.gd").new()
+var west_buildings_ready=false
+const BASE_WORLD=Rect2(-1070,-1808,6400,3840)
+var terrain_patches={}
+var south_buildings=preload("res://south_buildings.gd").new()
+var south_buildings_ready=false
+var south_population=preload("res://south_population.gd").new()
+var west_population=preload("res://south_population.gd").new()
+var westnorth_population=preload("res://south_population.gd").new()
+var riviera_population=preload("res://south_population.gd").new()
+var reast_population=preload("res://south_population.gd").new()
+var scentral_population=preload("res://south_population.gd").new()
+var southgap_population=preload("res://south_population.gd").new()
+var wupper_population=preload("res://south_population.gd").new()
+var whigh_population=preload("res://south_population.gd").new()
+var wtop_population=preload("res://south_population.gd").new()
+var dobraeast_population=preload("res://south_population.gd").new()
+var dobranorth_population=preload("res://south_population.gd").new()
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
+var bus_pilot=preload("res://bus_pilot.gd").new()
+var mistek_square=preload("res://mistek_square.gd").new()
 var east=preload("res://outskirts.gd").new()
+var city_sound=preload("res://city_audio.gd").new()
+var practice=preload("res://arcade_range.gd").new()
+
+func patch_at(point:Vector2):
+	for entry in terrain_patches.values():
+		var p=entry.node
+		if p.contains(point):return p
+	return null
+
+func patch_height(x,z):
+	var patch=patch_at(Vector2(x,z))
+	return null if patch==null else patch.sample_height(Vector2(x,z))
+
+# Return the exact directed seam from a new rectangle to an old one.
+# This stage permits a whole new edge contained in the older rectangle.
+func seam_line(rect:Rect2,other:Rect2,seam:String):
+	match seam:
+		"north":
+			if rect.position.y==other.end.y and rect.position.x>=other.position.x and rect.end.x<=other.end.x:return [rect.position,Vector2(2,0),int(rect.size.x/2)+1,Vector2(0,-2)]
+		"south":
+			if rect.end.y==other.position.y and rect.position.x>=other.position.x and rect.end.x<=other.end.x:return [Vector2(rect.position.x,rect.end.y),Vector2(2,0),int(rect.size.x/2)+1,Vector2(0,2)]
+		"east":
+			if rect.end.x==other.position.x and rect.position.y>=other.position.y and rect.end.y<=other.end.y:return [Vector2(rect.end.x,rect.position.y),Vector2(0,2),int(rect.size.y/2)+1,Vector2(2,0)]
+		"west":
+			if rect.position.x==other.end.x and rect.position.y>=other.position.y and rect.end.y<=other.end.y:return [rect.position,Vector2(0,2),int(rect.size.y/2)+1,Vector2(-2,0)]
+	return []
+
+func opposite_edge(seam:String):
+	return {"north":"south","south":"north","east":"west","west":"east"}[seam]
+
+func actual_seam(rect:Rect2,other:Rect2):
+	for seam in ["north","south","east","west"]:
+		if not seam_line(rect,other,seam).is_empty():return seam
+	return ""
+
+# Validate the old baked seam and each declared adjacent patch's manifest
+# and actual heights. No implicit overlap, no phantom join.
+func register_patch(key:String,patch,path:String,seam:String):
+	add_child(patch)
+	if not patch.initialize(path+"/height") or not patch.attach_surface(path+"/surface"):return false
+	var rect=Rect2(patch.rect.position-patch.SOURCE_ORIGIN,patch.rect.size)
+	if terrain_patches.has(key) or BASE_WORLD.intersects(rect):return false
+	var base_line=seam_line(rect,BASE_WORLD,seam)
+	if base_line.is_empty():return false
+	var hbytes=FileAccess.get_file_as_bytes(path+"/height/manifest.json")
+	var sbytes=FileAccess.get_file_as_bytes(path+"/surface/manifest.json")
+	var hm=JSON.parse_string(hbytes.get_string_from_utf8())
+	var sm=JSON.parse_string(sbytes.get_string_from_utf8())
+	var neighbor_rows=hm.get("neighbors",[])
+	var surfaces=sm.get("neighbors",[])
+	if neighbor_rows.size()!=surfaces.size():return false
+	var connections={seam:"base"}
+	var joins=[]
+	for neighbor_key in terrain_patches:
+		var entry=terrain_patches[neighbor_key]
+		if entry.rect.intersects(rect) or entry.node.source_sha!=patch.source_sha:return false
+		var shared=actual_seam(rect,entry.rect)
+		# Refuse unsupported partial joins as well; do not silently open
+		# an apron unless both full edge spans have validated samples.
+		if shared.is_empty():
+			if not actual_seam(entry.rect,rect).is_empty():return false
+			continue
+		var line=seam_line(rect,entry.rect,shared)
+		var inverse=seam_line(entry.rect,rect,opposite_edge(shared))
+		if inverse.is_empty() or inverse[2]!=line[2]:return false
+		var declaration={}
+		var surf={}
+		for row in neighbor_rows:
+			if row.patch==entry.asset_id:declaration=row
+		for row in surfaces:
+			if row.patch==entry.asset_id:surf=row
+		if declaration.is_empty() or surf.is_empty() or declaration.seamSide!=shared or surf.seamSide!=shared:return false
+		if declaration.heightManifestSHA256!=entry.height_sha or surf.surfaceManifestSHA256!=entry.surface_sha:return false
+		if declaration.exactOldSeamSamples!=line[2] or connections.has(shared):return false
+		connections[shared]=neighbor_key
+		joins.append({"key":neighbor_key,"line":line,"edge":shared})
+	if joins.size()!=neighbor_rows.size():return false
+	for tile in patch.records:
+		var data=patch.raw_tile(tile)
+		if data.is_empty():
+			patch.data_cache.clear()
+			return false
+		patch.data_cache[tile]=data
+	for i in base_line[2]:
+		var p=base_line[0]+base_line[1]*i
+		var grid=Vector2i(((p-BASE_WORLD.position)*.5).round())
+		var expect=east.samples[grid.y*3201+grid.x]
+		if patch.sample_height(p)!=expect:
+			patch.data_cache.clear()
+			return false
+	# Compute exact central-difference exterior samples on both sides
+	# before building or refreshing either visual mesh.
+	for join in joins:
+		var other=terrain_patches[join.key].node
+		var prior=other.data_cache.duplicate()
+		var valid=true
+		for tile in other.records:
+			var data=other.raw_tile(tile)
+			if data.is_empty():valid=false;break
+			other.data_cache[tile]=data
+		var outer=PackedFloat32Array()
+		var inner=PackedFloat32Array()
+		var line=join.line
+		if valid:
+			for i in line[2]:
+				var p=line[0]+line[1]*i
+				if patch.sample_height(p)!=other.sample_height(p):
+					valid=false;break
+				outer.append(other.sample_height(p+line[3]))
+				inner.append(patch.sample_height(p-line[3]))
+		other.data_cache=prior
+		if not valid:
+			patch.data_cache.clear()
+			return false
+		join["outer"]=outer
+		join["inner"]=inner
+	patch.data_cache.clear()
+	for join in joins:
+		if not patch.set_external_edge(join.edge,join.outer):return false
+	if not patch.build_distant():return false
+	for join in joins:
+		var other=terrain_patches[join.key]
+		if not other.node.set_external_edge(opposite_edge(join.edge),join.inner):
+			for previous in joins:
+				terrain_patches[previous.key].node.clear_external_edge(opposite_edge(previous.edge))
+			patch.hide()
+			return false
+		other.connections[opposite_edge(join.edge)]=key
+	terrain_patches[key]={"node":patch,"rect":rect,"seam":seam,"asset_id":path.get_file(),"height_sha":patch.digest(hbytes),"surface_sha":patch.digest(sbytes),"connections":connections}
+	district.set_extension(key,rect,patch.overview)
+	return true
+
+func disable_patch(key:String):
+	if not terrain_patches.has(key):return
+	var p=terrain_patches[key].node
+	p.follow(Vector2(9000,9000))
+	p.clear_detail_cache()
+	p.hide()
+	terrain_patches.erase(key)
+	for entry in terrain_patches.values():
+		for edge in entry.connections.keys():
+			if entry.connections[edge]==key:
+				entry.connections.erase(edge)
+				entry.node.clear_external_edge(edge)
+	district.remove_extension(key)
+	if key=="south":
+		south_ready=false
+		district.south_available=false
+		if south_buildings_ready:south_buildings.follow(Vector2(9000,9000))
+		south_buildings.hide()
+		life.disable_south_population()
+	if key=="west":
+		west_ready=false
+		district.west_available=false
+		if west_buildings_ready:west_buildings.follow(Vector2(9000,9000))
+		west_buildings.hide()
+		life.disable_population("west")
+		# Cross-patch loop depends on the west bundles. Remove its
+		# routes before any traffic could enter unsupported terrain.
+		life.disable_population("westnorth")
+	if key=="westnorth":
+		westnorth_ready=false
+		district.westnorth_available=false
+		if westnorth_buildings_ready:westnorth_buildings.follow(Vector2(9000,9000))
+		westnorth_buildings.hide()
+		life.disable_population("westnorth")
+	if key=="riviera":
+		riviera_ready=false
+		district.riviera_available=false
+		if riviera_buildings_ready:riviera_buildings.follow(Vector2(9000,9000))
+		riviera_buildings.hide()
+		life.disable_population("riviera")
+		life.disable_population("reast")
+		riviera_rail.hide()
+		district.rail_studies.clear()
+	if key=="reast":
+		reast_ready=false
+		district.reast_available=false
+		if reast_buildings_ready:reast_buildings.follow(Vector2(9000,9000))
+		reast_buildings.hide()
+		life.disable_population("reast")
+	if key=="scentral":
+		scentral_ready=false
+		district.scentral_available=false
+		if scentral_buildings_ready:scentral_buildings.follow(Vector2(9000,9000))
+		scentral_buildings.hide()
+		life.disable_population("scentral")
+	if key=="southgap":
+		southgap_ready=false
+		district.southgap_available=false
+		if southgap_buildings_ready:southgap_buildings.follow(Vector2(9000,9000))
+		southgap_buildings.hide()
+		life.disable_population("southgap")
+	if key=="wupper":
+		wupper_ready=false
+		district.wupper_available=false
+		if wupper_buildings_ready:wupper_buildings.follow(Vector2(9000,9000))
+		wupper_buildings.hide()
+		life.disable_population("wupper")
+	if key=="whigh":
+		whigh_ready=false
+		district.whigh_available=false
+		if whigh_buildings_ready:whigh_buildings.follow(Vector2(9000,9000))
+		whigh_buildings.hide()
+		life.disable_population("whigh")
+	if key=="wtop":
+		wtop_ready=false
+		district.wtop_available=false
+		if wtop_buildings_ready:wtop_buildings.follow(Vector2(9000,9000))
+		wtop_buildings.hide()
+		life.disable_population("wtop")
+	if key=="dobraeast":
+		dobraeast_ready=false
+		district.dobraeast_available=false
+		if dobraeast_buildings_ready:dobraeast_buildings.follow(Vector2(9000,9000))
+		dobraeast_buildings.hide()
+		life.disable_population("dobraeast")
+	if key=="dobranorth":
+		dobranorth_ready=false
+		district.dobranorth_available=false
+		if dobranorth_buildings_ready:dobranorth_buildings.follow(Vector2(9000,9000))
+		dobranorth_buildings.hide()
+		life.disable_population("dobranorth")
 
 func ground(x,z):
+	var ext=patch_height(x,z)
+	if ext!=null:return ext
 	if x>978 or z>976 or z< -1040:return east.height(x,z)
 	var u = clampi(roundi(x)+1070,0,2048)
 	var v = clampi(roundi(z)+1040,0,2016)
@@ -134,7 +438,20 @@ func nature():
 	# Share the silhouette across the map and cull the leaf clusters by block.
 	var blocks={}
 	var canopy=[]
-	for t in data[2]+JSON.parse_string(FileAccess.get_file_as_string("res://world/groves.fm")):
+	var all_trees=data[2]+JSON.parse_string(FileAccess.get_file_as_string("res://world/groves.fm"))
+	if south_ready and south_population.ready:all_trees.append_array(south_population.tree_rows)
+	if west_ready and west_population.ready:all_trees.append_array(west_population.tree_rows)
+	if westnorth_ready and westnorth_population.ready:all_trees.append_array(westnorth_population.tree_rows)
+	if riviera_ready and riviera_population.ready:all_trees.append_array(riviera_population.tree_rows)
+	if reast_ready and reast_population.ready:all_trees.append_array(reast_population.tree_rows)
+	if scentral_ready and scentral_population.ready:all_trees.append_array(scentral_population.tree_rows)
+	if southgap_ready and southgap_population.ready:all_trees.append_array(southgap_population.tree_rows)
+	if wupper_ready and wupper_population.ready:all_trees.append_array(wupper_population.tree_rows)
+	if whigh_ready and whigh_population.ready:all_trees.append_array(whigh_population.tree_rows)
+	if wtop_ready and wtop_population.ready:all_trees.append_array(wtop_population.tree_rows)
+	if dobraeast_ready and dobraeast_population.ready:all_trees.append_array(dobraeast_population.tree_rows)
+	if dobranorth_ready and dobranorth_population.ready:all_trees.append_array(dobranorth_population.tree_rows)
+	for t in all_trees:
 		var p=Vector3(t[0],0,t[1])-ORIGIN
 		p.y=ground(p.x,p.z)
 		var h=clampf(t[2],3,16)
@@ -246,6 +563,22 @@ func prioritize(point):
 	focus=Vector3(point.x,0,point.z)
 	terrain.prioritize(focus,economy)
 	ground_tiles.follow(focus)
+	for key in terrain_patches.keys():
+		if not terrain_patches[key].node.follow(Vector2(focus.x,focus.z)):
+			push_error(key+" patch streaming failed; extension disabled until restart")
+			disable_patch(key)
+	if south_ready and south_buildings_ready:south_buildings.follow(Vector2(focus.x,focus.z))
+	if west_ready and west_buildings_ready:west_buildings.follow(Vector2(focus.x,focus.z))
+	if westnorth_ready and westnorth_buildings_ready:westnorth_buildings.follow(Vector2(focus.x,focus.z))
+	if riviera_ready and riviera_buildings_ready:riviera_buildings.follow(Vector2(focus.x,focus.z))
+	if reast_ready and reast_buildings_ready:reast_buildings.follow(Vector2(focus.x,focus.z))
+	if scentral_ready and scentral_buildings_ready:scentral_buildings.follow(Vector2(focus.x,focus.z))
+	if southgap_ready and southgap_buildings_ready:southgap_buildings.follow(Vector2(focus.x,focus.z))
+	if wupper_ready and wupper_buildings_ready:wupper_buildings.follow(Vector2(focus.x,focus.z))
+	if whigh_ready and whigh_buildings_ready:whigh_buildings.follow(Vector2(focus.x,focus.z))
+	if wtop_ready and wtop_buildings_ready:wtop_buildings.follow(Vector2(focus.x,focus.z))
+	if dobraeast_ready and dobraeast_buildings_ready:dobraeast_buildings.follow(Vector2(focus.x,focus.z))
+	if dobranorth_ready and dobranorth_buildings_ready:dobranorth_buildings.follow(Vector2(focus.x,focus.z))
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
@@ -265,9 +598,20 @@ func prioritize(point):
 				if location(row).distance_squared_to(focus)<188*188:queue.append(row)
 	queue.sort_custom(func(a,b):return location(a).distance_squared_to(focus)<location(b).distance_squared_to(focus))
 
+var stream_previous=Vector2.INF
+var terrain_prefetch_enabled=true
 func stream(point):
+	var p=Vector2(point.x,point.z)
+	var delta=p-stream_previous
+	stream_previous=p
 	if Vector3(point.x,0,point.z).distance_squared_to(focus)>36:
 		prioritize(point)
+	elif terrain_prefetch_enabled and delta.is_finite() and delta.length_squared()>.0004 and delta.length_squared()<36.:
+		var ahead=p+delta.normalized()*48.
+		# Never stack cold construction on a real prioritize tick.
+		# One opportunistic immutable mesh globally, no extra collider.
+		for entry in terrain_patches.values():
+			if entry.rect.grow(128.).has_point(ahead) and entry.node.prefetch_detail(ahead):break
 	terrain.poll()
 	east.poll()
 	if worker!=-1:
@@ -281,6 +625,11 @@ func stream(point):
 	if not queue.is_empty():
 		pending=queue.pop_front()
 		worker=WorkerThreadPool.add_task(build_house.bind(pending))
+
+func _notification(what):
+	if what==NOTIFICATION_WM_CLOSE_REQUEST and not busy and not test and not shots:
+		save_preferences()
+		if frame_monitor.recording:frame_monitor.stop_benchmark()
 
 func _exit_tree():
 	if worker!=-1:WorkerThreadPool.wait_for_task_completion(worker)
@@ -354,16 +703,223 @@ func _ready():
 	add_child(ground_tiles)
 	ground_tiles.core=heights
 	ground_tiles.outer=east.samples
+	add_child(mistek_square)
+	if mistek_square.initialize(self):
+		district.mistek_center_available=true
+		district.mistek_square_start=mistek_square.pedestrian_start
+		district.mistek_square_polygon=mistek_square.polygon
+	else:push_warning("Mistek square study rejected; original terrain retained")
+	# All extension checks use the same immutable owner list for this scene.
+	var base_building_owners=south_buildings.existing_owners()
+	south_ready=register_patch("south",south,"res://world/patches/south14","north")
+	if south_ready:
+		add_child(south_buildings)
+		south_buildings_ready=south_buildings.initialize("res://world/patches/south14/buildings",south,block_material,{},base_building_owners)
+		district.south_available=south_buildings_ready
+		if not south_buildings_ready:
+			push_warning("South building source rejected; extension disabled until restart")
+			disable_patch("south")
+	else:push_warning("South extension unavailable; retaining previous city bounds")
+	west_ready=register_patch("west",west,"res://world/patches/west14","east")
+	if west_ready:
+		add_child(west_buildings)
+		west_buildings_ready=west_buildings.initialize("res://world/patches/west14/buildings",west,block_material,south_buildings.records,base_building_owners)
+		district.west_available=west_buildings_ready
+		if not west_buildings_ready:
+			push_warning("West building source rejected; extension disabled until restart")
+			disable_patch("west")
+	else:push_warning("West extension unavailable; retaining previous city bounds")
+	westnorth_ready=register_patch("westnorth",westnorth,"res://world/patches/westnorth14","east")
+	if westnorth_ready:
+		add_child(westnorth_buildings)
+		var owners=south_buildings.records.duplicate()
+		owners.merge(west_buildings.records)
+		westnorth_buildings_ready=westnorth_buildings.initialize("res://world/patches/westnorth14/buildings",westnorth,block_material,owners,base_building_owners)
+		district.westnorth_available=westnorth_buildings_ready
+		if not westnorth_buildings_ready:
+			push_warning("Westnorth building source rejected; extension disabled until restart")
+			disable_patch("westnorth")
+	else:push_warning("Westnorth extension unavailable; retaining previous city bounds")
+	riviera_ready=register_patch("riviera",riviera,"res://world/patches/riviera14","north")
+	if riviera_ready:
+		add_child(riviera_buildings)
+		var owners=south_buildings.records.duplicate()
+		owners.merge(west_buildings.records)
+		owners.merge(westnorth_buildings.records)
+		riviera_buildings_ready=riviera_buildings.initialize("res://world/patches/riviera14/buildings",riviera,block_material,owners,base_building_owners)
+		district.riviera_available=riviera_buildings_ready
+		if not riviera_buildings_ready:
+			push_warning("Riviera building source rejected; extension disabled until restart")
+			disable_patch("riviera")
+	else:push_warning("Riviera extension unavailable; retaining previous city bounds")
+	reast_ready=register_patch("reast",reast,"res://world/patches/rivieraeast14","north")
+	if reast_ready:
+		add_child(reast_buildings)
+		var owners=south_buildings.records.duplicate()
+		owners.merge(west_buildings.records)
+		owners.merge(westnorth_buildings.records)
+		owners.merge(riviera_buildings.records)
+		reast_buildings_ready=reast_buildings.initialize("res://world/patches/rivieraeast14/buildings",reast,block_material,owners,base_building_owners)
+		district.reast_available=reast_buildings_ready
+		if not reast_buildings_ready:
+			push_warning("Riviera east buildings rejected; extension disabled until restart")
+			disable_patch("reast")
+	else:push_warning("Riviera east extension unavailable; retaining previous city bounds")
+	scentral_ready=register_patch("scentral",scentral,"res://world/patches/southcentral14","north")
+	if scentral_ready:
+		add_child(scentral_buildings)
+		var owners=south_buildings.records.duplicate()
+		owners.merge(west_buildings.records)
+		owners.merge(westnorth_buildings.records)
+		owners.merge(riviera_buildings.records)
+		owners.merge(reast_buildings.records)
+		scentral_buildings_ready=scentral_buildings.initialize("res://world/patches/southcentral14/buildings",scentral,block_material,owners,base_building_owners)
+		district.scentral_available=scentral_buildings_ready
+		if not scentral_buildings_ready:
+			push_warning("South-central buildings rejected; extension disabled until restart")
+			disable_patch("scentral")
+	else:push_warning("South-central extension unavailable; retaining previous city bounds")
+	southgap_ready=register_patch("southgap",southgap,"res://world/patches/southgap14","north")
+	if southgap_ready:
+		add_child(southgap_buildings)
+		var owners=south_buildings.records.duplicate()
+		owners.merge(west_buildings.records)
+		owners.merge(westnorth_buildings.records)
+		owners.merge(riviera_buildings.records)
+		owners.merge(reast_buildings.records)
+		owners.merge(scentral_buildings.records)
+		southgap_buildings_ready=southgap_buildings.initialize("res://world/patches/southgap14/buildings",southgap,block_material,owners,base_building_owners)
+		district.southgap_available=southgap_buildings_ready
+		if not southgap_buildings_ready:
+			push_warning("South-gap buildings rejected; extension disabled until restart")
+			disable_patch("southgap")
+	else:push_warning("South-gap extension unavailable; retaining previous city bounds")
+	wupper_ready=register_patch("wupper",wupper,"res://world/patches/westupper14","east")
+	if wupper_ready:
+		add_child(wupper_buildings)
+		var owners=south_buildings.records.duplicate()
+		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings]:owners.merge(b.records)
+		wupper_buildings_ready=wupper_buildings.initialize("res://world/patches/westupper14/buildings",wupper,block_material,owners,base_building_owners)
+		district.wupper_available=wupper_buildings_ready
+		if not wupper_buildings_ready:
+			push_warning("West upper buildings rejected; extension disabled until restart")
+			disable_patch("wupper")
+	else:push_warning("West upper extension unavailable; retaining previous city bounds")
+	whigh_ready=register_patch("whigh",whigh,"res://world/patches/westhigh14","east")
+	if whigh_ready:
+		add_child(whigh_buildings)
+		var owners=south_buildings.records.duplicate()
+		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings]:owners.merge(b.records)
+		whigh_buildings_ready=whigh_buildings.initialize("res://world/patches/westhigh14/buildings",whigh,block_material,owners,base_building_owners)
+		district.whigh_available=whigh_buildings_ready
+		if not whigh_buildings_ready:
+			push_warning("West high buildings rejected; extension disabled until restart")
+			disable_patch("whigh")
+	else:push_warning("West high extension unavailable; retaining previous city bounds")
+	wtop_ready=register_patch("wtop",wtop,"res://world/patches/westtop14","east")
+	if wtop_ready:
+		add_child(wtop_buildings)
+		var owners=south_buildings.records.duplicate()
+		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings,whigh_buildings]:owners.merge(b.records)
+		wtop_buildings_ready=wtop_buildings.initialize("res://world/patches/westtop14/buildings",wtop,block_material,owners,base_building_owners)
+		district.wtop_available=wtop_buildings_ready
+		if not wtop_buildings_ready:
+			push_warning("West top buildings rejected; extension disabled until restart")
+			disable_patch("wtop")
+	else:push_warning("West top extension unavailable; retaining previous city bounds")
+	dobraeast_ready=register_patch("dobraeast",dobraeast,"res://world/patches/dobraeast14","west")
+	if dobraeast_ready:
+		add_child(dobraeast_buildings)
+		var owners=south_buildings.records.duplicate()
+		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings,whigh_buildings,wtop_buildings]:owners.merge(b.records)
+		dobraeast_buildings_ready=dobraeast_buildings.initialize("res://world/patches/dobraeast14/buildings",dobraeast,block_material,owners,base_building_owners)
+		district.dobraeast_available=dobraeast_buildings_ready
+		if not dobraeast_buildings_ready:
+			push_warning("Dobra east buildings rejected; extension disabled until restart")
+			disable_patch("dobraeast")
+	else:push_warning("Dobra east extension unavailable; retaining previous city bounds")
+	dobranorth_ready=register_patch("dobranorth",dobranorth,"res://world/patches/dobranorth14","west")
+	if dobranorth_ready:
+		add_child(dobranorth_buildings)
+		var owners=south_buildings.records.duplicate()
+		for b in [west_buildings,westnorth_buildings,riviera_buildings,reast_buildings,scentral_buildings,southgap_buildings,wupper_buildings,whigh_buildings,wtop_buildings,dobraeast_buildings]:owners.merge(b.records)
+		dobranorth_buildings_ready=dobranorth_buildings.initialize("res://world/patches/dobranorth14/buildings",dobranorth,block_material,owners,base_building_owners)
+		district.dobranorth_available=dobranorth_buildings_ready
+		if not dobranorth_buildings_ready:
+			push_warning("Dobra north buildings rejected; extension disabled until restart")
+			disable_patch("dobranorth")
+	else:push_warning("Dobra north extension unavailable; retaining previous city bounds")
 	add_child(terrain)
 	terrain.streets=region.streets
 	terrain.initialize(START)
 	district.atlas=east.overview
 	add_child(life)
 	life.initialize()
+	if south_ready and south_buildings_ready:
+		if south_population.initialize("res://world/patches/south14/life",south):
+			life.extend_population(south_population)
+		else:push_warning("South population data rejected; retaining validated terrain and buildings")
+	if west_ready and west_buildings_ready:
+		if west_population.initialize("res://world/patches/west14/life",west):
+			life.extend_population(west_population,"west")
+		else:push_warning("West population data rejected; retaining validated terrain and buildings")
+	if westnorth_ready and westnorth_buildings_ready and west_ready and west_population.ready:
+		if westnorth_population.initialize("res://world/patches/westnorth14/life",westnorth,[west]):
+			life.extend_population(westnorth_population,"westnorth")
+		else:push_warning("Westnorth population data rejected; retaining validated terrain and buildings")
+	if riviera_ready and riviera_buildings_ready:
+		if riviera_population.initialize("res://world/patches/riviera14/life",riviera):
+			life.extend_population(riviera_population,"riviera")
+		else:push_warning("Riviera population data rejected; retaining validated terrain and buildings")
+	if reast_ready and reast_buildings_ready and riviera_ready and riviera_population.ready:
+		if reast_population.initialize("res://world/patches/rivieraeast14/life",reast,[riviera]):
+			life.extend_population(reast_population,"reast")
+		else:push_warning("Riviera east population rejected; retaining validated terrain and buildings")
+	if scentral_ready and scentral_buildings_ready:
+		if scentral_population.initialize("res://world/patches/southcentral14/life",scentral):
+			life.extend_population(scentral_population,"scentral")
+		else:push_warning("South-central population rejected; retaining validated terrain and buildings")
+	if southgap_ready and southgap_buildings_ready:
+		if southgap_population.initialize("res://world/patches/southgap14/life",southgap):
+			life.extend_population(southgap_population,"southgap")
+		else:push_warning("South-gap population rejected; retaining validated terrain and buildings")
+	if wupper_ready and wupper_buildings_ready:
+		if wupper_population.initialize("res://world/patches/westupper14/life",wupper):
+			life.extend_population(wupper_population,"wupper")
+		else:push_warning("West upper population rejected; retaining validated terrain and buildings")
+	if whigh_ready and whigh_buildings_ready:
+		if whigh_population.initialize("res://world/patches/westhigh14/life",whigh):
+			life.extend_population(whigh_population,"whigh")
+		else:push_warning("West high population rejected; retaining validated terrain and buildings")
+	if wtop_ready and wtop_buildings_ready:
+		if wtop_population.initialize("res://world/patches/westtop14/life",wtop):
+			life.extend_population(wtop_population,"wtop")
+		else:push_warning("West top population rejected; retaining validated terrain and buildings")
+	if dobraeast_ready and dobraeast_buildings_ready:
+		if dobraeast_population.initialize("res://world/patches/dobraeast14/life",dobraeast):
+			life.extend_population(dobraeast_population,"dobraeast")
+		else:push_warning("Dobra east population rejected; retaining validated terrain and buildings")
+	if dobranorth_ready and dobranorth_buildings_ready:
+		if dobranorth_population.initialize("res://world/patches/dobranorth14/life",dobranorth):
+			life.extend_population(dobranorth_population,"dobranorth")
+		else:push_warning("Dobra north population rejected; retaining validated terrain and buildings")
+	add_child(riviera_rail)
+	if riviera_ready and riviera_buildings_ready and riviera_population.ready:
+		if riviera_rail.initialize(self):district.rail_studies=riviera_rail.spans.duplicate()
+		else:push_warning("Riviera rail study rejected; service unchanged")
 	add_child(train)
-	train.initialize(assets)
+	train.initialize(assets,self)
+	add_child(bus_pilot)
+	if bus_pilot.initialize(self):
+		district.bus_pilot_available=true
+		district.bus_pilot_start=bus_pilot.point(0.)
+		district.bus_pilot_route=bus_pilot.preview_points("309")
+		district.bus_return_available=bus_pilot.route_options.has("310")
+		if district.bus_return_available:
+			district.bus_return_route=bus_pilot.preview_points("310")
+			district.bus_return_start=district.bus_return_route[0]
 	for i in range(0,train.route.size(),20):
-		district.rail.append(district.project(train.route[i]))
+		district.rail_world.append(train.route[i])
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
 	houses.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://world/neighborhood.fm")))
 	for row in houses:
@@ -388,11 +944,17 @@ func _ready():
 	add_child(car)
 	car.collision_mask=3
 	add_child(player)
-	var box=BoxShape3D.new()
-	# The shell handles lateral impacts. A round contact avoids catching the
-	# corners of the upright body on triangle edges and shallow changes of grade.
-	box.size=Vector3(1.82,1.05,4.52)
-	shape(car,box,Vector3.UP*.88)
+	# Keep the full 1.82 x 4.52 m upper collision envelope, but bevel
+	# the lower shell. The old square lower corners can hit the inner
+	# edges of sloped HeightMap triangles before the support sphere.
+	var shell=ConvexPolygonShape3D.new()
+	var hull=PackedVector3Array()
+	for ring in [[.355,.58,1.45],[.57,.91,2.26],[1.405,.91,2.26]]:
+		for x in [-ring[1],ring[1]]:
+			for z in [-ring[2],ring[2]]:
+				hull.append(Vector3(x,ring[0],z))
+	shell.points=hull
+	shape(car,shell,Vector3.ZERO)
 	var support=SphereShape3D.new()
 	support.radius=.65
 	shape(car,support,Vector3.UP*.65)
@@ -424,8 +986,14 @@ func _ready():
 	for body in [car,player]:
 		body.floor_snap_length=.45
 		body.floor_constant_speed=true
+	add_child(city_sound)
+	city_sound.initialize()
+	tasks.configure("" if test or shots or DisplayServer.get_name()=="headless" else tasks.SAVE_PATH)
 	reset()
 	interface()
+	preferences.configure("" if test or shots or DisplayServer.get_name()=="headless" else preferences.PATH)
+	preferences.apply(self)
+	frame_monitor.configure(not test and not shots and DisplayServer.get_name()!="headless")
 	if not test and not shots: Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	print("CITY READY ",resident.size()," houses in ",Time.get_ticks_msec()-start," ms")
 	busy=false
@@ -467,7 +1035,7 @@ func animate_walk(dt,moving,run):
 func interface():
 	var layer=CanvasLayer.new()
 	add_child(layer)
-	for label in [hud,hint]:
+	for label in [hud,hint,task_hud,frame_hud]:
 		layer.add_child(label)
 		var panel=StyleBoxFlat.new()
 		panel.bg_color=Color("0c1a21dd")
@@ -483,10 +1051,33 @@ func interface():
 		label.add_theme_color_override("font_color",Color("effad3"))
 	hud.position=Vector2(22,20)
 	hint.position=Vector2(22,650)
+	task_hud.position=Vector2(830,78)
+	task_hud.add_theme_font_size_override("font_size",14)
+	task_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	task_hud.text=tasks.message()
+	frame_hud.position=Vector2(830,276)
+	frame_hud.add_theme_font_size_override("font_size",14)
+	frame_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	frame_hud.hide()
 	layer.add_child(district)
 	district.position=Vector2(778,22)
+	district.size=district.PANEL_SIZE
+	district.mouse_filter=Control.MOUSE_FILTER_STOP
 	district.houses=houses
 	district.hide()
+	district.action_requested.connect(map_action)
+	district.visibility_changed.connect(map_visibility_changed)
+	layer.add_child(practice)
+	practice.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	practice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	practice.hide()
+	layer.add_child(settings)
+	settings.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	settings.initialize(self)
+
+func save_preferences()->bool:
+	preferences.capture(self)
+	return preferences.persist()
 
 func race():
 	district.hide()
@@ -503,6 +1094,14 @@ func race():
 	pitch=.15
 
 func reset():
+	tasks.cancel()
+	task_train_target=-1
+	bus_pilot.deactivate()
+	life.external_bus=null
+	jump_requested=false
+	player.floor_snap_length=.45
+	practice.finish()
+	city_sound.reset_motion()
 	trail.clear()
 	rescue_requested=false
 	note_left=0.
@@ -513,6 +1112,19 @@ func reset():
 	drift.refresh()
 	train.riding=false
 	ground_tiles.follow(START)
+	for entry in terrain_patches.values():entry.node.follow(Vector2(START.x,START.z))
+	if south_buildings_ready:south_buildings.follow(Vector2(START.x,START.z))
+	if west_buildings_ready:west_buildings.follow(Vector2(START.x,START.z))
+	if westnorth_buildings_ready:westnorth_buildings.follow(Vector2(START.x,START.z))
+	if riviera_buildings_ready:riviera_buildings.follow(Vector2(START.x,START.z))
+	if reast_buildings_ready:reast_buildings.follow(Vector2(START.x,START.z))
+	if scentral_buildings_ready:scentral_buildings.follow(Vector2(START.x,START.z))
+	if southgap_buildings_ready:southgap_buildings.follow(Vector2(START.x,START.z))
+	if wupper_buildings_ready:wupper_buildings.follow(Vector2(START.x,START.z))
+	if whigh_buildings_ready:whigh_buildings.follow(Vector2(START.x,START.z))
+	if wtop_buildings_ready:wtop_buildings.follow(Vector2(START.x,START.z))
+	if dobraeast_buildings_ready:dobraeast_buildings.follow(Vector2(START.x,START.z))
+	if dobranorth_buildings_ready:dobranorth_buildings.follow(Vector2(START.x,START.z))
 	nearby_trees(START)
 	driving=false
 	player.visible=true
@@ -531,6 +1143,13 @@ func reset():
 	pitch=.16
 
 func interact():
+	jump_requested=false
+	if bus_pilot.riding:
+		leave_bus_pilot()
+		return
+	if not driving and not train.riding and bus_pilot.can_board(player.position):
+		enter_bus_pilot()
+		return
 	if train.riding:
 		leave_train()
 		return
@@ -577,7 +1196,210 @@ func visit(index):
 	interact()
 	suspension(1.,0.,0.)
 
+func visit_bus_pilot(line_key="309"):
+	if not bus_pilot.valid:return
+	district.hide()
+	reset()
+	if not bus_pilot.activate(self,line_key):
+		rescue_note="MHD pilot: "+bus_pilot.last_obstacle;note_left=4.;return
+	enter_bus_pilot()
+
+func enter_bus_pilot():
+	tasks.board(bus_pilot.current_line,bus_pilot.distance)
+	bus_pilot.riding=true
+	player.visible=false
+	player.collision_layer=0
+	player.collision_mask=0
+	heading=.4;pitch=.21
+	city_sound.effect("bus_door","bus_fx",bus_pilot.body.position,.35)
+
+func leave_bus_pilot():
+	if not bus_pilot.can_leave():return
+	var p=bus_pilot.release_point(self)
+	if p==null:
+		hint.text="Výstup blokován – zůstaň v autobusu"
+		return
+	if tasks.leave(bus_pilot.current_line,bus_pilot.arrived,bus_pilot.route_length(),bus_pilot.distance):
+		city_sound.effect("confirm","ui",Vector3.ZERO,.45)
+	bus_pilot.riding=false
+	prioritize(p)
+	player.position=p
+	player.velocity=Vector3.ZERO
+	player.collision_layer=1
+	player.collision_mask=3
+	player.visible=true
+	heading=bus_pilot.body.rotation.y+PI/2.
+	city_sound.effect("bus_door","bus_fx",p,.35)
+
+func bus_journey(dt):
+	var at=bus_pilot.body.position
+	stream(at)
+	cycle.tick(dt,false,false)
+	block_material.set_shader_parameter("night",cycle.night)
+	var angle=bus_pilot.body.rotation.y+heading
+	var origin=at+Vector3.UP*2.7
+	if bus_pilot.inside_view:
+		camera.position=bus_pilot.body.to_global(Vector3(-.48,1.67,.6))
+		var ahead=Vector3(-sin(angle)*cos(pitch),sin(pitch),-cos(angle)*cos(pitch))
+		camera.look_at(camera.position+ahead)
+	else:
+		var delta=Vector3(0,sin(pitch),cos(pitch)).rotated(Vector3.UP,angle)*17.
+		var ray=PhysicsRayQueryParameters3D.create(origin,origin+delta,1)
+		var hit=get_world_3d().direct_space_state.intersect_ray(ray)
+		camera.position=origin+delta if hit.is_empty() else hit.position+hit.normal*.15
+		if camera.position.distance_to(origin)>.05:camera.look_at(origin)
+	hud.text="MHD "+bus_pilot.current_line+" • "+bus_pilot.current_from.to_upper()+" → "+bus_pilot.current_to.to_upper()+" • ZKUŠEBNÍ ÚSEK"
+	if bus_pilot.arrived:hint.text=bus_pilot.current_to+(" • E vystoupit • M mapa" if bus_pilot.door_open>.9 else " • otevírám dveře")
+	elif bus_pilot.dwell>0.:hint.text=bus_pilot.current_from+" • odjezd za %d s • E vystoupit"%ceili(bus_pilot.dwell)
+	elif bus_pilot.blocked:hint.text="Autobus čeká na volnou cestu • M mapa"
+	else:hint.text="%d km/h • zbývá %d m • V pohled • myš kamera • M mapa"%[roundi(bus_pilot.speed*3.6),ceili(bus_pilot.route_length()-bus_pilot.distance)]
+
+func visit_mistek_center():
+	if not mistek_square.valid:return
+	district.hide()
+	reset()
+	# Pedestrian start on the mapped square. The car remains on the
+	# separately mapped public residential street U Staré pošty.
+	car.position=on_floor(mistek_square.car_start)
+	car.rotation.y=mistek_square.car_yaw
+	player.position=on_floor(mistek_square.pedestrian_start)
+	prioritize(player.position)
+	suspension(1.,0.,0.)
+
+func visit_south():
+	if not south_ready or not south_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.SOUTH_START)
+	car.rotation.y=district.SOUTH_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_west():
+	if not west_ready or not west_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.WEST_START)
+	car.rotation.y=district.WEST_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_westnorth():
+	if not westnorth_ready or not westnorth_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.WESTNORTH_START)
+	car.rotation.y=district.WESTNORTH_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_riviera():
+	if not riviera_ready or not riviera_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.RIVIERA_START)
+	car.rotation.y=district.RIVIERA_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_reast():
+	if not reast_ready or not reast_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.REAST_START)
+	car.rotation.y=district.REAST_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_scentral():
+	if not scentral_ready or not scentral_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.SCENTRAL_START)
+	car.rotation.y=district.SCENTRAL_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_southgap():
+	if not southgap_ready or not southgap_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.SOUTHGAP_START)
+	car.rotation.y=district.SOUTHGAP_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_wupper():
+	if not wupper_ready or not wupper_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.WUPPER_START)
+	car.rotation.y=district.WUPPER_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_whigh():
+	if not whigh_ready or not whigh_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.WHIGH_START)
+	car.rotation.y=district.WHIGH_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_wtop():
+	if not wtop_ready or not wtop_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.WTOP_START)
+	car.rotation.y=district.WTOP_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_dobraeast():
+	if not dobraeast_ready or not dobraeast_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.DOBRAEAST_START)
+	car.rotation.y=district.DOBRAEAST_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
+func visit_dobranorth():
+	if not dobranorth_ready or not dobranorth_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.DOBRANORTH_START)
+	car.rotation.y=district.DOBRANORTH_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
 func board(express):
+	jump_requested=false
 	if express:
 		var departure=1 if (car.position if driving else player.position).x>3000 else 0
 		reset()
@@ -588,13 +1410,24 @@ func board(express):
 	player.collision_layer=0
 	player.collision_mask=0
 	train.riding=true
+	task_train_target=train.destination
+	var task_line=tasks.RAIL_LINES[0 if task_train_target==1 else 1]
+	tasks.board(task_line,absf(train.distance-train.stations[1-task_train_target]))
+	city_sound.effect("rail_door","train_fx",train.point(train.distance),.38)
 	heading=1.13
 	pitch=.22
 	prioritize(train.point(train.distance))
 
 func leave_train():
 	if train.dwell<=0:return
+	if task_train_target in [0,1]:
+		var task_line=tasks.RAIL_LINES[0 if task_train_target==1 else 1]
+		var length=absf(train.stations[1]-train.stations[0])
+		var reached=absf(train.distance-train.stations[task_train_target])<.02 and train.destination!=task_train_target
+		if tasks.leave(task_line,reached,length,absf(train.distance-train.stations[1-task_train_target])):city_sound.effect("confirm","ui",Vector3.ZERO,.45)
+	task_train_target=-1
 	train.riding=false
+	city_sound.effect("rail_door","train_fx",train.point(train.distance),.38)
 	var stop=train.platform()
 	prioritize(stop)
 	player.position=stop+Vector3.UP*.51
@@ -617,32 +1450,76 @@ func journey(dt):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=at+delta if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(at)>.05:camera.look_at(at)
-	hud.text="MAČKEJ  F-M    /    12    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
+	hud.text="MAČKEJ F-M    /    "+BUILD_LABEL+"    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
 	if train.dwell>0:
 		hint.text="%s     •     odjezd za %d s     •     E vystoupit     •     M mapa"%[train.names[1-train.destination],ceili(train.dwell)]
 	else:
 		hint.text="%d km/h     •     zbývá %d m     •     myš kamera     •     mezerník přeskočit jízdu     •     M mapa"%[roundi(train.speed*3.6),roundi(abs(train.stations[train.destination]-train.distance))]
 
+var map_previous_mouse=Input.MOUSE_MODE_VISIBLE
+func map_visibility_changed():
+	task_hud.visible=show_tasks and not district.visible
+	if district.visible:
+		map_previous_mouse=Input.mouse_mode
+		district.pointer=Vector2(-1,-1)
+		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode=map_previous_mouse
+
+func map_action(key:int):
+	if busy or test or shots or not district.visible:return false
+	if key in [KEY_P,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_J,KEY_L,KEY_K,KEY_O,KEY_I]:
+		var available=false
+		for entry in district.extension_actions():
+			if entry.key==key:available=true;break
+		if not available:return true
+	if key>=KEY_1 and key<=KEY_8:
+		visit(key-KEY_1+district.page*8)
+		return true
+	match key:
+		KEY_M:district.hide()
+		KEY_TAB:district.page=1-district.page;district.queue_redraw()
+		KEY_0:race()
+		KEY_9:board(true)
+		KEY_Y:visit_bus_pilot(district.selected_bus_line())
+		KEY_U:visit_mistek_center()
+		KEY_P:visit_south()
+		KEY_Z:visit_west()
+		KEY_X:visit_westnorth()
+		KEY_C:visit_riviera()
+		KEY_V:visit_reast()
+		KEY_B:visit_scentral()
+		KEY_N:visit_southgap()
+		KEY_J:visit_wupper()
+		KEY_L:visit_whigh()
+		KEY_K:visit_wtop()
+		KEY_O:visit_dobraeast()
+		KEY_I:visit_dobranorth()
+		_:return false
+	return true
+
 func _unhandled_input(e):
 	if busy or test or shots:return
+	if settings.active:
+		if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode in [KEY_F10,KEY_ESCAPE]:settings.close()
+		return
+	if practice.active:
+		practice.handle_input(e)
+		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if district.visible and e.physical_keycode in [KEY_SPACE,KEY_E,KEY_G,KEY_BACKSPACE]:return
-		if district.visible and e.physical_keycode>=KEY_1 and e.physical_keycode<=KEY_8:
-			visit(e.physical_keycode-KEY_1+district.page*8)
-			return
+		if district.visible and map_action(e.physical_keycode):return
 		match e.physical_keycode:
-			KEY_TAB:
-				if district.visible:district.page=1-district.page
-			KEY_0:
-				if district.visible:race()
 			KEY_G:
 				if drift.active or (not train.riding and (car.position if driving else player.position).distance_to(drift.origin)<13.):race()
-			KEY_9:
-				if district.visible:board(true)
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
+					tasks.cancel()
+					task_train_target=-1
 					train.depart_from(train.destination,25.)
 					prioritize(train.point(train.distance))
+				elif not train.riding and not bus_pilot.riding and not driving and not district.visible and not drift.active and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
+					jump_requested=true
 			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 			KEY_R: reset()
 			KEY_BACKSPACE: rescue_requested=true
@@ -652,18 +1529,34 @@ func _unhandled_input(e):
 			KEY_M:
 				district.page=0
 				district.visible=not district.visible
+			KEY_V:
+				if bus_pilot.riding:
+					bus_pilot.inside_view=not bus_pilot.inside_view;heading=0.;pitch=.05
 			KEY_T: cycle.set_hour(cycle.hour+3.)
-			KEY_F3: stats=not stats
-			KEY_F4: quality(not economy)
-			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled
-	if e is InputEventMouseButton and e.pressed:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+			KEY_F3: stats=not stats;save_preferences()
+			KEY_F4: quality(not economy);save_preferences()
+			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled;save_preferences()
+			KEY_F5: show_tasks=not show_tasks;task_hud.visible=show_tasks and not district.visible;save_preferences()
+			KEY_F6: city_sound.toggle_mute();save_preferences()
+			KEY_F7: city_sound.set_volume(city_sound.volume-.1);save_preferences()
+			KEY_F8: city_sound.set_volume(city_sound.volume+.1);save_preferences()
+			KEY_F9: toggle_frame_benchmark()
+			KEY_F10: settings.open()
+			KEY_H:
+				if driving and not district.visible:city_sound.effect("horn","car_fx",car.position,.43)
+			KEY_Q:
+				if not driving and not train.riding and not bus_pilot.riding and not district.visible and not drift.active:
+					practice.begin(city_sound)
+					city_sound.set_paused(true,true)
+	if e is InputEventMouseButton and e.pressed and not district.visible:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if e is InputEventMouseMotion and not district.visible and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		heading-=e.relative.x*.003
 		pitch=clamp(pitch+e.relative.y*.003,-.15,.85)
 
 func quality(low):
 	economy=low
-	terrain.prioritize(car.position if driving else player.position,low)
+	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
+	terrain.prioritize(actor,low)
 	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
 	sun.directional_shadow_max_distance=48 if low else 96
 	for inst in foliage:inst.visibility_range_end=34 if low else 66
@@ -675,6 +1568,8 @@ func axis(a,b):
 # The collision body stays upright. Sample the one-metre terrain grid under
 # each tire and filter the visual pitch and roll separately from steering.
 func surface_height(point):
+	var ext=patch_height(point.x,point.z)
+	if ext!=null:return ext
 	if point.x>978 or point.z>976 or point.z< -1040:return east.height(point.x,point.z)
 	var x=clampf(point.x+1070,0,2047.999)
 	var z=clampf(point.z+1040,0,2015.999)
@@ -759,24 +1654,65 @@ func drive(dt,throttle,steer,brake):
 	car.velocity=-car.basis.z*speed+Vector3.DOWN*2
 	if absf(speed)>1:heading=lerp_angle(heading,car.rotation.y,minf(dt*4,1))
 
+# Playable union, not the bounding box. Five-metre safety apron
+# everywhere except an attached seam, where the base and extension join.
+func playable(p:Vector3):
+	var point=Vector2(p.x,p.z)
+	if BASE_WORLD.grow(-5.).has_point(point):return true
+	for entry in terrain_patches.values():
+		var r=entry.rect.grow(-5.)
+		for edge in entry.connections:
+			if entry.connections[edge]!="base" and not terrain_patches.has(entry.connections[edge]):continue
+			match edge:
+				"north":
+					r.position.y-=10.;r.size.y+=10.
+				"south":r.size.y+=10.
+				"west":
+					r.position.x-=10.;r.size.x+=10.
+				"east":r.size.x+=10.
+		if r.has_point(point):return true
+	return false
+
+func wet_at(p:Vector3):
+	var patch=patch_at(Vector2(p.x,p.z))
+	if patch!=null:
+		var ext=patch.is_water(Vector2(p.x,p.z))
+		if ext!=null:return ext
+	if p.x>978 or p.z>976 or p.z< -1040:return east.is_water(p)
+	var px=clampi(int((p.x+1070)*2),0,4095)
+	var pz=clampi(int((p.z+1040)*2),0,4031)
+	return region.network.get_pixel(px,pz).r>.9
+
 func motion(dt,throttle,steer,brake,run):
 	var body=car if driving else player
 	var previous=speed
 	if driving:
+		jump_requested=false
 		drive(dt,throttle,steer,brake)
 	else:
 		var dir=Vector3(steer,0,-throttle).normalized().rotated(Vector3.UP,heading)
-		player.velocity=dir*(5.6 if run else 2.45)+Vector3.DOWN*2
+		var vertical=player.velocity.y
+		var grounded=player.is_on_floor()
+		var launched=jump_requested and grounded
+		jump_requested=false
+		if launched:
+			vertical=JUMP_SPEED
+			player.floor_snap_length=0.
+		elif grounded:
+			vertical=-2.
+			player.floor_snap_length=.45
+		else:
+			vertical=maxf(-24.,vertical-WALK_GRAVITY*dt)
+			player.floor_snap_length=0. if vertical>0. else .45
+		player.velocity=dir*(5.6 if run else 2.45)+Vector3.UP*vertical
 		if dir.length_squared()>.1:
 			avatar.rotation.y=lerp_angle(avatar.rotation.y,atan2(-dir.x,-dir.z),minf(dt*13,1))
-		animate_walk(dt,dir.length_squared()>.1,run)
+		animate_walk(dt,dir.length_squared()>.1 and grounded and not launched,run)
 	cycle.tick(dt,driving,brake or throttle*previous<0)
 	block_material.set_shader_parameter("night",cycle.night)
 	var last=body.position
 	body.move_and_slide()
-	var px=clampi(int((body.position.x+1070)*2),0,4095)
-	var pz=clampi(int((body.position.z+1040)*2),0,4031)
-	var wet=east.is_water(body.position) if body.position.x>978 or body.position.z>976 or body.position.z< -1040 else region.network.get_pixel(px,pz).r>.9
+	var wet=wet_at(body.position)
 	if wet and bridge_at(body.position).is_empty():
 		body.position=last
 		body.velocity=Vector3.ZERO
@@ -790,27 +1726,39 @@ func motion(dt,throttle,steer,brake,run):
 					impact=true
 					break
 		if drift.active:drift.advance(last,body.position,speed,impact,dt)
-		if impact:speed*=.4
+		if impact:
+			city_sound.impact(car.position,absf(previous))
+			speed*=.4
 		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
-	if body.position.x < -1065 or body.position.x >5325 or body.position.z < -1803 or body.position.z>2027 or body.position.y < -100:
-		reset()
-		return
+	if body.position.y < -100 or not playable(body.position):
+		if body.position.y >= -100 and playable(last):
+			body.position=last
+			body.velocity=Vector3.ZERO
+			speed=0.
+		else:
+			reset()
+			return
 	var target=body.position+Vector3.UP*(1.55 if driving else 1.48)
 	var offset=Vector3(0,sin(pitch),cos(pitch)).rotated(Vector3.UP,heading)*(7.3 if driving else 4.1)
 	var ray=PhysicsRayQueryParameters3D.create(target,target+offset,1,[body.get_rid()])
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  12     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ F-M 2.0    /    "+BUILD_LABEL+"    •    "+cycle.time_text()+"   [T]     M mapa"
 	if economy:hud.text+="    •    VÝKON"
+	if city_sound.muted:hud.text+="    •    BEZ ZVUKU"
 	if stats and not district.visible:
 		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1958    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
+	if stats and not district.visible and south_ready:hud.text+="\nJižní terén    %d / 9 kolizních dlaždic"%south.resident.size()
+	if stats and not district.visible and west_ready:hud.text+="    •    Západ %d / 9"%west.resident.size()
+	if stats and not district.visible and west_buildings_ready:hud.text+="    •    %d západních bloků"%west_buildings.resident.size()
+	if stats and not district.visible and south_buildings_ready:hud.text+="    •    %d bloků zástavby"%south_buildings.resident.size()
 	if stats and not district.visible:hud.text+="\nProvoz    %d aut    •    %d chodců"%[life.vehicles.size(),life.walkers.size()]
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit    Backspace  vyprostit"%int(abs(speed)*3.6)
 	else:
 		var dist=player.position.distance_to(car.position)
-		hint.text="W A S D  pohyb     Shift  běh     %s     R  návrat     F2  stíny"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
+		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     Q  arkáda     F10  pauza"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
 
 		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
 
@@ -843,9 +1791,18 @@ func recover():
 	rescue_note="Zatím není volné místo pro návrat"
 	for i in range(trail.size()-1,-1,-1):
 		var place=trail[i]
-		if place.origin.distance_to(car.position)<5.:continue
+		# Trail points are recorded every four metres, but a long fall or
+		# unloaded area can make an old point stale. Never jump across town.
+		var distance=place.origin.distance_to(car.position)
+		if distance<5. or distance>30.:continue
 		query.transform=place*car.get_child(0).transform
+		query.transform.origin.y+=.04
 		if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():continue
+		# Ensure a recent trail point still has a supporting road or terrain.
+		# Layer 1 is the world and layer 4 is the dedicated bridge ray body.
+		var ground_ray=PhysicsRayQueryParameters3D.create(place.origin+Vector3.UP*.85,place.origin-Vector3.UP*.65,5,[car.get_rid()])
+		var ground_hit=get_world_3d().direct_space_state.intersect_ray(ground_ray)
+		if ground_hit.is_empty() or ground_hit.normal.y<.60:continue
 		car.transform=place
 		car.position.y+=.04
 		car.velocity=Vector3.ZERO
@@ -861,28 +1818,99 @@ func recover():
 func map_frame():
 	var at=train.point(train.distance)
 	district.train=at
-	district.actor=at if train.riding else (car.position if driving else player.position)
-	district.yaw=train.coaches[0].rotation.y+heading if train.riding else (car.rotation.y if driving else heading)
+	district.bus_pilot_active=bus_pilot.active
+	if bus_pilot.active:district.bus_pilot_position=bus_pilot.body.position
+	district.actor=bus_pilot.body.position if bus_pilot.riding else (at if train.riding else (car.position if driving else player.position))
+	district.yaw=bus_pilot.body.rotation.y+heading if bus_pilot.riding else (train.coaches[0].rotation.y+heading if train.riding else (car.rotation.y if driving else heading))
 	district.behind_wheel=driving and not train.riding
 	district.queue_redraw()
-	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    1–9 nebo 0 přesun"
+	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    klikni na cíl nebo použij jeho klávesu"
+
+func update_city_sound(dt,run=false,brake=false):
+	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
+	var traffic_pos=actor
+	var traffic_speed=-1.
+	var nearest=70.*70.
+	for agent in life.vehicles:
+		var distance=agent.root.position.distance_squared_to(actor)
+		if distance<nearest:
+			nearest=distance
+			traffic_pos=agent.root.position
+			traffic_speed=agent.speed
+	var hard=city_sound.hard_surface(actor)
+	var patch=patch_at(Vector2(actor.x,actor.z))
+	if patch!=null:
+		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
+		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
+	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding)
+
+func toggle_frame_benchmark():
+	if not frame_monitor.enabled:
+		rescue_note="FPS: v headless režimu se grafika neměří";note_left=3.
+		return
+	if frame_monitor.recording:frame_monitor.stop_benchmark()
+	else:
+		var file="user://fps-check-%s-%s.csv"%[str(int(Time.get_unix_time_from_system())),str(Time.get_ticks_msec())]
+		frame_monitor.begin_benchmark(file)
+
+func _process(dt):
+	if busy or test or shots or not frame_monitor.enabled:return
+	var active=not district.visible and not settings.active and not practice.active
+	if not active:
+		frame_monitor.pause();frame_hud.hide();return
+	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
+	frame_monitor.observe(Time.get_ticks_usec(),true,mode,economy,DisplayServer.window_get_size(),life.vehicles.size(),life.walkers.size())
+	frame_hud.visible=frame_monitor.enabled and (stats or frame_monitor.recording or frame_monitor.notice_left>0.)
+	frame_hud_refresh+=dt
+	if frame_hud_refresh>=.25:
+		frame_hud_refresh=0.
+		if frame_hud.visible:frame_hud.text=frame_monitor.label_text()
 
 func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
+	if settings.active:
+		city_sound.set_paused(true)
+		return
+	task_hud.visible=show_tasks and not district.visible and not practice.active
+	task_refresh+=dt
+	if task_refresh>=.2:
+		task_refresh=0.
+		task_hud.text=tasks.message()
+	if practice.active:
+		practice.tick(dt)
+		return
 	if district.visible:
+		city_sound.set_paused(true)
 		map_frame()
 		return
 	if rescue_requested:recover()
 	note_left=maxf(0.,note_left-dt)
 	train.tick(dt)
+	if bus_pilot.riding:stream(bus_pilot.body.position)
 	local_life(dt)
+	if bus_pilot.active:
+		var was_arrived=bus_pilot.arrived
+		bus_pilot.tick(self,dt)
+		if bus_pilot.arrived and not was_arrived:city_sound.effect("bus_door","bus_fx",bus_pilot.body.position,.35)
+	if bus_pilot.riding:
+		tasks.advance(bus_pilot.current_line,bus_pilot.distance,dt)
+		bus_journey(dt)
+		update_city_sound(dt)
+		return
 	if train.riding:
+		if task_train_target in [0,1]:
+			var task_line=tasks.RAIL_LINES[0 if task_train_target==1 else 1]
+			tasks.advance(task_line,absf(train.distance-train.stations[1-task_train_target]),dt)
 		journey(dt)
+		update_city_sound(dt)
 		return
 	stream(car.position if driving else player.position)
 	var active=Input.mouse_mode==Input.MOUSE_MODE_CAPTURED
-	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,not active or Input.is_key_pressed(KEY_SPACE),Input.is_key_pressed(KEY_SHIFT))
+	var braking=not active or Input.is_key_pressed(KEY_SPACE)
+	var running=Input.is_key_pressed(KEY_SHIFT)
+	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,braking,running)
+	update_city_sound(dt,running,braking)
 	remember_position()
 	if note_left>0:hint.text=rescue_note
 
@@ -946,14 +1974,14 @@ func district_stills():
 
 func local_life(dt):
 	var actor=car.position if driving else player.position
-	var center=train.point(train.distance) if train.riding else actor
+	var center=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else actor)
 	streetlights.update_lights(center,cycle.night,economy)
 	drift.parked.visible=not drift.active and center.distance_squared_to(drift.origin)<115*115
 	if life.visible==drift.active:
 		life.visible=not drift.active
 		for vehicle in life.vehicles:
 			vehicle.root.collision_layer=0 if drift.active else 2
-	if not drift.active:life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy)
+	if not drift.active:life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy,car.transform,speed if driving and not train.riding else 0.,Callable(self,"road_height"),bus_pilot.traffic_data())
 
 func street_stills():
 	for i in [0,1,6,8,11,12,13,14,15]:

@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "innerSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16",
+  "outerSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "archivedBusSHA256": "4940e84fea722be33f039256b4e90bf51f8a136d08bdd4e964f3a20e16758e8f",
+  "routeSHA256": "911cc1b1ab90a1d935c64ab704dda5ad11a24957eb1bcfd2f4a20d1d0548353c",
+  "notice": "Archived 2026 GTFS stop itinerary, no shapes; road-derived working study, not current timetable or verified bus service. Frozen map union maintained.",
+  "coverage": [
+    {
+      "line": "302",
+      "stopCount": 19,
+      "insideStops": 19,
+      "archivedTrips": 282,
+      "fullyCoveredArchivedTrips": 282,
+      "outsideStops": []
+    },
+    {
+      "line": "306",
+      "stopCount": 31,
+      "insideStops": 25,
+      "archivedTrips": 148,
+      "fullyCoveredArchivedTrips": 0,
+      "outsideStops": [
+        "Frýdek-Místek,Místek,Myslivečka",
+        "Frýdek-Místek,Místek,Palkovická",
+        "Frýdek-Místek,Místek,Místecký les",
+        "Frýdek-Místek,Místek,Pavlíkova točna",
+        "Frýdek-Místek,Místek,Pavlíkova",
+        "Frýdek-Místek,Místek,Olešná"
+      ]
+    },
+    {
+      "line": "307",
+      "stopCount": 25,
+      "insideStops": 23,
+      "archivedTrips": 112,
+      "fullyCoveredArchivedTrips": 0,
+      "outsideStops": [
+        "Frýdek-Místek,Místek,Myslivečka",
+        "Frýdek-Místek,Frýdek,Válc.pl.aut.st."
+      ]
+    },
+    {
+      "line": "309",
+      "stopCount": 11,
+      "insideStops": 11,
+      "archivedTrips": 50,
+      "fullyCoveredArchivedTrips": 50,
+      "outsideStops": []
+    },
+    {
+      "line": "310",
+      "stopCount": 11,
+      "insideStops": 11,
+      "archivedTrips": 44,
+      "fullyCoveredArchivedTrips": 44,
+      "outsideStops": []
+    },
+    {
+      "line": "320",
+      "stopCount": 20,
+      "insideStops": 18,
+      "archivedTrips": 18,
+      "fullyCoveredArchivedTrips": 0,
+      "outsideStops": [
+        "Frýdek-Místek,Místek,Olešná",
+        "Frýdek-Místek,Lískovec,Marlenka"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "line": "302",
+      "status": "HOLD_NO_CLOSED_PATH"
+    },
+    {
+      "line": "309",
+      "color": "#3a9a46",
+      "trip": "865309 1",
+      "source": "User-supplied local GTFS ZIP: JDF_merged_GTFS.zip",
+      "status": "HOLD_TIGHT_CURVATURE",
+      "lengthM": 8463.03,
+      "samples": 8498,
+      "minRadiusM": 0.7,
+      "tightSamplesBelow5m": 60,
+      "bridgeRows": [
+        "41115794",
+        "438885382",
+        "493036654",
+        "244008427",
+        "38059289"
+      ],
+      "maxStopSeparation": 10.32,
+      "stops": [
+        {
+          "index": 0,
+          "name": "Frýdek-Místek,Místek,poliklinika",
+          "source": "JDFS-2",
+          "at": 0,
+          "separation": 8.89
+        },
+        {
+          "index": 1,
+          "name": "Frýdek-Místek,Místek,Anenská",
+          "source": "JDFS-1",
+          "at": 432,
+          "separation": 1.11
+        },
+        {
+          "index": 2,
+          "name": "Frýdek-Místek,Místek,Krytý bazén",
+          "source": "JDFS-8597",
+          "at": 955,
+          "separation": 1.69
+        },
+        {
+          "index": 3,
+          "name": "Frýdek-Místek,Frýdek,Lískovecká",
+          "source": "JDFS-20809",
+          "at": 2376,
+          "separation": 0.11
+        },
+        {
+          "index": 4,
+          "name": "Frýdek-Místek,Frýdek,rozc.u školy",
+          "source": "JDFS-2183",
+          "at": 2923,
+          "separation": 1.87
+        },
+        {
+          "index": 5,
+          "name": "Frýdek-Místek,Frýdek,nemocnice",
+          "source": "JDFS-2182",
+          "at": 3388,
+          "separation": 4.22
+        },
+        {
+          "index": 6,
+          "name": "Frýdek-Místek,Frýdek,Bruzovská",
+          "source": "JDFS-2181",
+          "at": 4497,
+          "separation": 0.96
+        },
+        {
+          "index": 7,
+          "name": "Frýdek-Místek,Frýdek,magistrát",
+          "source": "JDFS-2180",
+          "at": 5199,
+          "separation": 0.75
+        },
+        {
+          "index": 8,
+          "name": "Frýdek-Místek,Místek,Politických obětí",
+          "source": "JDFS-2177",
+          "at": 6693,
+          "separation": 10.32
+        },
+        {
+          "index": 9,
+          "name": "Frýdek-Místek,Místek,Frýdlantská",
+          "source": "JDFS-1414",
+          "at": 7400,
+          "separation": 0.53
+        },
+        {
+          "index": 10,
+          "name": "Frýdek-Místek,Místek,Ostravská",
+          "source": "JDFS-2176",
+          "at": 7899,
+          "separation": 1.98
+        },
+        {
+          "index": 0,
+          "name": "Frýdek-Místek,Místek,poliklinika",
+          "source": "JDFS-2",
+          "at": 8497,
+          "separation": 8.95
+        }
+      ],
+      "sourceRows": [
+        "205591201",
+        "485592992",
+        "485602225",
+        "487630497",
+        "542417468",
+        "542417467",
+        "166987912",
+        "487630494",
+        "26638703",
+        "9623519",
+        "542417470",
+        "41115794",
+        "41115793",
+        "202594577",
+        "487630493",
+        "166993299",
+        "493036662",
+        "542417471",
+        "542421395",
+        "485602203",
+        "542421396",
+        "542421397",
+        "542421398",
+        "493036659",
+        "493036660",
+        "493036657",
+        "30801512",
+        "39218689",
+        "210083853",
+        "91368961",
+        "211368886",
+        "485602222",
+        "485592965",
+        "485602221",
+        "485592966",
+        "542417479",
+        "542417478",
+        "542417477",
+        "485592997",
+        "166278829",
+        "9623734",
+        "30814692",
+        "23721515",
+        "26580932",
+        "26580931",
+        "438885382",
+        "493036654",
+        "244008427",
+        "38054550",
+        "38059289",
+        "38059312",
+        "493036653",
+        "542417465",
+        "454905084",
+        "454905083",
+        "493036651",
+        "199766607",
+        "485602198",
+        "410992997",
+        "68727437",
+        "200513128",
+        "493036649",
+        "485592990",
+        "26591309",
+        "1564821008",
+        "485592976",
+        "26580835",
+        "221384454",
+        "485592975",
+        "1564821007",
+        "481086797",
+        "493036646",
+        "498957841",
+        "53224074"
+      ]
+    },
+    {
+      "line": "310",
+      "color": "#3a9a46",
+      "trip": "865310 1",
+      "source": "User-supplied local GTFS ZIP: JDF_merged_GTFS.zip",
+      "status": "HOLD_TIGHT_CURVATURE",
+      "lengthM": 8677.01,
+      "samples": 8695,
+      "minRadiusM": 0.52,
+      "tightSamplesBelow5m": 45,
+      "bridgeRows": [
+        "38059303",
+        "38054551",
+        "509640480",
+        "438453121",
+        "41115794"
+      ],
+      "maxStopSeparation": 10.32,
+      "stops": [
+        {
+          "index": 0,
+          "name": "Frýdek-Místek,Místek,poliklinika",
+          "source": "JDFS-2",
+          "at": 0,
+          "separation": 8.89
+        },
+        {
+          "index": 1,
+          "name": "Frýdek-Místek,Místek,Ostravská",
+          "source": "JDFS-2176",
+          "at": 501,
+          "separation": 5.1
+        },
+        {
+          "index": 2,
+          "name": "Frýdek-Místek,Místek,Frýdlantská",
+          "source": "JDFS-1414",
+          "at": 1001,
+          "separation": 2.61
+        },
+        {
+          "index": 3,
+          "name": "Frýdek-Místek,Místek,Politických obětí",
+          "source": "JDFS-2177",
+          "at": 1837,
+          "separation": 10.32
+        },
+        {
+          "index": 4,
+          "name": "Frýdek-Místek,Frýdek,magistrát",
+          "source": "JDFS-2180",
+          "at": 3414,
+          "separation": 2.45
+        },
+        {
+          "index": 5,
+          "name": "Frýdek-Místek,Frýdek,Bruzovská",
+          "source": "JDFS-2181",
+          "at": 4089,
+          "separation": 2.16
+        },
+        {
+          "index": 6,
+          "name": "Frýdek-Místek,Frýdek,nemocnice",
+          "source": "JDFS-2182",
+          "at": 5198,
+          "separation": 6.8
+        },
+        {
+          "index": 7,
+          "name": "Frýdek-Místek,Frýdek,rozc.u školy",
+          "source": "JDFS-2183",
+          "at": 5663,
+          "separation": 0.79
+        },
+        {
+          "index": 8,
+          "name": "Frýdek-Místek,Frýdek,Lískovecká",
+          "source": "JDFS-20809",
+          "at": 6211,
+          "separation": 3.17
+        },
+        {
+          "index": 9,
+          "name": "Frýdek-Místek,Místek,Krytý bazén",
+          "source": "JDFS-8597",
+          "at": 7602,
+          "separation": 1.46
+        },
+        {
+          "index": 10,
+          "name": "Frýdek-Místek,Místek,Anenská",
+          "source": "JDFS-1",
+          "at": 8139,
+          "separation": 4.21
+        },
+        {
+          "index": 0,
+          "name": "Frýdek-Místek,Místek,poliklinika",
+          "source": "JDFS-2",
+          "at": 8694,
+          "separation": 8.95
+        }
+      ],
+      "sourceRows": [
+        "205591201",
+        "485592992",
+        "485592973",
+        "481086797",
+        "1564821007",
+        "485592975",
+        "221384454",
+        "26580835",
+        "485592976",
+        "1564821008",
+        "26591309",
+        "485592990",
+        "200513130",
+        "493036647",
+        "485592989",
+        "493036649",
+        "221384459",
+        "221384457",
+        "438453123",
+        "199766614",
+        "493036651",
+        "199766607",
+        "1544734210",
+        "410992996",
+        "199766617",
+        "454905081",
+        "38059303",
+        "38059288",
+        "38054551",
+        "509640480",
+        "438453121",
+        "26580926",
+        "26580929",
+        "27560147",
+        "23721515",
+        "30499581",
+        "485592997",
+        "542417477",
+        "542417478",
+        "542417479",
+        "485592966",
+        "485602221",
+        "485592965",
+        "485602222",
+        "39218689",
+        "211368886",
+        "91368961",
+        "210083853",
+        "30801512",
+        "493036657",
+        "493036660",
+        "493036659",
+        "542421398",
+        "542421397",
+        "542421396",
+        "485602203",
+        "542421395",
+        "542417471",
+        "30814615",
+        "166992867",
+        "202594577",
+        "41115793",
+        "41115794",
+        "542417470",
+        "9623519",
+        "26638703",
+        "487630494",
+        "487630495",
+        "255037616",
+        "487630496",
+        "542417468",
+        "487630497",
+        "485602225",
+        "493036646",
+        "498957841",
+        "53224074"
+      ]
+    }
+  ]
+}

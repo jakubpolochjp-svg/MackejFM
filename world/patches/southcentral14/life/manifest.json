@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "rect": [
+    3624.0,
+    3102.0,
+    4648.0,
+    3870.0
+  ],
+  "buildingSHA256": "e0011e7645b4611d3aec2ec0dd5bfd68f2ed5b6b8aec82e7f978236a6579aebe",
+  "surfaceSHA256": "7d9cbf4e65da518a33779129177e61843d4aae91c12842706f0454291281f098",
+  "trees": {
+    "candidate": 369,
+    "afterClearance": 324,
+    "accepted": 258,
+    "maxPer48mCell": 3
+  },
+  "traffic": {
+    "count": 1,
+    "samples": 677,
+    "routes": [
+      {
+        "sourceRows": [
+          "282499049",
+          "432646092",
+          "1284575456"
+        ],
+        "samples": 677
+      }
+    ],
+    "directedEdges": 121,
+    "rejected": {},
+    "heldSharedLoopCandidates": [
+      {
+        "sourceRows": [
+          "282499049",
+          "1284575456",
+          "432646092"
+        ],
+        "samples": 677
+      }
+    ]
+  },
+  "footpaths": {
+    "count": 8,
+    "samples": 1920,
+    "routes": [
+      {
+        "sourceRow": "233241870",
+        "class": "path",
+        "samples": 51
+      },
+      {
+        "sourceRow": "233241889",
+        "class": "path",
+        "samples": 17
+      },
+      {
+        "sourceRow": "233241913",
+        "class": "path",
+        "samples": 93
+      },
+      {
+        "sourceRow": "260647075",
+        "class": "path",
+        "samples": 243
+      },
+      {
+        "sourceRow": "543452384",
+        "class": "path",
+        "samples": 869
+      },
+      {
+        "sourceRow": "1194912466",
+        "class": "path",
+        "samples": 120
+      },
+      {
+        "sourceRow": "1350663058",
+        "class": "path",
+        "samples": 481
+      },
+      {
+        "sourceRow": "1350672018",
+        "class": "path",
+        "samples": 46
+      }
+    ]
+  },
+  "files": {
+    "trees.json": {
+      "sha256": "9879bbab108226da1a472d9548b2f3c1ec83a10527660eb400121ed6a9e108d3",
+      "bytes": 5834
+    },
+    "traffic.fm": {
+      "sha256": "f2e9a93f9bfd0226cd6fae2a9a6e97226c032401d5718fc64c650315117cb677",
+      "bytes": 8128
+    },
+    "footpaths.fm": {
+      "sha256": "46abd689307046f1f24b5e0d7c9f8fb858e05e4040b97d160342a3c5d5babe3e",
+      "bytes": 23072
+    }
+  },
+  "worldSourceSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16"
+}

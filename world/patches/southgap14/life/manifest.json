@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "rect": [
+    4648.0,
+    3102.0,
+    5160.0,
+    3870.0
+  ],
+  "buildingSHA256": "ac474737640f26e5bb95c20fbc0b2bf0af1026914a89dbc8e7a9167443d4d866",
+  "surfaceSHA256": "e07a90e346a7991e29612bdfbbfe52517c0acc252a53c42c4591f37316e5c0de",
+  "trees": {
+    "candidate": 209,
+    "afterClearance": 181,
+    "accepted": 146,
+    "maxPer48mCell": 3
+  },
+  "traffic": {
+    "count": 1,
+    "samples": 419,
+    "routes": [
+      {
+        "sourceRows": [
+          "282499004",
+          "292654079",
+          "292654077",
+          "292654071",
+          "1250758920"
+        ],
+        "samples": 419
+      }
+    ],
+    "directedEdges": 50,
+    "rejected": {
+      "building": 1
+    },
+    "heldSharedLoopCandidates": []
+  },
+  "footpaths": {
+    "count": 5,
+    "samples": 873,
+    "routes": [
+      {
+        "sourceRow": "233241870",
+        "class": "path",
+        "samples": 256
+      },
+      {
+        "sourceRow": "233241896",
+        "class": "path",
+        "samples": 52
+      },
+      {
+        "sourceRow": "1350672018",
+        "class": "path",
+        "samples": 158
+      },
+      {
+        "sourceRow": "1350672019",
+        "class": "path",
+        "samples": 71
+      },
+      {
+        "sourceRow": "1350672020",
+        "class": "path",
+        "samples": 336
+      }
+    ]
+  },
+  "files": {
+    "trees.json": {
+      "sha256": "a141dc6d8c94fac3a17fb996e00297666547ad05f87ac697b6d50fcb2e81619d",
+      "bytes": 3310
+    },
+    "traffic.fm": {
+      "sha256": "b51bcc84663422e69672d52548aa447121e77b96e630c474db28629a52dba220",
+      "bytes": 5032
+    },
+    "footpaths.fm": {
+      "sha256": "089de5add252f0fdb6bccc0a7d0b2d2ecae25fc18be899093bd927e6e2f4e734",
+      "bytes": 10496
+    }
+  },
+  "worldSourceSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16"
+}

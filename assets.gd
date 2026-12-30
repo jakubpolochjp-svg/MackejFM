@@ -4,6 +4,8 @@ var textures := {}
 var grid=PackedInt32Array()
 var detail=JSON.parse_string(FileAccess.get_file_as_string("res://world/detail.fm"))
 var owners={}
+var surface_alpha={}
+var surface_pbr={}
 var map_index=JSON.parse_string(FileAccess.get_file_as_string("res://world/map_index.fm"))
 var maps=FileAccess.open("res://world/maps.fm",FileAccess.READ)
 var saved_faces=0
@@ -11,6 +13,15 @@ var plaster := ShaderMaterial.new()
 var solid := StandardMaterial3D.new()
 
 func _init():
+	# Generated only from explicit source extraMaterials, not guessed from color.
+	if FileAccess.file_exists("res://world/material_alpha.fm"):
+		var alpha_data=JSON.parse_string(FileAccess.get_file_as_string("res://world/material_alpha.fm"))
+		assert(alpha_data.schema==1)
+		surface_alpha=alpha_data.models
+	if FileAccess.file_exists("res://world/material_pbr.fm"):
+		var pbr_data=JSON.parse_string(FileAccess.get_file_as_string("res://world/material_pbr.fm"))
+		assert(pbr_data.schema==1)
+		surface_pbr=pbr_data.models
 	detail.merge(JSON.parse_string(FileAccess.get_file_as_string("res://world/new_lod.fm")))
 	for prefix in ["block","suburb"]:
 		owners.merge(JSON.parse_string(FileAccess.get_file_as_string("res://world/"+prefix+"_owners.fm")))
@@ -60,6 +71,35 @@ func upload_material(source):
 	textures[key]=weakref(mat)
 	return mat
 
+func apply_alpha(material:Material,props:Dictionary) -> Material:
+	if props.is_empty():return material
+	# Never change a shared texture/solid material in place. A single image can
+	# be used by both opaque and transparent surfaces.
+	assert(material is StandardMaterial3D)
+	var result:StandardMaterial3D=material.duplicate()
+	assert((result.albedo_texture!=null)==bool(props.textured))
+	var color=result.albedo_color
+	color.a=float(props.opacity)
+	result.albedo_color=color
+	match props.mode:
+		"BLEND":result.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		"MASK":
+			result.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			result.alpha_scissor_threshold=float(props.cutoff)
+		"OPAQUE":result.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED
+		_:assert(false,"Unknown source alpha mode")
+	return result
+
+# Restore only specific scalar factors with exact source GLB/packed
+# material identity. No generated metallic/reflection map or alpha guess.
+func apply_pbr(material:Material,props:Dictionary) -> Material:
+	if props.is_empty():return material
+	assert(material is StandardMaterial3D)
+	var result:StandardMaterial3D=material.duplicate()
+	result.roughness=float(props.roughness)
+	result.metallic=float(props.metallic)
+	return result
+
 func read(stream: StreamPeerBuffer):
 	return stream.get_data(stream.get_u32())[1]
 
@@ -73,7 +113,7 @@ func upload(parts):
 	for part in parts.size():
 		var entry=parts[part]
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,entry[0],[],entry[1])
-		mesh.surface_set_material(part,upload_material(entry[2]))
+		mesh.surface_set_material(part,apply_pbr(apply_alpha(upload_material(entry[2]),entry[3]),entry[4]))
 	return mesh
 
 func decode(id: String, walls = null):
@@ -85,6 +125,8 @@ func decode(id: String, walls = null):
 	var stream = StreamPeerBuffer.new()
 	stream.data_array = file.get_buffer(file.get_length()-8).decompress(size,FileAccess.COMPRESSION_DEFLATE)
 	var result = []
+	var alpha:Dictionary=surface_alpha.get(id,{})
+	var pbr:Dictionary=surface_pbr.get(id,{})
 	for part in count:
 		var a = []
 		a.resize(Mesh.ARRAY_MAX)
@@ -122,9 +164,15 @@ func decode(id: String, walls = null):
 					far_ix.append_array(near_ix.slice(int(runs[r]),int(runs[r]+runs[r+1])))
 				lods[.12]=far_ix
 				saved_faces+=int((near_ix.size()-far_ix.size())/3.)
-		var mat=decode_material(read(stream))
-		if (walls!=null or detail.has(id)) and mat is Material and mat==solid:mat=plaster
-		result.append([a,lods,mat])
+		var tex_payload=read(stream)
+		var mat=decode_material(tex_payload)
+		var props:Dictionary=alpha.get(str(part),{})
+		var pbr_props:Dictionary=pbr.get(str(part),{})
+		if not pbr_props.is_empty():
+			if pbr_props.imageKey==null:assert(tex_payload.is_empty(),id)
+			else:assert(tex_payload.size()==25 and tex_payload.slice(1).get_string_from_ascii()==pbr_props.imageKey,id)
+		if props.is_empty() and pbr_props.is_empty() and (walls!=null or detail.has(id)) and mat is Material and mat==solid:mat=plaster
+		result.append([a,lods,mat,props,pbr_props])
 		if walls!=null:
 			var p: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 			var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]

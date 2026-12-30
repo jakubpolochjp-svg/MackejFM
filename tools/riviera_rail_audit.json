@@ -1,0 +1,156 @@
+{
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "rivieraHeightManifestSHA256": "b1a5cd53e03948750d818b8b73f0a7c25452e7bac979eee0afc0f7b38dc58164",
+  "rivieraRoadMaskSHA256": "fa6939bda434a9c7087530ac29c567f58636fe161f7d4acf58d576e4fa6a117e",
+  "bakedRawSHA256": "d6fc9d3b986ef96e2bd730bb00c224e7475c5a69ff601ae0d2a59b4f27f11f3e",
+  "railRows": [
+    {
+      "sourceLineIndex": 4,
+      "sourceType": 0,
+      "sourceStart": [
+        1938.6,
+        2555.0
+      ],
+      "sourceEnd": [
+        1882.4,
+        2450.4
+      ],
+      "sourceLengthM": 118.742,
+      "coveredSamples": 119,
+      "oldSamples": 119,
+      "newSamples": 0,
+      "waterMaskSamples": 0,
+      "roadMaskSamples": 0,
+      "maxGroundGradePercent": 1.869,
+      "nearestExistingTrainRouteM": 278.066,
+      "status": "alignment-only; no train movement"
+    },
+    {
+      "sourceLineIndex": 3,
+      "sourceType": 1,
+      "sourceStart": [
+        1966.3,
+        2607.5
+      ],
+      "sourceEnd": [
+        1938.6,
+        2555.0
+      ],
+      "sourceLengthM": 59.359,
+      "coveredSamples": 60,
+      "oldSamples": 60,
+      "newSamples": 0,
+      "waterMaskSamples": 23,
+      "roadMaskSamples": 0,
+      "maxGroundGradePercent": 3.072,
+      "nearestExistingTrainRouteM": 396.355,
+      "status": "unverified crossing or bridge; no train movement"
+    },
+    {
+      "sourceLineIndex": 100,
+      "sourceType": 0,
+      "sourceStart": [
+        2053.4,
+        2786.9
+      ],
+      "sourceEnd": [
+        1966.3,
+        2607.5
+      ],
+      "sourceLengthM": 199.449,
+      "coveredSamples": 200,
+      "oldSamples": 200,
+      "newSamples": 0,
+      "waterMaskSamples": 0,
+      "roadMaskSamples": 0,
+      "maxGroundGradePercent": 2.817,
+      "nearestExistingTrainRouteM": 455.77,
+      "status": "alignment-only; no train movement"
+    },
+    {
+      "sourceLineIndex": 101,
+      "sourceType": 0,
+      "sourceStart": [
+        2096.4,
+        2869.7
+      ],
+      "sourceEnd": [
+        2053.4,
+        2786.9
+      ],
+      "sourceLengthM": 93.31,
+      "coveredSamples": 94,
+      "oldSamples": 94,
+      "newSamples": 0,
+      "waterMaskSamples": 4,
+      "roadMaskSamples": 5,
+      "maxGroundGradePercent": 2.256,
+      "nearestExistingTrainRouteM": 654.762,
+      "status": "unverified crossing or bridge; no train movement"
+    },
+    {
+      "sourceLineIndex": 83,
+      "sourceType": 0,
+      "sourceStart": [
+        2416.1,
+        3470.7
+      ],
+      "sourceEnd": [
+        2096.4,
+        2869.7
+      ],
+      "sourceLengthM": 680.744,
+      "coveredSamples": 681,
+      "oldSamples": 263,
+      "newSamples": 418,
+      "waterMaskSamples": 0,
+      "roadMaskSamples": 4,
+      "maxGroundGradePercent": 2.434,
+      "nearestExistingTrainRouteM": 748.482,
+      "status": "unverified crossing or bridge; no train movement"
+    },
+    {
+      "sourceLineIndex": 85,
+      "sourceType": 1,
+      "sourceStart": [
+        2422.5,
+        3482.7
+      ],
+      "sourceEnd": [
+        2416.1,
+        3470.7
+      ],
+      "sourceLengthM": 13.6,
+      "coveredSamples": 14,
+      "oldSamples": 0,
+      "newSamples": 14,
+      "waterMaskSamples": 2,
+      "roadMaskSamples": 0,
+      "maxGroundGradePercent": 1.473,
+      "nearestExistingTrainRouteM": 1429.073,
+      "status": "unverified crossing or bridge; no train movement"
+    },
+    {
+      "sourceLineIndex": 1,
+      "sourceType": 0,
+      "sourceStart": [
+        2683.5,
+        4514.4
+      ],
+      "sourceEnd": [
+        2422.5,
+        3482.7
+      ],
+      "sourceLengthM": 1085.584,
+      "coveredSamples": 381,
+      "oldSamples": 0,
+      "newSamples": 381,
+      "waterMaskSamples": 0,
+      "roadMaskSamples": 3,
+      "maxGroundGradePercent": 2.0,
+      "nearestExistingTrainRouteM": 1442.658,
+      "status": "unverified crossing or bridge; no train movement"
+    }
+  ],
+  "status": "source alignment audit only; vertical track profile and bridge/crossing geometry unverified"
+}

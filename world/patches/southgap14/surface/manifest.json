@@ -1,0 +1,131 @@
+{
+  "status": "surface_data_only_no_runtime_import",
+  "rect": [
+    4648,
+    3102,
+    5160,
+    3870
+  ],
+  "seamSide": "north",
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "worldSourceSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16",
+  "generatedOldOverlapPixels": 4096,
+  "exactOverlapPixels": 4095,
+  "overlapMatchPercent": 99.9756,
+  "overlapChannelMaxDelta": [
+    0,
+    1,
+    0
+  ],
+  "exactLandBoundaryPixels": 256,
+  "landColorDeltaBeforeFadeMax": 40,
+  "landFadeM": 8,
+  "roadSeamSegmentsOld": 1,
+  "roadSeamSegmentsNew": 1,
+  "roadSeamSegmentsPaired": 1,
+  "waterSeamSegmentsOld": 2,
+  "waterSeamSegmentsNew": 2,
+  "waterSeamSegmentsPaired": 2,
+  "walkSeamSegmentsOld": 1,
+  "walkSeamSegmentsNew": 1,
+  "walkSeamSegmentsPaired": 1,
+  "roadPixels": 9650,
+  "walkPixels": 1224,
+  "waterPixels": 3475,
+  "files": {
+    "fields.png": {
+      "bytes": 17032,
+      "sha256": "7015d93d559adeea8af6b84f138124e2f367fed1e29bfd5efd44b63a3c9dc13d"
+    },
+    "overview.png": {
+      "bytes": 50765,
+      "sha256": "851a32972e08f7207f9f2a7c1373adda8c5d17cb0d64b5a6bc137b02e4992464"
+    },
+    "roads.png": {
+      "bytes": 25610,
+      "sha256": "e07a90e346a7991e29612bdfbbfe52517c0acc252a53c42c4591f37316e5c0de"
+    }
+  },
+  "neighbors": [
+    {
+      "patch": "southcentral14",
+      "rect": [
+        3624,
+        3102,
+        4648,
+        3870
+      ],
+      "seamSide": "west",
+      "surfaceManifestSHA256": "4b45b66e9fb7a01198f44bd6cef37f2328b4fb37cbbc7cda4257ed7d7e6c25c1",
+      "generatedOldOverlapPixels": 6144,
+      "exactOverlapPixels": 6143,
+      "overlapMatchPercent": 99.9837,
+      "overlapChannelMaxDelta": [
+        0,
+        1,
+        0
+      ],
+      "newInteriorMaxDelta": 0,
+      "crossings": {
+        "road": {
+          "old": 4,
+          "new": 4,
+          "paired": 4
+        },
+        "walk": {
+          "old": 4,
+          "new": 3,
+          "paired": 3
+        },
+        "water": {
+          "old": 2,
+          "new": 2,
+          "paired": 2
+        }
+      },
+      "exactLandBoundaryPixels": 384,
+      "landBoundaryPixels": 384,
+      "sharedCornerColorMaxDelta": 0
+    },
+    {
+      "patch": "south14",
+      "rect": [
+        5160,
+        3102,
+        6184,
+        3870
+      ],
+      "seamSide": "east",
+      "surfaceManifestSHA256": "190f1a1122c67ea330721c6a88d11db9b9d963a2fe18647255980605dd5e91b9",
+      "generatedOldOverlapPixels": 6144,
+      "exactOverlapPixels": 6144,
+      "overlapMatchPercent": 100.0,
+      "overlapChannelMaxDelta": [
+        0,
+        0,
+        0
+      ],
+      "newInteriorMaxDelta": 0,
+      "crossings": {
+        "road": {
+          "old": 4,
+          "new": 4,
+          "paired": 4
+        },
+        "walk": {
+          "old": 0,
+          "new": 0,
+          "paired": 0
+        },
+        "water": {
+          "old": 0,
+          "new": 0,
+          "paired": 0
+        }
+      },
+      "exactLandBoundaryPixels": 384,
+      "landBoundaryPixels": 384,
+      "sharedCornerColorMaxDelta": 0
+    }
+  ]
+}

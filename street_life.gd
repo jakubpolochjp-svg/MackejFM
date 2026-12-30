@@ -7,6 +7,14 @@ var vehicles=[]
 var walkers=[]
 var lanes=[]
 var paths=[]
+var south_rect=Rect2()
+var south_lane_start=-1
+var south_path_start=-1
+var population_zones={}
+var car_zones={}
+var person_zones={}
+var base_lane_count=0
+var base_path_count=0
 var cars_at={}
 var people_at={}
 var fleet=[]
@@ -20,6 +28,12 @@ var day=-1.
 var rng=RandomNumberGenerator.new()
 var pool=[]
 var nodes=[]
+var crossing_limits={}
+var crossing_refresh=0.
+var external_bus=null
+var population_enabled=true
+const CROSS_STEP=2.
+const CROSS_SAMPLES=10
 var loader=preload("res://assets.gd").new()
 
 class Agent:
@@ -37,6 +51,7 @@ class Agent:
 	var near=false
 	var brake=false
 	var order=0
+	var route_index=-1
 	var forward=Vector3.FORWARD
 	func sample(d):
 		var s=fposmod(d,route.size())
@@ -45,21 +60,97 @@ class Agent:
 func cell(p):
 	return Vector2i(floori(p.x/STEP),floori(p.z/STEP))
 
+func append_route(points:PackedVector3Array,routes,index,interval):
+	var length=points.size()
+	for i in range(5,length-4,interval):
+		var key=cell(points[i])
+		if not index.has(key):index[key]=[]
+		index[key].append(Vector2i(routes.size(),i))
+	routes.append(points)
+
 func read_paths(file,routes,index,interval):
 	var stream=FileAccess.open("res://world/"+file+".fm",FileAccess.READ)
 	while stream.get_position()<stream.get_length():
 		var length=stream.get_32()
 		var points=stream.get_buffer(length*12).to_vector3_array()
-		for i in range(5,length-4,interval):
-			var key=cell(points[i])
-			if not index.has(key):index[key]=[]
-			index[key].append(Vector2i(routes.size(),i))
-		routes.append(points)
+		append_route(points,routes,index,interval)
+
+func extend_population(data,key="south"):
+	if not data.ready or population_zones.has(key):return
+	var b=data.manifest.rect
+	var rect=Rect2(Vector2(b[0]-1110,b[1]-1070),Vector2(b[2]-b[0],b[3]-b[1]))
+	var start_car=lanes.size()
+	var start_person=paths.size()
+	for route in data.vehicle_routes:
+		car_zones[lanes.size()]=key
+		append_route(route,lanes,cars_at,32)
+	for route in data.pedestrian_routes:
+		person_zones[paths.size()]=key
+		append_route(route,paths,people_at,17)
+	var cap=mini(8,data.vehicle_routes.size()*2)
+	var people_cap=mini(9,data.pedestrian_routes.size()*3)
+	var traffic_rect=rect
+	if data.manifest.has("trafficRect"):
+		var r=data.manifest.trafficRect
+		traffic_rect=Rect2(Vector2(r[0]-1110,r[1]-1070),Vector2(r[2]-r[0],r[3]-r[1]))
+	population_zones[key]={"rect":rect,"traffic_rect":traffic_rect,"car_begin":start_car,"car_end":lanes.size(),"person_begin":start_person,"person_end":paths.size(),"cars":cap,"cars_low":mini(4,ceili(cap*.5)),"people":people_cap,"people_low":mini(5,ceili(people_cap*.6))}
+	if key=="south":
+		south_lane_start=start_car
+		south_path_start=start_person
+		south_rect=rect
+
+func disable_population(key:String):
+	if not population_zones.has(key):return
+	var zone=population_zones[key]
+	for i in range(vehicles.size()-1,-1,-1):
+		var a=vehicles[i]
+		if a.route_index>=zone.car_begin and a.route_index<zone.car_end:
+			vehicles.remove_at(i)
+			remove_child(a.root)
+			crossing_limits.erase(a)
+			pool.append(a)
+	for i in range(walkers.size()-1,-1,-1):
+		var a=walkers[i]
+		if a.route_index>=zone.person_begin and a.route_index<zone.person_end:
+			walkers.remove_at(i)
+			a.root.queue_free()
+	for id in cars_at.keys():
+		var keep=[]
+		for ref in cars_at[id]:
+			if ref.x<zone.car_begin or ref.x>=zone.car_end:keep.append(ref)
+		if keep.is_empty():cars_at.erase(id)
+		else:cars_at[id]=keep
+	for id in people_at.keys():
+		var keep=[]
+		for ref in people_at[id]:
+			if ref.x<zone.person_begin or ref.x>=zone.person_end:keep.append(ref)
+		if keep.is_empty():people_at.erase(id)
+		else:people_at[id]=keep
+	for i in range(zone.car_begin,zone.car_end):
+		car_zones.erase(i)
+		lanes[i]=PackedVector3Array()
+	for i in range(zone.person_begin,zone.person_end):
+		person_zones.erase(i)
+		paths[i]=PackedVector3Array()
+	population_zones.erase(key)
+	# Keep all remaining absolute route indices stable. Drop only unused
+	# trailing slots; a disabled middle zone cannot shift another zone.
+	while lanes.size()>base_lane_count and lanes.back().is_empty():lanes.pop_back()
+	while paths.size()>base_path_count and paths.back().is_empty():paths.pop_back()
+	if key=="south":
+		south_lane_start=-1
+		south_path_start=-1
+		south_rect=Rect2()
+
+func disable_south_population():
+	disable_population("south")
 
 func initialize():
 	rng.seed=417390
 	read_paths("traffic",lanes,cars_at,32)
 	read_paths("footpaths",paths,people_at,17)
+	base_lane_count=lanes.size()
+	base_path_count=paths.size()
 	civilians.initialize(loader)
 	for key in TYPES:
 		fleet.append([loader.mesh("fleet_"+key),loader.mesh("fleet_"+key+"_near")])
@@ -83,12 +174,14 @@ func make_car():
 	agent.root.add_child(agent.view)
 	return agent
 
-func spawn_car(path,offset):
+func spawn_car(path,offset,route_index=-1):
 	var a=pool.pop_back() if not pool.is_empty() else make_car()
+	crossing_limits.erase(a)
 	a.order=counter
 	a.variant=counter%4
 	counter+=1
 	a.route=path
+	a.route_index=route_index
 	a.at=offset
 	a.cruise=rng.randf_range(7.6,11.8)
 	a.speed=a.cruise*.6
@@ -104,9 +197,10 @@ func spawn_car(path,offset):
 	add_child(a.root)
 	vehicles.append(a)
 
-func spawn_person(path,offset):
+func spawn_person(path,offset,route_index=-1):
 	var a=Agent.new()
 	a.route=path
+	a.route_index=route_index
 	a.at=offset
 	a.variant=counter%24
 	counter+=1
@@ -122,6 +216,18 @@ func spawn_person(path,offset):
 func populate(people,jump,actor,parked):
 	var list=walkers if people else vehicles
 	var max_count=(6 if economy else 13) if people else (7 if economy else 14)
+	# Three short, partly shared suburban loops must not fill to the
+	# downtown budget. Retain the original caps outside this rectangle.
+	# The cross-seam route owns its verified union even when the adjoining
+	# local zone previously had no vehicle loop. Pedestrian budgets remain local.
+	var limit=-1
+	var at=Vector2(focus.x,focus.z)
+	for zone in population_zones.values():
+		var bounds=zone.rect if people else zone.traffic_rect
+		if bounds.has_point(at):
+			var cap=(zone.people_low if economy else zone.people) if people else (zone.cars_low if economy else zone.cars)
+			limit=maxi(limit,cap)
+	if limit>=0:max_count=mini(max_count,limit)
 	var radius=(55. if economy else 84.) if people else (112. if economy else 168.)
 	for i in range(list.size()-1,-1,-1):
 		var a=list[i]
@@ -130,6 +236,7 @@ func populate(people,jump,actor,parked):
 			if people:a.root.queue_free()
 			else:
 				remove_child(a.root)
+				crossing_limits.erase(a)
 				pool.append(a)
 	if list.size()>=max_count:return
 	var index=people_at if people else cars_at
@@ -148,18 +255,29 @@ func populate(people,jump,actor,parked):
 	if jump:options.sort_custom(func(a,b):return a.z<b.z)
 	var budget=max_count if jump else 2
 	for candidate in options:
-		var route=routes[int(candidate.x)]
+		var route_index=int(candidate.x)
+		if not people and car_zones.has(route_index):
+			var same=0
+			for a in vehicles:
+				if a.route_index==route_index:same+=1
+			if same>=2:continue
+		var route=routes[route_index]
 		var offset=int(candidate.y)
 		var spot=route[offset]
 		if spot.distance_to(actor)<8 or spot.distance_to(parked)<6:continue
 		var clear=true
+		if external_bus!=null:
+			if people and bus_contains(external_bus.pose,spot):clear=false
+			elif not people:
+				var forward=(route[mini(route.size()-1,offset+1)]-route[maxi(0,offset-1)]).normalized()
+				if forward.length_squared()>.8 and bus_overlap(Transform3D(Basis.looking_at(forward),spot),external_bus.pose):clear=false
 		for a in list:
 			if a.root.position.distance_squared_to(spot)<(55 if people else 900):
 				clear=false
 				break
 		if not clear:continue
-		if people:spawn_person(route,offset)
-		else:spawn_car(route,offset)
+		if people:spawn_person(route,offset,route_index)
+		else:spawn_car(route,offset,route_index)
 		budget-=1
 		if list.size()>=max_count or budget<=0:break
 
@@ -173,13 +291,202 @@ func overlaps(candidate,other):
 		if absf(axis.dot(d))>=radius:return false
 	return true
 
-func move_car(a,dt,actor,parked,train):
+# Use the actual oriented vehicle footprint, not a 5.2m circular
+# exclusion zone which blocks both lanes even at safe lateral separation.
+func route_pose(a,offset):
+	var head=a.sample(a.at+offset+1.34)
+	var rear=a.sample(a.at+offset-1.34)
+	return Transform3D(Basis.looking_at((head-rear).normalized()),(head+rear)*.5)
+
+func car_obstacle_limit(a,pose):
+	if a.root.position.distance_squared_to(pose.origin)>27.*27.:return INF
+	for distance in range(0,23,2):
+		if overlaps(route_pose(a,float(distance)),pose):
+			return maxf(0.,(distance-2.)*1.1)
+	return INF
+
+# Predict oriented swept footprints along the actual routed bends. Sample
+# the approach, not the current straight-line heading. Yield before entering
+# an occupied crossing; the final overlap test remains authoritative.
+func forecast(a):
+	var path:Array[Transform3D]=[]
+	for i in CROSS_SAMPLES:
+		path.append(route_pose(a,i*CROSS_STEP))
+	return path
+
+func predict_crossings():
+	crossing_limits.clear()
+	var forecasts={}
+	for ai in vehicles.size():
+		var a=vehicles[ai]
+		for bi in range(ai+1,vehicles.size()):
+			var b=vehicles[bi]
+			if a.root.position.distance_squared_to(b.root.position)>32.*32. or absf(a.root.position.y-b.root.position.y)>2.6:continue
+			if a.forward.dot(b.forward)>=.84:continue
+			if not forecasts.has(a):forecasts[a]=forecast(a)
+			if not forecasts.has(b):forecasts[b]=forecast(b)
+			var pa:Array=forecasts[a]
+			var pb:Array=forecasts[b]
+			var first_a=CROSS_SAMPLES
+			var first_b=CROSS_SAMPLES
+			for i in CROSS_SAMPLES:
+				for j in CROSS_SAMPLES:
+					if overlaps(pa[i],pb[j]):
+						first_a=mini(first_a,i)
+						first_b=mini(first_b,j)
+			if first_a==CROSS_SAMPLES:continue
+			# Closest to the shared conflict gets priority. The unique
+			# spawn order is a deterministic tie breaker, not a road law.
+			var a_wins=first_a<first_b or (first_a==first_b and a.order<b.order)
+			var yielding=b if a_wins else a
+			var remaining=(first_b if a_wins else first_a)*CROSS_STEP
+			var limit=maxf(0.,(remaining-2.5)*.8)
+			crossing_limits[yielding]=minf(crossing_limits.get(yielding,INF),limit)
+
+# Include an approaching *driven* player in the junction reservation.
+# Current-pose collision checks remain authoritative; this anticipates
+# an intersecting approach while the other vehicle still has room to brake.
+# The time-window rule is a conservative game rule, not traffic law.
+func predict_player_crossings(pose:Transform3D,player_speed:float,height_at:Callable=Callable()):
+	if not is_finite(player_speed) or absf(player_speed)<1.6:return
+	var speed_abs=absf(player_speed)
+	var direction=-pose.basis.z*signf(player_speed)
+	direction.y=0.;direction=direction.normalized()
+	var player=[]
+	var base_y=float(height_at.call(pose.origin)) if height_at.is_valid() else pose.origin.y
+	var offset_y=pose.origin.y-base_y
+	for j in CROSS_SAMPLES+1:
+		var future=pose
+		future.origin+=direction*j*CROSS_STEP
+		if height_at.is_valid():
+			var h=float(height_at.call(future.origin))
+			if is_finite(h):future.origin.y=h+offset_y
+		player.append(future)
+	for a in vehicles:
+		if Vector2(a.root.position.x-pose.origin.x,a.root.position.z-pose.origin.z).length_squared()>36.*36.:continue
+		if a.forward.dot(direction)>.84:continue
+		var path=forecast(a)
+		var earliest=CROSS_SAMPLES
+		for i in CROSS_SAMPLES:
+			var npc_time=i*CROSS_STEP/maxf(3.,a.speed)
+			for j in player.size():
+				var player_time=j*CROSS_STEP/speed_abs
+				if player_time>npc_time+.25 or npc_time-player_time>1.8:continue
+				if overlaps(path[i],player[j]):earliest=mini(earliest,i)
+		if earliest<CROSS_SAMPLES:
+			var remaining=earliest*CROSS_STEP
+			var limit=maxf(0.,(remaining-2.5)*.8)
+			crossing_limits[a]=minf(crossing_limits.get(a,INF),limit)
+
+# Exact game collision dimensions plus a 6 cm horizontal margin. Used
+# only for very slow, flat-ground passing of a stationary player. Normal
+# moving traffic still uses the conservative forecast envelopes above.
+func precise_player_overlap(npc:Transform3D,player:Transform3D):
+	var d=player.origin-npc.origin
+	if absf(d.y)>1.85:return false
+	var ax=Vector3(npc.basis.x.x,0,npc.basis.x.z).normalized()
+	var az=Vector3(npc.basis.z.x,0,npc.basis.z.z).normalized()
+	var bx=Vector3(player.basis.x.x,0,player.basis.x.z).normalized()
+	var bz=Vector3(player.basis.z.x,0,player.basis.z.z).normalized()
+	for axis in [ax,az,bx,bz]:
+		var radius=.965*absf(axis.dot(ax))+2.16*absf(axis.dot(az))+.97*absf(axis.dot(bx))+2.32*absf(axis.dot(bz))
+		if absf(axis.dot(d))>=radius:return false
+	return true
+
+func can_creep_past(a,pose:Transform3D):
+	if a.speed>1.6 or absf(a.forward.y)>.06 or absf(pose.basis.z.y)>.06:return false
+	if a.root.position.distance_squared_to(pose.origin)>12.*12.:return false
+	# Require the complete next eight metres to be clear at half-metre
+	# samples. The exact final pose is checked again on every physics step.
+	# Never creep toward a truly occupied lane or around a steep hill.
+	var requires_creep=false
+	for j in 17:
+		var p=route_pose(a,j*.5)
+		if absf(p.basis.z.y)>.06 or precise_player_overlap(p,pose):return false
+		if overlaps(p,pose):requires_creep=true
+	return requires_creep
+
+# 12m bus uses its own oriented dimensions; never treat it as a 4m car.
+func bus_overlap(car:Transform3D,bus:Transform3D):
+	var d=bus.origin-car.origin
+	if absf(d.y)>3. or d.length_squared()>110.:return false
+	for axis in [car.basis.x,car.basis.z,bus.basis.x,bus.basis.z]:
+		var radius=1.02*absf(axis.dot(car.basis.x))+2.49*absf(axis.dot(car.basis.z))+1.41*absf(axis.dot(bus.basis.x))+6.22*absf(axis.dot(bus.basis.z))
+		if absf(axis.dot(d))>=radius:return false
+	return true
+
+func bus_contains(pose:Transform3D,p:Vector3):
+	var local=pose.affine_inverse()*p
+	return absf(local.y)<3. and absf(local.x)<1.9 and absf(local.z)<6.65
+
+func bus_obstacle_limit(a,bus:Transform3D):
+	var d=a.root.position-bus.origin
+	if Vector2(d.x,d.z).length_squared()>37.*37.:return INF
+	for distance in range(0,27,2):
+		if bus_overlap(route_pose(a,float(distance)),bus):return maxf(0.,(distance-3.)*.8)
+	return INF
+
+func bus_pose_occupied(pose:Transform3D,parked:Transform3D):
+	if bus_overlap(parked,pose):return true
+	for a in vehicles:
+		if bus_overlap(a.root.transform,pose):return true
+	for a in walkers:
+		if bus_contains(pose,a.root.position):return true
+	return false
+
+# Bus uses current and upcoming oriented road-user poses. A stopped car
+# physically in the projected sweep is always respected.
+func bus_priority_limit(bus_path:Array,speed:float,parked:Transform3D):
+	if bus_path.is_empty():return INF
+	var limit=INF
+	for j in bus_path.size():
+		if bus_overlap(parked,bus_path[j]):limit=minf(limit,maxf(0.,(j*2.-3.)*.8))
+		for a in walkers:
+			if bus_contains(bus_path[j],a.root.position):limit=minf(limit,maxf(0.,(j*2.-3.)*.8))
+	for a in vehicles:
+		var d=a.root.position-bus_path[0].origin
+		if Vector2(d.x,d.z).length_squared()>38.*38.:continue
+		var npc=forecast(a) if a.speed>.5 else []
+		for j in bus_path.size():
+			if bus_overlap(a.root.transform,bus_path[j]):limit=minf(limit,maxf(0.,(j*2.-3.)*.8))
+			for i in range(1,npc.size()):
+				var nt=i*CROSS_STEP/maxf(2.,a.speed);var bt=j*2./maxf(3.,speed)
+				if nt<=bt+.25 and bt-nt<=2.0 and bus_overlap(npc[i],bus_path[j]):limit=minf(limit,maxf(0.,(j*2.-3.)*.8))
+	return limit
+
+func predict_bus_crossings():
+	if external_bus==null or external_bus.speed<1.2:return
+	var path=external_bus.future
+	for a in vehicles:
+		var d=a.root.position-external_bus.pose.origin
+		if Vector2(d.x,d.z).length_squared()>38.*38. or a.forward.dot(-external_bus.pose.basis.z)>.84:continue
+		var npc=forecast(a)
+		for i in npc.size():
+			var nt=i*CROSS_STEP/maxf(3.,a.speed)
+			for j in path.size():
+				var bt=j*2./maxf(2.,external_bus.speed)
+				if bt<=nt+.25 and nt-bt<=2.0 and bus_overlap(npc[i],path[j]):
+					crossing_limits[a]=minf(crossing_limits.get(a,INF),maxf(0.,(i*CROSS_STEP-3.)*.8))
+
+func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var pos=a.root.position
 	var dir=a.forward
-	var limit=a.cruise
+	var limit=minf(a.cruise,crossing_limits.get(a,INF))
 	var bend=(a.sample(a.at+8.)-a.sample(a.at+3.)).normalized()
 	limit*=lerpf(.34,1.,smoothstep(.42,.996,dir.dot(bend)))
-	for point in [actor,parked,train]:
+	var player_in_car=parked_pose!=null and actor.distance_squared_to(parked)<.04
+	var creep=false
+	if parked_pose!=null:
+		var player_limit=car_obstacle_limit(a,parked_pose)
+		if absf(player_speed)<.4 and can_creep_past(a,parked_pose):
+			creep=true
+			player_limit=1.2
+		limit=minf(limit,player_limit)
+	if external_bus!=null:limit=minf(limit,bus_obstacle_limit(a,external_bus.pose))
+	var points=[train]
+	if parked_pose==null:points.append(parked)
+	if not player_in_car:points.append(actor)
+	for point in points:
 		var delta=point-pos
 		if absf(delta.y)>2.6:continue
 		var along=delta.dot(dir)
@@ -192,11 +499,8 @@ func move_car(a,dt,actor,parked,train):
 		var along=dir.dot(delta)
 		if along<0:continue
 		var cross=absf(delta.dot(a.root.basis.x))
-		if cross<2.14:
+		if absf(b.forward.dot(dir))>=.84 and cross<2.14:
 			limit=minf(limit,maxf(0,(along-5.25)*1.24))
-		elif b.order<a.order and absf(b.forward.dot(dir))<.8 and delta.length_squared()<116:
-			var predicted=delta+b.forward*b.speed*.72-dir*a.speed*.72
-			if predicted.length_squared()<26:limit=0.
 	for b in walkers:
 		var delta=b.root.position-pos
 		if delta.length_squared()<144 and delta.dot(dir)>0 and absf(delta.dot(a.root.basis.x))<1.38:
@@ -211,7 +515,9 @@ func move_car(a,dt,actor,parked,train):
 	var rear=a.sample(next-1.34)
 	var heading=(head-rear).normalized()
 	var target=Transform3D(Basis.looking_at(heading),(head+rear)*.5)
-	var stop=target.origin.distance_squared_to(parked)<27. or target.origin.distance_squared_to(actor)<8.
+	var stop=(precise_player_overlap(target,parked_pose) if creep else overlaps(target,parked_pose)) if parked_pose!=null else target.origin.distance_squared_to(parked)<27.
+	if not player_in_car and target.origin.distance_squared_to(actor)<8.:stop=true
+	if external_bus!=null and bus_overlap(target,external_bus.pose):stop=true
 	for b in vehicles:
 		if b!=a and target.origin.distance_squared_to(b.root.position)<36. and overlaps(target,b.root.transform):
 			stop=true
@@ -232,6 +538,7 @@ func move_car(a,dt,actor,parked,train):
 func move_person(a,dt,actor,parked):
 	var p=a.root.position
 	var blocked=p.distance_squared_to(actor)<1.9 or p.distance_squared_to(parked)<6.6
+	if external_bus!=null and bus_contains(external_bus.pose,a.sample(clampf(a.at+a.direction*a.cruise*dt,0.,a.route.size()-1.))):blocked=true
 	if a.wait>0:a.wait-=dt
 	elif not blocked:
 		a.at+=a.direction*a.cruise*dt
@@ -248,8 +555,25 @@ func move_person(a,dt,actor,parked):
 		civilians.pose(a.root,a.variant,a.phase,moving)
 		a.next_pose=elapsed+(.032 if p.distance_squared_to(focus)<400 else .083)
 
-func tick(dt,point,actor,parked,train,night,low):
+# Opt-in test drive without NPC cars/walkers. The player's car, train
+# and pilot bus are separate actual systems and are not disabled.
+func set_population_enabled(value:bool):
+	if population_enabled==value:return
+	population_enabled=value
+	if not value:
+		for a in vehicles:
+			if is_instance_valid(a.root):
+				remove_child(a.root);pool.append(a)
+		for a in walkers:
+			if is_instance_valid(a.root):a.root.queue_free()
+		vehicles.clear();walkers.clear();crossing_limits.clear()
+	else:
+		anchor=Vector3.INF;refresh=0.;crossing_refresh=0.
+
+func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.,height_at:Callable=Callable(),bus_data=null):
 	focus=point
+	external_bus=bus_data
+	if not population_enabled:return
 	elapsed+=dt
 	var jump=anchor.distance_squared_to(focus)>65*65
 	refresh-=dt
@@ -262,7 +586,13 @@ func tick(dt,point,actor,parked,train,night,low):
 	if absf(day-night)>.01:
 		day=night
 		for a in vehicles:a.view.material_override.set_shader_parameter("lamps",night)
-	for a in vehicles:move_car(a,dt,actor,parked,train)
+	crossing_refresh-=dt
+	if crossing_refresh<=0 or jump:
+		crossing_refresh=.12
+		predict_crossings()
+		if parked_pose!=null:predict_player_crossings(parked_pose,player_speed,height_at)
+		predict_bus_crossings()
+	for a in vehicles:move_car(a,dt,actor,parked,train,parked_pose,player_speed)
 	for a in walkers:move_person(a,dt,actor,parked)
 
 func _exit_tree():

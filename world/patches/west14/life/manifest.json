@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "rect": [
+    -984.0,
+    2334.0,
+    40.0,
+    3102.0
+  ],
+  "buildingSHA256": "37d31a5341ea3fceb242fe376a34aff47487a969b277541682e8ba90e0994d4a",
+  "surfaceSHA256": "1faaa399e81fc581d92dc54a13342ff806d3bcd8bc87df6fc80cb95b1473186d",
+  "trees": {
+    "candidate": 128,
+    "afterClearance": 103,
+    "accepted": 89,
+    "maxPer48mCell": 2
+  },
+  "traffic": {
+    "count": 1,
+    "samples": 366,
+    "routes": [
+      {
+        "sourceRows": [
+          "454944346",
+          "454753998",
+          "454754000",
+          "454754001",
+          "454944675",
+          "454944345",
+          "603121307"
+        ],
+        "samples": 366
+      }
+    ],
+    "directedEdges": 498,
+    "rejected": {
+      "water": 2
+    },
+    "heldSharedLoopCandidates": [
+      {
+        "sourceRows": [
+          "454754003",
+          "454754006",
+          "796954421",
+          "454754000",
+          "457767119",
+          "454754004",
+          "977967669",
+          "454754002"
+        ],
+        "samples": 213
+      }
+    ]
+  },
+  "footpaths": {
+    "count": 59,
+    "samples": 5244,
+    "routes": [
+      {
+        "sourceRow": "43859832",
+        "class": "footway",
+        "samples": 203
+      },
+      {
+        "sourceRow": "43859832",
+        "class": "footway",
+        "samples": 88
+      },
+      {
+        "sourceRow": "48243754",
+        "class": "footway",
+        "samples": 95
+      },
+      {
+        "sourceRow": "48243766",
+        "class": "footway",
+        "samples": 27
+      },
+      {
+        "sourceRow": "48243785",
+        "class": "footway",
+        "samples": 26
+      },
+      {
+        "sourceRow": "48243788",
+        "class": "footway",
+        "samples": 17
+      },
+      {
+        "sourceRow": "48243792",
+        "class": "footway",
+        "samples": 24
+      },
+      {
+        "sourceRow": "48243875",
+        "class": "footway",
+        "samples": 33
+      },
+      {
+        "sourceRow": "48243880",
+        "class": "footway",
+        "samples": 31
+      },
+      {
+        "sourceRow": "201639913",
+        "class": "footway",
+        "samples": 319
+      },
+      {
+        "sourceRow": "201798135",
+        "class": "footway",
+        "samples": 93
+      },
+      {
+        "sourceRow": "201843007",
+        "class": "footway",
+        "samples": 169
+      },
+      {
+        "sourceRow": "201843010",
+        "class": "footway",
+        "samples": 25
+      },
+      {
+        "sourceRow": "201843028",
+        "class": "footway",
+        "samples": 46
+      },
+      {
+        "sourceRow": "201843035",
+        "class": "footway",
+        "samples": 53
+      },
+      {
+        "sourceRow": "201843036",
+        "class": "footway",
+        "samples": 268
+      },
+      {
+        "sourceRow": "201843038",
+        "class": "footway",
+        "samples": 137
+      },
+      {
+        "sourceRow": "201843039",
+        "class": "footway",
+        "samples": 50
+      },
+      {
+        "sourceRow": "201843040",
+        "class": "footway",
+        "samples": 31
+      },
+      {
+        "sourceRow": "201843041",
+        "class": "footway",
+        "samples": 289
+      },
+      {
+        "sourceRow": "201843041",
+        "class": "footway",
+        "samples": 121
+      },
+      {
+        "sourceRow": "201843042",
+        "class": "footway",
+        "samples": 273
+      },
+      {
+        "sourceRow": "201902660",
+        "class": "footway",
+        "samples": 120
+      },
+      {
+        "sourceRow": "201924606",
+        "class": "footway",
+        "samples": 135
+      },
+      {
+        "sourceRow": "201924606",
+        "class": "footway",
+        "samples": 182
+      },
+      {
+        "sourceRow": "204832458",
+        "class": "path",
+        "samples": 37
+      },
+      {
+        "sourceRow": "301149081",
+        "class": "footway",
+        "samples": 213
+      },
+      {
+        "sourceRow": "345336902",
+        "class": "path",
+        "samples": 23
+      },
+      {
+        "sourceRow": "345340431",
+        "class": "footway",
+        "samples": 26
+      },
+      {
+        "sourceRow": "345359492",
+        "class": "footway",
+        "samples": 22
+      },
+      {
+        "sourceRow": "424584319",
+        "class": "footway",
+        "samples": 69
+      },
+      {
+        "sourceRow": "454944575",
+        "class": "footway",
+        "samples": 35
+      },
+      {
+        "sourceRow": "454944576",
+        "class": "footway",
+        "samples": 19
+      },
+      {
+        "sourceRow": "463737970",
+        "class": "footway",
+        "samples": 158
+      },
+      {
+        "sourceRow": "494732035",
+        "class": "footway",
+        "samples": 18
+      },
+      {
+        "sourceRow": "603760263",
+        "class": "path",
+        "samples": 27
+      },
+      {
+        "sourceRow": "603760271",
+        "class": "path",
+        "samples": 73
+      },
+      {
+        "sourceRow": "765801170",
+        "class": "footway",
+        "samples": 26
+      },
+      {
+        "sourceRow": "765801170",
+        "class": "footway",
+        "samples": 120
+      },
+      {
+        "sourceRow": "765801177",
+        "class": "footway",
+        "samples": 23
+      },
+      {
+        "sourceRow": "765801178",
+        "class": "footway",
+        "samples": 95
+      },
+      {
+        "sourceRow": "765801179",
+        "class": "footway",
+        "samples": 153
+      },
+      {
+        "sourceRow": "765801179",
+        "class": "footway",
+        "samples": 46
+      },
+      {
+        "sourceRow": "765801180",
+        "class": "footway",
+        "samples": 102
+      },
+      {
+        "sourceRow": "765801181",
+        "class": "footway",
+        "samples": 28
+      },
+      {
+        "sourceRow": "765801182",
+        "class": "path",
+        "samples": 63
+      },
+      {
+        "sourceRow": "765801183",
+        "class": "footway",
+        "samples": 31
+      },
+      {
+        "sourceRow": "898097849",
+        "class": "footway",
+        "samples": 39
+      },
+      {
+        "sourceRow": "943567103",
+        "class": "footway",
+        "samples": 31
+      },
+      {
+        "sourceRow": "943567103",
+        "class": "footway",
+        "samples": 140
+      },
+      {
+        "sourceRow": "995976076",
+        "class": "footway",
+        "samples": 47
+      },
+      {
+        "sourceRow": "1078287804",
+        "class": "footway",
+        "samples": 198
+      },
+      {
+        "sourceRow": "1135397751",
+        "class": "path",
+        "samples": 148
+      },
+      {
+        "sourceRow": "1228402259",
+        "class": "footway",
+        "samples": 135
+      },
+      {
+        "sourceRow": "1230684271",
+        "class": "footway",
+        "samples": 24
+      },
+      {
+        "sourceRow": "1521513642",
+        "class": "footway",
+        "samples": 28
+      },
+      {
+        "sourceRow": "1521513643",
+        "class": "footway",
+        "samples": 31
+      },
+      {
+        "sourceRow": "1521513676",
+        "class": "footway",
+        "samples": 26
+      },
+      {
+        "sourceRow": "48202049",
+        "class": "footway",
+        "samples": 135
+      }
+    ]
+  },
+  "files": {
+    "trees.json": {
+      "sha256": "0f18e604980f82a7269798da0b4b195a4fa01ca66dc4e7de20adc015f4f72fa7",
+      "bytes": 1975
+    },
+    "traffic.fm": {
+      "sha256": "61d7448194399688e43d787c4eec72fa74f26b3c6667d6d3bf7cbdad5b5bb57b",
+      "bytes": 4396
+    },
+    "footpaths.fm": {
+      "sha256": "e6c563df94f72976a4dc785ebeb8b188deeba8d83b77b00f8e01284ad64ca493",
+      "bytes": 63164
+    }
+  },
+  "worldSourceSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16"
+}
