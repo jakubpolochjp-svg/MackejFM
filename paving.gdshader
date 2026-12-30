@@ -7,6 +7,7 @@ void vertex() {
 	world_meters = VERTEX.xz + vec2(174.,368.);
 }
 
+#include "res://network.gdshaderinc"
 void fragment() {
 	vec3 base = texture(atlas, UV).rgb;
 	vec2 tile = world_meters / vec2(0.27,0.18);
@@ -25,4 +26,5 @@ void fragment() {
 	vec3 paving_color = base * mix(1.0, (0.73 + 0.27*edge.x*edge.y)*(0.91+0.16*stone),fade*paving);
 	ALBEDO = mix(paving_color,lawn,grass);
 	ROUGHNESS = 0.93;
+	surface(world_meters+vec2(896.,672.),VIEW,NORMAL,ALBEDO,ROUGHNESS);
 }

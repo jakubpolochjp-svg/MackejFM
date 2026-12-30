@@ -16,6 +16,7 @@ var job=-1
 var result:ArrayMesh
 var center=Vector2.INF
 var radius=96.
+var streets:Texture2D
 var overview:Texture2D
 var far_material=ShaderMaterial.new()
 
@@ -25,6 +26,7 @@ func distance_to_tile(i):
 
 func initialize(point):
 	far_material.shader=preload("res://paving.gdshader")
+	far_material.set_shader_parameter("streets",streets)
 	for i in GRID.x*GRID.y:
 		var mesh=loader.mesh("far"+str(i))
 		if i==0:
@@ -47,6 +49,7 @@ func read_tile(i):
 func install(i,mesh):
 	var mat=ShaderMaterial.new()
 	mat.shader=far_material.shader
+	mat.set_shader_parameter("streets",streets)
 	mat.set_shader_parameter("atlas",mesh.surface_get_material(0).albedo_texture)
 	instances[i].mesh=mesh
 	instances[i].material_override=mat

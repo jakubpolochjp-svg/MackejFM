@@ -1,0 +1,59 @@
+extends Node3D
+const WEST=-1070
+const NORTH=-1040
+const WIDTH=2048
+const DEPTH=2016
+var network=Image.new()
+var streets:Texture2D
+var atlas:Texture2D
+var tiles={}
+var active={}
+var high:ArrayMesh
+var low:ArrayMesh
+var focus=Vector2.INF
+
+func initialize(loader):
+	var bytes=FileAccess.get_file_as_bytes("res://world/region.fm").decompress((WIDTH+1)*(DEPTH+1)*4,FileAccess.COMPRESSION_DEFLATE)
+	var relief=Image.create_from_data(WIDTH+1,DEPTH+1,false,Image.FORMAT_RF,bytes)
+	var mat=ShaderMaterial.new()
+	mat.shader=preload("res://region.gdshader")
+	atlas=loader.material(FileAccess.get_file_as_bytes("res://world/district.fm")).albedo_texture
+	var status=network.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/network.fm"))
+	assert(status==OK)
+	network.convert(Image.FORMAT_R8)
+	streets=ImageTexture.create_from_image(network)
+	mat.set_shader_parameter("streets",streets)
+	mat.set_shader_parameter("atlas",atlas)
+	mat.set_shader_parameter("relief",ImageTexture.create_from_image(relief))
+	high=loader.mesh("region2")
+	low=loader.mesh("region6")
+	for z in 21:
+		for x in 16:
+			if x>=7 and x<14 and z>=7 and z<13:continue
+			var tile=MeshInstance3D.new()
+			tile.position=Vector3(WEST+x*128,0,NORTH+z*96)
+			tile.mesh=low
+			tile.material_override=mat
+			tile.custom_aabb=AABB(Vector3(0,-100,0),Vector3(128,200,96))
+			tiles[Vector2i(x,z)]=tile
+			add_child(tile)
+	return bytes.to_float32_array()
+
+func track(point):
+	var p=Vector2(point.x-WEST,point.z-NORTH)
+	if p.distance_squared_to(focus)<64:return
+	focus=p
+	var cell=Vector2i(floori(p.x/128),floori(p.y/96))
+	for key in active.keys():
+		var corner=Vector2(key)*Vector2(128,96)
+		if p.distance_to(p.clamp(corner,corner+Vector2(128,96)))>148:
+			tiles[key].mesh=low
+			active.erase(key)
+	for x in range(cell.x-2,cell.x+3):
+		for z in range(cell.y-2,cell.y+3):
+			var key=Vector2i(x,z)
+			if not tiles.has(key) or active.has(key):continue
+			var corner=Vector2(x*128,z*96)
+			if p.distance_to(p.clamp(corner,corner+Vector2(128,96)))<115:
+				tiles[key].mesh=high
+				active[key]=true

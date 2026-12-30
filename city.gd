@@ -31,9 +31,9 @@ var economy=false
 var foliage=[]
 
 func ground(x,z):
-	var u = clampi(roundi(x)+174,0,896)
-	var v = clampi(roundi(z)+368,0,576)
-	return heights[v*897+u]
+	var u = clampi(roundi(x)+1070,0,2048)
+	var v = clampi(roundi(z)+1040,0,2016)
+	return heights[v*2049+u]
 
 func on_floor(p):
 	return Vector3(p.x,ground(p.x,p.z)+0.12,p.z)
@@ -174,6 +174,7 @@ func attach_house(row,result):
 const CELL=96.
 var sectors={}
 var by_id={}
+var region=preload("res://district_land.gd").new()
 var terrain=preload("res://terrain_stream.gd").new()
 
 func sector(point):
@@ -188,6 +189,7 @@ func index_house(row):
 func prioritize(point):
 	focus=Vector3(point.x,0,point.z)
 	terrain.prioritize(focus,economy)
+	region.track(focus)
 	queue.clear()
 	for key in resident.keys():
 		var row=by_id[key]
@@ -222,29 +224,92 @@ func stream(point):
 func _exit_tree():
 	if worker!=-1:WorkerThreadPool.wait_for_task_completion(worker)
 
+var block_material=ShaderMaterial.new()
+
+func district_blocks():
+	block_material.shader=preload("res://blocks.gdshader")
+	var records=JSON.parse_string(FileAccess.get_file_as_string("res://world/blocks.fm"))
+	for rec in records:
+		var b=StaticBody3D.new()
+		add_child(b)
+		var m=display_mesh(rec[0],b,Vector3.ZERO)
+		m.material_override=block_material
+		m.visibility_range_end=335
+		m.visibility_range_end_margin=22
+		var collider=m.mesh.create_trimesh_shape()
+		collider.backface_collision=true
+		shape(b,collider,Vector3.ZERO)
+
+var bridge_check=Vector3.ZERO
+func bridges():
+	var b=StaticBody3D.new()
+	b.collision_layer=5
+	add_child(b)
+	var deck=display_mesh("decks",b,Vector3.ZERO)
+	var mat=ShaderMaterial.new()
+	mat.shader=preload("res://bridge.gdshader")
+	deck.material_override=mat
+	var collision=deck.mesh.create_trimesh_shape()
+	collision.backface_collision=true
+	shape(b,collision,Vector3.ZERO)
+	display_mesh("girders",self,Vector3.ZERO)
+	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/piers.fm"))
+	bridge_check=Vector3(data[0][0],data[0][1],data[0][2])
+	var concrete=StandardMaterial3D.new()
+	concrete.albedo_color=Color("908c80")
+	var post=CylinderMesh.new()
+	post.top_radius=.93
+	post.bottom_radius=1.0
+	post.height=1.
+	post.radial_segments=12
+	post.material=concrete
+	for row in data[1]:
+		var pier=MeshInstance3D.new()
+		pier.mesh=post
+		add_child(pier)
+		pier.position=Vector3(row[0],row[1]-row[3]*.5,row[2])
+		pier.scale.y=row[3]
+		obstacle(Vector3(row[0],0,row[2]),1.)
+
+func bridge_at(point):
+	var ray=PhysicsRayQueryParameters3D.create(point+Vector3.UP*.66,point-Vector3.UP*1.35,4)
+	ray.hit_back_faces=true
+	return get_world_3d().direct_space_state.intersect_ray(ray)
+
 func _ready():
 	var start=Time.get_ticks_msec()
 	add_child(camera)
 	camera.fov=65
 	camera.far=420
 	lighting()
-	heights=FileAccess.get_file_as_bytes("res://world/height.fm").to_float32_array()
+	add_child(region)
+	heights=region.initialize(assets)
 	var land=StaticBody3D.new()
 	add_child(land)
 	add_child(terrain)
+	terrain.streets=region.streets
 	terrain.initialize(START)
-	district.atlas=terrain.overview
+	district.atlas=region.atlas
 	var map=HeightMapShape3D.new()
-	map.map_width=897
-	map.map_depth=577
+	map.map_width=2049
+	map.map_depth=2017
 	map.map_data=heights
-	shape(land,map,Vector3(274,0,-80))
+	shape(land,map,Vector3(-46,0,-32))
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
 	for row in houses:
 		index_house(row)
 		if pinned(row) or row[1].begins_with("Zámecké nám.") or location(row).distance_to(START)<88:
 			attach_house(row,decode_house(row))
 	prioritize(START)
+	district_blocks()
+	bridges()
+	var rail_mat=ShaderMaterial.new()
+	rail_mat.shader=preload("res://rails.gdshader")
+	for id in JSON.parse_string(FileAccess.get_file_as_string("res://world/track.fm")):
+		var track=display_mesh(id,self,Vector3.ZERO)
+		track.material_override=rail_mat
+		track.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		track.visibility_range_end=215
 	display_mesh("props",self,Vector3.ZERO)
 	add_child(cycle)
 	nature()
@@ -371,6 +436,9 @@ func interact():
 	elif abs(speed)<.7:
 		for side in [-1,1]:
 			var exit_point=on_floor(car.position+car.basis.x*2*side)
+			var floor_hit=bridge_at(car.position+car.basis.x*2*side)
+			if not floor_hit.is_empty():exit_point.y=maxf(exit_point.y,floor_hit.position.y+.12)
+			if absf(exit_point.y-car.position.y)>1.:continue
 			var query=PhysicsShapeQueryParameters3D.new()
 			query.shape=player.get_child(0).shape
 			query.transform=Transform3D(Basis.IDENTITY,exit_point+Vector3.UP*.89)
@@ -384,9 +452,24 @@ func interact():
 			speed=0
 			break
 
+func visit(index):
+	district.hide()
+	reset()
+	if index==0:return
+	var stop=district.STOPS[index]
+	var point=Vector3(stop[1],0,stop[2])
+	car.position=bridge_check+Vector3.UP*.1 if index==3 else on_floor(point)
+	car.rotation.y=stop[3]
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
 func _unhandled_input(e):
 	if busy or test or shots:return
 	if e is InputEventKey and e.pressed and not e.echo:
+		if district.visible and e.physical_keycode>=KEY_1 and e.physical_keycode<=KEY_5:
+			visit(e.physical_keycode-KEY_1)
+			return
 		match e.physical_keycode:
 			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 			KEY_R: reset()
@@ -416,12 +499,16 @@ func axis(a,b):
 # The collision body stays upright. Sample the one-metre terrain grid under
 # each tire and filter the visual pitch and roll separately from steering.
 func road_height(point):
-	var x=clampf(point.x+174,0,895.999)
-	var z=clampf(point.z+368,0,575.999)
-	var k=int(z)*897+int(x)
+	var x=clampf(point.x+1070,0,2047.999)
+	var z=clampf(point.z+1040,0,2015.999)
+	var k=int(z)*2049+int(x)
 	var top=lerpf(heights[k],heights[k+1],x-int(x))
-	var bottom=lerpf(heights[k+897],heights[k+898],x-int(x))
-	return lerpf(top,bottom,z-int(z))
+	var bottom=lerpf(heights[k+2049],heights[k+2050],x-int(x))
+	var y=lerpf(top,bottom,z-int(z))
+	if point.z>270 and point.x>-370:
+		var hit=bridge_at(point)
+		if not hit.is_empty():return maxf(hit.position.y,y)
+	return y
 
 func suspension(dt,accel,distance):
 	rotation_wheel=wrapf(rotation_wheel-distance/.317,-PI,PI)
@@ -476,11 +563,19 @@ func motion(dt,throttle,steer,brake,run):
 			avatar.rotation.y=lerp_angle(avatar.rotation.y,atan2(-dir.x,-dir.z),minf(dt*13,1))
 		animate_walk(dt,dir.length_squared()>.1,run)
 	cycle.tick(dt,driving,brake or throttle*previous<0)
+	block_material.set_shader_parameter("night",cycle.night)
+	var last=body.position
 	body.move_and_slide()
+	var px=clampi(int((body.position.x+1070)*2),0,4095)
+	var pz=clampi(int((body.position.z+1040)*2),0,4031)
+	if region.network.get_pixel(px,pz).r>.9 and bridge_at(body.position).is_empty():
+		body.position=last
+		body.velocity=Vector3.ZERO
+		speed=0.
 	if driving:
 		if body.is_on_wall():speed*=.4
 		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
-	if body.position.x < -169 or body.position.x >717 or body.position.z < -363 or body.position.z>203 or body.position.y < -100:
+	if body.position.x < -1065 or body.position.x >973 or body.position.z < -1035 or body.position.z>971 or body.position.y < -100:
 		reset()
 		return
 	var target=body.position+Vector3.UP*(1.55 if driving else 1.48)
@@ -489,15 +584,15 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  05     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  06     •     "+cycle.time_text()+"   [T]     M mapa"
 	if district.visible:
 		district.actor=body.position
 		district.yaw=car.rotation.y if driving else heading
 		district.behind_wheel=driving
 		district.queue_redraw()
 	if economy:hud.text+="    •    VÝKON"
-	if stats:
-		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    terén %d/42    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size()]
+	if stats and not district.visible:
+		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/294    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit po zastavení"%int(abs(speed)*3.6)
 	else:
@@ -536,6 +631,24 @@ func prepare_still(point):
 
 func verify():
 	if test:
+		await get_tree().physics_frame
+		var river_hit=bridge_at(bridge_check)
+		if river_hit.is_empty() or absf(river_hit.position.y-bridge_check.y)>.15:
+			push_error("Bridge surface test failed")
+			get_tree().quit(1)
+			return
+		for i in range(1,district.STOPS.size()):
+			visit(i)
+			var start_point=car.position
+			for step in 40:
+				motion(1./60.,1.,0.,false,false)
+				await get_tree().physics_frame
+			var moved=start_point.distance_to(car.position)
+			print("VISIT ",i," floor ",car.is_on_floor()," moved ",moved)
+			if not driving or not car.is_on_floor() or moved<.4:
+				get_tree().quit(1)
+				return
+		visit(0)
 		cycle.set_hour(21)
 		cycle.tick(.01,true,true)
 		var lit=cycle.lamps[0].visible and cycle.beams[0].visible and cycle.night>.9
@@ -552,7 +665,7 @@ func verify():
 			get_tree().quit(1)
 			return
 		quality(false)
-		for point in [Vector3(590,0,-150),Vector3(420,0,65),Vector3(175,0,-130),Vector3(-140,0,95),START]:
+		for point in [Vector3(-860,0,730),Vector3(715,0,-850),Vector3(590,0,-150),Vector3(420,0,65),Vector3(175,0,-130),Vector3(-140,0,95),START]:
 			if not await settle(point):
 				get_tree().quit(1)
 				return
@@ -565,12 +678,12 @@ func verify():
 	if shots:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot0.jpg",.94)
-		for pose in [[10,16,5,12,17.7],[7,13,16,-4,21],[14,6,22,-4,21],[52,37,48,54,21],[18,-6,9,-26,21],[480,-125,528,-115,13],[430,106,435,82,16]]:
+		for pose in [[10,16,5,12,17.7],[7,13,16,-4,21],[14,6,22,-4,21],[52,37,48,54,21],[18,-6,9,-26,21],[480,-125,528,-115,13],[430,106,435,82,16],[-392,202,-501,140,11,115],[-67,715,10,660,14,30],[54,648,160,590,12,17],[440,850,483,885,14,30],[-702,665,-681,688,13,35]]:
 			cycle.set_hour(pose[4])
 			district.visible=false
 			motion(0.001,0,0,false,false)
 			prepare_still(Vector3(pose[0],0,pose[1]))
-			camera.position=on_floor(Vector3(pose[0],0,pose[1]))+Vector3.UP*2.15
+			camera.position=on_floor(Vector3(pose[0],0,pose[1]))+Vector3.UP*(pose[5] if pose.size()>5 else 2.15)
 			camera.look_at(on_floor(Vector3(pose[2],0,pose[3]))+Vector3.UP*3.1)
 			await RenderingServer.frame_post_draw
 			await RenderingServer.frame_post_draw
