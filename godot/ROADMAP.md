@@ -1480,3 +1480,14 @@ F9. Žádné automatické zásahy do kvality či NPC, žádný zvuk.
 Test injekce dlouhých a krátkých intervalů, mapové pauzy a obou
 režimů, skutečný HUD a nezměněné F9 CSV, pohyb, map prewarm
 a nastavení prošly. Headless FPS údaje nejsou grafický výkon.
+
+### Etapa 28 / volitelně řidší živý provoz
+F10 samostatná volba přibližně poloviny existujících limitů
+NPC, ceil po lokálních omezeních: 14/13→7/7, economy 7/6→4/3.
+Výchozí plný provoz beze změny. Vypnutí celého provozu a
+opětovné zapnutí zachová volbu. Skutečné kliknutí, screen
+bounds 580×614, persistence a návrat defaults prošly.
+Řidší režim: oba dopředné Místek→Dobrá testy 6 952/6 955
+vzorků, 30/60 Hz, NPC peak 7, nulový boční/NPC kontakt.
+Zpáteční stále zácpa poblíž 804–817 vzorků. Nezaměňovat za úplné
+vyřešení křižovatek ani fyzické FPS na Windows.

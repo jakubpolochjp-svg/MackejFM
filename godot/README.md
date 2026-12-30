@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Vývojová větev, etapa 27 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Vývojová větev, etapa 28 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -66,6 +66,12 @@ Nativní malý rychloměr při jízdě vlastním autem: skutečná rychlost z fy
 ## Vývoj po checkpointu 18:00 • etapa 27
 
 Nenápadná pomoc s výkonem: jestliže dvě po sobě jdoucí pětisekundová okna skutečné aktivní hry obsahují alespoň 20 % snímků pod 30 FPS, zobrazí se jednou krátká rada F4 (v úsporném režimu F9). Jediný zásek, pauza, mapový přesun ani změna režimu/rozlišení radu nespustí. Hra nikdy sama grafiku, stíny ani NPC nemění. Není to záruka 30 FPS; po měření lze analyzovat F9 CSV. Test injektovaných intervalů a skutečného HUD v Godot headless prošel, fyzické Windows FPS ještě neověřeny.
+
+## Vývoj po checkpointu 18:00 • etapa 28
+
+**F10 → Méně aut a chodců:** volitelně přibližně poloviční limit NPC (běžně 14/13 → 7/7, úsporná grafika 7/6 → 4/3), i v menších místních zónách, bez změny fyziky, vlaků, autobusů nebo zdrojové mapy. Výchozí režim zůstává původní běžný provoz. Stále lze vypnout NPC úplně pro samostatný test silnic. Kliknutí, uložení a návrat výchozího nastavení ověřeny.
+
+V řídkém provozu projel Místek → Dobrá celý 6,95km postup při 30 i 60 Hz bez NPC/bočních kontaktů, 7 aut ve špičce. Opačný směr stále uvízl v oblasti Dobré bez kontaktu. Není to vyřešení všech dopravních zácp ani garance FPS. Reprodukovatelná diagnostika `tools/test_mistek_dobra_drives.gd -- --live-traffic --sparse-traffic --physics-hz=30` (nebo 60).
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 
