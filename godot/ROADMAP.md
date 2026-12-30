@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 50 – dokumentace a fyzická kontrola Rubikovy
+Prioritou jsou všechny směry na horní i dolní úrovni, skutečné odbočení, průjezdy automobilem a motocyklem, pěší přechody, souvislá kolizní podlaha, bezpečné zábradlí, portály bez děr a geometrie podle veřejné dokumentace M7. Stabilní větev až po úplné kontrole. Vyhledávat rovněž stavební dokumentaci estakády I/48 a dalších městských staveb.
+
 ## Etapa 49 – uživatelské referenční pruhy Rubikova
 Cíleně opravit konfiguraci 4 → 3 → 2 na obou přístupech nad tunelem, výrazné ostrůvky, reálné přechody, oddělení odbočení, povrch a svítidla v tunelu. Bez změny rozsahu města či nových misí. Po ověření se vrátit k rozpracovanému domu Na Štěpnici 1265 v přísné zóně Zámeckého náměstí. 
 

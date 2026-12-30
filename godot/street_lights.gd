@@ -46,7 +46,7 @@ func cell(p):
 	return Vector2i(floori(p.x/GRID),floori(p.z/GRID))
 
 func initialize(city):
-	var placements=FileAccess.get_file_as_bytes("res://world/lights.fm").to_float32_array()
+	var placements=FileAccess.get_file_as_bytes("res://world/rubik50_lights.fm").to_float32_array()
 	var clusters={}
 	for i in range(0,placements.size(),4):
 		var p=Vector3(placements[i],0,placements[i+1])

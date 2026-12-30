@@ -9,7 +9,7 @@ func run():
 	Engine.physics_ticks_per_second=hz;var dt=1./hz
 	var g=load("res://main.tscn").instantiate();root.add_child(g);await physics_frame;g.busy=true
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik49_qa.json"))
-	assert(g.has_node("rubik49_paint") and g.has_node("rubik49_surface") and g.has_node("RubikTunnelLights"))
+	assert((g.has_node("rubik49_paint") or g.has_node("rubik50_cad_paint")) and g.has_node("rubik49_surface") and g.has_node("RubikTunnelLights"))
 	assert(data.laneProfiles.north.labels==["right","straight","left","opposing"])
 	assert(data.laneProfiles.southAtStop.labels==["opposing","left","straight"])
 	assert(data.laneProfiles.southBridge.labels==["opposing","straight"])

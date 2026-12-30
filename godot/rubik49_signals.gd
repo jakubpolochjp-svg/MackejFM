@@ -21,6 +21,8 @@ func _ready():
 			var bulb=CylinderMesh.new();bulb.top_radius=.087;bulb.bottom_radius=.087;bulb.height=.035;bulb.radial_segments=12;bulb.material=mat;list.append(bulb)
 		lens_meshes.append(list)
 	for s in data.signals:
+		# User confirmed neither pedestrian island needs a pole in its middle.
+		if s.id in ["westRamp","eastRamp"]:continue
 		var stand=Node3D.new();stand.name=s.id;add_child(stand)
 		stand.position=Vector3(s.position[0],s.position[1],s.position[2])
 		var facing=Vector3(s.facing[0],0.,s.facing[1]);stand.look_at(stand.position+facing,Vector3.UP)
