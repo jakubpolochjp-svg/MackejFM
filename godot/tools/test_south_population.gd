@@ -11,7 +11,7 @@ func run():
 	assert(game.south_ready and game.south_buildings_ready and data.ready)
 	assert(data.tree_rows.size()==259 and data.vehicle_routes.size()==3 and data.pedestrian_routes.size()==15)
 	assert(game.life.lanes.size()==242+3+(game.west_population.vehicle_routes.size() if game.west_population.ready else 0)+(game.westnorth_population.vehicle_routes.size() if game.westnorth_population.ready else 0))
-	assert(game.life.paths.size()==2152+15+(game.west_population.pedestrian_routes.size() if game.west_population.ready else 0)+(game.westnorth_population.pedestrian_routes.size() if game.westnorth_population.ready else 0))
+	assert(game.life.paths.size()==2152+15+(game.west_population.pedestrian_routes.size() if game.west_population.ready else 0)+(game.westnorth_population.pedestrian_routes.size() if game.westnorth_population.ready else 0)+(game.riviera_population.pedestrian_routes.size() if game.riviera_population.ready else 0))
 	var positions={}
 	for row in data.tree_rows:
 		var p=Vector2(row[0],row[1])-game.south.SOURCE_ORIGIN
@@ -126,6 +126,7 @@ func run():
 		a.root.queue_free()
 	# The optional extension can be disabled cleanly after a storage failure,
 	# preserving both original indexes and removing its active NPCs.
+	if game.riviera_population.ready:game.life.disable_population("riviera")
 	if game.westnorth_population.ready:game.life.disable_population("westnorth")
 	game.life.disable_south_population()
 	if game.west_population.ready:

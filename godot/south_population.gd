@@ -82,7 +82,7 @@ func initialize(path:String,patch,neighbors=[]):
 		if r.size()!=4 or Rect2(Vector2(r[0],r[1]),Vector2(r[2]-r[0],r[3]-r[1]))!=joined or joined.get_area()!=area:return false
 	var files={}
 	for name in ["trees.json","traffic.fm","footpaths.fm"]:
-		if not m.files.has(name):return false
+		if not m.files.has(name) or not FileAccess.file_exists(path+"/"+name):return false
 		var bytes=FileAccess.get_file_as_bytes(path+"/"+name)
 		if bytes.size()!=int(m.files[name].bytes) or patch.digest(bytes)!=m.files[name].sha256:return false
 		files[name]=bytes

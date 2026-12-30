@@ -11,7 +11,7 @@ func run():
 	assert(game.westnorth_ready and game.westnorth_buildings_ready and data.ready)
 	assert(data.tree_rows.size()==51 and data.vehicle_routes.size()==1 and data.pedestrian_routes.size()==68)
 	assert(game.life.lanes.size()==242+1+game.south_population.vehicle_routes.size()+game.west_population.vehicle_routes.size())
-	assert(game.life.paths.size()==2152+68+game.south_population.pedestrian_routes.size()+game.west_population.pedestrian_routes.size())
+	assert(game.life.paths.size()==2152+68+game.south_population.pedestrian_routes.size()+game.west_population.pedestrian_routes.size()+(game.riviera_population.pedestrian_routes.size() if game.riviera_population.ready else 0))
 	var crosses=false
 	var first=data.vehicle_routes[0][0]
 	for p in data.vehicle_routes[0]:
@@ -140,6 +140,9 @@ func run():
 	assert(game.westnorth_ready)
 	assert(not game.life.population_zones.has("west") and not game.life.population_zones.has("westnorth"))
 	assert(game.life.population_zones.has("south"))
+	if game.riviera_population.ready:
+		assert(game.life.population_zones.has("riviera"))
+		game.life.disable_population("riviera")
 	game.life.disable_south_population()
 	assert(game.life.lanes.size()==242 and game.life.paths.size()==2152)
 	for refs in game.life.cars_at.values():

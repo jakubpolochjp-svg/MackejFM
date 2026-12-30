@@ -20,7 +20,7 @@ var last_cell=Vector2i(-999,-999)
 func digest(bytes:PackedByteArray):
 	var ctx=HashingContext.new()
 	ctx.start(HashingContext.HASH_SHA256)
-	ctx.update(bytes)
+	if not bytes.is_empty():ctx.update(bytes)
 	return ctx.finish().hex_encode()
 
 func initialize(path:String) -> bool:

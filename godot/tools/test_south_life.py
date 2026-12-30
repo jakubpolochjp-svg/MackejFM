@@ -19,7 +19,7 @@ def verify(source,world,patch="south14",inner=None):
             lookup.update({str(r[-1]):r for r in other['roads']})
         source_trees={tuple(r) for r in src['t']}
         trees=json.loads((out/'trees.json').read_text())
-        count=259 if patch=="south14" else 89
+        count={"south14":259,"west14":89,"riviera14":212}[patch]
         assert len(trees)==count and len({tuple(r) for r in trees})==count
         assert all(tuple(r) in source_trees for r in trees)
         for r in m['traffic']['routes']:

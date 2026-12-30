@@ -56,6 +56,7 @@ var south_buildings_ready=false
 var south_population=preload("res://south_population.gd").new()
 var west_population=preload("res://south_population.gd").new()
 var westnorth_population=preload("res://south_population.gd").new()
+var riviera_population=preload("res://south_population.gd").new()
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
@@ -230,6 +231,7 @@ func disable_patch(key:String):
 		district.riviera_available=false
 		if riviera_buildings_ready:riviera_buildings.follow(Vector2(9000,9000))
 		riviera_buildings.hide()
+		life.disable_population("riviera")
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -334,6 +336,7 @@ func nature():
 	if south_ready and south_population.ready:all_trees.append_array(south_population.tree_rows)
 	if west_ready and west_population.ready:all_trees.append_array(west_population.tree_rows)
 	if westnorth_ready and westnorth_population.ready:all_trees.append_array(westnorth_population.tree_rows)
+	if riviera_ready and riviera_population.ready:all_trees.append_array(riviera_population.tree_rows)
 	for t in all_trees:
 		var p=Vector3(t[0],0,t[1])-ORIGIN
 		p.y=ground(p.x,p.z)
@@ -621,6 +624,10 @@ func _ready():
 		if westnorth_population.initialize("res://world/patches/westnorth14/life",westnorth,[west]):
 			life.extend_population(westnorth_population,"westnorth")
 		else:push_warning("Westnorth population data rejected; retaining validated terrain and buildings")
+	if riviera_ready and riviera_buildings_ready:
+		if riviera_population.initialize("res://world/patches/riviera14/life",riviera):
+			life.extend_population(riviera_population,"riviera")
+		else:push_warning("Riviera population data rejected; retaining validated terrain and buildings")
 	add_child(train)
 	train.initialize(assets)
 	for i in range(0,train.route.size(),20):

@@ -539,3 +539,17 @@ Výšky jsou výšky terénu, nikoli zaměřená niveleta kolejí.
 Mosty, přejezdy, bezpečné vedení skutečné trati a ověření
 provozu jsou samostatná další práce; žádný nový vlakový
 provoz v této revizi. Grafické QA a FPS ve Windows neověřeny.
+
+### Etapa 14 / Riviéra, vegetace a pěší pohyb
+303 skutečných zdrojových stromových vzorků, 262 po kontrole
+odstupů, 212 po redukci hustoty. Nejvýše 3 ve 48m buňce.
+41 pěších tras a 4 774 vzorků respektuje skutečné zdrojové
+třídy, přístup, odstup zástavby, stromů a neověřené železnice.
+192 směrových silničních segmentů bez bezpečného uzavřeného
+okruhu; nulový lokální rozpočet NPC aut je záměrný, nikoli
+chybějící soubor. Loader bezpečně přijímá SHA-256 prázdného
+souboru, současně odmítá chybějící soubor.
+212 kmenových průsečíků, 812 objemových kontrol pěších tras,
+41 otočení a skutečný průběžný pohyb, max. 9 chodců / 5 v
+úsporném režimu. Při odstranění Riviéry zůstávají všechny
+ostatní populace nedotčené. Projekční vizuál neověřen.
