@@ -31,6 +31,7 @@ var economy=false
 var foliage=[]
 
 var ground_tiles=preload("res://ground_tiles.gd").new()
+var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
 var east=preload("res://outskirts.gd").new()
 
@@ -349,6 +350,8 @@ func _ready():
 	terrain.streets=region.streets
 	terrain.initialize(START)
 	district.atlas=east.overview
+	add_child(life)
+	life.initialize()
 	add_child(train)
 	train.initialize(assets)
 	for i in range(0,train.route.size(),20):
@@ -373,6 +376,7 @@ func _ready():
 	add_child(cycle)
 	nature()
 	add_child(car)
+	car.collision_mask=3
 	add_child(player)
 	var box=BoxShape3D.new()
 	box.size=Vector3(1.82,1.38,4.52)
@@ -473,7 +477,7 @@ func reset():
 	driving=false
 	player.visible=true
 	player.collision_layer=1
-	player.collision_mask=1
+	player.collision_mask=3
 	player.position=on_floor(START)
 	player.velocity=Vector3.ZERO
 	car.position=on_floor(PARK)-Vector3.UP*.096
@@ -514,7 +518,7 @@ func interact():
 			player.position=exit_point
 			player.velocity=Vector3.ZERO
 			player.collision_layer=1
-			player.collision_mask=1
+			player.collision_mask=3
 			player.visible=true
 			driving=false
 			speed=0
@@ -556,7 +560,7 @@ func leave_train():
 	player.position=stop+Vector3.UP*.51
 	player.velocity=Vector3.ZERO
 	player.collision_layer=1
-	player.collision_mask=1
+	player.collision_mask=3
 	player.visible=true
 	heading=atan2(stop.x-train.point(train.distance).x,stop.z-train.point(train.distance).z)
 	pitch=.15
@@ -573,7 +577,7 @@ func journey(dt):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=at+delta if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(at)>.05:camera.look_at(at)
-	hud.text="MAČKEJ  F-M    /    08    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
+	hud.text="MAČKEJ  F-M    /    09    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
 	if train.dwell>0:
 		hint.text="%s     •     odjezd za %d s     •     E vystoupit     •     M mapa"%[train.names[1-train.destination],ceili(train.dwell)]
 	else:
@@ -716,7 +720,7 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  08     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  09     •     "+cycle.time_text()+"   [T]     M mapa"
 	if district.visible:
 		district.train=train.point(train.distance)
 		district.actor=body.position
@@ -726,6 +730,7 @@ func motion(dt,throttle,steer,brake,run):
 	if economy:hud.text+="    •    VÝKON"
 	if stats and not district.visible:
 		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1958    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
+	if stats and not district.visible:hud.text+="\nProvoz    %d aut    •    %d chodců"%[life.vehicles.size(),life.walkers.size()]
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit po zastavení"%int(abs(speed)*3.6)
 	else:
@@ -738,6 +743,7 @@ func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
 	train.tick(dt)
+	local_life(dt)
 	if train.riding:
 		journey(dt)
 		return
@@ -803,7 +809,46 @@ func district_stills():
 		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(roundi(pose[0]))+".jpg",.94)
 	get_tree().quit()
 
+func local_life(dt):
+	var actor=car.position if driving else player.position
+	var center=train.point(train.distance) if train.riding else actor
+	life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy)
+
+func street_stills():
+	for i in [0,1,6,8,11,12,13,14,15]:
+		visit(i)
+		var observer=car.position if driving else player.position
+		prepare_still(observer)
+		cycle.set_hour(16.)
+		motion(.001,0,0,false,false)
+		local_life(.001)
+		for step in 90:local_life(1./60)
+		print("TRAFFIC ",i," cars ",life.vehicles.size()," walkers ",life.walkers.size())
+		for kind in 2:
+			var group=life.vehicles if kind==0 else life.walkers
+			if group.is_empty():continue
+			var a=group[0]
+			for candidate in group:
+				if candidate.root.position.distance_to(observer)<a.root.position.distance_to(observer):a=candidate
+			var pos=a.root.position
+			var dir=a.forward if kind==0 else a.root.basis.z
+			var lateral=Vector3.UP.cross(dir)
+			var target=pos+Vector3.UP*.95
+			var origin=pos+dir*(6.5 if kind==0 else 4.)+lateral*(3.25 if kind==0 else 1.65)+Vector3.UP*1.72
+			var ray=PhysicsRayQueryParameters3D.create(target,origin,1)
+			var hit=get_world_3d().direct_space_state.intersect_ray(ray)
+			camera.position=origin if hit.is_empty() else hit.position+hit.normal*.15
+			if camera.position.distance_to(target)>.05:camera.look_at(target)
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(i)+"-"+str(kind)+".jpg",.94)
+	get_tree().quit()
+
 func verify():
+	if shots and "--streetshots" in OS.get_cmdline_user_args():
+		await get_tree().physics_frame
+		await street_stills()
+		return
 	if shots and "--districtshots" in OS.get_cmdline_user_args():
 		await district_stills()
 		return
@@ -946,5 +991,10 @@ func verify():
 		motion(1./60,0,0,false,false)
 		await get_tree().physics_frame
 	ok=ok and walk_weight==0.
+	for i in 30:
+		local_life(1./60)
+		await get_tree().physics_frame
+	print("Street population ",life.vehicles.size()," / ",life.walkers.size())
+	ok=ok and not life.vehicles.is_empty() and not life.walkers.is_empty()
 	print("CHECK ",ok)
 	get_tree().quit(0 if ok else 1)

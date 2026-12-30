@@ -1,0 +1,270 @@
+extends Node3D
+const TYPES=["octestate","brok","prach","mlada"]
+const COLORS=["315b71","ae3225","dad9d1","797d76","27313b","ced9dc","865136","4c6756","852e46","9c986b"]
+const STEP=64.
+var civilians=preload("res://civilians.gd").new()
+var vehicles=[]
+var walkers=[]
+var lanes=[]
+var paths=[]
+var cars_at={}
+var people_at={}
+var fleet=[]
+var focus=Vector3.INF
+var anchor=Vector3.INF
+var elapsed=0.
+var counter=0
+var refresh=0.
+var economy=false
+var day=-1.
+var rng=RandomNumberGenerator.new()
+var pool=[]
+var nodes=[]
+var loader=preload("res://assets.gd").new()
+
+class Agent:
+	var root:Node3D
+	var view:MeshInstance3D
+	var route:PackedVector3Array
+	var at=0.
+	var variant=0
+	var speed=0.
+	var cruise=0.
+	var direction=1
+	var wait=0.
+	var phase=0.
+	var next_pose=0.
+	var near=false
+	var brake=false
+	var order=0
+	var forward=Vector3.FORWARD
+	func sample(d):
+		var s=fposmod(d,route.size())
+		return route[int(s)].lerp(route[(int(s)+1)%route.size()],s-int(s))
+
+func cell(p):
+	return Vector2i(floori(p.x/STEP),floori(p.z/STEP))
+
+func read_paths(file,routes,index,interval):
+	var stream=FileAccess.open("res://world/"+file+".fm",FileAccess.READ)
+	while stream.get_position()<stream.get_length():
+		var length=stream.get_32()
+		var points=stream.get_buffer(length*12).to_vector3_array()
+		for i in range(5,length-4,interval):
+			var key=cell(points[i])
+			if not index.has(key):index[key]=[]
+			index[key].append(Vector2i(routes.size(),i))
+		routes.append(points)
+
+func initialize():
+	rng.seed=417390
+	read_paths("traffic",lanes,cars_at,32)
+	read_paths("footpaths",paths,people_at,17)
+	civilians.initialize(loader)
+	for key in TYPES:
+		fleet.append([loader.mesh("fleet_"+key),loader.mesh("fleet_"+key+"_near")])
+
+func make_car():
+	var agent=Agent.new()
+	agent.root=AnimatableBody3D.new()
+	agent.root.sync_to_physics=false
+	agent.root.collision_layer=2
+	agent.root.collision_mask=0
+	var box=BoxShape3D.new()
+	box.size=Vector3(1.81,1.34,4.2)
+	var collider=CollisionShape3D.new()
+	collider.shape=box
+	collider.position.y=.69
+	agent.root.add_child(collider)
+	agent.view=MeshInstance3D.new()
+	var mat=ShaderMaterial.new()
+	mat.shader=preload("res://traffic.gdshader")
+	agent.view.material_override=mat
+	agent.root.add_child(agent.view)
+	return agent
+
+func spawn_car(path,offset):
+	var a=pool.pop_back() if not pool.is_empty() else make_car()
+	a.order=counter
+	a.variant=counter%4
+	counter+=1
+	a.route=path
+	a.at=offset
+	a.cruise=rng.randf_range(7.6,11.8)
+	a.speed=a.cruise*.6
+	a.near=false
+	a.brake=false
+	a.view.mesh=fleet[a.variant][0]
+	a.view.material_override.set_shader_parameter("paint",Color(COLORS[rng.randi_range(0,COLORS.size()-1)]))
+	a.view.material_override.set_shader_parameter("lamps",day)
+	a.view.material_override.set_shader_parameter("brakes",0.)
+	a.root.position=path[offset]
+	a.forward=(a.sample(offset+1.4)-a.sample(offset-1.4)).normalized()
+	a.root.basis=Basis.looking_at(a.forward)
+	add_child(a.root)
+	vehicles.append(a)
+
+func spawn_person(path,offset):
+	var a=Agent.new()
+	a.route=path
+	a.at=offset
+	a.variant=counter%24
+	counter+=1
+	a.cruise=rng.randf_range(1.08,1.62)
+	a.direction=1 if counter%2 else -1
+	a.phase=rng.randf()
+	a.root=civilians.create(a.variant)
+	a.root.position=path[offset]
+	a.root.rotation.y=atan2(path[offset+1].x-path[offset-1].x,path[offset+1].z-path[offset-1].z)+(PI if a.direction<0 else 0.)
+	add_child(a.root)
+	walkers.append(a)
+
+func populate(people,jump,actor,parked):
+	var list=walkers if people else vehicles
+	var max_count=(6 if economy else 13) if people else (7 if economy else 14)
+	var radius=(55. if economy else 84.) if people else (112. if economy else 168.)
+	for i in range(list.size()-1,-1,-1):
+		var a=list[i]
+		if list.size()>max_count or a.root.position.distance_squared_to(focus)>(radius+30.)*(radius+30.):
+			list.remove_at(i)
+			if people:a.root.queue_free()
+			else:
+				remove_child(a.root)
+				pool.append(a)
+	if list.size()>=max_count:return
+	var index=people_at if people else cars_at
+	var routes=paths if people else lanes
+	var lo=cell(focus-Vector3(radius,0,radius))
+	var hi=cell(focus+Vector3(radius,0,radius))
+	var options=[]
+	for x in range(lo.x,hi.x+1):
+		for z in range(lo.y,hi.y+1):
+			for ref in index.get(Vector2i(x,z),[]):
+				var p=routes[ref.x][ref.y]
+				var d=p.distance_squared_to(focus)
+				if d>radius*radius or d<(36. if jump else radius*radius*.55):continue
+				options.append(Vector3(ref.x,ref.y,d))
+	if options.is_empty():return
+	if jump:options.sort_custom(func(a,b):return a.z<b.z)
+	var budget=max_count if jump else 2
+	for candidate in options:
+		var route=routes[int(candidate.x)]
+		var offset=int(candidate.y)
+		var spot=route[offset]
+		if spot.distance_to(actor)<8 or spot.distance_to(parked)<6:continue
+		var clear=true
+		for a in list:
+			if a.root.position.distance_squared_to(spot)<(55 if people else 900):
+				clear=false
+				break
+		if not clear:continue
+		if people:spawn_person(route,offset)
+		else:spawn_car(route,offset)
+		budget-=1
+		if list.size()>=max_count or budget<=0:break
+
+# Conservative oriented footprints include the bumpers even on tight bends.
+func overlaps(candidate,other):
+	var d=other.origin-candidate.origin
+	if absf(d.y)>1.85 or d.length_squared()>36.:return false
+	for axis in [candidate.basis.x,candidate.basis.z,other.basis.x,other.basis.z]:
+		var radius=1.02*(absf(axis.dot(candidate.basis.x))+absf(axis.dot(other.basis.x)))
+		radius+=2.49*(absf(axis.dot(candidate.basis.z))+absf(axis.dot(other.basis.z)))
+		if absf(axis.dot(d))>=radius:return false
+	return true
+
+func move_car(a,dt,actor,parked,train):
+	var pos=a.root.position
+	var dir=a.forward
+	var limit=a.cruise
+	var bend=(a.sample(a.at+8.)-a.sample(a.at+3.)).normalized()
+	limit*=lerpf(.34,1.,smoothstep(.42,.996,dir.dot(bend)))
+	for point in [actor,parked,train]:
+		var delta=point-pos
+		if absf(delta.y)>2.6:continue
+		var along=delta.dot(dir)
+		if along>0 and along<23 and absf(delta.dot(a.root.basis.x))<2.32:
+			limit=minf(limit,maxf(0,(along-5.7)*1.12))
+	for b in vehicles:
+		if b==a:continue
+		var delta=b.root.position-pos
+		if delta.length_squared()>484:continue
+		var along=dir.dot(delta)
+		if along<0:continue
+		var cross=absf(delta.dot(a.root.basis.x))
+		if cross<2.14:
+			limit=minf(limit,maxf(0,(along-5.25)*1.24))
+		elif b.order<a.order and absf(b.forward.dot(dir))<.8 and delta.length_squared()<116:
+			var predicted=delta+b.forward*b.speed*.72-dir*a.speed*.72
+			if predicted.length_squared()<26:limit=0.
+	for b in walkers:
+		var delta=b.root.position-pos
+		if delta.length_squared()<144 and delta.dot(dir)>0 and absf(delta.dot(a.root.basis.x))<1.38:
+			limit=minf(limit,maxf(0,(delta.dot(dir)-3.4)*1.1))
+	var slowing=limit<a.speed-.3 or limit<.6
+	if slowing!=a.brake:
+		a.brake=slowing
+		a.view.material_override.set_shader_parameter("brakes",1. if slowing else 0.)
+	a.speed=move_toward(a.speed,limit,dt*(7.6 if slowing else 2.45))
+	var next=fposmod(a.at+dt*a.speed,a.route.size())
+	var head=a.sample(next+1.34)
+	var rear=a.sample(next-1.34)
+	var heading=(head-rear).normalized()
+	var target=Transform3D(Basis.looking_at(heading),(head+rear)*.5)
+	var stop=target.origin.distance_squared_to(parked)<27. or target.origin.distance_squared_to(actor)<8.
+	for b in vehicles:
+		if b!=a and target.origin.distance_squared_to(b.root.position)<36. and overlaps(target,b.root.transform):
+			stop=true
+			break
+	if stop:
+		a.speed=0.
+		a.brake=true
+		a.view.material_override.set_shader_parameter("brakes",1.)
+	else:
+		a.forward=heading
+		a.at=next
+		a.root.transform=target
+	var near=pos.distance_squared_to(focus)<(32.*32. if a.near else 24.*24.)
+	if near!=a.near:
+		a.near=near
+		a.view.mesh=fleet[a.variant][int(near)]
+
+func move_person(a,dt,actor,parked):
+	var p=a.root.position
+	var blocked=p.distance_squared_to(actor)<1.9 or p.distance_squared_to(parked)<6.6
+	if a.wait>0:a.wait-=dt
+	elif not blocked:
+		a.at+=a.direction*a.cruise*dt
+		if a.at<=0 or a.at>=a.route.size()-1:
+			a.at=clampf(a.at,0,a.route.size()-1.)
+			a.direction*= -1
+			a.wait=rng.randf_range(.8,2.4)
+	var dir=a.sample(clampf(a.at+a.direction*.85,0,a.route.size()-1.))-a.sample(a.at)
+	if dir.length_squared()>.01:a.root.rotation.y=lerp_angle(a.root.rotation.y,atan2(dir.x,dir.z),minf(1,dt*6.))
+	a.root.position=a.sample(a.at)
+	var moving=not blocked and a.wait<=0
+	a.phase+=dt*(a.cruise/1.53 if moving else .4)
+	if elapsed>=a.next_pose:
+		civilians.pose(a.root,a.variant,a.phase,moving)
+		a.next_pose=elapsed+(.032 if p.distance_squared_to(focus)<400 else .083)
+
+func tick(dt,point,actor,parked,train,night,low):
+	focus=point
+	elapsed+=dt
+	var jump=anchor.distance_squared_to(focus)>65*65
+	refresh-=dt
+	if jump or refresh<=0 or low!=economy:
+		economy=low
+		anchor=focus
+		refresh=.47
+		populate(false,jump,actor,parked)
+		populate(true,jump,actor,parked)
+	if absf(day-night)>.01:
+		day=night
+		for a in vehicles:a.view.material_override.set_shader_parameter("lamps",night)
+	for a in vehicles:move_car(a,dt,actor,parked,train)
+	for a in walkers:move_person(a,dt,actor,parked)
+
+func _exit_tree():
+	for a in pool:a.root.free()
+	pool.clear()

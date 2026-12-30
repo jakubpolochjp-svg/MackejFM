@@ -6,6 +6,12 @@ Samostatný prototyp pro Godot 4.7.2, renderer Compatibility. Výchozí hra v HT
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
 
+## Prototyp 09
+
+Ulice ožily. Ve standardním režimu je v okolí hráče nejvýš 14 aut a 13 chodců, s F4 nejvýš 7 aut a 6 chodců. Počty ukáže F3. Vyzkoušej první stránku mapy M → 7 a okolí náměstí. Čtyři druhy aut brzdí před překážkami a mají dvě úrovně detailu. Chodci používají 24 modelů s animací chůze a stání.
+
+Provoz využívá 242 místy se překrývajících okruhů a 2 152 pěších úseků. V okrajových částech nemusíš nikoho potkat. Auta ještě neřeší semafory ani všechny přednosti, v úzké ulici mohou zůstat stát. Chodci jsou bez fyzických kolizí.
+
 ## Prototyp 08
 
 Stiskni M a pak Tab. Otevřeš druhou stránku mapy. Číslem 1 vybereš Lubojackého, 2 Zátiší, 3 Horní, 4 Okružní, 5 Jiřího z Poděbrad, 6 Těšínskou, 7 Mikoláše Alše a 8 Střelniční. Mapa má celkem 16 startovních bodů. Vlak je stále pod číslem 9.
@@ -33,6 +39,8 @@ Vnitřní výřez 2 048 × 2 016 metrů je určený k ověření měřítka, vid
 Postava používá předpočítané pózy. Auto má jednoduché arkádové řízení. Provoz, mise, ekonomika, ostatní části města ani uložený postup se zatím nepřenášejí. Přehled zdrojů a licencí je v credits.txt.
 
 ## Ověření a export
+
+Pro verzi 09 spusť postupně nástroje fleet.py, traffic.py a walkers.py z adresáře tools se stejnými zdroji jako pro mapu. Test provozu spustí `godot --headless --script tools/test_life.gd`. Záběry z ulice pořídí `godot -- --shots --streetshots`.
 
 Z adresáře godot spusť s odpovídajícími exportními šablonami
 
