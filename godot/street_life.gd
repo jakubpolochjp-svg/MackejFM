@@ -293,6 +293,20 @@ func overlaps(candidate,other):
 		if absf(axis.dot(d))>=radius:return false
 	return true
 
+# Advisory only; conservative current vehicle footprints near the player's
+# next straight metres. It intentionally does not adjust simulation.
+func vehicle_ahead(pose:Transform3D)->bool:
+	for a in vehicles:
+		if a.root.position.distance_squared_to(pose.origin)>13.*13.:continue
+		for offset in [2.,4.,6.]:
+			var probe=pose;probe.origin-=pose.basis.z*offset
+			if overlaps(probe,a.root.transform):return true
+	if external_bus!=null:
+		for offset in [2.,4.,6.]:
+			var probe=pose;probe.origin-=pose.basis.z*offset
+			if bus_overlap(probe,external_bus.pose):return true
+	return false
+
 # Use the actual oriented vehicle footprint, not a 5.2m circular
 # exclusion zone which blocks both lanes even at safe lateral separation.
 func route_pose(a,offset):

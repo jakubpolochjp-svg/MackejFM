@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="28 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="29 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -17,6 +17,7 @@ var chassis:MeshInstance3D
 var rotation_wheel=0.
 var steering=0.
 var speed = 0.0
+var traffic_wait=preload("res://traffic_wait.gd").new()
 var heading = 0.0
 var pitch = 0.15
 var stride = 0.0
@@ -1128,6 +1129,7 @@ func race():
 	pitch=.15
 
 func reset():
+	traffic_wait.reset()
 	drive_dashboard.hide()
 	road_task.cancel()
 	walk_task.cancel()
@@ -1994,6 +1996,7 @@ func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
 	if settings.active:
+		traffic_wait.reset()
 		drive_dashboard.hide()
 		walk_marker.hide()
 		city_sound.set_paused(true)
@@ -2007,17 +2010,20 @@ func _physics_process(dt):
 		var guidance=walk_message if not walk_message.is_empty() else road_message
 		task_hud.text=tasks.message()+("\n"+guidance if not guidance.is_empty() else "")
 	if practice.active:
+		traffic_wait.reset()
 		drive_dashboard.hide()
 		walk_marker.hide()
 		practice.tick(dt)
 		return
 	if district.visible:
+		traffic_wait.reset()
 		drive_dashboard.hide()
 		walk_marker.hide()
 		city_sound.set_paused(true)
 		map_frame()
 		return
 	if travel_phase>0:
+		traffic_wait.reset()
 		drive_dashboard.hide()
 		city_sound.set_paused(true)
 		frame_monitor.pause()
@@ -2064,7 +2070,11 @@ func _physics_process(dt):
 	var active=Input.mouse_mode==Input.MOUSE_MODE_CAPTURED
 	var braking=not active or Input.is_key_pressed(KEY_SPACE)
 	var running=Input.is_key_pressed(KEY_SHIFT)
-	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,braking,running)
+	var throttle=axis(KEY_W,KEY_S) if active else 0.
+	motion(dt,throttle,axis(KEY_D,KEY_A) if active else 0,braking,running)
+	var near_vehicle=driving and not drift.active and throttle>.35 and not braking and absf(speed)<.8 and life.vehicle_ahead(car.transform)
+	if traffic_wait.observe(dt,driving and not drift.active,throttle,braking,speed,near_vehicle):
+		hint.text="Vozidlo před tebou • S opatrně couvni • F10 méně provozu"
 	drive_dashboard.visible=driving and not drift.active
 	if drive_dashboard.visible:drive_dashboard.update_state(speed,braking)
 	update_road_task(dt)

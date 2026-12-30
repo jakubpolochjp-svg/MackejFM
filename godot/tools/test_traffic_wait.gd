@@ -1,0 +1,16 @@
+extends SceneTree
+func _init():call_deferred("run")
+func run():
+	var wait=preload("res://traffic_wait.gd").new()
+	for i in 149:assert(not wait.observe(1./60.,true,1.,false,0.,true))
+	assert(wait.observe(1./60.,true,1.,false,0.,true) or wait.observe(1./60.,true,1.,false,0.,true))
+	assert(not wait.observe(1./60.,true,-1.,false,0.,true))
+	for i in 300:assert(not wait.observe(1./60.,true,1.,false,0.,false))
+	for i in 300:assert(not wait.observe(1./60.,true,1.,true,0.,true))
+	var life=preload("res://street_life.gd").new();var a=life.Agent.new();a.root=Node3D.new();life.add_child(a.root);life.vehicles.append(a)
+	a.root.position=Vector3(0,0,-7.);assert(life.vehicle_ahead(Transform3D.IDENTITY))
+	a.root.position=Vector3(6,0,-7.);assert(not life.vehicle_ahead(Transform3D.IDENTITY))
+	a.root.position=Vector3(0,0,9.);assert(not life.vehicle_ahead(Transform3D.IDENTITY))
+	life.free()
+	print("PASS actual oriented nearby vehicle advisory, sustained waiting, no hint when moving/braking/no obstacle")
+	quit()

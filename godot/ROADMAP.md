@@ -1489,5 +1489,18 @@ opětovné zapnutí zachová volbu. Skutečné kliknutí, screen
 bounds 580×614, persistence a návrat defaults prošly.
 Řidší režim: oba dopředné Místek→Dobrá testy 6 952/6 955
 vzorků, 30/60 Hz, NPC peak 7, nulový boční/NPC kontakt.
-Zpáteční stále zácpa poblíž 804–817 vzorků. Nezaměňovat za úplné
+Zpáteční stále zácpy; podle navazujícího běhu 804–817 nebo 4 201 vzorků. Nezaměňovat za úplné
 vyřešení křižovatek ani fyzické FPS na Windows.
+
+### Etapa 29 / diagnostika tras a kontextová rada při blokaci
+Audit všech 242 základních NPC tras, 192 528 bodů. 0 středů mimo
+silniční masku, 4 189 vzorků konzervativní obálky mimo masku;
+rastr není fyzická kolizní ani právní kontrola. V okruhu 30 m
+kolem dvojice známých konfliktů u Dobré (trasy 4,5,19,20,72)
+jsou všechny dotčené obálky uvnitř masky; dynamické vzájemné
+čekání zůstává pravděpodobným problémem. Nový malý rezervační
+experiment v obou frekvencích vyvolal 3 NPC kontakty, zadržen.
+Volitelná kontextová rada při 2,5 s trvalém stání s plynem,
+bez brzdy a s vozidlem v příštích 2/4/6 metrech. Žádné úpravy
+řízení/kolizí, pouze text, okamžitě mizí při odjezdu/odbrzdění
+či v pauze. Test skutečných orientovaných obálek a časování.

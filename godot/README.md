@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Vývojová větev, etapa 28 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Vývojová větev, etapa 29 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -71,7 +71,13 @@ Nenápadná pomoc s výkonem: jestliže dvě po sobě jdoucí pětisekundová ok
 
 **F10 → Méně aut a chodců:** volitelně přibližně poloviční limit NPC (běžně 14/13 → 7/7, úsporná grafika 7/6 → 4/3), i v menších místních zónách, bez změny fyziky, vlaků, autobusů nebo zdrojové mapy. Výchozí režim zůstává původní běžný provoz. Stále lze vypnout NPC úplně pro samostatný test silnic. Kliknutí, uložení a návrat výchozího nastavení ověřeny.
 
-V řídkém provozu projel Místek → Dobrá celý 6,95km postup při 30 i 60 Hz bez NPC/bočních kontaktů, 7 aut ve špičce. Opačný směr stále uvízl v oblasti Dobré bez kontaktu. Není to vyřešení všech dopravních zácp ani garance FPS. Reprodukovatelná diagnostika `tools/test_mistek_dobra_drives.gd -- --live-traffic --sparse-traffic --physics-hz=30` (nebo 60).
+V řídkém provozu projel Místek → Dobrá celý 6,95km postup při 30 i 60 Hz bez NPC/bočních kontaktů, 7 aut ve špičce. Zpáteční testy nadále uvízly bez kontaktu, podle rozložení NPC u Dobré nebo v okolí Slezské. Není to vyřešení všech dopravních zácp ani garance FPS. Reprodukovatelná diagnostika `tools/test_mistek_dobra_drives.gd -- --live-traffic --sparse-traffic --physics-hz=30` (nebo 60).
+
+## Vývoj po checkpointu 18:00 • etapa 29
+
+Když hráč drží plyn alespoň 2,5 s, prakticky stojí a skutečná pozice jiného herního vozidla zasahuje do konzervativního prostoru vpředu, zobrazí se nenápadná rada ke couvnutí nebo snížení provozu (F10). Žádné automatické řízení, odsunutí, skok ani změna NPC; rada není tvrzení, že je celá zácpa vyřešená.
+
+Audit `tools/audit_npc_lane_masks.py` pro základní runtime NPC dráhy: 242 smyček / 192 528 bodů, žádný střed mimo silniční masku, 4 189 hraničních vzorků obálky pro další prověření. V obou konkrétních oblastech zácpy u Dobré mají dotčené NPC trasy všechny kontrolované vzorky na silniční masce. Nejde o geometrické potvrzení skutečných pruhů; další prioritou je dynamické řízení křižování, nikoli naslepo měnit zdrojovou mapu. Experiment s malou rezervací křižovatek neprošel regresí a není ve hře.
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 
