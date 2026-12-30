@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="43 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="44 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -14,6 +14,7 @@ var walk_weight=0.
 var driving = false
 var wheels=[]
 var motorcycle=preload("res://motorcycle.gd").new()
+var pustky=preload("res://pustky_park.gd").new()
 var moto_active=false
 var moto_swap_requested=false
 var car_shapes:Array[CollisionShape3D]=[]
@@ -356,6 +357,8 @@ func disable_patch(key:String):
 		life.disable_population("dobranorth")
 
 func ground(x,z):
+	var park_y=pustky.height_at(x,z)
+	if park_y!=null:return park_y
 	var ext=patch_height(x,z)
 	if ext!=null:return ext
 	if x>978 or z>976 or z< -1040:return east.height(x,z)
@@ -455,6 +458,11 @@ func nature():
 	var blocks={}
 	var canopy=[]
 	var all_trees=data[2]+JSON.parse_string(FileAccess.get_file_as_string("res://world/groves.fm"))
+	if pustky.valid:
+		var move=pustky.meta.treeRelocation
+		for tree in all_trees:
+			if Vector2(tree[0],tree[1]).distance_to(Vector2(move.old[0],move.old[1]))<.15:
+				tree[0]=move.new[0];tree[1]=move.new[1];pustky.relocated_trees+=1;break
 	if south_ready and south_population.ready:all_trees.append_array(south_population.tree_rows)
 	if west_ready and west_population.ready:all_trees.append_array(west_population.tree_rows)
 	if westnorth_ready and westnorth_population.ready:all_trees.append_array(westnorth_population.tree_rows)
@@ -1105,6 +1113,8 @@ func _ready():
 		track.visibility_range_end=215
 	display_mesh("props",self,Vector3.ZERO)
 	add_zamecke_retaining_wall()
+	add_child(pustky)
+	assert(pustky.initialize(assets),"Na Pustkach source rejected")
 	add_child(cycle)
 	add_child(streetlights)
 	streetlights.initialize(self)
@@ -1828,6 +1838,8 @@ func axis(a,b):
 # The collision body stays upright. Sample the one-metre terrain grid under
 # each tire and filter the visual pitch and roll separately from steering.
 func surface_height(point):
+	var park_y=pustky.height_at(point.x,point.z)
+	if park_y!=null:return park_y
 	var ext=patch_height(point.x,point.z)
 	if ext!=null:return ext
 	if point.x>978 or point.z>976 or point.z< -1040:return east.height(point.x,point.z)

@@ -1600,3 +1600,7 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 ## Blok 43 – zámecká kamenná zeď a původní materiály
 - Původní 19segmentová zeď, 59,4 m staničení, 771 kamenů, 279 prutů, 5 941 zdrojových trojúhelníků. Kolizně 19 skutečných paprsků a tři pěší kontakty, oba směry po komunikaci 64,4 m bez bočních kontaktů při 30/60 Hz.
 - U 113 odpovídajících původních vlastních modelů z pracovního balíku 19.–22.12. shodné model ID a počty trojúhelníků, všech 61 texturovaných povrchů s přesnou shodou obrazových bajtů a 69 974 texturovanými trojúhelníky. Obnovena přesná PBR drsnost a metallic pro těchto 61 povrchů na 28 modelech, bez přenosu privátního archivu. Další kontrola ostatních materiálů a chybějících 28 objektů pokračuje v téže zóně.
+
+## Blok 44 – Na Půstkách
+- Přímý převod původního parku a terasové stavby, 7 510 zdrojových trojúhelníků, 2 650 přesných podlahových trojúhelníků a 5 330 fyzikálních kolizních trojúhelníků a 198 doplněných neutrálních obvodových kamenných trojúhelníků proti viditelným spárám pod původními terasami. Původní projektové podlahy jsou místy až 2,64 m nad starým rastrem, výška a kolize jsou nyní skutečné. Rampa i vozidlo používají správnou výšku.
+- 72 fyzických kontrol podlahy s max 1,843 cm odchylkou od zdrojové analytické plochy, dvě 129m pěší smyčky v obou směrných konfiguracích, retaining wall fyzicky blokuje chůzi, obě rampy autem v obou směrech. Původní zdrojový přesun stromu. Zámecká zóna stále 28 objektů k detailnímu dopracování; mapa a mise beze změny.

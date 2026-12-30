@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 43 – Zámecké náměstí: původní zámecká zeď a kontrola vlastních modelů.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 44 – Zámecká zóna: park a terasy Na Půstkách.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -73,6 +73,12 @@ Přímý převod skutečné původní `zam229Wall()` podél Zámecké: 19 úsek�
 Dodatečně prověřený uživatelův původní balík pracovních modelů z 19.–22.12. V aktuální zóně **113 z 113 odpovídajících modelů již bylo skutečným zdrojem aktivních modelů**; shodné model ID i počty trojúhelníků. Všech 61 texturovaných povrchů (69 974 texturovaných trojúhelníků) má v zabalených datech přesně stejné zdrojové obrazové bajty jako původní GLB. U těchto 61 povrchů s jednoznačnou zdrojovou identitou obnoven přesný původní roughness/metallic; ostatní zasklení a materiálové vlastnosti zůstávají zatím samostatná kontrola. Žádné privátní zálohy nebyly vloženy do repozitáře. Reprodukovatelná kontrola `tools/zamecke_source_archive_qa.json`, `tools/test_zamecke_source_archive.gd`.
 
 Počet budov v zóně se nemění: 135/163 detailů, 28 stále zástupných. Zeď je samostatný krajinný prvek. Pokračujeme pouze v této zóně, dokud není dotažena, bez dalších misí či změn rozsahu. Windows/GPU a min. 30 FPS stále nejsou ověřeny.
+
+## Etapa 44 – Na Půstkách, park a terasové parkoviště
+
+Přímý převod skutečné původní HTML funkce `pusPark18()`: 212 zdrojových meshů, 7 510 trojúhelníků, původní pergola, opěrné zdi, výsadba, lavičky, kontejnery, dvě úrovně parkování, rampy, žulové povrchy a nápadné konstrukční prvky. Nejde o nový odhad nebo samostatnou minihru. Odkryté obvodové okraje doplnilo 198 neutrálních kamenných trojúhelníků přesně od původní hrany po stávající terén; vršek ani průchozí plochy se nemění. Místní původní fyzický povrch je v části teras až 2,64 m nad starým výškovým rastrem Godotu, proto byly zavedeny 2 650 skutečných zdrojových podlahových trojúhelníků a 5 330 fyzických kolizních trojúhelníků (přesná podlaha, opěrné/ochranné prvky, zdrojové bariéry). Původní strom kolidující s novou terasou přesunut přesně podle starého HTML, žádné nové neověřené stromy. Výšková funkce se na těchto plochách používá i pro postavu, bezpečné umístění a výšku kol vozu; mimo terasy je stávající terén beze změny.
+
+72 skutečných fyzických výškových paprsků, maximální odchylka 0,01843 m od původní analytické zdrojové plochy. Pěší smyčka kolem obou ramp 129 m tam i zpět, skutečné zablokování u opěrné zdi, jízda vlastní Octavií po obou rampách v obou směrech (cca 12,5–12,6 m na směr), ověřeno při 30/60 fyzikálních Hz. Source geometrii, textury a fyziku dokládají `tools/zamecke_pustky_qa.json` a `tools/test_zamecke_pustky.gd`. Zámecká oblast stále 135/163 detailních budov, 28 zástupných; park je samostatný krajinný prvek. Pokračuje se v této oblasti, bez rozšiřování mapy či nových misí. Windows/GPU a min. 30 FPS zůstávají neověřeny.
 
 ## Co vyzkoušet nejdřív
 
