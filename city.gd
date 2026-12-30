@@ -1,0 +1,625 @@
+extends Node3D
+const ORIGIN = Vector3(1110,41,1070)
+const START = Vector3(2,0,13)
+const PARK = Vector3(5,0,12)
+var assets = preload("res://assets.gd").new()
+var heights: PackedFloat32Array
+var player := CharacterBody3D.new()
+var car := CharacterBody3D.new()
+var avatar := MeshInstance3D.new()
+var camera := Camera3D.new()
+var sun := DirectionalLight3D.new()
+var walk_weight=0.
+var driving = false
+var wheels=[]
+var chassis:MeshInstance3D
+var rotation_wheel=0.
+var steering=0.
+var speed = 0.0
+var heading = 0.0
+var pitch = 0.15
+var stride = 0.0
+var hud := Label.new()
+var hint := Label.new()
+var test = "--check" in OS.get_cmdline_user_args()
+var shots = "--shots" in OS.get_cmdline_user_args()
+var district=preload("res://district_map.gd").new()
+var cycle=preload("res://daylight.gd").new()
+var busy = true
+var stats=false
+var economy=false
+var foliage=[]
+
+func ground(x,z):
+	var u = clampi(roundi(x)+174,0,896)
+	var v = clampi(roundi(z)+368,0,576)
+	return heights[v*897+u]
+
+func on_floor(p):
+	return Vector3(p.x,ground(p.x,p.z)+0.12,p.z)
+
+func display_mesh(id,parent,position3,walls=null):
+	var m=MeshInstance3D.new()
+	parent.add_child(m)
+	m.mesh=assets.mesh(id,walls)
+	m.position=position3
+	m.name=id
+	return m
+
+func shape(body,geom,offset):
+	var collision=CollisionShape3D.new()
+	collision.shape=geom
+	body.add_child(collision)
+	collision.position=offset
+
+func obstacle(spot,r):
+	var body=StaticBody3D.new()
+	add_child(body)
+	var cyl=CylinderShape3D.new()
+	cyl.radius=r
+	cyl.height=2.0
+	shape(body,cyl,on_floor(spot)+Vector3.UP*0.8)
+
+func lighting():
+	var env=Environment.new()
+	var sky=Sky.new()
+	var sky_mat=ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color=Color("245995")
+	sky_mat.sky_curve=.24
+	sky_mat.ground_bottom_color=Color("393438")
+	sky_mat.ground_horizon_color=Color("928679")
+	sky_mat.sky_horizon_color=Color("b8cee1")
+	sky.sky_material=sky_mat
+	env.sky=sky
+	env.background_mode=Environment.BG_SKY
+	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color=Color("c5d6ef")
+	env.ambient_light_energy=0.36
+	env.fog_enabled=true
+	env.fog_density=0.0031
+	env.fog_light_color=Color("c3d6e5")
+	env.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
+	camera.environment=env
+	sun.rotation_degrees=Vector3(-33,-56,0)
+	sun.light_energy=0.38
+	sun.light_color=Color("ffe1bc")
+	sun.shadow_enabled=true
+	sun.directional_shadow_max_distance=96
+	add_child(sun)
+
+func nature():
+	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/nature.fm"))
+	for lamp in data[1]:
+		var base=Vector3(lamp[0],0,lamp[1])-ORIGIN
+		base.y=ground(base.x,base.z)
+		obstacle(base,.15)
+		cycle.lantern(base)
+	obstacle(Vector3(data[0][0],0,data[0][1])-ORIGIN,3.15)
+	# Share the silhouette across the map and cull the leaf clusters by block.
+	var blocks={}
+	var canopy=[]
+	for t in data[2]:
+		var p=Vector3(t[0],0,t[1])-ORIGIN
+		p.y=ground(p.x,p.z)
+		var h=clampf(t[2],3,16)
+		var id=canopy.size()
+		var basis=Basis(Vector3.UP,id*2.4).scaled(Vector3(.83+.05*(id%5),1,.91)*h)
+		var instance=Transform3D(basis,p)
+		var cell=Vector2i(floori(p.x/32),floori(p.z/32))
+		if not blocks.has(cell):blocks[cell]=[]
+		blocks[cell].append(instance)
+		canopy.append(instance)
+		obstacle(p,h*.021)
+	var trunks=assets.mesh("tree")
+	var leaves=assets.mesh("leaves")
+	for batch in blocks.values():
+		tree_batch(trunks,batch,false)
+		tree_batch(leaves,batch,true)
+
+func tree_batch(mesh,transforms,detail):
+	var inst=MultiMeshInstance3D.new()
+	var mm=MultiMesh.new()
+	mm.transform_format=MultiMesh.TRANSFORM_3D
+	mm.mesh=mesh
+	mm.instance_count=transforms.size()
+	for i in transforms.size():mm.set_instance_transform(i,transforms[i])
+	inst.multimesh=mm
+	inst.visibility_range_end=215
+	if detail:
+		foliage.append(inst)
+		inst.visibility_range_end=66
+		inst.visibility_range_end_margin=7
+		inst.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(inst)
+
+# Only one job touches the shared texture cache after initialization.
+# Attach physics and scene nodes on the main thread.
+var houses=[]
+var resident={}
+var queue=[]
+var worker=-1
+var pending=[]
+var prepared=[]
+var focus=Vector3.INF
+
+func location(row):
+	return Vector3(row[2],0,row[4])
+
+func pinned(row):
+	return location(row).distance_to(START)<36
+
+func decode_house(row):
+	var walls=PackedVector3Array()
+	var mesh=assets.mesh(row[0],walls)
+	return [mesh,walls]
+
+func build_house(row):
+	prepared=decode_house(row)
+
+func attach_house(row,result):
+	var body=StaticBody3D.new()
+	body.position=Vector3(row[2],row[3],row[4])
+	var facade=MeshInstance3D.new()
+	facade.mesh=result[0]
+	facade.name=row[0]
+	body.add_child(facade)
+	if not result[1].is_empty():
+		var hull=ConcavePolygonShape3D.new()
+		hull.backface_collision=true
+		hull.set_faces(result[1])
+		shape(body,hull,Vector3.ZERO)
+	add_child(body)
+	resident[row[0]]=body
+
+const CELL=96.
+var sectors={}
+var by_id={}
+var terrain=preload("res://terrain_stream.gd").new()
+
+func sector(point):
+	return Vector2i(floori(point.x/CELL),floori(point.z/CELL))
+
+func index_house(row):
+	var cell=sector(location(row))
+	if not sectors.has(cell):sectors[cell]=[]
+	sectors[cell].append(row)
+	by_id[row[0]]=row
+
+func prioritize(point):
+	focus=Vector3(point.x,0,point.z)
+	terrain.prioritize(focus,economy)
+	queue.clear()
+	for key in resident.keys():
+		var row=by_id[key]
+		if location(row).distance_squared_to(focus)>218*218 and not pinned(row):
+			resident[key].queue_free()
+			resident.erase(key)
+	var lo=sector(focus-Vector3(188,0,188))
+	var hi=sector(focus+Vector3(188,0,188))
+	for x in range(lo.x,hi.x+1):
+		for z in range(lo.y,hi.y+1):
+			for row in sectors.get(Vector2i(x,z),[]):
+				if resident.has(row[0]) or (not pending.is_empty() and row[0]==pending[0]):continue
+				if location(row).distance_squared_to(focus)<188*188:queue.append(row)
+	queue.sort_custom(func(a,b):return location(a).distance_squared_to(focus)<location(b).distance_squared_to(focus))
+
+func stream(point):
+	if Vector3(point.x,0,point.z).distance_squared_to(focus)>36:
+		prioritize(point)
+	terrain.poll()
+	if worker!=-1:
+		if not WorkerThreadPool.is_task_completed(worker):return
+		WorkerThreadPool.wait_for_task_completion(worker)
+		if pinned(pending) or location(pending).distance_to(focus)<=218:
+			attach_house(pending,prepared)
+		prepared=[]
+		pending=[]
+		worker=-1
+	if not queue.is_empty():
+		pending=queue.pop_front()
+		worker=WorkerThreadPool.add_task(build_house.bind(pending))
+
+func _exit_tree():
+	if worker!=-1:WorkerThreadPool.wait_for_task_completion(worker)
+
+func _ready():
+	var start=Time.get_ticks_msec()
+	add_child(camera)
+	camera.fov=65
+	camera.far=420
+	lighting()
+	heights=FileAccess.get_file_as_bytes("res://world/height.fm").to_float32_array()
+	var land=StaticBody3D.new()
+	add_child(land)
+	add_child(terrain)
+	terrain.initialize(START)
+	district.atlas=terrain.overview
+	var map=HeightMapShape3D.new()
+	map.map_width=897
+	map.map_depth=577
+	map.map_data=heights
+	shape(land,map,Vector3(274,0,-80))
+	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
+	for row in houses:
+		index_house(row)
+		if pinned(row) or row[1].begins_with("Zámecké nám.") or location(row).distance_to(START)<88:
+			attach_house(row,decode_house(row))
+	prioritize(START)
+	display_mesh("props",self,Vector3.ZERO)
+	add_child(cycle)
+	nature()
+	add_child(car)
+	add_child(player)
+	var box=BoxShape3D.new()
+	box.size=Vector3(1.82,1.38,4.52)
+	shape(car,box,Vector3.UP*.71)
+	chassis=display_mesh("car",car,Vector3.ZERO)
+	# Surface order in octavia_estate.js, then the interior liner.
+	var finishes=[[.65,.06],[.24,.42],[.28,.76],[.105,.18],[.19,.25],[.24,.13],[.93,0.]]
+	for i in finishes.size():
+		var mat=assets.solid.duplicate()
+		mat.roughness=finishes[i][0]
+		mat.metallic=finishes[i][1]
+		if i==1:
+			mat.clearcoat_enabled=true
+			mat.clearcoat=.67
+			mat.clearcoat_roughness=.18
+		chassis.set_surface_override_material(i,mat)
+	for i in 4:
+		var axle=Vector3(-.779 if i<2 else .779,.317,-1.343 if i%2==0 else 1.343)
+		wheels.append(display_mesh("wheel"+str(i),car,axle))
+	var capsule=CapsuleShape3D.new()
+	capsule.height=1.78
+	capsule.radius=.32
+	shape(player,capsule,Vector3.UP*.89)
+	player.add_child(avatar)
+	prepare_avatar()
+	cycle.initialize(camera,sun,assets.plaster,car,chassis)
+	for body in [car,player]:
+		body.floor_snap_length=.45
+		body.floor_constant_speed=true
+	reset()
+	interface()
+	if not test and not shots: Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	print("CITY READY ",resident.size()," houses in ",Time.get_ticks_msec()-start," ms")
+	busy=false
+	if test or shots: verify()
+
+# The captured poses use a single topology, so only positions and normals
+# change. Keep one material, UV buffer and index buffer for the entire cycle.
+func prepare_avatar():
+	var base=assets.mesh("walk0")
+	var arrays=base.surface_get_arrays(0)
+	var poses=[]
+	var mesh=ArrayMesh.new()
+	mesh.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
+	for i in 13:
+		var frame=assets.mesh("walk"+str(i+1)).surface_get_arrays(0)
+		assert(frame[Mesh.ARRAY_INDEX]==arrays[Mesh.ARRAY_INDEX])
+		var pose=[]
+		pose.resize(Mesh.ARRAY_MAX)
+		pose[Mesh.ARRAY_VERTEX]=frame[Mesh.ARRAY_VERTEX]
+		pose[Mesh.ARRAY_NORMAL]=frame[Mesh.ARRAY_NORMAL]
+		mesh.add_blend_shape("step"+str(i))
+		poses.append(pose)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,poses)
+	mesh.surface_set_material(0,base.surface_get_material(0))
+	avatar.mesh=mesh
+
+func animate_walk(dt,moving,run):
+	if not moving and walk_weight==0.:return
+	walk_weight=move_toward(walk_weight,1. if moving else 0.,dt*7.)
+	if moving:stride=fmod(stride+dt*(18 if run else 11),13.)
+	var current=int(stride)
+	var fraction=stride-current
+	for i in 13:
+		var weight=0.
+		if i==current:weight=1.-fraction
+		elif i==(current+1)%13:weight=fraction
+		avatar.set_blend_shape_value(i,weight*walk_weight)
+
+func interface():
+	var layer=CanvasLayer.new()
+	add_child(layer)
+	for label in [hud,hint]:
+		layer.add_child(label)
+		var panel=StyleBoxFlat.new()
+		panel.bg_color=Color("0c1a21dd")
+		panel.set_corner_radius_all(10)
+		panel.content_margin_left=18
+		panel.content_margin_right=18
+		panel.content_margin_top=10
+		panel.content_margin_bottom=10
+		panel.border_color=Color("9fb991")
+		panel.border_width_left=3
+		label.add_theme_stylebox_override("normal",panel)
+		label.add_theme_font_size_override("font_size",16)
+		label.add_theme_color_override("font_color",Color("effad3"))
+	hud.position=Vector2(22,20)
+	hint.position=Vector2(22,650)
+	layer.add_child(district)
+	district.position=Vector2(778,22)
+	district.houses=houses
+	district.hide()
+
+func reset():
+	driving=false
+	player.visible=true
+	player.collision_layer=1
+	player.collision_mask=1
+	player.position=on_floor(START)
+	player.velocity=Vector3.ZERO
+	car.position=on_floor(PARK)-Vector3.UP*.096
+	car.rotation.y=1.57
+	car.velocity=Vector3.ZERO
+	rotation_wheel=0.
+	steering=0.
+	speed=0
+	suspension(1.,0.,0.)
+	heading=-.72
+	pitch=.16
+
+func interact():
+	if not driving:
+		if player.position.distance_to(car.position)>4.4:return
+		driving=true
+		player.visible=false
+		player.collision_layer=0
+		player.collision_mask=0
+		heading=car.rotation.y
+		pitch=.22
+	elif abs(speed)<.7:
+		for side in [-1,1]:
+			var exit_point=on_floor(car.position+car.basis.x*2*side)
+			var query=PhysicsShapeQueryParameters3D.new()
+			query.shape=player.get_child(0).shape
+			query.transform=Transform3D(Basis.IDENTITY,exit_point+Vector3.UP*.89)
+			if not get_world_3d().direct_space_state.intersect_shape(query).is_empty():continue
+			player.position=exit_point
+			player.velocity=Vector3.ZERO
+			player.collision_layer=1
+			player.collision_mask=1
+			player.visible=true
+			driving=false
+			speed=0
+			break
+
+func _unhandled_input(e):
+	if busy or test or shots:return
+	if e is InputEventKey and e.pressed and not e.echo:
+		match e.physical_keycode:
+			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+			KEY_R: reset()
+			KEY_E: interact()
+			KEY_F11: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
+			KEY_M: district.visible=not district.visible
+			KEY_T: cycle.set_hour(cycle.hour+3.)
+			KEY_F3: stats=not stats
+			KEY_F4: quality(not economy)
+			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled
+	if e is InputEventMouseButton and e.pressed:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	if e is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
+		heading-=e.relative.x*.003
+		pitch=clamp(pitch+e.relative.y*.003,-.15,.85)
+
+func quality(low):
+	economy=low
+	terrain.prioritize(car.position if driving else player.position,low)
+	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
+	sun.directional_shadow_max_distance=48 if low else 96
+	for inst in foliage:inst.visibility_range_end=34 if low else 66
+	camera.environment.fog_density=.0042 if low else .0031
+
+func axis(a,b):
+	return float(Input.is_physical_key_pressed(a))-float(Input.is_physical_key_pressed(b))
+
+# The collision body stays upright. Sample the one-metre terrain grid under
+# each tire and filter the visual pitch and roll separately from steering.
+func road_height(point):
+	var x=clampf(point.x+174,0,895.999)
+	var z=clampf(point.z+368,0,575.999)
+	var k=int(z)*897+int(x)
+	var top=lerpf(heights[k],heights[k+1],x-int(x))
+	var bottom=lerpf(heights[k+897],heights[k+898],x-int(x))
+	return lerpf(top,bottom,z-int(z))
+
+func suspension(dt,accel,distance):
+	rotation_wheel=wrapf(rotation_wheel-distance/.317,-PI,PI)
+	var levels=Vector4.ZERO
+	for i in 4:
+		var wheel=wheels[i]
+		var point=car.to_global(wheel.position)
+		levels[i]=road_height(point)-car.position.y
+		wheel.position.y=.317+levels[i]
+		wheel.rotation=Vector3(rotation_wheel,steering if i%2==0 else 0.,0.)
+	var rise=(levels.x+levels.z-levels.y-levels.w)*.5
+	var crossfall=(levels.z+levels.w-levels.x-levels.y)*.5
+	var blend=1.-exp(-dt*12.)
+	chassis.position.y=lerpf(chassis.position.y,levels.dot(Vector4.ONE)*.25,blend)
+	chassis.rotation.x=lerpf(chassis.rotation.x,atan2(rise,2.686)+clampf(accel*.002,-.033,.02),blend)
+	chassis.rotation.z=lerpf(chassis.rotation.z,atan2(crossfall,1.558)+steering*minf(abs(speed)*.007,.102),blend)
+
+# Kinematic bicycle, steering travel, engine drag, braking and hill resistance.
+func drive(dt,throttle,steer,brake):
+	var v=absf(speed)
+	var limit=lerpf(.53,.14,smoothstep(3.,19.,v))
+	steering=move_toward(steering,-steer*limit,dt*(1.9 if absf(steer)<.01 else 1.38))
+	var opposing=throttle*speed<0
+	var forward=-car.basis.z
+	var front=road_height(car.position+forward*1.343)
+	var back=road_height(car.position-forward*1.343)
+	var slope=clampf((front-back)/2.686,-.32,.32)
+	if brake or opposing:
+		speed=move_toward(speed,0.,dt*(12.5 if brake else 8.))
+	else:
+		var acceleration=throttle*(5.8 if throttle>0 else 3.4)
+		var resistance=.58+.0095*v*v
+		if throttle!=0 or v>.05:
+			speed+=dt*(acceleration-9.81*slope)
+		speed=move_toward(speed,0.,resistance*dt)
+		speed=clampf(speed,-6.,22.)
+	var yaw=speed*tan(steering)/2.686
+	var grip=8.4/maxf(v,1.)
+	car.rotation.y+=clampf(yaw,-grip,grip)*dt
+	car.velocity=-car.basis.z*speed+Vector3.DOWN*2
+	if absf(speed)>1:heading=lerp_angle(heading,car.rotation.y,minf(dt*4,1))
+
+func motion(dt,throttle,steer,brake,run):
+	var body=car if driving else player
+	var previous=speed
+	if driving:
+		drive(dt,throttle,steer,brake)
+	else:
+		var dir=Vector3(steer,0,-throttle).normalized().rotated(Vector3.UP,heading)
+		player.velocity=dir*(5.6 if run else 2.45)+Vector3.DOWN*2
+		if dir.length_squared()>.1:
+			avatar.rotation.y=lerp_angle(avatar.rotation.y,atan2(-dir.x,-dir.z),minf(dt*13,1))
+		animate_walk(dt,dir.length_squared()>.1,run)
+	cycle.tick(dt,driving,brake or throttle*previous<0)
+	body.move_and_slide()
+	if driving:
+		if body.is_on_wall():speed*=.4
+		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
+	if body.position.x < -169 or body.position.x >717 or body.position.z < -363 or body.position.z>203 or body.position.y < -100:
+		reset()
+		return
+	var target=body.position+Vector3.UP*(1.55 if driving else 1.48)
+	var offset=Vector3(0,sin(pitch),cos(pitch)).rotated(Vector3.UP,heading)*(7.3 if driving else 4.1)
+	var ray=PhysicsRayQueryParameters3D.create(target,target+offset,1,[body.get_rid()])
+	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
+	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
+	if camera.position.distance_to(target)>.05:camera.look_at(target)
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  05     •     "+cycle.time_text()+"   [T]     M mapa"
+	if district.visible:
+		district.actor=body.position
+		district.yaw=car.rotation.y if driving else heading
+		district.behind_wheel=driving
+		district.queue_redraw()
+	if economy:hud.text+="    •    VÝKON"
+	if stats:
+		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    terén %d/42    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size()]
+	if driving:
+		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit po zastavení"%int(abs(speed)*3.6)
+	else:
+		var dist=player.position.distance_to(car.position)
+		hint.text="W A S D  pohyb     Shift  běh     %s     R  návrat     F2  stíny"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
+
+func _physics_process(dt):
+	if busy or test or shots:return
+	stream(car.position if driving else player.position)
+	var active=Input.mouse_mode==Input.MOUSE_MODE_CAPTURED
+	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,not active or Input.is_key_pressed(KEY_SPACE),Input.is_key_pressed(KEY_SHIFT))
+
+func settle(point):
+	prioritize(point)
+	while worker!=-1 or not queue.is_empty() or not terrain.ready_for_view():
+		stream(point)
+		await get_tree().process_frame
+	for row in houses:
+		var distance=location(row).distance_to(focus)
+		var present=resident.has(row[0])
+		if (pinned(row) or distance<188) and not present:return false
+		if not pinned(row) and distance>218 and present:return false
+	for i in terrain.instances.size():
+		var d=terrain.distance_to_tile(i)
+		if d<=terrain.radius and not terrain.active.has(i):return false
+		if d>terrain.radius+terrain.MARGIN and terrain.active.has(i):return false
+	print("STREAM ",focus," houses ",resident.size()," detail ",terrain.active.size())
+	return true
+
+func prepare_still(point):
+	# A still camera can teleport across the map without physics frames.
+	prioritize(point)
+	terrain.flush_still()
+	for row in queue:attach_house(row,decode_house(row))
+	queue.clear()
+
+func verify():
+	if test:
+		cycle.set_hour(21)
+		cycle.tick(.01,true,true)
+		var lit=cycle.lamps[0].visible and cycle.beams[0].visible and cycle.night>.9
+		cycle.set_hour(39)
+		cycle.tick(.01,false,false)
+		if not lit or cycle.lamps[0].visible or cycle.beams[0].visible:
+			get_tree().quit(1)
+			return
+		quality(true)
+		if foliage.is_empty() or foliage[0].visibility_range_end!=34 or get_viewport().msaa_3d!=Viewport.MSAA_DISABLED:
+			get_tree().quit(1)
+			return
+		if not await settle(START):
+			get_tree().quit(1)
+			return
+		quality(false)
+		for point in [Vector3(590,0,-150),Vector3(420,0,65),Vector3(175,0,-130),Vector3(-140,0,95),START]:
+			if not await settle(point):
+				get_tree().quit(1)
+				return
+	if shots:prepare_still(START)
+	await get_tree().physics_frame
+	for i in 12:
+		motion(1./60,0,0,false,false)
+		await get_tree().physics_frame
+	print("START ",player.position," ",car.position," ",player.is_on_floor())
+	if shots:
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot0.jpg",.94)
+		for pose in [[10,16,5,12,17.7],[7,13,16,-4,21],[14,6,22,-4,21],[52,37,48,54,21],[18,-6,9,-26,21],[480,-125,528,-115,13],[430,106,435,82,16]]:
+			cycle.set_hour(pose[4])
+			district.visible=false
+			motion(0.001,0,0,false,false)
+			prepare_still(Vector3(pose[0],0,pose[1]))
+			camera.position=on_floor(Vector3(pose[0],0,pose[1]))+Vector3.UP*2.15
+			camera.look_at(on_floor(Vector3(pose[2],0,pose[3]))+Vector3.UP*3.1)
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(pose[0])+".jpg",.94)
+		prepare_still(car.position)
+		interact()
+		district.hide()
+		cycle.set_hour(22)
+		motion(1./60,0,0,false,false)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot-drive.jpg",.94)
+		district.show()
+		motion(1./60,0,0,false,false)
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot-map.jpg",.94)
+		get_tree().quit()
+		return
+	interact()
+	var origin=car.position
+	for i in 170:
+		motion(1./60,1,.12,false,false)
+		await get_tree().physics_frame
+	var rolling=abs(rotation_wheel)>.001 and steering<0 and wheels[0].rotation.y<0
+	var travel=origin.distance_to(car.position)
+	print("DRIVE ",driving," ",travel," ",car.position)
+	var ok=driving and rolling and travel>10 and car.is_on_floor()
+	for i in 115:
+		motion(1./60,0,0,true,false)
+		await get_tree().physics_frame
+	ok=ok and absf(speed)<.01
+	for i in 45:
+		motion(1./60,-1,0,false,false)
+		await get_tree().physics_frame
+	ok=ok and speed < -1.
+	for i in 20:
+		motion(1./60,0,0,true,false)
+		await get_tree().physics_frame
+	interact()
+	ok=ok and not driving and player.visible
+	for i in 18:
+		motion(1./60,1,0,false,false)
+		await get_tree().physics_frame
+	var mix_total=0.
+	for i in 13:mix_total+=avatar.get_blend_shape_value(i)
+	ok=ok and is_equal_approx(mix_total,1.)
+	for i in 12:
+		motion(1./60,0,0,false,false)
+		await get_tree().physics_frame
+	ok=ok and walk_weight==0.
+	print("CHECK ",ok)
+	get_tree().quit(0 if ok else 1)
