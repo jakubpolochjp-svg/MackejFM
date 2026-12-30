@@ -28,6 +28,7 @@ var task_hud := Label.new()
 var tasks=preload("res://transport_tasks.gd").new()
 var show_tasks=true
 var task_refresh=0.
+var task_train_target=-1
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var district=preload("res://district_map.gd").new()
@@ -1069,6 +1070,7 @@ func race():
 
 func reset():
 	tasks.cancel()
+	task_train_target=-1
 	bus_pilot.deactivate()
 	life.external_bus=null
 	jump_requested=false
@@ -1383,6 +1385,9 @@ func board(express):
 	player.collision_layer=0
 	player.collision_mask=0
 	train.riding=true
+	task_train_target=train.destination
+	var task_line=tasks.RAIL_LINES[0 if task_train_target==1 else 1]
+	tasks.board(task_line,absf(train.distance-train.stations[1-task_train_target]))
 	city_sound.effect("rail_door","train_fx",train.point(train.distance),.38)
 	heading=1.13
 	pitch=.22
@@ -1390,6 +1395,12 @@ func board(express):
 
 func leave_train():
 	if train.dwell<=0:return
+	if task_train_target in [0,1]:
+		var task_line=tasks.RAIL_LINES[0 if task_train_target==1 else 1]
+		var length=absf(train.stations[1]-train.stations[0])
+		var reached=absf(train.distance-train.stations[task_train_target])<.02 and train.destination!=task_train_target
+		if tasks.leave(task_line,reached,length,absf(train.distance-train.stations[1-task_train_target])):city_sound.effect("confirm","ui",Vector3.ZERO,.45)
+	task_train_target=-1
 	train.riding=false
 	city_sound.effect("rail_door","train_fx",train.point(train.distance),.38)
 	var stop=train.platform()
@@ -1475,6 +1486,8 @@ func _unhandled_input(e):
 				if drift.active or (not train.riding and (car.position if driving else player.position).distance_to(drift.origin)<13.):race()
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
+					tasks.cancel()
+					task_train_target=-1
 					train.depart_from(train.destination,25.)
 					prioritize(train.point(train.distance))
 				elif not train.riding and not bus_pilot.riding and not driving and not district.visible and not drift.active and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
@@ -1830,6 +1843,9 @@ func _physics_process(dt):
 		update_city_sound(dt)
 		return
 	if train.riding:
+		if task_train_target in [0,1]:
+			var task_line=tasks.RAIL_LINES[0 if task_train_target==1 else 1]
+			tasks.advance(task_line,absf(train.distance-train.stations[1-task_train_target]),dt)
 		journey(dt)
 		update_city_sound(dt)
 		return

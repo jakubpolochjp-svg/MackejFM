@@ -1,9 +1,13 @@
 extends RefCounted
 # Optional gameplay goals. Progress comes only from actual continuous rides
 # and a successful curb exit. Map jumps, abandonment and replay do not pay.
-const LINES=["309","310"]
+const BUS_LINES=["309","310"]
+const RAIL_LINES=["rail_fm_dobra","rail_dobra_fm"]
+const LINES=BUS_LINES+RAIL_LINES
 const REWARD=80
+const RAIL_REWARD=150
 const TOUR_BONUS=40
+const RAIL_BONUS=100
 const SAVE_PATH="user://transport_progress_v1.cfg"
 var completed: Array[String]=[]
 var active_line=""
@@ -30,7 +34,12 @@ func configure(save_path:String):
 	save_ok=false
 
 func points()->int:
-	return completed.size()*REWARD+(TOUR_BONUS if completed.size()==LINES.size() else 0)
+	var bus_count=0
+	var rail_count=0
+	for line in completed:
+		if line in BUS_LINES:bus_count+=1
+		elif line in RAIL_LINES:rail_count+=1
+	return bus_count*REWARD+rail_count*RAIL_REWARD+(TOUR_BONUS if bus_count==2 else 0)+(RAIL_BONUS if rail_count==2 else 0)
 
 func _read_file(file:String):
 	var cfg=ConfigFile.new()
@@ -85,11 +94,12 @@ func board(line:String,distance:float):
 	active_line=line
 	start_distance=distance
 	previous_distance=distance
-	notice="Úkol: zůstaň v autobusu až do cíle"
+	notice="Úkol: zůstaň ve vlaku až do cíle" if line in RAIL_LINES else "Úkol: zůstaň v autobusu až do cíle"
 
 func advance(line:String,distance:float,dt:float):
 	if active_line.is_empty() or invalid:return
-	if line!=active_line or not is_finite(distance) or not is_finite(dt) or dt<=0. or distance<previous_distance-.01 or distance-previous_distance>maxf(.08,dt*16.+.06):
+	var speed_limit=24. if active_line in RAIL_LINES else 16.
+	if line!=active_line or not is_finite(distance) or not is_finite(dt) or dt<=0. or distance<previous_distance-.01 or distance-previous_distance>maxf(.08,dt*speed_limit+.06):
 		invalid=true
 		return
 	ridden+=maxf(0.,distance-previous_distance)
@@ -111,16 +121,21 @@ func leave(line:String,arrived:bool,length:float,distance:float)->bool:
 	var before=points()
 	completed.append(line)
 	save_ok=save_progress()
-	notice="+%d bodů • %s"%[points()-before,"okruh MHD splněn" if completed.size()==2 else "jízda splněna"]
+	var pair=RAIL_LINES if line in RAIL_LINES else BUS_LINES
+	var pair_done=pair[0] in completed and pair[1] in completed
+	var goal="vlak oběma směry" if line in RAIL_LINES else "okruh MHD splněn"
+	notice="+%d bodů • %s"%[points()-before,goal if pair_done else "jízda splněna"]
 	if not save_ok:notice+=" • uložení se nezdařilo"
 	return true
 
 func message()->String:
 	var outbound="✓" if "309" in completed else "○"
 	var inbound="✓" if "310" in completed else "○"
-	var lines="MÍSTNÍ ÚKOLY  •  %d bodů  •  F5 skrýt\n%s 309 Frýdlantská → Ostravská\n%s 310 Ostravská → Frýdlantská"%[points(),outbound,inbound]
+	var railway_out="✓" if RAIL_LINES[0] in completed else "○"
+	var railway_in="✓" if RAIL_LINES[1] in completed else "○"
+	var lines="MÍSTNÍ ÚKOLY  •  %d bodů  •  F5 skrýt\n%s 309 Frýdlantská → Ostravská\n%s 310 Ostravská → Frýdlantská\n%s Vlak Frýdek-Místek → Dobrá\n%s Vlak Dobrá → Frýdek-Místek"%[points(),outbound,inbound,railway_out,railway_in]
 	if not active_line.is_empty() and not invalid:
-		lines+="\nProbíhá: %s • %.0f m"%[active_line,ridden]
+		lines+="\nProbíhá: %s • %.0f m"%["vlak" if active_line in RAIL_LINES else active_line,ridden]
 	elif not notice.is_empty():lines+="\n"+notice
-	else:lines+="\nM → Y: zkušební jízda • E výstup v cíli"
+	else:lines+="\nM → Y MHD • M → 9 vlak • E výstup"
 	return lines

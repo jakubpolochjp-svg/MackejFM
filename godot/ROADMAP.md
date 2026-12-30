@@ -1247,3 +1247,16 @@ změna linky, opakování, uložení/načtení i poškozený soubor.
 Integrovaná jízda oběma směry při 30 a 60 Hz: 80 → 200 bodů,
 panel F5, M pauza, E výstup, reset a opětovné načtení.
 Žádná změna rozlohy, žádný Windows/GPU render ani FPS.
+
+
+### Etapa 17 / vlakové úkoly
+Frýdek-Místek → Dobrá a Dobrá → Frýdek-Místek: 150 bodů
+za každý dokončený směr, 100 za oba. Celkem 400 za vlak,
+600 za všechny čtyři dopravní úkoly. Uložení prvních MHD
+úkolů je nadále kompatibilní. Sledován celý skutečný
+úsek 5 282,3445 m v každém směru, nikoli odjezd z mapy
+nebo teleport mezerníkem; kredit až při výstupu v cíli.
+Pro pokračování bez výstupu do opačného směru zůstává
+starý úkol neodměněn; otevření mapy pozastaví simulaci.
+Aktualizovaný jednotkový test pro smíšené profily a
+integrované kontroly fyziky, výstupu a opětovného nástupu.

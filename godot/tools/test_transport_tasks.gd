@@ -5,6 +5,10 @@ func travel(t,line):
 	t.board(line,0.)
 	for i in 3000:t.advance(line,(i+1)*.1666666667,1./60.)
 	return t.leave(line,true,500.,500.)
+func rail_travel(t,line):
+	t.board(line,0.)
+	for i in 15000:t.advance(line,(i+1)*.35,1./60.)
+	return t.leave(line,true,5250.,5250.)
 func run():
 	var temp="user://test_transport_%d.cfg"%Time.get_ticks_usec()
 	var t=Tasks.new();t.configure(temp)
@@ -25,6 +29,11 @@ func run():
 	final.configure(temp);assert(final.points()==80 and final.notice.contains("zálohy"))
 	assert(travel(final,"310") and final.points()==200 and final.save_ok)
 	var restored=Tasks.new();restored.configure(temp);assert(restored.points()==200)
+	restored.board("rail_fm_dobra",0.);restored.advance("rail_fm_dobra",5250.,1./60.);assert(not restored.leave("rail_fm_dobra",true,5250.,5250.))
+	assert(rail_travel(restored,"rail_fm_dobra") and restored.points()==350)
+	assert(rail_travel(restored,"rail_dobra_fm") and restored.points()==600)
+	assert(not rail_travel(restored,"rail_dobra_fm") and restored.points()==600)
+	var mixed=Tasks.new();mixed.configure(temp);assert(mixed.points()==600 and mixed.completed.size()==4)
 	for suffix in ["",".tmp",".bak"]:
 		if FileAccess.file_exists(temp+suffix):DirAccess.remove_absolute(ProjectSettings.globalize_path(temp+suffix))
 	print("PASS transport task reward, aborted and skipped rides, duplicate, save, reload, corrupted-primary recovery")
