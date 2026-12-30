@@ -59,7 +59,7 @@ func stop_benchmark()->bool:
 		notice="Měření se nepodařilo uložit"
 		notice_left=6.
 		return false
-	f.store_csv_line(PackedStringArray(["elapsed_s","frame_ms","mode","economy","width","height","npc_cars","npc_walkers"]))
+	f.store_csv_line(PackedStringArray(["elapsed_s","frame_ms","mode","economy","window_width","window_height","npc_cars","npc_walkers"]))
 	for row in rows:f.store_csv_line(PackedStringArray(row))
 	f.close()
 	notice="Uloženo: "+output.get_file()

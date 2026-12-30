@@ -1859,7 +1859,7 @@ func _process(dt):
 	if not active:
 		frame_monitor.pause();frame_hud.hide();return
 	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
-	frame_monitor.observe(Time.get_ticks_usec(),true,mode,economy,Vector2i(get_viewport().get_visible_rect().size),life.vehicles.size(),life.walkers.size())
+	frame_monitor.observe(Time.get_ticks_usec(),true,mode,economy,DisplayServer.window_get_size(),life.vehicles.size(),life.walkers.size())
 	frame_hud.visible=frame_monitor.enabled and (stats or frame_monitor.recording or frame_monitor.notice_left>0.)
 	frame_hud_refresh+=dt
 	if frame_hud_refresh>=.25:

@@ -15,7 +15,7 @@
 
 Pokud chceš testovat souvislou trasu bez zácp, v F10 vypni „Živý provoz a chodci“; vlastní auto, vlak a pilotní autobus zůstávají. Výchozí režim je normální živé město.
 
-Mapa má zmrazený rozsah 33,62 km²; nejde o celé správní území. 18 herních zvukových efektů, čtyři transportní úkoly (600 bodů), místní uložení a 2 krátké zkušební úseky MHD. Vlak je funkční v obou směrech. Některé budovy mají pouze zástupné fasády. Celá silniční cesta mezi Místkem a Dobrou funguje bez NPC, s živým provozem v opačném směru a při některých fyzikálních frekvencích zůstávají zácpy. Aktuální výsledek min. 30 FPS na tvém PC ani grafika Windows nejsou ještě ověřeny; F3/F9 jsou tu právě pro tento test. Podrobnosti viz ROADMAP a release kontrola.
+Mapa má zmrazený rozsah 33,62 km²; nejde o celé správní území. 18 herních zvukových efektů, čtyři transportní úkoly (600 bodů), místní uložení a 2 krátké zkušební úseky MHD. Vlak je funkční v obou směrech. Některé budovy mají pouze zástupné fasády. Celá silniční cesta mezi Místkem a Dobrou funguje bez NPC, s živým provozem v opačném směru a při některých fyzikálních frekvencích zůstávají zácpy. Aktuální výsledek min. 30 FPS na tvém PC ani grafika Windows nejsou ještě ověřeny; F3/F9 jsou tu právě pro tento test. Podrobnosti viz [ROADMAP](ROADMAP.md) a [kontrola vydání a návod k playtestu](RELEASE-2026-12-30-1800.md).
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 

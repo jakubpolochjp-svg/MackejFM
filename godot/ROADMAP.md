@@ -1291,7 +1291,7 @@ F3: cca 10 sekund skutečných wall-clock časů process snímků,
 průměr, minimum, 1% low, P95 ms a počet snímků delších než
 33,333 ms; nejpomalejší snímky se nezahazují. F9: 30 aktivních
 sekund nebo ruční ukončení do unikátního CSV s časem, režimem,
-kvalitou, rozlišením a počty NPC. Mapa, nastavení a arkáda
+kvalitou, rozměrem skutečného klientského okna a počty NPC. Mapa, nastavení a arkáda
 se nezapočítávají. Headless a automatické testy monitor vypínají.
 Jednotková kontrola známých intervalů, dlouhého záseku, pauzy,
 1% low a CSV; hlavní scéna při testovací injekci ověřila F9,
@@ -1315,3 +1315,18 @@ Předběžný čistý root ZIP z 159f932 prošel importem a hlavním
 CHECK true také v oficiálním cílovém Godot 4.7.2-stable
 (ed1daf0bf; SHA256 staženého oficiálního linux ZIPu ověřen vůči
 metadata GitHub vydání). Windows/GPU render ještě nezměřen.
+
+### Etapa 18 / předvydávací regrese
+Čistý kořenový projekt `159f932` (Godot 4.8 headless) 121
+scénářů: 115 prošlo přímo, 4 opakována se správnými
+parametry izolovaných fixture a prošla, 2 známé dlouhé
+jízdy s provozem zadrženy, tedy 119/121. Novější `ec5d9b9`
+v oficiálním cílovém Godot 4.7.2: 24/24 základních a 95/97
+doplňkových scénářů, celkem 119/121. Pouze dvě známé zácpy,
+ne chyba importu. Obě jízdy bez NPC po 13 566 postupových
+metrech při 30 a 60 Hz, normal forward60 6 952 m s 14 NPC,
+0 bočních/NPC kontaktů. F9 ukládá skutečnou velikost okna.
+Návod, pokrytí, limity a výsledek kontrol v
+`RELEASE-2026-12-30-1800.md`; reprodukční ZIP auditor
+`tools/release_audit.py` byl ověřen proti přesnému root a
+prefixovanému GitHub-style ZIPu i záměrně vadnému balíčku.
