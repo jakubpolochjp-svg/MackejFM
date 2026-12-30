@@ -39,6 +39,7 @@ var south=preload("res://height_patch.gd").new()
 var south_ready=false
 var south_buildings=preload("res://south_buildings.gd").new()
 var south_buildings_ready=false
+var south_population=preload("res://south_population.gd").new()
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
@@ -149,7 +150,9 @@ func nature():
 	# Share the silhouette across the map and cull the leaf clusters by block.
 	var blocks={}
 	var canopy=[]
-	for t in data[2]+JSON.parse_string(FileAccess.get_file_as_string("res://world/groves.fm")):
+	var all_trees=data[2]+JSON.parse_string(FileAccess.get_file_as_string("res://world/groves.fm"))
+	if south_ready and south_population.ready:all_trees.append_array(south_population.tree_rows)
+	for t in all_trees:
 		var p=Vector3(t[0],0,t[1])-ORIGIN
 		p.y=ground(p.x,p.z)
 		var h=clampf(t[2],3,16)
@@ -266,6 +269,7 @@ func prioritize(point):
 		south_ready=false
 		district.patch_atlas=null
 		district.south_available=false
+		life.disable_south_population()
 	if south_ready and south_buildings_ready:south_buildings.follow(Vector2(focus.x,focus.z))
 	nearby_trees(focus)
 	region.track(focus)
@@ -393,6 +397,10 @@ func _ready():
 	district.atlas=east.overview
 	add_child(life)
 	life.initialize()
+	if south_ready and south_buildings_ready:
+		if south_population.initialize("res://world/patches/south14/life",south):
+			life.extend_population(south_population)
+		else:push_warning("South population data rejected; retaining validated terrain and buildings")
 	add_child(train)
 	train.initialize(assets)
 	for i in range(0,train.route.size(),20):

@@ -323,3 +323,43 @@ tras při 30 Hz: 16 759 m, 0 neúspěšných; živé nájezdy 487 m,
 arkády, 57 mostních paprsků, mapy, vlaku a `--check` prošly.
 Toto jsou fyzikální testy; fyzické Windows FPS a vizuální QA
 zůstávají otevřené. Vydání godot-hrat beze změny.
+
+### Etapa 14 / jižní vegetace a živý provoz
+`tools/south_life.py` reprodukovatelně vybírá původní veřejné
+mapové záznamy, nikoli nová geodetická data. Z 371 kandidátů
+326 prošlo odstupem od vody, půdorysů i cest, zůstalo 259
+po prostorově rovnoměrném omezení hustoty přibližně o 30 %.
+Sdílený strom používá standardní blízkou listovou vrstvu,
+vzdálenější siluetu a streamované kmenové kolize. 259 skutečných
+kmenových paprsků ve scéně prošlo, nejvýš 12 přítomných skupin.
+Skutečné dřeviny ani přesná místa jednotlivých stromů nejsou
+ověřena; jde o stávající mapové vzorky vegetace.
+
+Z 314 směrových silničních segmentů vyšly 3 spojité okruhy,
+1 138 jednometrových vzorků. Šest kandidátů zadrženo pro
+blízkost staveb, jeden pro ostrý/úzký průběh. Chodci mají 15
+samostatných tras, 2 326 vzorků z veřejných pěších cest; pěší
+cesty nejsou používány automobily. Vše ověřeno vůči vodní masce,
+terénní výšce, půdorysům a stromům. Nové soubory v
+`world/patches/south14/life` mají hash zdrojové mapy, povrchů,
+půdorysů a vlastních souborů; loader kontroluje součty, hranice,
+délku tras a výšku. Chybná data populaci nezapojí. Pokud se
+rozšíření zakáže během hry, nové trasy a NPC se uvolní, původní
+indexy zůstanou.
+
+`tools/test_south_population.gd` projel všechny 3 NPC okruhy
+(1 138 m), 651 fyzikálních kontrol objemu bez zásahu stromu či
+budovy, pohyb po snímku do 0,194 m; chodci se na konci všech
+15 tras skutečně otočí bez přeskoku. Běžný jižní rozpočet 6 aut
+a 9 chodců, úsporný 3/5, max. 2 auta na okruh. Hustší původní
+test 14 aut měl vzájemné blokování na sdíleném uzlu, proto
+oddělený menší rozpočet odpovídá velikosti výřezu. Původní
+limit 14/13 mimo nový výřez zůstává. `tools/test_south_live_drives.gd`
+ověřil 3 průjezdy 738 m s aktivní dopravou při 30 a 60 Hz,
+nejvýš 4 současná auta při těchto jízdách, 0 dotyků s NPC,
+maximální odchylka 0,91 m. V běžné simulaci ověřen limit 6/9
+a zmenšení v úsporném režimu. Při fyzikálním testu povrchu
+a budov zůstaly předchozí kolize funkční. Zatím žádné nové
+linkové autobusy, semafory ani certifikace reálné dopravní logiky.
+Grafická kvalita, slyšitelný mix a výkon na Windows stále
+neověřeny; hratelná větev nezměněna.

@@ -7,6 +7,9 @@ var vehicles=[]
 var walkers=[]
 var lanes=[]
 var paths=[]
+var south_rect=Rect2()
+var south_lane_start=-1
+var south_path_start=-1
 var cars_at={}
 var people_at={}
 var fleet=[]
@@ -41,6 +44,7 @@ class Agent:
 	var near=false
 	var brake=false
 	var order=0
+	var route_index=-1
 	var forward=Vector3.FORWARD
 	func sample(d):
 		var s=fposmod(d,route.size())
@@ -49,16 +53,61 @@ class Agent:
 func cell(p):
 	return Vector2i(floori(p.x/STEP),floori(p.z/STEP))
 
+func append_route(points:PackedVector3Array,routes,index,interval):
+	var length=points.size()
+	for i in range(5,length-4,interval):
+		var key=cell(points[i])
+		if not index.has(key):index[key]=[]
+		index[key].append(Vector2i(routes.size(),i))
+	routes.append(points)
+
 func read_paths(file,routes,index,interval):
 	var stream=FileAccess.open("res://world/"+file+".fm",FileAccess.READ)
 	while stream.get_position()<stream.get_length():
 		var length=stream.get_32()
 		var points=stream.get_buffer(length*12).to_vector3_array()
-		for i in range(5,length-4,interval):
-			var key=cell(points[i])
-			if not index.has(key):index[key]=[]
-			index[key].append(Vector2i(routes.size(),i))
-		routes.append(points)
+		append_route(points,routes,index,interval)
+
+func extend_population(data):
+	if not data.ready:return
+	south_lane_start=lanes.size()
+	south_path_start=paths.size()
+	var b=data.manifest.rect
+	south_rect=Rect2(Vector2(b[0]-1110,b[1]-1070),Vector2(b[2]-b[0],b[3]-b[1]))
+	for route in data.vehicle_routes:append_route(route,lanes,cars_at,32)
+	for route in data.pedestrian_routes:append_route(route,paths,people_at,17)
+
+func disable_south_population():
+	if south_lane_start<0:return
+	for i in range(vehicles.size()-1,-1,-1):
+		var a=vehicles[i]
+		if a.route_index>=south_lane_start:
+			vehicles.remove_at(i)
+			remove_child(a.root)
+			crossing_limits.erase(a)
+			pool.append(a)
+	for i in range(walkers.size()-1,-1,-1):
+		var a=walkers[i]
+		if a.route_index>=south_path_start:
+			walkers.remove_at(i)
+			a.root.queue_free()
+	for key in cars_at.keys():
+		var keep=[]
+		for ref in cars_at[key]:
+			if ref.x<south_lane_start:keep.append(ref)
+		if keep.is_empty():cars_at.erase(key)
+		else:cars_at[key]=keep
+	for key in people_at.keys():
+		var keep=[]
+		for ref in people_at[key]:
+			if ref.x<south_path_start:keep.append(ref)
+		if keep.is_empty():people_at.erase(key)
+		else:people_at[key]=keep
+	lanes.resize(south_lane_start)
+	paths.resize(south_path_start)
+	south_lane_start=-1
+	south_path_start=-1
+	south_rect=Rect2()
 
 func initialize():
 	rng.seed=417390
@@ -87,13 +136,14 @@ func make_car():
 	agent.root.add_child(agent.view)
 	return agent
 
-func spawn_car(path,offset):
+func spawn_car(path,offset,route_index=-1):
 	var a=pool.pop_back() if not pool.is_empty() else make_car()
 	crossing_limits.erase(a)
 	a.order=counter
 	a.variant=counter%4
 	counter+=1
 	a.route=path
+	a.route_index=route_index
 	a.at=offset
 	a.cruise=rng.randf_range(7.6,11.8)
 	a.speed=a.cruise*.6
@@ -109,9 +159,10 @@ func spawn_car(path,offset):
 	add_child(a.root)
 	vehicles.append(a)
 
-func spawn_person(path,offset):
+func spawn_person(path,offset,route_index=-1):
 	var a=Agent.new()
 	a.route=path
+	a.route_index=route_index
 	a.at=offset
 	a.variant=counter%24
 	counter+=1
@@ -127,6 +178,10 @@ func spawn_person(path,offset):
 func populate(people,jump,actor,parked):
 	var list=walkers if people else vehicles
 	var max_count=(6 if economy else 13) if people else (7 if economy else 14)
+	# Three short, partly shared suburban loops must not fill to the
+	# downtown budget. Retain the original caps outside this rectangle.
+	var south=south_lane_start>=0 and south_rect.has_point(Vector2(focus.x,focus.z))
+	if south:max_count=min(max_count,(5 if economy else 9) if people else (3 if economy else 6))
 	var radius=(55. if economy else 84.) if people else (112. if economy else 168.)
 	for i in range(list.size()-1,-1,-1):
 		var a=list[i]
@@ -154,7 +209,13 @@ func populate(people,jump,actor,parked):
 	if jump:options.sort_custom(func(a,b):return a.z<b.z)
 	var budget=max_count if jump else 2
 	for candidate in options:
-		var route=routes[int(candidate.x)]
+		var route_index=int(candidate.x)
+		if not people and south_lane_start>=0 and route_index>=south_lane_start:
+			var same=0
+			for a in vehicles:
+				if a.route_index==route_index:same+=1
+			if same>=2:continue
+		var route=routes[route_index]
 		var offset=int(candidate.y)
 		var spot=route[offset]
 		if spot.distance_to(actor)<8 or spot.distance_to(parked)<6:continue
@@ -164,8 +225,8 @@ func populate(people,jump,actor,parked):
 				clear=false
 				break
 		if not clear:continue
-		if people:spawn_person(route,offset)
-		else:spawn_car(route,offset)
+		if people:spawn_person(route,offset,route_index)
+		else:spawn_car(route,offset,route_index)
 		budget-=1
 		if list.size()>=max_count or budget<=0:break
 
