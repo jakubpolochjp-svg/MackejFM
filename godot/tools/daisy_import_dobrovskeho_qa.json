@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "sourceCommit": "2797c238e449a7c8bc57481793f96ec4e8dbb31f",
+  "baseProject": "658dfa0b09c0a7e3a7def26b8a0efad65783e458",
+  "modelSelection": "Manual special review of single Dobrovskeho 1950, original fallback collision replaced by exact external source geometry and low legal-envelope barrier, no gated siblings included.",
+  "groups": [],
+  "sourceGroupQA": {
+    "batch-190": {
+      "selectedStandalone": "BP-20198752"
+    }
+  },
+  "changedFallbackBlocks": [
+    "suburb_26_17"
+  ],
+  "models": [
+    {
+      "mapId": "OB.91730136",
+      "modelId": "BP-20198752",
+      "address": "Dobrovského 1950, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "d2eec93ae573c12f70c17426dd4fe1b281e0e89b61ad62787457319fbb18a10d",
+      "gzipSHA256": "1cb8e622555a97592454981697687cd7bc4de9abc7efa1f3b28fd0e1adbf0c42",
+      "packedSHA256": "356b9c2d0ae0e5f6664f630cd38d13f8ff072e070f4a7a7f3d4d12d02c7178d9",
+      "slot": 768,
+      "pivot": [
+        1439.220269781024,
+        -18.725296020507812,
+        617.1041478621621
+      ],
+      "mapIoU": 0.9123717808797686,
+      "otherOverlaps": [],
+      "terrainOffsetM": 0.0,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 12,
+      "texturedSurfaces": 11,
+      "triangles": 430,
+      "farTriangles": 430,
+      "bounds": [
+        -6.460171222686768,
+        -0.23999999463558197,
+        -8.448149681091309,
+        7.369133472442627,
+        9.590190887451172,
+        6.516543388366699
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.23,
+          "metallic": 0.0
+        }
+      },
+      "replacementCollision": {
+        "mapId": "OB.91730136",
+        "slot": 768,
+        "pivot": [
+          1439.220269781024,
+          -18.725296020507812,
+          617.1041478621621
+        ],
+        "file": "collision_OB.91730136.fm",
+        "sha256": "dc26845088b048bf82fd761955a911dfe087cc982b8188eb85c112bf1696c595",
+        "triangles": 464,
+        "sourceOnlyAreaM2": 5.499553558947606,
+        "oldOnlyAreaM2": 6.6215807300239815,
+        "sourceOnlyProbeXZ": [
+          1433.4067626880496,
+          617.8184868366773
+        ],
+        "roadMaskSamplesClear": 132
+      },
+      "roofProbeXZ": [
+        1439.8404569892473,
+        617.55
+      ],
+      "wallProbeXZ": [
+        [
+          1430.6908182285038,
+          616.1068030380839
+        ],
+        [
+          1435.6227878476643,
+          616.9287979746107
+        ]
+      ],
+      "wallEdgeXZ": [
+        1433.65,
+        616.5999999999999
+      ],
+      "fallbackHeightM": 3.4000000000000004
+    }
+  ]
+}

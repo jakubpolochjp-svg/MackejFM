@@ -1563,3 +1563,8 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 ## Blok 36 – dvojice Jiřího z Poděbrad 714/715
 - Dvě již existující veřejné studie z přesné společné geometrické kontroly přidány jako atomická dvojice (2 293 vizuálních trojúhelníků). Kvůli nízkému IoU starých mapových hmot samostatně nahrazeny pouze kolize dvou vlastníků, podle původní WFS právní hranice a externí geometrie. 220 zdrojových kontrolních vzorků bez konfliktu s jízdním či vodním rastrem.
 - Ostatní kolizní trojúhelníky bloku zůstávají přesně shodné, oba zdrojové-only body mají skutečnou fyzickou střechu. 30/60 Hz: čtyři kolizní paprsky, dvě skutečná zastavení chůze, atomická viditelnost a opětovné načtení. 919 detailních modelů. Source-only veřejné studie, ne tvrzení o přesném zaměření reality.
+
+
+## Blok 37 – Dobrovského 1950
+- Poslední samostatná veřejná studie bez explicitního release gate z kontrolovaného indexu. 430 vizuálních trojúhelníků, 11 zdrojových obrazových textur a původní roughness skla .23. 464 selektivních zdrojových kolizních trojúhelníků, nulový cizí mapový překryv/132 vzorků bez kolize s rastry. Dva další členové manifestu zůstávají zadržení.
+- Fyzická střecha ve zdrojové-only oblasti a stěna, skutečné zastavení postavy 30/60 Hz a přesná zachovaná kolize ostatních budov v bloku. 920 detailních modelů. Žádné tvrzení o přesném as-built modelu nebo Windows FPS.

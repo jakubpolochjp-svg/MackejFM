@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 36 – přesné dva společné modely Jiřího z Poděbrad.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 37 – původní model Dobrovského 1950.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -29,6 +29,10 @@ Z původního fungujícího HTML přímo převzato **14 již detailně zpracovan
 ## Etapa 36 – Jiřího z Poděbrad 714 a 715
 
 Dvě existující veřejné studie Daisy přeneseny atomicky, s původní přesnou společnou spárou, geometrií a materiály. Zde se starý mapový půdorys neshodoval (IoU 79,65 % a 90,88 %). Místo zachování chybného kolizního kvádru jsou odstraněny výhradně původní kolizní trojúhelníky těchto dvou vlastníků, vloženy skutečné zdrojové externí kolizní plochy a nízká hranice legálního půdorysu. Nezměněná kolizní geometrie všech ostatních budov v bloku byteově shodná v pořadí trojúhelníků. Ověřená původní veřejná studie a právní hranice, 220 vzorků bez konfliktu s mapovanou silnicí či vodou; dva nové body fyzicky funkční i tam, kde chyběl dřívější proxy půdorys. 2 293 detailních vizuálních trojúhelníků, celkem 919 detailních objektů v registru. Při 30/60 Hz čtyři skutečné kolizní dotazy a dvě chůze proti zdi, společné načtení/odnačtení. Zdrojové GLB beze změny. Windows/GPU a 30 FPS stále neověřeny.
+
+## Etapa 37 – Dobrovského 1950
+
+Veřejná existující samostatná pracovní studie Daisy, zdrojový GLB a gzip shoda SHA; zachováno 11 původních textur a sklo s původní roughness .23. Vizuální geometrie 430 trojúhelníků. Původní mapový proxy půdorys měl shodu IoU 91,24 %, proto je použit stejný přesný selektivní mechanismus jako u 714/715: pouze vlastní kolizní trojúhelníky nahrazeny 464 trojúhelníky zdrojového exteriéru a nízké obrysové hranice. 132 zdrojových kontrolních vzorků bez konfliktu s mapovanou silnicí či vodou, žádný překryv jiného mapového domu, kolizní geometrie ostatních vlastníků beze změny. Fyzický dotaz na střechu v oblasti chybějícího původního proxy, dotaz na zeď i skutečné zastavení chůze ověřeny při 30/60 Hz. Celkem 920 detailních objektů. Další dva modely ze stejného zdrojového manifestu jsou zadržené a nebyly importovány. Windows/GPU a 30 FPS neověřeno.
 
 ## Co vyzkoušet nejdřív
 
