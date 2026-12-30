@@ -6,6 +6,16 @@ Hratelný projekt pro Godot 4.7.2 na Windows. Po importu už hra nepotřebuje p�
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
 
+## Prototyp 11 • Frýda Drift
+
+Na mapě stiskni M a pak horní číslici 0. Dostaneš se rovnou za volant upraveného kupé Hrom ’69 pod estakádou. Při běžné cestě městem se můžeš přiblížit ke svítícímu autu u Frýdy na 13 m a stisknout G.
+
+* W a S ovládají plyn, brzdu a zpátečku. A a D zatáčejí. V zatáčce krátce podrž mezerník a smyk vyrovnej řízením.
+* Čas 75 sekund začíná rozjezdem. Tyrkysová je aktuální brána, zlatá ukazuje následující. Šipka nahoře ukazuje směr jízdy k bráně.
+* Přibližuj se smykem rychlostí alespoň 14,4 km/h. Body získáš až při průjezdu správným směrem do 1,35 s od smyku. Souvislé průjezdy násobí skóre až pětkrát. Náraz ruší rozjetou sérii. Po desáté bráně pokračuj znovu první.
+* G opakuje výzvu. R ji zruší a vrátí tě na náměstí. M otevře mapu. Při opuštění tratě o více než 55 m od cílové brány se pokus ukončí bez rekordu.
+* Osobní rekord se ukládá po vypršení času v Godotu do user://fryda.cfg na daném počítači. Žebříček není síťový. Během výzvy je běžná doprava a pohyb chodců pozastavený. V této verzi zůstává na mapě 4 420 nových pouličních světel.
+
 ## Prototyp 10
 
 Stiskem T přidáš tři hodiny. Vyzkoušej přechod přes západ slunce do noci na náměstí i v ulicích. Obloha používá jednu sdílenou texturu oblačnosti a hvězd. Nad mapou přibylo 4 422 lamp ve skupinách podle ulic. Polohy jsou odhadnuté z průběhu komunikací, stožáry jsou bez kolize. Kromě historických luceren na náměstí svítí do vozovky vždy nejvýš šest nejbližších nových lamp, s F4 jen tři. Vzdálenější mají jen svítící těleso.
