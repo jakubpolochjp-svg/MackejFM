@@ -1330,3 +1330,190 @@ Návod, pokrytí, limity a výsledek kontrol v
 `RELEASE-2026-12-30-1800.md`; reprodukční ZIP auditor
 `tools/release_audit.py` byl ověřen proti přesnému root a
 prefixovanému GitHub-style ZIPu i záměrně vadnému balíčku.
+
+
+### Etapa 19 / mapový přesun a automobilové výlety
+Diagnostika Godot 4.7.2 na prvním pohybu po přenosu do nové
+kolizní oblasti ukázala 43,6 ms v move_and_slide, nikoli
+v HUD nebo výpočtu řízení. Nehýbající test_move přenese
+tuto jednorázovou práci do explicitní krátké obrazovky
+načítání: v izolovaném testu ~44–55 ms, následující
+move_and_slide ~0,1 ms. Nejde o odstranění nákladů ani
+FPS GPU. Při načítání se nepohybuje hráč nebo vlak a
+nezapočítává se měření aktivních snímků. Nástup do vlaku,
+pilot MHD, drift a běžné ovládání zůstávají bez změny.
+Fyzické testy mapového klikání, zrušení, 30/60 Hz,
+uloženého měření a normálních transportních misí prošly.
+Dva automobilové výlety používají shodný ověřený zdrojový
+trasový soubor silniční cesty Místek–Dobrá (SHA a počet
+vzorků z manifestu, `world/car_tour.fm`). Devět/osm
+postupných širokých kontrolních bodů, spojitý fyzický
+pohyb, minimální délka, zastavení v cíli; teleport/reset/
+opuštění auta nezíská odměnu. V mapě tyrkysová trasa a bod.
+250 bodů za směr +100 bonus. Oddělený soubor postupu auta
+zachová zpětnou kompatibilitu staršího vydání 18:00.
+Jednotkově ověřen neplatný přesun, duplicity, lokální uložení
+i byte-identická starší transportní data. V hlavní fyzice
+Godot 4.7.2 oba celé směry bez NPC při 30 i 60 Hz prošly,
+bez kontaktů (13,52 km skutečné jízdy do zóny cíle,
+250→600 bodů). Živý provoz stále má známé neúplné směry.
+
+Doplňující regrese: při zatížení mohl F9 po přednačtení
+začít měřit ještě před prvním obnoveným fyzikálním krokem.
+Měření nyní zůstane pozastavené až do něj; test se zavěšuje
+na skutečné fyzikální kroky a počká i na více render/physics
+iterací. Ověřeno jednotlivě při 30 Hz a současnými běhy
+30/60 Hz bez pohybu, bez vzorků FPS v pauze a bez změny
+vlaku či MHD.
+Ukazatel automobilové trasy v HUD vybírá nejbližší bod pouze
+v aktuálním úseku kontrolních bodů, hledá pokračování
+45 vzorků dopředu (orientační šipku, nikoli dopravní pokyn).
+Při vzdálení přes 65 m vyzve k otevření mapy a v cíli k
+zastavení. Přerušení se zobrazí pět aktivních sekund.
+
+### Etapa 20 / audit všech 22 MHD úseků a třetí pilot
+Dva archivní směry 309/310 mají 22 úseků délky 17 165,39 m.
+Statické 2,70 × 2,50 × 12,13 m dotazy po vzorcích: 17 úseků bez
+průniku, tři prošly i maskou silnice a vodních ploch, poloměrem
+nejméně 5 m a tříděním sklonů. Dva byly aktivní dříve.
+309 Anenská–Krytý bazén byl fyzikálně přístupný, ale v obou
+živých bězích se zablokoval (327/343 m bez kontaktu), zadržen.
+310 Krytý bazén–Anenská měl dvě hraniční vzorkovací místa
+v masce. Bounded cosine posun 15 bodů až 0,45 m, minimum G=141,
+min. poloměr 5,24 m, přesný hash reprodukován. V hlavní scéně
+M → H projel 537 m při 30 i 60 Hz s 14 NPC, žádný překryv,
+bezpečný nástup/výstup, dveře a interiér. Zkušební jízda bez
+bodů, starší 309/310 mise a lokální profil nemění.
+F9 CSV report: čtyři jednotkové testy a fixture vytvořený
+Godotem s injektovanými intervaly; stejné min/avg/P95/1% low,
+segmentace podle režimu/kvality/rozlišení, validace vstupů.
+Dosud nejde o měření výkonu na Windows. Terén zůstává 33,62 km².
+
+### Etapa 21 / pěší výlet v Místku
+M → U naváže na již ověřený veřejný pěší přístup náměstím
+Svobody, Farním náměstím a U Staré pošty. Zdroj 17 bodů,
+9 postupných cílů, 336,07 m plánovaná polyline; SHA-256
+6c9d9dc629be235168f0cfb083d4957885c7d261ed4935b9402e72473781af1f.
+Ověřeno chůzí v hlavní scéně při 30 a 60 Hz: 333,15/332,93 m,
+14/13 NPC aut/chodců na špičce, nulové NPC kontakty, vstup
+do auta na závěr. Zelený 3D ukazatel a mapa, HUD šipka k bodu.
+Odměna 100 bodů pouze poprvé; teleport, nástup před cílem a
+body ve vzduchu nesplní cíl. Nový `.walk` sidecar, původní
+dopravní i automobilové soubory v testu zůstaly byte-identické.
+Mapa a F10 pauza, panel bez překryvu. Žádné zvětšení mapy ani
+tvrzení o grafice Windows a cílových FPS.
+
+### Etapa 22 / synchronizace textur a sdílení PBR materiálů
+Při paralelním dekódování existovala společná pozice FileAccess
+pro maps.fm: zátěžová QA čtyř vláken na starém kódu prokázala
+3/768 nesouhlasících digestů, JPEG varování, assertion [0,1,1,1].
+Nová krátká mutex sekce chrání seek+read, další chrání slabé
+cache a diagnostické počítadlo. Nezamyká dekódování obrázku
+ani nevytváří render zdroje ve vlákně; main může uploadovat.
+Nový test: 768/768 přesných obrazových digestů z 64 map
+a 128 souběžných uploadů na hlavním vlákně, bez chyb.
+Slabá cache variant podle identity základního materiálu a
+plných alfa/PBR hodnot, bez mutace sdílené báze. Všech 145
+explicitních PBR ploch má totožné parametry; 145 unikátních
+specializovaných materiálů → 3, 142 opětovných použití.
+Dva izolované headless běhy tvorby variant: 26,678→2,225 ms
+a 37,215→3,332 ms (součet operací, ne FPS ani GPU měření).
+Celý katalog 886 modelů/5 609 ploch/4 723 texturovaných/
+401 LOD ploch/3 405 057 trojúhelníků, audit 154 Daisy modelů
+s 1 716 texturovanými a 145 scalar PBR plochami, 16 modelů
+22 BLEND ploch, všechny doložené kontroly prošly.
+
+### Etapa 23 / dostupné nástupiště Dobrá jako pěší mise
+Po běžném výstupu z auta nabídka pěšího úkolu pouze u ověřeného
+přístupu 436173770. 5 bodů od mapové pozice, 4 od přímého
+příjezdu k přístupu; poslední dva konce rampy mají těsnější
+poloměry .8/.65 m, v cíli musí postava dosáhnout horní úrovně
+(±.25 m). Neprojde prostým přesunem pod nástupiště.
+30/60 Hz s 14 NPC od M→6 a E: 57,18/57,09 m po zdrojových
+bodech, 50,71/50,67 m podle skutečného ukazatele, bez kontaktů.
+Spojitá jízda z Místku ~6 930 m bez NPC, zabrzdění a normální
+výstup, další 31,99/32,00 m živou chůzí na nástupiště s až 14 NPC;
+250+50 bodů a žádné boční/NPC kontakty při 30 i 60 Hz.
+Nový oddělený `.station` soubor; unit test ověřil byte-identické
+staré transport, .drive, .walk, unikátní 50 bodů a výškový limit.
+Krátká UI odezva na postupný bod, nikoli nová externí hudba.
+Herní vizuál Windows, skutečné FPS a plné živé silniční průjezdy
+v obou směrech ještě čekají.
+
+### Etapa 24 / uživatelské snímky hry F12
+Pouze ruční F12 v ovládaném Godot viewportu, po frame_post_draw,
+uloží unikátní PNG a vlastní herní kontext JSON do user://fm-screenshots.
+Bez automatického zachycení/publikace, desktopu nebo přepisování.
+F9 přeruší měření jen na výslovný snímek a zápis; další aktivní snímek
+začne nový časový interval. Headless F12 explicitně odmítne fake render.
+Jednotkový test syntetické 8×6 fixture ověřil PNG pixely, JSON, cestu
+a ochranu před přepsáním; skutečný headless F12 potvrdil guard a
+nezměněnou fyziku. Natívní PNG skutečné grafické plochy zatím netestován.
+
+### Etapa 25 / NEON 45
+Q otevře izolovanou abstraktní 2D minihru, T časované 45s kolo,
+R původní volný režim. Po konci zobrazen výsledek, případný
+nový rekord a nabídka opakování, bez dalších vstupů do kola.
+Uložení verzovaného místního maxima se zálohou pouze za
+dokončenou časovku; volný trénink/předčasný odchod nemění maximum.
+Dva původní fiktivní herní efekty a ne-lidské kruhy zůstávají, žádné
+interakce s NPC ani světem. Čas, hráč a vlak v městské hlavní scéně
+45 s nepokročily, návrat obnovil simulaci. F6/F7/F8 a bezpečný
+headless F12 guard i v minihře. Test záznamu, zálohy, původní
+arkády, městského audio a pause/resume prošel.
+
+### Etapa 26 / jízdní rychloměr
+Lehký nativní Control, 268 ×112, vlevo dole nad textem ovládání.
+Čte skutečnou rychlost (km/h), znaménko D/R/N, brzdu; barva a
+pruh, žádná změna pohybu/kolize/geometrie auta. Aktualizuje
+vizuální hodnoty jen při změně rychlosti o 0,5 km/h nebo stavu.
+Skrytí pěšky, mapa/pauza, MHD/vlak, náhled načítání a arkáda.
+Test skutečného startu jízdy, D/R/brzda, bounds a nepřekryv,
+mapa/F10 a mezní režimy prošel; skutečný GPU render neověřen.
+
+### Etapa 27 / nenápadná rada při trvalém propadu FPS
+Dvě navazující pětisekundová okna aktivního wall-clock měření,
+každé alespoň 10 snímků a 20 % pod 30 FPS; jednorázový zásek
+či pauza nesplní. Reset dílčího okna při změně režimu/rozlišení,
+jedna osmivteřinová rada v každém režimu kvality za běh: F4 nebo
+F9. Žádné automatické zásahy do kvality či NPC, žádný zvuk.
+Test injekce dlouhých a krátkých intervalů, mapové pauzy a obou
+režimů, skutečný HUD a nezměněné F9 CSV, pohyb, map prewarm
+a nastavení prošly. Headless FPS údaje nejsou grafický výkon.
+
+### Etapa 28 / volitelně řidší živý provoz
+F10 samostatná volba přibližně poloviny existujících limitů
+NPC, ceil po lokálních omezeních: 14/13→7/7, economy 7/6→4/3.
+Výchozí plný provoz beze změny. Vypnutí celého provozu a
+opětovné zapnutí zachová volbu. Skutečné kliknutí, screen
+bounds 580×614, persistence a návrat defaults prošly.
+Řidší režim: oba dopředné Místek→Dobrá testy 6 952/6 955
+vzorků, 30/60 Hz, NPC peak 7, nulový boční/NPC kontakt.
+Zpáteční stále zácpy; podle navazujícího běhu 804–817 nebo 4 201 vzorků. Nezaměňovat za úplné
+vyřešení křižovatek ani fyzické FPS na Windows.
+
+### Etapa 29 / diagnostika tras a kontextová rada při blokaci
+Audit všech 242 základních NPC tras, 192 528 bodů. 0 středů mimo
+silniční masku, 4 189 vzorků konzervativní obálky mimo masku;
+rastr není fyzická kolizní ani právní kontrola. V okruhu 30 m
+kolem dvojice známých konfliktů u Dobré (trasy 4,5,19,20,72)
+jsou všechny dotčené obálky uvnitř masky; dynamické vzájemné
+čekání zůstává pravděpodobným problémem. Nový malý rezervační
+experiment v obou frekvencích vyvolal 3 NPC kontakty, zadržen.
+Volitelná kontextová rada při 2,5 s trvalém stání s plynem,
+bez brzdy a s vozidlem v příštích 2/4/6 metrech. Žádné úpravy
+řízení/kolizí, pouze text, okamžitě mizí při odjezdu/odbrzdění
+či v pauze. Test skutečných orientovaných obálek a časování.
+
+## Blok 30 — stabilní prostorový dopravní zvuk
+- Dva omezené zdroje svázané s konkrétními NPC; 8m hystereze výběru, řízené zesílení/ztichnutí a plynulá změna výšky tónu. Bez změny původních otisků PCM a dopravní fyziky.
+- Ověřený test směsi, reálné scény při 30/60 Hz, původní zvukové routování a mute. Skutečný mix ve sluchátkách/reproduktorech ještě neověřen.
+- Experiment s omezením počtu NPC na dvě auta i na každé základní smyčce zhoršil průjezdnost, proto zůstává mimo hru. Změna nesmí ovlivnit původní provoz.
+- `test_drift` před opravou prokazatelně hlásil 1 osiřelý Node3D při ukončení. Prázdný uzel parked je od vytvoření dítětem drift scény, stejný test ve verbose režimu bez úniku.
+
+## Blok 30 – město a fyzika před misemi (19:07–19:15 CET)
+1. Zahušťovat vzhled a kvalitu existujícího Frýdku, Místku a nádraží Dobrá. Rozsah 33,619968 km² neměnit. Integrovat ověřené Daisy modely s přesnými zdrojovými hashi, páry, kolizemi a materiály.
+2. Fyzika volného hraní: postava, auto, motorka, fiktivní arkádový vrtulník/letadlo, padák a herní efekty. Nejprve ověřit existující Godot a přenést bezpečné chybějící režimy.
+3. Vychytávky a další mise až po fyzice a městě; dřívější úkoly se nerozbíjejí.
+
+První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturovaných povrchů, 107 771 trojúhelníků, celkem 900 detailních objektů. Pět atomických skupin, jednoznačná mapa, 28 fyzikálních průsečíků a 14 fyzických chodeckých kontaktů při 30 i 60 Hz; odnačtení a obnovení. Zdrojové GLB zůstávají nedotčeny. Nepřesnost maskových kolizních hmot je přiznaná, skutečný Windows/GPU render a 30 FPS neověřeny.

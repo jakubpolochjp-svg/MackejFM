@@ -6,7 +6,7 @@ func run():
 	var s=preload("res://city_audio.gd").new()
 	root.add_child(s)
 	s.initialize()
-	assert(s.banks.size()==18 and s.emitters.size()==14)
+	assert(s.banks.size()==18 and s.emitters.size()==15)
 	for name in bank.SPECS:
 		var stream:AudioStreamWAV=s.banks[name]
 		var pcm=stream.data

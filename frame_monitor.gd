@@ -17,8 +17,18 @@ var benchmark_target=30.
 var output=""
 var notice=""
 var notice_left=0.
+# Advisory only: never change quality or simulation without the player.
+var advisory_seen={}
+var advisory_seconds=0.
+var advisory_bad=0
+var advisory_frames=0
+var advisory_runs=0
+var advisory_mode=""
+var advisory_text=""
+var advisory_left=0.
 func configure(real_window:bool):
 	enabled=real_window
+	advisory_seen.clear();advisory_text="";advisory_left=0.
 	clear_window()
 func clear_window():
 	history.clear()
@@ -26,8 +36,12 @@ func clear_window():
 	previous_us=0
 	refresh=0.
 	reading={}
+	reset_advisory_window()
+func reset_advisory_window():
+	advisory_seconds=0.;advisory_bad=0;advisory_frames=0;advisory_runs=0;advisory_mode=""
 func pause():
 	previous_us=0
+	reset_advisory_window()
 func summarize(samples:Array)->Dictionary:
 	if samples.is_empty():return {}
 	var ordered=samples.duplicate();ordered.sort()
@@ -65,6 +79,26 @@ func stop_benchmark()->bool:
 	notice="Uloženo: "+output.get_file()
 	notice_left=10.
 	return true
+func observe_advisory(ms:float,mode:String,eco:bool,resolution:Vector2i):
+	advisory_left=maxf(0.,advisory_left-ms/1000.)
+	if resolution.x<=0 or resolution.y<=0:return
+	var key="eco" if eco else "normal"
+	var context=key+"|"+mode+"|"+str(resolution)
+	if advisory_mode!=context:
+		reset_advisory_window();advisory_mode=context
+	if advisory_seen.has(key):return
+	advisory_seconds+=ms/1000.;advisory_frames+=1
+	if ms>GOAL_MS:advisory_bad+=1
+	# Require two consecutive 5 active-second windows with repeated missed
+	# frames, not one cold-load spike or a pause. Never change quality itself.
+	if advisory_seconds>=5.:
+		if advisory_frames>=10 and float(advisory_bad)/advisory_frames>=.2:advisory_runs+=1
+		else:advisory_runs=0
+		advisory_seconds=0.;advisory_frames=0;advisory_bad=0
+		if advisory_runs>=2:
+			advisory_seen[key]=true;advisory_left=8.
+			advisory_text="Výkon: F9 uloží záznam" if eco else "Výkon: zkus F4 úsporný režim"
+
 func observe(now_us:int,active:bool,mode:String,eco:bool,resolution:Vector2i,cars:int,walkers:int):
 	if not enabled:return
 	if not active:
@@ -84,6 +118,7 @@ func observe(now_us:int,active:bool,mode:String,eco:bool,resolution:Vector2i,car
 		reading=summarize(history)
 		refresh=0.
 	notice_left=maxf(0.,notice_left-ms/1000.)
+	observe_advisory(ms,mode,eco,resolution)
 	if recording:
 		elapsed+=ms/1000.
 		rows.append(["%.4f"%elapsed,"%.4f"%ms,mode,"1" if eco else "0",str(resolution.x),str(resolution.y),str(cars),str(walkers)])
@@ -96,5 +131,6 @@ func label_text()->String:
 		title+="\nPrůměr %.1f  |  minimum %.1f FPS\n1%% low %.1f FPS  |  P95 %.1f ms\nPod 30 FPS: %d / %d snímků"%[reading.avg,reading.min,reading.low1,reading.p95,reading.below,reading.count]
 	if recording:title+="\nF9 • měřím %.1f / %.0f s"%[elapsed,benchmark_target]
 	elif notice_left>0.:title+="\n"+notice
+	elif advisory_left>0.:title+="\n"+advisory_text
 	else:title+="\nF9 • uložit 30 s měření do CSV"
 	return title

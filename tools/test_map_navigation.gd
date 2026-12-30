@@ -49,10 +49,10 @@ func run():
 	var train=game.train.distance;var p=game.player.position
 	for i in 12:await physics_frame
 	assert(train==game.train.distance and p==game.player.position)
-	assert(layout()==26)
+	assert(m.bus_extra_available and layout()==27)
 	# No click action on empty section, tab correctly changes street labels.
 	click(Vector2(5,5));assert(m.visible and m.page==0)
-	select(KEY_TAB);assert(m.visible and m.page==1 and layout()==26)
+	select(KEY_TAB);assert(m.visible and m.page==1 and layout()==27)
 	select(KEY_TAB);assert(m.page==0)
 	select(KEY_M);assert(not m.visible and Input.mouse_mode==initial_mouse)
 	var key_names=[KEY_P,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_J,KEY_L,KEY_K,KEY_O,KEY_I]
@@ -91,14 +91,16 @@ func run():
 		press(KEY_M);select(KEY_TAB);assert(m.selected_bus_line()=="310");select(KEY_Y)
 		assert(game.bus_pilot.riding and game.bus_pilot.current_line=="310" and game.bus_pilot.body.get_instance_id()==bus_body_id and game.bus_pilot.model_line=="310")
 		game.reset()
+	press(KEY_M);select(KEY_H);assert(game.bus_pilot.riding and game.bus_pilot.current_line=="310_anenska" and game.bus_pilot.line_number()=="310" and game.bus_pilot.body.get_instance_id()==bus_body_id and not m.visible)
+	game.reset()
 	press(KEY_M);select(KEY_9);assert(game.train.riding and not m.visible)
 	game.reset()
 	press(KEY_M);select(KEY_0);assert(game.drift.active and not m.visible)
 	game.reset()
 	press(KEY_M)
-	m.dobraeast_available=false;assert(row_for(KEY_O).is_empty() and layout()==25)
+	m.dobraeast_available=false;assert(row_for(KEY_O).is_empty() and layout()==26)
 	press(KEY_O);assert(m.visible and not game.driving)
 	m.dobraeast_available=true
 	press(KEY_M);assert(not m.visible)
-	print("PASS map 26 rows per page, 28 actual list destination clicks, marker, observed headless cursor state, train, drift, page, pause, closed/disabled targets and keyboard; ",switches)
+	print("PASS map 27 rows per page including additional MHD pilot, 28 actual list destination clicks, marker, observed headless cursor state, train, drift, page, pause, closed/disabled targets and keyboard; ",switches)
 	game.queue_free();await process_frame;quit()

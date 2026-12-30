@@ -12,6 +12,7 @@ var shadows_box=CheckButton.new()
 var stats_box=CheckButton.new()
 var tasks_box=CheckButton.new()
 var traffic_box=CheckButton.new()
+var sparse_box=CheckButton.new()
 var status=Label.new()
 var resume_button=Button.new()
 var defaults_button=Button.new()
@@ -34,8 +35,11 @@ func initialize(owner_game):
 	var cap=Label.new();cap.text="Hlasitost";row.add_child(cap)
 	volume_slider.min_value=0.;volume_slider.max_value=100.;volume_slider.step=5.;volume_slider.size_flags_horizontal=Control.SIZE_EXPAND_FILL;volume_slider.custom_minimum_size.x=200
 	row.add_child(volume_slider);volume_label.custom_minimum_size.x=48;row.add_child(volume_label)
-	for entry in [[mute_box,"Ztlumit zvuk"],[economy_box,"Úsporná grafika"],[shadows_box,"Dynamické stíny"],[stats_box,"Technické údaje a FPS"],[tasks_box,"Panel místních úkolů"],[traffic_box,"Živý provoz a chodci (vypnout pro test trasy)"]]:
+	for entry in [[mute_box,"Ztlumit zvuk"],[economy_box,"Úsporná grafika"],[shadows_box,"Dynamické stíny"],[stats_box,"Technické údaje a FPS"],[tasks_box,"Panel místních úkolů"]]:
 		entry[0].text=entry[1];box.add_child(entry[0])
+	var traffic_row=HBoxContainer.new();box.add_child(traffic_row)
+	traffic_box.text="Živý provoz";traffic_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL;traffic_row.add_child(traffic_box)
+	sparse_box.text="Méně aut a chodců";sparse_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL;traffic_row.add_child(sparse_box)
 	var help=Label.new();help.text="WASD pohyb  •  E nastoupit/vystoupit  •  M mapa\nMezerník skok/brzda  •  F2 stíny  •  F4 kvalita\nF5 úkoly  •  F6 ztlumit  •  F7/F8 hlasitost\nF9 30 s měření výkonu do CSV"
 	help.add_theme_font_size_override("font_size",15)
 	box.add_child(help);box.add_child(status)
@@ -48,7 +52,9 @@ func initialize(owner_game):
 	shadows_box.toggled.connect(func(v):if not syncing:game.sun.shadow_enabled=v)
 	stats_box.toggled.connect(func(v):if not syncing:game.stats=v)
 	tasks_box.toggled.connect(func(v):if not syncing:game.show_tasks=v)
-	traffic_box.toggled.connect(func(v):if not syncing:game.life.set_population_enabled(v))
+	traffic_box.toggled.connect(func(v):
+		if not syncing:game.life.set_population_enabled(v);sparse_box.disabled=not v)
+	sparse_box.toggled.connect(func(v):if not syncing:game.life.set_sparse_traffic(v))
 	defaults_button.pressed.connect(restore_defaults)
 	resume_button.pressed.connect(close)
 	hide()
@@ -61,6 +67,8 @@ func sync():
 	stats_box.button_pressed=game.stats
 	tasks_box.button_pressed=game.show_tasks
 	traffic_box.button_pressed=game.life.population_enabled
+	sparse_box.button_pressed=game.life.sparse_traffic
+	sparse_box.disabled=not game.life.population_enabled
 	syncing=false
 func _change_volume(v):
 	volume_label.text="%d %%"%roundi(v)

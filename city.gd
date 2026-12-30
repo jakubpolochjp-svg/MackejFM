@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="18 • 30.12.2026"
+const BUILD_LABEL="30 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -17,6 +17,7 @@ var chassis:MeshInstance3D
 var rotation_wheel=0.
 var steering=0.
 var speed = 0.0
+var traffic_wait=preload("res://traffic_wait.gd").new()
 var heading = 0.0
 var pitch = 0.15
 var stride = 0.0
@@ -24,17 +25,27 @@ var jump_requested=false
 const WALK_GRAVITY=18.0
 const JUMP_SPEED=5.4
 var hud := Label.new()
+var drive_dashboard=preload("res://drive_dashboard.gd").new()
 var hint := Label.new()
 var task_hud := Label.new()
 var tasks=preload("res://transport_tasks.gd").new()
+var road_task=preload("res://road_trip_task.gd").new()
+var walk_task=preload("res://walk_task.gd").new()
+var walk_marker=Label3D.new()
+var walk_marker_index=-1
 var show_tasks=true
 var task_refresh=0.
 var task_train_target=-1
 var preferences=preload("res://game_preferences.gd").new()
 var settings=preload("res://settings_menu.gd").new()
 var frame_monitor=preload("res://frame_monitor.gd").new()
+var screenshot=preload("res://screenshot_capture.gd").new()
 var frame_hud=Label.new()
 var frame_hud_refresh=0.
+var travel_phase=0
+var travel_resume_pending=false
+var travel_label=Label.new()
+var travel_warmup_us=0
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var district=preload("res://district_map.gd").new()
@@ -495,6 +506,25 @@ var resident={}
 var replacement_mask=Image.create(1024,1,false,Image.FORMAT_R8)
 var replacement_texture=ImageTexture.create_from_image(replacement_mask)
 var mask_dirty=false
+# Reviewed adjacent model groups switch from fallback to detailed exteriors
+# together. The original verified collision proxies stay active.
+var atomic_model_groups=JSON.parse_string(FileAccess.get_file_as_string("res://world/daisy_import_groups.fm"))
+func pair_members(id):
+	for pair in atomic_model_groups:
+		if id in pair:return pair
+	return []
+func model_visible(id):
+	if not resident.has(id):return false
+	for member in pair_members(id):
+		if not resident.has(member):return false
+	return true
+func refresh_pair_visibility(id):
+	var group=pair_members(id)
+	if group.is_empty():return
+	for member in group:
+		var visible_now=model_visible(member)
+		if resident.has(member):resident[member].visible=visible_now
+		replace_block(by_id[member],visible_now)
 
 func replace_block(row,enabled):
 	if row.size()<8:return
@@ -542,7 +572,8 @@ func attach_house(row,result):
 		shape(body,hull,Vector3.ZERO)
 	add_child(body)
 	resident[row[0]]=body
-	replace_block(row,true)
+	if pair_members(row[0]).is_empty():replace_block(row,true)
+	else:refresh_pair_visibility(row[0])
 
 const CELL=96.
 var sectors={}
@@ -589,6 +620,7 @@ func prioritize(point):
 			replace_block(row,false)
 			resident[key].queue_free()
 			resident.erase(key)
+			refresh_pair_visibility(key)
 	var lo=sector(focus-Vector3(188,0,188))
 	var hi=sector(focus+Vector3(188,0,188))
 	for x in range(lo.x,hi.x+1):
@@ -918,6 +950,10 @@ func _ready():
 		if district.bus_return_available:
 			district.bus_return_route=bus_pilot.preview_points("310")
 			district.bus_return_start=district.bus_return_route[0]
+		district.bus_extra_available=bus_pilot.route_options.has(bus_pilot.EXTRA_KEY)
+		if district.bus_extra_available:
+			district.bus_extra_route=bus_pilot.preview_points(bus_pilot.EXTRA_KEY)
+			district.bus_extra_start=district.bus_extra_route[0]
 	for i in range(0,train.route.size(),20):
 		district.rail_world.append(train.route[i])
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
@@ -989,6 +1025,16 @@ func _ready():
 	add_child(city_sound)
 	city_sound.initialize()
 	tasks.configure("" if test or shots or DisplayServer.get_name()=="headless" else tasks.SAVE_PATH)
+	road_task.initialize()
+	walk_task.initialize()
+	add_child(walk_marker)
+	walk_marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	walk_marker.font_size=42
+	walk_marker.pixel_size=.018
+	walk_marker.outline_size=8
+	walk_marker.modulate=Color("d9efa5")
+	walk_marker.visibility_range_end=85.
+	walk_marker.hide()
 	reset()
 	interface()
 	preferences.configure("" if test or shots or DisplayServer.get_name()=="headless" else preferences.PATH)
@@ -1035,7 +1081,7 @@ func animate_walk(dt,moving,run):
 func interface():
 	var layer=CanvasLayer.new()
 	add_child(layer)
-	for label in [hud,hint,task_hud,frame_hud]:
+	for label in [hud,hint,task_hud,frame_hud,travel_label]:
 		layer.add_child(label)
 		var panel=StyleBoxFlat.new()
 		panel.bg_color=Color("0c1a21dd")
@@ -1055,10 +1101,20 @@ func interface():
 	task_hud.add_theme_font_size_override("font_size",14)
 	task_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	task_hud.text=tasks.message()
-	frame_hud.position=Vector2(830,276)
+	frame_hud.position=Vector2(830,352)
 	frame_hud.add_theme_font_size_override("font_size",14)
 	frame_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	frame_hud.hide()
+	travel_label.position=Vector2(435,310)
+	travel_label.text="NAČÍTÁM OKOLÍ…  •  chvíli počkej"
+	travel_label.add_theme_font_size_override("font_size",24)
+	travel_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	travel_label.hide()
+	layer.add_child(drive_dashboard)
+	drive_dashboard.position=Vector2(22,524)
+	drive_dashboard.size=drive_dashboard.PANEL
+	drive_dashboard.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	drive_dashboard.hide()
 	layer.add_child(district)
 	district.position=Vector2(778,22)
 	district.size=district.PANEL_SIZE
@@ -1094,6 +1150,15 @@ func race():
 	pitch=.15
 
 func reset():
+	traffic_wait.reset()
+	drive_dashboard.hide()
+	road_task.cancel()
+	walk_task.cancel()
+	walk_marker.hide()
+	walk_marker_index=-1
+	travel_resume_pending=false
+	travel_phase=0
+	travel_label.hide()
 	tasks.cancel()
 	task_train_target=-1
 	bus_pilot.deactivate()
@@ -1181,6 +1246,9 @@ func interact():
 			player.visible=true
 			driving=false
 			speed=0
+			if walk_task.begin_station(player.position,train.dobra_access):
+				road_task.cancel()
+				update_walk_marker()
 			break
 
 func visit(index):
@@ -1248,7 +1316,7 @@ func bus_journey(dt):
 		var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 		camera.position=origin+delta if hit.is_empty() else hit.position+hit.normal*.15
 		if camera.position.distance_to(origin)>.05:camera.look_at(origin)
-	hud.text="MHD "+bus_pilot.current_line+" • "+bus_pilot.current_from.to_upper()+" → "+bus_pilot.current_to.to_upper()+" • ZKUŠEBNÍ ÚSEK"
+	hud.text="MHD "+bus_pilot.line_number()+" • "+bus_pilot.current_from.to_upper()+" → "+bus_pilot.current_to.to_upper()+" • ZKUŠEBNÍ ÚSEK"+(" / bez bodů" if bus_pilot.current_line==bus_pilot.EXTRA_KEY else "")
 	if bus_pilot.arrived:hint.text=bus_pilot.current_to+(" • E vystoupit • M mapa" if bus_pilot.door_open>.9 else " • otevírám dveře")
 	elif bus_pilot.dwell>0.:hint.text=bus_pilot.current_from+" • odjezd za %d s • E vystoupit"%ceili(bus_pilot.dwell)
 	elif bus_pilot.blocked:hint.text="Autobus čeká na volnou cestu • M mapa"
@@ -1264,6 +1332,20 @@ func visit_mistek_center():
 	car.rotation.y=mistek_square.car_yaw
 	player.position=on_floor(mistek_square.pedestrian_start)
 	prioritize(player.position)
+	walk_task.initialize()
+	walk_task.begin(player.position)
+	update_walk_marker()
+	suspension(1.,0.,0.)
+
+# Plain free-play access to the actual imported model area, no task or points.
+func visit_daisy_models():
+	district.hide()
+	reset()
+	car.position=on_floor(district.DAISY_START)
+	car.rotation.y=district.DAISY_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
 	suspension(1.,0.,0.)
 
 func visit_south():
@@ -1460,6 +1542,10 @@ var map_previous_mouse=Input.MOUSE_MODE_VISIBLE
 func map_visibility_changed():
 	task_hud.visible=show_tasks and not district.visible
 	if district.visible:
+		travel_resume_pending=false
+		travel_phase=0
+		travel_label.hide()
+	if district.visible:
 		map_previous_mouse=Input.mouse_mode
 		district.pointer=Vector2(-1,-1)
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
@@ -1474,7 +1560,10 @@ func map_action(key:int):
 			if entry.key==key:available=true;break
 		if not available:return true
 	if key>=KEY_1 and key<=KEY_8:
-		visit(key-KEY_1+district.page*8)
+		var stop_index=key-KEY_1+district.page*8
+		visit(stop_index)
+		if driving and stop_index in [2,5]:road_task.begin(0 if stop_index==2 else 1,car.position)
+		request_travel_warmup()
 		return true
 	match key:
 		KEY_M:district.hide()
@@ -1482,7 +1571,10 @@ func map_action(key:int):
 		KEY_0:race()
 		KEY_9:board(true)
 		KEY_Y:visit_bus_pilot(district.selected_bus_line())
+		KEY_H:
+			if district.bus_extra_available:visit_bus_pilot(bus_pilot.EXTRA_KEY)
 		KEY_U:visit_mistek_center()
+		KEY_F:visit_daisy_models()
 		KEY_P:visit_south()
 		KEY_Z:visit_west()
 		KEY_X:visit_westnorth()
@@ -1496,7 +1588,15 @@ func map_action(key:int):
 		KEY_O:visit_dobraeast()
 		KEY_I:visit_dobranorth()
 		_:return false
+	if key in [KEY_U,KEY_F,KEY_P,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_J,KEY_L,KEY_K,KEY_O,KEY_I] and not district.visible:request_travel_warmup()
 	return true
+
+func request_travel_warmup():
+	if bus_pilot.riding or train.riding or drift.active:return
+	travel_phase=2
+	travel_resume_pending=true
+	travel_label.show()
+	frame_monitor.pause()
 
 func _unhandled_input(e):
 	if busy or test or shots:return
@@ -1504,6 +1604,12 @@ func _unhandled_input(e):
 		if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode in [KEY_F10,KEY_ESCAPE]:settings.close()
 		return
 	if practice.active:
+		if e is InputEventKey and e.pressed and not e.echo:
+			match e.physical_keycode:
+				KEY_F6:city_sound.toggle_mute();save_preferences();return
+				KEY_F7:city_sound.set_volume(city_sound.volume-.1);save_preferences();return
+				KEY_F8:city_sound.set_volume(city_sound.volume+.1);save_preferences();return
+				KEY_F12:capture_gameplay();return
 		practice.handle_input(e)
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
@@ -1521,10 +1627,11 @@ func _unhandled_input(e):
 				elif not train.riding and not bus_pilot.riding and not driving and not district.visible and not drift.active and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 					jump_requested=true
 			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-			KEY_R: reset()
+			KEY_R: reset();request_travel_warmup()
 			KEY_BACKSPACE: rescue_requested=true
 			KEY_E:
 				if not drift.active:interact()
+			KEY_F12: capture_gameplay()
 			KEY_F11: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 			KEY_M:
 				district.page=0
@@ -1818,6 +1925,12 @@ func recover():
 func map_frame():
 	var at=train.point(train.distance)
 	district.train=at
+	district.drive_route_active=road_task.active
+	district.drive_route_world=road_task.preview if road_task.active else PackedVector3Array()
+	district.drive_next=road_task.next_point()
+	district.walk_route_active=walk_task.active
+	district.walk_route_world=walk_task.points if walk_task.active else PackedVector3Array()
+	district.walk_next=walk_task.next_point()
 	district.bus_pilot_active=bus_pilot.active
 	if bus_pilot.active:district.bus_pilot_position=bus_pilot.body.position
 	district.actor=bus_pilot.body.position if bus_pilot.riding else (at if train.riding else (car.position if driving else player.position))
@@ -1828,21 +1941,58 @@ func map_frame():
 
 func update_city_sound(dt,run=false,brake=false):
 	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
-	var traffic_pos=actor
-	var traffic_speed=-1.
-	var nearest=70.*70.
+	var traffic_sources=[]
 	for agent in life.vehicles:
-		var distance=agent.root.position.distance_squared_to(actor)
-		if distance<nearest:
-			nearest=distance
-			traffic_pos=agent.root.position
-			traffic_speed=agent.speed
+		if agent.root.position.distance_squared_to(actor)<70.*70.:
+			traffic_sources.append({"id":agent.order,"pos":agent.root.position,"speed":agent.speed})
 	var hard=city_sound.hard_surface(actor)
 	var patch=patch_at(Vector2(actor.x,actor.z))
 	if patch!=null:
 		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
-	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding)
+	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,actor,-1.,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding,traffic_sources)
+
+func update_walk_marker():
+	if not walk_task.active:
+		walk_marker.hide();walk_marker_index=-1;return
+	if walk_marker_index!=walk_task.index:
+		walk_marker_index=walk_task.index
+		var p=walk_task.next_point()
+		walk_marker.position=(p if walk_task.task_id==walk_task.STATION_ID else on_floor(p))+Vector3.UP*2.35
+		walk_marker.text="◆  %d/%d"%[walk_task.index+1,walk_task.checkpoints.size()]
+	walk_marker.visible=not district.visible
+
+func update_walk_task(dt):
+	var previous=walk_task.index
+	var id=walk_task.advance(player.position,not driving and not train.riding and not bus_pilot.riding and not drift.active,player.is_on_floor(),dt)
+	if not id.is_empty() and tasks.award_walk(id):city_sound.effect("confirm","ui",Vector3.ZERO,.45)
+	elif walk_task.active and walk_task.index>previous:city_sound.effect("ui","ui",Vector3.ZERO,.19)
+	update_walk_marker()
+
+func update_road_task(dt):
+	var previous=road_task.checkpoint
+	var id=road_task.advance(car.position,driving,speed,dt)
+	if not id.is_empty() and tasks.award_drive(id):city_sound.effect("confirm","ui",Vector3.ZERO,.45)
+	elif road_task.active and road_task.checkpoint>previous:city_sound.effect("ui","ui",Vector3.ZERO,.19)
+
+func capture_gameplay():
+	if screenshot.pending:return
+	if not screenshot.available():
+		rescue_note="Snímek: headless grafiku nevykresluje";note_left=3.;return
+	screenshot.pending=true
+	frame_monitor.pause()
+	# Capture only after the actual rendered viewport frame has completed.
+	await RenderingServer.frame_post_draw
+	if not is_inside_tree() or not screenshot.pending:return
+	var image=get_viewport().get_texture().get_image()
+	var base=screenshot.make_base(int(Time.get_unix_time_from_system()),Time.get_ticks_msec())
+	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
+	var mode="arcade" if practice.active else ("bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk")))
+	var meta={"gameBuild":BUILD_LABEL,"mode":mode,"economy":economy,"gameHour":cycle.hour,"actor":[actor.x,actor.y,actor.z],"camera":[camera.position.x,camera.position.y,camera.position.z],"windowPixels":[DisplayServer.window_get_size().x,DisplayServer.window_get_size().y]}
+	if screenshot.save_image(image,base,meta):
+		rescue_note="Snímek uložen • fm-screenshots/"+screenshot.last_path.get_file()
+	else:rescue_note="Snímek se nepodařilo uložit"
+	note_left=5.;screenshot.pending=false;frame_monitor.pause()
 
 func toggle_frame_benchmark():
 	if not frame_monitor.enabled:
@@ -1854,13 +2004,17 @@ func toggle_frame_benchmark():
 		frame_monitor.begin_benchmark(file)
 
 func _process(dt):
-	if busy or test or shots or not frame_monitor.enabled:return
-	var active=not district.visible and not settings.active and not practice.active
+	if busy or test or shots:return
+	# Let at least one process/render opportunity show the loading label
+	# before a cold broadphase query, even with multiple physics substeps.
+	if travel_phase==2:travel_phase=1
+	if not frame_monitor.enabled:return
+	var active=not district.visible and not settings.active and not practice.active and travel_phase==0 and not travel_resume_pending and not screenshot.pending
 	if not active:
 		frame_monitor.pause();frame_hud.hide();return
 	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
 	frame_monitor.observe(Time.get_ticks_usec(),true,mode,economy,DisplayServer.window_get_size(),life.vehicles.size(),life.walkers.size())
-	frame_hud.visible=frame_monitor.enabled and (stats or frame_monitor.recording or frame_monitor.notice_left>0.)
+	frame_hud.visible=frame_monitor.enabled and (stats or frame_monitor.recording or frame_monitor.notice_left>0. or frame_monitor.advisory_left>0.)
 	frame_hud_refresh+=dt
 	if frame_hud_refresh>=.25:
 		frame_hud_refresh=0.
@@ -1870,20 +2024,51 @@ func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
 	if settings.active:
+		traffic_wait.reset()
+		drive_dashboard.hide()
+		walk_marker.hide()
 		city_sound.set_paused(true)
 		return
 	task_hud.visible=show_tasks and not district.visible and not practice.active
 	task_refresh+=dt
 	if task_refresh>=.2:
 		task_refresh=0.
-		task_hud.text=tasks.message()
+		var road_message=road_task.message(-car.basis.z)
+		var walk_message=walk_task.message(Vector3.FORWARD.rotated(Vector3.UP,heading))
+		var guidance=walk_message if not walk_message.is_empty() else road_message
+		task_hud.text=tasks.message()+("\n"+guidance if not guidance.is_empty() else "")
 	if practice.active:
+		traffic_wait.reset()
+		drive_dashboard.hide()
+		walk_marker.hide()
 		practice.tick(dt)
 		return
 	if district.visible:
+		traffic_wait.reset()
+		drive_dashboard.hide()
+		walk_marker.hide()
 		city_sound.set_paused(true)
 		map_frame()
 		return
+	if travel_phase>0:
+		traffic_wait.reset()
+		drive_dashboard.hide()
+		city_sound.set_paused(true)
+		frame_monitor.pause()
+		if travel_phase==2:return
+		var body=car if driving else player
+		stream(body.position)
+		var warm_start=Time.get_ticks_usec()
+		body.test_move(body.transform,Vector3.DOWN*.45)
+		travel_warmup_us=Time.get_ticks_usec()-warm_start
+		travel_phase=0
+		travel_label.hide()
+		return
+	# A render may occur several times before the first resumed 30 Hz
+	# simulation tick. Start measuring only with the resumed game.
+	if travel_resume_pending:
+		travel_resume_pending=false
+		frame_monitor.pause()
 	if rescue_requested:recover()
 	note_left=maxf(0.,note_left-dt)
 	train.tick(dt)
@@ -1894,11 +2079,15 @@ func _physics_process(dt):
 		bus_pilot.tick(self,dt)
 		if bus_pilot.arrived and not was_arrived:city_sound.effect("bus_door","bus_fx",bus_pilot.body.position,.35)
 	if bus_pilot.riding:
+		drive_dashboard.hide()
+		if walk_task.active:walk_task.cancel("Pěší úkol přerušen");update_walk_marker()
 		tasks.advance(bus_pilot.current_line,bus_pilot.distance,dt)
 		bus_journey(dt)
 		update_city_sound(dt)
 		return
 	if train.riding:
+		drive_dashboard.hide()
+		if walk_task.active:walk_task.cancel("Pěší úkol přerušen");update_walk_marker()
 		if task_train_target in [0,1]:
 			var task_line=tasks.RAIL_LINES[0 if task_train_target==1 else 1]
 			tasks.advance(task_line,absf(train.distance-train.stations[1-task_train_target]),dt)
@@ -1909,7 +2098,15 @@ func _physics_process(dt):
 	var active=Input.mouse_mode==Input.MOUSE_MODE_CAPTURED
 	var braking=not active or Input.is_key_pressed(KEY_SPACE)
 	var running=Input.is_key_pressed(KEY_SHIFT)
-	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,braking,running)
+	var throttle=axis(KEY_W,KEY_S) if active else 0.
+	motion(dt,throttle,axis(KEY_D,KEY_A) if active else 0,braking,running)
+	var near_vehicle=driving and not drift.active and throttle>.35 and not braking and absf(speed)<.8 and life.vehicle_ahead(car.transform)
+	if traffic_wait.observe(dt,driving and not drift.active,throttle,braking,speed,near_vehicle):
+		hint.text="Vozidlo před tebou • S opatrně couvni • F10 méně provozu"
+	drive_dashboard.visible=driving and not drift.active
+	if drive_dashboard.visible:drive_dashboard.update_state(speed,braking)
+	update_road_task(dt)
+	update_walk_task(dt)
 	update_city_sound(dt,running,braking)
 	remember_position()
 	if note_left>0:hint.text=rescue_note
@@ -1921,7 +2118,7 @@ func settle(point):
 		await get_tree().process_frame
 	flush_mask()
 	for row in houses:
-		if row.size()>=8 and (replacement_mask.get_pixel(int(row[7]),0).r>.5)!=resident.has(row[0]):return false
+		if row.size()>=8 and (replacement_mask.get_pixel(int(row[7]),0).r>.5)!=model_visible(row[0]):return false
 		var distance=location(row).distance_to(focus)
 		var present=resident.has(row[0])
 		if (pinned(row) or distance<188) and not present:return false

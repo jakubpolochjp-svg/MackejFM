@@ -1,0 +1,30 @@
+extends SceneTree
+func _init():call_deferred("run")
+func press(ui,key):
+	var e=InputEventKey.new();e.physical_keycode=key;e.pressed=true;ui.handle_input(e)
+func run():
+	var ui=preload("res://arcade_range.gd").new();root.add_child(ui)
+	var file="user://neon-test-%d.cfg"%Time.get_ticks_usec()
+	ui.configure_record(file);ui.begin();var v=Vector2(1280,720)
+	assert(ui.fire(ui.target_position(0,v),v));assert(ui.score==100 and ui.best==0)
+	press(ui,KEY_T);assert(ui.challenge and ui.remaining==45. and ui.score==0)
+	assert(ui.fire(ui.target_position(1,v),v));ui.tick(.3)
+	assert(ui.fire(ui.target_position(2,v),v));assert(ui.score==200)
+	ui.finish();assert(ui.best==0 and not FileAccess.file_exists(file))
+	ui.begin();press(ui,KEY_T);assert(ui.fire(ui.target_position(0,v),v));ui.tick(.3);assert(ui.fire(ui.target_position(3,v),v));ui.tick(44.7)
+	assert(ui.round_done and ui.best==200 and ui.remaining==0. and FileAccess.file_exists(file))
+	assert(not ui.fire(ui.target_position(1,v),v) and not ui.recharge() and not ui.select(1))
+	press(ui,KEY_R);assert(not ui.challenge and not ui.round_done and ui.score==0 and ui.best==200)
+	var fresh=preload("res://arcade_range.gd").new();root.add_child(fresh);fresh.configure_record(file);assert(fresh.best==200)
+	fresh.begin();press(fresh,KEY_T);assert(fresh.fire(fresh.target_position(0,v),v));fresh.tick(45.)
+	assert(fresh.best==200)
+	press(fresh,KEY_T)
+	for i in 3:assert(fresh.fire(fresh.target_position(i,v),v));fresh.tick(.3)
+	fresh.tick(45.);assert(fresh.best==300 and FileAccess.file_exists(file+".bak"))
+	var f=FileAccess.open(file,FileAccess.WRITE);f.store_string("corrupt!");f.close()
+	fresh.configure_record(file);assert(fresh.best==200)
+	for ext in ["",".tmp",".bak"]:
+		if FileAccess.file_exists(file+ext):DirAccess.remove_absolute(ProjectSettings.globalize_path(file+ext))
+	ui.finish();fresh.finish();ui.queue_free();fresh.queue_free();await process_frame
+	print("PASS fictional NEON 45 completion-only record, abandoned/free no record, input locked at time, persisted/backup")
+	quit()

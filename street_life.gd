@@ -32,6 +32,7 @@ var crossing_limits={}
 var crossing_refresh=0.
 var external_bus=null
 var population_enabled=true
+var sparse_traffic=false
 const CROSS_STEP=2.
 const CROSS_SAMPLES=10
 var loader=preload("res://assets.gd").new()
@@ -228,6 +229,7 @@ func populate(people,jump,actor,parked):
 			var cap=(zone.people_low if economy else zone.people) if people else (zone.cars_low if economy else zone.cars)
 			limit=maxi(limit,cap)
 	if limit>=0:max_count=mini(max_count,limit)
+	if sparse_traffic:max_count=ceili(max_count*.5)
 	var radius=(55. if economy else 84.) if people else (112. if economy else 168.)
 	for i in range(list.size()-1,-1,-1):
 		var a=list[i]
@@ -290,6 +292,20 @@ func overlaps(candidate,other):
 		radius+=2.49*(absf(axis.dot(candidate.basis.z))+absf(axis.dot(other.basis.z)))
 		if absf(axis.dot(d))>=radius:return false
 	return true
+
+# Advisory only; conservative current vehicle footprints near the player's
+# next straight metres. It intentionally does not adjust simulation.
+func vehicle_ahead(pose:Transform3D)->bool:
+	for a in vehicles:
+		if a.root.position.distance_squared_to(pose.origin)>13.*13.:continue
+		for offset in [2.,4.,6.]:
+			var probe=pose;probe.origin-=pose.basis.z*offset
+			if overlaps(probe,a.root.transform):return true
+	if external_bus!=null:
+		for offset in [2.,4.,6.]:
+			var probe=pose;probe.origin-=pose.basis.z*offset
+			if bus_overlap(probe,external_bus.pose):return true
+	return false
 
 # Use the actual oriented vehicle footprint, not a 5.2m circular
 # exclusion zone which blocks both lanes even at safe lateral separation.
@@ -557,6 +573,12 @@ func move_person(a,dt,actor,parked):
 
 # Opt-in test drive without NPC cars/walkers. The player's car, train
 # and pilot bus are separate actual systems and are not disabled.
+func set_sparse_traffic(value:bool):
+	if sparse_traffic==value:return
+	sparse_traffic=value
+	refresh=0.
+	crossing_refresh=0.
+
 func set_population_enabled(value:bool):
 	if population_enabled==value:return
 	population_enabled=value

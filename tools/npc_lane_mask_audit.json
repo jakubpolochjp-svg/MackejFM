@@ -1,0 +1,5572 @@
+{
+  "trafficSHA256": "15eb1091d30eed07b1434a96d882c064d5504ecca1d93248157754a42cdc411e",
+  "roadsSHA256": "4a4dfa35cf455df41d1fd98a222b068bc04f1bd47278a3a7c86532c98ce2fc0b",
+  "lanes": [
+    {
+      "lane": 0,
+      "samples": 894,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 1,
+      "samples": 894,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 2,
+      "samples": 916,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 3,
+      "samples": 916,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 4,
+      "samples": 831,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 60,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": 150.0,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 5,
+      "samples": 831,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 60,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": 132.0,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 6,
+      "samples": 914,
+      "badFootprint": 3,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 7,
+      "samples": 914,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 8,
+      "samples": 1379,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 9,
+      "samples": 574,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 10,
+      "samples": 574,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 11,
+      "samples": 777,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 12,
+      "samples": 761,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 13,
+      "samples": 925,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 14,
+      "samples": 925,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 15,
+      "samples": 529,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 16,
+      "samples": 1015,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 17,
+      "samples": 588,
+      "badFootprint": 3,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 18,
+      "samples": 588,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 19,
+      "samples": 988,
+      "badFootprint": 3,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 60,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": 157.0,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 20,
+      "samples": 988,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 60,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": 137.0,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 21,
+      "samples": 2305,
+      "badFootprint": 35,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 22,
+      "samples": 1054,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 7,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 23,
+      "samples": 1054,
+      "badFootprint": 3,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 24,
+      "samples": 518,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 25,
+      "samples": 613,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 26,
+      "samples": 643,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 27,
+      "samples": 1176,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 28,
+      "samples": 2897,
+      "badFootprint": 4,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 29,
+      "samples": 562,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 30,
+      "samples": 562,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 31,
+      "samples": 623,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 32,
+      "samples": 623,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 33,
+      "samples": 386,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 34,
+      "samples": 592,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 35,
+      "samples": 608,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 36,
+      "samples": 608,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 37,
+      "samples": 503,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 38,
+      "samples": 503,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 39,
+      "samples": 440,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 40,
+      "samples": 440,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 41,
+      "samples": 1071,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 42,
+      "samples": 1042,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 43,
+      "samples": 602,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 44,
+      "samples": 2341,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 9,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 45,
+      "samples": 608,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 46,
+      "samples": 608,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 47,
+      "samples": 437,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 48,
+      "samples": 671,
+      "badFootprint": 4,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 49,
+      "samples": 671,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 50,
+      "samples": 712,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 51,
+      "samples": 1036,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 52,
+      "samples": 1041,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 53,
+      "samples": 1500,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 7,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 54,
+      "samples": 1675,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 55,
+      "samples": 1677,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 56,
+      "samples": 410,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 57,
+      "samples": 410,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 58,
+      "samples": 1364,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 59,
+      "samples": 1364,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 60,
+      "samples": 574,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 1,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 61,
+      "samples": 574,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 62,
+      "samples": 269,
+      "badFootprint": 125,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 63,
+      "samples": 269,
+      "badFootprint": 54,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 64,
+      "samples": 1340,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 65,
+      "samples": 1340,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 66,
+      "samples": 748,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 67,
+      "samples": 428,
+      "badFootprint": 428,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 68,
+      "samples": 358,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 69,
+      "samples": 358,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 70,
+      "samples": 412,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 71,
+      "samples": 412,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 72,
+      "samples": 2039,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 60,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": 138.0,
+          "badIndexes": []
+        },
+        {
+          "samples": 61,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": 135.0,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 73,
+      "samples": 434,
+      "badFootprint": 345,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 74,
+      "samples": 697,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 75,
+      "samples": 697,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 76,
+      "samples": 655,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 77,
+      "samples": 500,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 78,
+      "samples": 500,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 79,
+      "samples": 461,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 80,
+      "samples": 698,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 81,
+      "samples": 698,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 82,
+      "samples": 1016,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 83,
+      "samples": 567,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 84,
+      "samples": 250,
+      "badFootprint": 57,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 85,
+      "samples": 396,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 86,
+      "samples": 1100,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 87,
+      "samples": 1100,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 88,
+      "samples": 433,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 89,
+      "samples": 383,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 90,
+      "samples": 383,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 91,
+      "samples": 548,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 92,
+      "samples": 548,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 93,
+      "samples": 1231,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 94,
+      "samples": 674,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 95,
+      "samples": 663,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 96,
+      "samples": 370,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 97,
+      "samples": 370,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 98,
+      "samples": 346,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 99,
+      "samples": 776,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 100,
+      "samples": 776,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 101,
+      "samples": 725,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 102,
+      "samples": 1077,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 103,
+      "samples": 579,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 104,
+      "samples": 308,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 105,
+      "samples": 1219,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 106,
+      "samples": 746,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 107,
+      "samples": 746,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 108,
+      "samples": 955,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 109,
+      "samples": 955,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 110,
+      "samples": 589,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 111,
+      "samples": 316,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 112,
+      "samples": 920,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 113,
+      "samples": 1329,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 114,
+      "samples": 328,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 115,
+      "samples": 328,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 116,
+      "samples": 1050,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 117,
+      "samples": 747,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 118,
+      "samples": 747,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 119,
+      "samples": 427,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 120,
+      "samples": 537,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 121,
+      "samples": 537,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 122,
+      "samples": 1676,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 123,
+      "samples": 1676,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 124,
+      "samples": 940,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 125,
+      "samples": 940,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 126,
+      "samples": 241,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 127,
+      "samples": 621,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 6,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 128,
+      "samples": 3067,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 129,
+      "samples": 3067,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 130,
+      "samples": 487,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 131,
+      "samples": 487,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 132,
+      "samples": 381,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 133,
+      "samples": 510,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 134,
+      "samples": 510,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 135,
+      "samples": 1107,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 136,
+      "samples": 1107,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 137,
+      "samples": 750,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 138,
+      "samples": 647,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 139,
+      "samples": 286,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 140,
+      "samples": 1337,
+      "badFootprint": 7,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 141,
+      "samples": 1393,
+      "badFootprint": 22,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 142,
+      "samples": 366,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 143,
+      "samples": 185,
+      "badFootprint": 97,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 144,
+      "samples": 185,
+      "badFootprint": 112,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 145,
+      "samples": 984,
+      "badFootprint": 3,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 146,
+      "samples": 984,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 147,
+      "samples": 1069,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 148,
+      "samples": 1755,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 149,
+      "samples": 1600,
+      "badFootprint": 3,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 150,
+      "samples": 716,
+      "badFootprint": 3,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 151,
+      "samples": 684,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 152,
+      "samples": 532,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 153,
+      "samples": 532,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 154,
+      "samples": 443,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 155,
+      "samples": 443,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 156,
+      "samples": 1027,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 157,
+      "samples": 449,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 158,
+      "samples": 729,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 159,
+      "samples": 1749,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 160,
+      "samples": 906,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 161,
+      "samples": 2007,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 162,
+      "samples": 1964,
+      "badFootprint": 5,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 163,
+      "samples": 729,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 164,
+      "samples": 1380,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 165,
+      "samples": 1380,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 166,
+      "samples": 332,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 167,
+      "samples": 410,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 168,
+      "samples": 410,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 169,
+      "samples": 248,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 170,
+      "samples": 248,
+      "badFootprint": 6,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 171,
+      "samples": 604,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 172,
+      "samples": 604,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 173,
+      "samples": 1531,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 174,
+      "samples": 1531,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 175,
+      "samples": 1381,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 176,
+      "samples": 1381,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 177,
+      "samples": 548,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 178,
+      "samples": 396,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 179,
+      "samples": 847,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 180,
+      "samples": 438,
+      "badFootprint": 176,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 181,
+      "samples": 730,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 182,
+      "samples": 412,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 183,
+      "samples": 604,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 184,
+      "samples": 604,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 185,
+      "samples": 398,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 186,
+      "samples": 391,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 187,
+      "samples": 235,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 188,
+      "samples": 235,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 189,
+      "samples": 672,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 190,
+      "samples": 672,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 191,
+      "samples": 201,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 192,
+      "samples": 201,
+      "badFootprint": 5,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 193,
+      "samples": 509,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 194,
+      "samples": 1153,
+      "badFootprint": 333,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 195,
+      "samples": 1112,
+      "badFootprint": 355,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 196,
+      "samples": 231,
+      "badFootprint": 150,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 197,
+      "samples": 744,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 198,
+      "samples": 2494,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 199,
+      "samples": 2383,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 200,
+      "samples": 470,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 201,
+      "samples": 307,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 202,
+      "samples": 470,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 203,
+      "samples": 1001,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 204,
+      "samples": 809,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 205,
+      "samples": 516,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 206,
+      "samples": 368,
+      "badFootprint": 3,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 207,
+      "samples": 340,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 208,
+      "samples": 147,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 209,
+      "samples": 147,
+      "badFootprint": 7,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 210,
+      "samples": 514,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 211,
+      "samples": 192,
+      "badFootprint": 171,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 212,
+      "samples": 192,
+      "badFootprint": 160,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 213,
+      "samples": 550,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 214,
+      "samples": 550,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 215,
+      "samples": 859,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 216,
+      "samples": 830,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 217,
+      "samples": 859,
+      "badFootprint": 2,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 218,
+      "samples": 1157,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 219,
+      "samples": 1415,
+      "badFootprint": 24,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 220,
+      "samples": 375,
+      "badFootprint": 9,
+      "badCenter": 0,
+      "water": 5,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 221,
+      "samples": 1408,
+      "badFootprint": 12,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 222,
+      "samples": 1033,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 223,
+      "samples": 272,
+      "badFootprint": 1,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 224,
+      "samples": 272,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 225,
+      "samples": 295,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 226,
+      "samples": 1355,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 227,
+      "samples": 212,
+      "badFootprint": 183,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 228,
+      "samples": 212,
+      "badFootprint": 192,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 229,
+      "samples": 183,
+      "badFootprint": 114,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 230,
+      "samples": 183,
+      "badFootprint": 89,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 231,
+      "samples": 1248,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 232,
+      "samples": 947,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 233,
+      "samples": 246,
+      "badFootprint": 200,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 234,
+      "samples": 246,
+      "badFootprint": 211,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 235,
+      "samples": 2323,
+      "badFootprint": 28,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 236,
+      "samples": 296,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 237,
+      "samples": 2151,
+      "badFootprint": 13,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 238,
+      "samples": 201,
+      "badFootprint": 184,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 239,
+      "samples": 201,
+      "badFootprint": 190,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 240,
+      "samples": 2811,
+      "badFootprint": 3,
+      "badCenter": 0,
+      "water": 0,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    },
+    {
+      "lane": 241,
+      "samples": 220,
+      "badFootprint": 0,
+      "badCenter": 0,
+      "water": 7,
+      "zones": [
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        },
+        {
+          "samples": 0,
+          "badFootprint": 0,
+          "badCenter": 0,
+          "minG": null,
+          "badIndexes": []
+        }
+      ]
+    }
+  ]
+}

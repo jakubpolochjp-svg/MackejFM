@@ -3,6 +3,7 @@ func _init():call_deferred("run")
 func run():
 	var d=preload("res://drift.gd").new()
 	root.add_child(d)
+	assert(d.parked.get_parent()==d,"Uninitialized display must already be owned by drift scene")
 	d.persist=false
 	d.begin()
 	var g=d.gates[0]

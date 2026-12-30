@@ -32,6 +32,8 @@ func point(u,v):
 	return Vector3(97.07+.75*u+.66144*v,0,605.03-.66144*u+.75*v)
 
 func _init():
+	# Own the empty display node even in logic-only tests or early exits.
+	add_child(parked)
 	for row in COURSE:
 		var yaw=start_yaw-row[3]*PI/2
 		gates.append([point(row[0],row[1]),Vector3.FORWARD.rotated(Vector3.UP,yaw),row[2]])
@@ -76,7 +78,6 @@ func initialize(city):
 	add_bar(coupe,Vector3(1.81,.062,.28),Vector3(0,1.016,2.1),Color("213341"))
 	for side in [-1,1]:
 		add_bar(coupe,Vector3(.06,.21,.17),Vector3(.61*side,.91,2.1),Color("23313a"))
-	add_child(parked)
 	parked.position=origin
 	parked.rotation.y=start_yaw
 	var display=coupe.duplicate()

@@ -12,8 +12,11 @@ func run():
 	var cautious=preload("res://tools/cautious_drive.gd").new()
 	var live="--live-traffic" in OS.get_cmdline_user_args()
 	var free_drive="--free-drive" in OS.get_cmdline_user_args()
+	var sparse="--sparse-traffic" in OS.get_cmdline_user_args()
+	assert(not sparse or live)
 	assert(not (live and free_drive))
 	var game=load("res://main.tscn").instantiate();root.add_child(game);await physics_frame;game.busy=true
+	if sparse:game.life.set_sparse_traffic(true)
 	var manifest=JSON.parse_string(FileAccess.get_file_as_string("res://tools/mistek_dobra.json"))
 	var lanes=live or "--lanes" in OS.get_cmdline_user_args()
 	var adaptive="--adaptive-lanes" in OS.get_cmdline_user_args()
@@ -44,6 +47,7 @@ func run():
 			if live or free_drive:
 				game.train.tick(dt);game.local_life(dt);peak_npc=maxi(peak_npc,game.life.vehicles.size())
 				if free_drive:assert(game.life.vehicles.is_empty() and game.life.walkers.is_empty())
+				if sparse:assert(game.life.vehicles.size()<=7 and game.life.walkers.size()<=7)
 			var p=car.position;var distance=INF;var last=progress
 			for j in range(maxi(0,progress-2),mini(progress+8,n)):
 				var d=Vector2(p.x-route[j].x,p.z-route[j].z).length()
@@ -105,5 +109,5 @@ func run():
 	var path=OS.get_environment("MISTEK_DOBRA_TRACE")
 	if not path.is_empty():
 		var out=FileAccess.open(path,FileAccess.WRITE);out.store_string(JSON.stringify(reports));out.close()
-	print("MISTEK DOBRA ",total," progressing m, failures ",bad," rate ",hz," traffic ",live," free-drive ",free_drive)
+	print("MISTEK DOBRA ",total," progressing m, failures ",bad," rate ",hz," traffic ",live," free-drive ",free_drive," sparse ",sparse)
 	game.queue_free();await process_frame;quit(1 if bad else 0)

@@ -4,7 +4,7 @@ func _init():call_deferred("run")
 func run():
 	var temp="user://preferences_test_%d.cfg"%Time.get_ticks_usec()
 	var p=Preferences.new();p.configure(temp);assert(p.values==p.DEFAULTS)
-	p.values.volume=.35;p.values.economy=true;p.values.shadows=false
+	p.values.volume=.35;p.values.economy=true;p.values.shadows=false;p.values.sparse_traffic=true
 	assert(p.persist())
 	var q=Preferences.new();q.configure(temp);assert(q.values==p.values)
 	q.values.volume=.6;q.values.muted=true;assert(q.persist())
