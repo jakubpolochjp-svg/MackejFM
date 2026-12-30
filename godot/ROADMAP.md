@@ -1166,3 +1166,29 @@ tělům světa, 1m vzorky. 309 Anenská → Krytý bazén 522,66 m;
 Frýdlantská 500,21 m. Celkem 1 521,69 m, 1 525 dotazů,
 0 kontaktů. Jde o geometrickou prověrku bez provozu,
 ne o funkční celý autobusový spoj či nové plošné rozšíření.
+
+
+### Etapa 16 / zkušební cestující MHD ve scéně
+První aktivní pilot 309 Frýdlantská → Ostravská v rozsahu
+stávající mapy: 499 m, M → Y. Samostatný binární výřez
+`world/bus309_pilot.fm` (506 vzorků včetně přesahu pro
+orientaci) je byte-identická část ověřené zdrojové smyčky,
+SHA 0296cf24ef3163ad0aa107f6eeea21fe9b3e96d2bbe1b6fbd135ac0b5698b3.
+Celé zatím zadržené linky se neaktivují. Pilotní bus má
+12m obrys, NPC testuje jeho rozměry a budoucí příjezd
+odlišně od osobního auta; autobus zároveň čeká před
+obsazenou dráhou. Nástupní místo nesmí být obsazené.
+Rychlost a zastavení probíhají spojitě po 1m vzorcích,
+žádná teleportace během jízdy. M pauza, E výstup pouze
+ve stání; u odjezdu lze znovu nastoupit od pravých dveří,
+R ukončuje pilot a odstraňuje kolizi. Zkušební úsek
+Anenská → Krytý bazén zůstává pozastavený kvůli živé
+frontě u J. Opletala i přes čistou statickou geometrii.
+Integrovaná zkouška skutečné `_physics_process` 30/60 Hz:
+498,828 m oběma kroky, až 14 živých NPC, žádný překryv
+ani blokace, bezpečné vystoupení, pauza, opětovný nástup
+ve stání, odmítnutí výstupu během jízdy. 18 původních
+procedurálních zvuků, přibyly bus engine, door a air brake;
+7 smyček, 6 pozičních jednorázových zdrojů a UI.
+PCM, kontinuální smyčka, routing, hlasitost a mute testovány,
+skutečná slyšitelná kvalita a Windows render stále neověřeny.

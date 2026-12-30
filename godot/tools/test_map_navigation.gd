@@ -49,10 +49,10 @@ func run():
 	var train=game.train.distance;var p=game.player.position
 	for i in 12:await physics_frame
 	assert(train==game.train.distance and p==game.player.position)
-	assert(layout()==25)
+	assert(layout()==26)
 	# No click action on empty section, tab correctly changes street labels.
 	click(Vector2(5,5));assert(m.visible and m.page==0)
-	select(KEY_TAB);assert(m.visible and m.page==1 and layout()==25)
+	select(KEY_TAB);assert(m.visible and m.page==1 and layout()==26)
 	select(KEY_TAB);assert(m.page==0)
 	select(KEY_M);assert(not m.visible and Input.mouse_mode==initial_mouse)
 	var key_names=[KEY_P,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_J,KEY_L,KEY_K,KEY_O,KEY_I]
@@ -84,14 +84,16 @@ func run():
 			switches+=1
 	press(KEY_M);select(KEY_U);assert(not m.visible and not game.driving)
 	assert(Vector2(game.player.position.x,game.player.position.z).distance_to(Vector2(game.mistek_square.pedestrian_start.x,game.mistek_square.pedestrian_start.z))<.1)
+	press(KEY_M);select(KEY_Y);assert(game.bus_pilot.riding and not m.visible)
+	game.reset();assert(not game.bus_pilot.active)
 	press(KEY_M);select(KEY_9);assert(game.train.riding and not m.visible)
 	game.reset()
 	press(KEY_M);select(KEY_0);assert(game.drift.active and not m.visible)
 	game.reset()
 	press(KEY_M)
-	m.dobraeast_available=false;assert(row_for(KEY_O).is_empty() and layout()==24)
+	m.dobraeast_available=false;assert(row_for(KEY_O).is_empty() and layout()==25)
 	press(KEY_O);assert(m.visible and not game.driving)
 	m.dobraeast_available=true
 	press(KEY_M);assert(not m.visible)
-	print("PASS map 25 rows per page, 28 actual list destination clicks, marker, observed headless cursor state, train, drift, page, pause, closed/disabled targets and keyboard; ",switches)
+	print("PASS map 26 rows per page, 28 actual list destination clicks, marker, observed headless cursor state, train, drift, page, pause, closed/disabled targets and keyboard; ",switches)
 	game.queue_free();await process_frame;quit()

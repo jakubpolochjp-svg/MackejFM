@@ -5,7 +5,8 @@ const SPECS={
 	"wind":[2.0,true], "engine":[1.0,true], "road":[1.0,true], "rail":[2.0,true],
 	"step_soft":[.18,false], "step_hard":[.18,false], "horn":[.38,false],
 	"brake":[.36,false], "ui":[.09,false], "pulse":[.19,false], "confirm":[.15,false],
-	"bump":[.27,false], "rail_cabin":[2.0,true], "rail_door":[.62,false], "rail_brake":[.85,false]
+	"bump":[.27,false], "rail_cabin":[2.0,true], "rail_door":[.62,false], "rail_brake":[.85,false],
+	"bus_engine":[2.0,true], "bus_door":[.72,false], "bus_brake":[.58,false]
 }
 static func make(name:String) -> AudioStreamWAV:
 	assert(SPECS.has(name))
@@ -31,6 +32,17 @@ static func make(name:String) -> AudioStreamWAV:
 			"engine":
 				sample=.23*sin(TAU*48*t)+.11*sin(TAU*96*t)+.07*sin(TAU*144*t)+.045*sin(TAU*240*t)+.10*smooth_noise
 				sample*=.9+.08*cos(TAU*4*t)
+			"bus_engine":
+				# Lower, slower engine character for the 12m game bus.
+				var pulse=.86+.12*cos(TAU*3.*t)
+				sample=pulse*(.24*sin(TAU*32*t)+.14*sin(TAU*64*t)+.065*sin(TAU*96*t)+.045*sin(TAU*160*t))+.13*slow_noise+.055*smooth_noise
+			"bus_door":
+				var hiss=smoothstep(.018,.075,t)*(1.-smoothstep(.46,.61,t))
+				var latch=exp(-pow((t-.615)/.03,2.))
+				sample=hiss*(.23*n+.18*smooth_noise)+.13*latch*sin(TAU*142*t)
+			"bus_brake":
+				var release=smoothstep(.012,.065,t)*(1.-smoothstep(.27,.58,t))
+				sample=release*(.25*n+.28*smooth_noise+.04*sin(TAU*(390*t-150*t*t)))
 			"road":sample=.33*smooth_noise+.10*n+.08*sin(TAU*83*t)
 			"rail":
 				var clack=exp(-fposmod(t,.25)*32.)

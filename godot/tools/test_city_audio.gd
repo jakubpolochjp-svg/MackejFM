@@ -6,7 +6,7 @@ func run():
 	var s=preload("res://city_audio.gd").new()
 	root.add_child(s)
 	s.initialize()
-	assert(s.banks.size()==15 and s.emitters.size()==11)
+	assert(s.banks.size()==18 and s.emitters.size()==14)
 	for name in bank.SPECS:
 		var stream:AudioStreamWAV=s.banks[name]
 		var pcm=stream.data
@@ -52,6 +52,19 @@ func run():
 	assert(s.emitters.rail_cabin.volume_db<= -70.)
 	s.effect("rail_door","train_fx",t,.38)
 	assert(s.event_counts.get("rail_door",0)==1 and s.emitters.train_fx.position==t)
+	# Bus idle / acceleration / air braking and door route are separate.
+	s.tick(.016,a,a,0.,false,t,0.,t,-1.,false,true,false,false,false,true,t,0.,true)
+	var bus_idle=s.emitters.bus_engine.pitch_scale
+	s.tick(.016,a,a,0.,false,t,0.,t,-1.,false,true,false,false,false,true,t,8.,true)
+	assert(s.emitters.bus_engine.pitch_scale>bus_idle and s.emitters.bus_engine.position==t+Vector3.UP*.65)
+	s.tick(.016,a,a,0.,false,t,0.,t,-1.,false,true,false,false,false,true,t,0.,true)
+	assert(s.event_counts.get("bus_brake",0)==1)
+	s.tick(.016,a,a,0.,false,t,0.,t,-1.,false,true,false,false,false,true,t,0.,true)
+	assert(s.event_counts.bus_brake==1)
+	s.effect("bus_door","bus_fx",t,.35)
+	assert(s.event_counts.get("bus_door",0)==1 and s.emitters.bus_fx.position==t)
+	s.tick(.016,a,a,0.,false,t,0.,t,-1.,false,true,false,false,false)
+	assert(s.emitters.bus_engine.volume_db<=-70.)
 	await process_frame
 	s.set_paused(true)
 	assert(s.paused)

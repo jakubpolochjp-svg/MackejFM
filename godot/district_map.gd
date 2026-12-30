@@ -3,6 +3,11 @@ signal action_requested(key:int)
 const PANEL_SIZE=Vector2(480,565)
 var pointer=Vector2(-1,-1)
 var mistek_center_available=false
+var bus_pilot_available=false
+var bus_pilot_start=Vector3.ZERO
+var bus_pilot_route=PackedVector3Array()
+var bus_pilot_active=false
+var bus_pilot_position=Vector3.ZERO
 var mistek_square_start=Vector3.ZERO
 var mistek_square_polygon=PackedVector2Array()
 
@@ -133,7 +138,8 @@ func action_rows():
 	rows.append({"key":KEY_9,"label":"9  Vlak","rect":Rect2(16,410,145,20),"color":Color("ffce59")})
 	rows.append({"key":KEY_0,"label":"0  Drift","rect":Rect2(165,410,145,20),"color":Color("6bfbf2")})
 	if mistek_center_available:rows.append({"key":KEY_U,"label":"U  Místek centrum","rect":Rect2(314,410,145,20),"color":Color("d9efa5")})
-	rows.append({"key":KEY_TAB,"label":"TAB  Další ulice  1/2" if page==0 else "TAB  Hlavní ulice  2/2","rect":Rect2(16,437,295,23),"color":Color("d9efa5")})
+	rows.append({"key":KEY_TAB,"label":"TAB  Ulice  1/2" if page==0 else "TAB  Ulice  2/2","rect":Rect2(16,437,145 if bus_pilot_available else 295,23),"color":Color("d9efa5")})
+	if bus_pilot_available:rows.append({"key":KEY_Y,"label":"Y  MHD pilot","rect":Rect2(165,437,145,23),"color":Color("ffce59")})
 	rows.append({"key":KEY_M,"label":"M  Pokračovat","rect":Rect2(314,437,145,23),"color":Color("d9efa5")})
 	entries=street_actions()
 	for i in entries.size():
@@ -151,6 +157,7 @@ func selection_at(point:Vector2):
 	var entries=extension_actions()+street_actions()
 	entries.append({"key":KEY_0,"point":project(Vector3(86,0,600))})
 	if mistek_center_available:entries.append({"key":KEY_U,"point":project(mistek_square_start)})
+	if bus_pilot_available:entries.append({"key":KEY_Y,"point":project(bus_pilot_start)})
 	var key=0
 	var best=9.5
 	for row in entries:
@@ -198,6 +205,12 @@ func _draw():
 		draw_polyline(rail,Color("263942"),4,true)
 		draw_polyline(rail,Color("ffc144"),2,true)
 		draw_circle(project(train),5,Color("ffcc36"))
+	if bus_pilot_available and bus_pilot_route.size()>1:
+		var bus_line=PackedVector2Array()
+		for q in bus_pilot_route:bus_line.append(project(q))
+		draw_polyline(bus_line,Color("352a45"),3.,true)
+		draw_polyline(bus_line,Color("dfb3ff"),1.5,true)
+		if bus_pilot_active:draw_circle(project(bus_pilot_position),5,Color("dfb3ff"))
 	for row in houses:
 		var spot=project(Vector3(row[2],0,row[4]))
 		draw_rect(Rect2(spot-Vector2(1,1),Vector2(2,2)),Color("674739"))
@@ -206,6 +219,7 @@ func _draw():
 	for entry in street_actions():marker(font,entry,Color("ffe4a3"))
 	marker(font,{"point":project(Vector3(86,0,600)),"symbol":"0"},Color("6bfbf2"))
 	if mistek_center_available:marker(font,{"point":project(mistek_square_start),"symbol":"U"},Color("d9efa5"))
+	if bus_pilot_available:marker(font,{"point":project(bus_pilot_start),"symbol":"Y"},Color("ffce59"))
 	var p=project(actor)
 	var dir=Vector2(-sin(yaw),-cos(yaw))
 	var side=dir.orthogonal()

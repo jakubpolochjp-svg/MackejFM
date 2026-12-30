@@ -101,6 +101,7 @@ var dobranorth_population=preload("res://south_population.gd").new()
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
+var bus_pilot=preload("res://bus_pilot.gd").new()
 var mistek_square=preload("res://mistek_square.gd").new()
 var east=preload("res://outskirts.gd").new()
 var city_sound=preload("res://city_audio.gd").new()
@@ -892,6 +893,12 @@ func _ready():
 		else:push_warning("Riviera rail study rejected; service unchanged")
 	add_child(train)
 	train.initialize(assets,self)
+	add_child(bus_pilot)
+	if bus_pilot.initialize(self):
+		district.bus_pilot_available=true
+		district.bus_pilot_start=bus_pilot.point(0.)
+		for i in range(0,bus_pilot.LAST-bus_pilot.FIRST+1,4):district.bus_pilot_route.append(bus_pilot.point(float(i)))
+		district.bus_pilot_route.append(bus_pilot.point(bus_pilot.LAST-bus_pilot.FIRST))
 	for i in range(0,train.route.size(),20):
 		district.rail_world.append(train.route[i])
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
@@ -1049,6 +1056,8 @@ func race():
 	pitch=.15
 
 func reset():
+	bus_pilot.deactivate()
+	life.external_bus=null
 	jump_requested=false
 	player.floor_snap_length=.45
 	practice.finish()
@@ -1095,6 +1104,12 @@ func reset():
 
 func interact():
 	jump_requested=false
+	if bus_pilot.riding:
+		leave_bus_pilot()
+		return
+	if not driving and not train.riding and bus_pilot.can_board(player.position):
+		enter_bus_pilot()
+		return
 	if train.riding:
 		leave_train()
 		return
@@ -1140,6 +1155,56 @@ func visit(index):
 	player.position=car.position+car.basis.x*2
 	interact()
 	suspension(1.,0.,0.)
+
+func visit_bus_pilot():
+	if not bus_pilot.valid:return
+	district.hide()
+	reset()
+	if not bus_pilot.activate(self):
+		rescue_note="MHD pilot: "+bus_pilot.last_obstacle;note_left=4.;return
+	enter_bus_pilot()
+
+func enter_bus_pilot():
+	bus_pilot.riding=true
+	player.visible=false
+	player.collision_layer=0
+	player.collision_mask=0
+	heading=.4;pitch=.21
+	city_sound.effect("bus_door","bus_fx",bus_pilot.body.position,.35)
+
+func leave_bus_pilot():
+	if not bus_pilot.can_leave():return
+	var p=bus_pilot.release_point(self)
+	if p==null:
+		hint.text="Výstup blokován – zůstaň v autobusu"
+		return
+	bus_pilot.riding=false
+	prioritize(p)
+	player.position=p
+	player.velocity=Vector3.ZERO
+	player.collision_layer=1
+	player.collision_mask=3
+	player.visible=true
+	heading=bus_pilot.body.rotation.y+PI/2.
+	city_sound.effect("bus_door","bus_fx",p,.35)
+
+func bus_journey(dt):
+	var at=bus_pilot.body.position
+	stream(at)
+	cycle.tick(dt,false,false)
+	block_material.set_shader_parameter("night",cycle.night)
+	var angle=bus_pilot.body.rotation.y+heading
+	var origin=at+Vector3.UP*2.7
+	var delta=Vector3(0,sin(pitch),cos(pitch)).rotated(Vector3.UP,angle)*17.
+	var ray=PhysicsRayQueryParameters3D.create(origin,origin+delta,1)
+	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
+	camera.position=origin+delta if hit.is_empty() else hit.position+hit.normal*.15
+	if camera.position.distance_to(origin)>.05:camera.look_at(origin)
+	hud.text="MHD 309 • "+bus_pilot.START_NAME.to_upper()+" → "+bus_pilot.END_NAME.to_upper()+" • ZKUŠEBNÍ ÚSEK"
+	if bus_pilot.arrived:hint.text=bus_pilot.END_NAME+" • E vystoupit • M mapa"
+	elif bus_pilot.dwell>0.:hint.text=bus_pilot.START_NAME+" • odjezd za %d s • E vystoupit"%ceili(bus_pilot.dwell)
+	elif bus_pilot.blocked:hint.text="Autobus čeká na volnou cestu • M mapa"
+	else:hint.text="%d km/h • zbývá %d m • myš kamera • M mapa"%[roundi(bus_pilot.speed*3.6),ceili(bus_pilot.LAST-bus_pilot.FIRST-bus_pilot.distance)]
 
 func visit_mistek_center():
 	if not mistek_square.valid:return
@@ -1358,6 +1423,7 @@ func map_action(key:int):
 		KEY_TAB:district.page=1-district.page;district.queue_redraw()
 		KEY_0:race()
 		KEY_9:board(true)
+		KEY_Y:visit_bus_pilot()
 		KEY_U:visit_mistek_center()
 		KEY_P:visit_south()
 		KEY_Z:visit_west()
@@ -1389,7 +1455,7 @@ func _unhandled_input(e):
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)
 					prioritize(train.point(train.distance))
-				elif not train.riding and not driving and not district.visible and not drift.active and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
+				elif not train.riding and not bus_pilot.riding and not driving and not district.visible and not drift.active and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 					jump_requested=true
 			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 			KEY_R: reset()
@@ -1410,7 +1476,7 @@ func _unhandled_input(e):
 			KEY_H:
 				if driving and not district.visible:city_sound.effect("horn","car_fx",car.position,.43)
 			KEY_Q:
-				if not driving and not train.riding and not district.visible and not drift.active:
+				if not driving and not train.riding and not bus_pilot.riding and not district.visible and not drift.active:
 					practice.begin(city_sound)
 					city_sound.set_paused(true,true)
 	if e is InputEventMouseButton and e.pressed and not district.visible:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -1682,14 +1748,16 @@ func recover():
 func map_frame():
 	var at=train.point(train.distance)
 	district.train=at
-	district.actor=at if train.riding else (car.position if driving else player.position)
-	district.yaw=train.coaches[0].rotation.y+heading if train.riding else (car.rotation.y if driving else heading)
+	district.bus_pilot_active=bus_pilot.active
+	if bus_pilot.active:district.bus_pilot_position=bus_pilot.body.position
+	district.actor=bus_pilot.body.position if bus_pilot.riding else (at if train.riding else (car.position if driving else player.position))
+	district.yaw=bus_pilot.body.rotation.y+heading if bus_pilot.riding else (train.coaches[0].rotation.y+heading if train.riding else (car.rotation.y if driving else heading))
 	district.behind_wheel=driving and not train.riding
 	district.queue_redraw()
 	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    klikni na cíl nebo použij jeho klávesu"
 
 func update_city_sound(dt,run=false,brake=false):
-	var actor=train.point(train.distance) if train.riding else (car.position if driving else player.position)
+	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
 	var traffic_pos=actor
 	var traffic_speed=-1.
 	var nearest=70.*70.
@@ -1704,7 +1772,7 @@ func update_city_sound(dt,run=false,brake=false):
 	if patch!=null:
 		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
-	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and (driving or player.is_on_floor()),train.riding)
+	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding)
 
 func _physics_process(dt):
 	flush_mask()
@@ -1719,7 +1787,16 @@ func _physics_process(dt):
 	if rescue_requested:recover()
 	note_left=maxf(0.,note_left-dt)
 	train.tick(dt)
+	if bus_pilot.riding:stream(bus_pilot.body.position)
 	local_life(dt)
+	if bus_pilot.active:
+		var was_arrived=bus_pilot.arrived
+		bus_pilot.tick(self,dt)
+		if bus_pilot.arrived and not was_arrived:city_sound.effect("bus_door","bus_fx",bus_pilot.body.position,.35)
+	if bus_pilot.riding:
+		bus_journey(dt)
+		update_city_sound(dt)
+		return
 	if train.riding:
 		journey(dt)
 		update_city_sound(dt)
@@ -1793,14 +1870,14 @@ func district_stills():
 
 func local_life(dt):
 	var actor=car.position if driving else player.position
-	var center=train.point(train.distance) if train.riding else actor
+	var center=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else actor)
 	streetlights.update_lights(center,cycle.night,economy)
 	drift.parked.visible=not drift.active and center.distance_squared_to(drift.origin)<115*115
 	if life.visible==drift.active:
 		life.visible=not drift.active
 		for vehicle in life.vehicles:
 			vehicle.root.collision_layer=0 if drift.active else 2
-	if not drift.active:life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy,car.transform,speed if driving and not train.riding else 0.,Callable(self,"road_height"))
+	if not drift.active:life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy,car.transform,speed if driving and not train.riding else 0.,Callable(self,"road_height"),bus_pilot.traffic_data())
 
 func street_stills():
 	for i in [0,1,6,8,11,12,13,14,15]:

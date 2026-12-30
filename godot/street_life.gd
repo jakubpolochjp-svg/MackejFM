@@ -30,6 +30,7 @@ var pool=[]
 var nodes=[]
 var crossing_limits={}
 var crossing_refresh=0.
+var external_bus=null
 const CROSS_STEP=2.
 const CROSS_SAMPLES=10
 var loader=preload("res://assets.gd").new()
@@ -264,6 +265,11 @@ func populate(people,jump,actor,parked):
 		var spot=route[offset]
 		if spot.distance_to(actor)<8 or spot.distance_to(parked)<6:continue
 		var clear=true
+		if external_bus!=null:
+			if people and bus_contains(external_bus.pose,spot):clear=false
+			elif not people:
+				var forward=(route[mini(route.size()-1,offset+1)]-route[maxi(0,offset-1)]).normalized()
+				if forward.length_squared()>.8 and bus_overlap(Transform3D(Basis.looking_at(forward),spot),external_bus.pose):clear=false
 		for a in list:
 			if a.root.position.distance_squared_to(spot)<(55 if people else 900):
 				clear=false
@@ -399,6 +405,68 @@ func can_creep_past(a,pose:Transform3D):
 		if overlaps(p,pose):requires_creep=true
 	return requires_creep
 
+# 12m bus uses its own oriented dimensions; never treat it as a 4m car.
+func bus_overlap(car:Transform3D,bus:Transform3D):
+	var d=bus.origin-car.origin
+	if absf(d.y)>3. or d.length_squared()>110.:return false
+	for axis in [car.basis.x,car.basis.z,bus.basis.x,bus.basis.z]:
+		var radius=1.02*absf(axis.dot(car.basis.x))+2.49*absf(axis.dot(car.basis.z))+1.41*absf(axis.dot(bus.basis.x))+6.22*absf(axis.dot(bus.basis.z))
+		if absf(axis.dot(d))>=radius:return false
+	return true
+
+func bus_contains(pose:Transform3D,p:Vector3):
+	var local=pose.affine_inverse()*p
+	return absf(local.y)<3. and absf(local.x)<1.9 and absf(local.z)<6.65
+
+func bus_obstacle_limit(a,bus:Transform3D):
+	var d=a.root.position-bus.origin
+	if Vector2(d.x,d.z).length_squared()>37.*37.:return INF
+	for distance in range(0,27,2):
+		if bus_overlap(route_pose(a,float(distance)),bus):return maxf(0.,(distance-3.)*.8)
+	return INF
+
+func bus_pose_occupied(pose:Transform3D,parked:Transform3D):
+	if bus_overlap(parked,pose):return true
+	for a in vehicles:
+		if bus_overlap(a.root.transform,pose):return true
+	for a in walkers:
+		if bus_contains(pose,a.root.position):return true
+	return false
+
+# Bus uses current and upcoming oriented road-user poses. A stopped car
+# physically in the projected sweep is always respected.
+func bus_priority_limit(bus_path:Array,speed:float,parked:Transform3D):
+	if bus_path.is_empty():return INF
+	var limit=INF
+	for j in bus_path.size():
+		if bus_overlap(parked,bus_path[j]):limit=minf(limit,maxf(0.,(j*2.-3.)*.8))
+		for a in walkers:
+			if bus_contains(bus_path[j],a.root.position):limit=minf(limit,maxf(0.,(j*2.-3.)*.8))
+	for a in vehicles:
+		var d=a.root.position-bus_path[0].origin
+		if Vector2(d.x,d.z).length_squared()>38.*38.:continue
+		var npc=forecast(a) if a.speed>.5 else []
+		for j in bus_path.size():
+			if bus_overlap(a.root.transform,bus_path[j]):limit=minf(limit,maxf(0.,(j*2.-3.)*.8))
+			for i in range(1,npc.size()):
+				var nt=i*CROSS_STEP/maxf(2.,a.speed);var bt=j*2./maxf(3.,speed)
+				if nt<=bt+.25 and bt-nt<=2.0 and bus_overlap(npc[i],bus_path[j]):limit=minf(limit,maxf(0.,(j*2.-3.)*.8))
+	return limit
+
+func predict_bus_crossings():
+	if external_bus==null or external_bus.speed<1.2:return
+	var path=external_bus.future
+	for a in vehicles:
+		var d=a.root.position-external_bus.pose.origin
+		if Vector2(d.x,d.z).length_squared()>38.*38. or a.forward.dot(-external_bus.pose.basis.z)>.84:continue
+		var npc=forecast(a)
+		for i in npc.size():
+			var nt=i*CROSS_STEP/maxf(3.,a.speed)
+			for j in path.size():
+				var bt=j*2./maxf(2.,external_bus.speed)
+				if bt<=nt+.25 and nt-bt<=2.0 and bus_overlap(npc[i],path[j]):
+					crossing_limits[a]=minf(crossing_limits.get(a,INF),maxf(0.,(i*CROSS_STEP-3.)*.8))
+
 func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var pos=a.root.position
 	var dir=a.forward
@@ -413,6 +481,7 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 			creep=true
 			player_limit=1.2
 		limit=minf(limit,player_limit)
+	if external_bus!=null:limit=minf(limit,bus_obstacle_limit(a,external_bus.pose))
 	var points=[train]
 	if parked_pose==null:points.append(parked)
 	if not player_in_car:points.append(actor)
@@ -447,6 +516,7 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var target=Transform3D(Basis.looking_at(heading),(head+rear)*.5)
 	var stop=(precise_player_overlap(target,parked_pose) if creep else overlaps(target,parked_pose)) if parked_pose!=null else target.origin.distance_squared_to(parked)<27.
 	if not player_in_car and target.origin.distance_squared_to(actor)<8.:stop=true
+	if external_bus!=null and bus_overlap(target,external_bus.pose):stop=true
 	for b in vehicles:
 		if b!=a and target.origin.distance_squared_to(b.root.position)<36. and overlaps(target,b.root.transform):
 			stop=true
@@ -467,6 +537,7 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 func move_person(a,dt,actor,parked):
 	var p=a.root.position
 	var blocked=p.distance_squared_to(actor)<1.9 or p.distance_squared_to(parked)<6.6
+	if external_bus!=null and bus_contains(external_bus.pose,a.sample(clampf(a.at+a.direction*a.cruise*dt,0.,a.route.size()-1.))):blocked=true
 	if a.wait>0:a.wait-=dt
 	elif not blocked:
 		a.at+=a.direction*a.cruise*dt
@@ -483,8 +554,9 @@ func move_person(a,dt,actor,parked):
 		civilians.pose(a.root,a.variant,a.phase,moving)
 		a.next_pose=elapsed+(.032 if p.distance_squared_to(focus)<400 else .083)
 
-func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.,height_at:Callable=Callable()):
+func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.,height_at:Callable=Callable(),bus_data=null):
 	focus=point
+	external_bus=bus_data
 	elapsed+=dt
 	var jump=anchor.distance_squared_to(focus)>65*65
 	refresh-=dt
@@ -502,6 +574,7 @@ func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.
 		crossing_refresh=.12
 		predict_crossings()
 		if parked_pose!=null:predict_player_crossings(parked_pose,player_speed,height_at)
+		predict_bus_crossings()
 	for a in vehicles:move_car(a,dt,actor,parked,train,parked_pose,player_speed)
 	for a in walkers:move_person(a,dt,actor,parked)
 

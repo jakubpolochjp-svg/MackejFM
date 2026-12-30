@@ -15,6 +15,8 @@ var braking=false
 var impact_left=0.
 var train_motion_known=false
 var train_was_moving=false
+var bus_motion_known=false
+var bus_was_moving=false
 var event_counts={}
 var surface_core=Image.new()
 var surface_outer=Image.new()
@@ -34,14 +36,15 @@ func initialize():
 		surface_core.resize(1024,1008,Image.INTERPOLATE_NEAREST)
 	if surface_outer.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/routes.fm"))==OK:
 		surface_outer.resize(3200,1920,Image.INTERPOLATE_NEAREST)
-	# Six bounded loops and four reusable positional one-shot sources.
+	# Seven bounded loops and six reusable positional one-shot sources.
 	add_loop("wind","FM_Ambience",80.)
 	add_loop("engine","FM_Vehicles",55.)
 	add_loop("road","FM_Vehicles",35.)
 	add_loop("rail","FM_Vehicles",120.)
 	add_loop("traffic","FM_Vehicles",70.,"engine")
 	add_loop("rail_cabin","FM_Vehicles",45.)
-	for name in ["foot","car_fx","world_fx","train_fx"]:
+	add_loop("bus_engine","FM_Vehicles",60.)
+	for name in ["foot","car_fx","world_fx","train_fx","bus_fx","bus_brake_fx"]:
 		var p=AudioStreamPlayer3D.new()
 		p.bus="FM_Effects"
 		p.unit_size=8.
@@ -82,7 +85,7 @@ func set_paused(value:bool,allow_effects=false):
 	if paused==value and keep_effects==allow_effects:return
 	paused=value
 	keep_effects=allow_effects
-	for name in ["wind","engine","road","rail","traffic","rail_cabin","foot","car_fx","world_fx","train_fx"]:
+	for name in ["wind","engine","road","rail","traffic","rail_cabin","bus_engine","foot","car_fx","world_fx","train_fx","bus_fx","bus_brake_fx"]:
 		if emitters.has(name):emitters[name].stream_paused=value
 	if value:previous=Vector3.INF
 	set_volume(volume)
@@ -118,6 +121,8 @@ func reset_motion():
 	impact_left=0.
 	train_motion_known=false
 	train_was_moving=false
+	bus_motion_known=false
+	bus_was_moving=false
 
 func hard_surface(point:Vector3):
 	var core=point.x>=-1070 and point.x<978 and point.z>=-1040 and point.z<976
@@ -129,13 +134,13 @@ func hard_surface(point:Vector3):
 	var val=image.get_pixel(x,z).r
 	return val>.28 and val<.8
 
-func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,train_pos:Vector3,train_speed:float,traffic_pos:Vector3,traffic_speed:float,run:bool,hard_ground:bool,brake:bool,walking=true,riding=false):
+func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,train_pos:Vector3,train_speed:float,traffic_pos:Vector3,traffic_speed:float,run:bool,hard_ground:bool,brake:bool,walking=true,riding=false,bus_active=false,bus_pos=Vector3.ZERO,bus_speed=0.,bus_riding=false):
 	if not started:return
 	impact_left=maxf(0.,impact_left-dt)
 	set_paused(false)
 	var rate=absf(car_speed)
 	# Gain and pitch respond to the simulation, not keyboard repeat.
-	loop("wind",actor+Vector3.UP*2,.08 if riding else .24,1.)
+	loop("wind",actor+Vector3.UP*2,.08 if riding or bus_riding else .24,1.)
 	loop("engine",car_pos+Vector3.UP*.65,.47 if driving else 0.,.72+minf(rate/22.,1.)*1.05)
 	loop("road",car_pos,.34*minf(rate/18.,1.) if driving else 0.,.65+minf(rate/20.,1.)*.65)
 	var moving=train_speed>.4
@@ -145,7 +150,11 @@ func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,tr
 		effect("rail_brake","train_fx",train_pos,.32)
 	train_motion_known=true
 	train_was_moving=moving
-	loop("traffic",traffic_pos+Vector3.UP*.4,.26 if traffic_speed>=0. else 0.,.68+minf(maxf(traffic_speed,0.)/18.,1.)*.8)
+	loop("traffic",traffic_pos+Vector3.UP*.4,(.14 if bus_riding else .26) if traffic_speed>=0. else 0.,.68+minf(maxf(traffic_speed,0.)/18.,1.)*.8)
+	var bus_moving=bus_speed>.45
+	loop("bus_engine",bus_pos+Vector3.UP*.65,(.38 if bus_riding else .24) if bus_active else 0.,.66+minf(bus_speed/9.5,1.)*.82)
+	if bus_active and bus_motion_known and bus_was_moving and not bus_moving:effect("bus_brake","bus_brake_fx",bus_pos,.3)
+	bus_motion_known=bus_active;bus_was_moving=bus_active and bus_moving
 	if driving and brake and not braking and rate>2.:
 		effect("brake","car_fx",car_pos,.31)
 	braking=brake and driving
