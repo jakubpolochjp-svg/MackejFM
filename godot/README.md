@@ -4,7 +4,11 @@ Samostatný prototyp pro Godot 4.7.2, renderer Compatibility. Výchozí hra v HT
 
 ## Spuštění ve Windows přes Steam
 
-Prototyp nemá ověřený podpis vydavatele. Pokud Windows blokuje EXE, nech zabezpečení zapnuté. [Stáhni samostatný projekt 05](https://github.com/jakubpolochjp-svg/MackejFM/archive/03626ef7e48e71e22f93a9b3beaa0574450644ec.zip), rozbal ho a importuj soubor project.godot do [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/). Otevři projekt a stiskni F5.
+[Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
+
+## Prototyp 06
+
+M otevře mapu. Na ní vyber číslicí 1 Zámecké náměstí, 2 Nádražní, 3 Riegrovu, 4 Hlavní třídu nebo 5 Sadovou. Mimo náměstí už sedíš za volantem. T posune čas o tři hodiny, F3 ukáže výkon a F4 přepne úsporný režim.
 
 ## Jak hrát
 
@@ -12,7 +16,7 @@ Začínáš na Zámeckém náměstí vedle kombíku. W, A, S, D ovládají posta
 
 ## Rozsah
 
-Výřez 896 × 576 metrů je určený k ověření měřítka, viditelnosti, ovládání a kolizí. Obsahuje 152 modelů z verze Náměstí 6, včetně všech 31 budov Zámeckého náměstí. Okraje výřezu jsou nedokončené a po opuštění oblasti se vrátíš na start. Výšková mapa má krok jeden metr. Výšky domů vycházejí z měření ve WebGL. Godot používá zjednodušené kolizní plochy. Při přechodu mezi enginy se mohou lišit jednotlivé prahy, materiály a světlo.
+Výřez 2 048 × 2 016 metrů je určený k ověření měřítka, viditelnosti, ovládání a kolizí. Obsahuje 152 modelů z verze Náměstí 6, včetně všech 31 budov Zámeckého náměstí. Dalších 2 642 půdorysů (2 639 identifikátorů budov) má generované fasády. Přibyly silnice, mosty, voda a koleje. U břehů a nájezdů na mosty může být vidět přechod povrchů. Okraje výřezu jsou nedokončené a po opuštění oblasti se vrátíš na start. Výšková mapa má krok jeden metr, mimo centrum je dopočítaná z dvoumetrových vzorků. Výšky domů vycházejí z měření ve WebGL. Godot používá zjednodušené kolizní plochy. Při přechodu mezi enginy se mohou lišit jednotlivé prahy, materiály a světlo.
 
 Postava používá předpočítané pózy. Auto má jednoduché arkádové řízení. Provoz, mise, ekonomika, ostatní části města ani uložený postup se zatím nepřenášejí. Přehled zdrojů a licencí je v credits.txt.
 
@@ -24,6 +28,7 @@ Z adresáře godot spusť s odpovídajícími exportními šablonami
 godot --headless --editor --quit
 godot --headless --script tools/test_assets.gd
 godot --headless --script tools/test_terrain.gd
+godot --headless --script tools/test_region.gd
 godot --headless -- --check
 mkdir -p build
 godot --headless --export-release "Windows Desktop" build/MackejFM.exe
@@ -61,9 +66,5 @@ Celý den trvá 24 minut. Klávesou T posuneš čas o tři hodiny, takže ze sta
 Řízení počítá s rozvorem 2,686 metru, rychlostí zatáčení kol, omezenou přilnavostí, odporem a sklonem. S při jízdě vpřed nejdřív brzdí a po zastavení zařadí zpátečku. Mezerník brzdí bez změny směru.
 
 ## Prototyp 05 pro Windows 64 bitů
-
-[Stáhnout poslední hratelné vydání](https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/windows-hrat/MackejFM-Windows.zip)
-
-Po rozbalení ZIPu spusť MackejFM.exe. Číslo verze najdeš vlevo nahoře. Při prvním spuštění si přes F3 můžeš zobrazit počet blízkých dílů terénu a přes F4 přepnout režim Výkon. Hranice mapy odpovídají prototypu 04.
 
 Budovy se vyhledávají v sektorech po 96 metrech. Vzdálené varianty vynechávají drobné části podle původních dat hry. Blízké plochy terénu mají vlastní textury a načítají se na pozadí. Podrobnost se zvýší do 96 m od okraje dílu (62 m v režimu Výkon) a klesá s rezervou dalších 24 m. Mapa a vzdálené díly sdílejí menší přehledovou texturu. Fyzika používá stejnou výškovou mapu v obou režimech. Při obnově dat terénu vyžaduje land.py také SciPy a Pillow.
