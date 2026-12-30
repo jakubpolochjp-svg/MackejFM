@@ -1151,3 +1151,18 @@ vzdálený LOD 1 116 v 9, fyzické rozměry ověřeny v polích
 sítí. Zatím žádná nová autobusová služba ve scéně;
 další krok: skutečná šířková a kolizní prověrka trasy
 a plynulý provoz mezi zastávkami.
+
+
+### Etapa 16 / první fyzická prověrka autobusových úseků
+`bus_clearance_audit.py` porovnal odvozenou stopu a 12m
+obrys proti původnímu silničnímu rastru. Vyhlazení 4,5 m
+zlepšuje poloměry, ale zvyšuje počet vzorků obrysu mimo
+masku z 928/966 na 1 385/1 371; trasy zůstávají zadrženy.
+Maska není kolizní síť ani doklad aktuálního provozu.
+`test_bus_leg_clearance.gd`: skutečný model a orientovaný
+horní obrys 2,70 × 2,50 × 12,13 m proti skutečným kolizním
+tělům světa, 1m vzorky. 309 Anenská → Krytý bazén 522,66 m;
+309 Frýdlantská → Ostravská 498,83 m; 310 Ostravská →
+Frýdlantská 500,21 m. Celkem 1 521,69 m, 1 525 dotazů,
+0 kontaktů. Jde o geometrickou prověrku bez provozu,
+ne o funkční celý autobusový spoj či nové plošné rozšíření.
