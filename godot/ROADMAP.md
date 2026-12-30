@@ -305,3 +305,21 @@ testy v místě obslužné větve neznamenaly skutečné průjezdné
 silniční spojení. Regrese původních ovládacích prvků, mapy,
 vlaku, skoku, arkády a `--check` prošly. Vizuální a cílové
 výkonové QA nadále čeká, hratelná větev nezměněna.
+
+### Etapa 14 / odstranění zachytávání podvozku
+Opakovaný test potvrdil kontakt právě původního BoxShape3D
+spodního rohu karoserie s vnitřní hranou výškové sítě; podpěrná
+koule nebyla zdrojem tohoto bočního kontaktu. Nový konvexní
+kolizní obal zachovává plnou horní šířku 1,82 m a délku 4,52 m,
+dolní rohy jsou šikmé (spodní prstenec y=0,355 m, horní
+y=1,405 m). Podpěrná koule, vizuální model, pohyb a řízení
+se nemění. Nejde o odstranění kolizí: skutečný pěší i automobilový
+náraz proti mapové budově postavu/auto zastavil mimo půdorys.
+V novém bloku 8 jízd při 30 Hz a 8 při 60 Hz prošlo bez
+bočního kontaktu, 2 032 m v obou režimech. Původních 5 dlouhých
+tras při 30 Hz: 16 759 m, 0 neúspěšných; živé nájezdy 487 m,
+0 kontaktů s NPC; tři krátké trasy 738 m při 30 i 60 Hz se
+14 aktivními auty, 0 kontaktů s NPC. Regrese ovládání, skoku,
+arkády, 57 mostních paprsků, mapy, vlaku a `--check` prošly.
+Toto jsou fyzikální testy; fyzické Windows FPS a vizuální QA
+zůstávají otevřené. Vydání godot-hrat beze změny.

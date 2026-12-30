@@ -124,6 +124,25 @@ func run():
 	assert(wall_frames>0 and game.player.position.distance_to(started)>1.)
 	print("PASS player stopped by mapped exterior wall, contact frames ",wall_frames)
 	game.reset()
+	# Same test with the normal car shell and real drive controls. Keep the
+	# upper body collision present when the lower shell is bevelled.
+	game.car.position=game.on_floor(Vector3(outside.x,0,outside.y))
+	game.car.rotation.y=atan2(-toward.x,-toward.y)
+	game.prioritize(game.car.position)
+	game.player.position=game.car.position+game.car.basis.x*2
+	game.interact()
+	assert(game.driving)
+	var car_start=game.car.position
+	var car_wall_frames=0
+	for i in 180:
+		game.stream(game.car.position)
+		game.motion(1./60.,1.,0.,false,false)
+		await physics_frame
+		assert(not Geometry2D.is_point_in_polygon(Vector2(game.car.position.x,game.car.position.z),chosen.poly))
+		if game.car.is_on_wall():car_wall_frames+=1
+	assert(car_wall_frames>0 and game.car.position.distance_to(car_start)>.2)
+	print("PASS car blocked by mapped exterior wall, contact frames ",car_wall_frames)
+	game.reset()
 	assert(b.resident.is_empty())
 	print("PASS south source footprints ",b.records.size()," held ",b.held," groups ",b.groups.size()," triangles ",b.total_triangles," roof rays ",roof_hits," wall rays ",wall_hits," max roof error ",max_roof_error," peak collider groups ",max_live)
 	quit()

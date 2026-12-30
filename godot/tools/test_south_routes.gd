@@ -82,7 +82,7 @@ func run():
 					# from meaningful side impact just as city.motion does.
 					if absf(c.get_normal().y)<.69 or game.south_buildings.resident.values().has(c.get_collider()):
 						side_contact=true
-						print("SIDE CONTACT ",code," progress ",progress," ",c.get_collider().get_path()," normal ",c.get_normal()," p ",c.get_position())
+						print("SIDE CONTACT ",code," progress ",progress," ",c.get_collider().get_path()," local shape ",c.get_local_shape().shape.get_class()," normal ",c.get_normal()," p ",c.get_position())
 				if side_contact:collisions+=1
 				elif car.is_on_wall():floor_wall_flags+=1
 				if i%maxi(1,roundi(.1/dt))==0:trace.append([car.position.x,car.position.y,car.position.z])

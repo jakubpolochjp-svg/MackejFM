@@ -421,11 +421,17 @@ func _ready():
 	add_child(car)
 	car.collision_mask=3
 	add_child(player)
-	var box=BoxShape3D.new()
-	# The shell handles lateral impacts. A round contact avoids catching the
-	# corners of the upright body on triangle edges and shallow changes of grade.
-	box.size=Vector3(1.82,1.05,4.52)
-	shape(car,box,Vector3.UP*.88)
+	# Keep the full 1.82 x 4.52 m upper collision envelope, but bevel
+	# the lower shell. The old square lower corners can hit the inner
+	# edges of sloped HeightMap triangles before the support sphere.
+	var shell=ConvexPolygonShape3D.new()
+	var hull=PackedVector3Array()
+	for ring in [[.355,.58,1.45],[.57,.91,2.26],[1.405,.91,2.26]]:
+		for x in [-ring[1],ring[1]]:
+			for z in [-ring[2],ring[2]]:
+				hull.append(Vector3(x,ring[0],z))
+	shell.points=hull
+	shape(car,shell,Vector3.ZERO)
 	var support=SphereShape3D.new()
 	support.radius=.65
 	shape(car,support,Vector3.UP*.65)
