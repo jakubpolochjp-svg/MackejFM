@@ -1574,3 +1574,9 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Přímý převod původních tří veřejných arkádových domů s aktuální originální geometrií (2 145 trojúhelníků), přesná selektivní výměna kolize pouze jejich vlastních uzavřených fallbacků za skutečný zdrojový povrch. Šest vstupů a šest souvislých průchodů za sloupy a ven na náměstí, včetně opačného směru po odnačtení a načtení při 30/60 Hz. 923 detailních objektů.
 - Bezpečný malý fyzický práh pro chůzi na zemi; přesná zkouška kapsle nahoru, vpřed, dolů, skutečná podporovaná podlaha. 0,24m práh průchod, .70m stěna a nízký strop neprůchozí, obě frekvence. Skok zachován, bez asistence ve vzduchu či vozidle.
 - Západní původní podloubí (12 domů) připraveno ze zdrojového HTML, průchod zatím nepřenesen bez testu.
+
+
+## Blok 39 – 12 původních domů západního podloubí
+- Přímý převod 51 meshů / 23 366 zdrojových trojúhelníků. Tržní 25: přesné oříznutí jediné přesahující střešní plochy ke katastrálnímu vlastníkovi, 35,18 m² nežádoucího překrytí pryč, původní rovina a UV zachovány. 23 370 runtime trojúhelníků; 12 nových přesných masek a fyzických zdrojových kolizí.
+- 24 původních vstupů/výstupů jednotlivě fyzicky ověřeno 30/60 Hz, navíc cca 118 m souvislého veřejného průchodu v severnější západní řadě skrze 11 domů včetně zpátečního směru po stream reloadu. Samostatný jižní dům č.23 funkční; odlišná mezera přes Tržní24 zůstává samostatný úkol, nevydává se za hotovou.
+- 935 detailních objektů, 174 přesných Daisy modelů, 29 původních domů náměstí Svobody přeneseno přímo z HTML a všech 10 zdrojových plátěných textur drženo ve sdílené paměti. Žádné nové mise ani rozšiřování území.

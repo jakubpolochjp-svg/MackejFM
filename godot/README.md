@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 38 – původní východní a jižní podloubí, bezpečný výstup na nízký práh.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 39 – původní západní podloubí náměstí Svobody.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -39,6 +39,12 @@ Veřejná existující samostatná pracovní studie Daisy, zdrojový GLB a gzip 
 Převzaty tři původní domy s ověřenou průchozí arkádou: východní řada č. 3 a 7 a jižní řada č. 14 (mapové ID OB.47678290, OB.47678336, OB.47658510). 2 145 přesných zobrazovaných i kolizních zdrojových trojúhelníků, zachované originální barvy, textury a průchozí otvory. Nahrazeny výhradně původní uzavřené kolize těchto vlastníků, okolní domy a terén zachovány. 6 skutečných vstupů a 6 souvislých průchodů podloubím včetně zpátečního směru po odnačtení a opětovném načtení ověřeny při 30 i 60 Hz. Celkem 923 detailních objektů. Zdroje západních 12 domů jsou skutečně připravené, ale průchod čeká vlastní fyzikální kontrolu.
 
 Při chůzi nyní funguje i bezpečný malý práh: pouze při chůzi na zemi, fyzikální test úplné kapsle nahoru, dopředu a ke skutečné podpěře; maximální stoupnutí 0,32 m, dopředná zkouška omezena na 0,25 m. Nejde o přeskočení stěny, nepoužívá se ve vzduchu ani ve vozidle. Zkušební obrubník 0,24 m překonán, vysoká stěna 0,70 m a nízký strop průchod blokují při 30/60 Hz. Stávající skok, kolize a mise zachovány. Windows/GPU a 30 FPS neověřeno.
+
+## Etapa 39 – západní řada náměstí Svobody
+
+Přímý převod dalších 12 původních historických domů, 51 zdrojových meshů a 23 366 trojúhelníků. Pouze střecha Tržní 25 byla přesně oříznuta k půdorysnému vlastníkovi, aby odstranila 35,18 m² překrytí sousedních střech, se zachováním původní roviny, textury a UV. Výsledných 23 370 zobrazovaných i kolizních trojúhelníků; všech dvanáct modelů po korekci 98,2–99,5 % shody s původním mapovým zdrojem. Přidána jedna nová sdílená původní textura (celkem 10 pro řady náměstí). Nahrazeny výhradně původní uzavřené kolize těchto 12 vlastníků, zachována ostatní zástavba. Celkem 935 detailních objektů, 174 přesných veřejných Daisy modelů; 29 původních detailních domů náměstí Svobody přeneseno z HTML.
+
+24 původních obloukových vstupů a výstupů skutečně fyzicky průchozích; souvislý severnější úsek západního podloubí zhruba 118 m skrze 11 domů, včetně opačného směru po odnačtení a opětovném načtení. Samostatný jižní dům č. 23 má ověřený vstup/výstup; spojovací část u Tržní 24 zatím nepopsána jako souvislá, vyžaduje samostatný převod původního sousedního domu. Zdrojové testy používají skutečnou chůzi a automatické streamování terénu. Skutečné Windows GPU, zvuky uživatele a min. 30 FPS zůstávají neověřené.
 
 ## Co vyzkoušet nejdřív
 
