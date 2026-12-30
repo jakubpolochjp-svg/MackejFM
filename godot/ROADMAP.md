@@ -1228,3 +1228,22 @@ Skutečná jízda 309: 498,828 m při 30 i 60 Hz, 14 NPC,
 V obou směrech ověřeny nástup, dveře, V interiér,
 M pauza, zvuky, odmítnutí výstupu během jízdy, výstup na
 konci a bezpečný reset. Žádné rozšíření plochy mapy.
+
+
+### Etapa 17 / první místní úkoly a uložený postup
+Dva ověřené pilotní úseky MHD se změnily na volitelné úkoly:
+309 a 310 po 80 bodech, dokončení obou +40, celkem 200.
+V hlavní scéně se sleduje skutečný spojitý postup od nástupu
+po bezpečný výstup; neudělují se body při otevření mapy,
+zrušení nebo opakování. F5 přepíná panel, mapa i arkáda ho
+skrývají, potvrzovací zvuk pouze při nové odměně.
+Lokální profil obsahuje známá ID splněných úkolů a verzi,
+body se počítají z ID; dočasný soubor a záloha chrání před
+přerušeným zápisem. Poškozený primární profil lze obnovit
+z poslední platné zálohy. Headless testy bez explicitně
+zadané testovací cesty nezapisují reálný profil.
+Jednotkový test: předčasný výstup, skok vzdálenosti,
+změna linky, opakování, uložení/načtení i poškozený soubor.
+Integrovaná jízda oběma směry při 30 a 60 Hz: 80 → 200 bodů,
+panel F5, M pauza, E výstup, reset a opětovné načtení.
+Žádná změna rozlohy, žádný Windows/GPU render ani FPS.

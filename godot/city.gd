@@ -24,6 +24,10 @@ const WALK_GRAVITY=18.0
 const JUMP_SPEED=5.4
 var hud := Label.new()
 var hint := Label.new()
+var task_hud := Label.new()
+var tasks=preload("res://transport_tasks.gd").new()
+var show_tasks=true
+var task_refresh=0.
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var district=preload("res://district_map.gd").new()
@@ -972,6 +976,7 @@ func _ready():
 		body.floor_constant_speed=true
 	add_child(city_sound)
 	city_sound.initialize()
+	tasks.configure("" if test or shots or DisplayServer.get_name()=="headless" else tasks.SAVE_PATH)
 	reset()
 	interface()
 	if not test and not shots: Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -1015,7 +1020,7 @@ func animate_walk(dt,moving,run):
 func interface():
 	var layer=CanvasLayer.new()
 	add_child(layer)
-	for label in [hud,hint]:
+	for label in [hud,hint,task_hud]:
 		layer.add_child(label)
 		var panel=StyleBoxFlat.new()
 		panel.bg_color=Color("0c1a21dd")
@@ -1031,6 +1036,10 @@ func interface():
 		label.add_theme_color_override("font_color",Color("effad3"))
 	hud.position=Vector2(22,20)
 	hint.position=Vector2(22,650)
+	task_hud.position=Vector2(830,78)
+	task_hud.add_theme_font_size_override("font_size",14)
+	task_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	task_hud.text=tasks.message()
 	layer.add_child(district)
 	district.position=Vector2(778,22)
 	district.size=district.PANEL_SIZE
@@ -1059,6 +1068,7 @@ func race():
 	pitch=.15
 
 func reset():
+	tasks.cancel()
 	bus_pilot.deactivate()
 	life.external_bus=null
 	jump_requested=false
@@ -1168,6 +1178,7 @@ func visit_bus_pilot(line_key="309"):
 	enter_bus_pilot()
 
 func enter_bus_pilot():
+	tasks.board(bus_pilot.current_line,bus_pilot.distance)
 	bus_pilot.riding=true
 	player.visible=false
 	player.collision_layer=0
@@ -1181,6 +1192,8 @@ func leave_bus_pilot():
 	if p==null:
 		hint.text="Výstup blokován – zůstaň v autobusu"
 		return
+	if tasks.leave(bus_pilot.current_line,bus_pilot.arrived,bus_pilot.route_length(),bus_pilot.distance):
+		city_sound.effect("confirm","ui",Vector3.ZERO,.45)
 	bus_pilot.riding=false
 	prioritize(p)
 	player.position=p
@@ -1409,6 +1422,7 @@ func journey(dt):
 
 var map_previous_mouse=Input.MOUSE_MODE_VISIBLE
 func map_visibility_changed():
+	task_hud.visible=show_tasks and not district.visible
 	if district.visible:
 		map_previous_mouse=Input.mouse_mode
 		district.pointer=Vector2(-1,-1)
@@ -1481,6 +1495,7 @@ func _unhandled_input(e):
 			KEY_F3: stats=not stats
 			KEY_F4: quality(not economy)
 			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled
+			KEY_F5: show_tasks=not show_tasks;task_hud.visible=show_tasks and not district.visible
 			KEY_F6: city_sound.toggle_mute()
 			KEY_F7: city_sound.set_volume(city_sound.volume-.1)
 			KEY_F8: city_sound.set_volume(city_sound.volume+.1)
@@ -1788,6 +1803,11 @@ func update_city_sound(dt,run=false,brake=false):
 func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
+	task_hud.visible=show_tasks and not district.visible and not practice.active
+	task_refresh+=dt
+	if task_refresh>=.2:
+		task_refresh=0.
+		task_hud.text=tasks.message()
 	if practice.active:
 		practice.tick(dt)
 		return
@@ -1805,6 +1825,7 @@ func _physics_process(dt):
 		bus_pilot.tick(self,dt)
 		if bus_pilot.arrived and not was_arrived:city_sound.effect("bus_door","bus_fx",bus_pilot.body.position,.35)
 	if bus_pilot.riding:
+		tasks.advance(bus_pilot.current_line,bus_pilot.distance,dt)
 		bus_journey(dt)
 		update_city_sound(dt)
 		return
