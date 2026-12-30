@@ -10,6 +10,11 @@ var paths=[]
 var south_rect=Rect2()
 var south_lane_start=-1
 var south_path_start=-1
+var population_zones={}
+var car_zones={}
+var person_zones={}
+var base_lane_count=0
+var base_path_count=0
 var cars_at={}
 var people_at={}
 var fleet=[]
@@ -68,51 +73,77 @@ func read_paths(file,routes,index,interval):
 		var points=stream.get_buffer(length*12).to_vector3_array()
 		append_route(points,routes,index,interval)
 
-func extend_population(data):
-	if not data.ready:return
-	south_lane_start=lanes.size()
-	south_path_start=paths.size()
+func extend_population(data,key="south"):
+	if not data.ready or population_zones.has(key):return
 	var b=data.manifest.rect
-	south_rect=Rect2(Vector2(b[0]-1110,b[1]-1070),Vector2(b[2]-b[0],b[3]-b[1]))
-	for route in data.vehicle_routes:append_route(route,lanes,cars_at,32)
-	for route in data.pedestrian_routes:append_route(route,paths,people_at,17)
+	var rect=Rect2(Vector2(b[0]-1110,b[1]-1070),Vector2(b[2]-b[0],b[3]-b[1]))
+	var start_car=lanes.size()
+	var start_person=paths.size()
+	for route in data.vehicle_routes:
+		car_zones[lanes.size()]=key
+		append_route(route,lanes,cars_at,32)
+	for route in data.pedestrian_routes:
+		person_zones[paths.size()]=key
+		append_route(route,paths,people_at,17)
+	var cap=mini(8,data.vehicle_routes.size()*2)
+	population_zones[key]={"rect":rect,"car_begin":start_car,"car_end":lanes.size(),"person_begin":start_person,"person_end":paths.size(),"cars":cap,"cars_low":mini(4,ceili(cap*.5)),"people":9,"people_low":5}
+	if key=="south":
+		south_lane_start=start_car
+		south_path_start=start_person
+		south_rect=rect
 
-func disable_south_population():
-	if south_lane_start<0:return
+func disable_population(key:String):
+	if not population_zones.has(key):return
+	var zone=population_zones[key]
 	for i in range(vehicles.size()-1,-1,-1):
 		var a=vehicles[i]
-		if a.route_index>=south_lane_start:
+		if a.route_index>=zone.car_begin and a.route_index<zone.car_end:
 			vehicles.remove_at(i)
 			remove_child(a.root)
 			crossing_limits.erase(a)
 			pool.append(a)
 	for i in range(walkers.size()-1,-1,-1):
 		var a=walkers[i]
-		if a.route_index>=south_path_start:
+		if a.route_index>=zone.person_begin and a.route_index<zone.person_end:
 			walkers.remove_at(i)
 			a.root.queue_free()
-	for key in cars_at.keys():
+	for id in cars_at.keys():
 		var keep=[]
-		for ref in cars_at[key]:
-			if ref.x<south_lane_start:keep.append(ref)
-		if keep.is_empty():cars_at.erase(key)
-		else:cars_at[key]=keep
-	for key in people_at.keys():
+		for ref in cars_at[id]:
+			if ref.x<zone.car_begin or ref.x>=zone.car_end:keep.append(ref)
+		if keep.is_empty():cars_at.erase(id)
+		else:cars_at[id]=keep
+	for id in people_at.keys():
 		var keep=[]
-		for ref in people_at[key]:
-			if ref.x<south_path_start:keep.append(ref)
-		if keep.is_empty():people_at.erase(key)
-		else:people_at[key]=keep
-	lanes.resize(south_lane_start)
-	paths.resize(south_path_start)
-	south_lane_start=-1
-	south_path_start=-1
-	south_rect=Rect2()
+		for ref in people_at[id]:
+			if ref.x<zone.person_begin or ref.x>=zone.person_end:keep.append(ref)
+		if keep.is_empty():people_at.erase(id)
+		else:people_at[id]=keep
+	for i in range(zone.car_begin,zone.car_end):
+		car_zones.erase(i)
+		lanes[i]=PackedVector3Array()
+	for i in range(zone.person_begin,zone.person_end):
+		person_zones.erase(i)
+		paths[i]=PackedVector3Array()
+	population_zones.erase(key)
+	# Keep all remaining absolute route indices stable. Drop only unused
+	# trailing slots; a disabled middle zone cannot shift another zone.
+	while lanes.size()>base_lane_count and lanes.back().is_empty():lanes.pop_back()
+	while paths.size()>base_path_count and paths.back().is_empty():paths.pop_back()
+	if key=="south":
+		south_lane_start=-1
+		south_path_start=-1
+		south_rect=Rect2()
+
+func disable_south_population():
+	disable_population("south")
 
 func initialize():
 	rng.seed=417390
 	read_paths("traffic",lanes,cars_at,32)
 	read_paths("footpaths",paths,people_at,17)
+	base_lane_count=lanes.size()
+	base_path_count=paths.size()
 	civilians.initialize(loader)
 	for key in TYPES:
 		fleet.append([loader.mesh("fleet_"+key),loader.mesh("fleet_"+key+"_near")])
@@ -180,8 +211,10 @@ func populate(people,jump,actor,parked):
 	var max_count=(6 if economy else 13) if people else (7 if economy else 14)
 	# Three short, partly shared suburban loops must not fill to the
 	# downtown budget. Retain the original caps outside this rectangle.
-	var south=south_lane_start>=0 and south_rect.has_point(Vector2(focus.x,focus.z))
-	if south:max_count=min(max_count,(5 if economy else 9) if people else (3 if economy else 6))
+	for zone in population_zones.values():
+		if zone.rect.has_point(Vector2(focus.x,focus.z)):
+			max_count=mini(max_count,(zone.people_low if economy else zone.people) if people else (zone.cars_low if economy else zone.cars))
+			break
 	var radius=(55. if economy else 84.) if people else (112. if economy else 168.)
 	for i in range(list.size()-1,-1,-1):
 		var a=list[i]
@@ -210,7 +243,7 @@ func populate(people,jump,actor,parked):
 	var budget=max_count if jump else 2
 	for candidate in options:
 		var route_index=int(candidate.x)
-		if not people and south_lane_start>=0 and route_index>=south_lane_start:
+		if not people and car_zones.has(route_index):
 			var same=0
 			for a in vehicles:
 				if a.route_index==route_index:same+=1

@@ -41,6 +41,8 @@ func initialize(path:String,patch):
 	if b.size()!=4 or Rect2(Vector2(b[0],b[1]),Vector2(b[2]-b[0],b[3]-b[1]))!=patch.rect:return false
 	var building=FileAccess.get_file_as_bytes(path.get_base_dir()+"/buildings/footprints.json")
 	var surface=FileAccess.get_file_as_bytes(path.get_base_dir()+"/surface/roads.png")
+	var sm=JSON.parse_string(FileAccess.get_file_as_string(path.get_base_dir()+"/surface/manifest.json"))
+	if not sm is Dictionary or sm.get("worldSourceSHA256","")!=m.get("worldSourceSHA256",""):return false
 	if patch.digest(building)!=m.get("buildingSHA256","") or patch.digest(surface)!=m.get("surfaceSHA256",""):return false
 	var files={}
 	for name in ["trees.json","traffic.fm","footpaths.fm"]:

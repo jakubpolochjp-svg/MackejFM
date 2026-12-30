@@ -46,6 +46,7 @@ var terrain_patches={}
 var south_buildings=preload("res://south_buildings.gd").new()
 var south_buildings_ready=false
 var south_population=preload("res://south_population.gd").new()
+var west_population=preload("res://south_population.gd").new()
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
@@ -126,6 +127,7 @@ func disable_patch(key:String):
 		district.west_available=false
 		if west_buildings_ready:west_buildings.follow(Vector2(9000,9000))
 		west_buildings.hide()
+		life.disable_population("west")
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -228,6 +230,7 @@ func nature():
 	var canopy=[]
 	var all_trees=data[2]+JSON.parse_string(FileAccess.get_file_as_string("res://world/groves.fm"))
 	if south_ready and south_population.ready:all_trees.append_array(south_population.tree_rows)
+	if west_ready and west_population.ready:all_trees.append_array(west_population.tree_rows)
 	for t in all_trees:
 		var p=Vector3(t[0],0,t[1])-ORIGIN
 		p.y=ground(p.x,p.z)
@@ -482,6 +485,10 @@ func _ready():
 		if south_population.initialize("res://world/patches/south14/life",south):
 			life.extend_population(south_population)
 		else:push_warning("South population data rejected; retaining validated terrain and buildings")
+	if west_ready and west_buildings_ready:
+		if west_population.initialize("res://world/patches/west14/life",west):
+			life.extend_population(west_population,"west")
+		else:push_warning("West population data rejected; retaining validated terrain and buildings")
 	add_child(train)
 	train.initialize(assets)
 	for i in range(0,train.route.size(),20):

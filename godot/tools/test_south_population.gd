@@ -10,7 +10,8 @@ func run():
 	var data=game.south_population
 	assert(game.south_ready and game.south_buildings_ready and data.ready)
 	assert(data.tree_rows.size()==259 and data.vehicle_routes.size()==3 and data.pedestrian_routes.size()==15)
-	assert(game.life.lanes.size()==242+3 and game.life.paths.size()==2152+15)
+	assert(game.life.lanes.size()==242+3+(game.west_population.vehicle_routes.size() if game.west_population.ready else 0))
+	assert(game.life.paths.size()==2152+15+(game.west_population.pedestrian_routes.size() if game.west_population.ready else 0))
 	var positions={}
 	for row in data.tree_rows:
 		var p=Vector2(row[0],row[1])-game.south.SOURCE_ORIGIN
@@ -106,7 +107,7 @@ func run():
 			assert(game.life.vehicles.size()<=6 and game.life.walkers.size()<=9)
 			var by_route={}
 			for a in game.life.vehicles:
-				if a.route_index>=game.life.south_lane_start:
+				if game.life.car_zones.get(a.route_index,"")=="south":
 					by_route[a.route_index]=by_route.get(a.route_index,0)+1
 			for count in by_route.values():assert(count<=2)
 		game.life.tick(1./60.,point,point+Vector3(0,0,30),parked,parked,.4,true)
@@ -126,6 +127,11 @@ func run():
 	# The optional extension can be disabled cleanly after a storage failure,
 	# preserving both original indexes and removing its active NPCs.
 	game.life.disable_south_population()
+	if game.west_population.ready:
+		assert(game.life.population_zones.has("west"))
+		for ref in game.life.car_zones:assert(game.life.car_zones[ref]=="west")
+		for ref in game.life.person_zones:assert(game.life.person_zones[ref]=="west")
+		game.life.disable_population("west")
 	assert(game.life.lanes.size()==242 and game.life.paths.size()==2152)
 	for refs in game.life.cars_at.values():
 		for ref in refs:assert(ref.x<242)

@@ -12,6 +12,8 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
 RECT=np.array([5160.,3102.,6184.,3870.])
+RAIL=[]
+ADAPTIVE=False
 ORIGIN=np.array([1110.,1070.])
 KINDS={'primary','primary_link','secondary','secondary_link','tertiary','tertiary_link','residential','unclassified','living_street'}
 WALK={'path','footway','pedestrian'}
@@ -40,22 +42,37 @@ def near_polygons(points,polys,margin):
         result[hit]=near|inside
     return result
 def patch_height(base):
-    h=np.zeros((385,513),np.float32)
+    h=np.zeros((int((RECT[3]-RECT[1])/2)+1,int((RECT[2]-RECT[0])/2)+1),np.float32)
     for t in json.loads((base/'height/manifest.json').read_text())['tiles']:
         packed=(base/'height'/t['file']).read_bytes();assert sha(packed)==t['sha256']
         raw=zlib.decompress(packed);assert sha(raw)==t['rawSHA256']
-        x=(t['x']-5160)//2;z=(t['z']-3102)//2
+        x=int((t['x']-RECT[0])//2);z=int((t['z']-RECT[1])//2)
         h[z:z+49,x:x+65]=np.frombuffer(raw,'<f4').reshape(49,65)
     return h
 def heights(points,h):
     p=(points-RECT[:2])/2
     return map_coordinates(h,[p[:,1],p[:,0]],order=1,mode='nearest')
+def near_rail(points,margin):
+    # Hold routes near unimplemented rail infrastructure; no inferred
+    # crossings or flyovers. Compare segment distances, not closed rings.
+    pts=np.asarray(points);near=np.zeros(len(pts),bool)
+    for line in RAIL:
+        for a,b in zip(line,line[1:]):
+            low=np.minimum(a,b)-margin;high=np.maximum(a,b)+margin
+            hit=np.flatnonzero((~near)&np.all((pts>=low)&(pts<=high),axis=1))
+            if not len(hit):continue
+            q=pts[hit];v=b-a;norm=v@v
+            if norm<1e-10:continue
+            u=np.clip(((q-a)@v)/norm,0,1)
+            near[hit]=np.sum((q-a-u[:,None]*v)**2,axis=1)<margin**2
+    return near
 def trees(data,polys,mask,old):
     rows=[r for r in data['t'] if contained(np.array(r[:2]),5)]
     points=np.array([r[:2] for r in rows])
     road_dist=distance_transform_edt((mask.max(axis=2)<64))
     good=mask_dist(points,road_dist)>=3.
     good&=~near_polygons(points,polys,2.4)
+    if RAIL:good&=~near_rail(points,4.)
     if len(old):good&=cKDTree(old).query(points)[0]>4.
     counts=Counter();chosen=[]
     for r,p,ok in zip(rows,points,good):
@@ -88,7 +105,7 @@ def linked_edges(data):
             edges[a,b]=(lane,str(row[-1]))
             if not one:edges[b,a]=(lane,str(row[-1]))
     return edges
-def cycles(edges):
+def cycles(edges,accepted=None):
     look=defaultdict(list);arr=list(edges)
     for i,(a,b) in enumerate(arr):look[a].append(i)
     costs=[];rows=[];cols=[]
@@ -100,7 +117,8 @@ def cycles(edges):
             if cos<-.70:continue
             costs.append(math.dist(b,c)+14*(1-cos));rows.append(i);cols.append(j)
     graph=csr_matrix((costs,(rows,cols)),shape=(len(arr),len(arr)));back=graph.T.tocsr()
-    covered=set()
+    covered=set() if accepted is None else accepted
+    seen=set()
     for i in sorted(range(len(arr)),key=lambda i:-math.dist(*arr[i])):
         if i in covered:continue
         prev=back.indices[back.indptr[i]:back.indptr[i+1]]
@@ -116,8 +134,11 @@ def cycles(edges):
         route=[(*arr[k][0],edges[arr[k]][0]) for k in ids]
         length=sum(math.dist(*arr[k]) for k in ids)
         if length<145 or len(set(r[:2] for r in route))!=len(route):continue
-        yield route,[edges[arr[k]][1] for k in ids]
-        covered.update(ids)
+        signature=frozenset(ids)
+        if signature in seen:continue
+        seen.add(signature)
+        yield route,[edges[arr[k]][1] for k in ids],ids
+        if accepted is None:covered.update(ids)
 def smooth_loop(route):
     p=np.array(route+[route[0]]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p[:,:2],axis=0),axis=1))]
     t=np.linspace(0,d[-1],round(d[-1]),endpoint=False)
@@ -135,7 +156,8 @@ def vehicle_routes(data,h,mask,polys,trees):
     edges=linked_edges(data);miss=Counter();paths=[];meta=[]
     bank=distance_transform_edt(mask[:,:,0]<200)
     road=distance_transform_edt(mask[:,:,1]<100)
-    for r,refs in cycles(edges):
+    accepted=set() if ADAPTIVE else None
+    for r,refs,ids in cycles(edges,accepted):
         p=smooth_loop(r)
         if not contained(p,4).all():miss['edge']+=1;continue
         if mask_dist(p,bank).min()<3.:miss['water']+=1;continue
@@ -143,10 +165,14 @@ def vehicle_routes(data,h,mask,polys,trees):
         y=heights(p,h)
         if np.abs(y-np.roll(y,1)).max()>.28:miss['grade']+=1;continue
         if near_polygons(p,polys,2.55).any():miss['building']+=1;continue
+        if RAIL and near_rail(p,3.2).any():miss['unverifiedRailCrossing']+=1;continue
         if len(trees) and cKDTree(np.array(trees)[:,:2]).query(p)[0].min()<2.7:miss['tree']+=1;continue
         if np.min(np.linalg.norm(p-np.roll(p,1,axis=0),axis=1))<.18:miss['tight']+=1;continue
         paths.append(np.column_stack([p[:,0]-1110,y+.024,p[:,1]-1070]))
         meta.append({'sourceRows':list(dict.fromkeys(refs)),'samples':len(p)})
+        if accepted is not None:
+            accepted.update(ids)
+            if len(paths)>=8:break
     return paths,meta,{'directedEdges':len(edges),'rejected':dict(miss)}
 def pedestrian_paths(data,h,mask,polys,trees):
     paths=[];meta=[];bank=distance_transform_edt(mask[:,:,0]<200)
@@ -157,6 +183,7 @@ def pedestrian_paths(data,h,mask,polys,trees):
         if len(p)<16:continue
         good=contained(p,4)&(mask_dist(p,bank)>1.2)&(mask_dist(p,pathmask)<2.)
         good&=~near_polygons(p,polys,.65)
+        if RAIL:good&=~near_rail(p,1.8)
         if len(trees):good&=cKDTree(np.array(trees)[:,:2]).query(p)[0]>.82
         y=heights(p,h);good[1:]&=np.abs(np.diff(y))<.24
         for start,end in np.flatnonzero(np.diff(np.r_[False,good,False])).reshape(-1,2):
@@ -166,31 +193,61 @@ def pedestrian_paths(data,h,mask,polys,trees):
     return paths,meta
 def pack(paths):
     return b''.join(struct.pack('<I',len(p))+np.asarray(p,dtype='<f4').tobytes() for p in paths)
-def run(source,world,out):
+def run(source,world,out,world_source=None):
+    global RECT,RAIL,ADAPTIVE
     raw=Path(source).read_bytes();data=json.loads(json.loads(raw.decode().split('JSON.parse(')[1].split(');')[0]))
     world=Path(world);out=Path(out);base=out.parent
     hm=json.loads((base/'height/manifest.json').read_text());assert hm['sourceSHA256']==sha(raw)
+    RECT=np.array(hm['rect'],dtype=float);RAIL=[];ADAPTIVE=False
     sm=json.loads((base/'surface/manifest.json').read_text());assert sm['sourceSHA256']==sha(raw)
+    inner=None
+    if 'worldSourceSHA256' in sm:
+        assert world_source is not None
+        iraw=Path(world_source).read_bytes();assert sha(iraw)==sm['worldSourceSHA256']
+        inner=json.loads(json.loads(iraw.decode().split('JSON.parse(')[1].split(');')[0]))
+        ADAPTIVE=True
+        data['r']=data['r']+inner['roads']
+        for row in data['rl']:
+            points=np.array(row[1]).reshape(-1,2)*.1
+            if len(points)>1 and np.all(points.max(0)>=RECT[:2]-5) and np.all(points.min(0)<=RECT[2:]+5):RAIL.append(points)
     bm=json.loads((base/'buildings/manifest.json').read_text());assert bm['sourceSHA256']==sha(raw)
     buildings=(base/'buildings/footprints.json').read_bytes();assert sha(buildings)==bm['sha256']
     polys=[np.array(r[2]).reshape(-1,2)*.1 for r in json.loads(buildings)['rows']]
     # Include held building footprints for clearance even though not rendered.
     for r in data['b']:
-        if 'OB.'+str(r[-1]) in bm['held']:polys.append(np.array(r[0]).reshape(-1,2)*.1)
+        p=np.array(r[0]).reshape(-1,2)*.1
+        if 'OB.'+str(r[-1]) in bm['held']:polys.append(p)
+        elif inner is not None and len(p)>2 and np.all(p.max(0)>=RECT[:2]-3) and np.all(p.min(0)<=RECT[2:]+3) and not contained(p,0).all():polys.append(p)
+    if inner is not None:
+        for row in inner['buildings']:
+            p=np.array(row[2][0])
+            if len(p)>2 and np.all(p.max(0)>=RECT[:2]-3) and np.all(p.min(0)<=RECT[2:]+3):polys.append(p)
     roadbytes=(base/'surface/roads.png').read_bytes();assert sha(roadbytes)==sm['files']['roads.png']['sha256']
     mask=np.array(Image.open(base/'surface/roads.png').convert('RGB'))
     old=np.array([r[:2] for r in json.loads((world/'groves.fm').read_text())+json.loads((world/'nature.fm').read_text())[2]])
     selected,tmeta=trees(data,polys,mask,old)
     h=patch_height(base)
     vehicles,vmeta,vstats=vehicle_routes(data,h,mask,polys,selected)
+    if ADAPTIVE:
+        # Only activate mutually separated vehicle loops in the newly
+        # opened area until its shared junctions have been upgraded.
+        keep=[];held=[]
+        for i in sorted(range(len(vehicles)),key=lambda i:-len(vehicles[i])):
+            p=vehicles[i][:,[0,2]]
+            if any(cKDTree(vehicles[j][:,[0,2]]).query(p)[0].min()<4.5 for j in keep):
+                held.append(vmeta[i])
+            else:keep.append(i)
+        vehicles=[vehicles[i] for i in keep];vmeta=[vmeta[i] for i in keep]
+        vstats['heldSharedLoopCandidates']=held
     people,pmeta=pedestrian_paths(data,h,mask,polys,selected)
     out.mkdir(parents=True,exist_ok=True)
     treebytes=json.dumps(selected,separators=(',',':')).encode()
     files={'trees.json':treebytes,'traffic.fm':pack(vehicles),'footpaths.fm':pack(people)}
     for name,payload in files.items():(out/name).write_bytes(payload)
     manifest={'schema':1,'sourceSHA256':sha(raw),'rect':RECT.tolist(),'buildingSHA256':bm['sha256'],'surfaceSHA256':sha(roadbytes),'trees':tmeta,'traffic':{'count':len(vehicles),'samples':sum(map(len,vehicles)),'routes':vmeta,**vstats},'footpaths':{'count':len(people),'samples':sum(map(len,people)),'routes':pmeta},'files':{n:{'sha256':sha(v),'bytes':len(v)} for n,v in files.items()}}
+    if inner is not None:manifest['worldSourceSHA256']=sm['worldSourceSHA256']
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print('trees',tmeta,'vehicles',len(vehicles),sum(map(len,vehicles)),vstats,'people',len(people),sum(map(len,people)))
     return manifest
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('--source',required=True);a.add_argument('--world',required=True);a.add_argument('--out',required=True);p=a.parse_args();run(p.source,p.world,p.out)
+    a=argparse.ArgumentParser();a.add_argument('--source',required=True);a.add_argument('--world',required=True);a.add_argument('--world-source');a.add_argument('--out',required=True);p=a.parse_args();run(p.source,p.world,p.out,p.world_source)

@@ -411,3 +411,29 @@ nulový boční kontakt, odchylka nejvýše 0,52 m. Západní
 nová vegetace, živý provoz, navazující mosty a další vnější
 úseky zatím čekají. Vizuální a cílové výkonové QA není hotové,
 hratelná větev zůstává stabilní.
+
+### Etapa 14 / první západní vegetace a provoz
+Generátor populací nyní čte obdélník z manifestu a pro západ
+stejné sloučené zdroje world.js/outer.js jako raster cest.
+Při výběru se drží odstup i od zatím neověřené železnice.
+Z 128 vstupních vzorků vegetace vybráno 89 (30% redukce,
+max. 2 na 48m buňku), 59 skutečných pěších tras o 5 244 m,
+jeden oddělený automobilový okruh 366 m. Dva další kandidáty
+vyřadila voda, jeden další sdílený okruh (213 m) je zadržen
+mimo provoz po živém testu, který odhalil vzájemné blokování
+a kontakty. Povolený okruh není umělou spojkou ani pěší trasou.
+Západní rozpočet 2 auta/9 chodců, úsporný 1/5; jižní 6/9
+a původní 14/13 nezměněny. Registry tras nyní podporují
+samostatná rozšíření; při odebrání jednoho zůstávají indexy
+a NPC druhého i starého města stabilní.
+`tools/test_west_population.gd` v živé scéně ověřil 89 kmenů,
+366 m NPC okruh, 179 fyzikálních průsečíků bez stromu či
+budovy, všech 59 pěších tras s otočením na konci, normální
+a úsporné limity a bezpečné odebrání obou rozšíření.
+`tools/test_west_live_drives.gd` ověřil 246 m s dvěma aktivními
+NPC při 30 i 60Hz, nulový kontakt; největší odchylka na ohybu
+2,35 m, tedy ještě místo k vyladění. Jižní živé průjezdy 738 m
+v obou režimech zůstaly bez kontaktů; sedm západních
+propojení 1 899 m rovněž zůstalo průjezdných. Vývoj pokračuje,
+nejde o hotovou simulaci skutečného provozu nebo detaily
+všech mostů a železnice.
