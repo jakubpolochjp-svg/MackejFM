@@ -13,6 +13,7 @@ func run():
 	var evidence=JSON.parse_string(FileAccess.get_file_as_string("res://tools/zamecke_measured_evidence.json"))
 	var count=0;var rays=0;var walks=0
 	for model in data.blocks.values():
+		if model.get("exclusiveBlock",false):continue # covered by dedicated stepped-shell test
 		var id:String=model.id
 		assert(model.status=="MEASURED_ROOF_AND_FOOTPRINT_ONLY_FACADE_PENDING")
 		assert(not g.by_id.has(id))

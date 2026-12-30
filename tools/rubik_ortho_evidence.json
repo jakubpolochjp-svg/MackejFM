@@ -1,0 +1,853 @@
+{
+  "schema": 1,
+  "source": "ČÚZK ORTOFOTO public map service, 0.25 m native request, retrieved 2026-12-30; exact local acquisition date not established. User supplied annotated Rubikovka aerial and cross-section 2026-12-30. Manual geometry transcription only; no source imagery is embedded.",
+  "sourceURL": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer",
+  "coordinateNote": "Native orthophoto pixel coordinates (x right, y down); area markings approximate at 0.25 m native raster resolution. Coherent top level follows original source road grade, not a fictional perfectly flat surface.",
+  "paving": [
+    {
+      "name": "west portal concrete shoulder",
+      "points": [
+        [
+          261,
+          307
+        ],
+        [
+          278,
+          300
+        ],
+        [
+          291,
+          302
+        ],
+        [
+          307,
+          310
+        ],
+        [
+          319,
+          322
+        ],
+        [
+          326,
+          338
+        ],
+        [
+          323,
+          352
+        ],
+        [
+          314,
+          366
+        ],
+        [
+          302,
+          376
+        ],
+        [
+          283,
+          382
+        ]
+      ]
+    },
+    {
+      "name": "east portal concrete shoulder",
+      "points": [
+        [
+          420,
+          253
+        ],
+        [
+          402,
+          260
+        ],
+        [
+          389,
+          270
+        ],
+        [
+          380,
+          286
+        ],
+        [
+          379,
+          302
+        ],
+        [
+          384,
+          316
+        ],
+        [
+          395,
+          328
+        ],
+        [
+          415,
+          332
+        ],
+        [
+          442,
+          323
+        ]
+      ]
+    },
+    {
+      "name": "northwest pedestrian island",
+      "hole": 2,
+      "points": [
+        [
+          257,
+          281
+        ],
+        [
+          274,
+          251
+        ],
+        [
+          286,
+          235
+        ],
+        [
+          296,
+          244
+        ],
+        [
+          302,
+          258
+        ],
+        [
+          299,
+          271
+        ],
+        [
+          308,
+          279
+        ],
+        [
+          287,
+          282
+        ]
+      ]
+    },
+    {
+      "name": "northeast pedestrian island",
+      "hole": 1,
+      "points": [
+        [
+          338,
+          211
+        ],
+        [
+          354,
+          223
+        ],
+        [
+          370,
+          231
+        ],
+        [
+          375,
+          240
+        ],
+        [
+          360,
+          250
+        ],
+        [
+          351,
+          254
+        ],
+        [
+          346,
+          245
+        ]
+      ]
+    },
+    {
+      "name": "southwest pedestrian island",
+      "hole": 0,
+      "points": [
+        [
+          310,
+          395
+        ],
+        [
+          317,
+          382
+        ],
+        [
+          330,
+          373
+        ],
+        [
+          342,
+          379
+        ],
+        [
+          352,
+          394
+        ],
+        [
+          366,
+          417
+        ],
+        [
+          338,
+          407
+        ],
+        [
+          317,
+          405
+        ]
+      ]
+    },
+    {
+      "name": "southeast pedestrian island",
+      "hole": 5,
+      "points": [
+        [
+          384,
+          361
+        ],
+        [
+          393,
+          357
+        ],
+        [
+          402,
+          361
+        ],
+        [
+          405,
+          371
+        ],
+        [
+          397,
+          387
+        ],
+        [
+          388,
+          377
+        ]
+      ]
+    }
+  ],
+  "crossings": [
+    {
+      "name": "northwest slip crossing",
+      "quad": [
+        [
+          253,
+          238
+        ],
+        [
+          276,
+          249
+        ],
+        [
+          266,
+          264
+        ],
+        [
+          244,
+          253
+        ]
+      ]
+    },
+    {
+      "name": "north TGM crossing",
+      "quad": [
+        [
+          302,
+          252
+        ],
+        [
+          356,
+          239
+        ],
+        [
+          360,
+          251
+        ],
+        [
+          306,
+          264
+        ]
+      ]
+    },
+    {
+      "name": "northeast slip crossing",
+      "quad": [
+        [
+          368,
+          213
+        ],
+        [
+          392,
+          222
+        ],
+        [
+          386,
+          236
+        ],
+        [
+          362,
+          228
+        ]
+      ]
+    },
+    {
+      "name": "west internal crossing",
+      "quad": [
+        [
+          280,
+          282
+        ],
+        [
+          300,
+          290
+        ],
+        [
+          296,
+          300
+        ],
+        [
+          276,
+          292
+        ]
+      ]
+    },
+    {
+      "name": "east internal crossing",
+      "quad": [
+        [
+          385,
+          330
+        ],
+        [
+          414,
+          341
+        ],
+        [
+          409,
+          353
+        ],
+        [
+          381,
+          342
+        ]
+      ]
+    },
+    {
+      "name": "south TGM crossing",
+      "quad": [
+        [
+          338,
+          377
+        ],
+        [
+          382,
+          364
+        ],
+        [
+          386,
+          377
+        ],
+        [
+          342,
+          389
+        ]
+      ]
+    },
+    {
+      "name": "southwest slip crossing",
+      "quad": [
+        [
+          315,
+          395
+        ],
+        [
+          333,
+          401
+        ],
+        [
+          327,
+          418
+        ],
+        [
+          309,
+          412
+        ]
+      ]
+    }
+  ],
+  "hatches": [
+    {
+      "name": "northwest long taper",
+      "polygon": [
+        [
+          294,
+          185
+        ],
+        [
+          306,
+          224
+        ],
+        [
+          303,
+          245
+        ],
+        [
+          286,
+          223
+        ]
+      ],
+      "angle": -25
+    },
+    {
+      "name": "northwest lower taper",
+      "polygon": [
+        [
+          246,
+          277
+        ],
+        [
+          256,
+          269
+        ],
+        [
+          274,
+          279
+        ],
+        [
+          270,
+          284
+        ]
+      ],
+      "angle": 54
+    },
+    {
+      "name": "northwest near crossing",
+      "polygon": [
+        [
+          302,
+          266
+        ],
+        [
+          314,
+          281
+        ],
+        [
+          305,
+          292
+        ],
+        [
+          296,
+          281
+        ]
+      ],
+      "angle": -58
+    },
+    {
+      "name": "northeast taper",
+      "polygon": [
+        [
+          339,
+          208
+        ],
+        [
+          357,
+          222
+        ],
+        [
+          365,
+          236
+        ],
+        [
+          350,
+          242
+        ]
+      ],
+      "angle": -60
+    },
+    {
+      "name": "east inner taper",
+      "polygon": [
+        [
+          365,
+          252
+        ],
+        [
+          385,
+          258
+        ],
+        [
+          373,
+          283
+        ],
+        [
+          361,
+          278
+        ]
+      ],
+      "angle": -52
+    },
+    {
+      "name": "southwest inner taper",
+      "polygon": [
+        [
+          309,
+          351
+        ],
+        [
+          319,
+          362
+        ],
+        [
+          309,
+          381
+        ],
+        [
+          301,
+          368
+        ]
+      ],
+      "angle": -55
+    },
+    {
+      "name": "southwest ramp taper",
+      "polygon": [
+        [
+          284,
+          391
+        ],
+        [
+          301,
+          382
+        ],
+        [
+          312,
+          394
+        ],
+        [
+          296,
+          396
+        ]
+      ],
+      "angle": -55
+    },
+    {
+      "name": "south central taper",
+      "polygon": [
+        [
+          338,
+          393
+        ],
+        [
+          350,
+          385
+        ],
+        [
+          358,
+          406
+        ],
+        [
+          344,
+          405
+        ]
+      ],
+      "angle": 49
+    },
+    {
+      "name": "southeast inner taper",
+      "polygon": [
+        [
+          388,
+          355
+        ],
+        [
+          401,
+          357
+        ],
+        [
+          405,
+          374
+        ],
+        [
+          393,
+          380
+        ]
+      ],
+      "angle": -54
+    }
+  ],
+  "lines": [
+    {
+      "name": "north stop bar",
+      "points": [
+        [
+          302,
+          247
+        ],
+        [
+          327,
+          240
+        ],
+        [
+          346,
+          235
+        ]
+      ],
+      "widthM": 0.3
+    },
+    {
+      "name": "south stop bar",
+      "points": [
+        [
+          340,
+          362
+        ],
+        [
+          359,
+          357
+        ],
+        [
+          377,
+          352
+        ]
+      ],
+      "widthM": 0.3
+    },
+    {
+      "name": "west slip stop bar",
+      "points": [
+        [
+          270,
+          289
+        ],
+        [
+          276,
+          276
+        ]
+      ],
+      "widthM": 0.25
+    },
+    {
+      "name": "east slip stop bar",
+      "points": [
+        [
+          403,
+          329
+        ],
+        [
+          398,
+          316
+        ]
+      ],
+      "widthM": 0.25
+    },
+    {
+      "name": "north center divider",
+      "points": [
+        [
+          278,
+          170
+        ],
+        [
+          291,
+          208
+        ],
+        [
+          301,
+          237
+        ]
+      ],
+      "widthM": 0.13,
+      "dashM": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "central upper center divider",
+      "points": [
+        [
+          331,
+          262
+        ],
+        [
+          343,
+          298
+        ],
+        [
+          355,
+          337
+        ],
+        [
+          361,
+          354
+        ]
+      ],
+      "widthM": 0.13,
+      "dashM": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "south center divider",
+      "points": [
+        [
+          365,
+          391
+        ],
+        [
+          374,
+          418
+        ],
+        [
+          387,
+          449
+        ]
+      ],
+      "widthM": 0.13,
+      "dashM": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "east ramp divider",
+      "points": [
+        [
+          399,
+          238
+        ],
+        [
+          421,
+          230
+        ],
+        [
+          463,
+          218
+        ]
+      ],
+      "widthM": 0.13,
+      "dashM": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "west ramp divider",
+      "points": [
+        [
+          214,
+          309
+        ],
+        [
+          244,
+          299
+        ],
+        [
+          268,
+          291
+        ]
+      ],
+      "widthM": 0.13,
+      "dashM": [
+        3,
+        4
+      ]
+    }
+  ],
+  "railBridge": {
+    "mainSourceIds": [
+      "256600034",
+      "387234771",
+      "166981681",
+      "166280720"
+    ],
+    "walkSourceIds": [
+      "166981682",
+      "166981683"
+    ],
+    "leftOuterPixels": [
+      [
+        348,
+        432
+      ],
+      [
+        360,
+        468
+      ],
+      [
+        375,
+        513
+      ],
+      [
+        383,
+        536
+      ]
+    ],
+    "rightOuterPixels": [
+      [
+        417,
+        415
+      ],
+      [
+        429,
+        461
+      ],
+      [
+        441,
+        506
+      ],
+      [
+        449,
+        532
+      ]
+    ],
+    "roadWidthM": 8.0,
+    "note": "Actual west sidewalk is visibly much wider than east; use measured source bridge elevations, never raise railway."
+  },
+  "orthoGrid": {
+    "bbox": [
+      -466946.0,
+      -1118986.0,
+      -466768.0,
+      -1118830.0
+    ],
+    "size": [
+      712,
+      624
+    ],
+    "nativeResolutionM": 0.25,
+    "source": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer",
+    "gameBounds": [
+      [
+        455,
+        225
+      ],
+      [
+        620,
+        365
+      ]
+    ],
+    "gameToEPSG5514": [
+      [
+        0.9966369279495033,
+        -0.08455510078285218
+      ],
+      [
+        -0.08453552805735853,
+        -0.9964062294216092
+      ],
+      [
+        -467368.350175317,
+        -1118569.1869866555
+      ]
+    ],
+    "fitMaxErrorM": 0.0011844797162637026
+  },
+  "orthoSHA256": "e5581e85ccdb7afb884bc8511934e94b60a3d20d252fc544ce82fa142cabc828"
+}
