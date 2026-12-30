@@ -593,3 +593,22 @@ Reprodukováno 69 souborů terénu a obě zástavby byte po
 bytu. Původní koleje a služba vlaku neovlivněny. Nový
 výřez zatím bez lokální populace; grafické QA a cílové FPS
 neověřeno.
+
+### Etapa 14 / Riviéra – Nová Skotňa: společný okruh
+105 zdrojových stromů, 91 po odstupu, 73 po redukci,
+4 pěší trasy (485 vzorků), lokální 132 směrových segmentů
+bez uzavřeného okruhu. Dvě sousední oblasti poskytují
+335 segmentů, z nichž jeden skutečný okruh délky 1 066 m
+využívá 5 zdrojových řad: 38072237, 258027264, 38072236,
+38072234 a 9623289. Výšky, skutečné povrchy, vodní masky,
+budovy, stromy, neověřená železnice a odstup od dalších
+okruhů zkontrolovány. Hashy obou balíčků výšek/povrchů/
+budov/populace ověřuje loader; bez souseda se okruh vypne.
+Rozpočet aut (2/1) platí pro oba výřezy, pěší rozpočet
+zůstává lokální (9/5). 73 fyzikálních průsečíků kmenů;
+1 066,107 m pohyb NPC ověřený 480 kontrolami objemu,
+bez zásahu budovy či stromu; skutečná změna zóny, čtyři
+otočení chodců, fungující spawn na obou stranách.
+496 m hráčovy cesty s aktivním provozem při 30/60 Hz
+bez kontaktů (max. odchylka 0,625 m). Žádný nový jízdní
+řád ani úplná simulace předností. Grafické QA neověřeno.

@@ -6,6 +6,8 @@ func run():
 	root.add_child(game)
 	await physics_frame
 	game.busy=true
+	# Keep this regression isolated from the independently tested new cross-seam loop.
+	if game.reast_population.ready:game.life.disable_population("reast")
 	var data=game.riviera_population
 	assert(game.riviera_ready and game.riviera_buildings_ready and data.ready)
 	assert(data.tree_rows.size()==212 and data.vehicle_routes.is_empty() and data.pedestrian_routes.size()==41)

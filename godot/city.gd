@@ -62,6 +62,7 @@ var south_population=preload("res://south_population.gd").new()
 var west_population=preload("res://south_population.gd").new()
 var westnorth_population=preload("res://south_population.gd").new()
 var riviera_population=preload("res://south_population.gd").new()
+var reast_population=preload("res://south_population.gd").new()
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
@@ -237,6 +238,7 @@ func disable_patch(key:String):
 		if riviera_buildings_ready:riviera_buildings.follow(Vector2(9000,9000))
 		riviera_buildings.hide()
 		life.disable_population("riviera")
+		life.disable_population("reast")
 		riviera_rail.hide()
 		district.rail_studies.clear()
 	if key=="reast":
@@ -244,6 +246,7 @@ func disable_patch(key:String):
 		district.reast_available=false
 		if reast_buildings_ready:reast_buildings.follow(Vector2(9000,9000))
 		reast_buildings.hide()
+		life.disable_population("reast")
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -349,6 +352,7 @@ func nature():
 	if west_ready and west_population.ready:all_trees.append_array(west_population.tree_rows)
 	if westnorth_ready and westnorth_population.ready:all_trees.append_array(westnorth_population.tree_rows)
 	if riviera_ready and riviera_population.ready:all_trees.append_array(riviera_population.tree_rows)
+	if reast_ready and reast_population.ready:all_trees.append_array(reast_population.tree_rows)
 	for t in all_trees:
 		var p=Vector3(t[0],0,t[1])-ORIGIN
 		p.y=ground(p.x,p.z)
@@ -654,6 +658,10 @@ func _ready():
 		if riviera_population.initialize("res://world/patches/riviera14/life",riviera):
 			life.extend_population(riviera_population,"riviera")
 		else:push_warning("Riviera population data rejected; retaining validated terrain and buildings")
+	if reast_ready and reast_buildings_ready and riviera_ready and riviera_population.ready:
+		if reast_population.initialize("res://world/patches/rivieraeast14/life",reast,[riviera]):
+			life.extend_population(reast_population,"reast")
+		else:push_warning("Riviera east population rejected; retaining validated terrain and buildings")
 	add_child(riviera_rail)
 	if riviera_ready and riviera_buildings_ready and riviera_population.ready:
 		if riviera_rail.initialize(self):district.rail_studies=riviera_rail.spans.duplicate()

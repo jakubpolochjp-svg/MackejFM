@@ -86,7 +86,11 @@ func extend_population(data,key="south"):
 		person_zones[paths.size()]=key
 		append_route(route,paths,people_at,17)
 	var cap=mini(8,data.vehicle_routes.size()*2)
-	population_zones[key]={"rect":rect,"car_begin":start_car,"car_end":lanes.size(),"person_begin":start_person,"person_end":paths.size(),"cars":cap,"cars_low":mini(4,ceili(cap*.5)),"people":9,"people_low":5}
+	var traffic_rect=rect
+	if data.manifest.has("trafficRect"):
+		var r=data.manifest.trafficRect
+		traffic_rect=Rect2(Vector2(r[0]-1110,r[1]-1070),Vector2(r[2]-r[0],r[3]-r[1]))
+	population_zones[key]={"rect":rect,"traffic_rect":traffic_rect,"car_begin":start_car,"car_end":lanes.size(),"person_begin":start_person,"person_end":paths.size(),"cars":cap,"cars_low":mini(4,ceili(cap*.5)),"people":9,"people_low":5}
 	if key=="south":
 		south_lane_start=start_car
 		south_path_start=start_person
@@ -211,10 +215,16 @@ func populate(people,jump,actor,parked):
 	var max_count=(6 if economy else 13) if people else (7 if economy else 14)
 	# Three short, partly shared suburban loops must not fill to the
 	# downtown budget. Retain the original caps outside this rectangle.
+	# The cross-seam route owns its verified union even when the adjoining
+	# local zone previously had no vehicle loop. Pedestrian budgets remain local.
+	var limit=-1
+	var at=Vector2(focus.x,focus.z)
 	for zone in population_zones.values():
-		if zone.rect.has_point(Vector2(focus.x,focus.z)):
-			max_count=mini(max_count,(zone.people_low if economy else zone.people) if people else (zone.cars_low if economy else zone.cars))
-			break
+		var bounds=zone.rect if people else zone.traffic_rect
+		if bounds.has_point(at):
+			var cap=(zone.people_low if economy else zone.people) if people else (zone.cars_low if economy else zone.cars)
+			limit=maxi(limit,cap)
+	if limit>=0:max_count=mini(max_count,limit)
 	var radius=(55. if economy else 84.) if people else (112. if economy else 168.)
 	for i in range(list.size()-1,-1,-1):
 		var a=list[i]

@@ -23,12 +23,14 @@ def run(source,inner_source,world,dest,neighbor):
     assert ns['worldSourceSHA256']==m['worldSourceSHA256']
     assert hm['neighbors'][0]['heightManifestSHA256']==s.sha(nmraw)
     assert hm['neighbors'][0]['patch']==neighbor.name
-    assert hm['rect'][0]==nm['rect'][0] and hm['rect'][2]==nm['rect'][2] and hm['rect'][3]==nm['rect'][1]
+    vertical=hm['rect'][0]==nm['rect'][0] and hm['rect'][2]==nm['rect'][2] and hm['rect'][3]==nm['rect'][1]
+    horizontal=hm['rect'][1]==nm['rect'][1] and hm['rect'][3]==nm['rect'][3] and hm['rect'][0]==nm['rect'][2]
+    assert vertical or horizontal
     raw=Path(source).read_bytes();iraw=Path(inner_source).read_bytes()
     data=json.loads(json.loads(raw.decode().split('JSON.parse(')[1].split(');')[0]))
     inner=json.loads(json.loads(iraw.decode().split('JSON.parse(')[1].split(');')[0]))
     data['r']+=inner['roads']
-    combined=np.array([hm['rect'][0],hm['rect'][1],hm['rect'][2],nm['rect'][3]],dtype=float)
+    combined=np.array([min(hm['rect'][0],nm['rect'][0]),min(hm['rect'][1],nm['rect'][1]),max(hm['rect'][2],nm['rect'][2]),max(hm['rect'][3],nm['rect'][3])],dtype=float)
     polys=[];trees=[];heights=[];masks=[]
     for base in [local,neighbor]:
         h=json.loads((base/'height/manifest.json').read_text())
@@ -45,8 +47,12 @@ def run(source,inner_source,world,dest,neighbor):
         lm=json.loads((life/'manifest.json').read_text())
         t=(life/'trees.json').read_bytes();assert s.sha(t)==lm['files']['trees.json']['sha256']
         trees+=json.loads(t)
-    assert np.array_equal(heights[0][-1],heights[1][0])
-    h=np.vstack([heights[0],heights[1][1:]]);mask=np.vstack(masks)
+    if vertical:
+        assert np.array_equal(heights[0][-1],heights[1][0])
+        h=np.vstack([heights[0],heights[1][1:]]);mask=np.vstack(masks)
+    else:
+        assert np.array_equal(heights[1][:,-1],heights[0][:,0])
+        h=np.hstack([heights[1],heights[0][:,1:]]);mask=np.hstack([masks[1],masks[0]])
     s.RECT=combined;s.ADAPTIVE=True
     # Hold extra source polygons touching the combined region even where
     # one source owner had not been drawn, and avoid unverified rail.
@@ -71,10 +77,11 @@ def run(source,inner_source,world,dest,neighbor):
     edges=s.linked_edges(data);accepted=set();paths=[];meta=[];miss=Counter()
     bank=distance_transform_edt(mask[:,:,0]<200);road=distance_transform_edt(mask[:,:,1]<100)
     tree_index=cKDTree(np.array(trees)[:,:2])
-    seam=hm['rect'][3]
+    axis=1 if vertical else 0
+    seam=hm['rect'][3] if vertical else hm['rect'][0]
     for route,refs,ids in s.cycles(edges,accepted):
         p=s.smooth_loop(route)
-        if p[:,1].min()>=seam-5 or p[:,1].max()<=seam+5:continue
+        if p[:,axis].min()>=seam-5 or p[:,axis].max()<=seam+5:continue
         reason=None
         if not s.contained(p,4).all():reason='edge'
         elif s.mask_dist(p,bank).min()<3:reason='water'
@@ -90,7 +97,9 @@ def run(source,inner_source,world,dest,neighbor):
         paths.append(path);meta.append({'sourceRows':list(dict.fromkeys(refs)),'samples':len(p)})
         accepted.update(ids)
         if len(paths)>=1:break
-    assert paths,'No safe cross-seam vehicle cycle found; retain pedestrian/vegetation only'
+    if not paths:
+        print('No safe cross-seam vehicle cycle found; retaining local population only',len(edges),dict(miss))
+        return m
     contents=s.pack(paths);(dest/'traffic.fm').write_bytes(contents)
     m['traffic']={'count':len(paths),'samples':sum(map(len,paths)),'routes':meta,'directedEdges':len(edges),'rejected':dict(miss),'crossSeam':True}
     m['files']['traffic.fm']={'sha256':s.sha(contents),'bytes':len(contents)}

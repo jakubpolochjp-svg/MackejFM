@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "sourceSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
+  "rect": [
+    2600.0,
+    3102.0,
+    3624.0,
+    3870.0
+  ],
+  "buildingSHA256": "9195ba3f5d7a8bb41310be053aa1fe0bf9f90276279e621bf5dd6ea06f753385",
+  "surfaceSHA256": "8861f850823280c744210d92a8a02b710dee36e226ad185f3918f391cf8339c7",
+  "trees": {
+    "candidate": 105,
+    "afterClearance": 91,
+    "accepted": 73,
+    "maxPer48mCell": 3
+  },
+  "traffic": {
+    "count": 1,
+    "samples": 1066,
+    "routes": [
+      {
+        "sourceRows": [
+          "38072237",
+          "258027264",
+          "38072236",
+          "38072234",
+          "9623289"
+        ],
+        "samples": 1066
+      }
+    ],
+    "directedEdges": 335,
+    "rejected": {},
+    "crossSeam": true
+  },
+  "footpaths": {
+    "count": 4,
+    "samples": 485,
+    "routes": [
+      {
+        "sourceRow": "38072268",
+        "class": "footway",
+        "samples": 79
+      },
+      {
+        "sourceRow": "544167978",
+        "class": "footway",
+        "samples": 62
+      },
+      {
+        "sourceRow": "544167987",
+        "class": "footway",
+        "samples": 303
+      },
+      {
+        "sourceRow": "544177164",
+        "class": "footway",
+        "samples": 41
+      }
+    ]
+  },
+  "files": {
+    "trees.json": {
+      "sha256": "fbec52028780e7144182ed220d74e95d6881444c1ab8f4eaa4aab32734c254e0",
+      "bytes": 1645
+    },
+    "traffic.fm": {
+      "sha256": "db794f154429b1f4941860155ecc0f488c6152d7d59013dfb44e3422d0a9e457",
+      "bytes": 12796
+    },
+    "footpaths.fm": {
+      "sha256": "5c9fbfa4dff3e49d22a292cd39f4123240473eaa21587123bab26ee87236365a",
+      "bytes": 5836
+    }
+  },
+  "worldSourceSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16",
+  "trafficRect": [
+    1576.0,
+    3102.0,
+    3624.0,
+    3870.0
+  ],
+  "trafficNeighbors": [
+    {
+      "patch": "riviera14",
+      "rect": [
+        1576,
+        3102,
+        2600,
+        3870
+      ],
+      "heightManifestSHA256": "b1a5cd53e03948750d818b8b73f0a7c25452e7bac979eee0afc0f7b38dc58164",
+      "surfaceManifestSHA256": "714dcbd0e119c3064b3be033d3e3f0dc41f11f589bbd1b29c2bfe3a19f5f6b45",
+      "buildingManifestSHA256": "1178d1ae4011b49bc221993497dbdd0efa361a54a3a1db02839632e8b4bf988e",
+      "lifeManifestSHA256": "2a20a8ca2ac799955ffe8f075a0fcb40cb1381a1eaa4c365d94094a84cd56605"
+    }
+  ]
+}
