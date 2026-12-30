@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "legacyHTMLSHA256": "838456352295589c6427897c570f496fff01ddf878a6a2fa7a04ca4b6475e4ec",
+  "source": "Direct original kaufland3470Build / hruska547Build capture; original public exterior and texture canvases; no interior. Selective owner-only collision replacement uses exact original dominant roof plane and legal ring, all neighboring old triangles unchanged.",
+  "newImages": [
+    "602b3e1ff911c742f6650622",
+    "e16e67403a78880dcf18fe19",
+    "0b4a69c8cb07e0605b8b15c8",
+    "a096f5426d233f901686b8b3",
+    "0e8294c6daf4b8682763edcf",
+    "779fae19dea063408cc8f4a9",
+    "36ce80547c34d9bb952754a1",
+    "689fe87a3bd9c6df6409053e",
+    "6a241d38628161f4a02c06f2",
+    "d06de01349e16c8c121be167",
+    "3b44cc50d78a267e66223f88",
+    "853d4ec92b7d2f53252fd5ec",
+    "e0dd392d1ca06c2febf4931a",
+    "cde74390901f6ef93317d3a7",
+    "98d9ab4dabceee6f68b9b57e",
+    "f7089164f5439bca6e54a28e",
+    "e2b0fddccf3e709ba72c19f4",
+    "4e486bb8cd61a0ca1ced1ebb",
+    "c53aefe083717f15e42fa3b2",
+    "a12cdfe3072f0f6e74c410a1",
+    "68e80a93b345744d5a20f208",
+    "795862f0bc511d7ca3d80395",
+    "41467dd4d40b387ff7ffb4f5",
+    "edd57f4b11c0db952690e89d",
+    "1b490fc16cc06a68cde3d019",
+    "935fd0b858160d91d3163383",
+    "6f33385c549ca9a7257aa2f1",
+    "ddd9597aff31630278a060c5",
+    "8135906e3c08944f10efe116",
+    "dfdf5ca8aa95ef5990fd2654"
+  ],
+  "objects": [
+    {
+      "id": "BU.29839942",
+      "address": "Kaufland, Revoluční 3470, Frýdek-Místek",
+      "slot": 785,
+      "ownerBlocks": [
+        "block_11_9"
+      ],
+      "anchor": [
+        39.16507043035199,
+        -10.709999084472656,
+        -185.64285329936934
+      ],
+      "sourceMeshes": 13,
+      "faces": 1183,
+      "materials": [
+        {
+          "faces": 4,
+          "vertices": 8,
+          "imageKey": "602b3e1ff911c742f6650622",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 30,
+          "vertices": 60,
+          "imageKey": "e16e67403a78880dcf18fe19",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 116,
+          "vertices": 232,
+          "imageKey": "0b4a69c8cb07e0605b8b15c8",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 8,
+          "vertices": 20,
+          "imageKey": "a096f5426d233f901686b8b3",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 44,
+          "vertices": 88,
+          "imageKey": "0e8294c6daf4b8682763edcf",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 588,
+          "vertices": 1176,
+          "imageKey": "779fae19dea063408cc8f4a9",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 92,
+          "vertices": 184,
+          "imageKey": "36ce80547c34d9bb952754a1",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 33,
+          "vertices": 37,
+          "imageKey": "689fe87a3bd9c6df6409053e",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 164,
+          "vertices": 328,
+          "imageKey": "6a241d38628161f4a02c06f2",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 38,
+          "vertices": 76,
+          "imageKey": "d06de01349e16c8c121be167",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 38,
+          "vertices": 76,
+          "imageKey": "3b44cc50d78a267e66223f88",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 28,
+          "vertices": 60,
+          "imageKey": "853d4ec92b7d2f53252fd5ec",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        }
+      ],
+      "packedSHA256": "fb5d5e83ca06b84b8c0198bfaffde0b79fa158a263b3f8322074363eaa2327c6",
+      "mapIoU": 0.9966288946378642,
+      "foundationGroundDiffM": [
+        -4.51447767694026,
+        -0.24236834668064944
+      ],
+      "projectionMissingM2": 0.003033776152279125,
+      "projectionExcessM2": 19.430571891531613,
+      "otherOverlap": [],
+      "roofProbeXZ": [
+        40.253508522727316,
+        -183.91000000000008
+      ],
+      "wallProbeXZ": [
+        [
+          27.4932372574101,
+          -158.88246642733316
+        ],
+        [
+          28.53016259883293,
+          -162.53825441849392
+        ]
+      ],
+      "collision": {
+        "mapId": "BU.29839942",
+        "slot": 785,
+        "file": "collision_BU.29839942.fm",
+        "sha256": "7bc7cbce484578e8a2f099f573ff0cb49bdf75842f900a9a795a7d07c43e8af1",
+        "triangles": 97,
+        "retainedFaces": 0,
+        "retainedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "removedFaces": 97,
+        "roofY": 0.509999999999998,
+        "sourceDominantRoofM2": 5745.326523404568,
+        "baseGroundY": -10.859999084472655
+      }
+    },
+    {
+      "id": "BU.29274654",
+      "address": "Hruška, Růžový pahorek 547, Frýdek-Místek",
+      "slot": 786,
+      "ownerBlocks": [
+        "block_13_8"
+      ],
+      "anchor": [
+        173.8705010990418,
+        -3.4399986267089844,
+        -238.27249752534522
+      ],
+      "sourceMeshes": 19,
+      "faces": 836,
+      "materials": [
+        {
+          "faces": 2,
+          "vertices": 4,
+          "imageKey": "e0dd392d1ca06c2febf4931a",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": true,
+          "opacity": 1
+        },
+        {
+          "faces": 122,
+          "vertices": 92,
+          "imageKey": "cde74390901f6ef93317d3a7",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 12,
+          "vertices": 24,
+          "imageKey": "98d9ab4dabceee6f68b9b57e",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 2,
+          "vertices": 4,
+          "imageKey": "f7089164f5439bca6e54a28e",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 92,
+          "vertices": 184,
+          "imageKey": "e2b0fddccf3e709ba72c19f4",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 4,
+          "vertices": 8,
+          "imageKey": "4e486bb8cd61a0ca1ced1ebb",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 140,
+          "vertices": 280,
+          "imageKey": "c53aefe083717f15e42fa3b2",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 18,
+          "vertices": 20,
+          "imageKey": "a12cdfe3072f0f6e74c410a1",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 118,
+          "vertices": 236,
+          "imageKey": "68e80a93b345744d5a20f208",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 108,
+          "vertices": 216,
+          "imageKey": "795862f0bc511d7ca3d80395",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 120,
+          "vertices": 240,
+          "imageKey": "41467dd4d40b387ff7ffb4f5",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 26,
+          "vertices": 52,
+          "imageKey": "edd57f4b11c0db952690e89d",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 56,
+          "vertices": 112,
+          "imageKey": "1b490fc16cc06a68cde3d019",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 4,
+          "vertices": 8,
+          "imageKey": "935fd0b858160d91d3163383",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 2,
+          "vertices": 4,
+          "imageKey": "6f33385c549ca9a7257aa2f1",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 2,
+          "vertices": 4,
+          "imageKey": "ddd9597aff31630278a060c5",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 4,
+          "vertices": 8,
+          "imageKey": "8135906e3c08944f10efe116",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        },
+        {
+          "faces": 4,
+          "vertices": 8,
+          "imageKey": "dfdf5ca8aa95ef5990fd2654",
+          "roughness": 0.84,
+          "metallic": 0,
+          "transparent": false,
+          "opacity": 1
+        }
+      ],
+      "packedSHA256": "4a0d64d19b45b54a58437a80de8f3ad4e839f6aa10a374574534bfc7ed2c99b7",
+      "mapIoU": 0.994195107442402,
+      "foundationGroundDiffM": [
+        -2.91592174096661,
+        -0.7151175793260336
+      ],
+      "projectionMissingM2": 0.0015792306338104642,
+      "projectionExcessM2": 6.665387398737898,
+      "otherOverlap": [],
+      "roofProbeXZ": [
+        172.81798749546942,
+        -237.68499999999995
+      ],
+      "wallProbeXZ": [
+        [
+          188.5513040608032,
+          -230.30933759865957
+        ],
+        [
+          185.29835760485798,
+          -232.27360320054595
+        ]
+      ],
+      "collision": {
+        "mapId": "BU.29274654",
+        "slot": 786,
+        "file": "collision_BU.29274654.fm",
+        "sha256": "a334a2d624afc3baaf57325e26a98bb013b6b1e7c2884bb8b44f94f67ae1b34f",
+        "triangles": 58,
+        "retainedFaces": 448,
+        "retainedSHA256": "a5b0a5976c6188884fa6c977f56599a1aa59290bc2727bae12892cb2bd7696db",
+        "removedFaces": 58,
+        "roofY": 5.052999999999997,
+        "sourceDominantRoofM2": 1141.842767931521,
+        "baseGroundY": -3.589998626708983
+      }
+    }
+  ]
+}

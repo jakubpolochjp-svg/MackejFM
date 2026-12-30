@@ -19,6 +19,7 @@ var surface_pbr={}
 var imported_pbr={}
 var legacy_facades={}
 var legacy_map_index={}
+var castle_gate_patch={}
 # Shared source canvases need a stable base reference; material
 # variants otherwise outlive the weak base and upload the image twice.
 var legacy_materials={}
@@ -34,10 +35,20 @@ func _init():
 		var alpha_data=JSON.parse_string(FileAccess.get_file_as_string("res://world/material_alpha.fm"))
 		assert(alpha_data.schema==1)
 		surface_alpha=alpha_data.models
+	if FileAccess.file_exists("res://world/legacy_import_alpha.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_import_alpha.fm"))
+		assert(data.schema==1)
+		surface_alpha.merge(data.models)
 	if FileAccess.file_exists("res://world/material_pbr.fm"):
 		var pbr_data=JSON.parse_string(FileAccess.get_file_as_string("res://world/material_pbr.fm"))
 		assert(pbr_data.schema==1)
 		surface_pbr=pbr_data.models
+	if FileAccess.file_exists("res://world/zamecke_archived_texture_pbr.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_archived_texture_pbr.fm"))
+		assert(data.schema==1)
+		for id in data.models:
+			assert(not surface_pbr.has(id))
+		surface_pbr.merge(data.models)
 	if FileAccess.file_exists("res://world/daisy_import_pbr.fm"):
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/daisy_import_pbr.fm"))
 		assert(data.schema==1)
@@ -50,6 +61,11 @@ func _init():
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_map_index.fm"))
 		assert(data.schema==1)
 		legacy_map_index=data.images
+	if FileAccess.file_exists("res://world/castle_gate_collision_patch.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/castle_gate_collision_patch.fm"))
+		assert(data.schema==1 and data.id=="BU.29274925")
+		assert(FileAccess.get_sha256("res://world/BU.29274925.fm")==data.sourcePackedSHA256)
+		castle_gate_patch=data
 	if FileAccess.file_exists("res://world/legacy_facades.fm"):
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/legacy_facades.fm"))
 		assert(data.schema==1)
@@ -219,6 +235,8 @@ func decode(id: String, walls = null):
 		assert(legacy_parts.size()==count,id)
 	var alpha:Dictionary=surface_alpha.get(id,{})
 	var pbr:Dictionary=surface_pbr.get(id,imported_pbr.get(id,{}))
+	var gate_patches={} if id!="BU.29274925" else castle_gate_patch.get("parts",{})
+	var gate_count=0
 	for part in count:
 		var a = []
 		a.resize(Mesh.ARRAY_MAX)
@@ -280,13 +298,16 @@ func decode(id: String, walls = null):
 		var props:Dictionary=alpha.get(str(part),{})
 		var pbr_props:Dictionary=pbr.get(str(part),{})
 		if not pbr_props.is_empty():
-			if pbr_props.imageKey==null:assert(tex_payload.is_empty(),id)
+			if pbr_props.has("inlineSHA256"):
+				assert(not tex_payload.is_empty() and inline_key(tex_payload)=="inline:"+String(pbr_props.inlineSHA256),id)
+			elif pbr_props.imageKey==null:assert(tex_payload.is_empty(),id)
 			else:assert(tex_payload.size()==25 and tex_payload.slice(1).get_string_from_ascii()==pbr_props.imageKey,id)
 		if props.is_empty() and pbr_props.is_empty() and (walls!=null or detail.has(id)) and mat is Material and mat==solid:mat=plaster
 		result.append([a,lods,mat,props,pbr_props])
 		if walls!=null:
 			var p: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 			var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+			var part_gate:Dictionary=gate_patches.get(str(part),{})
 			for i in range(0,ix.size(),3):
 				var u=p[ix[i]]
 				var v=p[ix[i+1]]
@@ -294,7 +315,20 @@ func decode(id: String, walls = null):
 				if minf(u.y,minf(v.y,w.y))>5.0: continue
 				var n=(v-u).cross(w-u)
 				if n.length_squared()<0.09 or absf(n.normalized().y)>0.85: continue
+				var patch=null if part_gate.is_empty() else part_gate.get(str(int(i/3.0)),null)
+				if patch!=null:
+					var old:Vector3
+					var points=[u,v,w]
+					for j in 3:
+						old=Vector3(patch.original[j*3],patch.original[j*3+1],patch.original[j*3+2])
+						assert(old.distance_to(points[j])<.00001,"Castle gate source changed")
+					var repl=patch.replacement
+					for j in range(0,repl.size(),3):
+						walls.append(Vector3(repl[j],repl[j+1],repl[j+2]))
+					gate_count+=1
+					continue
 				walls.append(u)
 				walls.append(v)
 				walls.append(w)
+	if walls!=null and not gate_patches.is_empty():assert(gate_count==int(castle_gate_patch.sourceFaces))
 	return result

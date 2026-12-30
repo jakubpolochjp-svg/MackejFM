@@ -1,0 +1,1371 @@
+{
+  "schema": 1,
+  "sourceModelCount": 113,
+  "exactTriangleCountMatches": 113,
+  "exactTextureByteMatches": 61,
+  "texturedTriangles": 69974,
+  "sourceArchiveSHA256": "095933ea35c5b5297f08e5b1d479c035fd60379cc0fd9d3b5136093527ee1d9c",
+  "sourceArchiveModelCount": 128,
+  "scope": "Original user-owned December 19\u201322 model archive, matched by already-public original HTML model ID and map owner in castle zone. Per-image roughness restored only where raw bytes and one unique material match; no archive files distributed.",
+  "objects": [
+    {
+      "id": "BU.29274911",
+      "modelId": "BP-20194391",
+      "sourceTriangles": 18691,
+      "packedTriangles": 18691,
+      "texturedTriangles": 2210,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "36fe50d03a13bccd7cbbbadc9fa0b97470e00ec9af03f4e6ac8bdf0930ea10f3",
+          "faces": 1668,
+          "roughness": 0.9200000166893005,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "108af3e3e53bb2d3c3339323fa64f98f13724e86d9233499ee60852ea7a79e1e",
+          "faces": 542,
+          "roughness": 0.8999999761581421,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.31947050",
+      "modelId": "BP-20194404",
+      "sourceTriangles": 16647,
+      "packedTriangles": 16647,
+      "texturedTriangles": 7039,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "7fb08ecc3444a6dabe37f981cb2d1cbd1ddf709b71800ed83e0121a5037cd605",
+          "faces": 1771,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "74d98b30f5618d33dd716b947c82449218c90e3693a04547f6407a9572412fa0",
+          "faces": 4,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "a5b6757b103961b6b8acd09f3b72fc9d2e77a3d777f6938cdd6bfec8df0f93e3",
+          "faces": 3038,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 4,
+          "sourceImageSHA256": "2bdb5bebbb7f246e6ef53023383d889ea1d5062a2125ee39f266c71c6c39e641",
+          "faces": 2226,
+          "roughness": 0.9200000166893005,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274913",
+      "modelId": "BP-20194412",
+      "sourceTriangles": 19760,
+      "packedTriangles": 19760,
+      "texturedTriangles": 2426,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "bb73db56114cc5a391f70389a9ba64bf67f5fbdd3df058c4fcaa35c09788b268",
+          "faces": 2426,
+          "roughness": 0.9200000166893005,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274914",
+      "modelId": "BP-20194421",
+      "sourceTriangles": 24888,
+      "packedTriangles": 24888,
+      "texturedTriangles": 2151,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "c5191b09bcf4c3ae58e7a223af7edcaa7f8ceb09a1d8c11e3ba9a98f109472eb",
+          "faces": 2151,
+          "roughness": 0.9200000166893005,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274915",
+      "modelId": "BP-20194447",
+      "sourceTriangles": 22541,
+      "packedTriangles": 22541,
+      "texturedTriangles": 2292,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "3b29d4811d50c74462037e4f4d72e4ab4214d39c49120dbecb65377a3264370f",
+          "faces": 2292,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274916",
+      "modelId": "BP-20194455",
+      "sourceTriangles": 15613,
+      "packedTriangles": 15613,
+      "texturedTriangles": 2434,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "310e8cdd652302f5164bfb1480e32359e145817da195e92b491a39d853d38c4e",
+          "faces": 2434,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274917",
+      "modelId": "BP-20194463",
+      "sourceTriangles": 15702,
+      "packedTriangles": 15702,
+      "texturedTriangles": 2234,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "ac8c3a0b40ff11b511afde84b6aa9d8affe264f3c1921febe94150e5cd2ed9e7",
+          "faces": 2234,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274918",
+      "modelId": "BP-20194471",
+      "sourceTriangles": 22940,
+      "packedTriangles": 22940,
+      "texturedTriangles": 2032,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "544e1baa024a1ed91f51d23e10d8ca7771d8243275ef26d0c0b04b8d04fb1193",
+          "faces": 2032,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274919",
+      "modelId": "BP-20194480",
+      "sourceTriangles": 11498,
+      "packedTriangles": 11498,
+      "texturedTriangles": 2192,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "1a354d416523cf872138fe1f4200086125dc520660b28b73d908328346388d8a",
+          "faces": 2192,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.31947051",
+      "modelId": "BP-20194498",
+      "sourceTriangles": 19719,
+      "packedTriangles": 19719,
+      "texturedTriangles": 2521,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "2c552255f22cf8634eeb0d41353c5fb49d7df63608c5176adf8a16ac3a0e6931",
+          "faces": 2521,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.31947297",
+      "modelId": "BP-20194501",
+      "sourceTriangles": 23885,
+      "packedTriangles": 23885,
+      "texturedTriangles": 3187,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "f3c8af46fe0460d82c51aeb708a267fabb72948f11609ad5e48eb4363bd7b03c",
+          "faces": 2635,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "080311edbd0ce33472681d20412309f9d635e91af75d9753e3e892c8af4a72d7",
+          "faces": 552,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274922",
+      "modelId": "BP-20194510",
+      "sourceTriangles": 22220,
+      "packedTriangles": 22220,
+      "texturedTriangles": 2760,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "340586ebe34f5ecf5f34d00095cae78c934818822e32d8d6dd2fbe306e1e74f6",
+          "faces": 2760,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274923",
+      "modelId": "BP-20194536",
+      "sourceTriangles": 16516,
+      "packedTriangles": 16516,
+      "texturedTriangles": 2677,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "302cc1a02865f96f9ab18e4331abd26e13a6864793ca1ea8df38581c7ad344e0",
+          "faces": 2677,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274924",
+      "modelId": "BP-20194544",
+      "sourceTriangles": 18066,
+      "packedTriangles": 18066,
+      "texturedTriangles": 2811,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "94ba60cef2150032b8d8a4a577a8d8863f5cecb0f6795def1a5ed45646ca9f6d",
+          "faces": 2811,
+          "roughness": 0.9399999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274925",
+      "modelId": "BP-20194552",
+      "sourceTriangles": 125137,
+      "packedTriangles": 125137,
+      "texturedTriangles": 24739,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "74e46ee480e533a0eefb639730225a70db19cf6218da687e9ab781c820ef5ab3",
+          "faces": 10286,
+          "roughness": 0.9300000071525574,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "ccc0de71ca685bbef5bf4425ac13d6a42ae896eb9db965baf172ddef8b3889af",
+          "faces": 5267,
+          "roughness": 0.6200000047683716,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "bbec91f89f091ba4c8a2224a7aa86409f097eeba9c659fb0a76e97aadd03df00",
+          "faces": 9186,
+          "roughness": 0.6899999976158142,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276216",
+      "modelId": "BP-20209096",
+      "sourceTriangles": 19798,
+      "packedTriangles": 19798,
+      "texturedTriangles": 326,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "00f5dfbfdaf0ede1889da0490af497ad9f03e9be0945e82655c31751672e0c66",
+          "faces": 258,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "09c5d02ab32c95da96ef218d295a52ed5344b5bc4c7ada28d3dfeb474791bf47",
+          "faces": 44,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "f43338f847e19d3fdef7694e27e1b0cf08034436a99d1c5b9ae3c8f59f54a22f",
+          "faces": 24,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276217",
+      "modelId": "BP-20209100",
+      "sourceTriangles": 16140,
+      "packedTriangles": 16140,
+      "texturedTriangles": 322,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "8522a04bddc819087bbde1a06d791ef5dada853a2af01572a19943ac908ea95d",
+          "faces": 254,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "593023944d5ba333841328b1eddf67b84bdda52195a7a6bb5e7cf0fa35d10440",
+          "faces": 44,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "79f29e2418c25c543cad517d931c5f2b7b72bb69076a014d75642327827c7c34",
+          "faces": 24,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276218",
+      "modelId": "BP-20209118",
+      "sourceTriangles": 14241,
+      "packedTriangles": 14241,
+      "texturedTriangles": 320,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "e200468d10078c8f415cf4864d0d31c61ff757f45b00d128ff5862a848de1d4f",
+          "faces": 252,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "b0d09aaf0266815e265731f6482cf3e54c593aa15baa56372c43a5fa12d98253",
+          "faces": 44,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "5f8101d0afe0f30551f8039c4dc2266dcca0c688aef2e063f5366e67fd45fbe7",
+          "faces": 24,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276219",
+      "modelId": "BP-20209126",
+      "sourceTriangles": 14599,
+      "packedTriangles": 14599,
+      "texturedTriangles": 316,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "684022ed389cc8eda8263990a583f379ebd1289fabe153387a27749f3b073f0c",
+          "faces": 248,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "4667cd6159d5abe4f3dc1cecd3aa389e22a805b7e96b4d5b1fc6a3c175b0c1ae",
+          "faces": 44,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "22f45c48d2956017dcabe20690acbe7a8150db3155bcf5b4dc3e87202da2416a",
+          "faces": 24,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276220",
+      "modelId": "BP-20209134",
+      "sourceTriangles": 11687,
+      "packedTriangles": 11687,
+      "texturedTriangles": 361,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "bf91529daf66e5ae3d0b97d7a16a5306a6d6efcd715547e1849f2bad07a3a4a5",
+          "faces": 294,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "dc8d920a2e4c0d7bb10f64e870239de1ea5420cc054fc547c0dfff6b238a10ae",
+          "faces": 40,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "5f81c9bdc14e19b57dbe777a9fe388792c3f1be7a2f7e5e68cf8fc4413eb6858",
+          "faces": 27,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276221",
+      "modelId": "BP-20209142",
+      "sourceTriangles": 9480,
+      "packedTriangles": 9480,
+      "texturedTriangles": 554,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "ae57820e51f94c463ab4cac7d871f35fa27ee607c64fc6588eabcb8cea0f5d5c",
+          "faces": 418,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "94072895f00ea49ef8eab400b4d9a6bbab0de455d4ce0d03fd102b032e38712f",
+          "faces": 38,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "7da608e80b80a93ec2c560d9ef766cbbd27ac094f43972b010f2774b2b895db1",
+          "faces": 98,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276223",
+      "modelId": "BP-20209169",
+      "sourceTriangles": 8507,
+      "packedTriangles": 8507,
+      "texturedTriangles": 517,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "07db95a4fae74ba9cb887b860a8b7b9a939d17fd576323e91fbd70582fe5c0fa",
+          "faces": 416,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "483331e939ead9c0270a3cbdd11e9f45fc0e445bc40f6d463695adbe2b2638aa",
+          "faces": 38,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "ea255fc9a1777d6a3e8b8ffca497ce2afa01863632e5d31783bb2689e88f7dfe",
+          "faces": 63,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276224",
+      "modelId": "BP-20209177",
+      "sourceTriangles": 9244,
+      "packedTriangles": 9244,
+      "texturedTriangles": 550,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "760dfc804a8e0a7b908ff20fbe301ebb607ff58c7b606119a61c776e3006f857",
+          "faces": 402,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "64a9a123d4fecf90cfb065d7d80f668573db9565496302d98cf7793ac5e98449",
+          "faces": 74,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "1bc3caa4f6b0bac99e2f0d8f85673594c69008f98ca2f5d3ce9a8d09524358a6",
+          "faces": 74,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276225",
+      "modelId": "BP-20209185",
+      "sourceTriangles": 9743,
+      "packedTriangles": 9743,
+      "texturedTriangles": 597,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "3a8fb7b2d63ebeae200910f74abb6cade581898dfd95651212198a0396e71580",
+          "faces": 448,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "88be50114dd28c29c4307aca1ec90b20ebc35fbe51ddadca660adc083e60cd3b",
+          "faces": 38,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "4364111166ffd8c029cd51cd63575709cec051cab03dfa9154e27c2fbda3f79d",
+          "faces": 111,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276226",
+      "modelId": "BP-20209193",
+      "sourceTriangles": 10112,
+      "packedTriangles": 10112,
+      "texturedTriangles": 566,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "094fda67653b05690c9914ada064d5839ccdb6ef34ea6b379d8bd4a658a8e122",
+          "faces": 426,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "5399ba5153e6c94881bfd3bad0e5a456a38b4d371fab34c6052ba71544411324",
+          "faces": 42,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "99e45634daf907fa187d917bf7f4678448ab9dd9f71dd71e62d3cabcf564af12",
+          "faces": 98,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276227",
+      "modelId": "BP-20209207",
+      "sourceTriangles": 10480,
+      "packedTriangles": 10480,
+      "texturedTriangles": 586,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "eb5dde1cfeaebd4c423177150dabb441e7722b9f522393fb33e4c003ae60dd47",
+          "faces": 422,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "da7b4d22803afe17040382ba8012ce281a4e24ac73acc0afffc13d518e47d552",
+          "faces": 42,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "70ba5711430f8e8e248bc411d50c7772bcd74c5a9c311210a2cbc5dbd6ec36ff",
+          "faces": 122,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276228",
+      "modelId": "BP-20209215",
+      "sourceTriangles": 12893,
+      "packedTriangles": 12893,
+      "texturedTriangles": 600,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "5a5ebc1a42f9a096e92b4788e7b3d69bf7808119ea374b48cc648e5e86bac007",
+          "faces": 424,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "afc143970ac8f4ad556a90bc7665fc67d83db5defd33c28c748d6c1f8d645cb0",
+          "faces": 42,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "ac29db2803e16bbedc0a7a08b883495f1953d8711fdff6ce1d8718e386631c7c",
+          "faces": 134,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29276229",
+      "modelId": "BP-20209223",
+      "sourceTriangles": 11591,
+      "packedTriangles": 11591,
+      "texturedTriangles": 654,
+      "surfaces": [
+        {
+          "index": 1,
+          "sourceImageSHA256": "b9e21d3402c8c7d413b5b19e1a23270fb3b5a79bc0765acc34b3721c02f9d7d2",
+          "faces": 418,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 2,
+          "sourceImageSHA256": "ec9b1e352b301aa741354d0e780b64d620e46ddc303bfc0149df660984c5684b",
+          "faces": 42,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        },
+        {
+          "index": 3,
+          "sourceImageSHA256": "04d5a2b361c2654fccaa417b1db43af678693afa2124bda8591676c8f1bc1524",
+          "faces": 194,
+          "roughness": 0.8199999928474426,
+          "metallic": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BU.29274910",
+      "modelId": "BP-20194382",
+      "sourceTriangles": 17825,
+      "packedTriangles": 17825,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31364802",
+      "modelId": "BP-99167212",
+      "sourceTriangles": 1404,
+      "packedTriangles": 1404,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274909",
+      "modelId": "BP-20194366",
+      "sourceTriangles": 14760,
+      "packedTriangles": 14760,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31925366",
+      "modelId": "BP-20194358",
+      "sourceTriangles": 18031,
+      "packedTriangles": 18031,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274907",
+      "modelId": "BP-20194340",
+      "sourceTriangles": 14471,
+      "packedTriangles": 14471,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274906",
+      "modelId": "BP-20194331",
+      "sourceTriangles": 10258,
+      "packedTriangles": 10258,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274905",
+      "modelId": "BP-20194323",
+      "sourceTriangles": 8829,
+      "packedTriangles": 8829,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274904",
+      "modelId": "BP-20194315",
+      "sourceTriangles": 8549,
+      "packedTriangles": 8549,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274903",
+      "modelId": "BP-20194307",
+      "sourceTriangles": 12051,
+      "packedTriangles": 12051,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274902",
+      "modelId": "BP-20194293",
+      "sourceTriangles": 10563,
+      "packedTriangles": 10563,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274901",
+      "modelId": "BP-20194277",
+      "sourceTriangles": 41732,
+      "packedTriangles": 41732,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274842",
+      "modelId": "BP-20193459",
+      "sourceTriangles": 35305,
+      "packedTriangles": 35305,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31925365",
+      "modelId": "BP-20194269",
+      "sourceTriangles": 10346,
+      "packedTriangles": 10346,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274289",
+      "modelId": "BP-20185880",
+      "sourceTriangles": 38925,
+      "packedTriangles": 38925,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274927",
+      "modelId": "BP-20194579",
+      "sourceTriangles": 12771,
+      "packedTriangles": 12771,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274287",
+      "modelId": "BP-20185863",
+      "sourceTriangles": 3542,
+      "packedTriangles": 3542,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274286",
+      "modelId": "BP-20185855",
+      "sourceTriangles": 5983,
+      "packedTriangles": 5983,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274284",
+      "modelId": "BP-20185821",
+      "sourceTriangles": 15279,
+      "packedTriangles": 15279,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274285",
+      "modelId": "BP-20185847",
+      "sourceTriangles": 4082,
+      "packedTriangles": 4082,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274283",
+      "modelId": "BP-20185812",
+      "sourceTriangles": 13086,
+      "packedTriangles": 13086,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274282",
+      "modelId": "BP-20185804",
+      "sourceTriangles": 15910,
+      "packedTriangles": 15910,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274292",
+      "modelId": "BP-20185961",
+      "sourceTriangles": 6634,
+      "packedTriangles": 6634,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274293",
+      "modelId": "BP-20185979",
+      "sourceTriangles": 3018,
+      "packedTriangles": 3018,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274294",
+      "modelId": "BP-20185987",
+      "sourceTriangles": 4653,
+      "packedTriangles": 4653,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274295",
+      "modelId": "BP-20185995",
+      "sourceTriangles": 11100,
+      "packedTriangles": 11100,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274268",
+      "modelId": "BP-20185651",
+      "sourceTriangles": 10206,
+      "packedTriangles": 10206,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274269",
+      "modelId": "BP-20185669",
+      "sourceTriangles": 9848,
+      "packedTriangles": 9848,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31857265",
+      "modelId": "BP-20185677",
+      "sourceTriangles": 16165,
+      "packedTriangles": 16165,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274271",
+      "modelId": "BP-20185685",
+      "sourceTriangles": 8542,
+      "packedTriangles": 8542,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274272",
+      "modelId": "BP-20185693",
+      "sourceTriangles": 4860,
+      "packedTriangles": 4860,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274273",
+      "modelId": "BP-20185707",
+      "sourceTriangles": 9537,
+      "packedTriangles": 9537,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274274",
+      "modelId": "BP-20185715",
+      "sourceTriangles": 7175,
+      "packedTriangles": 7175,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31869301",
+      "modelId": "BP-20185723",
+      "sourceTriangles": 6882,
+      "packedTriangles": 6882,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274276",
+      "modelId": "BP-20185731",
+      "sourceTriangles": 3229,
+      "packedTriangles": 3229,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31922325",
+      "modelId": "BP-20185740",
+      "sourceTriangles": 14403,
+      "packedTriangles": 14403,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274278",
+      "modelId": "BP-20185758",
+      "sourceTriangles": 45079,
+      "packedTriangles": 45079,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31920546",
+      "modelId": "BP-20185618",
+      "sourceTriangles": 7673,
+      "packedTriangles": 7673,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274267",
+      "modelId": "BP-20185642",
+      "sourceTriangles": 13434,
+      "packedTriangles": 13434,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274263",
+      "modelId": "BP-20185600",
+      "sourceTriangles": 7750,
+      "packedTriangles": 7750,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31875325",
+      "modelId": "BP-20185596",
+      "sourceTriangles": 8635,
+      "packedTriangles": 8635,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274261",
+      "modelId": "BP-20185588",
+      "sourceTriangles": 6978,
+      "packedTriangles": 6978,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31875324",
+      "modelId": "BP-20185294",
+      "sourceTriangles": 1006,
+      "packedTriangles": 1006,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274253",
+      "modelId": "BP-20185499",
+      "sourceTriangles": 17037,
+      "packedTriangles": 17037,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274252",
+      "modelId": "BP-20185481",
+      "sourceTriangles": 3926,
+      "packedTriangles": 3926,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274251",
+      "modelId": "BP-20185472",
+      "sourceTriangles": 36319,
+      "packedTriangles": 36319,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31875323",
+      "modelId": "BP-20185456",
+      "sourceTriangles": 4927,
+      "packedTriangles": 4927,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274248",
+      "modelId": "BP-20185448",
+      "sourceTriangles": 7897,
+      "packedTriangles": 7897,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274232",
+      "modelId": "BP-20185251",
+      "sourceTriangles": 8439,
+      "packedTriangles": 8439,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31875326",
+      "modelId": "BP-20185464",
+      "sourceTriangles": 2422,
+      "packedTriangles": 2422,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29876947",
+      "modelId": "BP-27023265",
+      "sourceTriangles": 7310,
+      "packedTriangles": 7310,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274240",
+      "modelId": "BP-20185367",
+      "sourceTriangles": 7169,
+      "packedTriangles": 7169,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274241",
+      "modelId": "BP-20185375",
+      "sourceTriangles": 2912,
+      "packedTriangles": 2912,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274242",
+      "modelId": "BP-20185383",
+      "sourceTriangles": 14646,
+      "packedTriangles": 14646,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274243",
+      "modelId": "BP-20185391",
+      "sourceTriangles": 12373,
+      "packedTriangles": 12373,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274244",
+      "modelId": "BP-20185405",
+      "sourceTriangles": 28852,
+      "packedTriangles": 28852,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274245",
+      "modelId": "BP-20185413",
+      "sourceTriangles": 2679,
+      "packedTriangles": 2679,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274246",
+      "modelId": "BP-20185421",
+      "sourceTriangles": 7487,
+      "packedTriangles": 7487,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274247",
+      "modelId": "BP-20185430",
+      "sourceTriangles": 5018,
+      "packedTriangles": 5018,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274231",
+      "modelId": "BP-20185243",
+      "sourceTriangles": 5790,
+      "packedTriangles": 5790,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274255",
+      "modelId": "BP-20185511",
+      "sourceTriangles": 4101,
+      "packedTriangles": 4101,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274256",
+      "modelId": "BP-20185529",
+      "sourceTriangles": 10948,
+      "packedTriangles": 10948,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.31875327",
+      "modelId": "BP-20185545",
+      "sourceTriangles": 3019,
+      "packedTriangles": 3019,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274259",
+      "modelId": "BP-20185553",
+      "sourceTriangles": 4038,
+      "packedTriangles": 4038,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274260",
+      "modelId": "BP-20185561",
+      "sourceTriangles": 12993,
+      "packedTriangles": 12993,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274254",
+      "modelId": "BP-20185502",
+      "sourceTriangles": 7817,
+      "packedTriangles": 7817,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274257",
+      "modelId": "BP-20185537",
+      "sourceTriangles": 5869,
+      "packedTriangles": 5869,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274265",
+      "modelId": "BP-20185626",
+      "sourceTriangles": 3773,
+      "packedTriangles": 3773,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274266",
+      "modelId": "BP-20185634",
+      "sourceTriangles": 12552,
+      "packedTriangles": 12552,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274290",
+      "modelId": "BP-20185901",
+      "sourceTriangles": 9959,
+      "packedTriangles": 9959,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274304",
+      "modelId": "BP-20186185",
+      "sourceTriangles": 9498,
+      "packedTriangles": 9498,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.30224293",
+      "modelId": "BP-40331458",
+      "sourceTriangles": 2910,
+      "packedTriangles": 2910,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274652",
+      "modelId": "BP-20190417",
+      "sourceTriangles": 4332,
+      "packedTriangles": 4332,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274651",
+      "modelId": "BP-20190395",
+      "sourceTriangles": 719,
+      "packedTriangles": 719,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274650",
+      "modelId": "BP-20190387",
+      "sourceTriangles": 3740,
+      "packedTriangles": 3740,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274236",
+      "modelId": "BP-20185324",
+      "sourceTriangles": 3852,
+      "packedTriangles": 3852,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274237",
+      "modelId": "BP-20185332",
+      "sourceTriangles": 13100,
+      "packedTriangles": 13100,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274239",
+      "modelId": "BP-20185359",
+      "sourceTriangles": 2560,
+      "packedTriangles": 2560,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274238",
+      "modelId": "BP-20185341",
+      "sourceTriangles": 19614,
+      "packedTriangles": 19614,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274841",
+      "modelId": "BP-20193441",
+      "sourceTriangles": 63784,
+      "packedTriangles": 63784,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274840",
+      "modelId": "BP-20193432",
+      "sourceTriangles": 71495,
+      "packedTriangles": 71495,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.32002292",
+      "modelId": "BP-20193424",
+      "sourceTriangles": 17627,
+      "packedTriangles": 17627,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29946356",
+      "modelId": "BP-27775399",
+      "sourceTriangles": 13869,
+      "packedTriangles": 13869,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274628",
+      "modelId": "BP-20190107",
+      "sourceTriangles": 1379,
+      "packedTriangles": 1379,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274595",
+      "modelId": "BP-20189737",
+      "sourceTriangles": 4560,
+      "packedTriangles": 4560,
+      "texturedTriangles": 0,
+      "surfaces": []
+    },
+    {
+      "id": "BU.29274594",
+      "modelId": "BP-20189729",
+      "sourceTriangles": 3473,
+      "packedTriangles": 3473,
+      "texturedTriangles": 0,
+      "surfaces": []
+    }
+  ]
+}

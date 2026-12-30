@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="41 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="44 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -14,6 +14,7 @@ var walk_weight=0.
 var driving = false
 var wheels=[]
 var motorcycle=preload("res://motorcycle.gd").new()
+var pustky=preload("res://pustky_park.gd").new()
 var moto_active=false
 var moto_swap_requested=false
 var car_shapes:Array[CollisionShape3D]=[]
@@ -356,6 +357,8 @@ func disable_patch(key:String):
 		life.disable_population("dobranorth")
 
 func ground(x,z):
+	var park_y=pustky.height_at(x,z)
+	if park_y!=null:return park_y
 	var ext=patch_height(x,z)
 	if ext!=null:return ext
 	if x>978 or z>976 or z< -1040:return east.height(x,z)
@@ -455,6 +458,11 @@ func nature():
 	var blocks={}
 	var canopy=[]
 	var all_trees=data[2]+JSON.parse_string(FileAccess.get_file_as_string("res://world/groves.fm"))
+	if pustky.valid:
+		var move=pustky.meta.treeRelocation
+		for tree in all_trees:
+			if Vector2(tree[0],tree[1]).distance_to(Vector2(move.old[0],move.old[1]))<.15:
+				tree[0]=move.new[0];tree[1]=move.new[1];pustky.relocated_trees+=1;break
 	if south_ready and south_population.ready:all_trees.append_array(south_population.tree_rows)
 	if west_ready and west_population.ready:all_trees.append_array(west_population.tree_rows)
 	if westnorth_ready and westnorth_population.ready:all_trees.append_array(westnorth_population.tree_rows)
@@ -687,6 +695,11 @@ func district_blocks():
 		mask.generate_mipmaps()
 		block_material.set_shader_parameter(key,ImageTexture.create_from_image(mask))
 	var records=JSON.parse_string(FileAccess.get_file_as_string("res://world/blocks.fm"))
+	var base_sources={}
+	if FileAccess.file_exists("res://world/zamecke_retail_collisions.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_retail_collisions.fm"))
+		assert(data.schema==1)
+		base_sources=data.blocks
 	for rec in records:
 		var b=StaticBody3D.new()
 		add_child(b)
@@ -694,9 +707,40 @@ func district_blocks():
 		m.material_override=block_material
 		m.visibility_range_end=335
 		m.visibility_range_end_margin=22
-		var collider=m.mesh.create_trimesh_shape()
-		collider.backface_collision=true
-		shape(b,collider,Vector3.ZERO)
+		if base_sources.has(rec[0]):
+			var row=base_sources[rec[0]]
+			b.name=rec[0]
+			var arrays=m.mesh.surface_get_arrays(0)
+			var v:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+			var ix:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+			var own:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV2]
+			assert(own.size()==v.size() and m.mesh.get_surface_count()==1)
+			var retained=PackedVector3Array()
+			var removed=0
+			for i in range(0,ix.size(),3):
+				var slot=int(own[ix[i]].x)
+				assert(slot==int(own[ix[i+1]].x) and slot==int(own[ix[i+2]].x))
+				if slot==int(row.slot):removed+=1;continue
+				retained.append(v[ix[i]]);retained.append(v[ix[i+1]]);retained.append(v[ix[i+2]])
+			assert(removed==int(row.removedFaces) and retained.size()==int(row.retainedFaces)*3)
+			if retained.is_empty():
+				assert(row.retainedSHA256=="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+			else:
+				assert(assets.inline_key(retained.to_byte_array())=="inline:"+String(row.retainedSHA256))
+				var retained_shape=ConcavePolygonShape3D.new()
+				retained_shape.set_faces(retained);retained_shape.backface_collision=true
+				shape(b,retained_shape,Vector3.ZERO)
+			var payload=FileAccess.get_file_as_bytes("res://world/"+row.file)
+			assert(assets.inline_key(payload)=="inline:"+String(row.sha256))
+			var source_faces=payload.to_vector3_array()
+			assert(source_faces.size()==int(row.triangles)*3)
+			var collider=ConcavePolygonShape3D.new()
+			collider.set_faces(source_faces);collider.backface_collision=true
+			var cs=CollisionShape3D.new();cs.name="Source_"+String(row.mapId).replace(".","_");cs.shape=collider;b.add_child(cs)
+		else:
+			var collider=m.mesh.create_trimesh_shape()
+			collider.backface_collision=true
+			shape(b,collider,Vector3.ZERO)
 		# The old HTML replaced the court's visual mass but explicitly used
 		# the original cadastral ring for exterior collision. Keep that
 		# existing Godot owner, never remove neighboring meshes/collision.
@@ -712,6 +756,24 @@ func district_blocks():
 				var mat=assets.apply_pbr(court.mesh.surface_get_material(i),{"roughness":prop.roughness,"metallic":prop.metallic})
 				court.mesh.surface_set_material(i,mat)
 			m.hide()
+
+func add_zamecke_retaining_wall():
+	var meta=JSON.parse_string(FileAccess.get_file_as_string("res://world/html_zamecke_wall_meta.fm"))
+	assert(meta.schema==1 and meta.id=="html_zamecke_wall")
+	assert(FileAccess.get_sha256("res://world/html_zamecke_wall.fm")==meta.packedSHA256)
+	var b=StaticBody3D.new();b.name="ZameckeRetainingWall"
+	add_child(b)
+	b.position=Vector3(meta.anchor[0],meta.anchor[1],meta.anchor[2])
+	var m=display_mesh(meta.id,b,Vector3.ZERO)
+	assert(m.mesh.surface_get_array_index_len(0)/3==int(meta.sourceFaces))
+	m.visibility_range_end=300.
+	m.visibility_range_end_margin=22.
+	var payload=FileAccess.get_file_as_bytes("res://world/html_zamecke_wall_collision.fm")
+	assert(assets.inline_key(payload)=="inline:"+String(meta.collisionSHA256))
+	var f=payload.to_vector3_array()
+	assert(f.size()==int(meta.collisionTriangles)*3)
+	var c=ConcavePolygonShape3D.new();c.set_faces(f);c.backface_collision=true
+	shape(b,c,Vector3.ZERO)
 
 var bridge_cells={}
 var bridge_check=Vector3.ZERO
@@ -1050,6 +1112,9 @@ func _ready():
 		track.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.visibility_range_end=215
 	display_mesh("props",self,Vector3.ZERO)
+	add_zamecke_retaining_wall()
+	add_child(pustky)
+	assert(pustky.initialize(assets),"Na Pustkach source rejected")
 	add_child(cycle)
 	add_child(streetlights)
 	streetlights.initialize(self)
@@ -1773,6 +1838,8 @@ func axis(a,b):
 # The collision body stays upright. Sample the one-metre terrain grid under
 # each tire and filter the visual pitch and roll separately from steering.
 func surface_height(point):
+	var park_y=pustky.height_at(point.x,point.z)
+	if park_y!=null:return park_y
 	var ext=patch_height(point.x,point.z)
 	if ext!=null:return ext
 	if point.x>978 or point.z>976 or point.z< -1040:return east.height(point.x,point.z)
