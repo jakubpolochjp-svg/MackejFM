@@ -1260,3 +1260,19 @@ Pro pokračování bez výstupu do opačného směru zůstává
 starý úkol neodměněn; otevření mapy pozastaví simulaci.
 Aktualizovaný jednotkový test pro smíšené profily a
 integrované kontroly fyziky, výstupu a opětovného nástupu.
+
+
+### Etapa 17 / nabídka pauzy a uložené nastavení
+F10: nativní panel Godotu, zavření F10/Esc/tlačítkem.
+Hlasitost 0–100 %, mute, úsporná kvalita, stíny, FPS a HUD
+úkolů. Původní klávesy F2–F8 fungují a ukládají změny.
+Nastavení má vlastní verzovaný profil se zálohou, oddělený
+od úkolů; vadné typy a hlasitost mimo rozsah se odmítnou.
+Při otevření se zastaví fyzika města včetně vlaku i MHD,
+ztlumí/pauzne zvuk; zavření nad mapou nezruší pauzu mapy.
+Rozložení [350,80,580,560] ve viewportu 1280×720, skutečné
+klikání na ovládací prvky, reset výchozích hodnot, obnovení
+jízdy, uložený profil i klávesové přepínače prošly.
+Ukončení audio výslovně uvolňuje zdroje, test po 12 ukončovacích
+snímcích bez dřívějšího varování 10 uniklých audio objektů.
+Headless kontrola není grafický snímek ani měření FPS.

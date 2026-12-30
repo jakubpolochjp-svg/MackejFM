@@ -170,9 +170,17 @@ func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,tr
 	elif driving or not walking:walk_distance=0.
 	previous=actor
 
-func _exit_tree():
-	for node in emitters.values():
-		node.stop()
-		node.stream=null
-	emitters.clear()
+
+func shutdown():
+	if not started:return
+	for p in emitters.values():
+		if not is_instance_valid(p):continue
+		p.stream_paused=false
+		p.stop()
+		p.stream=null
 	banks.clear()
+	emitters.clear()
+	started=false
+
+func _exit_tree():
+	shutdown()

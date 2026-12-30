@@ -29,6 +29,8 @@ var tasks=preload("res://transport_tasks.gd").new()
 var show_tasks=true
 var task_refresh=0.
 var task_train_target=-1
+var preferences=preload("res://game_preferences.gd").new()
+var settings=preload("res://settings_menu.gd").new()
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var district=preload("res://district_map.gd").new()
@@ -620,6 +622,9 @@ func stream(point):
 		pending=queue.pop_front()
 		worker=WorkerThreadPool.add_task(build_house.bind(pending))
 
+func _notification(what):
+	if what==NOTIFICATION_WM_CLOSE_REQUEST and not busy and not test and not shots:save_preferences()
+
 func _exit_tree():
 	if worker!=-1:WorkerThreadPool.wait_for_task_completion(worker)
 
@@ -980,6 +985,8 @@ func _ready():
 	tasks.configure("" if test or shots or DisplayServer.get_name()=="headless" else tasks.SAVE_PATH)
 	reset()
 	interface()
+	preferences.configure("" if test or shots or DisplayServer.get_name()=="headless" else preferences.PATH)
+	preferences.apply(self)
 	if not test and not shots: Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	print("CITY READY ",resident.size()," houses in ",Time.get_ticks_msec()-start," ms")
 	busy=false
@@ -1053,6 +1060,13 @@ func interface():
 	practice.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	practice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	practice.hide()
+	layer.add_child(settings)
+	settings.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	settings.initialize(self)
+
+func save_preferences()->bool:
+	preferences.capture(self)
+	return preferences.persist()
 
 func race():
 	district.hide()
@@ -1475,6 +1489,9 @@ func map_action(key:int):
 
 func _unhandled_input(e):
 	if busy or test or shots:return
+	if settings.active:
+		if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode in [KEY_F10,KEY_ESCAPE]:settings.close()
+		return
 	if practice.active:
 		practice.handle_input(e)
 		return
@@ -1505,13 +1522,14 @@ func _unhandled_input(e):
 				if bus_pilot.riding:
 					bus_pilot.inside_view=not bus_pilot.inside_view;heading=0.;pitch=.05
 			KEY_T: cycle.set_hour(cycle.hour+3.)
-			KEY_F3: stats=not stats
-			KEY_F4: quality(not economy)
-			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled
-			KEY_F5: show_tasks=not show_tasks;task_hud.visible=show_tasks and not district.visible
-			KEY_F6: city_sound.toggle_mute()
-			KEY_F7: city_sound.set_volume(city_sound.volume-.1)
-			KEY_F8: city_sound.set_volume(city_sound.volume+.1)
+			KEY_F3: stats=not stats;save_preferences()
+			KEY_F4: quality(not economy);save_preferences()
+			KEY_F2: sun.shadow_enabled=not sun.shadow_enabled;save_preferences()
+			KEY_F5: show_tasks=not show_tasks;task_hud.visible=show_tasks and not district.visible;save_preferences()
+			KEY_F6: city_sound.toggle_mute();save_preferences()
+			KEY_F7: city_sound.set_volume(city_sound.volume-.1);save_preferences()
+			KEY_F8: city_sound.set_volume(city_sound.volume+.1);save_preferences()
+			KEY_F10: settings.open()
 			KEY_H:
 				if driving and not district.visible:city_sound.effect("horn","car_fx",car.position,.43)
 			KEY_Q:
@@ -1525,7 +1543,8 @@ func _unhandled_input(e):
 
 func quality(low):
 	economy=low
-	terrain.prioritize(car.position if driving else player.position,low)
+	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
+	terrain.prioritize(actor,low)
 	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
 	sun.directional_shadow_max_distance=48 if low else 96
 	for inst in foliage:inst.visibility_range_end=34 if low else 66
@@ -1727,7 +1746,7 @@ func motion(dt,throttle,steer,brake,run):
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit    Backspace  vyprostit"%int(abs(speed)*3.6)
 	else:
 		var dist=player.position.distance_to(car.position)
-		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     Q  arkáda"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
+		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     Q  arkáda     F10  pauza"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
 
 		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
 
@@ -1816,6 +1835,9 @@ func update_city_sound(dt,run=false,brake=false):
 func _physics_process(dt):
 	flush_mask()
 	if busy or test or shots:return
+	if settings.active:
+		city_sound.set_paused(true)
+		return
 	task_hud.visible=show_tasks and not district.visible and not practice.active
 	task_refresh+=dt
 	if task_refresh>=.2:
