@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Vývojová větev, etapa 26 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Vývojová větev, etapa 27 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -62,6 +62,10 @@ Fyzicky ověřeno 57 m od standardního mapového startu (při řízení podle u
 ## Vývoj po checkpointu 18:00 • etapa 26
 
 Nativní malý rychloměr při jízdě vlastním autem: skutečná rychlost z fyziky v km/h, D/N/R podle směru pohybu, indikace brzdy a grafický pruh. Nejde o změnu rychlosti, mechaniky vozidla nebo převodovky. Automaticky se skryje pěšky, v MHD/vlaku, driftu, mapě, pauze a arkádě. V logickém viewportu 1280×720 nepřekrývá ovládací text a nevstupuje do myši; skutečný zobrazený vzhled na Windows čeká na test.
+
+## Vývoj po checkpointu 18:00 • etapa 27
+
+Nenápadná pomoc s výkonem: jestliže dvě po sobě jdoucí pětisekundová okna skutečné aktivní hry obsahují alespoň 20 % snímků pod 30 FPS, zobrazí se jednou krátká rada F4 (v úsporném režimu F9). Jediný zásek, pauza, mapový přesun ani změna režimu/rozlišení radu nespustí. Hra nikdy sama grafiku, stíny ani NPC nemění. Není to záruka 30 FPS; po měření lze analyzovat F9 CSV. Test injektovaných intervalů a skutečného HUD v Godot headless prošel, fyzické Windows FPS ještě neověřeny.
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 

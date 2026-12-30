@@ -1470,3 +1470,13 @@ vizuální hodnoty jen při změně rychlosti o 0,5 km/h nebo stavu.
 Skrytí pěšky, mapa/pauza, MHD/vlak, náhled načítání a arkáda.
 Test skutečného startu jízdy, D/R/brzda, bounds a nepřekryv,
 mapa/F10 a mezní režimy prošel; skutečný GPU render neověřen.
+
+### Etapa 27 / nenápadná rada při trvalém propadu FPS
+Dvě navazující pětisekundová okna aktivního wall-clock měření,
+každé alespoň 10 snímků a 20 % pod 30 FPS; jednorázový zásek
+či pauza nesplní. Reset dílčího okna při změně režimu/rozlišení,
+jedna osmivteřinová rada v každém režimu kvality za běh: F4 nebo
+F9. Žádné automatické zásahy do kvality či NPC, žádný zvuk.
+Test injekce dlouhých a krátkých intervalů, mapové pauzy a obou
+režimů, skutečný HUD a nezměněné F9 CSV, pohyb, map prewarm
+a nastavení prošly. Headless FPS údaje nejsou grafický výkon.

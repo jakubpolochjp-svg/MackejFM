@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="26 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="27 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -1984,7 +1984,7 @@ func _process(dt):
 		frame_monitor.pause();frame_hud.hide();return
 	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
 	frame_monitor.observe(Time.get_ticks_usec(),true,mode,economy,DisplayServer.window_get_size(),life.vehicles.size(),life.walkers.size())
-	frame_hud.visible=frame_monitor.enabled and (stats or frame_monitor.recording or frame_monitor.notice_left>0.)
+	frame_hud.visible=frame_monitor.enabled and (stats or frame_monitor.recording or frame_monitor.notice_left>0. or frame_monitor.advisory_left>0.)
 	frame_hud_refresh+=dt
 	if frame_hud_refresh>=.25:
 		frame_hud_refresh=0.
