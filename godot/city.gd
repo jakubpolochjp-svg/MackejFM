@@ -56,6 +56,10 @@ var scentral=preload("res://height_patch.gd").new()
 var scentral_ready=false
 var scentral_buildings=preload("res://south_buildings.gd").new()
 var scentral_buildings_ready=false
+var southgap=preload("res://height_patch.gd").new()
+var southgap_ready=false
+var southgap_buildings=preload("res://south_buildings.gd").new()
+var southgap_buildings_ready=false
 var west_buildings=preload("res://south_buildings.gd").new()
 var west_buildings_ready=false
 const BASE_WORLD=Rect2(-1070,-1808,6400,3840)
@@ -258,6 +262,11 @@ func disable_patch(key:String):
 		if scentral_buildings_ready:scentral_buildings.follow(Vector2(9000,9000))
 		scentral_buildings.hide()
 		life.disable_population("scentral")
+	if key=="southgap":
+		southgap_ready=false
+		district.southgap_available=false
+		if southgap_buildings_ready:southgap_buildings.follow(Vector2(9000,9000))
+		southgap_buildings.hide()
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -487,6 +496,7 @@ func prioritize(point):
 	if riviera_ready and riviera_buildings_ready:riviera_buildings.follow(Vector2(focus.x,focus.z))
 	if reast_ready and reast_buildings_ready:reast_buildings.follow(Vector2(focus.x,focus.z))
 	if scentral_ready and scentral_buildings_ready:scentral_buildings.follow(Vector2(focus.x,focus.z))
+	if southgap_ready and southgap_buildings_ready:southgap_buildings.follow(Vector2(focus.x,focus.z))
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
@@ -663,6 +673,21 @@ func _ready():
 			push_warning("South-central buildings rejected; extension disabled until restart")
 			disable_patch("scentral")
 	else:push_warning("South-central extension unavailable; retaining previous city bounds")
+	southgap_ready=register_patch("southgap",southgap,"res://world/patches/southgap14","north")
+	if southgap_ready:
+		add_child(southgap_buildings)
+		var owners=south_buildings.records.duplicate()
+		owners.merge(west_buildings.records)
+		owners.merge(westnorth_buildings.records)
+		owners.merge(riviera_buildings.records)
+		owners.merge(reast_buildings.records)
+		owners.merge(scentral_buildings.records)
+		southgap_buildings_ready=southgap_buildings.initialize("res://world/patches/southgap14/buildings",southgap,block_material,owners)
+		district.southgap_available=southgap_buildings_ready
+		if not southgap_buildings_ready:
+			push_warning("South-gap buildings rejected; extension disabled until restart")
+			disable_patch("southgap")
+	else:push_warning("South-gap extension unavailable; retaining previous city bounds")
 	add_child(terrain)
 	terrain.streets=region.streets
 	terrain.initialize(START)
@@ -873,6 +898,7 @@ func reset():
 	if riviera_buildings_ready:riviera_buildings.follow(Vector2(START.x,START.z))
 	if reast_buildings_ready:reast_buildings.follow(Vector2(START.x,START.z))
 	if scentral_buildings_ready:scentral_buildings.follow(Vector2(START.x,START.z))
+	if southgap_buildings_ready:southgap_buildings.follow(Vector2(START.x,START.z))
 	nearby_trees(START)
 	driving=false
 	player.visible=true
@@ -1004,6 +1030,17 @@ func visit_scentral():
 	interact()
 	suspension(1.,0.,0.)
 
+func visit_southgap():
+	if not southgap_ready or not southgap_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.SOUTHGAP_START)
+	car.rotation.y=district.SOUTHGAP_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
 func board(express):
 	jump_requested=false
 	if express:
@@ -1082,6 +1119,8 @@ func _unhandled_input(e):
 				if district.visible:visit_reast()
 			KEY_B:
 				if district.visible:visit_scentral()
+			KEY_N:
+				if district.visible:visit_southgap()
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)

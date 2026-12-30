@@ -674,3 +674,34 @@ max. odchylka 1,233 m, po přidání vegetace opakováno
 také 1 661 m silničních jízd bez bočního kontaktu.
 Zdrojový populační balíček byte-identicky reprodukován;
 neověřené mosty a jízdní řády nejsou doplněny.
+
+### Etapa 14 / půlšířkový jižní spoj
+Nový výřez [4648, 3102, 5160, 3870] vede napříč dosud
+chybějící 512m mezerou mezi jižním středem a prvním
+jihovýchodním výřezem. Jižní pás od x=466 do 5074
+herních metrů je souvislý (4 608 × 768 m), celkem
+29,687808 km² výškového terénu. Rozšíření generátoru
+ověřuje několik společných hran bez přepsání dříve
+ověřených. U legacy jižního balíčku je zapojení povrchu
+povoleno jen pokud sloučení vnitřních mapových dat
+nezmění jeho rastrový okraj. 32 dlaždic, 52 vnitřních
+hran, 257 + 385 + 385 přesných hraničních výšek.
+Severní maska 4 095/4 096 a západní 6 143/6 144
+přesných texelů (max.1/255), východní 6 144/6 144.
+Obě sousední barevné hrany 384/384 přesně. Západní
+4 silniční, 3 pěší z 4 a 2 vodní průřezy, východní
+4 silniční, severní 1 silniční maska, 1 pěší a 2 vodní.
+Neověřená nezpevněná cesta se nevydává za vozovku.
+43 zástupných objektů z 44 kandidátů, jeden přesah
+zadržen, 43 střešních a 43 stěnových průsečíků plus
+fyzický náraz postavy i vozu do exteriéru. 770 sdílených
+vzdálených a 784 detailních normál, 60 přesných
+kolizních paprsků, tři nezávislé scénáře odpojení.
+Zdrojová cesta 233241870 na severní hraně prošla
+pěším průchodem tam i zpět. Západní zdrojová silnice
+233244916 a východní 233241925: 4 jízdy / 1 080 m
+při 30 i 60 Hz bez bočního kontaktu, max. odchylka
+0,919 m. M → N je start na druhé uvedené komunikaci.
+37 souborů terénu/povrchu a obě JSON zástavby
+byte-identicky reprodukovány, předchozí dvouhranný
+výřez stále reprodukovatelný. Nové místní NPC čekají.

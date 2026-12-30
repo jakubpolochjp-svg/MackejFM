@@ -22,6 +22,8 @@ V pátém výřezu východně od Riviéry je dalších 0,786 km², celkově 28,5
 
 Šestý výřez směrem na jihovýchod přidává 0,786 km², celkově 29,29 km². M → B spustí auto na existující zdrojové silnici třetí třídy bez uvedeného názvu. Přibylo 13 zástupných mapových objemů, dohromady 1 268 v rozšířeních. Čtyři kontrolní průjezdy (1 661 m při 30 i 60 Hz) po zdrojové silnici a dvou souběžných hlavních komunikacích bez bočních kontaktů. U souběžných řad je test pouze ve zdrojovém směru, nikoli nová právní klasifikace jednosměrek. Přibylo 258 stromů, osm pěších cest a jeden místní 677m automobilový okruh, jeho druhá překrývající se varianta je zadržena. V živém 496m průjezdu s NPC při 30 i 60 Hz nebyl kontakt. Mosty a další křížení mimo ověřené úseky dosud čekají.
 
+Sedmý, poloviční výřez uzavírá mezeru mezi jižním středem a starším jihovýchodním blokem: spojitý jižní pás má 4 608 × 768 m, celý terén 29,69 km². M → N spustí auto na skutečné rezidenční komunikaci. Západní a východní silnice ověřeny ve čtyřech jízdách (1 080 m při 30 i 60 Hz), severní mapová pěší cesta ověřena tam i zpět. Přibylo 43 zástupných mapových objemů, jeden přesah zadržen; celkem 1 311 nových zástupných objemů. Pěší cesta není vydávána za silnici. Nový výřez zatím bez lokální populace.
+
 ## Prototyp 12 • Jízda napříč městem
 
 M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.

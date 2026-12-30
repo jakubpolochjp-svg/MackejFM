@@ -31,7 +31,7 @@ func run():
 	assert(game.district.patch_atlas!=null)
 	assert(game.district.project(Vector3(4050,0,2032)).distance_to(game.district.project(Vector3(-1070,0,-1808))+Vector2(5120,3840)*game.district.map_scale)<.1)
 	assert(game.playable(Vector3(4662,0,2050)))
-	assert(not game.playable(Vector3(4000,0,2050)))
+	assert(game.playable(Vector3(4000,0,2050))==game.southgap_ready)
 	assert(not game.playable(Vector3(5200,0,2400)))
 	assert(not game.playable(Vector3(4662,0,2798)))
 	assert(game.south.resident.is_empty())
