@@ -133,3 +133,24 @@ vymezit měkké hranice a vytvářet kolize jen v okolí hráče.
 Průběžné testy: rasterové překryvy a společné okraje, vodní/železniční
 kontinuita, navazující přístupové trasy, počty stop a zdrojové SHA.
 Aktuální výřez zatím nezvětšen.
+
+### První experimentální jižní výškový blok
+`tools/patch_height.py fm-data/outer.js godot/world/outer.fm VÝSTUP`
+generuje obdélník (5160, 3102) až (6184, 3870) ve zdrojové metrické
+soustavě, přímo navazující na jižní hranu stávající oblasti směrem
+k sídlu Dobrá. Rozloha **0,786432 km²**, 64 samostatných dlaždic
+128 × 96 m, 2m interpolační mřížka z 10m zdrojové výškové mřížky.
+Kontrola všech 112 společných hran dlaždic a 513 bodů starého severního
+spoje: přesná numerická shoda. Před vyrovnáním se spoj lišil max
+0,000059 m; 40m plynulý přechod. Potenciální zdrojový inventář
+v obdélníku: 364 centroidů půdorysů a 12,076 km silničních linií.
+Úplný manifest s kontrolními součty je v `tools/south_patch14_manifest.json`.
+Tři analytické testy generátoru prošly. Jde o výšková data mimo běžící
+hru; žádné nové domy, splavné řeky, sjízdné cesty ani rozšířená plocha
+zatím nejsou implementované. Další krok je datově řízený loader a
+kolizní napojení tile patch, následně povrchy a silnice.
+Izolovaný test Godot `tools/test_patch_height_runtime.gd -- --patch-dir=...`
+na vygenerovaných datech skutečně vytvořil 64 HeightMapShape3D a osm
+navazujících existujících dlaždic. 312 fyzikálních paprsků ve středech,
+společných hranách a starém severním spoji prošlo; max chyba
+0,000000477 m. Nejde o nové osazení v živé scéně ani kontrolu renderu.
