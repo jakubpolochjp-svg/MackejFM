@@ -43,6 +43,7 @@ var actor:Vector3
 var yaw:float
 var behind_wheel:bool
 var rail_world=PackedVector3Array()
+var rail_studies=[]
 var train=Vector3.ZERO
 
 func rebuild_bounds():
@@ -73,6 +74,10 @@ func _draw():
 		var r=map_image_rect(entry.rect)
 		draw_texture_rect(entry.texture,r,false,Color("d4d8cf"))
 		draw_rect(r,Color("d9efa5"),false,1.)
+	for study in rail_studies:
+		var line=PackedVector2Array()
+		for p in study:line.append(project(p))
+		if line.size()>1:draw_polyline(line,Color("9fa8ad"),1.,true)
 	var rail=PackedVector2Array()
 	for p in rail_world:rail.append(project(p))
 	if rail.size()>1:
@@ -114,6 +119,7 @@ func _draw():
 	var side=dir.orthogonal()
 	draw_circle(p,10,Color("112125"))
 	draw_colored_polygon(PackedVector2Array([p+dir*9,p-dir*5+side*6,p-dir*3,p-dir*5-side*6]),Color("eeff8d"))
+	if not rail_studies.is_empty():draw_string(font,Vector2(16,380),"Šedá trať: koleje bez provozu",-1,-1,12,Color("9fa8ad"))
 	draw_string(font,Vector2(16,400),"9 Vlak  •  0 Drift"+("  •  P Jih" if south_available else "")+("  •  Z Západ" if west_available else "")+("  •  X SZ" if westnorth_available else "")+("  •  C Riviéra" if riviera_available else ""), -1,-1,14,Color("ffce59"))
 	draw_string(font,Vector2(16,420),"FRÝDEK-MÍSTEK   •     sever nahoře     •     M zavřít",-1,-1,15)
 	draw_string(font,Vector2(16,470),"TAB    •    další ulice     1/2" if page==0 else "TAB    •    zpět na hlavní mapu     2/2",-1,-1,16,Color("d9efa5"))

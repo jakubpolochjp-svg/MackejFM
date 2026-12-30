@@ -47,6 +47,7 @@ var riviera=preload("res://height_patch.gd").new()
 var riviera_ready=false
 var riviera_buildings=preload("res://south_buildings.gd").new()
 var riviera_buildings_ready=false
+var riviera_rail=preload("res://riviera_rail.gd").new()
 var west_buildings=preload("res://south_buildings.gd").new()
 var west_buildings_ready=false
 const BASE_WORLD=Rect2(-1070,-1808,6400,3840)
@@ -232,6 +233,8 @@ func disable_patch(key:String):
 		if riviera_buildings_ready:riviera_buildings.follow(Vector2(9000,9000))
 		riviera_buildings.hide()
 		life.disable_population("riviera")
+		riviera_rail.hide()
+		district.rail_studies.clear()
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -628,6 +631,10 @@ func _ready():
 		if riviera_population.initialize("res://world/patches/riviera14/life",riviera):
 			life.extend_population(riviera_population,"riviera")
 		else:push_warning("Riviera population data rejected; retaining validated terrain and buildings")
+	add_child(riviera_rail)
+	if riviera_ready and riviera_buildings_ready and riviera_population.ready:
+		if riviera_rail.initialize(self):district.rail_studies=riviera_rail.spans.duplicate()
+		else:push_warning("Riviera rail study rejected; service unchanged")
 	add_child(train)
 	train.initialize(assets)
 	for i in range(0,train.route.size(),20):

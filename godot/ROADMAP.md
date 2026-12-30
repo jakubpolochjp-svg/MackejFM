@@ -553,3 +553,19 @@ souboru, současně odmítá chybějící soubor.
 41 otočení a skutečný průběžný pohyb, max. 9 chodců / 5 v
 úsporném režimu. Při odstranění Riviéry zůstávají všechny
 ostatní populace nedotčené. Projekční vizuál neověřen.
+
+### Etapa 14 / Riviéra, první železniční vizuál
+Zdrojové řady 83 a 1: čtyři samostatné suché části,
+979,743 m, 984 vzorků. Osa přesně odpovídá zdrojovým
+úsečkám, bez rekonstrukce chybějících spojů. Vizuální
+pás je položen 0,13 m nad terénem, není zaměřenou
+niveletou a nemá nový kolizní objekt. Dvanáct síťových
+skupin, 3 920 trojúhelníků, stávající shader kolejí.
+1 960 skutečných fyzikálních průsečíků s podkladovým
+terénem potvrdilo rozdíl 0,1290–0,1303 m. Vyloučeny
+silnice, cesty, voda, blízké stromy a zastavěné plochy.
+Křížení a mosty zůstávají zadržené, průjezd nového vlaku
+není povolen. Stávající `service.fm` a vlak Frýdek-Místek–
+Dobrá beze změny. Šedá linka na mapě je odlišena od
+žluté provozní trasy. Odstranění Riviéry vypne i pásy;
+vizuál rendereru a Windows výkon stále neověřeny.
