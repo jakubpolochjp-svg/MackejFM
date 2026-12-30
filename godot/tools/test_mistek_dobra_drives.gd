@@ -9,13 +9,15 @@ func run():
 		elif arg.begins_with("--direction="):selected=int(arg.get_slice("=",1))
 	assert(hz in [30,60]);Engine.physics_ticks_per_second=hz
 	var dt=1./hz
+	var cautious=preload("res://tools/cautious_drive.gd").new()
 	var live="--live-traffic" in OS.get_cmdline_user_args()
 	var game=load("res://main.tscn").instantiate();root.add_child(game);await physics_frame;game.busy=true
 	var manifest=JSON.parse_string(FileAccess.get_file_as_string("res://tools/mistek_dobra.json"))
 	var lanes=live or "--lanes" in OS.get_cmdline_user_args()
-	var path_name="res://tools/mistek_dobra_lanes.fm" if lanes else "res://tools/mistek_dobra.fm"
+	var adaptive="--adaptive-lanes" in OS.get_cmdline_user_args()
+	var path_name="res://tools/mistek_dobra_adaptive_lanes.fm" if adaptive else ("res://tools/mistek_dobra_lanes.fm" if lanes else "res://tools/mistek_dobra.fm")
 	var bytes=FileAccess.get_file_as_bytes(path_name)
-	assert(game.south.digest(bytes)==(manifest.lanesSHA256 if lanes else manifest.routeSHA256))
+	assert(game.south.digest(bytes)==(manifest.adaptiveLanesSHA256 if adaptive else (manifest.lanesSHA256 if lanes else manifest.routeSHA256)))
 	var f=FileAccess.open(path_name,FileAccess.READ)
 	var reports={};var total=0.;var bad=0
 	for index in 2:
@@ -31,6 +33,7 @@ func run():
 		game.player.position=car.position+car.basis.x*2;game.interact()
 		assert(game.driving)
 		var conflict_samples=[]
+		var junction_target=INF
 		var progress=0;var stuck=0;var frames=0;var air=0;var side=0;var npc=0;var peak_npc=0;var yield_ticks=0;var worst=0.;var actual=0.;var trace=[];var wall_flags=0
 		for tick in range(n*(24 if live else 12)*hz/60):
 			await physics_frame
@@ -59,6 +62,11 @@ func run():
 						var safe=maxf(0.,(along-6.5)*.8)
 						if safe<target:yield_ticks+=1
 						target=minf(safe,target)
+			if live:
+				if tick%maxi(1,roundi(.10/dt))==0:
+					junction_target=cautious.crossing_limit(game.life,route,progress,car.transform,game.speed,Callable(game,"road_height"))
+				if junction_target<target:yield_ticks+=1
+				target=minf(target,junction_target)
 			game.motion(dt,clampf((target-game.speed)*.8,-1.,1.),clampf(-turn*2.35,-1.,1.),false,false)
 			actual+=Vector2(car.position.x-p.x,car.position.z-p.z).length();frames+=1
 			if not car.is_on_floor():air+=1
@@ -82,7 +90,7 @@ func run():
 							var q=a.sample(a.at+float(offset));points.append([q.x,q.y,q.z])
 						nearby.append({"order":a.order,"routeIndex":a.route_index,"at":a.at,"speed":a.speed,"pos":[a.root.position.x,a.root.position.y,a.root.position.z],"forward":[a.forward.x,a.forward.y,a.forward.z],"samples":points,"crossLimit":game.life.crossing_limits.get(a,-1.)})
 					conflict_samples.append({"tick":tick,"progress":progress,"speed":game.speed,"target":target,"car":[car.position.x,car.position.y,car.position.z],"yaw":car.rotation.y,"nearby":nearby})
-					if npc==0 and conflict_samples.size()>32:conflict_samples.pop_front()
+					if npc==0 and stuck<3*hz and conflict_samples.size()>64:conflict_samples.pop_front()
 					if conflict_samples.size()>110:conflict_samples.pop_back()
 		var end_gap=Vector2(car.position.x-route[-1].x,car.position.z-route[-1].z).length()
 		var success=progress>=n-3 and end_gap<4. and npc==0 and side==0

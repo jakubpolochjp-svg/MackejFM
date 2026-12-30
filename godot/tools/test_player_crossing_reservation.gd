@@ -16,6 +16,10 @@ func run():
 	life.predict_crossings();life.predict_player_crossings(parallel,9.);assert(not life.crossing_limits.has(a))
 	var elevated=player;elevated.origin.y=6.
 	life.predict_crossings();life.predict_player_crossings(elevated,12.);assert(not life.crossing_limits.has(a))
+	# A descending approach shares the same actual future elevation: a
+	# height-aware reservation must not confuse it with a flyover.
+	life.predict_crossings();life.predict_player_crossings(elevated,12.,func(p):return maxf(0.,-.5*p.x));assert(life.crossing_limits.has(a))
+	life.predict_crossings()
 	var reserved=0;var min_gap=INF
 	for step in 150:
 		if step%4==0:

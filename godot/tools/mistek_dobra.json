@@ -4,6 +4,8 @@
   "outerSHA256": "74fc604dd420c310c943a44d9b6d7c3677359360755a3095fb9594cbee11a9c6",
   "routeSHA256": "7a6e2d52331ee7a5f5a59a978e46ebdd95ce24d84ef257c3bd5183935f039aef",
   "lanesSHA256": "710b60032a1ca7d08d0a53128b977f14ad8cffb0cc12fd9e4b013bc4b9d24b46",
+  "adaptiveLanesSHA256": "85244cf0ffac54fd85b1f056e7b9b3f82c4397e3776b09f9e08ce12a263c7dc2",
+  "adaptiveStatus": "HOLD full live route not verified",
   "routes": [
     {
       "from": "Mistek",
@@ -18,6 +20,10 @@
       ],
       "sourceDistanceM": 6953.673,
       "samples": 6955,
+      "laneMinRadiusM": 0.698,
+      "laneTightSamplesBelow4m": 19,
+      "adaptiveMinRadiusM": 1.794,
+      "adaptiveTightSamplesBelow4m": 22,
       "sourceRows": [
         "26580845",
         "26580846",
@@ -114,6 +120,10 @@
       ],
       "sourceDistanceM": 6615.386,
       "samples": 6617,
+      "laneMinRadiusM": 0.098,
+      "laneTightSamplesBelow4m": 23,
+      "adaptiveMinRadiusM": 1.237,
+      "adaptiveTightSamplesBelow4m": 26,
       "sourceRows": [
         "260647085",
         "260647060",

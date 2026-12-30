@@ -1101,3 +1101,53 @@ průjezdnosti. Další krok je rozklad druhého konfliktu
 a bezpečné předvídání přednosti na obou stranách.
 Testy základních křižovatek, vedlejšího pruhu, životního
 cyklu, ovládání, audia a CHECK true prošly.
+
+
+### Etapa 16 / výškový profil křižovatky a bezpečný pomalý průjezd
+Druhý konflikt v (3473, 1218) na styku zdrojových řad
+44394699, 1280622853, 161864961: přijíždějící vozidla
+mají různou aktuální výšku, ale v křižovatce se profily
+setkají. Predikce příjezdu hráče používá `road_height`
+podél odhadované dráhy, skutečná výšková ochrana zůstává.
+Diagnostický řidič předvídá protínající se orientované
+obrysy po obou drahách, včas zpomalí, běžné vstupy hráče
+ani ovládání auta se tím nemění (`tools/cautious_drive.gd`).
+Přesně zachycený fyzikální scénář klesající křižovatky
+prošel při 30 i 60 Hz bez kontaktu NPC, min. mezera středů
+6,14 / 5,99 m. Úplný test Místek → Dobrá při 60 Hz s provozem
+dokázal 6 952 postupových m, 6 935,29 skutečných m, 14 NPC,
+0 bočních kontaktů, 0 NPC kontaktů, odchylka na konci 2,11 m.
+Zůstává 30Hz blokace bez kontaktu po 5 758 m a 60Hz
+blokace v obráceném směru po 804 m; průjezd celého města
+s provozem není potvrzen. Další záznamy jsou v regresích.
+Při průjezdu kolem stojícího hráče konzervativní obrys
+odhalil některé falešné blokace. Nová pomalá výjimka
+max. 1,2 m/s jen na téměř rovném povrchu a pouze pokud
+celých dalších 8 m má střetově volný skutečný obrys
+vozidel s 6cm přirážkou. Každý krok znovu kontroluje
+obrys; neumožňuje průjezd skrz vozidlo. Dva konkrétní
+zaznamenané případy (trasy 72 a 20) projedou bezpečně
+4,0 m, třetí fyzicky obsazený případ zůstává stát.
+Adaptivní vyhlazení jízdního pruhu s omezením offsetu
+na ostrých obloucích je oddělený neaktivní pracovní
+projekt, původní 60Hz ověřená trasa je byte-identická.
+
+### Etapa 16 / MHD – první zdrojové podklady bez aktivace
+Historická uživatelská GTFS data `fm-data/bus_data.js`
+obsahují 6 linek, žádný GTFS shape. 302, 309 a 310 mají
+všechny zastávky ve zmrazeném rozsahu; 306 má 25/31,
+307 23/25, 320 18/20. Nenahrazujeme chybějící území.
+`tools/bus_route_study.py` odvodil dva souvislé uzavřené
+itineráře 309 (8 463,03 m) a 310 (8 677,01 m), dohromady
+17 140,04 m; 17 193 ověřených vzorků v aktivním rozsahu
+a 24 událostí zastávek v pořadí, maximální odchylka 10,32 m.
+Zadrženy kvůli 60 + 45 vzorkům s odhadovaným poloměrem
+pod 5 m; 302 zadržena bez uzavřené bezpečné směrové cesty.
+Nejde o aktuální jízdní řád, GNSS trasu ani provozní linky.
+`bus_model.gd` je port původní 12m herní předlohy,
+transparentní skla/detail interiéru, dveře, kola a displeje.
+Blízký LOD 2 340 trojúhelníků ve 12 materiálových plochách,
+vzdálený LOD 1 116 v 9, fyzické rozměry ověřeny v polích
+sítí. Zatím žádná nová autobusová služba ve scéně;
+další krok: skutečná šířková a kolizní prověrka trasy
+a plynulý provoz mezi zastávkami.

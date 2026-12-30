@@ -340,18 +340,23 @@ func predict_crossings():
 # Current-pose collision checks remain authoritative; this anticipates
 # an intersecting approach while the other vehicle still has room to brake.
 # The time-window rule is a conservative game rule, not traffic law.
-func predict_player_crossings(pose:Transform3D,player_speed:float):
+func predict_player_crossings(pose:Transform3D,player_speed:float,height_at:Callable=Callable()):
 	if not is_finite(player_speed) or absf(player_speed)<1.6:return
 	var speed_abs=absf(player_speed)
 	var direction=-pose.basis.z*signf(player_speed)
 	direction.y=0.;direction=direction.normalized()
 	var player=[]
+	var base_y=float(height_at.call(pose.origin)) if height_at.is_valid() else pose.origin.y
+	var offset_y=pose.origin.y-base_y
 	for j in CROSS_SAMPLES+1:
 		var future=pose
 		future.origin+=direction*j*CROSS_STEP
+		if height_at.is_valid():
+			var h=float(height_at.call(future.origin))
+			if is_finite(h):future.origin.y=h+offset_y
 		player.append(future)
 	for a in vehicles:
-		if a.root.position.distance_squared_to(pose.origin)>32.*32. or absf(a.root.position.y-pose.origin.y)>2.6:continue
+		if Vector2(a.root.position.x-pose.origin.x,a.root.position.z-pose.origin.z).length_squared()>36.*36.:continue
 		if a.forward.dot(direction)>.84:continue
 		var path=forecast(a)
 		var earliest=CROSS_SAMPLES
@@ -366,15 +371,48 @@ func predict_player_crossings(pose:Transform3D,player_speed:float):
 			var limit=maxf(0.,(remaining-2.5)*.8)
 			crossing_limits[a]=minf(crossing_limits.get(a,INF),limit)
 
-func move_car(a,dt,actor,parked,train,parked_pose=null):
+# Exact game collision dimensions plus a 6 cm horizontal margin. Used
+# only for very slow, flat-ground passing of a stationary player. Normal
+# moving traffic still uses the conservative forecast envelopes above.
+func precise_player_overlap(npc:Transform3D,player:Transform3D):
+	var d=player.origin-npc.origin
+	if absf(d.y)>1.85:return false
+	var ax=Vector3(npc.basis.x.x,0,npc.basis.x.z).normalized()
+	var az=Vector3(npc.basis.z.x,0,npc.basis.z.z).normalized()
+	var bx=Vector3(player.basis.x.x,0,player.basis.x.z).normalized()
+	var bz=Vector3(player.basis.z.x,0,player.basis.z.z).normalized()
+	for axis in [ax,az,bx,bz]:
+		var radius=.965*absf(axis.dot(ax))+2.16*absf(axis.dot(az))+.97*absf(axis.dot(bx))+2.32*absf(axis.dot(bz))
+		if absf(axis.dot(d))>=radius:return false
+	return true
+
+func can_creep_past(a,pose:Transform3D):
+	if a.speed>1.6 or absf(a.forward.y)>.06 or absf(pose.basis.z.y)>.06:return false
+	if a.root.position.distance_squared_to(pose.origin)>12.*12.:return false
+	# Require the complete next eight metres to be clear at half-metre
+	# samples. The exact final pose is checked again on every physics step.
+	# Never creep toward a truly occupied lane or around a steep hill.
+	var requires_creep=false
+	for j in 17:
+		var p=route_pose(a,j*.5)
+		if absf(p.basis.z.y)>.06 or precise_player_overlap(p,pose):return false
+		if overlaps(p,pose):requires_creep=true
+	return requires_creep
+
+func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var pos=a.root.position
 	var dir=a.forward
 	var limit=minf(a.cruise,crossing_limits.get(a,INF))
 	var bend=(a.sample(a.at+8.)-a.sample(a.at+3.)).normalized()
 	limit*=lerpf(.34,1.,smoothstep(.42,.996,dir.dot(bend)))
 	var player_in_car=parked_pose!=null and actor.distance_squared_to(parked)<.04
+	var creep=false
 	if parked_pose!=null:
-		limit=minf(limit,car_obstacle_limit(a,parked_pose))
+		var player_limit=car_obstacle_limit(a,parked_pose)
+		if absf(player_speed)<.4 and can_creep_past(a,parked_pose):
+			creep=true
+			player_limit=1.2
+		limit=minf(limit,player_limit)
 	var points=[train]
 	if parked_pose==null:points.append(parked)
 	if not player_in_car:points.append(actor)
@@ -407,7 +445,7 @@ func move_car(a,dt,actor,parked,train,parked_pose=null):
 	var rear=a.sample(next-1.34)
 	var heading=(head-rear).normalized()
 	var target=Transform3D(Basis.looking_at(heading),(head+rear)*.5)
-	var stop=overlaps(target,parked_pose) if parked_pose!=null else target.origin.distance_squared_to(parked)<27.
+	var stop=(precise_player_overlap(target,parked_pose) if creep else overlaps(target,parked_pose)) if parked_pose!=null else target.origin.distance_squared_to(parked)<27.
 	if not player_in_car and target.origin.distance_squared_to(actor)<8.:stop=true
 	for b in vehicles:
 		if b!=a and target.origin.distance_squared_to(b.root.position)<36. and overlaps(target,b.root.transform):
@@ -445,7 +483,7 @@ func move_person(a,dt,actor,parked):
 		civilians.pose(a.root,a.variant,a.phase,moving)
 		a.next_pose=elapsed+(.032 if p.distance_squared_to(focus)<400 else .083)
 
-func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.):
+func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.,height_at:Callable=Callable()):
 	focus=point
 	elapsed+=dt
 	var jump=anchor.distance_squared_to(focus)>65*65
@@ -463,8 +501,8 @@ func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.
 	if crossing_refresh<=0 or jump:
 		crossing_refresh=.12
 		predict_crossings()
-		if parked_pose!=null:predict_player_crossings(parked_pose,player_speed)
-	for a in vehicles:move_car(a,dt,actor,parked,train,parked_pose)
+		if parked_pose!=null:predict_player_crossings(parked_pose,player_speed,height_at)
+	for a in vehicles:move_car(a,dt,actor,parked,train,parked_pose,player_speed)
 	for a in walkers:move_person(a,dt,actor,parked)
 
 func _exit_tree():
