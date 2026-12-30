@@ -1580,3 +1580,8 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Přímý převod 51 meshů / 23 366 zdrojových trojúhelníků. Tržní 25: přesné oříznutí jediné přesahující střešní plochy ke katastrálnímu vlastníkovi, 35,18 m² nežádoucího překrytí pryč, původní rovina a UV zachovány. 23 370 runtime trojúhelníků; 12 nových přesných masek a fyzických zdrojových kolizí.
 - 24 původních vstupů/výstupů jednotlivě fyzicky ověřeno 30/60 Hz, navíc cca 118 m souvislého veřejného průchodu v severnější západní řadě skrze 11 domů včetně zpátečního směru po stream reloadu. Samostatný jižní dům č.23 funkční; odlišná mezera přes Tržní24 zůstává samostatný úkol, nevydává se za hotovou.
 - 935 detailních objektů, 174 přesných Daisy modelů, 29 původních domů náměstí Svobody přeneseno přímo z HTML a všech 10 zdrojových plátěných textur drženo ve sdílené paměti. Žádné nové mise ani rozšiřování území.
+
+
+## Blok 40 – fyzické propojení Tržní 24
+- Původní základní model 42 trojúhelníků, přesná zdrojová veřejná cesta 48246464 (šířka 3 m, 29/29 zdrojových volných vzorků). Odstraněno 18,69 m² stěnových překážek pouze v tomto veřejném otvoru, doplněna odpovídající neutrální vymezená stěna a strop 3,1m; 58 runtime tri. Původní překrývající dekor držen mimo hru (16,44 m² zásah do jiného vlastníka).
+- Celý západní souvislý veřejný průchod zhruba 133 m skutečnou chůzí oběma směry i po odnačtení a znovunačtení. Vedlejší stěna zůstává fyzicky uzavřená. 936 detailních objektů v registru. Bez rozšiřování mapy a bez misí.

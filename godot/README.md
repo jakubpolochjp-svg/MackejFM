@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 39 – původní západní podloubí náměstí Svobody.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 40 – propojené původní západní podloubí včetně Tržní 24.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -45,6 +45,10 @@ Při chůzi nyní funguje i bezpečný malý práh: pouze při chůzi na zemi, f
 Přímý převod dalších 12 původních historických domů, 51 zdrojových meshů a 23 366 trojúhelníků. Pouze střecha Tržní 25 byla přesně oříznuta k půdorysnému vlastníkovi, aby odstranila 35,18 m² překrytí sousedních střech, se zachováním původní roviny, textury a UV. Výsledných 23 370 zobrazovaných i kolizních trojúhelníků; všech dvanáct modelů po korekci 98,2–99,5 % shody s původním mapovým zdrojem. Přidána jedna nová sdílená původní textura (celkem 10 pro řady náměstí). Nahrazeny výhradně původní uzavřené kolize těchto 12 vlastníků, zachována ostatní zástavba. Celkem 935 detailních objektů, 174 přesných veřejných Daisy modelů; 29 původních detailních domů náměstí Svobody přeneseno z HTML.
 
 24 původních obloukových vstupů a výstupů skutečně fyzicky průchozích; souvislý severnější úsek západního podloubí zhruba 118 m skrze 11 domů, včetně opačného směru po odnačtení a opětovném načtení. Samostatný jižní dům č. 23 má ověřený vstup/výstup; spojovací část u Tržní 24 zatím nepopsána jako souvislá, vyžaduje samostatný převod původního sousedního domu. Zdrojové testy používají skutečnou chůzi a automatické streamování terénu. Skutečné Windows GPU, zvuky uživatele a min. 30 FPS zůstávají neověřené.
+
+## Etapa 40 – propojení Tržní 24
+
+Původní základní geometrie domu Tržní 24 přenesena přímo z HTML (42 trojúhelníků). Původní zdrojová veřejná pěší cesta 48246464 má šířku 3 m a v původním HTML bylo 29/29 vzorků průchozích; nově fyzicky vyříznuto přesně 18,69 m² zdrojových stěn v této veřejné trase, doplněna neutrální náhrada stěny a stropu dle zdrojového rozsahu 3×3,1 m pouze uvnitř původního vlastníka. 58 runtime vizuálních/kolizních trojúhelníků. Původní dodatečný dekor fasády ponechán mimo hru, protože zasahuje 16,44 m² do sousedního vlastníka. Nejde o zaměřený skutečný interiér; pouze průchozí veřejné podloubí. Souvislý skutečný fyzický průchod nyní zhruba 133 m v obou směrech včetně spojovací části přes Tržní 24, po streamovacím odnačtení a načtení, 30/60 Hz. Ověřená vedlejší stěna zůstává uzavřená. Celkem 936 detailních objektů; žádné nové mise ani rozšíření.
 
 ## Co vyzkoušet nejdřív
 
