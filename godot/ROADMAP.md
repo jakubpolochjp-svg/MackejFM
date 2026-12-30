@@ -705,3 +705,19 @@ při 30 i 60 Hz bez bočního kontaktu, max. odchylka
 37 souborů terénu/povrchu a obě JSON zástavby
 byte-identicky reprodukovány, předchozí dvouhranný
 výřez stále reprodukovatelný. Nové místní NPC čekají.
+
+### Etapa 14 / jižní spoj: život v úzkém výřezu
+209 zdrojových stromů, 181 po kontrole odstupů a
+146 vybraných, nejvýš 3 v 48m buňce. 5 pěších cest
+873 vzorků. Z 50 směrových silničních segmentů vybrán
+jeden lokální 419m okruh z řad 282499004, 292654079,
+292654077, 292654071 a 1250758920. Jeden kandidát
+je zadržen kvůli konfliktu s půdorysem. Zdrojový
+balíček byte-identicky reprodukován. 146 kmenových
+průsečíků, 199 kontrol objemu NPC, skutečný pohyb
+419,131 m bez kontaktu budovy/stromu, pět otočení
+chodců. Živý 396m průjezd hráče při 30 i 60 Hz s 2 NPC
+auty bez jejich kontaktu; max. odchylka 1,479 m.
+Rozpočet 2/1 aut a 9/5 chodců, nezávislé odpojení
+zachovává sousední populační zóny. Vizuální a Windows
+výkonová kontrola nadále zbývá.
