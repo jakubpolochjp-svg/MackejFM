@@ -15,19 +15,19 @@ func follow(p):
 			resident[key].queue_free()
 			resident.erase(key)
 	for x in range(maxi(0,cell.x-1),mini(200,cell.x+2)):
-		for z in range(maxi(0,cell.y-1),mini(128,cell.y+2)):
+		for z in range(maxi(-32,cell.y-1),mini(128,cell.y+2)):
 			var key=Vector2i(x,z)
 			if not resident.has(key):install(key)
 
 func install(key):
-	var inner=key.x<64 and key.y<84
+	var inner=key.x<64 and key.y>=0 and key.y<84
 	var samples=core if inner else outer
 	var stride=2049 if inner else 3201
 	var width=32 if inner else 16
 	var depth=24 if inner else 12
 	var data=PackedFloat32Array()
 	for row in depth+1:
-		var offset=(key.y*depth+row)*stride+key.x*width
+		var offset=(key.y*depth+row+(0 if inner else 384))*stride+key.x*width
 		data.append_array(samples.slice(offset,offset+width+1))
 	if not inner:
 		for i in data.size():data[i]*=.5

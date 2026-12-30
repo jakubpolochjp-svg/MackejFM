@@ -6,6 +6,12 @@ Hratelný projekt pro Godot 4.7.2 na Windows. Po importu už hra nepotřebuje p�
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
 
+## Prototyp 08
+
+Stiskni M a pak Tab. Otevřeš druhou stránku mapy. Číslem 1 vybereš Lubojackého, 2 Zátiší, 3 Horní, 4 Okružní, 5 Jiřího z Poděbrad, 6 Těšínskou, 7 Mikoláše Alše a 8 Střelniční. Mapa má celkem 16 startovních bodů. Vlak je stále pod číslem 9.
+
+Výřez má 6 400 × 3 840 m (24,58 km²). Z původní hry přibylo 734 modelů včetně podkladů DOT, dohromady je v projektu 886 detailních modelů. Na dálku je nahrazují jednoduché objemy, u šesti doplňkových staveb se vykresluje jen blízký model. Při načítání se nová fasáda může objevit s krátkým zpožděním. Kolize běžných budov zůstávají na mapovém půdorysu. Ne všechny domy mají zpracovaný vchod. Tvary 1 708 střech u jednoduchých objemů jsou odhadem. Většina Dobré a Místku stále používá zjednodušené fasády.
+
 ## Prototyp 07
 
 M → 9 spustí jízdu Regionovou z Frýdku-Místku. Na východě mapy vlak vyráží z Dobré. Myš otáčí kameru, mezerník za jízdy přeskočí zbytek cesty a E při stání vystoupí nebo znovu nastoupí v blízkosti soupravy. Vlak jezdí i bez hráče. Po příjezdu stojí 25 sekund. Jde o herní interval, skutečný jízdní řád se nepoužívá.

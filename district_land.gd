@@ -18,10 +18,10 @@ func initialize(loader):
 	var mat=ShaderMaterial.new()
 	mat.shader=preload("res://region.gdshader")
 	atlas=loader.material(FileAccess.get_file_as_bytes("res://world/district.fm")).albedo_texture
-	var status=network.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/network.fm"))
+	var status=network.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/streets.fm"))
 	assert(status==OK)
-	network.convert(Image.FORMAT_R8)
 	streets=ImageTexture.create_from_image(network)
+	network.convert(Image.FORMAT_R8)
 	mat.set_shader_parameter("streets",streets)
 	mat.set_shader_parameter("atlas",atlas)
 	mat.set_shader_parameter("relief",ImageTexture.create_from_image(relief))

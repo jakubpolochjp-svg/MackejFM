@@ -35,7 +35,7 @@ var train=preload("res://rail_service.gd").new()
 var east=preload("res://outskirts.gd").new()
 
 func ground(x,z):
-	if x>978 or z>976:return east.height(x,z)
+	if x>978 or z>976 or z< -1040:return east.height(x,z)
 	var u = clampi(roundi(x)+1070,0,2048)
 	var v = clampi(roundi(z)+1040,0,2016)
 	return heights[v*2049+u]
@@ -169,6 +169,20 @@ func tree_batch(mesh,transforms,detail):
 # Attach physics and scene nodes on the main thread.
 var houses=[]
 var resident={}
+var replacement_mask=Image.create(1024,1,false,Image.FORMAT_R8)
+var replacement_texture=ImageTexture.create_from_image(replacement_mask)
+var mask_dirty=false
+
+func replace_block(row,enabled):
+	if row.size()<8:return
+	replacement_mask.set_pixel(int(row[7]),0,Color.WHITE if enabled else Color.BLACK)
+	mask_dirty=true
+
+func flush_mask():
+	if mask_dirty:
+		replacement_texture.update(replacement_mask)
+		mask_dirty=false
+
 var queue=[]
 var worker=-1
 var pending=[]
@@ -183,7 +197,9 @@ func pinned(row):
 
 func decode_house(row):
 	var walls=PackedVector3Array()
-	var mesh=assets.mesh(row[0],walls)
+	# Existing solids stay authoritative while the visual LOD changes.
+	var proxy=row.size()>=8 and not row[0].begins_with("AUX.")
+	var mesh=assets.mesh(row[0],null if proxy else walls)
 	return [mesh,walls]
 
 func build_house(row):
@@ -203,6 +219,7 @@ func attach_house(row,result):
 		shape(body,hull,Vector3.ZERO)
 	add_child(body)
 	resident[row[0]]=body
+	replace_block(row,true)
 
 const CELL=96.
 var sectors={}
@@ -230,6 +247,7 @@ func prioritize(point):
 	for key in resident.keys():
 		var row=by_id[key]
 		if location(row).distance_squared_to(focus)>218*218 and not pinned(row):
+			replace_block(row,false)
 			resident[key].queue_free()
 			resident.erase(key)
 	var lo=sector(focus-Vector3(188,0,188))
@@ -265,6 +283,7 @@ var block_material=ShaderMaterial.new()
 
 func district_blocks():
 	block_material.shader=preload("res://blocks.gdshader")
+	block_material.set_shader_parameter("replacements",replacement_texture)
 	var records=JSON.parse_string(FileAccess.get_file_as_string("res://world/blocks.fm"))
 	for rec in records:
 		var b=StaticBody3D.new()
@@ -335,6 +354,7 @@ func _ready():
 	for i in range(0,train.route.size(),20):
 		district.rail.append(district.project(train.route[i]))
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
+	houses.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://world/neighborhood.fm")))
 	for row in houses:
 		index_house(row)
 		if pinned(row) or row[1].begins_with("Zámecké nám.") or location(row).distance_to(START)<88:
@@ -553,7 +573,7 @@ func journey(dt):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=at+delta if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(at)>.05:camera.look_at(at)
-	hud.text="MAČKEJ  F-M    /    07    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
+	hud.text="MAČKEJ  F-M    /    08    •    REGIONOVA    /    směr "+train.names[train.destination]+"    •    "+cycle.time_text()
 	if train.dwell>0:
 		hint.text="%s     •     odjezd za %d s     •     E vystoupit     •     M mapa"%[train.names[1-train.destination],ceili(train.dwell)]
 	else:
@@ -568,9 +588,11 @@ func _unhandled_input(e):
 	if busy or test or shots:return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if district.visible and e.physical_keycode>=KEY_1 and e.physical_keycode<=KEY_8:
-			visit(e.physical_keycode-KEY_1)
+			visit(e.physical_keycode-KEY_1+district.page*8)
 			return
 		match e.physical_keycode:
+			KEY_TAB:
+				if district.visible:district.page=1-district.page
 			KEY_9:
 				if district.visible:board(true)
 			KEY_SPACE:
@@ -581,7 +603,9 @@ func _unhandled_input(e):
 			KEY_R: reset()
 			KEY_E: interact()
 			KEY_F11: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
-			KEY_M: district.visible=not district.visible
+			KEY_M:
+				district.page=0
+				district.visible=not district.visible
 			KEY_T: cycle.set_hour(cycle.hour+3.)
 			KEY_F3: stats=not stats
 			KEY_F4: quality(not economy)
@@ -605,7 +629,7 @@ func axis(a,b):
 # The collision body stays upright. Sample the one-metre terrain grid under
 # each tire and filter the visual pitch and roll separately from steering.
 func road_height(point):
-	if point.x>978 or point.z>976:return east.height(point.x,point.z)
+	if point.x>978 or point.z>976 or point.z< -1040:return east.height(point.x,point.z)
 	var x=clampf(point.x+1070,0,2047.999)
 	var z=clampf(point.z+1040,0,2015.999)
 	var k=int(z)*2049+int(x)
@@ -675,7 +699,7 @@ func motion(dt,throttle,steer,brake,run):
 	body.move_and_slide()
 	var px=clampi(int((body.position.x+1070)*2),0,4095)
 	var pz=clampi(int((body.position.z+1040)*2),0,4031)
-	var wet=east.is_water(body.position) if body.position.x>978 or body.position.z>976 else region.network.get_pixel(px,pz).r>.9
+	var wet=east.is_water(body.position) if body.position.x>978 or body.position.z>976 or body.position.z< -1040 else region.network.get_pixel(px,pz).r>.9
 	if wet and bridge_at(body.position).is_empty():
 		body.position=last
 		body.velocity=Vector3.ZERO
@@ -683,7 +707,7 @@ func motion(dt,throttle,steer,brake,run):
 	if driving:
 		if body.is_on_wall():speed*=.4
 		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
-	if body.position.x < -1065 or body.position.x >5325 or body.position.z < -1035 or body.position.z>2027 or body.position.y < -100:
+	if body.position.x < -1065 or body.position.x >5325 or body.position.z < -1803 or body.position.z>2027 or body.position.y < -100:
 		reset()
 		return
 	var target=body.position+Vector3.UP*(1.55 if driving else 1.48)
@@ -692,7 +716,7 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  07     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  08     •     "+cycle.time_text()+"   [T]     M mapa"
 	if district.visible:
 		district.train=train.point(train.distance)
 		district.actor=body.position
@@ -701,7 +725,7 @@ func motion(dt,throttle,steer,brake,run):
 		district.queue_redraw()
 	if economy:hud.text+="    •    VÝKON"
 	if stats and not district.visible:
-		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1558    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
+		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1958    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit po zastavení"%int(abs(speed)*3.6)
 	else:
@@ -711,6 +735,7 @@ func motion(dt,throttle,steer,brake,run):
 		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
 
 func _physics_process(dt):
+	flush_mask()
 	if busy or test or shots:return
 	train.tick(dt)
 	if train.riding:
@@ -725,7 +750,9 @@ func settle(point):
 	while worker!=-1 or not queue.is_empty() or not terrain.ready_for_view():
 		stream(point)
 		await get_tree().process_frame
+	flush_mask()
 	for row in houses:
+		if row.size()>=8 and (replacement_mask.get_pixel(int(row[7]),0).r>.5)!=resident.has(row[0]):return false
 		var distance=location(row).distance_to(focus)
 		var present=resident.has(row[0])
 		if (pinned(row) or distance<188) and not present:return false
@@ -743,6 +770,7 @@ func prepare_still(point):
 	terrain.flush_still()
 	while not east.todo.is_empty():east.poll()
 	for row in queue:attach_house(row,decode_house(row))
+	flush_mask()
 	queue.clear()
 
 func rail_stills():
@@ -762,7 +790,23 @@ func rail_stills():
 		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(i)+".jpg",.94)
 	get_tree().quit()
 
+func district_stills():
+	cycle.set_hour(15.)
+	for pose in [[313.51, -150.73, 290.6, -155.4, 15, 3.55], [-17.96, -745.29, -16.4, -725.2, 15, 3.55], [665.94, -1667.9, 663.2, -1635.9, 15, 3.55], [-1.13, -1119.49, 34.9, -1091.1, 15, 3.55], [1225.03, -194.74, 1222.6, -176.3, 15, 3.55], [1117.75, 935.46, 1124.8, 954.1, 15, 3.55], [1124.68, 553.11, 1139.0, 558.9, 15, 3.55], [233.54, 91.57, 252.8, 91.8, 15, 3.55], [-46.89, -662.41, -48.9, -685.0, 15, 3.55], [815.78, -391.94, 814.7, -377.0, 15, 3.55], [723.79, -335.8, 725.7, -350.5, 15, 3.55], [1062.76, -599.73, 1064.7, -578.3, 15, 3.55], [1528.86, 169.69, 1514.4, 181.0, 15, 3.55], [1171.87, -695.56, 1156.0, -688.4, 15, 3.55], [-51.96, -782.29, -104.7, -815.6, 15, 3.55]]:
+		var eye=Vector3(pose[0],0,pose[1])
+		prepare_still(eye)
+		motion(.001,0,0,false,false)
+		camera.position=on_floor(eye)+Vector3.UP*pose[5]
+		camera.look_at(on_floor(Vector3(pose[2],0,pose[3]))+Vector3.UP*3.1)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(roundi(pose[0]))+".jpg",.94)
+	get_tree().quit()
+
 func verify():
+	if shots and "--districtshots" in OS.get_cmdline_user_args():
+		await district_stills()
+		return
 	if shots and "--railshots" in OS.get_cmdline_user_args():
 		await rail_stills()
 		return
@@ -833,7 +877,7 @@ func verify():
 			get_tree().quit(1)
 			return
 		quality(false)
-		for point in [Vector3(-860,0,730),Vector3(715,0,-850),Vector3(590,0,-150),Vector3(420,0,65),Vector3(175,0,-130),Vector3(-140,0,95),START]:
+		for point in [Vector3(667,0,-1665),Vector3(1125,0,553),Vector3(-860,0,730),Vector3(715,0,-850),Vector3(590,0,-150),Vector3(420,0,65),Vector3(175,0,-130),Vector3(-140,0,95),START]:
 			if not await settle(point):
 				get_tree().quit(1)
 				return
