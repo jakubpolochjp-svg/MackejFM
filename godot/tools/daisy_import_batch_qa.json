@@ -1,0 +1,1062 @@
+{
+  "schema": 1,
+  "sourceCommit": "2797c238e449a7c8bc57481793f96ec4e8dbb31f",
+  "baseProject": "2b1e1b066f9be3b29e0883beea5ae162cd5d52d0",
+  "modelSelection": "Manual review of exact inner-city groups; no source gates changed. All explicit pair/neighbor links retained, source joint QA recorded. Collider remains verified fallback proxy. Unseen facades remain neutral.",
+  "groups": [
+    [
+      "BU.29276275",
+      "BU.29276276"
+    ],
+    [
+      "BU.29276273",
+      "BU.29276274",
+      "BU.29276272",
+      "BU.29276271"
+    ],
+    [
+      "BU.29276268",
+      "BU.29276269",
+      "BU.29276270"
+    ],
+    [
+      "BU.29276237",
+      "BU.29276238"
+    ],
+    [
+      "BU.29276239",
+      "BU.29276240"
+    ]
+  ],
+  "sourceGroupQA": {
+    "batch-136": {
+      "atomicReviewPair": [
+        "BP-20210001",
+        "BP-20210043"
+      ],
+      "pairQA": {
+        "sharedLegalEdgeM": 9.496320340014222,
+        "wallChecks": 108,
+        "wallProjectionAreas": {
+          "3129": 242.22878286210252,
+          "3131": 240.2672261295195
+        },
+        "differentWallHeightsAreaM2": 2.197459041466761,
+        "maxWallPlaneDistanceM": 2.828874734820042e-06,
+        "roofChecks": 36,
+        "minRoofSeamHeightDifferenceM": 0.2058467617756179,
+        "maxRoofSeamHeightDifferenceM": 0.23210669192800992,
+        "roofProjectionOverlapM2": 2.7284153886290972e-06,
+        "gamePlanarPivotSeamEstimateMaxM": 0.0034367253864773027,
+        "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+      }
+    },
+    "batch-138-r2": {
+      "atomicReviewPair": [
+        "BP-20209975",
+        "BP-20209983"
+      ],
+      "pairQA": {
+        "sharedLegalEdgeM": 12.325392488748971,
+        "wallChecks": 108,
+        "wallProjectionAreas": {
+          "3125": 314.2685443226834,
+          "3127": 313.6036014712414
+        },
+        "differentWallHeightsAreaM2": 1.718143309764483,
+        "maxWallPlaneDistanceM": 1.7463902618782966e-06,
+        "roofChecks": 36,
+        "minRoofSeamHeightDifferenceM": 0.08661880610701544,
+        "maxRoofSeamHeightDifferenceM": 0.10670380719073691,
+        "roofProjectionOverlapM2": 2.7000044646216964e-06,
+        "gamePlanarPivotSeamEstimateMaxM": 0.009378281551201812,
+        "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+      },
+      "revision": 2,
+      "otherAdjacentQA": {
+        "sharedLegalEdgeM": 12.291135016784386,
+        "wallChecks": 108,
+        "wallProjectionAreas": {
+          "3123": 313.1793412985211,
+          "3125": 312.2834911137188
+        },
+        "differentWallHeightsAreaM2": 13.28734207486702,
+        "maxWallPlaneDistanceM": 1.1722682570220158e-06,
+        "roofChecks": 36,
+        "minRoofSeamHeightDifferenceM": 0.4653584716144046,
+        "maxRoofSeamHeightDifferenceM": 0.5427826288390953,
+        "roofProjectionOverlapM2": 9.703525759242181e-06,
+        "gamePlanarPivotSeamEstimateMaxM": 0.011286174519335303,
+        "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+      },
+      "supersedes": {
+        "manifest": "batch-138/manifest.json",
+        "sourceSHA256": "92e551a164d2dba955a7a046291166bd87daf93b7a65c0c62a7d666183748b29"
+      }
+    },
+    "batch-139": {
+      "adjacentQA": {
+        "sharedLegalEdgeM": 12.291135016784386,
+        "wallChecks": 108,
+        "wallProjectionAreas": {
+          "3123": 313.1793412985211,
+          "3125": 312.2834911137188
+        },
+        "differentWallHeightsAreaM2": 13.28734207486702,
+        "maxWallPlaneDistanceM": 1.1722682570220158e-06,
+        "roofChecks": 36,
+        "minRoofSeamHeightDifferenceM": 0.4653584716144046,
+        "maxRoofSeamHeightDifferenceM": 0.5427826288390953,
+        "roofProjectionOverlapM2": 9.703525759242181e-06,
+        "gamePlanarPivotSeamEstimateMaxM": 0.011286174519335303,
+        "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+      },
+      "neighborModelId": "BP-20209975",
+      "neighborFingerprintSHA256": "b43b1c506f9445770099ac56bdf78a614671c7238430b231afc2e02472aef1c6"
+    },
+    "batch-140-r2": {
+      "adjacentQA": {
+        "sharedLegalEdgeM": 12.802382590672947,
+        "wallChecks": 108,
+        "wallProjectionAreas": {
+          "3120": 325.3320694053566,
+          "3123": 326.85165555357844
+        },
+        "differentWallHeightsAreaM2": 4.659248411584185,
+        "maxWallPlaneDistanceM": 2.852658506105385e-06,
+        "roofChecks": 36,
+        "minRoofSeamHeightDifferenceM": 0.22430029678166008,
+        "maxRoofSeamHeightDifferenceM": 0.2583065287418762,
+        "roofProjectionOverlapM2": 5.232928974826802e-06,
+        "gamePlanarPivotSeamEstimateMaxM": 0.003363646569314547,
+        "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+      },
+      "neighborModelId": "BP-20209941",
+      "neighborFingerprintSHA256": "606343a7e52142a2d10f25548de8fc5c3c969d7bfab86cb730e21404445e0cca",
+      "revision": 2,
+      "supersedes": {
+        "manifest": "batch-140/manifest.json",
+        "sourceSHA256": "d3f842d3959a06d3a6745b0c52139b64552f8cdaf3a0a66d885ed2055ce0fd4d"
+      }
+    },
+    "batch-141": {
+      "pairQA": {
+        "3115-3116": {
+          "sharedLegalEdgeM": 12.526743391512309,
+          "wallChecks": 108,
+          "wallProjectionAreas": {
+            "3115": 321.29173938885594,
+            "3116": 320.2737269976509
+          },
+          "differentWallHeightsAreaM2": 1.2665399330422766,
+          "maxWallPlaneDistanceM": 7.076739190788518e-07,
+          "roofChecks": 36,
+          "minRoofSeamHeightDifferenceM": 0.05277388228033786,
+          "maxRoofSeamHeightDifferenceM": 0.12959149927241853,
+          "roofProjectionOverlapM2": 0.0,
+          "gamePlanarPivotSeamEstimateMaxM": 0.004974138706629006,
+          "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+        },
+        "3116-3117": {
+          "sharedLegalEdgeM": 12.381251956070251,
+          "wallChecks": 108,
+          "wallProjectionAreas": {
+            "3116": 317.32036928489856,
+            "3117": 317.32293507016357
+          },
+          "differentWallHeightsAreaM2": 0.5596716300959101,
+          "maxWallPlaneDistanceM": 1.2496163589401154e-06,
+          "roofChecks": 36,
+          "minRoofSeamHeightDifferenceM": 0.020723411631337285,
+          "maxRoofSeamHeightDifferenceM": 0.024686648769453257,
+          "roofProjectionOverlapM2": 2.417029162171346e-06,
+          "gamePlanarPivotSeamEstimateMaxM": 0.004497941633793015,
+          "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+        }
+      }
+    },
+    "batch-144": {},
+    "batch-145": {
+      "adjacentQA": {
+        "sharedLegalEdgeM": 1.5405518491384542,
+        "wallChecks": 108,
+        "wallProjectionAreas": {
+          "3054": 57.575725319449504,
+          "3055": 57.88841061661152
+        },
+        "differentWallHeightsAreaM2": 0.7347939599818986,
+        "maxWallPlaneDistanceM": 1.2057759852180091e-06,
+        "roofChecks": 36,
+        "minRoofSeamHeightDifferenceM": 0.3387416727455488,
+        "maxRoofSeamHeightDifferenceM": 0.3411582445067154,
+        "roofProjectionOverlapM2": 9.812636427036056e-07,
+        "gamePlanarPivotSeamEstimateMaxM": 0.004679584252992421,
+        "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+      },
+      "neighborModelId": "BP-20209304",
+      "neighborFingerprintSHA256": "762f4ee2ac799011eaf063c1ac36ad414b65f6aaff0859a5384fa9f8ced62943"
+    },
+    "batch-146": {
+      "pairQA": {
+        "sharedLegalEdgeM": 2.031772625087431,
+        "wallChecks": 108,
+        "wallProjectionAreas": {
+          "3057": 79.22120328351603,
+          "3058": 79.51629208883776
+        },
+        "differentWallHeightsAreaM2": 0.49722760111119135,
+        "maxWallPlaneDistanceM": 1.1770913983588623e-06,
+        "roofChecks": 36,
+        "minRoofSeamHeightDifferenceM": 0.1943373710724714,
+        "maxRoofSeamHeightDifferenceM": 0.19554796732243318,
+        "roofProjectionOverlapM2": 0.0,
+        "gamePlanarPivotSeamEstimateMaxM": 0.007566201651658049,
+        "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+      }
+    }
+  },
+  "changedFallbackBlocks": [
+    "block_19_17",
+    "block_19_18",
+    "block_20_17",
+    "block_20_18",
+    "block_21_17",
+    "block_21_18",
+    "block_21_19"
+  ],
+  "models": [
+    {
+      "mapId": "BU.29276275",
+      "modelId": "BP-20210001",
+      "address": "J. Božana 3129/3130, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "020159a057e0f5e7d8bd128adc25d77918b71601f6afe97cd0dd67aff05b81fd",
+      "gzipSHA256": "602b1d4fb9fab42255c683736ec46b536a3dce1d8953fca4971497ea590eb6b0",
+      "packedSHA256": "1cabbe3b8e18cd56cf66a0783b4eed4a8edceefd744684d8bb8e6511ee85f1a9",
+      "slot": 735,
+      "pivot": [
+        974.8772477900693,
+        -19.6668421237543,
+        742.3197955563874
+      ],
+      "mapIoU": 0.9630007444705372,
+      "otherOverlaps": [
+        [
+          "BU.29276276",
+          0.0068489756671564475
+        ]
+      ],
+      "terrainOffsetM": 0.0,
+      "foundationVerticesExtended": 14,
+      "maxFoundationExtensionM": 0.14134588837623596,
+      "surfaces": 18,
+      "texturedSurfaces": 17,
+      "triangles": 5504,
+      "farTriangles": 5504,
+      "bounds": [
+        -10.650697708129883,
+        -0.48134589195251465,
+        -21.86743927001953,
+        10.985516548156738,
+        27.25,
+        21.93001365661621
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        974.6709647717053,
+        744.52
+      ],
+      "wallProbeXZ": [
+        [
+          962.7102475004654,
+          756.2200580579474
+        ],
+        [
+          967.5515016663558,
+          757.4699612947018
+        ]
+      ],
+      "wallEdgeXZ": [
+        965.6149999999998,
+        756.97
+      ],
+      "fallbackHeightM": 26.09
+    },
+    {
+      "mapId": "BU.29276276",
+      "modelId": "BP-20210043",
+      "address": "J. Božana 3131/3132/3133, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "6b2544cde3541d280b59a24c12f02a311be7e73c668ee570b2b4ac6161384d28",
+      "gzipSHA256": "d5e097e23e9d46016fe6e42048364eea80cdc0df7444344f249f71286a56559d",
+      "packedSHA256": "afeb112eac7fb3aaa3363b087ed5a9d5a83391572f571d86b34602eca6dd2667",
+      "slot": 736,
+      "pivot": [
+        963.8804034240952,
+        -19.679262778051175,
+        796.4544940573448
+      ],
+      "mapIoU": 0.9665455925610277,
+      "otherOverlaps": [],
+      "terrainOffsetM": 0.022667675716945723,
+      "foundationVerticesExtended": 41,
+      "maxFoundationExtensionM": 0.3633383810520172,
+      "surfaces": 17,
+      "texturedSurfaces": 16,
+      "triangles": 10115,
+      "farTriangles": 10115,
+      "bounds": [
+        -14.854840278625488,
+        -0.7033383846282959,
+        -34.44279479980469,
+        13.151864051818848,
+        27.25,
+        29.24110221862793
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        962.9947527010418,
+        793.6199999999999
+      ],
+      "wallProbeXZ": [
+        [
+          958.0064043403363,
+          781.410591460027
+        ],
+        [
+          962.8457304397753,
+          782.6679390266486
+        ]
+      ],
+      "wallEdgeXZ": [
+        960.9099999999999,
+        782.165
+      ],
+      "fallbackHeightM": 26.039999999999996
+    },
+    {
+      "mapId": "BU.29276273",
+      "modelId": "BP-20209975",
+      "address": "Pekařská 3125/3126, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "b43b1c506f9445770099ac56bdf78a614671c7238430b231afc2e02472aef1c6",
+      "gzipSHA256": "f1b5353faf7cf9bf23e9a0dd12d290003adba3a5716a4333604d66e51972662a",
+      "packedSHA256": "d9c3069fbd4f0c409016471b21749000b94ea391d0e660e8d8d3e8bf5a4cebb7",
+      "slot": 737,
+      "pivot": [
+        836.3730289566024,
+        -20.420429989979745,
+        732.4608991965201
+      ],
+      "mapIoU": 0.9570136183861051,
+      "otherOverlaps": [],
+      "terrainOffsetM": 0.0,
+      "foundationVerticesExtended": 11,
+      "maxFoundationExtensionM": 0.1361691951751709,
+      "surfaces": 18,
+      "texturedSurfaces": 17,
+      "triangles": 9183,
+      "farTriangles": 9183,
+      "bounds": [
+        -22.36798667907715,
+        -0.4761691987514496,
+        -19.623199462890625,
+        19.975048065185547,
+        26.979999542236328,
+        18.560556411743164
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        841.6031026485111,
+        731.575
+      ],
+      "wallProbeXZ": [
+        [
+          816.184028531522,
+          731.3956966978228
+        ],
+        [
+          819.835647645652,
+          734.8112022014518
+        ]
+      ],
+      "wallEdgeXZ": [
+        818.375,
+        733.4450000000002
+      ],
+      "fallbackHeightM": 26.01
+    },
+    {
+      "mapId": "BU.29276274",
+      "modelId": "BP-20209983",
+      "address": "Pekařská 3127/3128, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "dd537f396d741f206d408f7b8ec1e6a0761776e517d160d6b7b0be06f6346b94",
+      "gzipSHA256": "01eac510b63790bd464f68649d5d703d8c3fb181e777341e0ab1190baa0bafef",
+      "packedSHA256": "4dfe77fb808b41598fff34ba716952283415ca7c9671ef94b15f4c6b21957769",
+      "slot": 738,
+      "pivot": [
+        867.5456031946089,
+        -20.463154599354745,
+        701.7497129861376
+      ],
+      "mapIoU": 0.9587997218751875,
+      "otherOverlaps": [
+        [
+          "BU.29276273",
+          0.007163918933414105
+        ]
+      ],
+      "terrainOffsetM": 0.009567485350054028,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 18,
+      "texturedSurfaces": 17,
+      "triangles": 7197,
+      "farTriangles": 7197,
+      "bounds": [
+        -20.22862434387207,
+        -0.3400000035762787,
+        -20.568693161010742,
+        18.5318546295166,
+        27.100000381469727,
+        19.485593795776367
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        866.9331906512602,
+        700.6750000000002
+      ],
+      "wallProbeXZ": [
+        [
+          849.9554746808326,
+          718.9054307593917
+        ],
+        [
+          853.363016879445,
+          715.2463794937389
+        ]
+      ],
+      "wallEdgeXZ": [
+        852.0,
+        716.71
+      ],
+      "fallbackHeightM": 25.9
+    },
+    {
+      "mapId": "BU.29276272",
+      "modelId": "BP-20209941",
+      "address": "Pekařská 3123/3124, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "606343a7e52142a2d10f25548de8fc5c3c969d7bfab86cb730e21404445e0cca",
+      "gzipSHA256": "18339946b42af066c38206bc32a2fba1ca3898e7b00a0e3379adda684c470f05",
+      "packedSHA256": "df8573d76e614245415119b11d9f6cc030ff5dfd27615284e083c5d471dd07bc",
+      "slot": 739,
+      "pivot": [
+        799.2315710171276,
+        -20.997395322010995,
+        717.7242657702732
+      ],
+      "mapIoU": 0.9478799758429971,
+      "otherOverlaps": [
+        [
+          "BU.29276273",
+          0.001642306354281983
+        ]
+      ],
+      "terrainOffsetM": -0.01261589479236136,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 18,
+      "texturedSurfaces": 17,
+      "triangles": 7136,
+      "farTriangles": 7136,
+      "bounds": [
+        -21.682720184326172,
+        -0.3400000035762787,
+        -22.096393585205078,
+        23.176002502441406,
+        27.190000534057617,
+        20.53939437866211
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        798.561677884137,
+        716.7550000000001
+      ],
+      "wallProbeXZ": [
+        [
+          780.0384296206996,
+          697.7993673438605
+        ],
+        [
+          783.624380252867,
+          701.283755104093
+        ]
+      ],
+      "wallEdgeXZ": [
+        782.19,
+        699.8899999999999
+      ],
+      "fallbackHeightM": 26.03
+    },
+    {
+      "mapId": "BU.29276271",
+      "modelId": "BP-20209932",
+      "address": "Pekařská 3120/3121/3122, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "22d92ee5c92a6b5c6c75b3009004932deea77dea14072747ac190e6357d1e5d3",
+      "gzipSHA256": "6ec9c1b97adb679b5041156993c2a8b7d3e4f261c2fc883b7008047440db017a",
+      "packedSHA256": "d8683a3999769668ad13946c7fdc024a512e8f5e4fde6a9c5cf5d21a6f7eaa99",
+      "slot": 740,
+      "pivot": [
+        788.0181821962626,
+        -21.120014950917245,
+        673.2714365372749
+      ],
+      "mapIoU": 0.9618976683285232,
+      "otherOverlaps": [
+        [
+          "BU.29276272",
+          0.0013237637629633632
+        ]
+      ],
+      "terrainOffsetM": -0.006403894613022487,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 18,
+      "texturedSurfaces": 17,
+      "triangles": 9091,
+      "farTriangles": 9091,
+      "bounds": [
+        -24.374128341674805,
+        -0.3400000035762787,
+        -30.17836570739746,
+        25.443918228149414,
+        27.110000610351562,
+        31.5330810546875
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        786.5306289200594,
+        672.53
+      ],
+      "wallProbeXZ": [
+        [
+          768.7367443492826,
+          700.2412528029099
+        ],
+        [
+          772.1338371004783,
+          696.5724981313933
+        ]
+      ],
+      "wallEdgeXZ": [
+        770.7750000000001,
+        698.04
+      ],
+      "fallbackHeightM": 26.03
+    },
+    {
+      "mapId": "BU.29276268",
+      "modelId": "BP-20209878",
+      "address": "Josefa Kavky 3115, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "cd4886b8c6145925dcb9d4932196f14725049e9df9dab2c7c71e5e3abe1ac42a",
+      "gzipSHA256": "fb5729b37e1d1c3ff10dfc9746d432058df8c2c5976c794e96c332cd72ab4ff1",
+      "packedSHA256": "cb74cb8ff36925fab28cc347e7118e715f2a027518ae7585af7483c0cbc995e6",
+      "slot": 741,
+      "pivot": [
+        768.8066896204969,
+        -21.202015714825706,
+        633.9835639420357
+      ],
+      "mapIoU": 0.9455242912314545,
+      "otherOverlaps": [],
+      "terrainOffsetM": 0.0,
+      "foundationVerticesExtended": 11,
+      "maxFoundationExtensionM": 0.04557201266288757,
+      "surfaces": 18,
+      "texturedSurfaces": 17,
+      "triangles": 4943,
+      "farTriangles": 4943,
+      "bounds": [
+        -13.904450416564941,
+        -0.38557201623916626,
+        -10.276433944702148,
+        13.932463645935059,
+        27.350000381469727,
+        12.349575996398926
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        768.5900480427044,
+        635.7249999999999
+      ],
+      "wallProbeXZ": [
+        [
+          757.2475648718364,
+          626.4769224174242
+        ],
+        [
+          760.8932900854422,
+          629.8987183883842
+        ]
+      ],
+      "wallEdgeXZ": [
+        759.435,
+        628.5300000000002
+      ],
+      "fallbackHeightM": 26.259999999999998
+    },
+    {
+      "mapId": "BU.29276269",
+      "modelId": "BP-20209886",
+      "address": "Pekařská 3116, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "4d1ae35de12ad7533c714a7e66d5b34961e96b1be0617eef7d57423fe7b52b7d",
+      "gzipSHA256": "7c6e183b7576283c037be9fd0d17d8b0c5dd1b62c4c6e65806d7c54528a68c16",
+      "packedSHA256": "185c8df8e37305601813e9dbf2f003ed54865130680c3934a7b6d92e744373ad",
+      "slot": 742,
+      "pivot": [
+        786.29756007313,
+        -21.21193392771633,
+        620.5593807860812
+      ],
+      "mapIoU": 0.9462366333578479,
+      "otherOverlaps": [
+        [
+          "BU.29276268",
+          0.01441875809707937
+        ]
+      ],
+      "terrainOffsetM": 0.014376009183777683,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 18,
+      "texturedSurfaces": 17,
+      "triangles": 3650,
+      "farTriangles": 3650,
+      "bounds": [
+        -12.690958976745605,
+        -0.3400000035762787,
+        -12.710094451904297,
+        11.214815139770508,
+        27.139999389648438,
+        11.727128028869629
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        785.676812740456,
+        621.5549999999998
+      ],
+      "wallProbeXZ": [
+        [
+          776.2930844333121,
+          629.8488265387884
+        ],
+        [
+          779.7212770444585,
+          626.2091156408076
+        ]
+      ],
+      "wallEdgeXZ": [
+        778.3499999999999,
+        627.665
+      ],
+      "fallbackHeightM": 26.06
+    },
+    {
+      "mapId": "BU.29276270",
+      "modelId": "BP-20209894",
+      "address": "Pekařská 3117, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "67c77c887b6b12b1ec942d40a2e2103d0a75a0f07d24b081e4799d33434e30a9",
+      "gzipSHA256": "f36bfb4a66a0cbf779e51eb450d4e6edd4d6e69a6c546aed31543e7c1327cd17",
+      "packedSHA256": "7056d6a1979e3c310281beaf53a6c1c090b61e0bf0175082d569ab4b32e5d600",
+      "slot": 743,
+      "pivot": [
+        802.2736231892488,
+        -21.189442472638206,
+        603.7952276680628
+      ],
+      "mapIoU": 0.9531993944095266,
+      "otherOverlaps": [
+        [
+          "BU.29276269",
+          0.011928895167555624
+        ]
+      ],
+      "terrainOffsetM": -0.0004656283884933998,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 16,
+      "texturedSurfaces": 15,
+      "triangles": 3615,
+      "farTriangles": 3615,
+      "bounds": [
+        -13.747881889343262,
+        -0.3400000035762787,
+        -14.07286262512207,
+        12.198299407958984,
+        27.139999389648438,
+        12.575505256652832
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        801.6606010568034,
+        604.4949999999999
+      ],
+      "wallProbeXZ": [
+        [
+          791.1251532950505,
+          613.9563290387848
+        ],
+        [
+          794.5665644699666,
+          610.3291139741434
+        ]
+      ],
+      "wallEdgeXZ": [
+        793.19,
+        611.78
+      ],
+      "fallbackHeightM": 26.100000000000005
+    },
+    {
+      "mapId": "BU.29276236",
+      "modelId": "BP-20209291",
+      "address": "Novodvorská 3053, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "26c8537184465e597c212fee70bdbb6619bdda6fc92e5818978b3a9c831fb385",
+      "gzipSHA256": "166f39154d0daa8cd2d89666efdd0ed9010ff3f80e8e7c7dcb33cd35ba3c0a5c",
+      "packedSHA256": "1d6bc06664576ecde12c0e1eda7fff4c38f74cb3fdf8664d2437e9ce4ae9870b",
+      "slot": 744,
+      "pivot": [
+        829.0928427246563,
+        -20.774869015794994,
+        564.0667154293808
+      ],
+      "mapIoU": 0.9530910665754967,
+      "otherOverlaps": [],
+      "terrainOffsetM": 0.0,
+      "foundationVerticesExtended": 15,
+      "maxFoundationExtensionM": 0.2062864899635315,
+      "surfaces": 23,
+      "texturedSurfaces": 22,
+      "triangles": 8968,
+      "farTriangles": 8968,
+      "bounds": [
+        -10.568255424499512,
+        -0.5262864828109741,
+        -15.76290225982666,
+        10.559812545776367,
+        40.11395263671875,
+        13.605616569519043
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        829.2651160900127,
+        564.02
+      ],
+      "wallProbeXZ": [
+        [
+          816.7777852666902,
+          563.4857566542105
+        ],
+        [
+          821.7731431555399,
+          563.7011622305263
+        ]
+      ],
+      "wallEdgeXZ": [
+        819.7750000000001,
+        563.615
+      ],
+      "fallbackHeightM": 38.480000000000004
+    },
+    {
+      "mapId": "BU.29276237",
+      "modelId": "BP-20209304",
+      "address": "Novodvorská 3054, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "762f4ee2ac799011eaf063c1ac36ad414b65f6aaff0859a5384fa9f8ced62943",
+      "gzipSHA256": "6331df0ae4221eb890b4ec2430875926d7a2a1eb14acf0ef639eac3d1f3cde5a",
+      "packedSHA256": "e45c2ffba14e1443d1e8bb958fac0f0bfbdb5c2b5bcd2e3eaf6e26497c336012",
+      "slot": 745,
+      "pivot": [
+        870.8263088137626,
+        -20.65775467211345,
+        601.775487608815
+      ],
+      "mapIoU": 0.9536014955620498,
+      "otherOverlaps": [],
+      "terrainOffsetM": 0.0,
+      "foundationVerticesExtended": 5,
+      "maxFoundationExtensionM": 0.01220160722732544,
+      "surfaces": 20,
+      "texturedSurfaces": 19,
+      "triangles": 12468,
+      "farTriangles": 12468,
+      "bounds": [
+        -10.47892951965332,
+        -0.33220160007476807,
+        -13.314033508300781,
+        10.490547180175781,
+        40.063323974609375,
+        13.34739875793457
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        870.9886005544458,
+        601.4299999999998
+      ],
+      "wallProbeXZ": [
+        [
+          858.5774332375388,
+          600.9291964214581
+        ],
+        [
+          863.5733778416406,
+          601.1305357190279
+        ]
+      ],
+      "wallEdgeXZ": [
+        861.5749999999998,
+        601.05
+      ],
+      "fallbackHeightM": 38.83
+    },
+    {
+      "mapId": "BU.29276238",
+      "modelId": "BP-20209312",
+      "address": "Novodvorská 3055, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "413d9b58eb710a0fc78e4eddfcf44d97f89def7e8cebdce9935f0f6411713981",
+      "gzipSHA256": "37af5bccf89b1d5aadf12437e6d5717ddeaf25cf69ff52b4ca2adbec36ffffb2",
+      "packedSHA256": "14fd65646b4af9fd61050d7655c05d01fc0178f1546918044c816e7eee3c58bd",
+      "slot": 746,
+      "pivot": [
+        887.4633943404435,
+        -20.520761263910327,
+        625.7383677638859
+      ],
+      "mapIoU": 0.9536563180477199,
+      "otherOverlaps": [],
+      "terrainOffsetM": 0.005913546123103686,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 20,
+      "texturedSurfaces": 19,
+      "triangles": 8225,
+      "farTriangles": 8225,
+      "bounds": [
+        -10.45131778717041,
+        -0.3199999928474426,
+        -13.3092622756958,
+        10.44914722442627,
+        40.326324462890625,
+        13.30775260925293
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        887.6346032831739,
+        625.4000000000001
+      ],
+      "wallProbeXZ": [
+        [
+          875.1718957950397,
+          624.9633642827239
+        ],
+        [
+          880.1687361366403,
+          625.1410904781844
+        ]
+      ],
+      "wallEdgeXZ": [
+        878.1700000000001,
+        625.0700000000002
+      ],
+      "fallbackHeightM": 39.08
+    },
+    {
+      "mapId": "BU.29276239",
+      "modelId": "BP-20209321",
+      "address": "Novodvorská 3057, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "fdec24d1004ea528a0543fad89343a5692b4da36c635f8451b03d5888dd848fc",
+      "gzipSHA256": "2de2876b4ac369ddb5a0953b167edfa8be65349c9326a672295606d0cfce2e74",
+      "packedSHA256": "d6a6fcff7e92467fbc68e13e54c04afeff8852bcb4f6dedec0ce88dc07a94074",
+      "slot": 747,
+      "pivot": [
+        935.2610204766388,
+        -20.401375623546958,
+        649.2642299608096
+      ],
+      "mapIoU": 0.9480549269686905,
+      "otherOverlaps": [],
+      "terrainOffsetM": 0.0,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 17,
+      "texturedSurfaces": 16,
+      "triangles": 9975,
+      "farTriangles": 9975,
+      "bounds": [
+        -13.66122817993164,
+        -0.3199999928474426,
+        -14.562783241271973,
+        14.10092830657959,
+        44.142547607421875,
+        13.903860092163086
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        934.9516720166162,
+        648.655
+      ],
+      "wallProbeXZ": [
+        [
+          921.7624143528415,
+          654.5077865458027
+        ],
+        [
+          926.3750570981058,
+          652.5781423027981
+        ]
+      ],
+      "wallEdgeXZ": [
+        924.53,
+        653.3499999999999
+      ],
+      "fallbackHeightM": 42.620000000000005
+    },
+    {
+      "mapId": "BU.29276240",
+      "modelId": "BP-20209339",
+      "address": "Novodvorská 3058, Frýdek-Místek (Frýdek)",
+      "sourceSHA256": "5d54b6318a1e62d62c2cba09297c7bc06603db60cd2da241a8aa0ad4c885f6cc",
+      "gzipSHA256": "7c85f9a56ed7cf7a9043464c0b6444c081068f482e6b243d3a017bc1494d0781",
+      "packedSHA256": "aa2913c21ee2349bc84b06392affd19a1bc25f7aa2987edd391acfa46c5ebb68",
+      "slot": 748,
+      "pivot": [
+        961.4044096401226,
+        -20.351631971203208,
+        665.9062774713029
+      ],
+      "mapIoU": 0.9478718826858034,
+      "otherOverlaps": [
+        [
+          "BU.29276241",
+          0.0010076695474786502
+        ]
+      ],
+      "terrainOffsetM": 0.00552963158753883,
+      "foundationVerticesExtended": 0,
+      "maxFoundationExtensionM": 0.0,
+      "surfaces": 18,
+      "texturedSurfaces": 17,
+      "triangles": 7701,
+      "farTriangles": 7701,
+      "bounds": [
+        -13.822473526000977,
+        -0.3199999928474426,
+        -14.444281578063965,
+        14.508931159973145,
+        44.17900466918945,
+        14.026535034179688
+      ],
+      "sourcePBR": {
+        "0": {
+          "imageKey": null,
+          "roughness": 0.32,
+          "metallic": 0.0
+        }
+      },
+      "roofProbeXZ": [
+        961.1640602303237,
+        665.4650000000001
+      ],
+      "wallProbeXZ": [
+        [
+          946.447776549111,
+          663.8322515983782
+        ],
+        [
+          951.0431489672592,
+          661.861832267748
+        ]
+      ],
+      "wallEdgeXZ": [
+        949.2049999999999,
+        662.6500000000001
+      ],
+      "fallbackHeightM": 42.769999999999996
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="29 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="30 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -506,6 +506,25 @@ var resident={}
 var replacement_mask=Image.create(1024,1,false,Image.FORMAT_R8)
 var replacement_texture=ImageTexture.create_from_image(replacement_mask)
 var mask_dirty=false
+# Reviewed adjacent model groups switch from fallback to detailed exteriors
+# together. The original verified collision proxies stay active.
+var atomic_model_groups=JSON.parse_string(FileAccess.get_file_as_string("res://world/daisy_import_groups.fm"))
+func pair_members(id):
+	for pair in atomic_model_groups:
+		if id in pair:return pair
+	return []
+func model_visible(id):
+	if not resident.has(id):return false
+	for member in pair_members(id):
+		if not resident.has(member):return false
+	return true
+func refresh_pair_visibility(id):
+	var group=pair_members(id)
+	if group.is_empty():return
+	for member in group:
+		var visible_now=model_visible(member)
+		if resident.has(member):resident[member].visible=visible_now
+		replace_block(by_id[member],visible_now)
 
 func replace_block(row,enabled):
 	if row.size()<8:return
@@ -553,7 +572,8 @@ func attach_house(row,result):
 		shape(body,hull,Vector3.ZERO)
 	add_child(body)
 	resident[row[0]]=body
-	replace_block(row,true)
+	if pair_members(row[0]).is_empty():replace_block(row,true)
+	else:refresh_pair_visibility(row[0])
 
 const CELL=96.
 var sectors={}
@@ -600,6 +620,7 @@ func prioritize(point):
 			replace_block(row,false)
 			resident[key].queue_free()
 			resident.erase(key)
+			refresh_pair_visibility(key)
 	var lo=sector(focus-Vector3(188,0,188))
 	var hi=sector(focus+Vector3(188,0,188))
 	for x in range(lo.x,hi.x+1):
@@ -1316,6 +1337,17 @@ func visit_mistek_center():
 	update_walk_marker()
 	suspension(1.,0.,0.)
 
+# Plain free-play access to the actual imported model area, no task or points.
+func visit_daisy_models():
+	district.hide()
+	reset()
+	car.position=on_floor(district.DAISY_START)
+	car.rotation.y=district.DAISY_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
 func visit_south():
 	if not south_ready or not south_buildings_ready:return
 	district.hide()
@@ -1542,6 +1574,7 @@ func map_action(key:int):
 		KEY_H:
 			if district.bus_extra_available:visit_bus_pilot(bus_pilot.EXTRA_KEY)
 		KEY_U:visit_mistek_center()
+		KEY_F:visit_daisy_models()
 		KEY_P:visit_south()
 		KEY_Z:visit_west()
 		KEY_X:visit_westnorth()
@@ -1555,7 +1588,7 @@ func map_action(key:int):
 		KEY_O:visit_dobraeast()
 		KEY_I:visit_dobranorth()
 		_:return false
-	if key in [KEY_U,KEY_P,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_J,KEY_L,KEY_K,KEY_O,KEY_I] and not district.visible:request_travel_warmup()
+	if key in [KEY_U,KEY_F,KEY_P,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_J,KEY_L,KEY_K,KEY_O,KEY_I] and not district.visible:request_travel_warmup()
 	return true
 
 func request_travel_warmup():
@@ -1908,21 +1941,16 @@ func map_frame():
 
 func update_city_sound(dt,run=false,brake=false):
 	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
-	var traffic_pos=actor
-	var traffic_speed=-1.
-	var nearest=70.*70.
+	var traffic_sources=[]
 	for agent in life.vehicles:
-		var distance=agent.root.position.distance_squared_to(actor)
-		if distance<nearest:
-			nearest=distance
-			traffic_pos=agent.root.position
-			traffic_speed=agent.speed
+		if agent.root.position.distance_squared_to(actor)<70.*70.:
+			traffic_sources.append({"id":agent.order,"pos":agent.root.position,"speed":agent.speed})
 	var hard=city_sound.hard_surface(actor)
 	var patch=patch_at(Vector2(actor.x,actor.z))
 	if patch!=null:
 		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
-	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding)
+	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,actor,-1.,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding,traffic_sources)
 
 func update_walk_marker():
 	if not walk_task.active:
@@ -2090,7 +2118,7 @@ func settle(point):
 		await get_tree().process_frame
 	flush_mask()
 	for row in houses:
-		if row.size()>=8 and (replacement_mask.get_pixel(int(row[7]),0).r>.5)!=resident.has(row[0]):return false
+		if row.size()>=8 and (replacement_mask.get_pixel(int(row[7]),0).r>.5)!=model_visible(row[0]):return false
 		var distance=location(row).distance_to(focus)
 		var present=resident.has(row[0])
 		if (pinned(row) or distance<188) and not present:return false

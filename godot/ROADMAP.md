@@ -1504,3 +1504,16 @@ Volitelná kontextová rada při 2,5 s trvalém stání s plynem,
 bez brzdy a s vozidlem v příštích 2/4/6 metrech. Žádné úpravy
 řízení/kolizí, pouze text, okamžitě mizí při odjezdu/odbrzdění
 či v pauze. Test skutečných orientovaných obálek a časování.
+
+## Blok 30 — stabilní prostorový dopravní zvuk
+- Dva omezené zdroje svázané s konkrétními NPC; 8m hystereze výběru, řízené zesílení/ztichnutí a plynulá změna výšky tónu. Bez změny původních otisků PCM a dopravní fyziky.
+- Ověřený test směsi, reálné scény při 30/60 Hz, původní zvukové routování a mute. Skutečný mix ve sluchátkách/reproduktorech ještě neověřen.
+- Experiment s omezením počtu NPC na dvě auta i na každé základní smyčce zhoršil průjezdnost, proto zůstává mimo hru. Změna nesmí ovlivnit původní provoz.
+- `test_drift` před opravou prokazatelně hlásil 1 osiřelý Node3D při ukončení. Prázdný uzel parked je od vytvoření dítětem drift scény, stejný test ve verbose režimu bez úniku.
+
+## Blok 30 – město a fyzika před misemi (19:07–19:15 CET)
+1. Zahušťovat vzhled a kvalitu existujícího Frýdku, Místku a nádraží Dobrá. Rozsah 33,619968 km² neměnit. Integrovat ověřené Daisy modely s přesnými zdrojovými hashi, páry, kolizemi a materiály.
+2. Fyzika volného hraní: postava, auto, motorka, fiktivní arkádový vrtulník/letadlo, padák a herní efekty. Nejprve ověřit existující Godot a přenést bezpečné chybějící režimy.
+3. Vychytávky a další mise až po fyzice a městě; dřívější úkoly se nerozbíjejí.
+
+První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturovaných povrchů, 107 771 trojúhelníků, celkem 900 detailních objektů. Pět atomických skupin, jednoznačná mapa, 28 fyzikálních průsečíků a 14 fyzických chodeckých kontaktů při 30 i 60 Hz; odnačtení a obnovení. Zdrojové GLB zůstávají nedotčeny. Nepřesnost maskových kolizních hmot je přiznaná, skutečný Windows/GPU render a 30 FPS neověřeny.

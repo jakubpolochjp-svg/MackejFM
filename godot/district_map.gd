@@ -41,6 +41,8 @@ const STOPS=[
 	["M. Alše",1528.86,169.69,1.242],
 	["Střelniční",815.78,-391.94,-2.375]
 ]
+const DAISY_START=Vector3(870.815,0,728.085)
+const DAISY_YAW=2.391740779460312
 const SOUTH_START=Vector3(4244.5458,0,2471.9716)
 const SOUTH_YAW=.258583663
 # Source Vojtěcha Martínka centerline sample west of the existing seam.
@@ -176,6 +178,7 @@ func selection_at(point:Vector2):
 	if mistek_center_available:entries.append({"key":KEY_U,"point":project(mistek_square_start)})
 	if bus_pilot_available:entries.append({"key":KEY_Y,"point":project(selected_bus_start())})
 	if bus_extra_available:entries.append({"key":KEY_H,"point":project(bus_extra_start)})
+	entries.append({"key":KEY_F,"point":project(DAISY_START)})
 	var key=0
 	var best=9.5
 	for row in entries:
@@ -259,6 +262,7 @@ func _draw():
 	if mistek_center_available:marker(font,{"point":project(mistek_square_start),"symbol":"U"},Color("d9efa5"))
 	if bus_pilot_available:marker(font,{"point":project(selected_bus_start()),"symbol":"Y"},Color("ffce59"))
 	if bus_extra_available:marker(font,{"point":project(bus_extra_start),"symbol":"H"},Color("dfb3ff"))
+	marker(font,{"point":project(DAISY_START),"symbol":"F"},Color("9fe4ff"))
 	var p=project(actor)
 	var dir=Vector2(-sin(yaw),-cos(yaw))
 	var side=dir.orthogonal()
@@ -274,4 +278,4 @@ func _draw():
 		draw_rect(row.rect,Color("33515d") if hovered else Color("172a32"))
 		draw_string(font,row.rect.position+Vector2(5,14),row.label,-1,-1,13,row.color)
 	if not mistek_center_available:draw_string(font,Vector2(322,425),"Strana %d/2"%(page+1),-1,-1,13,Color("bfcfd3"))
-	draw_string(font,Vector2(16,551),"Pauza • klávesy i myš • M pokračovat",-1,-1,13,Color("bfcfd3"))
+	draw_string(font,Vector2(16,551),"Pauza • F nové modely • M pokračovat",-1,-1,13,Color("bfcfd3"))

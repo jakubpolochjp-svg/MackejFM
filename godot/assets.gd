@@ -12,6 +12,7 @@ var detail=JSON.parse_string(FileAccess.get_file_as_string("res://world/detail.f
 var owners={}
 var surface_alpha={}
 var surface_pbr={}
+var imported_pbr={}
 var map_index=JSON.parse_string(FileAccess.get_file_as_string("res://world/map_index.fm"))
 var maps=FileAccess.open("res://world/maps.fm",FileAccess.READ)
 var saved_faces=0
@@ -28,6 +29,10 @@ func _init():
 		var pbr_data=JSON.parse_string(FileAccess.get_file_as_string("res://world/material_pbr.fm"))
 		assert(pbr_data.schema==1)
 		surface_pbr=pbr_data.models
+	if FileAccess.file_exists("res://world/daisy_import_pbr.fm"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/daisy_import_pbr.fm"))
+		assert(data.schema==1)
+		imported_pbr=data.models
 	detail.merge(JSON.parse_string(FileAccess.get_file_as_string("res://world/new_lod.fm")))
 	for prefix in ["block","suburb"]:
 		owners.merge(JSON.parse_string(FileAccess.get_file_as_string("res://world/"+prefix+"_owners.fm")))
@@ -53,11 +58,17 @@ func trim_texture_cache():
 			if textures[id].get_ref()==null:textures.erase(id)
 	texture_lock.unlock()
 
+func inline_key(data:PackedByteArray)->String:
+	var context=HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(data)
+	return "inline:"+context.finish().hex_encode()
+
 func decode_material(data: PackedByteArray):
 	if data.is_empty():
 		return solid
 	var shared=data.size()==25 and data[0]==64
-	var key=data.slice(1).get_string_from_ascii() if shared else hash(data)
+	var key=data.slice(1).get_string_from_ascii() if shared else inline_key(data)
 	var cached=cached_material(key)
 	if cached!=null:return cached
 	trim_texture_cache()
@@ -166,7 +177,7 @@ func decode(id: String, walls = null):
 	stream.data_array = file.get_buffer(file.get_length()-8).decompress(size,FileAccess.COMPRESSION_DEFLATE)
 	var result = []
 	var alpha:Dictionary=surface_alpha.get(id,{})
-	var pbr:Dictionary=surface_pbr.get(id,{})
+	var pbr:Dictionary=surface_pbr.get(id,imported_pbr.get(id,{}))
 	for part in count:
 		var a = []
 		a.resize(Mesh.ARRAY_MAX)

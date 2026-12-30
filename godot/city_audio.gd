@@ -18,6 +18,10 @@ var train_was_moving=false
 var bus_motion_known=false
 var bus_was_moving=false
 var event_counts={}
+const TRAFFIC_IDS=["traffic","traffic_b"]
+# Two bounded spatial voices. A voice keeps its assigned NPC until it
+# fades out, so crossing vehicles do not teleport a running sound.
+var traffic_voices=[{"id":-1,"gain":0.,"pitch":.68},{"id":-1,"gain":0.,"pitch":.68}]
 var surface_core=Image.new()
 var surface_outer=Image.new()
 
@@ -36,12 +40,13 @@ func initialize():
 		surface_core.resize(1024,1008,Image.INTERPOLATE_NEAREST)
 	if surface_outer.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/routes.fm"))==OK:
 		surface_outer.resize(3200,1920,Image.INTERPOLATE_NEAREST)
-	# Seven bounded loops and six reusable positional one-shot sources.
+	# Eight bounded loops and six reusable positional one-shot sources.
 	add_loop("wind","FM_Ambience",80.)
 	add_loop("engine","FM_Vehicles",55.)
 	add_loop("road","FM_Vehicles",35.)
 	add_loop("rail","FM_Vehicles",120.)
 	add_loop("traffic","FM_Vehicles",70.,"engine")
+	add_loop("traffic_b","FM_Vehicles",70.,"engine")
 	add_loop("rail_cabin","FM_Vehicles",45.)
 	add_loop("bus_engine","FM_Vehicles",60.)
 	for name in ["foot","car_fx","world_fx","train_fx","bus_fx","bus_brake_fx"]:
@@ -85,7 +90,7 @@ func set_paused(value:bool,allow_effects=false):
 	if paused==value and keep_effects==allow_effects:return
 	paused=value
 	keep_effects=allow_effects
-	for name in ["wind","engine","road","rail","traffic","rail_cabin","bus_engine","foot","car_fx","world_fx","train_fx","bus_fx","bus_brake_fx"]:
+	for name in ["wind","engine","road","rail","traffic","traffic_b","rail_cabin","bus_engine","foot","car_fx","world_fx","train_fx","bus_fx","bus_brake_fx"]:
 		if emitters.has(name):emitters[name].stream_paused=value
 	if value:previous=Vector3.INF
 	set_volume(volume)
@@ -115,6 +120,9 @@ func impact(point:Vector3,strength:float):
 	effect("bump","car_fx",point,clampf(strength/18.,.18,.44))
 
 func reset_motion():
+	for i in traffic_voices.size():
+		traffic_voices[i]={"id":-1,"gain":0.,"pitch":.68}
+		if emitters.has(TRAFFIC_IDS[i]):loop(TRAFFIC_IDS[i],Vector3.ZERO,0.,.68)
 	previous=Vector3.INF
 	walk_distance=0.
 	braking=false
@@ -134,7 +142,49 @@ func hard_surface(point:Vector3):
 	var val=image.get_pixel(x,z).r
 	return val>.28 and val<.8
 
-func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,train_pos:Vector3,train_speed:float,traffic_pos:Vector3,traffic_speed:float,run:bool,hard_ground:bool,brake:bool,walking=true,riding=false,bus_active=false,bus_pos=Vector3.ZERO,bus_speed=0.,bus_riding=false):
+# Candidate dictionaries contain only an ephemeral NPC spawn ID, its
+# current simulation position and speed. No external sound or user data.
+func update_traffic_mix(dt:float,actor:Vector3,sources:Array,bus_riding:bool):
+	if not is_finite(dt) or dt<=0.:return
+	var candidates=[];var lookup={}
+	for source in sources:
+		var p:Vector3=source.pos;var rate=float(source.speed);var id=int(source.id)
+		if id<0 or not p.is_finite() or not is_finite(rate) or rate<0.:continue
+		var distance=actor.distance_to(p)
+		if distance>=70. or lookup.has(id):continue
+		var assigned=false
+		for voice in traffic_voices:
+			if voice.id==id:assigned=true
+		var candidate={"id":id,"pos":p,"speed":rate,"distance":distance,"rank":maxf(0.,distance-(8. if assigned else 0.))}
+		candidates.append(candidate);lookup[id]=candidate
+	candidates.sort_custom(func(a,b):return a.rank<b.rank or (a.rank==b.rank and a.id<b.id))
+	if candidates.size()>2:candidates.resize(2)
+	var chosen={};var occupied={}
+	for c in candidates:chosen[c.id]=c
+	for voice in traffic_voices:
+		if voice.id>=0:occupied[voice.id]=true
+	for i in traffic_voices.size():
+		var voice=traffic_voices[i];var target=0.
+		if chosen.has(voice.id):
+			var c=chosen[voice.id]
+			# Spatial attenuation still applies through AudioStreamPlayer3D.
+			# A soft outer fade avoids the hard 70m candidate boundary.
+			target=(.07 if bus_riding else .13)*(1.-smoothstep(48.,70.,c.distance))
+			voice.pitch=move_toward(voice.pitch,.68+minf(c.speed/18.,1.)*.8,dt*1.6)
+			emitters[TRAFFIC_IDS[i]].position=c.pos+Vector3.UP*.4
+		voice.gain=move_toward(voice.gain,target,dt*(.24 if target>voice.gain else .38))
+		if not chosen.has(voice.id) and voice.gain<=.002:
+			occupied.erase(voice.id);voice.id=-1;voice.gain=0.
+			for c in candidates:
+				if occupied.has(c.id):continue
+				voice.id=c.id;occupied[c.id]=true
+				voice.pitch=.68+minf(c.speed/18.,1.)*.8
+				emitters[TRAFFIC_IDS[i]].position=c.pos+Vector3.UP*.4
+				break
+		var p:AudioStreamPlayer3D=emitters[TRAFFIC_IDS[i]]
+		loop(TRAFFIC_IDS[i],p.position,voice.gain,voice.pitch)
+
+func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,train_pos:Vector3,train_speed:float,traffic_pos:Vector3,traffic_speed:float,run:bool,hard_ground:bool,brake:bool,walking=true,riding=false,bus_active=false,bus_pos=Vector3.ZERO,bus_speed=0.,bus_riding=false,traffic_sources=null):
 	if not started:return
 	impact_left=maxf(0.,impact_left-dt)
 	set_paused(false)
@@ -150,7 +200,7 @@ func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,tr
 		effect("rail_brake","train_fx",train_pos,.32)
 	train_motion_known=true
 	train_was_moving=moving
-	loop("traffic",traffic_pos+Vector3.UP*.4,(.14 if bus_riding else .26) if traffic_speed>=0. else 0.,.68+minf(maxf(traffic_speed,0.)/18.,1.)*.8)
+	update_traffic_mix(dt,actor,([{"id":0,"pos":traffic_pos,"speed":traffic_speed}] if traffic_speed>=0. else []) if traffic_sources==null else traffic_sources,bus_riding)
 	var bus_moving=bus_speed>.45
 	loop("bus_engine",bus_pos+Vector3.UP*.65,(.38 if bus_riding else .24) if bus_active else 0.,.66+minf(bus_speed/9.5,1.)*.82)
 	if bus_active and bus_motion_known and bus_was_moving and not bus_moving:effect("bus_brake","bus_brake_fx",bus_pos,.3)
