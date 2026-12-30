@@ -35,7 +35,7 @@ func run():
 	assert(game.playable(Vector3(-1500,0,495.)))
 	assert(game.playable(Vector3(-1500,0,496.)))
 	assert(game.playable(Vector3(-1500,0,497.)))
-	assert(not game.playable(Vector3(-1500,0,-300)))
+	assert(game.playable(Vector3(-1500,0,-300))==game.whigh_ready)
 	for z in range(-272,497,2):
 		var p=Vector2(-1070,z)
 		assert(game.wupper.sample_height(p)==game.east.samples[int((z+1808)/2)*3201])

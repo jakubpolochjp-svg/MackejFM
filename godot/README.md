@@ -26,6 +26,8 @@ Sedmý, poloviční výřez uzavírá mezeru mezi jižním středem a starším 
 
 Osmý výřez rozšiřuje severní část západního Místku, celkem 30,47 km² pokrytého terénu. M → J je start na Selské. Přibylo 367 jednoduchých prostorových objemů včetně sedmi přesnějších BU půdorysů; dvě překrývající se vnější náhrady byly zadrženy. Celkem 1 678 nových zástupných objemů. Selská a Ondrášova prošly osmi kontrolními jízdami (1 772 m při 30 i 60 Hz bez bočního kontaktu). Nový výřez má 17 stromů a 28 pěších cest. Samostatný ani společný bezpečný automobilový okruh v dostupných zdrojových segmentech nevznikl, takže nově přidaná lokální NPC auta zatím nejsou.
 
+Devátý výřez severně od Selské přidává další zástavbu kolem ulic J. Šlosara, Do polí, Krátké, Na drahách, Křižíkovy a Ostravské. Celkem 31,26 km². M → L spustí auto na J. Šlosara. Přibylo 628 zástupných mapových objemů včetně 7 přesnějších BU půdorysů; celkem 2 306 nových objemů v rozšířeních. Ověřeno 14 jízd (3 112 m při 30 i 60 Hz bez bočního kontaktu). Nová místní populace zatím čeká.
+
 ## Prototyp 12 • Jízda napříč městem
 
 M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.

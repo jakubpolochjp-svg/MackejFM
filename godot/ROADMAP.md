@@ -839,3 +839,32 @@ Oba bez kontaktu NPC. Je to kompromis: vyšší běžná
 režie za menší pozorovanou špičku, jeden běh.
 Nejde o vykreslovací FPS ani o záruku na Windows.
 Test: `godot --headless --fixed-fps 60 --script tools/test_patch_prefetch.gd`.
+
+### Etapa 14 / J. Šlosara, Ostravská a Křižíkova
+Zdrojový obdélník [-984, 30, 40, 798] připojený
+východní hranou k původnímu městu, jižní k Selské.
+Celková plocha 31,260672 km², 64 dlaždic, 112
+vnitřních hran, 385 + 513 přesných hraničních výšek.
+Východní korekce max0,4448 m s přechodem 40 m,
+sousední hrana bez korekce. Východní maska 6 143/6 144,
+jižní 8 191/8 192 texelů přesných, max.1/255.
+Východní 7 silničních a 1 vodní průřez, jižní
+8 silničních, 6 pěších a 1 vodní průřez. Jižní
+barevná hrana 511/512, jediný sdílený rohový texel
+max5/255 rozdíl. Normály 513 vzdálených a 520
+detailních, 24 fyzikálních průsečíků přes sousední
+hranu přesně a oba scénáře odpojení; pěší průchod
+po J. Šlosara tam i zpět. 641 vnějších a 7 vnitřních
+kandidátů; 636 uložených, 12 source holdů a 8 dalších
+runtime překryvů zadrženo. 628 aktivních mapových
+objemů, 7 přesnějších BU půdorysů, 11 398 trojúhelníků;
+628 střešních, 627 vystavených bočních paprsků a
+u OB.266901482 ověřeno celé společné obvodové sousedství
+s navazujícími objemy (nemá volnou vnější stěnu).
+Skutečný náraz postavy i automobilu do generované
+stěny. M → L na J. Šlosara. 14 jízd po 7 zdrojových
+řadách vnějších/vnitřních map (Ostravská, Do polí,
+J. Šlosara, Krátká, Na drahách, bezejmenná spojka,
+Křižíkova), 3 112 m při 30 i 60 Hz bez bočního
+kontaktu. Byte-identické terénní a oba geometrické
+soubory. Zatím bez nové místní populace a vizuálního QA.
