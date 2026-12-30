@@ -239,3 +239,17 @@ trojúhelníků a 8 001 unikátních vzorků okrajů se shodnými výškami,
 normálami a UV; v okolí jsou současně nejvýše 9 sítí/kolizí.
 Vykreslení shaderu na fyzickém GPU a propojení do živého města dosud
 neověřeno. Není aktivní nový herní prostor.
+
+### Pěší skok (dodatečný požadavek)
+Při běžné chůzi a zachycené myši mezerník zařadí jednorázový
+pěší skok. Pěší těleso nově zachovává svislou rychlost ve vzduchu
+a gravitaci; při odrazu vypíná přichycení k podlaze, při dopadu se
+vrací k dosavadnímu režimu přichycení. Stisk ve vzduchu nepřidá
+dvojskok. Pohyb vodorovně zůstává, zvuk kroků se nepouští ve
+vzduchu. V autě mezerník stále brzdí, ve vlaku zachovává původní
+funkci. Mapa a samostatný arkádový režim mají přednost.
+`tools/test_jump.gd` v reálné scéně headless při 60 fyzikálních
+krocích/s ověřil vrchol skoku 0,856 m, 37 kroků ve vzduchu,
+bez druhého skoku a bezpečné dosednutí na původní výšku. V dummy
+okně je případně vstupní událost ověřena přes stejnou interní frontu;
+fyzický stisk ve Windows a vizuální animace ještě neověřeny.

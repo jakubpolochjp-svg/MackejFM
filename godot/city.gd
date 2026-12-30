@@ -19,6 +19,9 @@ var speed = 0.0
 var heading = 0.0
 var pitch = 0.15
 var stride = 0.0
+var jump_requested=false
+const WALK_GRAVITY=18.0
+const JUMP_SPEED=5.4
 var hud := Label.new()
 var hint := Label.new()
 var test = "--check" in OS.get_cmdline_user_args()
@@ -511,6 +514,8 @@ func race():
 	pitch=.15
 
 func reset():
+	jump_requested=false
+	player.floor_snap_length=.45
 	practice.finish()
 	city_sound.reset_motion()
 	trail.clear()
@@ -541,6 +546,7 @@ func reset():
 	pitch=.16
 
 func interact():
+	jump_requested=false
 	if train.riding:
 		leave_train()
 		return
@@ -588,6 +594,7 @@ func visit(index):
 	suspension(1.,0.,0.)
 
 func board(express):
+	jump_requested=false
 	if express:
 		var departure=1 if (car.position if driving else player.position).x>3000 else 0
 		reset()
@@ -656,6 +663,8 @@ func _unhandled_input(e):
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)
 					prioritize(train.point(train.distance))
+				elif not train.riding and not driving and not district.visible and not drift.active and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
+					jump_requested=true
 			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 			KEY_R: reset()
 			KEY_BACKSPACE: rescue_requested=true
@@ -785,13 +794,27 @@ func motion(dt,throttle,steer,brake,run):
 	var body=car if driving else player
 	var previous=speed
 	if driving:
+		jump_requested=false
 		drive(dt,throttle,steer,brake)
 	else:
 		var dir=Vector3(steer,0,-throttle).normalized().rotated(Vector3.UP,heading)
-		player.velocity=dir*(5.6 if run else 2.45)+Vector3.DOWN*2
+		var vertical=player.velocity.y
+		var grounded=player.is_on_floor()
+		var launched=jump_requested and grounded
+		jump_requested=false
+		if launched:
+			vertical=JUMP_SPEED
+			player.floor_snap_length=0.
+		elif grounded:
+			vertical=-2.
+			player.floor_snap_length=.45
+		else:
+			vertical=maxf(-24.,vertical-WALK_GRAVITY*dt)
+			player.floor_snap_length=0. if vertical>0. else .45
+		player.velocity=dir*(5.6 if run else 2.45)+Vector3.UP*vertical
 		if dir.length_squared()>.1:
 			avatar.rotation.y=lerp_angle(avatar.rotation.y,atan2(-dir.x,-dir.z),minf(dt*13,1))
-		animate_walk(dt,dir.length_squared()>.1,run)
+		animate_walk(dt,dir.length_squared()>.1 and grounded and not launched,run)
 	cycle.tick(dt,driving,brake or throttle*previous<0)
 	block_material.set_shader_parameter("night",cycle.night)
 	var last=body.position
@@ -835,7 +858,7 @@ func motion(dt,throttle,steer,brake,run):
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit    Backspace  vyprostit"%int(abs(speed)*3.6)
 	else:
 		var dist=player.position.distance_to(car.position)
-		hint.text="W A S D  pohyb     Shift  běh     %s     R  návrat     Q  arkáda"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
+		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     Q  arkáda"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
 
 		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
 
@@ -912,7 +935,7 @@ func update_city_sound(dt,run=false,brake=false):
 			nearest=distance
 			traffic_pos=agent.root.position
 			traffic_speed=agent.speed
-	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,city_sound.hard_surface(actor),brake,not train.riding)
+	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,city_sound.hard_surface(actor),brake,not train.riding and (driving or player.is_on_floor()))
 
 func _physics_process(dt):
 	flush_mask()
