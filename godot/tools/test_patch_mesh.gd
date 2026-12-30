@@ -55,9 +55,10 @@ func run():
 			lod_edges+=edge_count
 			verts_total+=v.size()
 			triangles+=ix.size()/3
-	var p=Vector2(5160+64-1110,3102+48-1070)
+	var p=patch.rect.position+patch.SIZE*.5-patch.SOURCE_ORIGIN
 	assert(patch.follow(p))
 	await physics_frame
+	assert(not patch.resident.is_empty())
 	for b in patch.resident.values():
 		assert(b.has_node("Surface") and b.get_node("Surface").material_override==patch.surface_material)
 	assert(patch.follow(Vector2(9000,9000)) and patch.resident.is_empty())

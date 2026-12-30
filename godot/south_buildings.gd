@@ -39,7 +39,7 @@ func existing_owners():
 		for row in JSON.parse_string(FileAccess.get_file_as_string("res://world/"+name+".fm")):owners[row[0]]=true
 	return owners
 
-func initialize(path:String,height_patch,material:Material):
+func initialize(path:String,height_patch,material:Material,extra_owners={}):
 	if not records.is_empty() or not views.is_empty():return false
 	patch=height_patch
 	var manifest=JSON.parse_string(FileAccess.get_file_as_string(path+"/manifest.json"))
@@ -52,6 +52,7 @@ func initialize(path:String,height_patch,material:Material):
 	if bounds.size()!=4 or Rect2(Vector2(bounds[0],bounds[1]),Vector2(bounds[2]-bounds[0],bounds[3]-bounds[1]))!=patch.rect or manifest.rect!=bounds:return false
 	if doc.rows.size()!=manifest.count or doc.held!=manifest.held:return false
 	var ids=existing_owners()
+	for id in extra_owners:ids[id]=true
 	var seen={}
 	var candidates={}
 	held=doc.held.duplicate()

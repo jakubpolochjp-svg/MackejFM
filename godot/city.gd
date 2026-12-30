@@ -37,6 +37,12 @@ var foliage=[]
 
 var south=preload("res://height_patch.gd").new()
 var south_ready=false
+var west=preload("res://height_patch.gd").new()
+var west_ready=false
+var west_buildings=preload("res://south_buildings.gd").new()
+var west_buildings_ready=false
+const BASE_WORLD=Rect2(-1070,-1808,6400,3840)
+var terrain_patches={}
 var south_buildings=preload("res://south_buildings.gd").new()
 var south_buildings_ready=false
 var south_population=preload("res://south_population.gd").new()
@@ -47,9 +53,79 @@ var east=preload("res://outskirts.gd").new()
 var city_sound=preload("res://city_audio.gd").new()
 var practice=preload("res://arcade_range.gd").new()
 
-func patch_height(x,z):
-	if south_ready and z>=2032.:return south.sample_height(Vector2(x,z))
+func patch_at(point:Vector2):
+	for entry in terrain_patches.values():
+		var p=entry.node
+		if p.contains(point):return p
 	return null
+
+func patch_height(x,z):
+	var patch=patch_at(Vector2(x,z))
+	return null if patch==null else patch.sample_height(Vector2(x,z))
+
+# A rectangular patch may attach on any one of the four original edges.
+# Validate the old baked samples exactly rather than trust manifest counts.
+func register_patch(key:String,patch,path:String,seam:String):
+	add_child(patch)
+	if not patch.initialize(path+"/height") or not patch.attach_surface(path+"/surface"):return false
+	var rect=Rect2(patch.rect.position-patch.SOURCE_ORIGIN,patch.rect.size)
+	if terrain_patches.has(key) or BASE_WORLD.intersects(rect):return false
+	for entry in terrain_patches.values():
+		if entry.rect.intersects(rect) or entry.node.source_sha!=patch.source_sha:return false
+	var line_start=Vector2.ZERO
+	var step=Vector2.ZERO
+	var count=0
+	match seam:
+		"north":
+			if rect.position.y!=BASE_WORLD.end.y or rect.position.x<BASE_WORLD.position.x or rect.end.x>BASE_WORLD.end.x:return false
+			line_start=rect.position;step=Vector2(2,0);count=int(rect.size.x/2)+1
+		"south":
+			if rect.end.y!=BASE_WORLD.position.y or rect.position.x<BASE_WORLD.position.x or rect.end.x>BASE_WORLD.end.x:return false
+			line_start=Vector2(rect.position.x,rect.end.y);step=Vector2(2,0);count=int(rect.size.x/2)+1
+		"east":
+			if rect.end.x!=BASE_WORLD.position.x or rect.position.y<BASE_WORLD.position.y or rect.end.y>BASE_WORLD.end.y:return false
+			line_start=Vector2(rect.end.x,rect.position.y);step=Vector2(0,2);count=int(rect.size.y/2)+1
+		"west":
+			if rect.position.x!=BASE_WORLD.end.x or rect.position.y<BASE_WORLD.position.y or rect.end.y>BASE_WORLD.end.y:return false
+			line_start=rect.position;step=Vector2(0,2);count=int(rect.size.y/2)+1
+		_:return false
+	var valid=true
+	for tile in patch.records:
+		var data=patch.raw_tile(tile)
+		if data.is_empty():
+			valid=false;break
+		patch.data_cache[tile]=data
+	if valid:
+		for i in count:
+			var p=line_start+step*i
+			var grid=Vector2i(((p-BASE_WORLD.position)*.5).round())
+			var expect=east.samples[grid.y*3201+grid.x]
+			if patch.sample_height(p)!=expect:
+				valid=false;break
+	patch.data_cache.clear()
+	if not valid or not patch.build_distant():return false
+	terrain_patches[key]={"node":patch,"rect":rect,"seam":seam}
+	district.set_extension(key,rect,patch.overview)
+	return true
+
+func disable_patch(key:String):
+	if not terrain_patches.has(key):return
+	var p=terrain_patches[key].node
+	p.follow(Vector2(9000,9000))
+	p.hide()
+	terrain_patches.erase(key)
+	district.remove_extension(key)
+	if key=="south":
+		south_ready=false
+		district.south_available=false
+		if south_buildings_ready:south_buildings.follow(Vector2(9000,9000))
+		south_buildings.hide()
+		life.disable_south_population()
+	if key=="west":
+		west_ready=false
+		district.west_available=false
+		if west_buildings_ready:west_buildings.follow(Vector2(9000,9000))
+		west_buildings.hide()
 
 func ground(x,z):
 	var ext=patch_height(x,z)
@@ -264,13 +340,12 @@ func prioritize(point):
 	focus=Vector3(point.x,0,point.z)
 	terrain.prioritize(focus,economy)
 	ground_tiles.follow(focus)
-	if south_ready and not south.follow(Vector2(focus.x,focus.z)):
-		push_error("South patch streaming failed; extension disabled until restart")
-		south_ready=false
-		district.patch_atlas=null
-		district.south_available=false
-		life.disable_south_population()
+	for key in terrain_patches.keys():
+		if not terrain_patches[key].node.follow(Vector2(focus.x,focus.z)):
+			push_error(key+" patch streaming failed; extension disabled until restart")
+			disable_patch(key)
 	if south_ready and south_buildings_ready:south_buildings.follow(Vector2(focus.x,focus.z))
+	if west_ready and west_buildings_ready:west_buildings.follow(Vector2(focus.x,focus.z))
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
@@ -379,18 +454,24 @@ func _ready():
 	add_child(ground_tiles)
 	ground_tiles.core=heights
 	ground_tiles.outer=east.samples
-	add_child(south)
-	south_ready=south.initialize("res://world/patches/south14/height") and south.attach_surface("res://world/patches/south14/surface") and south.build_distant()
+	south_ready=register_patch("south",south,"res://world/patches/south14","north")
 	if south_ready:
-		district.patch_atlas=south.overview
 		add_child(south_buildings)
 		south_buildings_ready=south_buildings.initialize("res://world/patches/south14/buildings",south,block_material)
 		district.south_available=south_buildings_ready
 		if not south_buildings_ready:
 			push_warning("South building source rejected; extension disabled until restart")
-			south_ready=false
-			district.patch_atlas=null
+			disable_patch("south")
 	else:push_warning("South extension unavailable; retaining previous city bounds")
+	west_ready=register_patch("west",west,"res://world/patches/west14","east")
+	if west_ready:
+		add_child(west_buildings)
+		west_buildings_ready=west_buildings.initialize("res://world/patches/west14/buildings",west,block_material,south_buildings.records)
+		district.west_available=west_buildings_ready
+		if not west_buildings_ready:
+			push_warning("West building source rejected; extension disabled until restart")
+			disable_patch("west")
+	else:push_warning("West extension unavailable; retaining previous city bounds")
 	add_child(terrain)
 	terrain.streets=region.streets
 	terrain.initialize(START)
@@ -404,7 +485,7 @@ func _ready():
 	add_child(train)
 	train.initialize(assets)
 	for i in range(0,train.route.size(),20):
-		district.rail.append(district.project(train.route[i]))
+		district.rail_world.append(train.route[i])
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
 	houses.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://world/neighborhood.fm")))
 	for row in houses:
@@ -570,8 +651,9 @@ func reset():
 	drift.refresh()
 	train.riding=false
 	ground_tiles.follow(START)
-	if south_ready:south.follow(Vector2(START.x,START.z))
+	for entry in terrain_patches.values():entry.node.follow(Vector2(START.x,START.z))
 	if south_buildings_ready:south_buildings.follow(Vector2(START.x,START.z))
+	if west_buildings_ready:west_buildings.follow(Vector2(START.x,START.z))
 	nearby_trees(START)
 	driving=false
 	player.visible=true
@@ -648,6 +730,17 @@ func visit_south():
 	interact()
 	suspension(1.,0.,0.)
 
+func visit_west():
+	if not west_ready or not west_buildings_ready:return
+	district.hide()
+	reset()
+	car.position=on_floor(district.WEST_START)
+	car.rotation.y=district.WEST_YAW
+	prioritize(car.position)
+	player.position=car.position+car.basis.x*2
+	interact()
+	suspension(1.,0.,0.)
+
 func board(express):
 	jump_requested=false
 	if express:
@@ -716,6 +809,8 @@ func _unhandled_input(e):
 				if district.visible:board(true)
 			KEY_P:
 				if district.visible:visit_south()
+			KEY_Z:
+				if district.visible:visit_west()
 			KEY_SPACE:
 				if train.riding and train.dwell==0:
 					train.depart_from(train.destination,25.)
@@ -849,18 +944,27 @@ func drive(dt,throttle,steer,brake):
 	car.velocity=-car.basis.z*speed+Vector3.DOWN*2
 	if absf(speed)>1:heading=lerp_angle(heading,car.rotation.y,minf(dt*4,1))
 
-# Playable union, not the rectangular bounding box. Keep five metres of
-# margin at unfinished edges, but leave the shared northern seam open.
+# Playable union, not the bounding box. Five-metre safety apron
+# everywhere except an attached seam, where the base and extension join.
 func playable(p:Vector3):
-	if p.x< -1065. or p.x>5325. or p.z< -1803.:return false
-	if p.z<=2027.:return true
-	if not south_ready:return false
-	if p.z<2032.:return p.x>=4055. and p.x<=5069.
-	return south.contains(Vector2(p.x,p.z),5.)
+	var point=Vector2(p.x,p.z)
+	if BASE_WORLD.grow(-5.).has_point(point):return true
+	for entry in terrain_patches.values():
+		var r=entry.rect.grow(-5.)
+		match entry.seam:
+			"north":
+				r.position.y-=10.;r.size.y+=10.
+			"south":r.size.y+=10.
+			"west":
+				r.position.x-=10.;r.size.x+=10.
+			"east":r.size.x+=10.
+		if r.has_point(point):return true
+	return false
 
 func wet_at(p:Vector3):
-	if south_ready and p.z>=2032.:
-		var ext=south.is_water(Vector2(p.x,p.z))
+	var patch=patch_at(Vector2(p.x,p.z))
+	if patch!=null:
+		var ext=patch.is_water(Vector2(p.x,p.z))
 		if ext!=null:return ext
 	if p.x>978 or p.z>976 or p.z< -1040:return east.is_water(p)
 	var px=clampi(int((p.x+1070)*2),0,4095)
@@ -934,6 +1038,8 @@ func motion(dt,throttle,steer,brake,run):
 	if stats and not district.visible:
 		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1958    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
 	if stats and not district.visible and south_ready:hud.text+="\nJižní terén    %d / 9 kolizních dlaždic"%south.resident.size()
+	if stats and not district.visible and west_ready:hud.text+="    •    Západ %d / 9"%west.resident.size()
+	if stats and not district.visible and west_buildings_ready:hud.text+="    •    %d západních bloků"%west_buildings.resident.size()
 	if stats and not district.visible and south_buildings_ready:hud.text+="    •    %d bloků zástavby"%south_buildings.resident.size()
 	if stats and not district.visible:hud.text+="\nProvoz    %d aut    •    %d chodců"%[life.vehicles.size(),life.walkers.size()]
 	if driving:
@@ -1004,7 +1110,7 @@ func map_frame():
 	district.yaw=train.coaches[0].rotation.y+heading if train.riding else (car.rotation.y if driving else heading)
 	district.behind_wheel=driving and not train.riding
 	district.queue_redraw()
-	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    1–9 nebo 0 přesun"
+	hint.text="Pauza    •    M pokračovat    •    Tab další místa    •    číselné klávesy, P jih, Z západ"
 
 func update_city_sound(dt,run=false,brake=false):
 	var actor=train.point(train.distance) if train.riding else (car.position if driving else player.position)
@@ -1018,8 +1124,9 @@ func update_city_sound(dt,run=false,brake=false):
 			traffic_pos=agent.root.position
 			traffic_speed=agent.speed
 	var hard=city_sound.hard_surface(actor)
-	if south_ready and actor.z>=2032.:
-		var pixel=south.surface_at(Vector2(actor.x,actor.z))
+	var patch=patch_at(Vector2(actor.x,actor.z))
+	if patch!=null:
+		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
 	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and (driving or player.is_on_floor()))
 

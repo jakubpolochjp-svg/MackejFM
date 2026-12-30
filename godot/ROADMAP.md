@@ -363,3 +363,51 @@ a budov zůstaly předchozí kolize funkční. Zatím žádné nové
 linkové autobusy, semafory ani certifikace reálné dopravní logiky.
 Grafická kvalita, slyšitelný mix a výkon na Windows stále
 neověřeny; hratelná větev nezměněna.
+
+### Etapa 14 / druhý připojitelný výřez, západní Místek
+Nový připojitelný obdélník zdrojových souřadnic
+[-984,2334,40,3102] (1 024 × 768 m) navazuje na západní hranu
+původní mapy. Celkem 26,148864 km² terénu v nepravidelném
+obrysu. `tools/extension_patch.py` zobecňuje přípravu na čtyři
+orientace hran. Původní 10m vzorky se interpolují na 2m síť,
+385 vzorků společné východní hrany nového výřezu je bitově
+shodných s původním výřezem, 112 společných hran dlaždic též.
+Max. korekce na hraně 0,000052 m. Při rekonstrukci pouze z
+outer.js se starý přesah shodoval jen 97,40 %; správný původní
+sjednocený zdroj world.js + outer.js dal 6 141 z 6 144 pixelů
+shodných (99,9512 %), max. rozdíl jednoho kroku zeleného kanálu.
+14 silničních a osm pěších průřezů analytické masky se páruje
+na hraně. Toto není tvrzení, že byly všechny průřezy projeté.
+Barevná 2m hrana má 384 shodných pixelů. Podklady přinášejí
+24,675 km čar silnic/cest zdroje, nikoli délku všech sjízdných
+komunikací. `tools/test_extension_patch.py` ověřil všechny čtyři
+orientace a 69 byte-identických souborů; `test_extension_runtime.gd`
+ověřil 88 skutečných fyzikálních paprsků (max. chyba 0 m),
+385 starých hraničních výšek, mapové masky a barvu. Oba výřezy
+mají samostatné plné 2m a lehké 8m sítě; registry validují
+společnou hranici, neumožňují překryv plochy, společný obrys
+má bezpečné okraje. Mapa přizpůsobí měřítko a přepočítá vlakovou
+trasu ze světových souřadnic; přibyl M → Z na Vojtěcha Martínka.
+`tools/test_city_west_patch.gd` ověřil živou scénu, dvě rozšíření,
+mapový přesun, rozjezd auta a pěší přechod hranice tam i zpět.
+
+Nových 312 zástupných mapových objemů (329 centroidů, 17 přesahů
+pozastaveno) ze stejných veřejných podkladů; žádné duplikáty
+původních ani jižních ID. Nejsou to ručně ověřené modely Daisy.
+50 skupin, 5 271 trojúhelníků, maximálně devět kolizních
+skupin. Nový test `tools/test_west_buildings.gd` ověřil 312
+střešních a 312 exponovaných bočních průsečíků; u sdílených
+stěn se nekontroluje zakrytá hrana jako veřejná fasáda.
+Skutečný hráč/auto zastaven na stěně. Zdroj přesný půdorys a
+výška 2,7–22,0 m, dočasná barevnost a ploché střechy. Celkem
+672 zástupných objemů v obou nových blocích, 886 původních
+detailních modelů zůstalo beze změny.
+
+`tools/west_routes.py` zachovává skutečné zdrojové směry
+jednosměrných větví. `tools/test_west_routes.gd` v živé scéně
+ověřil Vojtěcha Martínka, Kvapilovu, dvě větve Beskydské a
+Příborskou; 7 jízd 1 899 m při 30 i 60 fyzikálních krocích/s,
+nulový boční kontakt, odchylka nejvýše 0,52 m. Západní
+nová vegetace, živý provoz, navazující mosty a další vnější
+úseky zatím čekají. Vizuální a cílové výkonové QA není hotové,
+hratelná větev zůstává stabilní.

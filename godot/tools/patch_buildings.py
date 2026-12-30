@@ -6,7 +6,7 @@ import argparse, hashlib, json
 from pathlib import Path
 from collections import Counter
 
-RECT=(51600,31020,61840,38700) # exact source decimetres
+SOUTH_RECT=(51600,31020,61840,38700) # default legacy exact source decimetres
 ORIGIN=(11100,10700)
 def digest(b):return hashlib.sha256(b).hexdigest()
 def area2(p):return sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1]))
@@ -41,20 +41,26 @@ def run(source,world,out):
     raw=Path(source).read_bytes(); data=json.loads(json.loads(raw.decode().split('JSON.parse(')[1].split(');')[0]))
     world=Path(world); out=Path(out)
     hm=json.loads((out.parent/'height/manifest.json').read_text())
-    assert hm['sourceSHA256']==digest(raw) and tuple(v*10 for v in hm['rect'])==RECT
+    assert hm['sourceSHA256']==digest(raw)
+    rect=tuple(round(v*10) for v in hm['rect'])
+    assert len(rect)==4 and rect[0]<rect[2] and rect[1]<rect[3]
     existing={i for name in ['blocks','suburbs'] for _,ids in json.loads((world/(name+'.fm')).read_text()) for i in ids}
     existing|={row[0] for name in ['houses','neighborhood'] for row in json.loads((world/(name+'.fm')).read_text())}
+    for other in (world/'patches').glob('*/buildings/footprints.json'):
+        doc=json.loads(other.read_text())
+        if tuple(round(v*10) for v in doc['rect'])!=rect:
+            existing.update(row[0] for row in doc['rows'])
     rows=[];holds={};seen=set();centroid_count=0;old_owned=0
     for flat,h,flag,palette,name,ref in data['b']:
         if len(flat)<6:continue
         n=len(flat)//2;cx=sum(flat[::2])/n;cz=sum(flat[1::2])/n
-        if not (RECT[0]<=cx<=RECT[2] and RECT[1]<=cz<=RECT[3]):continue
+        if not (rect[0]<=cx<=rect[2] and rect[1]<=cz<=rect[3]):continue
         centroid_count+=1
         ident='OB.'+str(ref)
         if ident in seen:raise ValueError('duplicate source ID '+ident)
         seen.add(ident)
         if ident in existing:holds[ident]='existing map owner';old_owned+=1;continue
-        if min(flat[::2])<RECT[0] or max(flat[::2])>RECT[2] or min(flat[1::2])<RECT[1] or max(flat[1::2])>RECT[3]:
+        if min(flat[::2])<rect[0] or max(flat[::2])>rect[2] or min(flat[1::2])<rect[1] or max(flat[1::2])>rect[3]:
             holds[ident]='crosses terrain boundary';continue
         p=clean(flat)
         if p is None:holds[ident]='invalid polygon';continue
@@ -62,7 +68,7 @@ def run(source,world,out):
         rows.append([ident, h, [int(v) for a,b in p for v in (a,b)]])
     # The runtime performs an exact-area triangulation and rejects interior
     # overlaps via Geometry2D before attaching any collision or drawing.
-    doc={'schema':1,'sourceSHA256':digest(raw),'rect':[v/10 for v in RECT],'units':'decimetres','centroidCandidates':centroid_count,'existingOwners':old_owned,'held':holds,'rows':rows}
+    doc={'schema':1,'sourceSHA256':digest(raw),'rect':[v/10 for v in rect],'units':'decimetres','centroidCandidates':centroid_count,'existingOwners':old_owned,'held':holds,'rows':rows}
     out.mkdir(parents=True,exist_ok=True)
     payload=json.dumps(doc,ensure_ascii=False,separators=(',',':')).encode()
     (out/'footprints.json').write_bytes(payload)

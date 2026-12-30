@@ -20,6 +20,14 @@ const STOPS=[
 ]
 const SOUTH_START=Vector3(4244.5458,0,2471.9716)
 const SOUTH_YAW=.258583663
+# Source Vojtěcha Martínka centerline sample west of the existing seam.
+const WEST_START=Vector3(-1150,0,1921.1)
+const WEST_YAW=-1.843
+const BASE_RECT=Rect2(-1070,-1808,6400,3840)
+var extensions={}
+var map_rect=BASE_RECT
+var map_scale=.07
+var west_available=false
 var south_available=false
 var page=0
 var houses=[]
@@ -28,19 +36,39 @@ var patch_atlas:Texture2D
 var actor:Vector3
 var yaw:float
 var behind_wheel:bool
-var rail=PackedVector2Array()
+var rail_world=PackedVector3Array()
 var train=Vector3.ZERO
 
+func rebuild_bounds():
+	map_rect=BASE_RECT
+	for entry in extensions.values():map_rect=map_rect.merge(entry.rect)
+	map_scale=minf(.07,minf(448./map_rect.size.x,322./map_rect.size.y))
+
+func set_extension(key:String,rect:Rect2,texture:Texture2D):
+	extensions[key]={"rect":rect,"texture":texture}
+	if key=="south":patch_atlas=texture
+	rebuild_bounds()
+
+func remove_extension(key:String):
+	extensions.erase(key)
+	if key=="south":patch_atlas=null
+	rebuild_bounds()
+
 func project(point):
-	return Vector2(16+(point.x+1070)*.07,62+(point.z+1808)*.07)
+	return Vector2(16,62)+(Vector2(point.x,point.z)-map_rect.position)*map_scale
+
+func map_image_rect(rect:Rect2):
+	return Rect2(project(Vector3(rect.position.x,0,rect.position.y)),rect.size*map_scale)
 
 func _draw():
 	draw_rect(Rect2(0,0,480,565),Color("0c1a21ee"))
-	draw_texture_rect(atlas,Rect2(16,62,448,269),false,Color("d4d8cf"))
-	if patch_atlas!=null:
-		var patch_rect=Rect2(project(Vector3(4050,0,2032)),Vector2(1024,768)*.07)
-		draw_texture_rect(patch_atlas,patch_rect,false,Color("d4d8cf"))
-		draw_rect(patch_rect,Color("d9efa5"),false,1.)
+	draw_texture_rect(atlas,map_image_rect(BASE_RECT),false,Color("d4d8cf"))
+	for entry in extensions.values():
+		var r=map_image_rect(entry.rect)
+		draw_texture_rect(entry.texture,r,false,Color("d4d8cf"))
+		draw_rect(r,Color("d9efa5"),false,1.)
+	var rail=PackedVector2Array()
+	for p in rail_world:rail.append(project(p))
 	if rail.size()>1:
 		draw_polyline(rail,Color("263942"),4,true)
 		draw_polyline(rail,Color("ffc144"),2,true)
@@ -53,6 +81,10 @@ func _draw():
 		var at=project(SOUTH_START)
 		draw_circle(at,10,Color("193141"))
 		draw_string(font,at+Vector2(-4,5),"P",-1,-1,14,Color("d9efa5"))
+	if west_available:
+		var at=project(WEST_START)
+		draw_circle(at,10,Color("193141"))
+		draw_string(font,at+Vector2(-4,5),"Z",-1,-1,14,Color("d9efa5"))
 	draw_string(font,Vector2(16,45),"FRÝDEK-MÍSTEK    /    DOBRÁ" if page==0 else "FRÝDEK    /    DALŠÍ ULICE",-1,-1,22,Color("d9efa5"))
 	for i in 8:
 		var s=STOPS[i+page*8]
@@ -68,9 +100,9 @@ func _draw():
 	var side=dir.orthogonal()
 	draw_circle(p,10,Color("112125"))
 	draw_colored_polygon(PackedVector2Array([p+dir*9,p-dir*5+side*6,p-dir*3,p-dir*5-side*6]),Color("eeff8d"))
-	draw_string(font,Vector2(16,400),"9  Regionova    •    0  Frýda Drift"+("    •    P  Jih" if south_available else ""), -1,-1,16,Color("ffce59"))
+	draw_string(font,Vector2(16,400),"9  Regionova    •    0  Frýda Drift"+("    •    P  Jih" if south_available else "")+("    •    Z  Západ" if west_available else ""), -1,-1,15,Color("ffce59"))
 	draw_string(font,Vector2(16,420),"FRÝDEK-MÍSTEK   •     sever nahoře     •     M zavřít",-1,-1,15)
 	draw_string(font,Vector2(16,470),"TAB    •    další ulice     1/2" if page==0 else "TAB    •    zpět na hlavní mapu     2/2",-1,-1,16,Color("d9efa5"))
 	draw_string(font,Vector2(16,440),"Číslem 1–8 se přesuň na vybrané místo.",-1,-1,13)
-	draw_line(Vector2(390,438),Vector2(460,438),Color.WHITE,2)
+	draw_line(Vector2(460-1000*map_scale,438),Vector2(460,438),Color.WHITE,2)
 	draw_string(font,Vector2(404,455),"1 km",-1,-1,13)
