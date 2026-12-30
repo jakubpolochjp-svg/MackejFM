@@ -914,3 +914,16 @@ M → K na zdrojové Křižíkově 182523881, také Pod
 Šimlem 91760984, 4 jízdy / 898 m při 30/60 Hz
 bez bočního kontaktu. Byte-identické zdrojové
 terénní a geometrické soubory. Nové místní NPC čekají.
+
+### Etapa 14 / severozápadní populace
+188 zdrojových stromů, 173 po kontrole odstupů a
+131 vybraných, nejvýš 3 v 48m buňce. 3 pěší cesty,
+339 vzorků. Lokální 123 a společný graf 606 směrových
+segmentů neposkytl bezpečný uzavřený okruh; zachováno
+bez nového místního automobilového provozu. Kritérium
+extrémně ostrých oblouků použito i při zkoušce společného
+okruhu. 131 fyzikálních průsečíků kmenů, 58 ověřených
+objemových vzorků chodců, 3 skutečná otočení a pohyb.
+Max. 9/5 chodců, starší populace beze změny. Zdrojový
+balíček byte-identický, opakované 898m silniční testy
+po vegetaci a severozápadní pěší napojení ověřeny.

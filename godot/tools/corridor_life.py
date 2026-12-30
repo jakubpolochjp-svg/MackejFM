@@ -10,9 +10,9 @@ from scipy.ndimage import distance_transform_edt
 from scipy.spatial import cKDTree
 import south_life as s
 
-def run(source,inner_source,world,dest,neighbor):
+def run(source,inner_source,world,dest,neighbor,min_turn_radius=0.):
     world=Path(world);dest=Path(dest);neighbor=Path(neighbor)
-    m=s.run(source,world,dest,inner_source)
+    m=s.run(source,world,dest,inner_source,min_turn_radius)
     local=dest.parent
     hm=json.loads((local/'height/manifest.json').read_text())
     nmraw=(neighbor/'height/manifest.json').read_bytes();nm=json.loads(nmraw)
@@ -92,6 +92,11 @@ def run(source,inner_source,world,dest,neighbor):
         elif tree_index.query(p)[0].min()<2.7:reason='tree'
         elif any(t.query(p)[0].min()<4.5 for t in prior):reason='other active loop proximity'
         elif np.min(np.linalg.norm(p-np.roll(p,1,axis=0),axis=1))<.18:reason='tight'
+        if reason is None and min_turn_radius>0:
+            prev=np.roll(p,1,axis=0);nxt=np.roll(p,-1,axis=0);a=p-prev;b=nxt-p
+            cross=np.abs(a[:,0]*b[:,1]-a[:,1]*b[:,0])
+            radius=np.linalg.norm(a,axis=1)*np.linalg.norm(b,axis=1)*np.linalg.norm(nxt-prev,axis=1)/np.maximum(2*cross,1.e-8)
+            if radius.min()<min_turn_radius:reason='curvature'
         if reason:miss[reason]+=1;continue
         path=np.column_stack([p[:,0]-1110,s.heights(p,h)+.024,p[:,1]-1070])
         paths.append(path);meta.append({'sourceRows':list(dict.fromkeys(refs)),'samples':len(p)})
@@ -102,6 +107,7 @@ def run(source,inner_source,world,dest,neighbor):
         return m
     contents=s.pack(paths);(dest/'traffic.fm').write_bytes(contents)
     m['traffic']={'count':len(paths),'samples':sum(map(len,paths)),'routes':meta,'directedEdges':len(edges),'rejected':dict(miss),'crossSeam':True}
+    if min_turn_radius>0:m['traffic']['minimumRadiusGateM']=min_turn_radius
     m['files']['traffic.fm']={'sha256':s.sha(contents),'bytes':len(contents)}
     m['trafficRect']=combined.tolist()
     m['trafficNeighbors']=[{'patch':neighbor.name,'rect':nm['rect'],'heightManifestSHA256':s.sha(nmraw),'surfaceManifestSHA256':s.sha(nsraw),'buildingManifestSHA256':s.sha(nbraw),'lifeManifestSHA256':s.sha(nlraw)}]
@@ -109,4 +115,4 @@ def run(source,inner_source,world,dest,neighbor):
     print('CORRIDOR vehicles',m['traffic'])
     return m
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('--source',required=True);a.add_argument('--world-source',required=True);a.add_argument('--world',required=True);a.add_argument('--out',required=True);a.add_argument('--neighbor',required=True);p=a.parse_args();run(p.source,p.world_source,p.world,p.out,p.neighbor)
+    a=argparse.ArgumentParser();a.add_argument('--source',required=True);a.add_argument('--world-source',required=True);a.add_argument('--world',required=True);a.add_argument('--out',required=True);a.add_argument('--neighbor',required=True);a.add_argument('--min-turn-radius',type=float,default=0.);p=a.parse_args();run(p.source,p.world_source,p.world,p.out,p.neighbor,p.min_turn_radius)

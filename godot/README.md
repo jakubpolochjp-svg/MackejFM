@@ -28,7 +28,7 @@ Osmý výřez rozšiřuje severní část západního Místku, celkem 30,47 km²
 
 Devátý výřez severně od Selské přidává další zástavbu kolem ulic J. Šlosara, Do polí, Krátké, Na drahách, Křižíkovy a Ostravské. Celkem 31,26 km². M → L spustí auto na J. Šlosara. Přibylo 628 zástupných mapových objemů včetně 7 přesnějších BU půdorysů; celkem 2 306 nových objemů v rozšířeních. Ověřeno 14 jízd (3 112 m při 30 i 60 Hz bez bočního kontaktu). 52 stromů, 16 pěších tras a tři bezpečněji odvozené jízdní okruhy celkem 1 615 m. Příliš ostré kandidáty zadrženy po praktickém testu; 1 603 m průjezdu hráče s NPC při 30 i 60 Hz bez kontaktu.
 
-Desátý výřez k severozápadu uzavírá západní pás po celé původní délce 3 840 m. Celkový terén 32,05 km². M → K je start na Křižíkově. Přibylo 175 dočasných mapových objemů, dohromady 2 481 v rozšířeních. Pod Šimlem a Křižíkova byly projeté ve čtyřech testech (898 m při 30 i 60 Hz bez bočního kontaktu). Pěší průchod po Křižíkově ověřen oběma směry. Nová místní populace zatím čeká.
+Desátý výřez k severozápadu uzavírá západní pás po celé původní délce 3 840 m. Celkový terén 32,05 km². M → K je start na Křižíkově. Přibylo 175 dočasných mapových objemů, dohromady 2 481 v rozšířeních. Pod Šimlem a Křižíkova byly projeté ve čtyřech testech (898 m při 30 i 60 Hz bez bočního kontaktu). Pěší průchod po Křižíkově ověřen oběma směry. Přibylo 131 stromů a tři pěší cesty; zdrojový graf zde zatím neposkytuje bezpečný uzavřený automobilový okruh, takže další NPC auta nepřidáváme.
 
 ## Prototyp 12 • Jízda napříč městem
 

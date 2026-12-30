@@ -9,7 +9,7 @@ def verify(source,world,patch="south14",inner=None):
         root=pathlib.Path(td)
         for sub in ['height','surface','buildings']:shutil.copytree(expected.parent/sub,root/sub)
         out=root/'life'
-        m=run(source,world,out,inner,1.5 if patch=="westhigh14" else 0.)
+        m=run(source,world,out,inner,1.5 if patch in ("westhigh14","westtop14") else 0.)
         for name in ['manifest.json','trees.json','traffic.fm','footpaths.fm']:
             assert (out/name).read_bytes()==(expected/name).read_bytes(),name
         src=json.loads(json.loads(pathlib.Path(source).read_text().split('JSON.parse(')[1].split(');')[0]))
@@ -20,7 +20,7 @@ def verify(source,world,patch="south14",inner=None):
         source_trees={tuple(r) for r in src['t']}
         if inner:source_trees.update(tuple(r) for r in other['trees'])
         trees=json.loads((out/'trees.json').read_text())
-        count={"south14":259,"west14":89,"riviera14":212,"southcentral14":258,"southgap14":146,"westupper14":17,"westhigh14":52}[patch]
+        count={"south14":259,"west14":89,"riviera14":212,"southcentral14":258,"southgap14":146,"westupper14":17,"westhigh14":52,"westtop14":131}[patch]
         assert len(trees)==count and len({tuple(r) for r in trees})==count
         assert all(tuple(r) in source_trees for r in trees)
         for r in m['traffic']['routes']:
