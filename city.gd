@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="39 • VÝVOJ 30.12.2026"
+const BUILD_LABEL="41 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -13,6 +13,10 @@ var sun := DirectionalLight3D.new()
 var walk_weight=0.
 var driving = false
 var wheels=[]
+var motorcycle=preload("res://motorcycle.gd").new()
+var moto_active=false
+var moto_swap_requested=false
+var car_shapes:Array[CollisionShape3D]=[]
 var chassis:MeshInstance3D
 var rotation_wheel=0.
 var steering=0.
@@ -1068,6 +1072,8 @@ func _ready():
 	var support=SphereShape3D.new()
 	support.radius=.65
 	shape(car,support,Vector3.UP*.65)
+	for c in car.get_children():
+		if c is CollisionShape3D:car_shapes.append(c)
 	car.safe_margin=.004
 	chassis=display_mesh("car",car,Vector3.ZERO)
 	# Surface order in octavia_estate.js, then the interior liner.
@@ -1091,6 +1097,8 @@ func _ready():
 	player.add_child(avatar)
 	prepare_avatar()
 	cycle.initialize(camera,sun,assets.plaster,car,chassis)
+	car.add_child(motorcycle)
+	if not motorcycle.initialize(assets,car):push_warning("Original motorcycle source unavailable")
 	add_child(drift)
 	drift.initialize(self)
 	for body in [car,player]:
@@ -1220,6 +1228,8 @@ func race():
 	pitch=.15
 
 func reset():
+	moto_swap_requested=false
+	if moto_active:set_motorcycle(false)
 	traffic_wait.reset()
 	drive_dashboard.hide()
 	road_task.cancel()
@@ -1276,6 +1286,33 @@ func reset():
 	suspension(1.,0.,0.)
 	heading=-.72
 	pitch=.16
+
+func set_motorcycle(on:bool):
+	moto_active=on
+	motorcycle.set_active(on)
+	for c in car_shapes:c.set_deferred("disabled",on)
+	chassis.visible=not on
+	for wheel in wheels:wheel.visible=not on
+	steering=0.
+	road_slip=0.
+	speed=0.
+	trail.clear()
+	city_sound.reset_motion()
+
+func swap_motorcycle()->bool:
+	if not motorcycle.ready_model or district.visible or drift.active or train.riding or bus_pilot.riding or absf(speed)>.35:return false
+	if not driving and player.position.distance_to(car.position)>4.4:return false
+	var requested=car_shapes if moto_active else motorcycle.shapes
+	for c in requested:
+		var query=PhysicsShapeQueryParameters3D.new()
+		query.shape=c.shape
+		query.transform=car.global_transform*c.transform
+		query.transform.origin.y+=.14
+		query.exclude=[car.get_rid()]
+		query.collision_mask=3
+		if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():return false
+	set_motorcycle(not moto_active)
+	return true
 
 func interact():
 	jump_requested=false
@@ -1693,6 +1730,8 @@ func _unhandled_input(e):
 			KEY_BACKSPACE: rescue_requested=true
 			KEY_E:
 				if not drift.active:interact()
+			KEY_B:
+				if not district.visible:moto_swap_requested=true
 			KEY_F12: capture_gameplay()
 			KEY_F11: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 			KEY_M:
@@ -1752,6 +1791,9 @@ func road_height(point):
 	return y
 
 func suspension(dt,accel,distance):
+	if moto_active:
+		motorcycle.suspension(self,dt,accel,distance)
+		return
 	rotation_wheel=wrapf(rotation_wheel-distance/.317,-PI,PI)
 	var levels=Vector4.ZERO
 	for i in 4:
@@ -1796,6 +1838,9 @@ func drive(dt,throttle,steer,brake):
 			speed=0.
 			car.velocity=Vector3.DOWN*2
 		else:drift_drive(dt,throttle,steer,brake)
+		return
+	if moto_active:
+		motorcycle.drive(self,dt,throttle,steer,brake)
 		return
 	var v=absf(speed)
 	var high=smoothstep(14.,22.,v)
@@ -1908,7 +1953,8 @@ func motion(dt,throttle,steer,brake,run):
 		if dir.length_squared()>.1:
 			avatar.rotation.y=lerp_angle(avatar.rotation.y,atan2(-dir.x,-dir.z),minf(dt*13,1))
 		animate_walk(dt,dir.length_squared()>.1 and grounded and not launched,run)
-	cycle.tick(dt,driving,brake or throttle*previous<0)
+	cycle.tick(dt,driving and not moto_active,brake or throttle*previous<0)
+	motorcycle.lighting(cycle.night,driving and moto_active,brake or throttle*previous<0)
 	block_material.set_shader_parameter("night",cycle.night)
 	var last=body.position
 	body.move_and_slide()
@@ -1958,10 +2004,10 @@ func motion(dt,throttle,steer,brake,run):
 	if stats and not district.visible and south_buildings_ready:hud.text+="    •    %d bloků zástavby"%south_buildings.resident.size()
 	if stats and not district.visible:hud.text+="\nProvoz    %d aut    •    %d chodců"%[life.vehicles.size(),life.walkers.size()]
 	if driving:
-		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit    Backspace  vyprostit"%int(abs(speed)*3.6)
+		hint.text="%s  %d km/h  •  W S plyn/brzda  •  A D řízení  •  Mezerník brzda  •  E vystoupit  •  B vyměnit (stání)"%["Motorka" if moto_active else "Auto",int(abs(speed)*3.6)]
 	else:
 		var dist=player.position.distance_to(car.position)
-		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     F10  pauza"%("E  nastoupit" if dist<4.4 else "Auto  %d m"%int(dist))
+		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     F10  pauza"%("E nastoupit • B vyměnit vozidlo" if dist<4.4 else "%s %d m"%["Motorka" if moto_active else "Auto",int(dist)])
 
 		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
 
@@ -1986,7 +2032,8 @@ func recover():
 	rescue_requested=false
 	if not driving or train.riding or drift.active:return
 	var query=PhysicsShapeQueryParameters3D.new()
-	query.shape=car.get_child(0).shape if car.get_child(0) is CollisionShape3D else null
+	var primary= motorcycle.shapes[0] if moto_active else car_shapes[0]
+	query.shape=primary.shape
 	if query.shape==null:return
 	query.collision_mask=3
 	query.exclude=[car.get_rid()]
@@ -1998,7 +2045,7 @@ func recover():
 		# unloaded area can make an old point stale. Never jump across town.
 		var distance=place.origin.distance_to(car.position)
 		if distance<5. or distance>30.:continue
-		query.transform=place*car.get_child(0).transform
+		query.transform=place*primary.transform
 		query.transform.origin.y+=.04
 		if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():continue
 		# Ensure a recent trail point still has a supporting road or terrain.
@@ -2016,7 +2063,7 @@ func recover():
 		trail.resize(i+1)
 		prioritize(car.position)
 		suspension(1.,0.,0.)
-		rescue_note="Auto je zpět na trase"
+		rescue_note="Vozidlo je zpět na trase"
 		return
 
 func map_frame():
@@ -2161,6 +2208,12 @@ func _physics_process(dt):
 		travel_resume_pending=false
 		frame_monitor.pause()
 	if rescue_requested:recover()
+	if moto_swap_requested:
+		moto_swap_requested=false
+		if swap_motorcycle():return # The deferred collision swap settles before motion.
+		else:
+			note_left=2.
+			rescue_note="B: zastav u volného vozidla"
 	note_left=maxf(0.,note_left-dt)
 	train.tick(dt)
 	if bus_pilot.riding:stream(bus_pilot.body.position)
