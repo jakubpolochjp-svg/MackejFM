@@ -1585,3 +1585,8 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 ## Blok 40 – fyzické propojení Tržní 24
 - Původní základní model 42 trojúhelníků, přesná zdrojová veřejná cesta 48246464 (šířka 3 m, 29/29 zdrojových volných vzorků). Odstraněno 18,69 m² stěnových překážek pouze v tomto veřejném otvoru, doplněna odpovídající neutrální vymezená stěna a strop 3,1m; 58 runtime tri. Původní překrývající dekor držen mimo hru (16,44 m² zásah do jiného vlastníka).
 - Celý západní souvislý veřejný průchod zhruba 133 m skutečnou chůzí oběma směry i po odnačtení a znovunačtení. Vedlejší stěna zůstává fyzicky uzavřená. 936 detailních objektů v registru. Bez rozšiřování mapy a bez misí.
+
+## Blok 41 – motorka z fungujícího HTML
+- 6 původních částí a skutečný původní sedící r97_13, 13 300 trojúhelníků celkem; zachované zdrojové pivoty, normály a textura; upraven pouze obrácený směr indexů šesti dílů. Zatím jeden sdílený parkovací slot auto/motorka, B při stání, E nástup/výstup.
+- Vlastní kolizní podpěry obou kol a úzký obal, oddělené plynulé řízení, brzda, vizuální náklon, vidlice a kola. Skutečné B/E, jízda na Pekařské, couvání, zastavení, náraz na testovací stěnu, odmítnutí výměny v překážce a návrat do auta ověřeny při 30/60 Hz bez živého provozu. Živý provoz zůstává standardní; není tím doložena průjezdnost v zácpě.
+- Další: detailnější chování motorky na delší trase a v provozu, samostatné vozidlo/animace; potom arkádový let a padák. Žádné nové mise ani rozšiřování území. Windows FPS zůstávají neověřeny.

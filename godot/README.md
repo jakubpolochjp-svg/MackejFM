@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 40 – propojené původní západní podloubí včetně Tržní 24.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Etapa 41 – původní motorka, jezdec a první fyzika jízdy.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -50,12 +50,16 @@ Přímý převod dalších 12 původních historických domů, 51 zdrojových me
 
 Původní základní geometrie domu Tržní 24 přenesena přímo z HTML (42 trojúhelníků). Původní zdrojová veřejná pěší cesta 48246464 má šířku 3 m a v původním HTML bylo 29/29 vzorků průchozích; nově fyzicky vyříznuto přesně 18,69 m² zdrojových stěn v této veřejné trase, doplněna neutrální náhrada stěny a stropu dle zdrojového rozsahu 3×3,1 m pouze uvnitř původního vlastníka. 58 runtime vizuálních/kolizních trojúhelníků. Původní dodatečný dekor fasády ponechán mimo hru, protože zasahuje 16,44 m² do sousedního vlastníka. Nejde o zaměřený skutečný interiér; pouze průchozí veřejné podloubí. Souvislý skutečný fyzický průchod nyní zhruba 133 m v obou směrech včetně spojovací části přes Tržní 24, po streamovacím odnačtení a načtení, 30/60 Hz. Ověřená vedlejší stěna zůstává uzavřená. Celkem 936 detailních objektů; žádné nové mise ani rozšíření.
 
+## Etapa 41 – původní motorka a jezdec
+
+Přímý převod původního HTML `fm-data/moto.js`: 6 přesných dílů (11 652 trojúhelníků, rozvor 1,421 m, poloměr kol 0,3335 m), originální barvy, normály, materiál a obě světla; kontrola odhalila obrácený směr téměř všech zdrojových trojúhelníků proti původním normálám, opraveno pouze pořadí indexů, nikoli tvar či počet ploch. Sedící výchozí postava je skutečná původní r97_13 se zdrojovou obrazovou texturou a zachycenou původní pozicí animace `drive` (1 648 dalších trojúhelníků a zdrojové umístění .97). Obojí je registrováno se SHA-256 jednotlivých zabalených dílů. Je to první jízdní model, nikoli nová minihra: u stojícího auta nebo přímo v něm stiskni B pro výměnu v jednom parkovacím místě, E nastoupit/vystoupit, WASD řízení, mezerník brzda. Zpět B při stání; pokud není prostor pro širší auto, výměna se neprovede. R/mapový přesun obnoví auto. Dvě zaoblené fyzické podpěry kol a vlastní úzký kolizní obal, samostatné řízení, plynulé rychlostní omezení zatáčení, brzdění, náklon a natočení přední vidlice; aktuální limit 97 km/h. Izolovaná skutečná jízda na mapové Pekařské, přední/zadní pohyb, řízení, zastavení, odmítnutí výměny při překážce, fyzický náraz do zkušební stěny, skutečné B/E, návrat do auta ověřeny při 30/60 fyzikálních Hz. Při 2 s akcelerace ujede cca 17,4–17,5 m bez boční kolize. Zatím pevným posedem a vizuálním náklonem, nikoli plná simulace pádu, skoku či dynamické animace rukou, samostatné trvale zaparkované vozidlo nebo originální motorový zvuk. Windows/GPU a min. 30 FPS neověřeny.
+
 ## Co vyzkoušet nejdřív
 
 - **M → F:** přímo Pekařská, mezi novými modely na J. Božana, Pekařské, Josefa Kavky a Novodvorské. Bez úkolu či bodování; volná jízda a chůze.
 - **M → U:** náměstí Svobody v Místku, pěšky k autu. **M → 6:** Dobrá nádraží.
 - **M → 9:** vlak Frýdek-Místek ↔ Dobrá. **M → Y:** pilot MHD 309; Tab v mapě, poté Y: 310 zpět. E nástup/výstup, V interiér autobusu. Pro body zůstaň uvnitř celou jízdu a vystup v cíli.
-- **M → 0:** Frýda Drift. **WASD:** pohyb/řízení, mezerník skok pěšky nebo brzda v autě. R návrat, Backspace vyproštění auta.
+- **B:** u stojícího vozidla přepíná auto/motorku. **M → 0:** Frýda Drift. **WASD:** pohyb/řízení, mezerník skok pěšky nebo brzda ve vozidle. R návrat, Backspace vyproštění vozidla.
 - **F10:** pauza/nastavení, F3 výkon, F4 úsporná grafika, F5 úkoly, F6 mute, F7/F8 hlasitost, F9 zaznamená 30 aktivních sekund FPS do CSV.
 
 Pokud chceš testovat souvislou trasu bez zácp, v F10 vypni „Živý provoz a chodci“; vlastní auto, vlak a pilotní autobus zůstávají. Výchozí režim je normální živé město.
@@ -141,7 +145,7 @@ Do samotného Godot projektu přibylo **14 nových modelů (900 detailních obje
 
 Veřejný zdrojový index obsahuje 390 studií, 154 již bylo integrováno před touto dávkou. Z 20 zbývajících nezablokovaných kandidátů bylo ručně vybráno 14 vnitřních mapových objektů s jednoznačnou vazbou a obnovitelnými kontrolami sousedních modelů. Šest vnějších kandidátů, blokované/částečné studie a soukromé zálohy se do hry automaticky nepřenášejí. Rozsah mapy se nemění. Podrobná kontrola v `tools/daisy_import_batch_qa.json`, generátor `tools/import_daisy_inner_batch.py` a explicitní [výběr veřejných zdrojů](tools/daisy_import_selection.json).
 
-Od 19:07 je další vývoj misí a bodování pozastaven. Nejdříve dokončujeme vzhled stávajícího města a bezpečnou integraci domů, potom fyziku postavy, auta, motorky, arkádového letu a padáku. Motorka, vrtulník, fiktivní stíhačka ani seskok padákem zatím nejsou přenesené z HTML prototypu. Stávající úkoly zůstávají zachovány, ale nejsou prioritou.
+Od 19:07 je další vývoj misí a bodování pozastaven. Nejdříve dokončujeme vzhled stávajícího města a bezpečnou integraci domů, potom fyziku postavy, auta, motorky, arkádového letu a padáku. Motorka je v první funkční verzi etapy 41; vrtulník, fiktivní stíhačka a seskok padákem zatím nejsou přenesené z HTML prototypu. Stávající úkoly zůstávají zachovány, ale nejsou prioritou.
 
 ## Etapa 31 • opravy skutečného Windows playtestu a přímý převod HTML
 
