@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Etapa 49 – uživatelské referenční pruhy Rubikova
+Cíleně opravit konfiguraci 4 → 3 → 2 na obou přístupech nad tunelem, výrazné ostrůvky, reálné přechody, oddělení odbočení, povrch a svítidla v tunelu. Bez změny rozsahu města či nových misí. Po ověření se vrátit k rozpracovanému domu Na Štěpnici 1265 v přísné zóně Zámeckého náměstí. 
+
 ## Etapa 48 – cílený návrat k Rubikově
 Priorita dle uživatele: souvislá horní křižovatka, spodní průjezdný tunel, samostatný železniční most, ortofoto a skutečný grafický výstup. Po kontrole pokračovat v již domluvené systematické zóně Zámeckého náměstí; nepřeskakovat na mise ani další herní systémy.
 

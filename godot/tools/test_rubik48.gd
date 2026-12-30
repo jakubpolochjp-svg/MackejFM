@@ -13,7 +13,7 @@ func run():
 	var reverse=upper.duplicate();reverse.reverse()
 	var fixtures=[report.routes["166981679"],report.routes["166981685"],upper,reverse]
 	assert(g.get_node("RubikLegacyPlate").has_node("rubik48_infill"))
-	assert(g.has_node("rubik48_paving") and g.has_node("rubik48_paint"))
+	assert((g.has_node("rubik48_paving") and g.has_node("rubik48_paint")) or (g.has_node("rubik49_surface") and g.has_node("rubik49_paint")))
 	for index in fixtures.size():
 		var coords=fixtures[index];var route=PackedVector3Array()
 		for q in coords:route.append(Vector3(q[0],q[1],q[2]))

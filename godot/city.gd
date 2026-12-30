@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="48 • RUBIKOVA 30.12.2026"
+const BUILD_LABEL="49 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -822,6 +822,24 @@ func add_zamecke_retaining_wall():
 
 var bridge_cells={}
 var bridge_check=Vector3.ZERO
+func add_rubik49_lights():
+	var node=Node3D.new();node.name="RubikTunnelLights";add_child(node)
+	var dark=StandardMaterial3D.new();dark.albedo_color=Color("34373a");dark.roughness=.85
+	var bulb=StandardMaterial3D.new();bulb.albedo_color=Color("f6ddab");bulb.emission_enabled=true;bulb.emission=Color("ffe5b1");bulb.emission_energy_multiplier=1.6
+	var case_mesh=BoxMesh.new();case_mesh.size=Vector3(.34,.18,.12);case_mesh.material=dark
+	var lens=BoxMesh.new();lens.size=Vector3(.25,.095,.07);lens.material=bulb
+	var start=Vector3(518.025,-20.56,303.06);var finish=Vector3(556.355,-20.56,288.065)
+	var along=(finish-start).normalized();var side=Vector3(-along.z,0,along.x)
+	for direction in [-1,1]:
+		for i in 6:
+			var p=start.lerp(finish,(float(i)+.5)/6.)+side*direction*7.75
+			var holder=MeshInstance3D.new();holder.mesh=case_mesh;node.add_child(holder);holder.position=p;holder.look_at(p-side*direction,Vector3.UP)
+			var lamp=MeshInstance3D.new();lamp.mesh=lens;node.add_child(lamp);lamp.position=p-side*direction*.095;lamp.rotation=holder.rotation
+			if i in [1,4]:
+				var light=OmniLight3D.new();node.add_child(light);light.position=p-side*direction*.45-Vector3.UP*.1
+				light.light_color=Color("ffe1ad");light.light_energy=.45;light.omni_range=7.0;light.shadow_enabled=false
+
+
 func bridges():
 	for cell in JSON.parse_string(FileAccess.get_file_as_string("res://world/rubik_bridge_cells.fm")):
 		bridge_cells[Vector2i(cell[0],cell[1])]=true
@@ -843,18 +861,38 @@ func bridges():
 	mat.set_shader_parameter("rubik_asphalt",surface.mesh.surface_get_material(0).albedo_texture)
 	var exact_shape=surface.mesh.create_trimesh_shape();exact_shape.backface_collision=true;shape(plate,exact_shape,Vector3.ZERO)
 	var structure=StaticBody3D.new();structure.name="RubikLegacyStructures";add_child(structure)
-	display_mesh("rubik_structures",structure,Vector3.ZERO)
+	var walls=display_mesh("rubik49_structures",structure,Vector3.ZERO)
+	# Grey mineral texture interpreted from the provided street-level reference.
+	# Only retaining walls and the underside are changed, not original curbs/rails.
+	var concrete_detail=ShaderMaterial.new();concrete_detail.shader=preload("res://rubik49_concrete.gdshader")
+	for index in [0,1,4,5]:walls.set_surface_override_material(index,concrete_detail)
+	var dark_soffit=concrete_detail.duplicate();dark_soffit.set_shader_parameter("soffit",true)
+	walls.set_surface_override_material(14,dark_soffit)
 	display_mesh("rubik48_lower_details",self,Vector3.ZERO)
 	# Exact original top plus orthophoto-traced paving and road paint.
 	# Gap infill is a physical continuation of the upper road; paint is visual only.
 	var infill=display_mesh("rubik48_infill",plate,Vector3.ZERO)
 	var infill_shape=infill.mesh.create_trimesh_shape();infill_shape.backface_collision=true;shape(plate,infill_shape,Vector3.ZERO)
-	display_mesh("rubik48_paving",self,Vector3.ZERO)
-	display_mesh("rubik48_paint",self,Vector3.ZERO)
-	display_mesh("rubik48_fascia",self,Vector3.ZERO)
-	var rail=display_mesh("rubik48_guardrail",structure,Vector3.ZERO)
+	var extra=display_mesh("rubik49_extra_top",plate,Vector3.ZERO)
+	var extra_shape=extra.mesh.create_trimesh_shape();extra_shape.backface_collision=true;shape(plate,extra_shape,Vector3.ZERO)
+	var traced_surface=display_mesh("rubik49_surface",self,Vector3.ZERO)
+	traced_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var traced_paint=display_mesh("rubik49_paint",self,Vector3.ZERO)
+	traced_paint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var islands=display_mesh("rubik49_islands",plate,Vector3.ZERO)
+	var island_mat=ShaderMaterial.new();island_mat.shader=preload("res://rubik49_island.gdshader")
+	islands.set_surface_override_material(0,island_mat)
+	var island_shape=islands.mesh.create_trimesh_shape();island_shape.backface_collision=true;shape(plate,island_shape,Vector3.ZERO)
+	var tactile=display_mesh("rubik49_tactile",self,Vector3.ZERO)
+	var tactile_mat=island_mat.duplicate();tactile_mat.set_shader_parameter("tactile",true);tactile.material_override=tactile_mat
+	tactile.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var fascia=display_mesh("rubik48_fascia",self,Vector3.ZERO);fascia.material_override=concrete_detail
+	var rail=display_mesh("rubik49_guardrail",structure,Vector3.ZERO)
+	# Tunnel-mounted luminaires and warm point fill, no shadow-casting light cost.
+	add_rubik49_lights()
+	var signals=preload("res://rubik49_signals.gd").new();signals.name="RubikSignals";add_child(signals)
 	var rail_shape=rail.mesh.create_trimesh_shape();rail_shape.backface_collision=true;shape(structure,rail_shape,Vector3.ZERO)
-	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik_structure_collision.fm").to_vector3_array()
+	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik49_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/rubik_piers.fm"))
