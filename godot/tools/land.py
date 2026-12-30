@@ -5,15 +5,36 @@ h=np.array(load(cache/'heights.json'),dtype='<f4').reshape(577,897)-41
 z,x=np.indices((97,129))
 a=(x+z*129)[:-1,:-1].ravel()
 i=np.column_stack((a,a+129,a+1,a+1,a+129,a+130))
-# All tiles share the same atlas and boundary normals.
+# Keep each original 1 m edge vertex in both levels. The remote surface is
+# coarser inside the tile, so transitions cannot open cracks between neighbours.
+from PIL import Image
+from scipy.spatial import Delaunay
+atlas=Image.open(cache/'land.jpg').convert('RGB')
+def jpeg(image):
+ buf=io.BytesIO()
+ image.save(buf,format='JPEG',quality=93,subsampling=0)
+ return buf.getvalue()
+overview=jpeg(atlas.resize((1792,1152),Image.Resampling.LANCZOS))
 dz,dx=np.gradient(h)
 norm=np.stack((-dx,np.ones_like(h),-dz),axis=-1)
 norm/=np.linalg.norm(norm,axis=2,keepdims=True)
+norm=np.rint(norm*256)/256
+edge=(x==0)|(x==128)|(z==0)|(z==96)
+keep=(edge|((x%4==0)&(z%4==0))).ravel()
+far_ix=Delaunay(np.stack((x,z),axis=-1).reshape(-1,2)[keep]).simplices[:,::-1]
+assert np.unique(far_ix).size==keep.sum()
 for j in range(42):
  u,v=x+(j%7)*128,z+(j//7)*96
  p=np.stack((u-174,h[v,u],v-368),axis=-1).reshape(-1,3)
- uv=np.stack((u/896,v/576),axis=-1)
- write('land%s.fm'%(j or ''),[(p,norm[v,u],[1]*3,uv,i,(cache/'land.jpg').read_bytes() if j==0 else b'')])
+ uv=np.stack((u/896,v/576),axis=-1).reshape(-1,2)
+ normals=norm[v,u].reshape(-1,3)
+ write('far%d.fm'%j,[(p[keep],normals[keep],[1]*3,uv[keep],far_ix,overview if not j else b'')])
+ # Eight texels of overlap for linear filtering and mip generation.
+ pixels=uv*np.array(atlas.size)
+ lo=np.maximum(0,np.floor(pixels.min(0)).astype(int)-8)
+ hi=np.minimum(atlas.size,np.ceil(pixels.max(0)).astype(int)+8)
+ patch=atlas.crop((*lo,*hi))
+ write('land%s.fm'%(j or ''),[(p,normals,[1]*3,(pixels-lo)/(hi-lo),i,jpeg(patch))])
 def merge(parts,off,which):
  pp=[];ii=[];cc=[];k=0
  for part in parts:

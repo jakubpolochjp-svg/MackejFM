@@ -2,6 +2,10 @@
 
 Samostatný prototyp pro Godot 4.7.2, renderer Compatibility. Výchozí hra v HTML zůstává samostatná. Prototyp se otevírá ze souboru `godot/project.godot`. Hotová sestavení běží bez editoru i bez přístupu k síti.
 
+## Spuštění ve Windows přes Steam
+
+Prototyp nemá ověřený podpis vydavatele. Pokud Windows blokuje EXE, nech zabezpečení zapnuté. [Stáhni samostatný projekt 05](https://github.com/jakubpolochjp-svg/MackejFM/archive/03626ef7e48e71e22f93a9b3beaa0574450644ec.zip), rozbal ho a importuj soubor project.godot do [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/). Otevři projekt a stiskni F5.
+
 ## Jak hrát
 
 Začínáš na Zámeckém náměstí vedle kombíku. W, A, S, D ovládají postavu i auto. Myší se rozhlížíš. Shift zapne běh. Klávesou E nastoupíš nebo po zastavení vystoupíš. Mezerník brzdí. R tě vrátí i s autem na náměstí. Esc uvolní myš a kliknutí ji zachytí. F2 přepíná stíny a F11 celou obrazovku. Alt+F4 zavře hru.
@@ -19,6 +23,7 @@ Z adresáře godot spusť s odpovídajícími exportními šablonami
 ```sh
 godot --headless --editor --quit
 godot --headless --script tools/test_assets.gd
+godot --headless --script tools/test_terrain.gd
 godot --headless -- --check
 mkdir -p build
 godot --headless --export-release "Windows Desktop" build/MackejFM.exe
@@ -28,6 +33,7 @@ Herní soubory v world jsou hotové a k otevření projektu není potřeba Pytho
 
 ```sh
 python godot/tools/pack.py
+python godot/tools/build_lod.py
 python godot/tools/capture.py gd04 --qa-small-viewport
 python godot/tools/land.py
 ```
@@ -53,3 +59,11 @@ M otevře mapu s polohou hráče a body budov. Nový výřez zahrnuje části Hu
 Celý den trvá 24 minut. Klávesou T posuneš čas o tři hodiny, takže ze startu v 15 hodin se dvěma stisky dostaneš do noci. Za soumraku se zapnou lampy na náměstí a při jízdě také světlomety. Rozsvícená okna se vybírají podle materiálu a polohy.
 
 Řízení počítá s rozvorem 2,686 metru, rychlostí zatáčení kol, omezenou přilnavostí, odporem a sklonem. S při jízdě vpřed nejdřív brzdí a po zastavení zařadí zpátečku. Mezerník brzdí bez změny směru.
+
+## Prototyp 05 pro Windows 64 bitů
+
+[Stáhnout poslední hratelné vydání](https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/windows-hrat/MackejFM-Windows.zip)
+
+Po rozbalení ZIPu spusť MackejFM.exe. Číslo verze najdeš vlevo nahoře. Při prvním spuštění si přes F3 můžeš zobrazit počet blízkých dílů terénu a přes F4 přepnout režim Výkon. Hranice mapy odpovídají prototypu 04.
+
+Budovy se vyhledávají v sektorech po 96 metrech. Vzdálené varianty vynechávají drobné části podle původních dat hry. Blízké plochy terénu mají vlastní textury a načítají se na pozadí. Podrobnost se zvýší do 96 m od okraje dílu (62 m v režimu Výkon) a klesá s rezervou dalších 24 m. Mapa a vzdálené díly sdílejí menší přehledovou texturu. Fyzika používá stejnou výškovou mapu v obou režimech. Při obnově dat terénu vyžaduje land.py také SciPy a Pillow.

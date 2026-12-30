@@ -146,7 +146,7 @@ func location(row):
 	return Vector3(row[2],0,row[4])
 
 func pinned(row):
-	return row[1].begins_with("Zámecké nám.") or location(row).distance_to(START)<88
+	return location(row).distance_to(START)<36
 
 func decode_house(row):
 	var walls=PackedVector3Array()
@@ -171,23 +171,42 @@ func attach_house(row,result):
 	add_child(body)
 	resident[row[0]]=body
 
+const CELL=96.
+var sectors={}
+var by_id={}
+var terrain=preload("res://terrain_stream.gd").new()
+
+func sector(point):
+	return Vector2i(floori(point.x/CELL),floori(point.z/CELL))
+
+func index_house(row):
+	var cell=sector(location(row))
+	if not sectors.has(cell):sectors[cell]=[]
+	sectors[cell].append(row)
+	by_id[row[0]]=row
+
 func prioritize(point):
 	focus=Vector3(point.x,0,point.z)
+	terrain.prioritize(focus,economy)
 	queue.clear()
-	for row in houses:
-		var distance=location(row).distance_to(focus)
-		var key=row[0]
-		if resident.has(key):
-			if distance>218 and not pinned(row):
-				resident[key].queue_free()
-				resident.erase(key)
-		elif (distance<188 or pinned(row)) and (pending.is_empty() or key!=pending[0]):
-			queue.append(row)
+	for key in resident.keys():
+		var row=by_id[key]
+		if location(row).distance_squared_to(focus)>218*218 and not pinned(row):
+			resident[key].queue_free()
+			resident.erase(key)
+	var lo=sector(focus-Vector3(188,0,188))
+	var hi=sector(focus+Vector3(188,0,188))
+	for x in range(lo.x,hi.x+1):
+		for z in range(lo.y,hi.y+1):
+			for row in sectors.get(Vector2i(x,z),[]):
+				if resident.has(row[0]) or (not pending.is_empty() and row[0]==pending[0]):continue
+				if location(row).distance_squared_to(focus)<188*188:queue.append(row)
 	queue.sort_custom(func(a,b):return location(a).distance_squared_to(focus)<location(b).distance_squared_to(focus))
 
 func stream(point):
 	if Vector3(point.x,0,point.z).distance_squared_to(focus)>36:
 		prioritize(point)
+	terrain.poll()
 	if worker!=-1:
 		if not WorkerThreadPool.is_task_completed(worker):return
 		WorkerThreadPool.wait_for_task_completion(worker)
@@ -212,15 +231,9 @@ func _ready():
 	heights=FileAccess.get_file_as_bytes("res://world/height.fm").to_float32_array()
 	var land=StaticBody3D.new()
 	add_child(land)
-	var terrain=display_mesh("land",land,Vector3.ZERO)
-	var paving=ShaderMaterial.new()
-	paving.shader=preload("res://paving.gdshader")
-	paving.set_shader_parameter("atlas",terrain.mesh.surface_get_material(0).albedo_texture)
-	district.atlas=terrain.mesh.surface_get_material(0).albedo_texture
-	terrain.material_override=paving
-	for i in range(1,42):
-		var tile=display_mesh("land"+str(i),land,Vector3.ZERO)
-		tile.material_override=paving
+	add_child(terrain)
+	terrain.initialize(START)
+	district.atlas=terrain.overview
 	var map=HeightMapShape3D.new()
 	map.map_width=897
 	map.map_depth=577
@@ -228,7 +241,8 @@ func _ready():
 	shape(land,map,Vector3(274,0,-80))
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
 	for row in houses:
-		if pinned(row):
+		index_house(row)
+		if pinned(row) or row[1].begins_with("Zámecké nám.") or location(row).distance_to(START)<88:
 			attach_house(row,decode_house(row))
 	prioritize(START)
 	display_mesh("props",self,Vector3.ZERO)
@@ -390,6 +404,7 @@ func _unhandled_input(e):
 
 func quality(low):
 	economy=low
+	terrain.prioritize(car.position if driving else player.position,low)
 	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
 	sun.directional_shadow_max_distance=48 if low else 96
 	for inst in foliage:inst.visibility_range_end=34 if low else 66
@@ -474,7 +489,7 @@ func motion(dt,throttle,steer,brake,run):
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  04     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  05     •     "+cycle.time_text()+"   [T]     M mapa"
 	if district.visible:
 		district.actor=body.position
 		district.yaw=car.rotation.y if driving else heading
@@ -482,7 +497,7 @@ func motion(dt,throttle,steer,brake,run):
 		district.queue_redraw()
 	if economy:hud.text+="    •    VÝKON"
 	if stats:
-		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1)]
+		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    terén %d/42    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size()]
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit po zastavení"%int(abs(speed)*3.6)
 	else:
@@ -497,7 +512,7 @@ func _physics_process(dt):
 
 func settle(point):
 	prioritize(point)
-	while worker!=-1 or not queue.is_empty():
+	while worker!=-1 or not queue.is_empty() or not terrain.ready_for_view():
 		stream(point)
 		await get_tree().process_frame
 	for row in houses:
@@ -505,8 +520,19 @@ func settle(point):
 		var present=resident.has(row[0])
 		if (pinned(row) or distance<188) and not present:return false
 		if not pinned(row) and distance>218 and present:return false
-	print("STREAM ",focus," ",resident.size())
+	for i in terrain.instances.size():
+		var d=terrain.distance_to_tile(i)
+		if d<=terrain.radius and not terrain.active.has(i):return false
+		if d>terrain.radius+terrain.MARGIN and terrain.active.has(i):return false
+	print("STREAM ",focus," houses ",resident.size()," detail ",terrain.active.size())
 	return true
+
+func prepare_still(point):
+	# A still camera can teleport across the map without physics frames.
+	prioritize(point)
+	terrain.flush_still()
+	for row in queue:attach_house(row,decode_house(row))
+	queue.clear()
 
 func verify():
 	if test:
@@ -522,15 +548,15 @@ func verify():
 		if foliage.is_empty() or foliage[0].visibility_range_end!=34 or get_viewport().msaa_3d!=Viewport.MSAA_DISABLED:
 			get_tree().quit(1)
 			return
+		if not await settle(START):
+			get_tree().quit(1)
+			return
 		quality(false)
 		for point in [Vector3(590,0,-150),Vector3(420,0,65),Vector3(175,0,-130),Vector3(-140,0,95),START]:
 			if not await settle(point):
 				get_tree().quit(1)
 				return
-	if shots:
-		# Prepare still views without submitting a rendered frame per streamed house.
-		for row in queue:attach_house(row,decode_house(row))
-		queue.clear()
+	if shots:prepare_still(START)
 	await get_tree().physics_frame
 	for i in 12:
 		motion(1./60,0,0,false,false)
@@ -543,14 +569,13 @@ func verify():
 			cycle.set_hour(pose[4])
 			district.visible=false
 			motion(0.001,0,0,false,false)
-			prioritize(Vector3(pose[0],0,pose[1]))
-			for row in queue:attach_house(row,decode_house(row))
-			queue.clear()
+			prepare_still(Vector3(pose[0],0,pose[1]))
 			camera.position=on_floor(Vector3(pose[0],0,pose[1]))+Vector3.UP*2.15
 			camera.look_at(on_floor(Vector3(pose[2],0,pose[3]))+Vector3.UP*3.1)
 			await RenderingServer.frame_post_draw
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_jpg(OS.get_environment("TMPDIR")+"/godot"+str(pose[0])+".jpg",.94)
+		prepare_still(car.position)
 		interact()
 		district.hide()
 		cycle.set_hour(22)

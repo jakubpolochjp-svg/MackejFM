@@ -23,7 +23,11 @@ def write(path,surfaces):
   c=np.broadcast_to(c,p.shape).clip(0,1)
   c=np.where(c<.0031308,12.92*c,1.055*c**(1/2.4)-.055)
   rgba=np.column_stack([np.rint(c*255),np.full(len(c),255)]).astype('u1')
-  for data in [p.tobytes(),np.asarray(n,'<f4').tobytes(),rgba.tobytes(),np.asarray(uv,'<f4').tobytes(),i[:,::-1].tobytes(),tex]:
+  indices=i[:,::-1].tobytes()
+  if path.startswith('land'):
+   if path=='land.fm':(out/'grid.fm').write_bytes(zlib.compress(indices,6))
+   indices=b''
+  for data in [p.tobytes(),np.asarray(n,'<f4').tobytes(),rgba.tobytes(),np.asarray(uv,'<f4').tobytes(),indices,tex]:
    raw.write(struct.pack('<I',len(data)));raw.write(data)
  data=raw.getvalue()
  (out/path).write_bytes(struct.pack('<II',len(data),len(surfaces))+zlib.compress(data,4))
