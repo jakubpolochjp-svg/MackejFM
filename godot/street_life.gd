@@ -20,6 +20,10 @@ var day=-1.
 var rng=RandomNumberGenerator.new()
 var pool=[]
 var nodes=[]
+var crossing_limits={}
+var crossing_refresh=0.
+const CROSS_STEP=2.
+const CROSS_SAMPLES=10
 var loader=preload("res://assets.gd").new()
 
 class Agent:
@@ -85,6 +89,7 @@ func make_car():
 
 func spawn_car(path,offset):
 	var a=pool.pop_back() if not pool.is_empty() else make_car()
+	crossing_limits.erase(a)
 	a.order=counter
 	a.variant=counter%4
 	counter+=1
@@ -130,6 +135,7 @@ func populate(people,jump,actor,parked):
 			if people:a.root.queue_free()
 			else:
 				remove_child(a.root)
+				crossing_limits.erase(a)
 				pool.append(a)
 	if list.size()>=max_count:return
 	var index=people_at if people else cars_at
@@ -173,13 +179,71 @@ func overlaps(candidate,other):
 		if absf(axis.dot(d))>=radius:return false
 	return true
 
-func move_car(a,dt,actor,parked,train):
+# Use the actual oriented vehicle footprint, not a 5.2m circular
+# exclusion zone which blocks both lanes even at safe lateral separation.
+func route_pose(a,offset):
+	var head=a.sample(a.at+offset+1.34)
+	var rear=a.sample(a.at+offset-1.34)
+	return Transform3D(Basis.looking_at((head-rear).normalized()),(head+rear)*.5)
+
+func car_obstacle_limit(a,pose):
+	if a.root.position.distance_squared_to(pose.origin)>27.*27.:return INF
+	for distance in range(0,23,2):
+		if overlaps(route_pose(a,float(distance)),pose):
+			return maxf(0.,(distance-2.)*1.1)
+	return INF
+
+# Predict oriented swept footprints along the actual routed bends. Sample
+# the approach, not the current straight-line heading. Yield before entering
+# an occupied crossing; the final overlap test remains authoritative.
+func forecast(a):
+	var path:Array[Transform3D]=[]
+	for i in CROSS_SAMPLES:
+		path.append(route_pose(a,i*CROSS_STEP))
+	return path
+
+func predict_crossings():
+	crossing_limits.clear()
+	var forecasts={}
+	for ai in vehicles.size():
+		var a=vehicles[ai]
+		for bi in range(ai+1,vehicles.size()):
+			var b=vehicles[bi]
+			if a.root.position.distance_squared_to(b.root.position)>32.*32. or absf(a.root.position.y-b.root.position.y)>2.6:continue
+			if a.forward.dot(b.forward)>=.84:continue
+			if not forecasts.has(a):forecasts[a]=forecast(a)
+			if not forecasts.has(b):forecasts[b]=forecast(b)
+			var pa:Array=forecasts[a]
+			var pb:Array=forecasts[b]
+			var first_a=CROSS_SAMPLES
+			var first_b=CROSS_SAMPLES
+			for i in CROSS_SAMPLES:
+				for j in CROSS_SAMPLES:
+					if overlaps(pa[i],pb[j]):
+						first_a=mini(first_a,i)
+						first_b=mini(first_b,j)
+			if first_a==CROSS_SAMPLES:continue
+			# Closest to the shared conflict gets priority. The unique
+			# spawn order is a deterministic tie breaker, not a road law.
+			var a_wins=first_a<first_b or (first_a==first_b and a.order<b.order)
+			var yielding=b if a_wins else a
+			var remaining=(first_b if a_wins else first_a)*CROSS_STEP
+			var limit=maxf(0.,(remaining-2.5)*.8)
+			crossing_limits[yielding]=minf(crossing_limits.get(yielding,INF),limit)
+
+func move_car(a,dt,actor,parked,train,parked_pose=null):
 	var pos=a.root.position
 	var dir=a.forward
-	var limit=a.cruise
+	var limit=minf(a.cruise,crossing_limits.get(a,INF))
 	var bend=(a.sample(a.at+8.)-a.sample(a.at+3.)).normalized()
 	limit*=lerpf(.34,1.,smoothstep(.42,.996,dir.dot(bend)))
-	for point in [actor,parked,train]:
+	var player_in_car=parked_pose!=null and actor.distance_squared_to(parked)<.04
+	if parked_pose!=null:
+		limit=minf(limit,car_obstacle_limit(a,parked_pose))
+	var points=[train]
+	if parked_pose==null:points.append(parked)
+	if not player_in_car:points.append(actor)
+	for point in points:
 		var delta=point-pos
 		if absf(delta.y)>2.6:continue
 		var along=delta.dot(dir)
@@ -192,11 +256,8 @@ func move_car(a,dt,actor,parked,train):
 		var along=dir.dot(delta)
 		if along<0:continue
 		var cross=absf(delta.dot(a.root.basis.x))
-		if cross<2.14:
+		if absf(b.forward.dot(dir))>=.84 and cross<2.14:
 			limit=minf(limit,maxf(0,(along-5.25)*1.24))
-		elif b.order<a.order and absf(b.forward.dot(dir))<.8 and delta.length_squared()<116:
-			var predicted=delta+b.forward*b.speed*.72-dir*a.speed*.72
-			if predicted.length_squared()<26:limit=0.
 	for b in walkers:
 		var delta=b.root.position-pos
 		if delta.length_squared()<144 and delta.dot(dir)>0 and absf(delta.dot(a.root.basis.x))<1.38:
@@ -211,7 +272,8 @@ func move_car(a,dt,actor,parked,train):
 	var rear=a.sample(next-1.34)
 	var heading=(head-rear).normalized()
 	var target=Transform3D(Basis.looking_at(heading),(head+rear)*.5)
-	var stop=target.origin.distance_squared_to(parked)<27. or target.origin.distance_squared_to(actor)<8.
+	var stop=overlaps(target,parked_pose) if parked_pose!=null else target.origin.distance_squared_to(parked)<27.
+	if not player_in_car and target.origin.distance_squared_to(actor)<8.:stop=true
 	for b in vehicles:
 		if b!=a and target.origin.distance_squared_to(b.root.position)<36. and overlaps(target,b.root.transform):
 			stop=true
@@ -248,7 +310,7 @@ func move_person(a,dt,actor,parked):
 		civilians.pose(a.root,a.variant,a.phase,moving)
 		a.next_pose=elapsed+(.032 if p.distance_squared_to(focus)<400 else .083)
 
-func tick(dt,point,actor,parked,train,night,low):
+func tick(dt,point,actor,parked,train,night,low,parked_pose=null):
 	focus=point
 	elapsed+=dt
 	var jump=anchor.distance_squared_to(focus)>65*65
@@ -262,7 +324,11 @@ func tick(dt,point,actor,parked,train,night,low):
 	if absf(day-night)>.01:
 		day=night
 		for a in vehicles:a.view.material_override.set_shader_parameter("lamps",night)
-	for a in vehicles:move_car(a,dt,actor,parked,train)
+	crossing_refresh-=dt
+	if crossing_refresh<=0 or jump:
+		crossing_refresh=.12
+		predict_crossings()
+	for a in vehicles:move_car(a,dt,actor,parked,train,parked_pose)
 	for a in walkers:move_person(a,dt,actor,parked)
 
 func _exit_tree():

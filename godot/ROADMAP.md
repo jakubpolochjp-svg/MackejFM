@@ -56,7 +56,10 @@ Jde o kontrolu dekódovaných dat, ne vizuální potvrzení odlesků ani render.
   materiály. Zde se nedoplňuje chybějící drsnost, metalicita nebo normálové
   mapy odhadem. Nutná následná vizuální kontrola transparentního skla.
 
-### Diagnostika živého provozu (headless, Godot 4.8, 30 Hz)
+### Původní diagnostika živého provozu (headless, Godot 4.8)
+
+Původní příkaz nastavoval pevné FPS; skutečný fyzikální krok nebyl
+explicitně ověřen. Nový test vypisuje PHYSICS_HZ a nastavuje ho sám.
 - Nový přepínač `--live-traffic` zapne skutečné pohyby NPC a vlaku
   během fyzikální trasy a testovací řidič reaguje na auto před sebou.
   Dva původní nájezdy `--approaches --live-traffic` prošly 487 m,
@@ -70,3 +73,29 @@ Jde o kontrolu dekódovaných dat, ne vizuální potvrzení odlesků ani render.
   které se navzájem blokují. Neoznačovat za průjezdný úsek.
   Cíl dalšího bloku: skutečná přednost na křižovatce a bezpečné
   uvolňování blokace bez přeskakování hráče a bez průjezdu přes vozidla.
+
+### Blok 13 / rezervace průjezdu a skutečný obrys vozidla
+- Blokace dvou protijedoucích zatáčejících NPC vznikala na společné
+  části jejich budoucích drah. Nyní se po 0,12 s porovnávají vzorkované
+  orientované obrysy vozidel po jejich skutečně zakřivené trase, i u
+  protisměrných příjezdů. Přednost má bližší konflikt, při shodě pořadí
+  vytvoření vozidla (herní pravidlo, nikoli dopravní předpis).
+  Stávající kontrola překryvu před pohybem zůstává.
+- Vůz hráče je překážkou podle skutečné orientace, ne podle původního
+  5,2m kruhu, který zastavoval provoz i ve vedlejším jízdním pruhu.
+  Test vedlejšího pruhu projel bez překryvu, stejný pruh zůstal stát
+  zhruba 6,68 m před vozidlem. Zvláštní test dvou kolmých tras ověřil
+  jejich průjezd křižovatkou bez vzájemného překryvu, 29 vzorků přednosti.
+- Diagnostika tří krátkých úseků, která dříve uvázla na bodě 110,
+  nyní dokončila všechny tři (738 postupových metrů, až 14 NPC,
+  žádný kontakt s NPC). Nový parametr testu `--physics-hz=30` explicitně
+  nastavuje fyziku na 30 Hz a výsledek tiskne, aby nebyla pevná FPS
+  zaměňována za fyzikální kroky. Test na 30 Hz: 700 kroků omezení
+  rychlosti, maximální odchylka 1,16 m, dva kroky mimo podlahu.
+  Není to doklad plynulosti rendereru ani průjezdnosti všech tras.
+- Provozní kontrola čtyř lokalit a 2 200 kroků: bez překryvu NPC,
+  14 aut/13 chodců v plném režimu, 24 typů chodců. Stávající testy
+  ovládání, 57 mostních bodů, 886 modelů a jejich materiálů prošly.
+- Opakování při výslovně nastavených 60 Hz: také 738 m, 1 349 kroků
+  omezení, nula kontaktů, odchylka nejvýše 1,18 m a čtyři kroky
+  mimo podlahu. Není zaručena přednost na všech skutečných křižovatkách.

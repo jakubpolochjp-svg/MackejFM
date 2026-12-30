@@ -2,6 +2,15 @@ extends SceneTree
 var game
 func _init():call_deferred("run")
 func run():
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--physics-hz="):
+			var hz=int(arg.get_slice("=",1))
+			if hz not in [30,60]:
+				push_error("Unsupported diagnostic physics rate")
+				quit(2)
+				return
+			Engine.physics_ticks_per_second=hz
+	print("PHYSICS_HZ ",Engine.physics_ticks_per_second)
 	game=load("res://main.tscn").instantiate()
 	root.add_child(game)
 	game.busy=true
@@ -74,6 +83,7 @@ func run():
 						var d=car.to_local(a.root.position)
 						if d.length()<25.:
 							print("NEAR NPC offset ",d," speed ",a.speed," alignment ",a.forward.dot(-car.basis.z)," route at ",a.at)
+							print("NPC DETAIL ",a.order," position ",a.root.position," direction ",a.forward," next positions ",a.sample(a.at+2.)," ",a.sample(a.at+5.)," ",a.sample(a.at+9.))
 				break
 			var ahead=route[mini(progress+5,route.size()-1)]-p
 			var later=route[mini(progress+15,route.size()-1)]-p

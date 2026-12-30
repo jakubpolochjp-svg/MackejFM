@@ -962,7 +962,7 @@ func local_life(dt):
 		life.visible=not drift.active
 		for vehicle in life.vehicles:
 			vehicle.root.collision_layer=0 if drift.active else 2
-	if not drift.active:life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy)
+	if not drift.active:life.tick(dt,center,center,car.position,train.point(train.distance),cycle.night,economy,car.transform)
 
 func street_stills():
 	for i in [0,1,6,8,11,12,13,14,15]:
