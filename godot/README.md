@@ -6,6 +6,12 @@ Samostatný prototyp pro Godot 4.7.2, renderer Compatibility. Výchozí hra v HT
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
 
+## Vývojová větev 14 • Jižní rozšíření
+
+Tato pracovní verze v `godot-development` rozšiřuje souvislý výškový terén o 1 024 × 768 m (0,786 km²) na jihu východního výřezu. Podkladové silnice, chodníky, voda a mapa navazují na původní hranici. Pěší postava i auto v automatizovaném fyzikálním testu projely obě napojení tam i zpět. Nedokončené okraje zastaví hráče místo přechodu do prázdna. Podrobná kolizní a zobrazovací síť se načítá v nejvýše devíti okolních dlaždicích; levnější vzdálené sítě mají shodné 2m okraje. Zástavba a živý provoz v novém bloku zatím nejsou úplné. Celkový pokrytý terén je nepravidelný celek 25,36 km², nikoli celý Frýdek-Místek a Dobrá.
+
+Vývojová větev také přidává pěší skok mezerníkem, 12 původních zvukových efektů (F6 vypnout, F7/F8 hlasitost, H klakson) a samostatnou fiktivní arkádu Q na pěší postavě. V autě mezerník stále brzdí. Testy běží bez grafického okna; vizuál, kvalita zvukového mixu a 30 FPS na cílovém PC ještě nejsou ověřeny. Větev godot-hrat zůstává na prototypu 12.
+
 ## Prototyp 12 • Jízda napříč městem
 
 M otevře mapu a pozastaví hru včetně vlaku a provozu. Dalším M pokračuješ. Při uvíznutí za volantem zmáčkni Backspace. Hra hledá volné místo na posledních zhruba 25 metrech tvé jízdy. Když zatím žádné nemá, zůstaneš na místě. R tě vrátí na náměstí.
@@ -54,7 +60,7 @@ M otevře mapu. Na ní vyber číslicí 1 Zámecké náměstí, 2 Nádražní, 3
 
 ## Jak hrát
 
-Začínáš na Zámeckém náměstí vedle kombíku. W, A, S, D ovládají postavu i auto. Myší se rozhlížíš. Shift zapne běh. Klávesou E nastoupíš nebo po zastavení vystoupíš. Mezerník brzdí. R tě vrátí i s autem na náměstí. Esc uvolní myš a kliknutí ji zachytí. F2 přepíná stíny a F11 celou obrazovku. Alt+F4 zavře hru.
+Začínáš na Zámeckém náměstí vedle kombíku. W, A, S, D ovládají postavu i auto. Myší se rozhlížíš. Shift zapne běh. Klávesou E nastoupíš nebo po zastavení vystoupíš. Mezerník v autě brzdí (ve vývojové větvi pěšky skáče). R tě vrátí i s autem na náměstí. Esc uvolní myš a kliknutí ji zachytí. F2 přepíná stíny a F11 celou obrazovku. Alt+F4 zavře hru.
 
 ## Rozsah
 

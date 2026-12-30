@@ -253,3 +253,20 @@ krocích/s ověřil vrchol skoku 0,856 m, 37 kroků ve vzduchu,
 bez druhého skoku a bezpečné dosednutí na původní výšku. V dummy
 okně je případně vstupní událost ověřena přes stejnou interní frontu;
 fyzický stisk ve Windows a vizuální animace ještě neověřeny.
+
+### Etapa 14 / propojení jižního bloku do scény
+Rozšíření 1 024 × 768 m (0,786432 km²) je aktivní ve vývojové
+scéně. Plocha souvislého terénu 24,576 + 0,786432 = 25,362432 km²
+není obdélník. Mapa M zobrazuje skutečný nový výřez v odpovídajícím
+měřítku. Výška pod nohama/koly, voda, hard-surface zvuk kroků a
+bezpečné okraje používají nový rastr. Mimo sjednocený obrys není
+hráč vpuštěn do prázdna. Při chybě kontrolního součtu se rozšíření
+neaktivuje, při chybě nového streamu je vypnuto do restartu.
+Vzdálená 8m síť má všech 64 dlaždic a 41 984 trojúhelníků;
+při aktivaci blízké 2m sítě se vzdálená skryje. Obě LOD mají
+shodné úplné okraje (14 336 porovnaných vzorků). Maximálně 9
+okolních kolizí/detailních sítí. `tools/test_city_south_patch.gd`
+ověřuje skutečné město, pěší i automobilovou cestu tam a zpět přes
+obě napojení na jihu (x 4662 a 5027), mapu, masku vody a okraj.
+Stále chybí kompletní zástavba, navazující provoz a ověření
+skutečného grafického zobrazení, takže zatím pouze godot-development.

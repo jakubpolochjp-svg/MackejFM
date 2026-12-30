@@ -35,6 +35,8 @@ var stats=false
 var economy=false
 var foliage=[]
 
+var south=preload("res://height_patch.gd").new()
+var south_ready=false
 var ground_tiles=preload("res://ground_tiles.gd").new()
 var life=preload("res://street_life.gd").new()
 var train=preload("res://rail_service.gd").new()
@@ -42,7 +44,13 @@ var east=preload("res://outskirts.gd").new()
 var city_sound=preload("res://city_audio.gd").new()
 var practice=preload("res://arcade_range.gd").new()
 
+func patch_height(x,z):
+	if south_ready and z>=2032.:return south.sample_height(Vector2(x,z))
+	return null
+
 func ground(x,z):
+	var ext=patch_height(x,z)
+	if ext!=null:return ext
 	if x>978 or z>976 or z< -1040:return east.height(x,z)
 	var u = clampi(roundi(x)+1070,0,2048)
 	var v = clampi(roundi(z)+1040,0,2016)
@@ -251,6 +259,10 @@ func prioritize(point):
 	focus=Vector3(point.x,0,point.z)
 	terrain.prioritize(focus,economy)
 	ground_tiles.follow(focus)
+	if south_ready and not south.follow(Vector2(focus.x,focus.z)):
+		push_error("South patch streaming failed; extension disabled until restart")
+		south_ready=false
+		district.patch_atlas=null
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
@@ -359,6 +371,10 @@ func _ready():
 	add_child(ground_tiles)
 	ground_tiles.core=heights
 	ground_tiles.outer=east.samples
+	add_child(south)
+	south_ready=south.initialize("res://world/patches/south14/height") and south.attach_surface("res://world/patches/south14/surface") and south.build_distant()
+	if south_ready:district.patch_atlas=south.overview
+	else:push_warning("South extension unavailable; retaining previous city bounds")
 	add_child(terrain)
 	terrain.streets=region.streets
 	terrain.initialize(START)
@@ -528,6 +544,7 @@ func reset():
 	drift.refresh()
 	train.riding=false
 	ground_tiles.follow(START)
+	if south_ready:south.follow(Vector2(START.x,START.z))
 	nearby_trees(START)
 	driving=false
 	player.visible=true
@@ -706,6 +723,8 @@ func axis(a,b):
 # The collision body stays upright. Sample the one-metre terrain grid under
 # each tire and filter the visual pitch and roll separately from steering.
 func surface_height(point):
+	var ext=patch_height(point.x,point.z)
+	if ext!=null:return ext
 	if point.x>978 or point.z>976 or point.z< -1040:return east.height(point.x,point.z)
 	var x=clampf(point.x+1070,0,2047.999)
 	var z=clampf(point.z+1040,0,2015.999)
@@ -790,6 +809,24 @@ func drive(dt,throttle,steer,brake):
 	car.velocity=-car.basis.z*speed+Vector3.DOWN*2
 	if absf(speed)>1:heading=lerp_angle(heading,car.rotation.y,minf(dt*4,1))
 
+# Playable union, not the rectangular bounding box. Keep five metres of
+# margin at unfinished edges, but leave the shared northern seam open.
+func playable(p:Vector3):
+	if p.x< -1065. or p.x>5325. or p.z< -1803.:return false
+	if p.z<=2027.:return true
+	if not south_ready:return false
+	if p.z<2032.:return p.x>=4055. and p.x<=5069.
+	return south.contains(Vector2(p.x,p.z),5.)
+
+func wet_at(p:Vector3):
+	if south_ready and p.z>=2032.:
+		var ext=south.is_water(Vector2(p.x,p.z))
+		if ext!=null:return ext
+	if p.x>978 or p.z>976 or p.z< -1040:return east.is_water(p)
+	var px=clampi(int((p.x+1070)*2),0,4095)
+	var pz=clampi(int((p.z+1040)*2),0,4031)
+	return region.network.get_pixel(px,pz).r>.9
+
 func motion(dt,throttle,steer,brake,run):
 	var body=car if driving else player
 	var previous=speed
@@ -819,9 +856,7 @@ func motion(dt,throttle,steer,brake,run):
 	block_material.set_shader_parameter("night",cycle.night)
 	var last=body.position
 	body.move_and_slide()
-	var px=clampi(int((body.position.x+1070)*2),0,4095)
-	var pz=clampi(int((body.position.z+1040)*2),0,4031)
-	var wet=east.is_water(body.position) if body.position.x>978 or body.position.z>976 or body.position.z< -1040 else region.network.get_pixel(px,pz).r>.9
+	var wet=wet_at(body.position)
 	if wet and bridge_at(body.position).is_empty():
 		body.position=last
 		body.velocity=Vector3.ZERO
@@ -839,20 +874,26 @@ func motion(dt,throttle,steer,brake,run):
 			city_sound.impact(car.position,absf(previous))
 			speed*=.4
 		suspension(dt,(speed-previous)/dt,-body.get_position_delta().dot(car.basis.z))
-	if body.position.x < -1065 or body.position.x >5325 or body.position.z < -1803 or body.position.z>2027 or body.position.y < -100:
-		reset()
-		return
+	if body.position.y < -100 or not playable(body.position):
+		if body.position.y >= -100 and playable(last):
+			body.position=last
+			body.velocity=Vector3.ZERO
+			speed=0.
+		else:
+			reset()
+			return
 	var target=body.position+Vector3.UP*(1.55 if driving else 1.48)
 	var offset=Vector3(0,sin(pitch),cos(pitch)).rotated(Vector3.UP,heading)*(7.3 if driving else 4.1)
 	var ray=PhysicsRayQueryParameters3D.create(target,target+offset,1,[body.get_rid()])
 	var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 	camera.position=target+offset if hit.is_empty() else hit.position+hit.normal*.15
 	if camera.position.distance_to(target)>.05:camera.look_at(target)
-	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     PROTOTYP  12     •     "+cycle.time_text()+"   [T]     M mapa"
+	hud.text="MAČKEJ  F-M    /    2.0     •     FRÝDEK     /     VÝVOJ  14     •     "+cycle.time_text()+"   [T]     M mapa"
 	if economy:hud.text+="    •    VÝKON"
 	if city_sound.muted:hud.text+="    •    BEZ ZVUKU"
 	if stats and not district.visible:
 		hud.text+="\n%d FPS    •    %d/%d domů    •    čeká %d    •    centrum %d/42    •    okolí %d/1958    •    F4 kvalita"%[Engine.get_frames_per_second(),resident.size(),houses.size(),queue.size()+int(worker!=-1),terrain.active.size(),region.active.size()]
+	if stats and not district.visible and south_ready:hud.text+="\nJižní terén    %d / 9 kolizních dlaždic"%south.resident.size()
 	if stats and not district.visible:hud.text+="\nProvoz    %d aut    •    %d chodců"%[life.vehicles.size(),life.walkers.size()]
 	if driving:
 		hint.text="%d km/h     W S  plyn a brzda     A D  řízení     Mezerník  brzda     E  vystoupit    Backspace  vyprostit"%int(abs(speed)*3.6)
@@ -935,7 +976,11 @@ func update_city_sound(dt,run=false,brake=false):
 			nearest=distance
 			traffic_pos=agent.root.position
 			traffic_speed=agent.speed
-	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,city_sound.hard_surface(actor),brake,not train.riding and (driving or player.is_on_floor()))
+	var hard=city_sound.hard_surface(actor)
+	if south_ready and actor.z>=2032.:
+		var pixel=south.surface_at(Vector2(actor.x,actor.z))
+		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
+	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and (driving or player.is_on_floor()))
 
 func _physics_process(dt):
 	flush_mask()

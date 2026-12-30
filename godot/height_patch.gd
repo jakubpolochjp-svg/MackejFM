@@ -1,6 +1,5 @@
 extends Node3D
-# Experimental streamed collision height patch. Not attached to the city
-# until the surface and connectivity pipeline is implemented and checked.
+# Streamed extension: checked terrain, surface and overview share one rectangle.
 const SIZE=Vector2(128,96)
 const NX=65
 const NZ=49
@@ -9,10 +8,12 @@ var directory=""
 var source_sha=""
 var surface_material:ShaderMaterial
 var road_image:Image
+var overview:Texture2D
 var rect=Rect2()
 var records={}
 var resident={}
 var data_cache={}
+var distant={}
 var last_cell=Vector2i(-999,-999)
 
 func digest(bytes:PackedByteArray):
@@ -60,7 +61,7 @@ func attach_surface(path:String) -> bool:
 	var b=manifest.get("rect",[])
 	if b.size()!=4 or Rect2(Vector2(b[0],b[1]),Vector2(b[2]-b[0],b[3]-b[1]))!=rect:return false
 	var images={}
-	for name in ["roads.png","fields.png"]:
+	for name in ["roads.png","fields.png","overview.png"]:
 		var rec=manifest.files.get(name,{})
 		if rec.is_empty():return false
 		var bytes=FileAccess.get_file_as_bytes(path+"/"+name)
@@ -68,11 +69,13 @@ func attach_surface(path:String) -> bool:
 		var img=Image.new()
 		if img.load_png_from_buffer(bytes)!=OK:return false
 		var expected=Vector2i(rect.size) if name=="roads.png" else Vector2i(rect.size*.5)
+		if name=="overview.png":expected=Vector2i(rect.size)
 		if img.get_size()!=expected:return false
 		images[name]=img
 	var atlas:Image=images["fields.png"]
 	atlas.generate_mipmaps()
 	road_image=images["roads.png"]
+	overview=ImageTexture.create_from_image(images["overview.png"])
 	surface_material=ShaderMaterial.new()
 	surface_material.shader=preload("res://patch_surface.gdshader")
 	surface_material.set_shader_parameter("extent",rect.size)
@@ -80,11 +83,20 @@ func attach_surface(path:String) -> bool:
 	surface_material.set_shader_parameter("atlas",ImageTexture.create_from_image(atlas))
 	return true
 
-func is_water(world:Vector2):
+func contains(world:Vector2,margin=0.):
+	if records.is_empty():return false
+	var p=world+SOURCE_ORIGIN-rect.position
+	return p.x>=margin and p.y>=0. and p.x<=rect.size.x-margin and p.y<=rect.size.y-margin
+
+func surface_at(world:Vector2):
 	if road_image==null:return null
 	var local=world+SOURCE_ORIGIN-rect.position
 	if local.x<0 or local.y<0 or local.x>=rect.size.x or local.y>=rect.size.y:return null
-	return road_image.get_pixel(floori(local.x),floori(local.y)).r>.9
+	return road_image.get_pixel(floori(local.x),floori(local.y))
+
+func is_water(world:Vector2):
+	var pixel=surface_at(world)
+	return null if pixel==null else pixel.r>.9
 
 func cell_for(world:Vector2):
 	return Vector2i(((world+SOURCE_ORIGIN-rect.position)/SIZE).floor())
@@ -123,39 +135,105 @@ func sample_height(world:Vector2):
 # Normals use the adjacent tile's next interior sample so the shared edge
 # has the same normal from both sides of the mesh. Only exterior patch
 # edges use clamped one-sided samples pending neighbouring patches.
-func mesh_for_tile(key:Vector2i,values:PackedFloat32Array):
+func mesh_for_tile(key:Vector2i,values:PackedFloat32Array,step=1):
 	var neighbours={}
 	for direction in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 		if records.has(key+direction):
 			var data=raw_tile(key+direction)
 			if data.size()!=NX*NZ:return null
 			neighbours[direction]=data
-	var vertices=PackedVector3Array()
-	var normals=PackedVector3Array()
-	var uv=PackedVector2Array()
+	var vertices=[]
+	var normals=[]
+	var uv=[]
 	var indices=PackedInt32Array()
-	for z in NZ:
-		for x in NX:
-			var center=values[z*NX+x]
-			var left=values[z*NX+x-1] if x>0 else (neighbours[Vector2i.LEFT][z*NX+NX-2] if neighbours.has(Vector2i.LEFT) else center)
-			var right=values[z*NX+x+1] if x<NX-1 else (neighbours[Vector2i.RIGHT][z*NX+1] if neighbours.has(Vector2i.RIGHT) else center)
-			var north=values[(z-1)*NX+x] if z>0 else (neighbours[Vector2i.UP][(NZ-2)*NX+x] if neighbours.has(Vector2i.UP) else center)
-			var south=values[(z+1)*NX+x] if z<NZ-1 else (neighbours[Vector2i.DOWN][NX+x] if neighbours.has(Vector2i.DOWN) else center)
-			vertices.append(Vector3(x*2-64,center,z*2-48))
-			normals.append(Vector3(left-right,4.,north-south).normalized())
-			uv.append((Vector2(key)*SIZE+Vector2(x*2,z*2))/rect.size)
-			if x<NX-1 and z<NZ-1:
-				var a=z*NX+x
-				indices.append_array(PackedInt32Array([a,a+1,a+NX,a+1,a+NX+1,a+NX]))
+	# Shared edge vertices remain at 2 m, even on the 8 m distant LOD.
+	# Each coarse outer cell is triangulated as a fan; its outer edge
+	# uses every full-resolution sample. This avoids LOD T-junction gaps.
+	var vertex_ids={}
+	var add_vertex=func(x:int,z:int):
+		var coord=Vector2i(x,z)
+		if vertex_ids.has(coord):return vertex_ids[coord]
+		var center=values[z*NX+x]
+		var left=values[z*NX+x-1] if x>0 else (neighbours[Vector2i.LEFT][z*NX+NX-2] if neighbours.has(Vector2i.LEFT) else center)
+		var right=values[z*NX+x+1] if x<NX-1 else (neighbours[Vector2i.RIGHT][z*NX+1] if neighbours.has(Vector2i.RIGHT) else center)
+		var north=values[(z-1)*NX+x] if z>0 else (neighbours[Vector2i.UP][(NZ-2)*NX+x] if neighbours.has(Vector2i.UP) else center)
+		var south=values[(z+1)*NX+x] if z<NZ-1 else (neighbours[Vector2i.DOWN][NX+x] if neighbours.has(Vector2i.DOWN) else center)
+		var id=vertices.size()
+		vertices.append(Vector3(x*2-64,center,z*2-48))
+		normals.append(Vector3(left-right,4.,north-south).normalized())
+		uv.append((Vector2(key)*SIZE+Vector2(x*2,z*2))/rect.size)
+		vertex_ids[coord]=id
+		return id
+	# Packed arrays capture by value in lambdas; use ordinary shared Arrays
+	# in the vertex helper below, then convert once when building the mesh.
+	for z in range(0,NZ,step):
+		for x in range(0,NX,step):
+			add_vertex.call(x,z)
+	for z in range(0,NZ-1,step):
+		for x in range(0,NX-1,step):
+			var a=Vector2i(x,z)
+			var b=a+Vector2i(step,0)
+			var c=a+Vector2i(step,step)
+			var d=a+Vector2i(0,step)
+			if step==1 or (x>0 and z>0 and x+step<NX-1 and z+step<NZ-1):
+				indices.append_array(PackedInt32Array([vertex_ids[a],vertex_ids[b],vertex_ids[d],vertex_ids[b],vertex_ids[c],vertex_ids[d]]))
+				continue
+			var ring=[a]
+			if z==0:
+				for i in range(1,step):ring.append(a+Vector2i(i,0))
+			ring.append(b)
+			if x+step==NX-1:
+				for i in range(1,step):ring.append(b+Vector2i(0,i))
+			ring.append(c)
+			if z+step==NZ-1:
+				for i in range(1,step):ring.append(c-Vector2i(i,0))
+			ring.append(d)
+			if x==0:
+				for i in range(1,step):ring.append(d-Vector2i(0,i))
+			var center=add_vertex.call(x+step/2,z+step/2)
+			for i in ring.size():
+				var p=ring[i]
+				var q=ring[(i+1)%ring.size()]
+				indices.append_array(PackedInt32Array([center,add_vertex.call(p.x,p.y),add_vertex.call(q.x,q.y)]))
 	var arrays=[]
 	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX]=vertices
-	arrays[Mesh.ARRAY_NORMAL]=normals
-	arrays[Mesh.ARRAY_TEX_UV]=uv
+	arrays[Mesh.ARRAY_VERTEX]=PackedVector3Array(vertices)
+	arrays[Mesh.ARRAY_NORMAL]=PackedVector3Array(normals)
+	arrays[Mesh.ARRAY_TEX_UV]=PackedVector2Array(uv)
 	arrays[Mesh.ARRAY_INDEX]=indices
 	var mesh=ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	return mesh
+
+func build_distant() -> bool:
+	if surface_material==null or not distant.is_empty() or not resident.is_empty():return false
+	# All 64 tiles have an inexpensive 8 m view. Full 2 m meshes are
+	# switched in only where collision is resident. Shared edges have
+	# identical samples at each common vertex.
+	for key in records:
+		var data=raw_tile(key)
+		if data.is_empty():
+			data_cache.clear()
+			return false
+		data_cache[key]=data
+	var prepared={}
+	for key in records:
+		var mesh=mesh_for_tile(key,data_cache[key],4)
+		if mesh==null:
+			data_cache.clear()
+			return false
+		prepared[key]=mesh
+	data_cache.clear()
+	for key in prepared:
+		var visual=MeshInstance3D.new()
+		var pos=rect.position+Vector2(key)*SIZE+SIZE*.5-SOURCE_ORIGIN
+		visual.position=Vector3(pos.x,0,pos.y)
+		visual.mesh=prepared[key]
+		visual.material_override=surface_material
+		visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(visual)
+		distant[key]=visual
+	return true
 
 func install(key:Vector2i,values:PackedFloat32Array,mesh=null) -> bool:
 	if values.size()!=NX*NZ:return false
@@ -182,6 +260,7 @@ func install(key:Vector2i,values:PackedFloat32Array,mesh=null) -> bool:
 		body.add_child(view)
 	add_child(body)
 	resident[key]=body
+	if distant.has(key):distant[key].hide()
 	return true
 
 func follow(world:Vector2) -> bool:
@@ -208,6 +287,7 @@ func follow(world:Vector2) -> bool:
 			body.queue_free()
 			resident.erase(key)
 			data_cache.erase(key)
+			if distant.has(key):distant[key].show()
 	for key in prepared:
 		if not install(key,prepared[key],meshes.get(key)):return false
 	last_cell=center

@@ -21,6 +21,7 @@ const STOPS=[
 var page=0
 var houses=[]
 var atlas:Texture2D
+var patch_atlas:Texture2D
 var actor:Vector3
 var yaw:float
 var behind_wheel:bool
@@ -33,6 +34,10 @@ func project(point):
 func _draw():
 	draw_rect(Rect2(0,0,480,565),Color("0c1a21ee"))
 	draw_texture_rect(atlas,Rect2(16,62,448,269),false,Color("d4d8cf"))
+	if patch_atlas!=null:
+		var patch_rect=Rect2(project(Vector3(4050,0,2032)),Vector2(1024,768)*.07)
+		draw_texture_rect(patch_atlas,patch_rect,false,Color("d4d8cf"))
+		draw_rect(patch_rect,Color("d9efa5"),false,1.)
 	if rail.size()>1:
 		draw_polyline(rail,Color("263942"),4,true)
 		draw_polyline(rail,Color("ffc144"),2,true)
@@ -56,9 +61,9 @@ func _draw():
 	var side=dir.orthogonal()
 	draw_circle(p,10,Color("112125"))
 	draw_colored_polygon(PackedVector2Array([p+dir*9,p-dir*5+side*6,p-dir*3,p-dir*5-side*6]),Color("eeff8d"))
-	draw_string(font,Vector2(16,350),"9   Regionova      •      0   Frýda Drift", -1,-1,17,Color("ffce59"))
-	draw_string(font,Vector2(16,383),"FRÝDEK-MÍSTEK   •     sever nahoře     •     M zavřít",-1,-1,15)
-	draw_string(font,Vector2(16,450),"TAB    •    další ulice     1/2" if page==0 else "TAB    •    zpět na hlavní mapu     2/2",-1,-1,16,Color("d9efa5"))
-	draw_string(font,Vector2(16,410),"Číslem 1–8 se přesuň na vybrané místo.",-1,-1,13)
-	draw_line(Vector2(390,405),Vector2(460,405),Color.WHITE,2)
-	draw_string(font,Vector2(404,425),"1 km",-1,-1,13)
+	draw_string(font,Vector2(16,400),"9   Regionova      •      0   Frýda Drift", -1,-1,17,Color("ffce59"))
+	draw_string(font,Vector2(16,420),"FRÝDEK-MÍSTEK   •     sever nahoře     •     M zavřít",-1,-1,15)
+	draw_string(font,Vector2(16,470),"TAB    •    další ulice     1/2" if page==0 else "TAB    •    zpět na hlavní mapu     2/2",-1,-1,16,Color("d9efa5"))
+	draw_string(font,Vector2(16,440),"Číslem 1–8 se přesuň na vybrané místo.",-1,-1,13)
+	draw_line(Vector2(390,438),Vector2(460,438),Color.WHITE,2)
+	draw_string(font,Vector2(404,455),"1 km",-1,-1,13)
