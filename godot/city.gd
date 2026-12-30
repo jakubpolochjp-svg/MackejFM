@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="18 • 30.12.2026"
+const BUILD_LABEL="19 • VÝVOJ 30.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -27,6 +27,7 @@ var hud := Label.new()
 var hint := Label.new()
 var task_hud := Label.new()
 var tasks=preload("res://transport_tasks.gd").new()
+var road_task=preload("res://road_trip_task.gd").new()
 var show_tasks=true
 var task_refresh=0.
 var task_train_target=-1
@@ -35,6 +36,10 @@ var settings=preload("res://settings_menu.gd").new()
 var frame_monitor=preload("res://frame_monitor.gd").new()
 var frame_hud=Label.new()
 var frame_hud_refresh=0.
+var travel_phase=0
+var travel_resume_pending=false
+var travel_label=Label.new()
+var travel_warmup_us=0
 var test = "--check" in OS.get_cmdline_user_args()
 var shots = "--shots" in OS.get_cmdline_user_args()
 var district=preload("res://district_map.gd").new()
@@ -989,6 +994,7 @@ func _ready():
 	add_child(city_sound)
 	city_sound.initialize()
 	tasks.configure("" if test or shots or DisplayServer.get_name()=="headless" else tasks.SAVE_PATH)
+	road_task.initialize()
 	reset()
 	interface()
 	preferences.configure("" if test or shots or DisplayServer.get_name()=="headless" else preferences.PATH)
@@ -1035,7 +1041,7 @@ func animate_walk(dt,moving,run):
 func interface():
 	var layer=CanvasLayer.new()
 	add_child(layer)
-	for label in [hud,hint,task_hud,frame_hud]:
+	for label in [hud,hint,task_hud,frame_hud,travel_label]:
 		layer.add_child(label)
 		var panel=StyleBoxFlat.new()
 		panel.bg_color=Color("0c1a21dd")
@@ -1055,10 +1061,15 @@ func interface():
 	task_hud.add_theme_font_size_override("font_size",14)
 	task_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	task_hud.text=tasks.message()
-	frame_hud.position=Vector2(830,276)
+	frame_hud.position=Vector2(830,330)
 	frame_hud.add_theme_font_size_override("font_size",14)
 	frame_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	frame_hud.hide()
+	travel_label.position=Vector2(435,310)
+	travel_label.text="NAČÍTÁM OKOLÍ…  •  chvíli počkej"
+	travel_label.add_theme_font_size_override("font_size",24)
+	travel_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	travel_label.hide()
 	layer.add_child(district)
 	district.position=Vector2(778,22)
 	district.size=district.PANEL_SIZE
@@ -1094,6 +1105,10 @@ func race():
 	pitch=.15
 
 func reset():
+	road_task.cancel()
+	travel_resume_pending=false
+	travel_phase=0
+	travel_label.hide()
 	tasks.cancel()
 	task_train_target=-1
 	bus_pilot.deactivate()
@@ -1460,6 +1475,10 @@ var map_previous_mouse=Input.MOUSE_MODE_VISIBLE
 func map_visibility_changed():
 	task_hud.visible=show_tasks and not district.visible
 	if district.visible:
+		travel_resume_pending=false
+		travel_phase=0
+		travel_label.hide()
+	if district.visible:
 		map_previous_mouse=Input.mouse_mode
 		district.pointer=Vector2(-1,-1)
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
@@ -1474,7 +1493,10 @@ func map_action(key:int):
 			if entry.key==key:available=true;break
 		if not available:return true
 	if key>=KEY_1 and key<=KEY_8:
-		visit(key-KEY_1+district.page*8)
+		var stop_index=key-KEY_1+district.page*8
+		visit(stop_index)
+		if driving and stop_index in [2,5]:road_task.begin(0 if stop_index==2 else 1,car.position)
+		request_travel_warmup()
 		return true
 	match key:
 		KEY_M:district.hide()
@@ -1496,7 +1518,15 @@ func map_action(key:int):
 		KEY_O:visit_dobraeast()
 		KEY_I:visit_dobranorth()
 		_:return false
+	if key in [KEY_U,KEY_P,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_J,KEY_L,KEY_K,KEY_O,KEY_I] and not district.visible:request_travel_warmup()
 	return true
+
+func request_travel_warmup():
+	if bus_pilot.riding or train.riding or drift.active:return
+	travel_phase=2
+	travel_resume_pending=true
+	travel_label.show()
+	frame_monitor.pause()
 
 func _unhandled_input(e):
 	if busy or test or shots:return
@@ -1521,7 +1551,7 @@ func _unhandled_input(e):
 				elif not train.riding and not bus_pilot.riding and not driving and not district.visible and not drift.active and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 					jump_requested=true
 			KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-			KEY_R: reset()
+			KEY_R: reset();request_travel_warmup()
 			KEY_BACKSPACE: rescue_requested=true
 			KEY_E:
 				if not drift.active:interact()
@@ -1818,6 +1848,9 @@ func recover():
 func map_frame():
 	var at=train.point(train.distance)
 	district.train=at
+	district.drive_route_active=road_task.active
+	district.drive_route_world=road_task.preview if road_task.active else PackedVector3Array()
+	district.drive_next=road_task.next_point()
 	district.bus_pilot_active=bus_pilot.active
 	if bus_pilot.active:district.bus_pilot_position=bus_pilot.body.position
 	district.actor=bus_pilot.body.position if bus_pilot.riding else (at if train.riding else (car.position if driving else player.position))
@@ -1844,6 +1877,10 @@ func update_city_sound(dt,run=false,brake=false):
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
 	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,traffic_pos,traffic_speed,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding)
 
+func update_road_task(dt):
+	var id=road_task.advance(car.position,driving,speed,dt)
+	if not id.is_empty() and tasks.award_drive(id):city_sound.effect("confirm","ui",Vector3.ZERO,.45)
+
 func toggle_frame_benchmark():
 	if not frame_monitor.enabled:
 		rescue_note="FPS: v headless režimu se grafika neměří";note_left=3.
@@ -1854,8 +1891,12 @@ func toggle_frame_benchmark():
 		frame_monitor.begin_benchmark(file)
 
 func _process(dt):
-	if busy or test or shots or not frame_monitor.enabled:return
-	var active=not district.visible and not settings.active and not practice.active
+	if busy or test or shots:return
+	# Let at least one process/render opportunity show the loading label
+	# before a cold broadphase query, even with multiple physics substeps.
+	if travel_phase==2:travel_phase=1
+	if not frame_monitor.enabled:return
+	var active=not district.visible and not settings.active and not practice.active and travel_phase==0 and not travel_resume_pending
 	if not active:
 		frame_monitor.pause();frame_hud.hide();return
 	var mode="bus" if bus_pilot.riding else ("train" if train.riding else ("car" if driving else "walk"))
@@ -1876,7 +1917,8 @@ func _physics_process(dt):
 	task_refresh+=dt
 	if task_refresh>=.2:
 		task_refresh=0.
-		task_hud.text=tasks.message()
+		var road_message=road_task.message(-car.basis.z)
+		task_hud.text=tasks.message()+("\n"+road_message if not road_message.is_empty() else "")
 	if practice.active:
 		practice.tick(dt)
 		return
@@ -1884,6 +1926,23 @@ func _physics_process(dt):
 		city_sound.set_paused(true)
 		map_frame()
 		return
+	if travel_phase>0:
+		city_sound.set_paused(true)
+		frame_monitor.pause()
+		if travel_phase==2:return
+		var body=car if driving else player
+		stream(body.position)
+		var warm_start=Time.get_ticks_usec()
+		body.test_move(body.transform,Vector3.DOWN*.45)
+		travel_warmup_us=Time.get_ticks_usec()-warm_start
+		travel_phase=0
+		travel_label.hide()
+		return
+	# A render may occur several times before the first resumed 30 Hz
+	# simulation tick. Start measuring only with the resumed game.
+	if travel_resume_pending:
+		travel_resume_pending=false
+		frame_monitor.pause()
 	if rescue_requested:recover()
 	note_left=maxf(0.,note_left-dt)
 	train.tick(dt)
@@ -1910,6 +1969,7 @@ func _physics_process(dt):
 	var braking=not active or Input.is_key_pressed(KEY_SPACE)
 	var running=Input.is_key_pressed(KEY_SHIFT)
 	motion(dt,axis(KEY_W,KEY_S) if active else 0,axis(KEY_D,KEY_A) if active else 0,braking,running)
+	update_road_task(dt)
 	update_city_sound(dt,running,braking)
 	remember_position()
 	if note_left>0:hint.text=rescue_note

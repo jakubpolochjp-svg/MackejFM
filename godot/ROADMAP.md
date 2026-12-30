@@ -1330,3 +1330,43 @@ Návod, pokrytí, limity a výsledek kontrol v
 `RELEASE-2026-12-30-1800.md`; reprodukční ZIP auditor
 `tools/release_audit.py` byl ověřen proti přesnému root a
 prefixovanému GitHub-style ZIPu i záměrně vadnému balíčku.
+
+
+### Etapa 19 / mapový přesun a automobilové výlety
+Diagnostika Godot 4.7.2 na prvním pohybu po přenosu do nové
+kolizní oblasti ukázala 43,6 ms v move_and_slide, nikoli
+v HUD nebo výpočtu řízení. Nehýbající test_move přenese
+tuto jednorázovou práci do explicitní krátké obrazovky
+načítání: v izolovaném testu ~44–55 ms, následující
+move_and_slide ~0,1 ms. Nejde o odstranění nákladů ani
+FPS GPU. Při načítání se nepohybuje hráč nebo vlak a
+nezapočítává se měření aktivních snímků. Nástup do vlaku,
+pilot MHD, drift a běžné ovládání zůstávají bez změny.
+Fyzické testy mapového klikání, zrušení, 30/60 Hz,
+uloženého měření a normálních transportních misí prošly.
+Dva automobilové výlety používají shodný ověřený zdrojový
+trasový soubor silniční cesty Místek–Dobrá (SHA a počet
+vzorků z manifestu, `world/car_tour.fm`). Devět/osm
+postupných širokých kontrolních bodů, spojitý fyzický
+pohyb, minimální délka, zastavení v cíli; teleport/reset/
+opuštění auta nezíská odměnu. V mapě tyrkysová trasa a bod.
+250 bodů za směr +100 bonus. Oddělený soubor postupu auta
+zachová zpětnou kompatibilitu staršího vydání 18:00.
+Jednotkově ověřen neplatný přesun, duplicity, lokální uložení
+i byte-identická starší transportní data. V hlavní fyzice
+Godot 4.7.2 oba celé směry bez NPC při 30 i 60 Hz prošly,
+bez kontaktů (13,52 km skutečné jízdy do zóny cíle,
+250→600 bodů). Živý provoz stále má známé neúplné směry.
+
+Doplňující regrese: při zatížení mohl F9 po přednačtení
+začít měřit ještě před prvním obnoveným fyzikálním krokem.
+Měření nyní zůstane pozastavené až do něj; test se zavěšuje
+na skutečné fyzikální kroky a počká i na více render/physics
+iterací. Ověřeno jednotlivě při 30 Hz a současnými běhy
+30/60 Hz bez pohybu, bez vzorků FPS v pauze a bez změny
+vlaku či MHD.
+Ukazatel automobilové trasy v HUD vybírá nejbližší bod pouze
+v aktuálním úseku kontrolních bodů, hledá pokračování
+45 vzorků dopředu (orientační šipku, nikoli dopravní pokyn).
+Při vzdálení přes 65 m vyzve k otevření mapy a v cíli k
+zastavení. Přerušení se zobrazí pět aktivních sekund.

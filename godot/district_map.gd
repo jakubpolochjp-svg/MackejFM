@@ -3,6 +3,9 @@ signal action_requested(key:int)
 const PANEL_SIZE=Vector2(480,565)
 var pointer=Vector2(-1,-1)
 var mistek_center_available=false
+var drive_route_active=false
+var drive_route_world=PackedVector3Array()
+var drive_next=Vector3.INF
 var bus_pilot_available=false
 var bus_pilot_start=Vector3.ZERO
 var bus_pilot_route=PackedVector3Array()
@@ -212,6 +215,15 @@ func _draw():
 		draw_polyline(rail,Color("263942"),4,true)
 		draw_polyline(rail,Color("ffc144"),2,true)
 		draw_circle(project(train),5,Color("ffcc36"))
+	if drive_route_active and drive_route_world.size()>1:
+		var drive_line=PackedVector2Array()
+		for q in drive_route_world:drive_line.append(project(q))
+		draw_polyline(drive_line,Color("193b42"),4.,true)
+		draw_polyline(drive_line,Color("79f2e7"),2.1,true)
+		if drive_next.is_finite():
+			var target=project(drive_next)
+			draw_circle(target,7,Color("193b42"))
+			draw_circle(target,5,Color("79f2e7"),false,2.,true)
 	if bus_pilot_available and selected_bus_route().size()>1:
 		var bus_line=PackedVector2Array()
 		for q in selected_bus_route():bus_line.append(project(q))
@@ -233,7 +245,7 @@ func _draw():
 	draw_circle(p,10,Color("112125"))
 	draw_colored_polygon(PackedVector2Array([p+dir*9,p-dir*5+side*6,p-dir*3,p-dir*5-side*6]),Color("eeff8d"))
 	draw_string(font,Vector2(16,34),"FRÝDEK-MÍSTEK  /  DOBRÁ",-1,-1,22,Color("d9efa5"))
-	draw_string(font,Vector2(16,51),"Sever nahoře • klikni na značku nebo název",-1,-1,12,Color("bfcfd3"))
+	draw_string(font,Vector2(16,51),"Tyrkysová trasa: úkol autem • další bod" if drive_route_active else "Sever nahoře • klikni na značku nebo název",-1,-1,12,Color("79f2e7") if drive_route_active else Color("bfcfd3"))
 	if not rail_studies.is_empty():draw_string(font,Vector2(16,322),"Šedá trať: koleje bez provozu",-1,-1,12,Color("9fa8ad"))
 	draw_line(Vector2(458-1000*map_scale,318),Vector2(458,318),Color.WHITE,2)
 	draw_string(font,Vector2(380-1000*map_scale,322),"1 km",-1,-1,12)

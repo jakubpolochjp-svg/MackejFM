@@ -1,6 +1,6 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Testovací checkpoint 30. 12. 2026, etapa 18.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Vývojová větev, etapa 19 po testovacím checkpointu 30. 12. 2026 v 18:00.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna ověřeny v Godot 4.7.2 i 4.8 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
@@ -16,6 +16,14 @@
 Pokud chceš testovat souvislou trasu bez zácp, v F10 vypni „Živý provoz a chodci“; vlastní auto, vlak a pilotní autobus zůstávají. Výchozí režim je normální živé město.
 
 Mapa má zmrazený rozsah 33,62 km²; nejde o celé správní území. 18 herních zvukových efektů, čtyři transportní úkoly (600 bodů), místní uložení a 2 krátké zkušební úseky MHD. Vlak je funkční v obou směrech. Některé budovy mají pouze zástupné fasády. Celá silniční cesta mezi Místkem a Dobrou funguje bez NPC, s živým provozem v opačném směru a při některých fyzikálních frekvencích zůstávají zácpy. Aktuální výsledek min. 30 FPS na tvém PC ani grafika Windows nejsou ještě ověřeny; F3/F9 jsou tu právě pro tento test. Podrobnosti viz [ROADMAP](ROADMAP.md) a [kontrola vydání a návod k playtestu](RELEASE-2026-12-30-1800.md).
+
+## Vývoj po checkpointu 18:00 • etapa 19
+
+Stabilní testovací checkpoint z 18:00 zůstává reprodukovatelný.
+Ve vývojové větvi přibyly dva **autem absolvované výlety**:
+M → 3 (Místek Riegrova) nebo M → 6 (Dobrá nádraží) aktivuje příslušný směr, tyrkysová trasa a další bod se zobrazí v mapě. Projdi postupně kontrolní body skutečnou jízdou a bezpečně zastav u cíle; přeskok mapou a opuštění auta úkol ruší. Za každý směr 250 bodů a 100 bonus za oba, dohromady až 1 200 bodů ze všech šesti úkolů. Nové automobilové úkoly mají oddělený místní profil, aby původní 18:00 verze dál přečetla svůj starší transportní profil. Pro test bez zácp lze v F10 vypnout NPC. Ukazatel v HUD míří k nejbližšímu pokračování vyznačené trasy, ne k přesným dopravním odbočkám; při vzdálení zobrazí „Mimo trasu“, v cíli vyzve k zastavení. Důvod přerušení jízdy zůstane krátce v HUD.
+
+Po mapovém přesunu pěšky/autem se krátce zobrazí načítání okolí. Výslovný fyzikální dotaz připraví novou kolizní oblast před obnovením pohybu, bez dalšího přesunu hráče, bez běhu dopravy nebo bodů po dobu načítání. Záměrné mapové načítání není aktivní herní FPS; F9 jej nezapočítá; měření obnoví až první běžný fyzikální krok, i při 30 Hz s více vykreslovacími snímky mezi kroky.
 
 ## Vývojová větev 14 • Jižní a západní rozšíření
 
