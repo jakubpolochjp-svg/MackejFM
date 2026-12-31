@@ -1,0 +1,64 @@
+{
+  "source": "User screenshot 1; public CUZK visible pale sidewalk and projected native 0.5m DMP continuity across south railway bridge. Actual original high mesh projected gap and 2835 real Godot floor probes, not a reconstruction of private infrastructure. Extend only the southwest public walkway; no road/traffic/rail changes. Existing source geometry unmodified. End on current terrain grade.",
+  "inputStable": "dc1307e77dec7ce9e9bde700df4fab1c0c137f87",
+  "orthoSHA256": "06c5ad788fab63d2d85acc979ec97929848bb8a7a094dbabf4e556ae2314610b",
+  "dmpSHA256": "89f84f2699a71d1ebb803a74aa67dcab9ac228f87fe96e986b8a2063bb1281a0",
+  "domainRows": [
+    [
+      345.25,
+      543.704,
+      547.56
+    ],
+    [
+      346.16,
+      544.0662255657808,
+      547.965
+    ],
+    [
+      347.0,
+      544.69,
+      548.34
+    ],
+    [
+      348.0,
+      545.12,
+      548.79
+    ],
+    [
+      349.0,
+      545.7,
+      549.23
+    ],
+    [
+      350.0,
+      546.18,
+      549.68
+    ],
+    [
+      351.0,
+      546.62,
+      550.12
+    ],
+    [
+      352.0,
+      547.08,
+      550.57
+    ]
+  ],
+  "domainAreaM2": 24.46890762994177,
+  "existingOverlapM2": 1.9304250797792937,
+  "newAreaM2": 22.53848255016255,
+  "topTriangles": 819,
+  "edgeTriangles": 64,
+  "railTriangles": 1212,
+  "endRailZ": 350.95999999999975,
+  "maxExposedDropM": 3.4604386436854817,
+  "fittedGradePlane": [
+    -0.019695743099676796,
+    -0.056595582228434194,
+    -19.02019794170673
+  ],
+  "gradeFitMaxResidualM": 0.0075430608057374116,
+  "walkSHA256": "95548ebae695b02f098e1debde46cc02483ce0400f898eec7616331defb8d4d4",
+  "edgeSHA256": "f129410e429406661de6f71630dece322233b1c89ca3d295fc777cb2cf213f2b"
+}

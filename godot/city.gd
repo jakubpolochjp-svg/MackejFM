@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="76 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="90 • RUBIKOVA DETAIL QA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -958,7 +958,13 @@ func bridges():
 	shape(plate,continuous,Vector3.ZERO)
 	var side_closure=display_mesh("rubik50_side_closure",structure,Vector3.ZERO);side_closure.material_override=concrete_detail
 	var side_shape=side_closure.mesh.create_trimesh_shape();side_shape.backface_collision=true;shape(structure,side_shape,Vector3.ZERO)
-	var traced_surface=display_mesh("rubik52_surface",self,Vector3.ZERO)
+	var crossing_repair=FileAccess.file_exists("res://world/rubik90_crossing_surface.fm")
+	if crossing_repair:
+		var crossing_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_crossing_surface_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik52_surface.fm")==crossing_report.sourceSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_crossing_surface.fm")==crossing_report.outputSHA256)
+	var traced_surface=display_mesh("rubik90_crossing_surface" if crossing_repair else "rubik52_surface",self,Vector3.ZERO)
+	traced_surface.name="rubik52_surface"
 	traced_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var traced_paint=display_mesh("rubik81_cad_paint" if north_repair else "rubik50_cad_paint",self,Vector3.ZERO);traced_paint.name="rubik50_cad_paint"
 	traced_paint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -989,6 +995,20 @@ func bridges():
 	add_rubik49_lights()
 	var signals=preload("res://rubik49_signals.gd").new();signals.name="RubikSignals";add_child(signals);life.rubik_signal_visual=signals
 	var rail_shape=rail.mesh.create_trimesh_shape();rail_shape.backface_collision=true;shape(structure,rail_shape,Vector3.ZERO)
+	# User stage88 feedback: only the measured missing southwest railway
+	# sidewalk continuation, including the exposed outside edge. Source road,
+	# terrain, existing guardrail, rail tracks and traffic remain unchanged.
+	if FileAccess.file_exists("res://world/rubik90_south_walk.fm"):
+		var walk_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_south_walk_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik90_south_walk.fm")==walk_report.walkSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_south_walk_edge.fm")==walk_report.edgeSHA256)
+		var walk_body=StaticBody3D.new();walk_body.name="RubikSouthWalkContinuation";walk_body.collision_layer=5;add_child(walk_body)
+		var walk=display_mesh("rubik90_south_walk",walk_body,Vector3.ZERO)
+		var walk_shape=walk.mesh.create_trimesh_shape();walk_shape.backface_collision=true;shape(walk_body,walk_shape,Vector3.ZERO)
+		var edge_body=StaticBody3D.new();edge_body.name="RubikSouthWalkOuterEdge";edge_body.collision_layer=5;add_child(edge_body)
+		var walk_edge=display_mesh("rubik90_south_walk_edge",edge_body,Vector3.ZERO)
+		walk_edge.set_surface_override_material(0,concrete_detail)
+		var edge_shape=walk_edge.mesh.create_trimesh_shape();edge_shape.backface_collision=true;shape(edge_body,edge_shape,Vector3.ZERO)
 	# Documented west end approach strips; exact visible triangles are also
 	# collision, without touching the old cap or currently driven route surfaces.
 	if FileAccess.file_exists("res://world/rubik63_west_end_walls.fm"):
