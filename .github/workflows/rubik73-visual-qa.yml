@@ -1,4 +1,4 @@
-name: Zamecke stage89 actual exterior-only castle audit
+name: Zamecke stage89b castle facade cause diagnostic
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -24,14 +24,14 @@ jobs:
           echo '18965cfd5a37174e117039aee3c40d4976c87148e2815c48f2f73cafc67cacda  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
           mv MackejFM-dc1307e77dec7ce9e9bde700df4fab1c0c137f87 project
-          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/215fbcb54a523b41a62e86c40941a886de66e07a/godot/tools/render_castle_exterior_audit.gd -o project/tools/render_castle_exterior_audit.gd
-          echo 'b80f8ab62dafc39b91a0087ff1fc8ae36451527ae3c006cf74e31b45cae8f3f9  project/tools/render_castle_exterior_audit.gd' | sha256sum --check
+          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/4bfd3dc1dc61854848c057a21df8b887cbdfd4a8/godot/tools/render_castle_facade_diagnose.gd -o project/tools/render_castle_facade_diagnose.gd
+          echo 'b5b0959c089bce157c4692eae3404564ace854752c9bd65ed309885e0fef24b7  project/tools/render_castle_facade_diagnose.gd' | sha256sum --check
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, four actual public exterior views
+      - name: Real Godot Compatibility software renderer, four fixed-camera diagnostic views
         shell: bash
         run: |
           set -euxo pipefail
@@ -41,7 +41,7 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_castle_exterior_audit.gd 2>&1 | tee actual-transition.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_castle_facade_diagnose.gd 2>&1 | tee actual-transition.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-transition.log
           test "$(find captures -name '*.jpg' | wc -l)" -eq 4
       - name: Return exact rendered JPEGs in job logs without artifact storage
