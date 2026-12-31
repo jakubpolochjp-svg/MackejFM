@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 55 – plynulé předání sever/jih
+6 severních a jižních směrů propojených s původními městskými smyčkami přes totožné fyzicky podložené vzorky. Ověřit čisté vydání, vyřešit východní/západní napojení na skutečné navazující silnice bez skoků; následně pravidla světel a lokální pěší provoz.
+
 ## Etapa 54 – lokální živá Rubikova
 Fyzicky doložené pokračování všech 14 NPC směrů, ověřený průjezd skutečného auta a motorky s živými vozy a skutečné osvětlení tunelu. Příští krok: přechod NPC do navazující celoměstské sítě, semaforové pravidlo a bezpečné lokální pěší NPC; pokračovat v přísné zóně až po kontrole Rubikovy. Výkon na uživatelově zařízení neprokázán.
 
