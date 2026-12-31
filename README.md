@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 95 – Sedm původních modelů DOT ve Frýdku
+Na třídě T. G. Masaryka 1118, 1121 a 1365, v Krátké 1112, 1177 a 1358 a na Těšínské 1105 nahradily rekonstrukce z verze 93 upravené exteriéry DOT. Domy 1118 a 1121 se společnou stěnou se načítají a uvolňují společně. Oba se zvedly o 69 cm se zachováním vzájemného výškového rozdílu. Z původních 157 rekonstrukcí už má 10 domů původní exteriér.
+
+Podkladem byly montáže DOT a popisy z revize 2797c238. Aktuální panoramata nebyla nezávisle ověřena. Boční a zadní stěny jsou místy zjednodušené, vstupy zůstávají neprůchozí. Kontrolní hodnoty jsou v tools/dot95.json. Test tools/test_dot95.gd kontroluje 21 bodů na průčelích, načítání dvojice z obou stran a skrytí náhradních modelů. Ve zdrojové větvi jsou ve screenshots/95 porovnání ze hry, vlevo 94 a vpravo 95. Výkon ve Windows nebyl měřen.
+
 ## 94 – Tři původní exteriéry DOT ve Frýdku
 Na třídě T. G. Masaryka 493 a v Žižkově 436 a 2494–2495 nahradily rekonstrukce z verze 93 upravené modely DOT. Dvojčíslí tvoří jednu budovu. Původní geometrie zahrnuje obloukové výlohy, členění oken, římsy, přístřešky a střechy. Poloha je srovnaná s půdorysy hry. Na Žižkově se změnilo výškové usazení o 61 a 11 cm, aby svah nezakrýval spodní okna. Dveře jsou pouze vizuální. Kolize zůstávají na původních herních blocích.
 
