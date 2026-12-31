@@ -1,0 +1,95 @@
+{
+  "candidate": "52915a74aba822f9b567dfeff4571418fa9ecae9",
+  "archiveSHA256": "0ba428e2e85661f0ee2e76ad433be1d8eed161cdc324920481c9f7d89b584758",
+  "run": 52951352474,
+  "job": 163941527469,
+  "renderer": "Godot 4.7.2 Compatibility X11 Mesa llvmpipe 1280x720 actual running scene",
+  "captures": {
+    "01-east-user-view-90d.jpg": {
+      "sha256": "9c6eda3ee90621ba8bca87cced5abc922132d475ad7f490f79fb57ef30719c25",
+      "bytes": 214135
+    },
+    "01-east-user-view-paint-skin.jpg": {
+      "sha256": "0a8f9a5ca00a2aed0630a6d929e02203c8d00cb5ce13ad75716ba28a948d53fa",
+      "bytes": 214341
+    },
+    "01-east-user-view-paint.jpg": {
+      "sha256": "8eae5884a6af451d813dc3ab7b9c74f0464c1ff480f245bb8c5f7ff1ce01adb3",
+      "bytes": 214516
+    },
+    "02-east-user-night-90d.jpg": {
+      "sha256": "e5b285f8270eba5f94602c7d9998b843f26e9acdd374ab7843a9a06dd7bcd362",
+      "bytes": 157875
+    },
+    "02-east-user-night-paint-skin.jpg": {
+      "sha256": "7275874df77516f60db89e3272307a8aba537360a1418600472ebd75fcc159b5",
+      "bytes": 160301
+    },
+    "02-east-user-night-paint.jpg": {
+      "sha256": "a1e44537ede1104e04a438508d1ab022fd62592fa95af80a8d5040f307f82ec1",
+      "bytes": 160418
+    },
+    "03-east-upper-opposite-90d.jpg": {
+      "sha256": "ec2b11c0140a8f5d7854b1dba1ea195a7137002c4af825ceb78628d8c2311e52",
+      "bytes": 209458
+    },
+    "03-east-upper-opposite-paint-skin.jpg": {
+      "sha256": "05223ae1fbdf4ecb1f098a87a3b9e05f162e702cacc77048c3c45916596d6d32",
+      "bytes": 208210
+    },
+    "03-east-upper-opposite-paint.jpg": {
+      "sha256": "bf70f97a55eece54659ded7207766836f2c6aac36848ff0a4f3dc1cb7fbc77de",
+      "bytes": 208261
+    },
+    "04-east-top-90d.jpg": {
+      "sha256": "0a156af51df59804880823d2d9514527751bacb167cbc8048cdf7b70be899cb9",
+      "bytes": 147203
+    },
+    "04-east-top-paint-skin.jpg": {
+      "sha256": "3cb0e4752377a721e7d2d30c90247d27cb3c692e2682f522e54cef1a23a9df4f",
+      "bytes": 147231
+    },
+    "04-east-top-paint.jpg": {
+      "sha256": "138152efe4341496620dda6cbb97a81247f543a60b3f3e5d4c6ac6bdf3ab48fc",
+      "bytes": 147417
+    }
+  },
+  "decision": "Retain CAD paint correction. Do NOT load the optional 13,248 triangle seam skin in runtime: limited incremental green pixel benefit, especially considering minimum FPS priority. The tiny visual seam is physically supported (all 166701 upper rays).",
+  "pixelRegions": {
+    "user": [
+      400,
+      400,
+      530,
+      720
+    ],
+    "opposite": [
+      580,
+      350,
+      770,
+      590
+    ]
+  },
+  "greenPixelThreshold": "G-R>6 and G-B>6",
+  "userGreenBefore90dPaintSkin": [
+    411,
+    127,
+    132,
+    120
+  ],
+  "oppositeGreenBefore90dPaintSkin": [
+    89,
+    31,
+    10,
+    9
+  ],
+  "actualExactPaintQA": {
+    "vertices": 717,
+    "changedVertices": 233,
+    "numericalEdgeVertices": 4,
+    "minOffsetM": 0.03194999694824,
+    "maxOffsetM": 0.03204536437988,
+    "xZDeltaM": 0,
+    "failures": 0
+  },
+  "limits": "Actual graphics software GPU; device Windows FPS unmeasured. No claim tiny visual seam invisible."
+}

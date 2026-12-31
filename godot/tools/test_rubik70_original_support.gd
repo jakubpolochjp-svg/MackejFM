@@ -5,7 +5,9 @@ func run():
 	var g=load("res://main.tscn").instantiate();root.add_child(g);await physics_frame
 	g.busy=true;g.life.set_population_enabled(false);g.reset();await physics_frame
 	var report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik70_original_support_qa.json"))
-	var mesh=g.get_node("RubikLegacyStructures/rubik50_structures").mesh
+	# Source indices define the physical fixtures. The live visual S10 may
+	# be locally clipped; the exact original file is deliberately preserved.
+	var mesh=g.assets.mesh("rubik50_structures")
 	var excluded=[g.player.get_rid(),g.car.get_rid()]
 	if g.streetlights.has_node("RubikSO401SupportedMasts"):excluded.append(g.streetlights.get_node("RubikSO401SupportedMasts").get_rid())
 	for name in ["RubikWestEndRails"]:

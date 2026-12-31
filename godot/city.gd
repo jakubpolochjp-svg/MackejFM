@@ -934,6 +934,7 @@ func bridges():
 		assert(FileAccess.get_sha256("res://world/rubik50_structures.fm")==east_visual_report.sourceSHA256)
 		assert(FileAccess.get_sha256("res://world/rubik90_east_structures.fm")==east_visual_report.outputSHA256)
 	var walls=display_mesh("rubik90_east_structures" if east_visual else "rubik50_structures",structure,Vector3.ZERO)
+	walls.name="rubik50_structures" # Preserve existing runtime node contract.
 	# Grey mineral texture interpreted from the provided street-level reference.
 	# Only retaining walls and the underside are changed, not original curbs/rails.
 	var concrete_detail=ShaderMaterial.new();concrete_detail.shader=preload("res://rubik49_concrete.gdshader")
@@ -1126,11 +1127,6 @@ func bridges():
 		assert(FileAccess.get_sha256("res://world/rubik90_east_gap_collision.fm")==east_report.collisionSHA256)
 		var east=StaticBody3D.new();east.name="RubikEastTransitionSupport";east.collision_layer=5;add_child(east)
 		display_mesh("rubik90_east_gap",east,Vector3.ZERO)
-		if FileAccess.file_exists("res://world/rubik90_east_seam_visual.fm"):
-			var seam=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_seam_visual_qa.json"))
-			assert(FileAccess.get_sha256("res://world/rubik90_east_seam_visual.fm")==seam.outputSHA256)
-			var skin=display_mesh("rubik90_east_seam_visual",east,Vector3.ZERO)
-			skin.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var east_faces=FileAccess.get_file_as_bytes("res://world/rubik90_east_gap_collision.fm").to_vector3_array()
 		assert(east_faces.size()==int(east_report.newCollisionTriangles)*3)
 		var east_shape=ConcavePolygonShape3D.new();east_shape.backface_collision=true;east_shape.set_faces(east_faces);shape(east,east_shape,Vector3.ZERO)

@@ -5,7 +5,9 @@ func _init():call_deferred("run")
 func run():
 	var g=load("res://main.tscn").instantiate();root.add_child(g);await physics_frame
 	g.busy=true;g.life.set_population_enabled(false);g.reset();await physics_frame
-	var mesh=g.get_node("RubikLegacyStructures/rubik50_structures").mesh
+	# Source indices define the physical fixtures. The live visual S10 may
+	# be locally clipped; the exact original file is deliberately preserved.
+	var mesh=g.assets.mesh("rubik50_structures")
 	var arr=mesh.surface_get_arrays(8);var v=arr[Mesh.ARRAY_VERTEX];var ix=arr[Mesh.ARRAY_INDEX]
 	var excludes=[g.player.get_rid(),g.car.get_rid()]
 	var failures=[];var n=0;var max_delta=0.
