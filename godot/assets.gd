@@ -219,6 +219,28 @@ func upload(parts):
 		mesh.surface_set_material(part,material_variant(upload_material(entry[2]),entry[3],entry[4]))
 	return mesh
 
+# FM stores RGBA bytes, but facade opacity belongs to the material.
+# Preserve Color8(r,g,b) semantics even if a source alpha byte is zero.
+static func vertex_colors(rgba:PackedByteArray)->PackedColorArray:
+	var n=rgba.size()>>2
+	if n<64:
+		var small=PackedColorArray()
+		small.resize(n)
+		for j in n:small[j]=Color8(rgba[4*j],rgba[4*j+1],rgba[4*j+2])
+		return small
+	# CPU-only image. Cap the row width for large meshes such as the castle.
+	var width=n if n<=16384 else 1024
+	var height=ceili(float(n)/width)
+	if width*height!=n:
+		rgba=rgba.duplicate()
+		rgba.resize(width*height*4)
+	var image=Image.create_from_data(width,height,false,Image.FORMAT_RGBA8,rgba)
+	if image.detect_alpha()!=Image.ALPHA_NONE:image.convert(Image.FORMAT_RGB8)
+	image.convert(Image.FORMAT_RGBAF)
+	var colors=image.get_data().to_color_array()
+	if colors.size()!=n:colors.resize(n)
+	return colors
+
 func decode(id: String, walls = null):
 	# AUX is a reserved device on Windows, even before a filename extension.
 	var filename="model_"+id if id.begins_with("AUX.") else id
@@ -248,11 +270,12 @@ func decode(id: String, walls = null):
 		a[Mesh.ARRAY_VERTEX] = read(stream).to_vector3_array()
 		a[Mesh.ARRAY_NORMAL] = read(stream).to_vector3_array()
 		var rgba: PackedByteArray = read(stream)
-		var colors = PackedColorArray()
-		colors.resize(rgba.size()/4)
-		for j in colors.size():
-			colors[j] = Color8(rgba[4*j],rgba[4*j+1],rgba[4*j+2])
-		if not legacy_parts.is_empty():
+		var colors:PackedColorArray
+		if legacy_parts.is_empty():
+			colors=vertex_colors(rgba)
+		else:
+			colors=PackedColorArray()
+			colors.resize(rgba.size()>>2)
 			var source=legacy_parts[part]
 			assert(int(source.vertices)==colors.size(),id)
 			var tags:PackedByteArray=Marshalls.base64_to_raw(source.payload).decompress(int(source.packedSize),FileAccess.COMPRESSION_DEFLATE)
