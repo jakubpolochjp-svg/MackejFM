@@ -1,0 +1,32 @@
+{
+  "source": "User-supplied September 2025 street-level view, visually inspected in its authorized private context; no source image pixels in repository. Relative contrast sampled from two plain concrete regions, excluding logo, road, sky and signal equipment. Actual geometry remains unchanged.",
+  "referencePlainLeftMedianRGB8": [
+    122,
+    126,
+    122
+  ],
+  "referencePlainRightMedianRGB8": [
+    114,
+    119,
+    115
+  ],
+  "referencePlainLeftP10P90RelativeSRGB": [
+    0.916,
+    1.084
+  ],
+  "referencePlainRightP10P90RelativeSRGB": [
+    0.89,
+    1.092
+  ],
+  "materialTest": "Actual independent Mesa GLES3 surfaceless render of pure shader fragment calculations (not Godot scene).",
+  "shaderStripP10MedianP90RelativeSRGB": [
+    0.9655441132,
+    1.0,
+    1.0514909902
+  ],
+  "workingJointPixelsAt256PerM": 6,
+  "workingJointExpectedPixels": 5.12,
+  "stage64GodotMainCheck": true,
+  "graphicalGodotSceneTest": "unavailable local display socket",
+  "note": "Image exposure / illumination not equivalent to albedo; use restrained procedural tonal variation, not copied texture. No change to physical geometry or traffic. Existing 19 mast support, 49/98 joint probe and two end wall checks repeated."
+}

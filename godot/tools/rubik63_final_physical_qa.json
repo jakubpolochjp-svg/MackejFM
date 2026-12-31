@@ -1,0 +1,107 @@
+{
+  "source": "Actually run stage63 final full physical regressions, no graphical Godot display in current environment.",
+  "newWestEndWallAreaM2": 50.35561615331532,
+  "meshAndCollisionTriangles": 2856,
+  "roofChecksNew": 165,
+  "roofChecksExistingTaper": 2,
+  "maxRoofDeltaM": 0.03455543518066,
+  "sideHitsNew": 157,
+  "sideHitsOriginal": 4,
+  "sideMisses": 0,
+  "newRoots": [
+    12,
+    17
+  ],
+  "mastCount": 19,
+  "headCount": 38,
+  "shaftHits": 19,
+  "ringSupportRays": 152,
+  "maxLampCapDeltaM": 0.01085472106934,
+  "ordinaryLightsRetained": 4408,
+  "oldIllustrativeRemovedThisStage": 1,
+  "heldRoot": 59,
+  "existingFloorChecks": 11207,
+  "existingFloorMisses": 0,
+  "jointFloorRays": 49,
+  "jointWallRays": 98,
+  "jointWallMisses": 0,
+  "livePlayer": [
+    {
+      "vehicle": "car",
+      "physicsHz": 30,
+      "passed": 14,
+      "meters": 5062.81358031166,
+      "yieldSamples": 50888,
+      "contacts": 0,
+      "redWaits": 17219,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 24378
+    },
+    {
+      "vehicle": "car",
+      "physicsHz": 60,
+      "passed": 14,
+      "meters": 5062.47606889488,
+      "yieldSamples": 96626,
+      "contacts": 0,
+      "redWaits": 34006,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 34539
+    },
+    {
+      "vehicle": "motorcycle",
+      "physicsHz": 30,
+      "passed": 14,
+      "meters": 5061.86282867284,
+      "yieldSamples": 17619,
+      "contacts": 0,
+      "redWaits": 7052,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 5004
+    },
+    {
+      "vehicle": "motorcycle",
+      "physicsHz": 60,
+      "passed": 14,
+      "meters": 5061.19615826,
+      "yieldSamples": 42173,
+      "contacts": 0,
+      "redWaits": 22377,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 11180
+    }
+  ],
+  "totals": {
+    "passed": 56,
+    "meters": 20248.34863613938,
+    "yieldSamples": 207306,
+    "contacts": 0,
+    "redWaits": 80654,
+    "signalViolations": 0,
+    "pedestrianOverlaps": 0,
+    "northTurnYields": 75101
+  },
+  "livePopulation": {
+    "secondsEach": 1200,
+    "hz": [
+      30,
+      60
+    ],
+    "crossingsEach": 70,
+    "uniqueCrosswalks": 10,
+    "lateCrossingsEach": 34,
+    "violations": 0,
+    "overlaps": 0
+  },
+  "actualPlayerWalks": 128,
+  "walkMeters": 2432.6314750723504,
+  "actualActiveEastWestCarDrives": 8,
+  "actualActiveEastWestCarMeters": 5539.6616487545,
+  "trainChecks": 231,
+  "tunnelRays": 16,
+  "activeFollow30Meters": 1391.50120582711
+}

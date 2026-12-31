@@ -38,7 +38,9 @@ else:
 	grey-=seam*.045*(1.-abs(wn.y));''','''	float grey=.34+(broad-.5)*.045+(fine-.5)*.055+(aggregate-.5)*.035;
 	if(wall_joint_design){
 		// Smooth floated shotcrete, no arbitrary periodic panel grid.
-		grey=.34+(broad-.5)*.035+(fine-.5)*.026+(aggregate-.5)*.012;
+		// Procedural vertical streak variation, no original photo pixels.
+		float streak=noise3(vec3(wp.x*1.35,wp.y*.16,wp.z*1.35));
+		grey=.34+(broad-.5)*.085+(fine-.5)*.072+(aggregate-.5)*.028+(streak-.5)*.095;
 		float dist=pdps_joint_distance(wp.xz);
 		// 20mm actual design width with approximate pixel coverage anti-aliasing.
 		// No geometric trench is added and the physical wall remains unchanged.

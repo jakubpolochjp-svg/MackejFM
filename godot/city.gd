@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="63 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="64 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -928,7 +928,7 @@ func bridges():
 	if FileAccess.file_exists("res://world/rubik63_west_end_walls.fm"):
 		var west_end=StaticBody3D.new();west_end.name="RubikWestEndTransitions";west_end.collision_layer=5;add_child(west_end)
 		var end_mesh=display_mesh("rubik63_west_end_walls",west_end,Vector3.ZERO)
-		end_mesh.material_override=concrete_detail
+		end_mesh.material_override=wall_detail
 		var end_data=FileAccess.get_file_as_bytes("res://world/rubik63_west_end_wall_collision.fm")
 		var end_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik63_west_end_wall_qa.json"))
 		assert(FileAccess.get_sha256("res://world/rubik63_west_end_wall_collision.fm")==end_report.collisionSHA256)
