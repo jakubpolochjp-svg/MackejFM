@@ -1,0 +1,72 @@
+{
+  "sourceStable": "dc1307e77dec7ce9e9bde700df4fab1c0c137f87",
+  "sourceDiagnostic": "4bfd3dc1dc61854848c057a21df8b887cbdfd4a8",
+  "workflowCommit": "a1113ae1e362f7080b40546a569348853723a559",
+  "ciRun": 52934866063,
+  "ciJob": 163886394603,
+  "renderer": "X11 Mesa llvmpipe Compatibility",
+  "size": [
+    1280,
+    720
+  ],
+  "imageSHA256": {
+    "01-south-baseline.jpg": "a559a0451e719d301aba08e7583cc1af9e8aa4451ba02541ebca9945c7657ea4",
+    "02-south-shadow-off.jpg": "886382811edc5f3ccde14981c155b71509b13f83da429c190668a4264d65b936",
+    "03-south-original-vertex-colors-unshaded.jpg": "4c4f3f17c60b77faf8103e6046f254412cfa6fd2426a646fcf1d0674b33ab48e",
+    "04-south-flat-unshaded.jpg": "40d31a72a21b049c3f007d41b8ec6573e33128945011dce343ea9995b8904953"
+  },
+  "observation": "Severe vertical stripes visibly reduced with directional shadow disabled, but subtle stripes persist in exact original vertex color even unshaded. Uniform flat contrast removes them but destroys real window/trim colors, so never use as a fix. Two distinct causes; preserve actual shadows and original geometry.",
+  "fixedCameraROINeighborLuma": [
+    {
+      "roi": [
+        400,
+        358,
+        510,
+        388
+      ],
+      "baselineShadowOffSourceUnshadedFlat": [
+        6.572,
+        1.033,
+        1.845,
+        0.231
+      ]
+    },
+    {
+      "roi": [
+        280,
+        380,
+        345,
+        420
+      ],
+      "baselineShadowOffSourceUnshadedFlat": [
+        7.787,
+        1.521,
+        2.356,
+        1.658
+      ]
+    },
+    {
+      "roi": [
+        650,
+        425,
+        685,
+        460
+      ],
+      "baselineShadowOffSourceUnshadedFlat": [
+        4.182,
+        1.286,
+        1.895,
+        0.053
+      ]
+    }
+  ],
+  "publicExteriorEvidence": {
+    "visitfm": "https://www.visitfm.cz/cz/subjekt/frydecky-zamek-928",
+    "image": "https://www.visitfm.cz/photos/subjects/zamek-frydek-web-395-6155.png",
+    "imageSHA256": "91d1720b2c53bac30b57a68edb1e6f7b12ad0a1a7641dc5caffde3fbd36eca6e",
+    "imageDate": "undated, no EXIF, current tourism website; smooth light warm facade corroborates but not contemporary as-built proof",
+    "official2023Park": "https://www.msk.cz/cs/media/tiskove_zpravy/tiskova-zprava-_-zamecky-park-ve-frydku-mistku-je-po-revitalizaci-vzdusnejsi--az-se-naplno-rozkvete--bude-i-barevnejsi-15466/",
+    "date": "2023-05-23; confirms previously restored facade and 2023 completed park refurbishment, not new as-built facade survey"
+  },
+  "hold": "No gameplay fix yet. Next isolate castle-only shadow caster and bounded bias diagnostic; never globally disable shadows or flatten source colors."
+}
