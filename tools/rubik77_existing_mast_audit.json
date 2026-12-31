@@ -1,0 +1,133 @@
+{
+	"rows": [
+		{
+			"floorHits": 9,
+			"id": "northMain",
+			"maxFloorDeltaM": 0.002777099609375,
+			"maxSignedFloorM": 0.002777099609375,
+			"minSignedFloorM": -0.00222969055175781,
+			"pedestrianPathIndex": 2154,
+			"pedestrianRouteDistanceM": 3.061607837677,
+			"position": [
+				523.006286621094,
+				-16.4863014221191,
+				279.929260253906
+			],
+			"solid": false,
+			"supports": {
+				"RubikLegacyPlate": 9
+			},
+			"vehicleLaneIndex": 246,
+			"vehicleRouteDistanceM": 4.46242904663086
+		},
+		{
+			"floorHits": 9,
+			"id": "northOpp",
+			"maxFloorDeltaM": 0.06353759765625,
+			"maxSignedFloorM": -0.0564651489257812,
+			"minSignedFloorM": -0.06353759765625,
+			"pedestrianPathIndex": 2154,
+			"pedestrianRouteDistanceM": 1.2709151506424,
+			"position": [
+				537.645324707031,
+				-16.4906711578369,
+				276.790313720703
+			],
+			"solid": false,
+			"supports": {
+				"RubikLegacyPlate": 9
+			},
+			"vehicleLaneIndex": 249,
+			"vehicleRouteDistanceM": 3.80531787872314
+		},
+		{
+			"floorHits": 9,
+			"id": "southMain",
+			"maxFloorDeltaM": 0.0643787384033203,
+			"maxSignedFloorM": -0.0556297302246094,
+			"minSignedFloorM": -0.0643787384033203,
+			"pedestrianPathIndex": 2155,
+			"pedestrianRouteDistanceM": 1.25240981578827,
+			"position": [
+				534.423095703125,
+				-17.6503601074219,
+				313.136352539062
+			],
+			"solid": false,
+			"supports": {
+				"RubikLegacyPlate": 9
+			},
+			"vehicleLaneIndex": 253,
+			"vehicleRouteDistanceM": 5.86132860183716
+		},
+		{
+			"floorHits": 9,
+			"id": "southOpp",
+			"maxFloorDeltaM": 0.006134033203125,
+			"maxSignedFloorM": 0.006134033203125,
+			"minSignedFloorM": -0.00444602966308594,
+			"pedestrianPathIndex": 2155,
+			"pedestrianRouteDistanceM": 1.00448215007782,
+			"position": [
+				549.232971191406,
+				-17.7516765594482,
+				306.985992431641
+			],
+			"solid": true,
+			"supports": {
+				"RubikLegacyPlate": 9
+			},
+			"vehicleLaneIndex": 251,
+			"vehicleRouteDistanceM": 4.07600402832031
+		},
+		{
+			"id": "westRamp",
+			"omitted": true
+		},
+		{
+			"id": "eastRamp",
+			"omitted": true
+		},
+		{
+			"floorHits": 9,
+			"id": "westLowerRamp",
+			"maxFloorDeltaM": 0.0693321228027344,
+			"maxSignedFloorM": -0.0507240295410156,
+			"minSignedFloorM": -0.0693321228027344,
+			"pedestrianPathIndex": 2152,
+			"pedestrianRouteDistanceM": 1.97467350959778,
+			"position": [
+				529.008056640625,
+				-17.5136032104492,
+				313.960906982422
+			],
+			"solid": false,
+			"supports": {
+				"RubikLegacyPlate": 9
+			},
+			"vehicleLaneIndex": 252,
+			"vehicleRouteDistanceM": 3.75153589248657
+		},
+		{
+			"floorHits": 9,
+			"id": "eastUpperRamp",
+			"maxFloorDeltaM": 0.00421905517578125,
+			"maxSignedFloorM": 0.00421905517578125,
+			"minSignedFloorM": -0.00300407409667969,
+			"pedestrianPathIndex": 2153,
+			"pedestrianRouteDistanceM": 0.737160503864288,
+			"position": [
+				542.60302734375,
+				-16.4841175079346,
+				269.002014160156
+			],
+			"solid": true,
+			"supports": {
+				"@StaticBody3D@16350": 9
+			},
+			"vehicleLaneIndex": 254,
+			"vehicleRouteDistanceM": 4.2223744392395
+		}
+	],
+	"source": "Actual stage76 existing rendered positions and headless 9 foot probes; minimum distance to currently active same-level vehicle and pedestrian route segments. Diagnostic only; not as-built positions."
+}

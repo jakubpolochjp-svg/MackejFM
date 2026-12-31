@@ -1,0 +1,89 @@
+{
+  "source": "Existing original photo-referenced visual poles only. No added mast, no changes to XZ, no poles in omitted refuge middles. C401.02 design alternatives investigated separately and not installed where current paths conflict.",
+  "anchors": [
+    {
+      "id": "northMain",
+      "position": [
+        523.006286621094,
+        -16.48953111267086,
+        279.929260253906
+      ],
+      "originalPosition": [
+        523.006286621094,
+        -16.4863014221191,
+        279.929260253906
+      ],
+      "supportSource": "actual stage76 9 physical foot rays, original user reference XZ retained",
+      "minVehicleNPCPathM": 4.46242904663086,
+      "minPedestrianNPCPathM": 3.061607837677,
+      "newYDeltaM": -0.0032296905517590346,
+      "minPlayerWalkTestDistanceM": 3.490897191130104,
+      "closestPlayerWalk": "N_main",
+      "minPlayerDrivingTestDistanceM": 4.185021335690087,
+      "closestPlayerDrive": "N_to_S"
+    },
+    {
+      "id": "northOpp",
+      "position": [
+        537.645324707031,
+        -16.55520875549315,
+        276.790313720703
+      ],
+      "originalPosition": [
+        537.645324707031,
+        -16.4906711578369,
+        276.790313720703
+      ],
+      "supportSource": "actual stage76 9 physical foot rays, original user reference XZ retained",
+      "minVehicleNPCPathM": 3.80531787872314,
+      "minPedestrianNPCPathM": 1.2709151506424,
+      "newYDeltaM": -0.06453759765625122,
+      "minPlayerWalkTestDistanceM": 1.7009593151601385,
+      "closestPlayerWalk": "NE_refuge_to_N_main",
+      "minPlayerDrivingTestDistanceM": 3.646319422746612,
+      "closestPlayerDrive": "S_to_N"
+    },
+    {
+      "id": "southMain",
+      "position": [
+        534.423095703125,
+        -17.71573884582522,
+        313.136352539062
+      ],
+      "originalPosition": [
+        534.423095703125,
+        -17.6503601074219,
+        313.136352539062
+      ],
+      "supportSource": "actual stage76 9 physical foot rays, original user reference XZ retained",
+      "minVehicleNPCPathM": 5.86132860183716,
+      "minPedestrianNPCPathM": 1.25240981578827,
+      "newYDeltaM": -0.06537873840332153,
+      "minPlayerWalkTestDistanceM": 0.8224416880260786,
+      "closestPlayerWalk": "SW_refuge_to_S_main",
+      "minPlayerDrivingTestDistanceM": 5.517062404363622,
+      "closestPlayerDrive": "W_to_S"
+    },
+    {
+      "id": "westLowerRamp",
+      "position": [
+        529.008056640625,
+        -17.583935333251937,
+        313.960906982422
+      ],
+      "originalPosition": [
+        529.008056640625,
+        -17.5136032104492,
+        313.960906982422
+      ],
+      "supportSource": "actual stage76 9 physical foot rays, original user reference XZ retained",
+      "minVehicleNPCPathM": 3.75153589248657,
+      "minPedestrianNPCPathM": 1.97467350959778,
+      "newYDeltaM": -0.0703321228027356,
+      "minPlayerWalkTestDistanceM": 2.353672949288438,
+      "closestPlayerWalk": "SW_inner",
+      "minPlayerDrivingTestDistanceM": 3.559281338686427,
+      "closestPlayerDrive": "W_to_N"
+    }
+  ]
+}

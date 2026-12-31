@@ -228,5 +228,23 @@
   "limitations": [
     "Actual graphical renderer is Mesa software, not target Windows/GPU performance; no 30 FPS claim.",
     "Public 2018 documentation is project evidence, not proof of all current exterior details."
-  ]
+  ],
+  "publishedStableRelease": {
+    "branch": "godot-hrat",
+    "commit": "8c891db39c1c284a2fbb894aa92894e42f44dc77",
+    "tree": "ef258fd94a187f4cb68bb5ca9378f306881228ae",
+    "files": 4608,
+    "archiveSHA256": "d815b809a3140ee6d2854cf69530d47a3cb03680937c1effe67242563b96c4a1",
+    "archiveCRCAndGitTree": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "onlyDocumentationDifferences": [
+      "README.md",
+      "ROADMAP.md",
+      "tools/rubik75_preliminary_qa.json",
+      "tools/rubik76_visual_qa.json"
+    ],
+    "actualEditorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true",
+    "branchCAS": "Verified nonforced fast-forward from stage75; remote identical"
+  }
 }

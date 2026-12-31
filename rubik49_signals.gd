@@ -11,6 +11,11 @@ func _ready():
 	if FileAccess.file_exists("res://tools/rubik57_signal_anchors.json"):
 		var plan=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik57_signal_anchors.json"))
 		for a in plan.anchors:anchors[a.id]=a.position
+	# Existing photo-referenced masts: preserve X/Z and ground to the actual
+	# supported floor. CAD alternatives with route conflicts are not installed.
+	if FileAccess.file_exists("res://tools/rubik77_mast_anchors.json"):
+		var floor_plan=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik77_mast_anchors.json"))
+		for a in floor_plan.anchors:anchors[a.id]=a.position
 	var metal=StandardMaterial3D.new();metal.albedo_color=Color("858b8e");metal.metallic=.55;metal.roughness=.65
 	var black=StandardMaterial3D.new();black.albedo_color=Color("292b2e");black.roughness=.72
 	var mast=CylinderMesh.new();mast.top_radius=.065;mast.bottom_radius=.085;mast.height=3.55;mast.radial_segments=10;mast.material=metal
@@ -34,7 +39,7 @@ func _ready():
 		var stand=Node3D.new();stand.name=s.id;add_child(stand)
 		var pos=anchors.get(s.id,s.position)
 		stand.position=Vector3(pos[0],pos[1],pos[2])
-		# Only the two relocated, CAD-supported masts gain solidity now.
+		# Two relocated CAD-supported masts and four grounded existing masts.
 		# No new pole in the refuge center or vehicle lane.
 		if anchors.has(s.id):
 			var body=StaticBody3D.new();body.name="RubikMast_"+String(s.id);body.collision_layer=1;body.collision_mask=0;stand.add_child(body)
