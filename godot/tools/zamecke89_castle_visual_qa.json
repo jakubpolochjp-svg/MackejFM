@@ -1,0 +1,26 @@
+{
+  "sourceStable": "dc1307e77dec7ce9e9bde700df4fab1c0c137f87",
+  "sourceDiagnostic": "215fbcb54a523b41a62e86c40941a886de66e07a",
+  "workflowCommit": "cf5de590cf227840c9387de3993e3d0ef9c241d3",
+  "ciRun": 52934388322,
+  "ciJob": 163884803493,
+  "result": "success",
+  "renderer": "X11 Mesa llvmpipe Compatibility",
+  "size": [
+    1280,
+    720
+  ],
+  "actualCastleRenderedTrianglesAllFourViews": 125137,
+  "imageSha256": {
+    "01-castle-square.jpg": "9a6127a1692d16e9cb654918870b9814617ca8b64a661e363d7602d399703bd5",
+    "02-east-front-oblique.jpg": "420f68d6435f5da104e7dcd0ba59bad0543c66aac50eccee6af236df2470ade6",
+    "03-south-exterior.jpg": "5c64e00f9d2722a0848f4597371ada9644d01aa0b59f1d3d3019f3de77c97ff3",
+    "04-roof-coverage.jpg": "30bfb9b0375631dc732f75fe7889855d530b825af8cfe525f6b11dbedf0ba21d"
+  },
+  "observations": [
+    "All original wings visible, native legal footprint and roof coverage broadly match.",
+    "South and west exterior show substantial vertical bright/dark streaking. East/front mostly cleaner but red roof has hard dark patches.",
+    "Do not assume these defects are only shadows. Stage89b fixed-camera baseline, shadows off, original unshaded vertex colors and uniform unshaded contrast control to identify cause.",
+    "No geometry or runtime changes; not complete."
+  ]
+}
