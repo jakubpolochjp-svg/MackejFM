@@ -65,5 +65,24 @@
   "newShadowOnlyTriangles": 8960,
   "runtimeStreamingUnloadReload": true,
   "physicalSourcePreserved": true,
-  "limits": "No change to original visual mesh/materials/physical collision. 14 existing roof changes and latest Rubikova local support also verified. Target Windows GPU FPS unverified. Broad drives and real integrated graphics separate."
+  "limits": "No change to original visual mesh/materials/physical collision. 14 existing roof changes and latest Rubikova local support also verified. Target Windows GPU FPS unverified. Broad drives and real integrated graphics separate.",
+  "broadRuns": [
+    {
+      "hz": 30,
+      "logSHA256": "2e5cc2d39559ea3bffec291c0d11264c913c487c9c706bd4352d41427111a5a3",
+      "distanceM": 16759,
+      "failures": 0
+    },
+    {
+      "hz": 60,
+      "logSHA256": "a7dc5aa87a5582c6f3358fe9d0ec4273abfb216643779d6826ee9bff87b7c020",
+      "distanceM": 16759,
+      "failures": 0
+    }
+  ],
+  "broadDistanceM": 33518,
+  "broadFailures": 0,
+  "actualIntegratedVisualRun": 52955983356,
+  "actualIntegratedVisualJob": 163956961442,
+  "actualIntegratedVisualPassed": true
 }
