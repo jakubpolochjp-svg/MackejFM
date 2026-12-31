@@ -1,4 +1,4 @@
-name: Rubikova stage90a exact candidate sidewalk and crosswalk A/B
+name: Rubikova stage90b exact candidate NE road paving and upper slit A/B
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -20,18 +20,20 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/71e5efcf120a63d583c270e539b755d11da643ba.zip -o candidate.zip
-          echo 'c502b6ccce64d422b36c11a5ba67358b4702b380e49be14eea362d2f87345584  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/f9483efb44e04863a415c2ff078e20b69be0b065.zip -o candidate.zip
+          echo '8136922692303e1602278e43232d21777824f0721fc731991388c9d0b9bfa085  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-71e5efcf120a63d583c270e539b755d11da643ba project
-          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/7756b357c867b1d9f0bdf5465043097dea9fd103/godot/tools/render_rubik90_candidate_ab.gd -o project/tools/render_rubik90_candidate_ab.gd
-          echo 'f13e452f5f22f595b60d9fe8ef44d5a6c0df99069a9e481ef1c0246ca94ab4be  project/tools/render_rubik90_candidate_ab.gd' | sha256sum --check
+          mv MackejFM-f9483efb44e04863a415c2ff078e20b69be0b065 project
+          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/b9b381457325bf36ed78b30bd938667ac4d0033a/godot/tools/render_rubik90b_ab.gd -o project/tools/render_rubik90b_ab.gd
+          echo 'f50e5dbcf8e4580e01630be06c0d1ede3d821396cad08813695218f191941677  project/tools/render_rubik90b_ab.gd' | sha256sum --check
+          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/7756b357c867b1d9f0bdf5465043097dea9fd103/godot/world/rubik90_crossing_surface.fm -o project/world/rubik90a_crossing_snapshot.fm
+          echo 'e69acb0183ee5e01133086639fa872c619f85b83f012d777bb6e75c702486178  project/world/rubik90a_crossing_snapshot.fm' | sha256sum --check
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, twelve actual local same-camera before and after views
+      - name: Real Godot Compatibility software renderer, ten actual local same-camera before and after views
         shell: bash
         run: |
           set -euxo pipefail
@@ -41,9 +43,9 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik90_candidate_ab.gd 2>&1 | tee actual-transition.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik90b_ab.gd 2>&1 | tee actual-transition.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-transition.log
-          test "$(find captures -name '*.jpg' | wc -l)" -eq 12
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 10
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
         run: |
