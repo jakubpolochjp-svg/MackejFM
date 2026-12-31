@@ -889,7 +889,7 @@ func bridges():
 	shape(plate,continuous,Vector3.ZERO)
 	var side_closure=display_mesh("rubik50_side_closure",structure,Vector3.ZERO);side_closure.material_override=concrete_detail
 	var side_shape=side_closure.mesh.create_trimesh_shape();side_shape.backface_collision=true;shape(structure,side_shape,Vector3.ZERO)
-	var traced_surface=display_mesh("rubik49_surface",self,Vector3.ZERO)
+	var traced_surface=display_mesh("rubik52_surface",self,Vector3.ZERO)
 	traced_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var traced_paint=display_mesh("rubik50_cad_paint",self,Vector3.ZERO)
 	traced_paint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

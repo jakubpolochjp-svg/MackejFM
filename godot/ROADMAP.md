@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 52 – kontrola materiálů Rubikovy
+V reálném grafickém běhu porovnávat barvy chodníků a obrubníků s CAD a ortofotem; po fyzicky ověřené etapě 51 odstranit vizuální přesah dlažby do jízdního pruhu. Ověřit novou čistou verzi, noční osvětlení a živý provoz, nepřeskakovat jinam.
+
 ## Pracovní etapa 51 – návaznosti všech směrů a pěších tras Rubikovy
 Celá fyzická matice 14 jízdních směrů/pruhů a přístupů, CAD směry zeber, souvislé pěší trasy, opravené zábradlí u jižního mostu. Po opakovaných regresích čistý ZIP import a skutečné grafické snímky; před vydáním ověřit, že nedošlo k regresím.
 
