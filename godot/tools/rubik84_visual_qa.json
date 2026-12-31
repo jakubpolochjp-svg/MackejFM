@@ -59,5 +59,84 @@
       "02-paint-driver-before.jpg": "4c106af6dd4890ffc931dc9ba0f7cd37be15337cf16b827f33d67d8b3bbef5c8"
     }
   },
-  "fullRegression": "Pending; actual local exact runtime compared with clean archive; only two prior QA JSON docs differ."
+  "fullRegression": "43/43 exact clean groups pass, live matrices pending final car60 group",
+  "finalDayNightActual": {
+    "ciRun": 52919193663,
+    "ciJob": 163834941364,
+    "views": 6,
+    "renderer": "Mesa llvmpipe Compatibility",
+    "actualFloorPoses": {
+      "upper": [
+        499.4742,
+        -18.14562,
+        322.0052
+      ],
+      "lower": [
+        498.1674,
+        -23.76474,
+        318.6502
+      ],
+      "west": [
+        431.5978,
+        -21.08672,
+        324.903
+      ]
+    },
+    "imageSHA256": {
+      "06-west-approach-night.jpg": "cbe4e4c17e30cde8868c26048c7c019111e46247f6e8754bc085f1aef1963573",
+      "02-west-upper-day.jpg": "d0dec7288b3c66b76981506879702efe77033f4fed2f4c7b2b8c3db3dcba4a2c",
+      "01-plan.jpg": "81f2483243c7d80f6f298869483227217a1ed652d6eb9cc20eeac658ad5f1d30",
+      "05-west-approach-day.jpg": "1379f7aa07e2f16c88f70ef9caa07e546e6b72585af49a4795d19ab0a94ad687",
+      "04-tunnel-night.jpg": "8ba68fe92d13fcb1b0709a76f892078a8d747c7963e902d6db01d9ce4d23e614",
+      "03-lower-shoulder-day.jpg": "23929a206d7aec1e2d6f6231892b579f4a32e52c2a811f0627dbc46d8deea494"
+    },
+    "visualInspection": "All six actual day/night images inspected; continuous tunnel walls/rails/road, usable lamps and western approach. Generic surroundings remain."
+  },
+  "allCleanGroups": 43,
+  "allCleanGroupsPass": true,
+  "allExactCleanGroups": [
+    "test_city_audio",
+    "test_rubik48_train",
+    "test_rubik50_support",
+    "test_rubik50_tunnel",
+    "test_rubik51_bridge_edges-30",
+    "test_rubik51_bridge_edges-60",
+    "test_rubik51_walks-30",
+    "test_rubik51_walks-60",
+    "test_rubik54_route_support",
+    "test_rubik55_handoffs-30",
+    "test_rubik55_handoffs-60",
+    "test_rubik57_clearance",
+    "test_rubik57_live-30",
+    "test_rubik57_live-60",
+    "test_rubik59_npc_handoffs",
+    "test_rubik60_lighting",
+    "test_rubik63_active_exit_drives-30",
+    "test_rubik63_active_exit_drives-60",
+    "test_rubik65_root59",
+    "test_rubik66_tunnel_lights",
+    "test_rubik67_west_rails-30",
+    "test_rubik67_west_rails-60",
+    "test_rubik70_original_edges-30",
+    "test_rubik70_original_edges-60",
+    "test_rubik71_three_held_undersides",
+    "test_rubik72_lower_edges-30",
+    "test_rubik72_lower_edges-60",
+    "test_rubik72_lower_shoulder",
+    "test_rubik73_clipped_support",
+    "test_rubik75_outer_ramp_player-30",
+    "test_rubik75_outer_ramp_player-60",
+    "test_rubik77_signal_masts-30",
+    "test_rubik77_signal_masts-60",
+    "test_rubik78_crossing_audio-30",
+    "test_rubik78_crossing_audio-60",
+    "test_rubik81_north_ground-30",
+    "test_rubik81_north_ground-60",
+    "test_rubik82_fleet_runtime",
+    "test_rubik83_north_crossing-30",
+    "test_rubik83_north_crossing-60",
+    "test_rubik83_north_transition",
+    "test_rubik84_north_paint",
+    "test_traffic_audio_mix"
+  ]
 }
