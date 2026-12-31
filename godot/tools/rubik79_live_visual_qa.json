@@ -1,0 +1,130 @@
+{
+  "source": "Actual unchanged controlled stage78 runtime + source-only camera harness stage79; no NPC teleport; real X11 Mesa llvmpipe Compatibility.",
+  "exactCandidate": "144114db24bb7df9d867cceeadd15a90a3f74e41",
+  "archiveSHA256": "77f5ce627496b45297a649c4a767d0f5a1a3a1eacd15c2cc24dfd0dab13bf283",
+  "exactTree": "a7b23bd53cd12ae606f4f014653da9babb1f7270",
+  "run": 52909504520,
+  "job": 163803268978,
+  "allFourCaptured": true,
+  "views": [
+    {
+      "name": "04-live-lower-traffic",
+      "simSeconds": 3,
+      "eye": [
+        498.058563232422,
+        -22.1147384643555,
+        318.370697021484
+      ],
+      "supportedEye": true,
+      "signalGroup": 0,
+      "signalState": 0,
+      "visibleCounts": {
+        "movingUpper": 0,
+        "waitingUpper": 0,
+        "movingLower": 1,
+        "localWalkers": 0,
+        "committedPedestrians": 0,
+        "allVisibleCars": 1
+      },
+      "localVehicleTotal": 14,
+      "localPedestrianTotal": 13,
+      "signalViolations": 0,
+      "pedestrianViolations": 0
+    },
+    {
+      "name": "01-live-overview",
+      "simSeconds": 5,
+      "eye": [
+        538,
+        40,
+        295
+      ],
+      "supportedEye": false,
+      "signalGroup": 0,
+      "signalState": 0,
+      "visibleCounts": {
+        "movingUpper": 4,
+        "waitingUpper": 0,
+        "movingLower": 1,
+        "localWalkers": 4,
+        "committedPedestrians": 0,
+        "allVisibleCars": 7
+      },
+      "localVehicleTotal": 14,
+      "localPedestrianTotal": 13,
+      "signalViolations": 0,
+      "pedestrianViolations": 0
+    },
+    {
+      "name": "02-live-upper-traffic",
+      "simSeconds": 5.5,
+      "eye": [
+        525.5,
+        -14.4843006134033,
+        271
+      ],
+      "supportedEye": true,
+      "signalGroup": 0,
+      "signalState": 0,
+      "visibleCounts": {
+        "movingUpper": 3,
+        "waitingUpper": 2,
+        "movingLower": 0,
+        "localWalkers": 3,
+        "committedPedestrians": 0,
+        "allVisibleCars": 5
+      },
+      "localVehicleTotal": 14,
+      "localPedestrianTotal": 13,
+      "signalViolations": 0,
+      "pedestrianViolations": 0
+    },
+    {
+      "name": "03-live-pedestrian-green",
+      "simSeconds": 96.5,
+      "eye": [
+        536.831115722656,
+        -16.4464130401611,
+        325.371826171875
+      ],
+      "supportedEye": true,
+      "signalGroup": 4,
+      "signalState": 0,
+      "visibleCounts": {
+        "movingUpper": 0,
+        "waitingUpper": 3,
+        "movingLower": 0,
+        "localWalkers": 3,
+        "committedPedestrians": 3,
+        "allVisibleCars": 3
+      },
+      "localVehicleTotal": 14,
+      "localPedestrianTotal": 13,
+      "signalViolations": 0,
+      "pedestrianViolations": 0
+    }
+  ],
+  "actualJPEGs": [
+    {
+      "name": "01-live-overview.jpg",
+      "size": 228323,
+      "sha256": "64dc9713c38fac65c76fb091db24a1b79f571f7e464e5d8d76adfdf2e44a2cda"
+    },
+    {
+      "name": "02-live-upper-traffic.jpg",
+      "size": 203697,
+      "sha256": "a73f750272d0bcb99f3fb3e01702a5cf5b7ef1d4e2fadcb8c7fba8fb8dc36a88"
+    },
+    {
+      "name": "03-live-pedestrian-green.jpg",
+      "size": 221388,
+      "sha256": "06dabf57b75c731d300c247cc3a3a8fb48487aed6c53c157f7677597d6f1b2f2"
+    },
+    {
+      "name": "04-live-lower-traffic.jpg",
+      "size": 122527,
+      "sha256": "d84d65c8e93ddc422293186934bd1205485a0c0d9c01e87b6734090082343eb7"
+    }
+  ],
+  "limit": "The lower photo is diagnostic only: a car passes too close to the fixed free camera, obscuring view and revealing rough low-detail triangles; do not deliver it as a representative player shot. Other three actual images clearly visible. No target GPU/FPS claim. Stable runtime unchanged."
+}
