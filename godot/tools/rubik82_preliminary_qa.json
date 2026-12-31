@@ -121,5 +121,57 @@
     "physicalCollisionUnchanged": true
   },
   "actualRuntimeHeadless": "PASS all four near/far original models, exact exterior vertices and indices, original collision dimensions and 14 handoffs",
-  "pending": "Exact standalone new runtime, actual repaired liner renderer A/B and actual live camera, full physical regression. Stable stage81 unchanged."
+  "pending": "Exact standalone new runtime, actual repaired liner renderer A/B and actual live camera, full physical regression. Stable stage81 unchanged.",
+  "stage82VisualActual": {
+    "run": 52914363922,
+    "job": 163819162371,
+    "renderer": "X11 Mesa llvmpipe Compatibility",
+    "linerFar": {
+      "before": [
+        107946,
+        17809,
+        691
+      ],
+      "after": [
+        107710,
+        14313,
+        52
+      ]
+    },
+    "linerNear": {
+      "before": [
+        108091,
+        11066,
+        337
+      ],
+      "after": [
+        107949,
+        9741,
+        0
+      ]
+    },
+    "metrics": [
+      "silhouette",
+      "dark",
+      "targetDark"
+    ],
+    "actualLiveViews": 4,
+    "lowerCameraSimSeconds": 4,
+    "lowerActualMovingCars": 1,
+    "upperMovingCars": 3,
+    "upperWaitingCars": 2,
+    "committedPedestrians": 3,
+    "signalViolations": 0,
+    "pedestrianViolations": 0,
+    "exactCandidate": "fd7db6823a4871cd94df4ab2af5770fef0e924ea",
+    "archiveSHA256": "ed62c43f546ed5084e740324589c7c8bea30c25b7222507ad39ed3e0f8bd1b8f",
+    "actualLiveMatrix": {
+      "passed": 56,
+      "meters": 20248.34108022482,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    },
+    "fullCleanGroups": "in progress"
+  }
 }
