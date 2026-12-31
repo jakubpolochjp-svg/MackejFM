@@ -1,7 +1,12 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 91.2 – Stíny v ulicích Frýdku a Místku
+Upravený posun slunečních stínů omezuje hranaté skvrny na omítce a cihlách. Detailní domy vrhají stín z obou stran stěn a střech, aby na chodník neprosvítaly pruhy světla. Zámek dál používá vlastní zjednodušenou geometrii pro stín. Původní modely, textury a kolize zůstaly zachované.
+
+Ve zdrojové větvi jsou ve složce godot/screenshots/91.2 srovnání ze stejných kamer. Vlevo je 91.1, vpravo 91.2. Pro zopakování nastav FM_VISUAL_QA na existující výstupní adresář a spusť v projektu `godot --script tools/render_street_shadows.gd` s grafickým vykreslováním. Kontrola zahrnuje sedm pohledů a tři z nich navíc v režimu Výkon. Dopad na FPS ve Windows zatím není změřený.
+
 ## 91.1 – Rychlejší načítání modelů
-Ve hře se v záhlaví a metadatech snímků zobrazuje číslo 91.1. Při načítání se převádějí barvy vrcholů hromadně. Fasády s vlastní původní barevnou vrstvou vynechávají zbytečný první převod. Modely, textury a fyzika se nemění.
+Při načítání se převádějí barvy vrcholů hromadně. Fasády s vlastní původní barevnou vrstvou vynechávají zbytečný první převod. Modely, textury a fyzika se nemění.
 
 Kontrola v Godotu 4.7.2 pomocí tools/test_vertex_colors.gd porovnala původní a nový převod všech 6 092 280 vrcholů v 938 modelech. Výsledné barvy se shodují po bajtech. Test tools/benchmark_city_materials.gd načetl 5 901 povrchů s oknem 110 modelů. Časy ve stejném prostředí v pořadí ABBA BAAB byly pro původní A (2411e18) 3,643 / 3,150 / 3,111 / 3,596 s a pro B 2,616 / 2,580 / 2,715 / 3,454 s. Průměrná doba načtení klesla o 15,8 %. Měřeno bez vykreslování, FPS na Windows nejsou ověřené.
 

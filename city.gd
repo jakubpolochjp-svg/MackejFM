@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="91.1 • 31.12.2026"
+const BUILD_LABEL="91.2 • 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -418,6 +418,12 @@ func lighting():
 	sun.light_energy=0.38
 	sun.light_color=Color("ffe1bc")
 	sun.shadow_enabled=true
+	# Adjacent facade panels often use opposing normals. A large offset
+	# along those normals projects rectangular steps onto coplanar plaster.
+	# Offset primarily in light space, keeping the near cascade for trim.
+	sun.shadow_normal_bias=.2
+	sun.shadow_bias=6.
+	sun.directional_shadow_blend_splits=true
 	sun.directional_shadow_max_distance=96
 	add_child(sun)
 
@@ -585,6 +591,10 @@ func attach_house(row,result):
 		visual_parts=preload("res://zamecke_1257_door.gd").visual_parts(visual_parts)
 	visual_parts=preload("res://zamecke_square_roof_orientation.gd").oriented(row[0],visual_parts)
 	facade.mesh=assets.upload(visual_parts)
+	# Window reveals and roofs can be single sheets. Allow either side to
+	# cast so light cannot pass through an entire row onto the pavement.
+	# The castle below still uses only its dedicated closed caster.
+	facade.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	facade.name=row[0]
 	body.add_child(facade)
 	if not castle_shadow_spec.is_empty() and row[0]==castle_shadow_spec.owner:
