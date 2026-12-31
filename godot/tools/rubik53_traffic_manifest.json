@@ -1,0 +1,132 @@
+{
+  "source": "Public legacy road alignments, stage51 physical QA, stage53 actual Godot ray heights; finite directions, not closed loops. Stage53 candidate long east/west extensions with failed motorcycle contacts excluded.",
+  "sha256": "c316014b2e0504567bf086ab1d2b7b919130a6c87e8b0d4ee45dd28aa548ff28",
+  "routes": [
+    {
+      "id": "full_lower_166981679_-1.6",
+      "level": "lower",
+      "points": 463,
+      "lengthM": 461.94762818617517,
+      "maxGradePerM": 0.07694244384765625,
+      "startDistanceM": 201.373881680449,
+      "endDistanceM": 259.53826874376404
+    },
+    {
+      "id": "full_lower_166981679_+1.6",
+      "level": "lower",
+      "points": 464,
+      "lengthM": 463.1043708964316,
+      "maxGradePerM": 0.05596351623535156,
+      "startDistanceM": 201.61316587196973,
+      "endDistanceM": 259.9492331637457
+    },
+    {
+      "id": "full_lower_166981685_-1.6",
+      "level": "lower",
+      "points": 461,
+      "lengthM": 460.22331293317427,
+      "maxGradePerM": 0.06472015380859375,
+      "startDistanceM": 258.7198235751815,
+      "endDistanceM": 200.98723026210746
+    },
+    {
+      "id": "full_lower_166981685_+1.6",
+      "level": "lower",
+      "points": 460,
+      "lengthM": 458.8914260544743,
+      "maxGradePerM": 0.07504844665527344,
+      "startDistanceM": 258.41954268683355,
+      "endDistanceM": 200.72369617692203
+    },
+    {
+      "id": "extended_N_to_S",
+      "level": "upper",
+      "points": 601,
+      "lengthM": 600.0304748003111,
+      "maxGradePerM": 0.07631778717041016,
+      "startDistanceM": 357.9373698756424,
+      "endDistanceM": 236.3983239806211
+    },
+    {
+      "id": "extended_N_to_E",
+      "level": "upper",
+      "points": 644,
+      "lengthM": 643.2769254854209,
+      "maxGradePerM": 0.08098030090332031,
+      "startDistanceM": 357.9373698756424,
+      "endDistanceM": 276.60998949386067
+    },
+    {
+      "id": "extended_N_to_W",
+      "level": "upper",
+      "points": 555,
+      "lengthM": 553.7175207173149,
+      "maxGradePerM": 0.0738372802734375,
+      "startDistanceM": 357.9373698756424,
+      "endDistanceM": 222.19262066900592
+    },
+    {
+      "id": "extended_S_to_N",
+      "level": "upper",
+      "points": 603,
+      "lengthM": 601.5705118587119,
+      "maxGradePerM": 0.08917045593261719,
+      "startDistanceM": 236.450588801319,
+      "endDistanceM": 358.24039748853863
+    },
+    {
+      "id": "extended_S_to_W",
+      "level": "upper",
+      "points": 464,
+      "lengthM": 462.710575644138,
+      "maxGradePerM": 0.08722305297851562,
+      "startDistanceM": 236.450588801319,
+      "endDistanceM": 222.19262066900592
+    },
+    {
+      "id": "extended_S_to_E",
+      "level": "upper",
+      "points": 489,
+      "lengthM": 488.4326928334819,
+      "maxGradePerM": 0.08868217468261719,
+      "startDistanceM": 236.450588801319,
+      "endDistanceM": 276.60998949386067
+    },
+    {
+      "id": "extended_W_to_N",
+      "level": "upper",
+      "points": 587,
+      "lengthM": 585.6239554916223,
+      "maxGradePerM": 0.0854644775390625,
+      "startDistanceM": 219.86524609675547,
+      "endDistanceM": 358.24039748853863
+    },
+    {
+      "id": "extended_W_to_S",
+      "level": "upper",
+      "points": 427,
+      "lengthM": 425.80940912577745,
+      "maxGradePerM": 0.0747528076171875,
+      "startDistanceM": 219.86524609675547,
+      "endDistanceM": 236.3983239806211
+    },
+    {
+      "id": "extended_E_to_N",
+      "level": "upper",
+      "points": 620,
+      "lengthM": 619.3867709582145,
+      "maxGradePerM": 0.11747360229492188,
+      "startDistanceM": 277.91638476608,
+      "endDistanceM": 358.24039748853863
+    },
+    {
+      "id": "extended_E_to_S",
+      "level": "upper",
+      "points": 524,
+      "lengthM": 522.7972281258343,
+      "maxGradePerM": 0.11748123168945312,
+      "startDistanceM": 277.91638476608,
+      "endDistanceM": 236.3983239806211
+    }
+  ]
+}
