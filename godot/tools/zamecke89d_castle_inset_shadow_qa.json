@@ -1,0 +1,105 @@
+{
+  "candidate": "dc1307e77dec7ce9e9bde700df4fab1c0c137f87",
+  "sourceDiagnostic": "7e04dbe310235e27a13e0c4fd9abb2954dd69317",
+  "ciRun": 52940935400,
+  "ciJob": 163906692983,
+  "renderer": "Actual Godot 4.7.2 X11 Mesa llvmpipe Compatibility",
+  "captureSHA256": {
+    "04-east-inset-0-35.jpg": "b400440640ee210aa5eb3d06d7f9708b818271a2796da0c684ab6b9f3c4f1348",
+    "01-south-baseline.jpg": "a559a0451e719d301aba08e7583cc1af9e8aa4451ba02541ebca9945c7657ea4",
+    "02-south-inset-0-65.jpg": "049ad86cf586e62fa522ba86b71b4d90e81272114a1857f12475c15f4512b832",
+    "02-south-inset-0-15.jpg": "f6285df0f446232269b7ecc0a8150966d5261ca0dec7ece586c4d478632d5e62",
+    "04-east-inset-0-15.jpg": "63329ddcb97e83493ce0a5ef756e4587fc070e4f3eedba5f5cd5406b9dcd95a7",
+    "04-east-inset-0-65.jpg": "fb3de5f1064d43acac22124e19a4b8db605b0941b54ab7748c4b57340771de1c",
+    "03-east-baseline.jpg": "136543bcd73021b1715b4b5c953defb6f4b362a2180c1781f8b5c5ca6d314e71",
+    "02-south-inset-0-35.jpg": "1e0319a9ae2b981429120b529044ced280bf48067ce9f37061b0431554371e2b"
+  },
+  "facadeROIs": [
+    [
+      400,
+      358,
+      510,
+      388
+    ],
+    [
+      280,
+      380,
+      345,
+      420
+    ],
+    [
+      650,
+      425,
+      685,
+      460
+    ]
+  ],
+  "facadeStats": [
+    {
+      "name": "01-south-baseline.jpg",
+      "neighborLuma": [
+        5.1832981827129245,
+        5.300244878985864,
+        2.535294117647059
+      ]
+    },
+    {
+      "name": "02-south-inset-0-15.jpg",
+      "neighborLuma": [
+        4.418296696800335,
+        4.731005891477646,
+        2.08109243697479
+      ]
+    },
+    {
+      "name": "02-south-inset-0-35.jpg",
+      "neighborLuma": [
+        2.931680615071947,
+        3.0233126849112426,
+        1.1826330532212885
+      ]
+    },
+    {
+      "name": "02-south-inset-0-65.jpg",
+      "neighborLuma": [
+        2.9172332307574322,
+        2.357103801980605,
+        1.1932773109243697
+      ]
+    }
+  ],
+  "groundROI": [
+    170,
+    535,
+    540,
+    655
+  ],
+  "groundStats": [
+    {
+      "name": "03-east-baseline.jpg",
+      "mean": 105.81894144144147,
+      "neighborLuma": 1.4563696271252464,
+      "brightPixelsOver100": 31816
+    },
+    {
+      "name": "04-east-inset-0-15.jpg",
+      "mean": 106.29572822822824,
+      "neighborLuma": 1.5581216336237858,
+      "brightPixelsOver100": 32246
+    },
+    {
+      "name": "04-east-inset-0-35.jpg",
+      "mean": 106.55409909909912,
+      "neighborLuma": 1.6500030791876799,
+      "brightPixelsOver100": 32443
+    },
+    {
+      "name": "04-east-inset-0-65.jpg",
+      "mean": 106.45669669669671,
+      "neighborLuma": 1.7361823307901738,
+      "brightPixelsOver100": 32184
+    }
+  ],
+  "decision": "Reject per-vertex inset proxy as final. It reduces facade self-shadow stripes but visibly opens holes/dapple in the castle cast ground shadow because separate source faces shift inconsistently. Preserve original runtime for now. Consider welded closed local shadow-only shell from actual exterior planes/roof with verified silhouette and no additional physical geometry. Independent facade vertex color issue still held.",
+  "runtimeChanged": false
+}
