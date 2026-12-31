@@ -1,0 +1,33 @@
+{
+  "source": "Actual existing stage76 visual masts versus stage77 physical fixtures; 19 C401.02 design candidate circles independently re-extracted, 18 actual upper support; 1 remote missing. Existing XZ unchanged, four old masts previously noncolliding with 3 base gaps 5–7 cm.",
+  "noNewMasts": true,
+  "existingVisualMasts": 6,
+  "solidBefore": 2,
+  "solidAfter": 6,
+  "refugeOmissions": 2,
+  "minNewNPCVehicleRouteM": 3.75153589248657,
+  "minNewNPCWalkRouteM": 1.25240981578827,
+  "minNewPlayerWalkCheckM": 0.8224416880260786,
+  "minNewPlayerDriveCheckM": 3.559281338686427,
+  "tests": [
+    {
+      "hz": 30,
+      "masts": 6,
+      "shaftRays": 144,
+      "footRays": 48,
+      "actualPlayerApproaches": 12,
+      "maxFootDeltaM": 0.01960754394531,
+      "failures": []
+    },
+    {
+      "hz": 60,
+      "masts": 6,
+      "shaftRays": 144,
+      "footRays": 48,
+      "actualPlayerApproaches": 12,
+      "maxFootDeltaM": 0.01960754394531,
+      "failures": []
+    }
+  ],
+  "limitations": "Full stage77 live/walking matrix and actual renderer still pending. No new public CAD candidate placed; as-built positions unknown. Stable stage76 unchanged."
+}
