@@ -1,5 +1,8 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+### Etapa 90d — lokální východní napojení Rubikovy (rozpracováno, nikoli stabilní vydání)
+Pevná měřicí mřížka po 5 cm (461 příčných řezů × 91 skutečných fyzikálních paprsků) odhalila 179 ohraničených nízkých/missing průřezů, 1307 nepodložených bodů. Pouze 3,229 m² podpory v přesně změřených horních mezerách, z toho 2,743 m² shodné existující viditelné geometrie S10 a 0,486 m² nové viditelné plochy. První kontrola: 1307/1307 cílových paprsků má horní podklad, 40 644 již existujících horních paprsků bitově stejné výšky. Lokální vizuální diagnostika: 21,309 m² téměř souběžné druhé asfaltové plochy S10 oříznuto výhradně v překryvu se stávající deskou (max. 6 cm); čtrnáct jiných povrchů bajtově shodných, původní mesh/kolize/CAD značení zachováno. Finer kontrola a skutečná grafika čekají; první série 44/56 průchodů, zbývající 12 u původního obrubníku/zábradlí nebo stupínku vyžaduje rozlišení. Neplatí jako ověřený ZIP ke hraní.
+
 **Kontrolovaná etapa 88 – oprava střešních orientací 14 původních detailních domů.**
 
 Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.

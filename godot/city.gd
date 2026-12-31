@@ -928,7 +928,12 @@ func bridges():
 	mat.set_shader_parameter("rubik_mark_mask",ImageTexture.create_from_image(markmask))
 	var exact_shape=surface.mesh.create_trimesh_shape();exact_shape.backface_collision=true;shape(plate,exact_shape,Vector3.ZERO)
 	var structure=StaticBody3D.new();structure.name="RubikLegacyStructures";add_child(structure)
-	var walls=display_mesh("rubik50_structures",structure,Vector3.ZERO)
+	var east_visual=FileAccess.file_exists("res://world/rubik90_east_structures.fm")
+	if east_visual:
+		var east_visual_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_visual_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_structures.fm")==east_visual_report.sourceSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_east_structures.fm")==east_visual_report.outputSHA256)
+	var walls=display_mesh("rubik90_east_structures" if east_visual else "rubik50_structures",structure,Vector3.ZERO)
 	# Grey mineral texture interpreted from the provided street-level reference.
 	# Only retaining walls and the underside are changed, not original curbs/rails.
 	var concrete_detail=ShaderMaterial.new();concrete_detail.shader=preload("res://rubik49_concrete.gdshader")
@@ -1109,6 +1114,24 @@ func bridges():
 			var weld_faces=FileAccess.get_file_as_bytes("res://world/rubik90_inner_gap_weld.fm").to_vector3_array()
 			assert(weld_faces.size()==int(weld_report.collisionTriangles)*3)
 			var weld_shape=ConcavePolygonShape3D.new();weld_shape.set_faces(weld_faces);weld_shape.backface_collision=true;shape(gap_body,weld_shape,Vector3.ZERO)
+	# Local east approach: actual 5cm ray-verified missing upper floor.
+	if FileAccess.file_exists("res://world/rubik90_east_gap.fm"):
+		var east_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_gap_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik90_east_gap.fm")==east_report.visualSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_east_gap_collision.fm")==east_report.collisionSHA256)
+		var east=StaticBody3D.new();east.name="RubikEastTransitionSupport";east.collision_layer=5;add_child(east)
+		display_mesh("rubik90_east_gap",east,Vector3.ZERO)
+		var east_faces=FileAccess.get_file_as_bytes("res://world/rubik90_east_gap_collision.fm").to_vector3_array()
+		assert(east_faces.size()==int(east_report.newCollisionTriangles)*3)
+		var east_shape=ConcavePolygonShape3D.new();east_shape.backface_collision=true;east_shape.set_faces(east_faces);shape(east,east_shape,Vector3.ZERO)
+		if FileAccess.file_exists("res://world/rubik90_east_weld.fm"):
+			var weld=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_weld_qa.json"))
+			assert(FileAccess.get_sha256("res://world/rubik90_east_weld.fm")==weld.visualSHA256)
+			assert(FileAccess.get_sha256("res://world/rubik90_east_weld_collision.fm")==weld.collisionSHA256)
+			display_mesh("rubik90_east_weld",east,Vector3.ZERO)
+			var weld_faces=FileAccess.get_file_as_bytes("res://world/rubik90_east_weld_collision.fm").to_vector3_array()
+			assert(weld_faces.size()==int(weld.newCollisionTriangles)*3)
+			var east_weld=ConcavePolygonShape3D.new();east_weld.backface_collision=true;east_weld.set_faces(weld_faces);shape(east,east_weld,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)
