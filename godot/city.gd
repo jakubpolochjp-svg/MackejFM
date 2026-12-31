@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="68 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="71 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -980,6 +980,29 @@ func bridges():
 		var report68=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik68_west_shoulder_qa.json"))
 		assert(FileAccess.get_sha256("res://world/rubik68_west_shoulder_collision.fm")==report68.collisionSHA256)
 		var col68=ConcavePolygonShape3D.new();col68.set_faces(data68.to_vector3_array());col68.backface_collision=true;shape(shoulder68,col68,Vector3.ZERO)
+	# Original visible coping triangles which had no coincident physical support.
+	# Install only source-verified candidates; no extra visual geometry and no held faces.
+	if FileAccess.file_exists("res://tools/rubik70_original_support_qa.json"):
+		var support_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik70_original_support_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_structures.fm")==support_report.structuresSHA256)
+		for row in support_report.surfaces:
+			var fname="res://world/rubik70_original_support_%d.fm"%int(row.surface)
+			if not FileAccess.file_exists(fname):continue
+			assert(FileAccess.get_sha256(fname)==row.collisionSHA256)
+			var original_support=StaticBody3D.new();original_support.name="RubikOriginalSupport%d"%int(row.surface);original_support.collision_layer=5;add_child(original_support)
+			var exact_faces=FileAccess.get_file_as_bytes(fname).to_vector3_array()
+			assert(exact_faces.size()==int(row.triangleCount)*3)
+			var original_shape=ConcavePolygonShape3D.new();original_shape.set_faces(exact_faces);original_shape.backface_collision=true;shape(original_support,original_shape,Vector3.ZERO)
+	# Remaining original S10 areas near a route are released only after the
+	# actual neighboring road-plane checks; keep three conflicting S8 faces held.
+	if FileAccess.file_exists("res://world/rubik71_held_asphalt_support.fm"):
+		var held_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik71_held_support_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_structures.fm")==held_report.structuresSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik71_held_asphalt_support.fm")==held_report.collisionSHA256)
+		var held_body=StaticBody3D.new();held_body.name="RubikHeldAsphaltSupport";held_body.collision_layer=5;add_child(held_body)
+		var held_faces=FileAccess.get_file_as_bytes("res://world/rubik71_held_asphalt_support.fm").to_vector3_array()
+		assert(held_faces.size()==int(held_report.triangleCount)*3)
+		var held_shape=ConcavePolygonShape3D.new();held_shape.set_faces(held_faces);held_shape.backface_collision=true;shape(held_body,held_shape,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)

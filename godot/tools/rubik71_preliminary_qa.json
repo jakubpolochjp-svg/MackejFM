@@ -1,0 +1,65 @@
+{
+  "source": "Actually run stage70/71 exact source support, route plane and physical player barrier tests. Full stage71 live vehicle/walk matrix and render still pending.",
+  "stage70CandidateFaces": 2653,
+  "stage70CandidateAreaM2": 1213.426531303383,
+  "stage71ReleasedFaces": 107,
+  "stage71ReleasedAreaM2": 138.70668026804927,
+  "totalExactSourceCollisionFaces": 2760,
+  "totalExactSourceAreaM2": 1352.1332115714324,
+  "totalActualSupportRays": 11040,
+  "stage70SupportedRays": 10612,
+  "stage71HeldSupportRays": 428,
+  "stage70BarrierPasses": 52,
+  "stage70BarrierFailures": 4,
+  "stage71BarrierPasses": 56,
+  "stage71BarrierFailures": 0,
+  "remainingThreeS8Undersides": "Held; original exact upper coping 450mm above identified, physical support check pending.",
+  "actualLogs": {
+    "stage70a-probes.log": [
+      "ORIGINAL SUPPORT 8 source triangles 1847.0 rays 7388 added 7388 other near surface 0 max delta 0.0533504486084 exact visual vertex error 0.0",
+      "ORIGINAL SUPPORT MATRIX 7388 failures 0 examples []"
+    ],
+    "stage70b-probes.log": [
+      "ORIGINAL SUPPORT 8 source triangles 1847.0 rays 7388 added 7388 other near surface 0 max delta 0.0533504486084 exact visual vertex error 0.0",
+      "ORIGINAL SUPPORT 10 source triangles 806.0 rays 3224 added 3173 other near surface 51 max delta 0.08382225036621 exact visual vertex error 0.0",
+      "ORIGINAL SUPPORT MATRIX 10612 failures 0 examples []"
+    ],
+    "stage70-edge-B-30.log": [
+      "ORIGINAL BARRIER MATRIX 30 passed 26 of 28 failures [[-60.4, 1.0, \"start gap\"], [-45.7, 1.0, 0, 0, 2, -1.01362538337708, -0.30085945129395, [\"RubikLegacyPlate\"]]]"
+    ],
+    "stage70-edge-B-60.log": [
+      "ORIGINAL BARRIER MATRIX 60 passed 26 of 28 failures [[-60.4, 1.0, \"start gap\"], [-45.7, 1.0, 0, 0, 2, -0.97558963298798, -0.34884834289551, [\"RubikLegacyPlate\"]]]"
+    ],
+    "stage70-west-30.log": [
+      "WEST RAIL MATRIX 30 new rays 650 original joint rays 0 actual barrier tests 8 failures []"
+    ],
+    "stage70-west-60.log": [
+      "WEST RAIL MATRIX 60 new rays 650 original joint rays 0 actual barrier tests 8 failures []"
+    ],
+    "stage70-walk-30.log": [
+      "WALK51 MATRIX 30 Hz passed 64 m 1217.09918007255 failed []"
+    ],
+    "stage70-walk-60.log": [
+      "WALK51 MATRIX 60 Hz passed 64 m 1215.61400666833 failed []"
+    ],
+    "stage70-liveped-30.log": [
+      "LIVE WALK MATRIX 30 seconds 1200 local routes 4 peak 4 phase ticks 6732 ped phases 10 ped waits 100523 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 13425 late exits 34 vehicle entries [30, 29, 18, 20] late [15, 14, 10, 10] upper moving 31576 lower moving 10456 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []"
+    ],
+    "stage70-liveped-60.log": [
+      "LIVE WALK MATRIX 60 seconds 1200 local routes 4 peak 4 phase ticks 13456 ped phases 10 ped waits 200611 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 26882 late exits 34 vehicle entries [30, 29, 18, 19] late [13, 14, 9, 8] upper moving 61359 lower moving 21579 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []"
+    ],
+    "stage71-route-capture.log": [
+      "HELD ROUTE PHYSICAL 107 triangles 706 rays 0 misses"
+    ],
+    "stage71-held-probes.log": [
+      "HELD ASPHALT SUPPORT 10 source triangles 107.0 rays 428 added 380 other near surface 48 max delta 0.0958137512207 exact visual vertex error 0.0",
+      "HELD ASPHALT SUPPORT MATRIX 428 failures 0 examples []"
+    ],
+    "stage71-edge-30.log": [
+      "ORIGINAL BARRIER MATRIX 30 passed 28 of 28 failures []"
+    ],
+    "stage71-edge-60.log": [
+      "ORIGINAL BARRIER MATRIX 60 passed 28 of 28 failures []"
+    ]
+  }
+}
