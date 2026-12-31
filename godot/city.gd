@@ -575,7 +575,9 @@ func attach_house(row,result):
 	var body=StaticBody3D.new()
 	body.position=Vector3(row[2],row[3],row[4])
 	var facade=MeshInstance3D.new()
-	facade.mesh=assets.upload(result[0])
+	var visual_parts=result[0]
+	if row[0]=="BU.29274919":visual_parts=preload("res://zamecke_1257_door.gd").visual_parts(visual_parts)
+	facade.mesh=assets.upload(visual_parts)
 	facade.name=row[0]
 	body.add_child(facade)
 	if not result[1].is_empty():
@@ -583,6 +585,8 @@ func attach_house(row,result):
 		hull.backface_collision=true
 		hull.set_faces(result[1])
 		shape(body,hull,Vector3.ZERO)
+	if row[0]=="BU.29274919":
+		body.add_child(preload("res://zamecke_1257_door.gd").create(result[0][0][0],assets.plaster))
 	add_child(body)
 	resident[row[0]]=body
 	if pair_members(row[0]).is_empty():replace_block(row,true)
