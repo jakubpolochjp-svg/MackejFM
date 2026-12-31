@@ -576,7 +576,9 @@ func attach_house(row,result):
 	body.position=Vector3(row[2],row[3],row[4])
 	var facade=MeshInstance3D.new()
 	var visual_parts=result[0]
-	if row[0]=="BU.29274919":visual_parts=preload("res://zamecke_1257_door.gd").visual_parts(visual_parts)
+	if row[0]=="BU.29274919":
+		visual_parts=preload("res://zamecke_1257_door.gd").visual_parts(visual_parts)
+	visual_parts=preload("res://zamecke_square_roof_orientation.gd").oriented(row[0],visual_parts)
 	facade.mesh=assets.upload(visual_parts)
 	facade.name=row[0]
 	body.add_child(facade)
