@@ -722,6 +722,27 @@ func district_blocks():
 		assert(data.schema==1)
 		measured_shells=data.blocks
 	for rec in records:
+		# A measured multi-owner block is fully replaced only when all original
+		# owners are explicitly accounted for, with old retained bytes verified.
+		if measured_shells.has(rec[0]) and measured_shells[rec[0]].has("completeBlockRows"):
+			var row=measured_shells[rec[0]]
+			assert(not base_sources.has(rec[0]) and not assets.owners.has(rec[0]))
+			var replacement_ids=[row.id]
+			for extra in row.completeBlockRows:
+				assert(extra.id not in replacement_ids and extra.block==rec[0] and extra.beforeBlockSHA256==row.afterBlockSHA256 and int(extra.removedTriangles)==int(row.retainedTriangles))
+				replacement_ids.append(extra.id)
+			assert(replacement_ids.size()==rec[1].size())
+			for id in rec[1]:assert(id in replacement_ids)
+			assert(FileAccess.get_sha256("res://world/"+rec[0]+".fm")==row.afterBlockSHA256)
+			var original=assets.mesh(rec[0])
+			assert(original.get_surface_count()==1 and original.surface_get_array_index_len(0)==int(row.retainedTriangles)*3)
+			var a=original.surface_get_arrays(0);var vertices:PackedVector3Array=a[Mesh.ARRAY_VERTEX];var ix:PackedInt32Array=a[Mesh.ARRAY_INDEX]
+			var retained=PackedVector3Array()
+			for i in ix:retained.append(vertices[i])
+			assert(assets.inline_key(retained.to_byte_array())=="inline:"+String(row.retainedSHA256))
+			add_measured_shell(row)
+			for extra in row.completeBlockRows:add_measured_shell(extra)
+			continue
 		# A validated sole-owner block needs no fallback mesh or old collider.
 		# Retain the immutable packed source in the project for provenance.
 		if measured_shells.has(rec[0]) and measured_shells[rec[0]].get("exclusiveBlock",false):

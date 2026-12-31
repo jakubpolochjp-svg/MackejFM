@@ -1,0 +1,129 @@
+{
+  "exactCandidate": "61dac7874c69b413a84be1d2874161e54fd52378",
+  "exactCandidateTree": "cc741e8956fa8a6e0385ae680070466208b9d441",
+  "exactCandidateZipSHA256": "4d7b35fd4f889a88ed41108e53949cff895dc6382235d4d386c8b08afab09830",
+  "exactCandidateFiles": 4714,
+  "checks": {
+    "archiveCRCAndGitTree": true,
+    "windowsNamesNoEXEOrCache": true,
+    "cleanImportMainCHECK": true,
+    "cleanGroups": 60,
+    "allCleanGroupsPass": true,
+    "localRuntimeBitIdenticalToExactCandidate": true
+  },
+  "exactCleanGroups": [
+    "test_building_overlap_index",
+    "test_city_audio",
+    "test_daisy_textures",
+    "test_facade_normal_contract",
+    "test_hasicska_3036_stepped-30",
+    "test_hasicska_3036_stepped-60",
+    "test_model_materials",
+    "test_rubik48_train",
+    "test_rubik50_support",
+    "test_rubik50_tunnel",
+    "test_rubik51_bridge_edges-30",
+    "test_rubik51_bridge_edges-60",
+    "test_rubik51_walks-30",
+    "test_rubik51_walks-60",
+    "test_rubik54_route_support",
+    "test_rubik55_handoffs-30",
+    "test_rubik55_handoffs-60",
+    "test_rubik57_clearance",
+    "test_rubik57_live-30",
+    "test_rubik57_live-60",
+    "test_rubik59_npc_handoffs",
+    "test_rubik60_lighting",
+    "test_rubik63_active_exit_drives-30",
+    "test_rubik63_active_exit_drives-60",
+    "test_rubik65_root59",
+    "test_rubik66_tunnel_lights",
+    "test_rubik67_west_rails-30",
+    "test_rubik67_west_rails-60",
+    "test_rubik70_original_edges-30",
+    "test_rubik70_original_edges-60",
+    "test_rubik71_three_held_undersides",
+    "test_rubik72_lower_edges-30",
+    "test_rubik72_lower_edges-60",
+    "test_rubik72_lower_shoulder",
+    "test_rubik73_clipped_support",
+    "test_rubik75_outer_ramp_player-30",
+    "test_rubik75_outer_ramp_player-60",
+    "test_rubik77_signal_masts-30",
+    "test_rubik77_signal_masts-60",
+    "test_rubik78_crossing_audio-30",
+    "test_rubik78_crossing_audio-60",
+    "test_rubik81_north_ground-30",
+    "test_rubik81_north_ground-60",
+    "test_rubik82_fleet_runtime",
+    "test_rubik83_north_crossing-30",
+    "test_rubik83_north_crossing-60",
+    "test_rubik83_north_transition",
+    "test_rubik84_north_paint",
+    "test_source_material_reuse",
+    "test_stepnice_1265_measured-30",
+    "test_stepnice_1265_measured-60",
+    "test_traffic_audio_mix",
+    "test_zamecke_measured_shells-30",
+    "test_zamecke_measured_shells-60",
+    "test_zamecke_pustky",
+    "test_zamecke_retail",
+    "test_zamecke_source_archive",
+    "test_zamecke_wall",
+    "test_zamecke_zone-30",
+    "test_zamecke_zone-60"
+  ],
+  "roadLiveMatrix": {
+    "routesPassed": 56,
+    "routesDistanceM": 20247.60165732223,
+    "contacts": 0,
+    "signalViolations": 0,
+    "pedestrianOverlap": 0
+  },
+  "generalFreeDrives": {
+    "30HzDistanceM": 16759,
+    "60HzDistanceM": 16759,
+    "failures": 0
+  },
+  "measuredRoofPhysical": {
+    "owner": "BU.29274926",
+    "30Hz": {
+      "roofRays": 7,
+      "wallRay": true,
+      "walkBlocked": true
+    },
+    "60Hz": {
+      "roofRays": 7,
+      "wallRay": true,
+      "walkBlocked": true
+    },
+    "maxRoofRayDeltaM": 4.858242386e-05,
+    "old2138RoofPreserved": true,
+    "closedTriangles": 112
+  },
+  "actualVisual": {
+    "ciRun": 52921990699,
+    "ciJob": 163844058748,
+    "renderer": "X11 Mesa llvmpipe Compatibility",
+    "size": [
+      1280,
+      720
+    ],
+    "imageSHA256": {
+      "01-roof-context-after.jpg": "93e00710bdffc53b00230aa4fb97310dfe980512a41c2fc497455352e636b668",
+      "01-roof-context-before.jpg": "0f89f5261d1b7352d0488d4f41c405a010f8b87e74e2a346a06faf7b618e4dc5",
+      "02-west-oblique-after.jpg": "f93c6aa6c95d97c1c9e38fd9aefd90c3120385f33954da8232c33445a95abfdd",
+      "02-west-oblique-before.jpg": "9a1edfe48cababe1aba602573f9dd93452925751a9b0258db7d1bf28d72bc929",
+      "03-southeast-oblique-after.jpg": "360e45064838dafa25c5c3c1e3072df69b3bd2e791e8bdc1221fa272a2ad20e6",
+      "04-north-oblique-after.jpg": "eca023e08615cf46b5db85e2232e89d86a80d7dce6b78faca695892df2783ced"
+    },
+    "manualInspection": "A/B plan and west oblique: previous exaggerated flat-roof four-storey generic wall replaced by lower three-volume gable/connector/hip; south-east and north views confirm continuous neutral shell with no visible open gap. The real facade is still not documented, so this is not a finished building. No target hardware FPS or Windows play test."
+  },
+  "zone": {
+    "owners": 163,
+    "detailedOwners": 135,
+    "facadePending": 28,
+    "measuredPartial": 4,
+    "genericPending": 24
+  }
+}
