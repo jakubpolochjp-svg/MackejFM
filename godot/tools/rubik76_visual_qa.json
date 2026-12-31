@@ -1,0 +1,74 @@
+{
+  "source": "Actually run stage76 exact public candidate graphical renderer, actual visual mast transforms, verified clean ZIP editor and main CHECK. Full physical matrix in progress. No Windows/GPU target FPS claim.",
+  "graphicalRun": {
+    "run": 52904068423,
+    "job": 163785535884,
+    "renderer": "X11 Mesa llvmpipe LLVM20.1.2 GL Compatibility",
+    "views": 6,
+    "result": "PASS six actual 1280x720 views. Original ROADKIT243 asphalt visibly replaces coarse checker-cell fallback on west approach. No new visual holes in these views. Upper close-up exact JPEG unchanged from stage75."
+  },
+  "visibleMastTransforms": {
+    "passed": 20,
+    "headsPassed": 40,
+    "maxPositionErrorM": 0,
+    "maxBasisError": 0,
+    "root59Actual": [
+      649.8424,
+      -20.01956,
+      266.2995
+    ],
+    "root59RingRays": 16,
+    "root59ShaftHits": 4,
+    "root59OriginalColliderOverlaps": 0
+  },
+  "actualWestAsphaltAB": {
+    "source": "Exact same camera, stage75 vs stage76 actual JPEG. Asphalt-only screen ROI x540..730,y590..710; away from markings.",
+    "before": {
+      "mean": 78.392,
+      "std": 3.225,
+      "adjacentDifference": 2.691
+    },
+    "after": {
+      "mean": 96.967,
+      "std": 1.438,
+      "adjacentDifference": 1.034
+    }
+  },
+  "cleanStandaloneCandidate": {
+    "commit": "70866eed153db9f3a4d7cfd4c9f83c29cd292a0a",
+    "exactTree": "b5318e3725c010eb99c465aa32411ebd052bbbf1",
+    "archiveFiles": 4607,
+    "archiveSHA256": "1c44b267f556a50f8ea9f44839a27886af662fcef13df380c01f4c161aadc019",
+    "crc": "PASS",
+    "treeHash": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "editorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true"
+  },
+  "jpgHashes": [
+    [
+      "01-plan.jpg",
+      "3c1d789172e63a8dc7b210bb907748758dd56cbb4c98c5345d46ed8f99d5c4f6"
+    ],
+    [
+      "02-west-upper-day.jpg",
+      "e868a9edc7cc59d06ae7198a27cd53c5056f6efd1994bb27e2fce1b20f913172"
+    ],
+    [
+      "03-lower-shoulder-day.jpg",
+      "23929a206d7aec1e2d6f6231892b579f4a32e52c2a811f0627dbc46d8deea494"
+    ],
+    [
+      "04-tunnel-night.jpg",
+      "126bbd53973e64e3a5cac428a65ebe3655a8cb401497701ec5f2f6ab039d9d4e"
+    ],
+    [
+      "05-west-approach-day.jpg",
+      "096a1b9f0eed30e5721b783aa6e15739edc11f923d763368d7b28903c0db9586"
+    ],
+    [
+      "06-west-approach-night.jpg",
+      "dc6be65e9a31f6c7a7d4aee6ea3ce7805355aa4c325134eba3fe55eff55d542c"
+    ]
+  ]
+}

@@ -3,6 +3,8 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+**Hratelná větev: kontrolovaná etapa75, 7ddf1da98b11b2439630fb13f199f4bd8111ed5c.** Přesný čistý ZIP a kompletní skutečné fyzické/grafické kontroly prošly. Zdrojová pracovní etapa76 níže.
+
 ## Pracovní etapa 76 – původní asfalt přes celý Rubikův nájezd
 Etapa75 skutečné A/B bez zelených výstupků (473/155→0/0 ve dvou stejných výřezech), hladší značení; nově 180–230m přechod původní asfaltové textury ROADKIT243 namísto šachovnicového fallbacku u všech čtyř ramp. Skutečný renderer test 20 instancí/40 hlav, znovu grafika a kontrolovaná QA.
  
