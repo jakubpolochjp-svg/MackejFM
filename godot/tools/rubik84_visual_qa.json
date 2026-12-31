@@ -1,0 +1,63 @@
+{
+  "ciRun": 52918665605,
+  "ciJob": 163833260918,
+  "renderer": "X11 Mesa llvmpipe Compatibility",
+  "exactCandidate": "5cc64f5568a9f119b3f1cc09331bf5f6d98db317",
+  "zipSHA256": "b884caaa3d02005aafc097380779fac9e0f290314994c7c76af15d0e6268934b",
+  "exactTree": "1708292c7a37c9a6161e1d98b8e1a549191f03ca",
+  "files": 4703,
+  "exactArchiveChecksPass": true,
+  "exactMainCheck": true,
+  "exactPaintPhysicalCheck": {
+    "rays": 190,
+    "minOffsetM": 0.02749633789062,
+    "maxOffsetM": 0.02844905853271,
+    "positionErrorM": 0,
+    "failures": []
+  },
+  "actualVisual": {
+    "imageSize": [
+      1280,
+      720
+    ],
+    "planROI": "world projected within 0.32m of each confirmed centerline, same camera at X510 Z234 and size62m, JPEG RGB",
+    "brightRule": "after minus before mean RGB >10 / >20 / >40",
+    "strokePixels": {
+      "C1": [
+        125,
+        103,
+        73
+      ],
+      "C2": [
+        125,
+        125,
+        98
+      ],
+      "C3": [
+        124,
+        124,
+        95
+      ],
+      "W1": [
+        115,
+        108,
+        80
+      ],
+      "W2": [
+        128,
+        128,
+        99
+      ]
+    },
+    "outside2mPixels": 908041,
+    "outsideRGBChangeOver12": 0,
+    "outsideMeanAbsoluteRGB": 0.18564800488083688,
+    "imageSHA256": {
+      "01-paint-plan-after.jpg": "e19d78517e78687a3ae57c374d019e32e27b89fdd0a3265f4e93633a5553eda5",
+      "02-paint-driver-after.jpg": "ea5f3e3cbeeda740bc324815ada140b26fff5b3d644e8c38433f9ca3228f4e38",
+      "01-paint-plan-before.jpg": "bf7af7e63955273b36b5966b69f295b688e092c646099b53e3ff8544943ced81",
+      "02-paint-driver-before.jpg": "4c106af6dd4890ffc931dc9ba0f7cd37be15337cf16b827f33d67d8b3bbef5c8"
+    }
+  },
+  "fullRegression": "Pending; actual local exact runtime compared with clean archive; only two prior QA JSON docs differ."
+}
