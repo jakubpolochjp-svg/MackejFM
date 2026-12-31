@@ -1,5 +1,5 @@
 extends RefCounted
-# Exact verified high, single-sheet exterior roof surfaces on eleven existing
+# Exact verified high, single-sheet exterior roof surfaces on fourteen existing
 # original square models. Only exact source downward normals and clockwise
 # index order corrected, preserving all position/UV/color/material/physics.
 # Vertex and triangle gates are pinned to source file hashes and exact listed
@@ -7,7 +7,7 @@ extends RefCounted
 static var REGISTRY:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_roof_orientation.fm"))
 static func oriented(id:String,parts:Array)->Array:
 	if not REGISTRY.has(id):return parts
-	var row=REGISTRY[id];var part:int=int(row.part)
+	var row=REGISTRY[id];var part:int=int(row.part);var limit=float(row.get("minAbsNormalY",.8))
 	assert(FileAccess.get_sha256("res://world/"+id+".fm")==row.sha,id)
 	var out=parts.duplicate(false);var entry=out[part].duplicate(false);var arrays=entry[0].duplicate(false)
 	var p:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX];var src_n:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
@@ -18,7 +18,7 @@ static func oriented(id:String,parts:Array)->Array:
 		for t in range(int(r[0]),int(r[0])+int(r[1])):
 			assert(not selected.has(t),id);selected[t]=true
 			var k=t*3;var a=ix[k];var b=ix[k+1];var c=ix[k+2]
-			assert(src_n[a].y<-.8 and src_n[b].y<-.8 and src_n[c].y<-.8 and minf(p[a].y,minf(p[b].y,p[c].y))>7.,id)
+			assert(src_n[a].y<-limit and src_n[b].y<-limit and src_n[c].y<-limit and minf(p[a].y,minf(p[b].y,p[c].y))>7.,id)
 			ix[k+1]=c;ix[k+2]=b;count+=1
 			for i in [a,b,c]:changed[i]=true
 	assert(count==int(row.flip) and changed.size()==int(row.normalVertices),id)
