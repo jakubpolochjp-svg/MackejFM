@@ -2,9 +2,13 @@ extends SceneTree
 # Actual main-scene roof and side support at every quarter-metre center.
 # New geometry only in verified original missing strips, not the road.
 func _init():call_deferred("run")
-func cast(g,a,b):
+func cast(g,a,b,wall_only=false):
 	var excluded=[g.player.get_rid(),g.car.get_rid()]
 	if g.streetlights.has_node("RubikSO401SupportedMasts"):excluded.append(g.streetlights.get_node("RubikSO401SupportedMasts").get_rid())
+	# Stage67 deliberately installed real rails ahead of the wall. Only
+	# horizontal wall-depth probes exclude that body; roof and root rays
+	# still test the true live floor. Rail collision has its own test.
+	if wall_only and g.has_node("RubikWestEndRails"):excluded.append(g.get_node("RubikWestEndRails").get_rid())
 	var q=PhysicsRayQueryParameters3D.create(a,b,5,excluded);q.hit_back_faces=true
 	return g.get_world_3d().direct_space_state.intersect_ray(q)
 func run():
@@ -35,7 +39,7 @@ func run():
 				var a=p+direction*sign_*2.0
 				a.y=(r.topY+r.baseY)*.5
 				var b=a-direction*sign_*2.4
-				var hit=cast(g,a,b)
+				var hit=cast(g,a,b,true)
 				if not hit.is_empty() and hit.collider==body:side_count+=1
 				else:
 					side_miss.append([w.wall,r.stationM,String(hit.collider.name) if not hit.is_empty() else "miss",r.topY-r.baseY])
