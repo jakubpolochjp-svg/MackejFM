@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 93 – Rekonstrukce 157 budov Frýdku
+Na všech 157 zbývajících parcelách z přehledu tools/audit216.json přibyly samostatné herní modely. Celý seznam tak pokrývá 59 verzí z HTML a 157 rekonstrukcí. Původní pracovní GLB mají neuzavřené připomínky a nejsou součástí vydání. Rekonstrukce využívají barevné vzorky z podkladů DOT a geometrii ověřených herních bloků. Zachovávají jejich střechy, základy a kolize. Okna, římsy, výlohy a neprůchozí vstupy jsou přibližné. U pěti méně doložených objektů vychází počet oken z původního členění bloku. U domu na třídě T. G. Masaryka 493 jsou tři obloukové výlohy a okrové horní patro.
+
+Celkem hra obsahuje 1 192 samostatných modelů budov. Maska pro přepínání vzdálených bloků a blízkých domů má 2 048 pozic. Větší vzdálenost vynechává drobné prvky fasád. Kontrola tools/test_rebuilt93.gd testuje načtení, přepínání, počty trojúhelníků, textury a paprsek na každé parcele. Neověřuje pěší průchod kolem každé stěny. Ve zdrojové větvi jsou podklady pro opakované sestavení v tools/rebuild93 a srovnání v screenshots/93. Vlevo je verze 92, vpravo 93. Snímky vznikly v Godotu 4.7.2 při softwarovém vykreslování. FPS ve Windows nejsou změřené.
+
 ## 92 – Původní budovy Frýdku a Místku
 V okolí náměstí Svobody se načítá 38 dalších původních modelů včetně Avionu. Ve Frýdku přibylo 59 původních modelů na parcelách z přehledu DOT, například M. Chasáka 3142 a Jana Čapka 3086. Zdrojem je geometrie a deset sdílených textur ze scény outerWorld v HTML verzi 6b850305d2e2577cb0122dd980fc13686f739123. Část domů používá obecné textury z HTML. Celkem přibylo 26 598 trojúhelníků ve streamovaných modelech. Ve větší vzdálenosti zůstávají původní zjednodušené budovy. Kolize stále používají původní tvary, výška střechy kolize se může lišit od vizuálního modelu.
 

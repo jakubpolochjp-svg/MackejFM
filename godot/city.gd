@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="92 • 31.12.2026"
+const BUILD_LABEL="93 • 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -527,7 +527,7 @@ var resident={}
 var castle_shadow_spec:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_castle_shadow.fm")) if FileAccess.file_exists("res://world/zamecke_castle_shadow.fm") else {}
 var castle_shadow_mesh:ArrayMesh=null
 
-var replacement_mask=Image.create(1024,1,false,Image.FORMAT_R8)
+var replacement_mask=Image.create(2048,1,false,Image.FORMAT_R8)
 var replacement_texture=ImageTexture.create_from_image(replacement_mask)
 var mask_dirty=false
 # Reviewed adjacent model groups switch from fallback to detailed exteriors
