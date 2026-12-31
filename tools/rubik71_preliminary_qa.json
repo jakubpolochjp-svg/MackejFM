@@ -1,0 +1,131 @@
+{
+  "source": "Actually run complete stage71 physical regression; 56/56 live routes, walk and rail tests, 165 covered underside rays. No actual graphical rendering.",
+  "stage70CandidateFaces": 2653,
+  "stage70CandidateAreaM2": 1213.426531303383,
+  "stage71ReleasedFaces": 107,
+  "stage71ReleasedAreaM2": 138.70668026804927,
+  "totalExactSourceCollisionFaces": 2760,
+  "totalExactSourceAreaM2": 1352.1332115714324,
+  "totalActualSupportRays": 11040,
+  "stage70SupportedRays": 10612,
+  "stage71HeldSupportRays": 428,
+  "stage70BarrierPasses": 52,
+  "stage70BarrierFailures": 4,
+  "stage71BarrierPasses": 56,
+  "stage71BarrierFailures": 0,
+  "remainingThreeS8Undersides": "Not installed, because directly underneath exact upper coping 0.45m above; 165 actual upper support rays pass max 0.000003052m.",
+  "actualLogs": {
+    "stage70a-probes.log": [
+      "ORIGINAL SUPPORT 8 source triangles 1847.0 rays 7388 added 7388 other near surface 0 max delta 0.0533504486084 exact visual vertex error 0.0",
+      "ORIGINAL SUPPORT MATRIX 7388 failures 0 examples []"
+    ],
+    "stage70b-probes.log": [
+      "ORIGINAL SUPPORT 8 source triangles 1847.0 rays 7388 added 7388 other near surface 0 max delta 0.0533504486084 exact visual vertex error 0.0",
+      "ORIGINAL SUPPORT 10 source triangles 806.0 rays 3224 added 3173 other near surface 51 max delta 0.08382225036621 exact visual vertex error 0.0",
+      "ORIGINAL SUPPORT MATRIX 10612 failures 0 examples []"
+    ],
+    "stage70-edge-B-30.log": [
+      "ORIGINAL BARRIER MATRIX 30 passed 26 of 28 failures [[-60.4, 1.0, \"start gap\"], [-45.7, 1.0, 0, 0, 2, -1.01362538337708, -0.30085945129395, [\"RubikLegacyPlate\"]]]"
+    ],
+    "stage70-edge-B-60.log": [
+      "ORIGINAL BARRIER MATRIX 60 passed 26 of 28 failures [[-60.4, 1.0, \"start gap\"], [-45.7, 1.0, 0, 0, 2, -0.97558963298798, -0.34884834289551, [\"RubikLegacyPlate\"]]]"
+    ],
+    "stage70-west-30.log": [
+      "WEST RAIL MATRIX 30 new rays 650 original joint rays 0 actual barrier tests 8 failures []"
+    ],
+    "stage70-west-60.log": [
+      "WEST RAIL MATRIX 60 new rays 650 original joint rays 0 actual barrier tests 8 failures []"
+    ],
+    "stage70-walk-30.log": [
+      "WALK51 MATRIX 30 Hz passed 64 m 1217.09918007255 failed []"
+    ],
+    "stage70-walk-60.log": [
+      "WALK51 MATRIX 60 Hz passed 64 m 1215.61400666833 failed []"
+    ],
+    "stage70-liveped-30.log": [
+      "LIVE WALK MATRIX 30 seconds 1200 local routes 4 peak 4 phase ticks 6732 ped phases 10 ped waits 100523 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 13425 late exits 34 vehicle entries [30, 29, 18, 20] late [15, 14, 10, 10] upper moving 31576 lower moving 10456 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []"
+    ],
+    "stage70-liveped-60.log": [
+      "LIVE WALK MATRIX 60 seconds 1200 local routes 4 peak 4 phase ticks 13456 ped phases 10 ped waits 200611 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 26882 late exits 34 vehicle entries [30, 29, 18, 19] late [13, 14, 9, 8] upper moving 61359 lower moving 21579 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []"
+    ],
+    "stage71-route-capture.log": [
+      "HELD ROUTE PHYSICAL 107 triangles 706 rays 0 misses"
+    ],
+    "stage71-held-probes.log": [
+      "HELD ASPHALT SUPPORT 10 source triangles 107.0 rays 428 added 380 other near surface 48 max delta 0.0958137512207 exact visual vertex error 0.0",
+      "HELD ASPHALT SUPPORT MATRIX 428 failures 0 examples []"
+    ],
+    "stage71-edge-30.log": [
+      "ORIGINAL BARRIER MATRIX 30 passed 28 of 28 failures []"
+    ],
+    "stage71-edge-60.log": [
+      "ORIGINAL BARRIER MATRIX 60 passed 28 of 28 failures []"
+    ],
+    "stage71-final-test_rubik71_three_held_undersides.log": [
+      "THREE HELD UNDERSIDES 165 actual upper support rays max delta 0.00000305175781 failures []"
+    ],
+    "stage71-final-lighting-B.log": [
+      "RUBIK SO401 20 masts 40 heads 4408 ordinary 160 support of which exact restored 18; 20 shaft max delta 0.0108528137207 light peak 6 high 6 failures []"
+    ],
+    "stage71-final-live-car-60.log": [
+      "LIVE MATRIX car passed 14 m 5062.85999636191 failed [] peak NPC 14 walkers 13 yield 95804 contacts 0 core peak 8 core moving samples 142829 minimum NPC m 2.6094081401825 driver red waits 40385 signal violations 0 pedestrian overlap 0 north turn yields 44541"
+    ],
+    "stage71-final-test_rubik67_west_rails-30.log": [
+      "WEST RAIL MATRIX 30 new rays 650 original joint rays 0 actual barrier tests 8 failures []"
+    ],
+    "stage71-final-test_rubik50_support.log": [
+      "SUPPORT probes 11207 missing 0 deviations over .45m 0 maxhit 0.26337432861328 light poles removed 12"
+    ],
+    "stage71-final-test_rubik48_train.log": [
+      "PASS Rubik railway actual train both ways; clearance checks 231 roof 4.02500009536743 road surface above 5.70309066772461 m"
+    ],
+    "stage71-final-test_rubik50_tunnel.log": [
+      "PASS 16 continuous portal wall collision rays; central island signal poles absent"
+    ],
+    "stage71-final-test_rubik57_live-60.log": [
+      "LIVE WALK MATRIX 60 seconds 1200 local routes 4 peak 4 phase ticks 13456 ped phases 10 ped waits 200611 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 26882 late exits 34 vehicle entries [30, 29, 18, 19] late [13, 14, 9, 8] upper moving 61359 lower moving 21579 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []"
+    ],
+    "stage71-final-live-car-30.log": [
+      "LIVE MATRIX car passed 14 m 5062.97609002251 failed [] peak NPC 14 walkers 13 yield 50921 contacts 0 core peak 8 core moving samples 74982 minimum NPC m 2.60562109947205 driver red waits 18308 signal violations 0 pedestrian overlap 0 north turn yields 16885"
+    ],
+    "stage71-final-test_rubik51_walks-30.log": [
+      "WALK51 MATRIX 30 Hz passed 64 m 1217.10234436393 failed []"
+    ],
+    "stage71-final-test_rubik51_walks-60.log": [
+      "WALK51 MATRIX 60 Hz passed 64 m 1215.61459479854 failed []"
+    ],
+    "stage71-final-test_rubik51_bridge_edges-30.log": [
+      "BRIDGE EDGE 30 Hz passed 24 rays 96 failed []"
+    ],
+    "stage71-final-live-motorcycle-30.log": [
+      "LIVE MATRIX motorcycle passed 14 m 5061.74253423844 failed [] peak NPC 14 walkers 13 yield 25155 contacts 0 core peak 8 core moving samples 49765 minimum NPC m 2.63813185691833 driver red waits 10255 signal violations 0 pedestrian overlap 0 north turn yields 6364"
+    ],
+    "stage71-final-test_rubik63_active_exit_drives-60.log": [
+      "ACTIVE EW DRIVE MATRIX 60 checked 4 meters 2769.68450860027 failures []"
+    ],
+    "stage71-final-test_rubik57_live-30.log": [
+      "LIVE WALK MATRIX 30 seconds 1200 local routes 4 peak 4 phase ticks 6732 ped phases 10 ped waits 100523 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 13425 late exits 34 vehicle entries [30, 29, 18, 20] late [15, 14, 10, 10] upper moving 31576 lower moving 10456 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []"
+    ],
+    "stage71-final-test_rubik51_bridge_edges-60.log": [
+      "BRIDGE EDGE 60 Hz passed 24 rays 96 failed []"
+    ],
+    "stage71-final-test_rubik65_root59.log": [
+      "ROOT59 intended (649.8424, -20.01956, 266.2995) actual renderer transform unobservable in headless ring 16 max 0.00714874267578 shaft directional hits 4 original collider overlap 0 failures []"
+    ],
+    "stage71-final-test_rubik63_active_exit_drives-30.log": [
+      "ACTIVE EW DRIVE MATRIX 30 checked 4 meters 2769.84341691714 failures []"
+    ],
+    "stage71-final-test_rubik66_tunnel_lights.log": [
+      "TUNNEL FIXTURES 12 actual lens contacts 12 base wall hits; max front delta 0.00002484941483 road clearance 2.85256019592282 solid parts 24 pools 6 failures []"
+    ],
+    "stage71-final-live-motorcycle-60.log": [
+      "LIVE MATRIX motorcycle passed 14 m 5061.49445471011 failed [] peak NPC 14 walkers 13 yield 57362 contacts 0 core peak 8 core moving samples 107426 minimum NPC m 2.65703272819519 driver red waits 27574 signal violations 0 pedestrian overlap 0 north turn yields 12812"
+    ],
+    "stage71-final-test_rubik67_west_rails-60.log": [
+      "WEST RAIL MATRIX 60 new rays 650 original joint rays 0 actual barrier tests 8 failures []"
+    ]
+  },
+  "actualVehicleCompletedRoutes": 56,
+  "actualFinalVehiclePassLines": 56,
+  "actualVehicleMeters": 20249.07307533297
+}

@@ -3,6 +3,39 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Kontrolované vydání 75 – skutečné rendery a materiálové mezery
+Etapa73 úplný fyzický PASS 56 jízd a ostatní regrese, skutečné grafické záběry ukázaly zbývající zelené výstupky u spodní zdi a zubaté generické značení. Vnější rampy 220 řezů/3520 paprsků a 176 skutečných pěších pokusů bez propadu; žádný nový smyšlený násep. Materiálová maska přesných původních 234,083 m² spodních pásů a lokální vyhlazení pruhů; skutečné grafické A/B potvrdilo odstranění zelených výstupků a plynulejší značky. Úplná fyzická regrese 56/56 a skutečné grafické A/B PASS. Nadále nejde o zaměřené současné provedení celé zóny; cílový Windows výkon není změřen. 
+ 
+## Pracovní etapa 73 – fyzický celoplošný re-audit
+64 oříznutých přesných původních ploch mimo trasy, 15,126 m², 256 skutečných paprsků. 2,571 m² ve swept koridoru nepřidáno, protože 200 skutečných paprsků prokazuje již funkční podlahu. Nový úplný audit 792 spodních ploch/3168 paprsků bez nedostatku; opakovaný audit 2799 původních horních ploch/11196 paprsků má pouze tři překryté prokazatelně podpírané spodní plochy. 68 skutečných dolních bariér PASS. Nadále skutečná grafika a plná regrese, nepřeskakovat jinam.
+ 
+## Pracovní etapa 72 – spodní pásy stěn
+Skutečné spodní svodidlo 68/68 fyzických pokusů, 792 původních viditelných ploch/3168 paprsků. 137 přesných původních ploch/souhlasných kolizí 34,90 m² a 548 podpůrných kontrol bez výpadku. 30 blízkých trase stále drženo; cílený ořez po přesném prostorovém posouzení. Stožáry původní i nová krycí fyzika skutečně zkontrolovány, 160/160. Práce stále Rubikova.
+ 
+## Pracovní etapa 71 – fyzická návaznost původních čtyř ramp
+Audit 2799 ploch původního vizuálu, 11196 skutečných paprsků. 2760 přesně shodných kolizních trojúhelníků (1352,13 m²), bez dalšího viditelného modelu a bez změny zdrojového vizuálu, 11040 kontrol skutečného podkladu. Na původních okrajích dvě vady z 28 stanic (2× každá), následně po skutečném ověření 706 sousedních jízdních vzorků opraveny: všech 56 hráčských pokusů 30/60 prošlo, příčné paprsky skutečná zábradlí a boční kontakt zvýšené římsy. Tři překryté spodní plochy zatím drženy, dokončit jejich kontrolu a živé regrese, skutečnou grafiku; nepřecházet jinam.
+
+## Pracovní etapa 68 – chybějící zádržné systémy a propad R2
+42,144 m modrých a 39,319 m šedých chybějících svodidel, přesné původní navázání, 1300 skutečných fyzikálních paprsků PASS. První pěší test odhalil skutečný propad před železnou zábranou; doplněna měřená podpora chybějícího západního asfaltu a přesná fyzická podpora existující vizuální části. 16/16 nových pokusů, max pokles 4,8 mm oproti 334 mm; 345 skutečných podpůrných paprsků bez miss. Dále celý původní povrch10 podél zbývajících náběhů a skutečné grafické ověření, žádná nová zóna.
+
+## Pracovní etapa 66 – 12 viditelných podjezdových svítidel
+Všech 12 starých ilustrativních čoček zcela skrytých za skutečnou stěnou; přesné světelné kotvy na povrchu, 24 shodných kolizních boxů nad průjezdným profilem, potvrzeno 12/12 fyzických zásahů a 12/12 původních stěn. Všech 20 SO401 světel, 56/56 živých jízd po nových svítidlech. Skutečný grafický běh stále nedostupný.
+
+## Pracovní etapa 65 – 20 fyzicky podložených SO401 bodů
+Poslední přesný bod 59 na původní nerovné ilustrační římse: 1517 skutečných průřezových paprsků, doložená šířka 1,6m a příčný sklon, lokální drobná korekce jen v ploše patky. 288 přesně párovaných nových viditelných a kolizních ploch, původní solid stěny a zábradlí bitově beze změny. 20/20 stožárů, 40 hlav; fyzické testy patky prošly. Celá živá regrese a skutečný grafický běh před stabilním vydáním, pokračovat Rubikova.
+
+## Pracovní etapa 64 – 2025 konkrétní obraz povrchu, fyzické regrese
+Září 2025 potvrzuje svisle zvětralý neutrální beton a část velkého modrého nápisu; pouze změřená relativní barevná variace, vlastní procedurální materiál, žádné kopírování obrazových dat. GLES3 materiálový proužek a skutečný Godot main/kolizní test PASS, grafická scéna stále neověřena. Celá živá matice etapy63 56 jízd, 128 pěších průchodů a 8 dlouhých aktuálních E/W jízd ověřena. Poslední stožár59 stále nepodložen na schodovité římsové geometrii, nápis/znak bez ověření celého umístění a oprávnění k použití. Dále Rubikova, nejdřív skutečná grafika a přesnost římsy; žádná jiná oblast.
+
+## Pracovní etapa 63 – chybějící západní ukončení R2/R3
+Podle zeleného registrovaného půdorysu, souvislého koncového fragmentu a skutečných pohledů vytvořeny jen chybějící části 50,355 m², přesná shodná fyzická a vizuální geometrie. Dvě nově fyzicky podložené projektové lampy, celkem 19/20; poslední kořen59 ještě čeká na podloženou opravu nerovné římsy. Fyzické lokální testy a stará podpůrná regrese prošly; kompletní živé jízdy a skutečná grafika před stabilním vydáním. Rubikova stále priorita.
+
+## Pracovní etapa 61 – 49 odvozených spár stěn z PDPS
+Čtyři skutečné vektorové pohledy, 20mm projektová šířka spár, jemně hlazený beton, materiál pouze na doložených plochách 4/5. Nezávislý GLES3 compile/render materiálového proužku PASS; skutečný Godot vizuální běh zatím blokován. 49+98 skutečných fyzikálních paprsků bez miss. Fyzické regrese etapy60 56 jízd a 128 pěších průchodů PASS; tři stožáry podrženy. Nadále Rubikova, nejdřív grafické ověření, skutečné náběhy a případná přesná výmalba doložená aktuálními snímky.
+
+## Pracovní etapa 60 – přesné stožáry a skutečné patky
+SO401 D401-1/2/3: 20 projektových bodů dvouramenných 12m lamp, 17 bezpečně podepřených stávajícím vizuálním povrchem, 34 hlav, 3 pozice pozastaveny. Fyzický test všech nových stožárů a 136 paprsků patky, 5 starých generovaných lamp odstraněno, stejný omezený fond nočních světel. Vydání až po fyzické regresi a skutečné grafické kontrole; další Rubikova: tři nepodložené body, původní viditelná římsa, přesné pracovní spáry a nátěry podle doložených podkladů (nikoliv domy/nové zóny).
+
 ## Etapa 59 – všech 14 předání Rubikovy do města
 Osm nových východních/západních předání do původních městských tras, šest N/S zachováno. Reálné podložené jízdní dráhy, skutečné předání i souběžné slučování NPC, hráčův fyzický průjezd dlouhých úseků, živá pěší síť ověřena. Pokračovat ověřením konečné jízdní matice a čistého samostatného ZIPu; další Rubikova: konstrukční a světelné detaily proti veřejným výkresům, doložené současné fotografie, nikoliv domy ani nové zóny. Přesná zakázka ŘSD nalezena, skutečná PDPS estakády ještě nezískána.
 

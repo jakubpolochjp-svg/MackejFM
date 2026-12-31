@@ -1,0 +1,70 @@
+{
+  "source": "Actual stage66 full live player matrix at 30/60 physics Hz. No Godot graphical scene verification.",
+  "livePlayer": [
+    {
+      "vehicle": "car",
+      "physicsHz": 30,
+      "passed": 14,
+      "meters": 5062.91144613658,
+      "yieldSamples": 37782,
+      "contacts": 0,
+      "redWaits": 13405,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 12804
+    },
+    {
+      "vehicle": "car",
+      "physicsHz": 60,
+      "passed": 14,
+      "meters": 5062.77097642157,
+      "yieldSamples": 101759,
+      "contacts": 0,
+      "redWaits": 39119,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 37984
+    },
+    {
+      "vehicle": "motorcycle",
+      "physicsHz": 30,
+      "passed": 14,
+      "meters": 5062.48445296783,
+      "yieldSamples": 23971,
+      "contacts": 0,
+      "redWaits": 10751,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 5762
+    },
+    {
+      "vehicle": "motorcycle",
+      "physicsHz": 60,
+      "passed": 14,
+      "meters": 5061.31421769289,
+      "yieldSamples": 35681,
+      "contacts": 0,
+      "redWaits": 15068,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 11546
+    }
+  ],
+  "totals": {
+    "passed": 56,
+    "meters": 20249.48109321887,
+    "yieldSamples": 199193,
+    "contacts": 0,
+    "redWaits": 78343,
+    "signalViolations": 0,
+    "pedestrianOverlaps": 0,
+    "northTurnYields": 68096
+  },
+  "tunnelFixtures": 12,
+  "actualLensContacts": 12,
+  "actualWallBaseHits": 12,
+  "maxFrontDeltaM": 2.484941483e-05,
+  "minRoadClearanceM": 2.85256019592282,
+  "solidParts": 24,
+  "unchangedLightPool": 6
+}

@@ -1,0 +1,30 @@
+{
+  "source": "Actual main scene original horizontal coping/shoulder floor audit over 11196 rays. Source face exact triangle order verified. Conservative route-sample 3D clearance classification; no new geometry.",
+  "structuresSHA256": "68b89a532e4d93152aaa15ce765926dc5159cfd358ddabfc69c2a7f147be96e5",
+  "summary": {
+    "8": {
+      "suspect": 1850,
+      "safeCandidate": 1847,
+      "safeCandidateAreaM2": 345.6190435356111,
+      "held": 3,
+      "heldAreaM2": 0.2725964933633804,
+      "note": "Not installed; independent actual collision and route checks still required."
+    },
+    "10": {
+      "suspect": 913,
+      "safeCandidate": 806,
+      "safeCandidateAreaM2": 867.8074877677718,
+      "held": 107,
+      "heldAreaM2": 138.70668026804927,
+      "note": "Not installed; independent actual collision and route checks still required."
+    }
+  },
+  "totalAuditFaces": 2799,
+  "actualRays": 11196,
+  "suspectFaces": 2763,
+  "safeCandidates": 2653,
+  "held": 110,
+  "candidateAreaM2": 1213.426531303383,
+  "runtimeInstalled": false,
+  "note": "No new physical surfaces installed in stage69. Candidates require actual collision and full regressions. Several hundred source surfaces are visual-only despite actual rendered level above current physics; proceed conservatively."
+}

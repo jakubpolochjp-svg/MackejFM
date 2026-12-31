@@ -1,0 +1,250 @@
+{
+  "source": "Exact original stage50 visual planes clipped outside continuous same-level car 1.65m and walk .60m corridors. Held in-corridor portions remain unmodified; no runtime installation or actual test yet.",
+  "shouldersSHA256": "bb029f29ca70daa710d32ca9674bbc4aa28d8c08b38767e6d20108ccdca90f64",
+  "collisionSHA256": "e802d8351f058f5c1c20eeda7ba1ad1aa10ac63c934d90f9d5b161869438cf05",
+  "triangleCount": 64,
+  "retainedAreaM2": 15.125764185680339,
+  "remainingAreaM2": 2.5713663677440195,
+  "rows": [
+    {
+      "triangle": 402,
+      "originalAreaM2": 0.7651805290952325,
+      "retainedAreaM2": 0.5207865572217449,
+      "remainingAreaM2": 0.24439397187348755,
+      "triangleCount": 2,
+      "first": 0
+    },
+    {
+      "triangle": 404,
+      "originalAreaM2": 0.7652167743071914,
+      "retainedAreaM2": 0.5314742916174284,
+      "remainingAreaM2": 0.23374248268976294,
+      "triangleCount": 4,
+      "first": 2
+    },
+    {
+      "triangle": 406,
+      "originalAreaM2": 0.7652167743071914,
+      "retainedAreaM2": 0.5419113192372226,
+      "remainingAreaM2": 0.2233054550699688,
+      "triangleCount": 2,
+      "first": 6
+    },
+    {
+      "triangle": 408,
+      "originalAreaM2": 0.7651720033027232,
+      "retainedAreaM2": 0.552066674042097,
+      "remainingAreaM2": 0.2131053292606262,
+      "triangleCount": 2,
+      "first": 8
+    },
+    {
+      "triangle": 410,
+      "originalAreaM2": 0.7652082480490208,
+      "retainedAreaM2": 0.562020615445768,
+      "remainingAreaM2": 0.2031876326032528,
+      "triangleCount": 4,
+      "first": 10
+    },
+    {
+      "triangle": 430,
+      "originalAreaM2": 0.7332070828415453,
+      "retainedAreaM2": 0.6099477303755352,
+      "remainingAreaM2": 0.12325935246601016,
+      "triangleCount": 2,
+      "first": 14
+    },
+    {
+      "triangle": 432,
+      "originalAreaM2": 0.7236143378540874,
+      "retainedAreaM2": 0.6065687674300921,
+      "remainingAreaM2": 0.11704557042399522,
+      "triangleCount": 2,
+      "first": 16
+    },
+    {
+      "triangle": 436,
+      "originalAreaM2": 0.7044505798257887,
+      "retainedAreaM2": 0.5995520948827444,
+      "remainingAreaM2": 0.10489848494304432,
+      "triangleCount": 2,
+      "first": 18
+    },
+    {
+      "triangle": 438,
+      "originalAreaM2": 0.6948049189522862,
+      "retainedAreaM2": 0.5958440165848994,
+      "remainingAreaM2": 0.09896090236738686,
+      "triangleCount": 2,
+      "first": 20
+    },
+    {
+      "triangle": 440,
+      "originalAreaM2": 0.6852220203727484,
+      "retainedAreaM2": 0.5921022420239291,
+      "remainingAreaM2": 0.09311977834881924,
+      "triangleCount": 2,
+      "first": 22
+    },
+    {
+      "triangle": 460,
+      "originalAreaM2": 0.6000074269250035,
+      "retainedAreaM2": 0.5531079752662938,
+      "remainingAreaM2": 0.04689945165870968,
+      "triangleCount": 2,
+      "first": 24
+    },
+    {
+      "triangle": 462,
+      "originalAreaM2": 0.5937310084700584,
+      "retainedAreaM2": 0.5498124566272529,
+      "remainingAreaM2": 0.043918551842805575,
+      "triangleCount": 2,
+      "first": 26
+    },
+    {
+      "triangle": 466,
+      "originalAreaM2": 0.5811885306611657,
+      "retainedAreaM2": 0.5430070185517127,
+      "remainingAreaM2": 0.038181512109452975,
+      "triangleCount": 2,
+      "first": 28
+    },
+    {
+      "triangle": 468,
+      "originalAreaM2": 0.5750037576071918,
+      "retainedAreaM2": 0.5395607945392665,
+      "remainingAreaM2": 0.03544296306792527,
+      "triangleCount": 2,
+      "first": 30
+    },
+    {
+      "triangle": 470,
+      "originalAreaM2": 0.5688181864097714,
+      "retainedAreaM2": 0.5360240743876455,
+      "remainingAreaM2": 0.0327941120221259,
+      "triangleCount": 2,
+      "first": 32
+    },
+    {
+      "triangle": 472,
+      "originalAreaM2": 0.5626657353714108,
+      "retainedAreaM2": 0.5324398246476603,
+      "remainingAreaM2": 0.030225910723750582,
+      "triangleCount": 2,
+      "first": 34
+    },
+    {
+      "triangle": 482,
+      "originalAreaM2": 0.5314084477722645,
+      "retainedAreaM2": 0.5129003637153297,
+      "remainingAreaM2": 0.018508084056934826,
+      "triangleCount": 2,
+      "first": 36
+    },
+    {
+      "triangle": 488,
+      "originalAreaM2": 0.5127709773369133,
+      "retainedAreaM2": 0.5001224576621448,
+      "remainingAreaM2": 0.012648519674768544,
+      "triangleCount": 2,
+      "first": 38
+    },
+    {
+      "triangle": 490,
+      "originalAreaM2": 0.506624402012676,
+      "retainedAreaM2": 0.4957155125851427,
+      "remainingAreaM2": 0.01090888942753332,
+      "triangleCount": 2,
+      "first": 40
+    },
+    {
+      "triangle": 491,
+      "originalAreaM2": 0.5004240381531417,
+      "retainedAreaM2": 0.3688865392916131,
+      "remainingAreaM2": 0.13153749886152866,
+      "triangleCount": 3,
+      "first": 42
+    },
+    {
+      "triangle": 492,
+      "originalAreaM2": 0.5004028985276818,
+      "retainedAreaM2": 0.49113952213158085,
+      "remainingAreaM2": 0.009263376396100975,
+      "triangleCount": 2,
+      "first": 45
+    },
+    {
+      "triangle": 493,
+      "originalAreaM2": 0.49404025776311755,
+      "retainedAreaM2": 0.373437655910572,
+      "remainingAreaM2": 0.12060260185254557,
+      "triangleCount": 1,
+      "first": 47
+    },
+    {
+      "triangle": 495,
+      "originalAreaM2": 0.48772366903722286,
+      "retainedAreaM2": 0.3781286437999637,
+      "remainingAreaM2": 0.10959502523725917,
+      "triangleCount": 1,
+      "first": 48
+    },
+    {
+      "triangle": 497,
+      "originalAreaM2": 0.4815571643412113,
+      "retainedAreaM2": 0.38305558082450136,
+      "remainingAreaM2": 0.09850158351670996,
+      "triangleCount": 2,
+      "first": 49
+    },
+    {
+      "triangle": 498,
+      "originalAreaM2": 0.48154967557638884,
+      "retainedAreaM2": 0.47650309347990155,
+      "remainingAreaM2": 0.005046582096487284,
+      "triangleCount": 2,
+      "first": 51
+    },
+    {
+      "triangle": 499,
+      "originalAreaM2": 0.4753629518672824,
+      "retainedAreaM2": 0.3880122227910516,
+      "remainingAreaM2": 0.08735072907623082,
+      "triangleCount": 1,
+      "first": 53
+    },
+    {
+      "triangle": 500,
+      "originalAreaM2": 0.4753635749220848,
+      "retainedAreaM2": 0.4714553847516683,
+      "remainingAreaM2": 0.003908190170416492,
+      "triangleCount": 2,
+      "first": 54
+    },
+    {
+      "triangle": 501,
+      "originalAreaM2": 0.46913205459713936,
+      "retainedAreaM2": 0.39305053885551994,
+      "remainingAreaM2": 0.07608151574161942,
+      "triangleCount": 3,
+      "first": 56
+    },
+    {
+      "triangle": 502,
+      "originalAreaM2": 0.4691547192633152,
+      "retainedAreaM2": 0.46625459946085146,
+      "remainingAreaM2": 0.002900119802463741,
+      "triangleCount": 2,
+      "first": 59
+    },
+    {
+      "triangle": 504,
+      "originalAreaM2": 0.46290780790150166,
+      "retainedAreaM2": 0.4608756175392051,
+      "remainingAreaM2": 0.002032190362296571,
+      "triangleCount": 3,
+      "first": 61
+    }
+  ]
+}

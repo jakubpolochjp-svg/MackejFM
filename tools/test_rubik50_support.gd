@@ -24,7 +24,19 @@ func run():
 	assert(g.has_node("rubik50_cad_paint"))
 	var raw=FileAccess.get_file_as_bytes("res://world/lights.fm").size()/16
 	var new=FileAccess.get_file_as_bytes("res://world/rubik50_lights.fm").size()/16
-	assert(raw-new==6 and g.streetlights.count==new)
-	print("SUPPORT probes ",total," missing ",missing," deviations over .45m ",off," maxhit ",maxerr," light poles removed ",raw-new)
+	var renew=0
+	if FileAccess.file_exists("res://tools/rubik60_lighting_support.json"):
+		var data60=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik60_lighting_support.json"))
+		renew=data60.removedOldGeneric.size()
+		var count60=int(data60.fixtureCount)
+		if FileAccess.file_exists("res://tools/rubik63_lighting_end_extensions.json"):
+			var e63=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik63_lighting_end_extensions.json"))
+			renew+=e63.removedOldGeneric.size();count60+=int(e63.fixtureCount)
+		if FileAccess.file_exists("res://tools/rubik65_lighting_coping_extension.json"):
+			var e65=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik65_lighting_coping_extension.json"))
+			count60+=int(e65.fixtureCount)
+		assert(g.streetlights.rubik_design_count==count60)
+	assert(raw-new==6 and g.streetlights.count==new-renew)
+	print("SUPPORT probes ",total," missing ",missing," deviations over .45m ",off," maxhit ",maxerr," light poles removed ",raw-new+renew)
 	g.queue_free();await process_frame
 	quit(0 if missing==0 and off==0 else 1)

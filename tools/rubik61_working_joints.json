@@ -1,0 +1,331 @@
+{
+  "source": "Public G2218 11/2018 ZDS/PDPS C201-4.1\u20134.4 short working joint marks, linked to already registered C201-2 plan envelope by normalized projected dimension. The design specifies 20mm rubber-sealed joints. Not present-day as-built or exact surveyed spacing. Transition walls and soffits not assigned joints without evidence.",
+  "widthM": 0.02,
+  "axis": [
+    0.9318169159622531,
+    -0.36292869151748697
+  ],
+  "originXZ": [
+    538.0,
+    295.0
+  ],
+  "walls": [
+    {
+      "wall": "R1",
+      "documentSHA256": "9e38f39c807b03d58b182ce45cc96239037b99368b496e009ec6de95b6fbce76",
+      "drawingLengthM": 107.302,
+      "projectedLengthM": 107.30403551796935,
+      "drawingDimensionVector": 1627,
+      "stationBoundsM": [
+        19.78761175595729,
+        127.09164727392664
+      ],
+      "normalBoundsM": [
+        -9.798700360116703,
+        -2.467063155480297
+      ],
+      "reverse": false,
+      "joints": [
+        {
+          "cadVector": 3227,
+          "elevationDistanceM": 8.098027229367766,
+          "projectedStationM": 27.885792604828342
+        },
+        {
+          "cadVector": 3226,
+          "elevationDistanceM": 16.297646040371625,
+          "projectedStationM": 36.08556696252687
+        },
+        {
+          "cadVector": 3225,
+          "elevationDistanceM": 24.298301752108188,
+          "projectedStationM": 44.08637444662991
+        },
+        {
+          "cadVector": 3224,
+          "elevationDistanceM": 32.29897468859579,
+          "projectedStationM": 52.08719915581075
+        },
+        {
+          "cadVector": 3223,
+          "elevationDistanceM": 40.39699330558804,
+          "projectedStationM": 60.1853713921429
+        },
+        {
+          "cadVector": 3221,
+          "elevationDistanceM": 48.49924921133621,
+          "projectedStationM": 68.28778099761232
+        },
+        {
+          "cadVector": 3220,
+          "elevationDistanceM": 56.4999135354483,
+          "projectedStationM": 76.28859709425426
+        },
+        {
+          "cadVector": 3219,
+          "elevationDistanceM": 64.89848683334394,
+          "projectedStationM": 84.68732971300938
+        },
+        {
+          "cadVector": 3218,
+          "elevationDistanceM": 72.9965140627117,
+          "projectedStationM": 92.78551056188043
+        },
+        {
+          "cadVector": 3217,
+          "elevationDistanceM": 81.19613287371556,
+          "projectedStationM": 100.98528491957896
+        },
+        {
+          "cadVector": 3216,
+          "elevationDistanceM": 89.29839739183926,
+          "projectedStationM": 109.08770313758727
+        },
+        {
+          "cadVector": 3215,
+          "elevationDistanceM": 97.29905310357582,
+          "projectedStationM": 117.08851062169032
+        },
+        {
+          "cadVector": 3214,
+          "elevationDistanceM": 105.29971742768791,
+          "projectedStationM": 125.08932671833226
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "documentSHA256": "0107456a08362db487b093e24198ff6fd2cb061ff079bafaf55350858eb455a6",
+      "drawingLengthM": 105.744,
+      "projectedLengthM": 105.71992866764226,
+      "drawingDimensionVector": 3022,
+      "stationBoundsM": [
+        -128.52099051911367,
+        -22.801061851471406
+      ],
+      "normalBoundsM": [
+        -9.254914448602817,
+        0.037867288635920385
+      ],
+      "reverse": false,
+      "joints": [
+        {
+          "cadVector": 83,
+          "elevationDistanceM": 9.029309196835456,
+          "projectedStationM": -119.49373673443056
+        },
+        {
+          "cadVector": 82,
+          "elevationDistanceM": 17.22891233440426,
+          "projectedStationM": -111.29600013654557
+        },
+        {
+          "cadVector": 81,
+          "elevationDistanceM": 25.22956136537948,
+          "projectedStationM": -103.29717235577748
+        },
+        {
+          "cadVector": 80,
+          "elevationDistanceM": 33.42916450294828,
+          "projectedStationM": -95.09943575789251
+        },
+        {
+          "cadVector": 79,
+          "elevationDistanceM": 41.230850814970864,
+          "projectedStationM": -87.29952540463985
+        },
+        {
+          "cadVector": 78,
+          "elevationDistanceM": 49.430453952539665,
+          "projectedStationM": -79.10178880675487
+        },
+        {
+          "cadVector": 3006,
+          "elevationDistanceM": 57.32951159606941,
+          "projectedStationM": -71.20452928739151
+        },
+        {
+          "cadVector": 77,
+          "elevationDistanceM": 65.52911473363822,
+          "projectedStationM": -63.00679268950651
+        },
+        {
+          "cadVector": 76,
+          "elevationDistanceM": 73.52976376461343,
+          "projectedStationM": -55.00796490873843
+        },
+        {
+          "cadVector": 75,
+          "elevationDistanceM": 81.5304041832296,
+          "projectedStationM": -47.009145738368886
+        },
+        {
+          "cadVector": 3007,
+          "elevationDistanceM": 89.62841593335294,
+          "projectedStationM": -38.91297740188864
+        },
+        {
+          "cadVector": 74,
+          "elevationDistanceM": 97.62907357668722,
+          "projectedStationM": -30.914141010721977
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "documentSHA256": "aeab789a9208bdf3a208f333581d6f41e07f30fb515464475327803d1a04256d",
+      "drawingLengthM": 104.909,
+      "projectedLengthM": 104.63422328926714,
+      "drawingDimensionVector": 2710,
+      "stationBoundsM": [
+        -127.3428767756167,
+        -22.70865348634957
+      ],
+      "normalBoundsM": [
+        8.400318659095964,
+        18.050918770229597
+      ],
+      "reverse": true,
+      "joints": [
+        {
+          "cadVector": 37,
+          "elevationDistanceM": 8.102492685854656,
+          "projectedStationM": -30.78992419612061
+        },
+        {
+          "cadVector": 36,
+          "elevationDistanceM": 16.0991535210723,
+          "projectedStationM": -38.76564024908747
+        },
+        {
+          "cadVector": 35,
+          "elevationDistanceM": 24.100034539135983,
+          "projectedStationM": -46.74556543143535
+        },
+        {
+          "cadVector": 34,
+          "elevationDistanceM": 32.20252722499064,
+          "projectedStationM": -54.82683614120639
+        },
+        {
+          "cadVector": 33,
+          "elevationDistanceM": 40.300773890145095,
+          "projectedStationM": -62.90387195141652
+        },
+        {
+          "cadVector": 32,
+          "elevationDistanceM": 48.39902916791761,
+          "projectedStationM": -70.9809163516866
+        },
+        {
+          "cadVector": 31,
+          "elevationDistanceM": 56.501513241154214,
+          "projectedStationM": -79.06217847139769
+        },
+        {
+          "cadVector": 30,
+          "elevationDistanceM": 64.59976851892672,
+          "projectedStationM": -87.13922287166778
+        },
+        {
+          "cadVector": 29,
+          "elevationDistanceM": 72.7996182392541,
+          "projectedStationM": -95.3175956192411
+        },
+        {
+          "cadVector": 28,
+          "elevationDistanceM": 80.80050786993583,
+          "projectedStationM": -103.29752939164894
+        },
+        {
+          "cadVector": 39,
+          "elevationDistanceM": 88.80138888799952,
+          "projectedStationM": -111.27745457399683
+        },
+        {
+          "cadVector": 27,
+          "elevationDistanceM": 96.80227851868125,
+          "projectedStationM": -119.25738834640467
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "documentSHA256": "e09a15e4f0cb85332f1b8db486ad643c3c29c2e736b04df0731a31d3d764ae97",
+      "drawingLengthM": 105.365,
+      "projectedLengthM": 105.13131281929569,
+      "drawingDimensionVector": 199,
+      "stationBoundsM": [
+        19.65571127832889,
+        124.78702409762458
+      ],
+      "normalBoundsM": [
+        8.072524343045123,
+        15.909042301438623
+      ],
+      "reverse": true,
+      "joints": [
+        {
+          "cadVector": 2966,
+          "elevationDistanceM": 7.962705271256164,
+          "projectedStationM": 116.84197917036897
+        },
+        {
+          "cadVector": 2965,
+          "elevationDistanceM": 16.16669028744147,
+          "projectedStationM": 108.65618962828772
+        },
+        {
+          "cadVector": 2964,
+          "elevationDistanceM": 24.1632599869347,
+          "projectedStationM": 100.67735538011495
+        },
+        {
+          "cadVector": 2963,
+          "elevationDistanceM": 32.26565171840881,
+          "projectedStationM": 92.59293380078519
+        },
+        {
+          "cadVector": 2962,
+          "elevationDistanceM": 40.46540798732443,
+          "projectedStationM": 84.41136362710941
+        },
+        {
+          "cadVector": 2961,
+          "elevationDistanceM": 48.56357097152886,
+          "projectedStationM": 76.33116141618513
+        },
+        {
+          "cadVector": 2960,
+          "elevationDistanceM": 56.66596270300297,
+          "projectedStationM": 68.24673983685537
+        },
+        {
+          "cadVector": 2959,
+          "elevationDistanceM": 64.6625237899763,
+          "projectedStationM": 60.26791418210094
+        },
+        {
+          "cadVector": 2958,
+          "elevationDistanceM": 72.76492413397031,
+          "projectedStationM": 52.18348400935284
+        },
+        {
+          "cadVector": 2957,
+          "elevationDistanceM": 80.76571396821333,
+          "projectedStationM": 44.200438986192935
+        },
+        {
+          "cadVector": 2956,
+          "elevationDistanceM": 89.06284338709035,
+          "projectedStationM": 35.92171162475279
+        },
+        {
+          "cadVector": 2955,
+          "elevationDistanceM": 97.16522650604458,
+          "projectedStationM": 27.83729863884136
+        }
+      ]
+    }
+  ]
+}

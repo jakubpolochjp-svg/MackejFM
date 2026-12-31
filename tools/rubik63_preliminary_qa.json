@@ -1,0 +1,28 @@
+{
+  "source": "Actual main scene test after exact two missing end walls and 2 additional documented SO401 masts active. Preliminary; full live driving matrix pending. No actual graphical Godot display in current environment.",
+  "newWestEndWallAreaM2": 50.35561615331532,
+  "meshAndCollisionTriangles": 2856,
+  "roofChecksNew": 165,
+  "roofChecksExistingTaper": 2,
+  "maxRoofDeltaM": 0.03455543518066,
+  "sideHitsNew": 157,
+  "sideHitsOriginal": 4,
+  "sideMisses": 0,
+  "newRoots": [
+    12,
+    17
+  ],
+  "mastCount": 19,
+  "headCount": 38,
+  "shaftHits": 19,
+  "ringSupportRays": 152,
+  "maxLampCapDeltaM": 0.01085472106934,
+  "ordinaryLightsRetained": 4408,
+  "oldIllustrativeRemovedThisStage": 1,
+  "heldRoot": 59,
+  "existingFloorChecks": 11207,
+  "existingFloorMisses": 0,
+  "jointFloorRays": 49,
+  "jointWallRays": 98,
+  "jointWallMisses": 0
+}

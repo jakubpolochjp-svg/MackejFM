@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="59 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="75 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -830,16 +830,35 @@ func add_rubik49_lights():
 	var lens=BoxMesh.new();lens.size=Vector3(.25,.095,.07);lens.material=bulb
 	var start=Vector3(518.025,-20.56,303.06);var finish=Vector3(556.355,-20.56,288.065)
 	var along=(finish-start).normalized();var side=Vector3(-along.z,0,along.x)
+	var anchors={}
+	var body=null
+	if FileAccess.file_exists("res://tools/rubik66_tunnel_lights.json"):
+		var data=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik66_tunnel_lights.json"))
+		assert(data.rows.size()==12)
+		for r in data.rows:anchors[Vector2i(int(r.side),int(r.index))]=r
+		body=StaticBody3D.new();body.name="RubikTunnelFixtureCollision";body.collision_layer=5;node.add_child(body)
 	for direction in [-1,1]:
 		for i in 6:
 			var p=start.lerp(finish,(float(i)+.5)/6.)+side*direction*7.75
-			var holder=MeshInstance3D.new();holder.mesh=case_mesh;node.add_child(holder);holder.position=p;holder.look_at(p-side*direction,Vector3.UP)
-			var lamp=MeshInstance3D.new();lamp.mesh=lens;node.add_child(lamp);lamp.position=p-side*direction*.095;lamp.rotation=holder.rotation
-			# Six shadowless pools illuminate the full width instead of
-			# leaving the lane center outside all light radii. Visual
-			# calibration for legibility, not an as-built lux survey.
+			var outward=side*direction
+			var key=Vector2i(direction,i)
+			if anchors.has(key):
+				var r=anchors[key]
+				p=Vector3(r.holderPosition[0],r.holderPosition[1],r.holderPosition[2])
+				outward=Vector3(r.out[0],r.out[1],r.out[2]).normalized()
+			var suffix=str(direction)+"_"+str(i)
+			var holder=MeshInstance3D.new();holder.name="TL_Holder_"+suffix;holder.mesh=case_mesh;node.add_child(holder);holder.position=p;holder.look_at(p-outward,Vector3.UP)
+			var lamp=MeshInstance3D.new();lamp.name="TL_Lens_"+suffix;lamp.mesh=lens;node.add_child(lamp);lamp.position=p-outward*.095;lamp.rotation=holder.rotation
+			if body!=null:
+				# Actual visible case and lens boxes, not an invisible protrusion.
+				for pair in [[holder,case_mesh.size],[lamp,lens.size]]:
+					var solid=BoxShape3D.new();solid.size=pair[1]
+					var shape_node=CollisionShape3D.new();shape_node.shape=solid;body.add_child(shape_node)
+					shape_node.position=pair[0].position;shape_node.rotation=pair[0].rotation
+			# Preserve six shadowless pools. Actual documented lighting power
+			# is unknown; visual legibility only, not a measured lux survey.
 			if i in [0,2,4]:
-				var light=OmniLight3D.new();node.add_child(light);light.position=p-side*direction*.75-Vector3.UP*.18
+				var light=OmniLight3D.new();light.name="TL_Pool_"+suffix;node.add_child(light);light.position=p-outward*.75-Vector3.UP*.18
 				light.light_color=Color("ffe6be");light.light_energy=1.25;light.omni_range=12.8;light.omni_attenuation=1.35;light.shadow_enabled=false
 
 
@@ -875,7 +894,11 @@ func bridges():
 	# Grey mineral texture interpreted from the provided street-level reference.
 	# Only retaining walls and the underside are changed, not original curbs/rails.
 	var concrete_detail=ShaderMaterial.new();concrete_detail.shader=preload("res://rubik49_concrete.gdshader")
-	for index in [0,1,4,5]:walls.set_surface_override_material(index,concrete_detail)
+	concrete_detail.set_shader_parameter("wall_joint_design",false)
+	for index in [0,1]:walls.set_surface_override_material(index,concrete_detail)
+	var wall_detail=concrete_detail.duplicate()
+	wall_detail.set_shader_parameter("wall_joint_design",true)
+	for index in [4,5]:walls.set_surface_override_material(index,wall_detail)
 	var dark_soffit=concrete_detail.duplicate();dark_soffit.set_shader_parameter("soffit",true)
 	walls.set_surface_override_material(13,dark_soffit)
 	var joins=display_mesh("rubik50_portal_joins",structure,Vector3.ZERO);joins.material_override=concrete_detail
@@ -919,6 +942,87 @@ func bridges():
 	add_rubik49_lights()
 	var signals=preload("res://rubik49_signals.gd").new();signals.name="RubikSignals";add_child(signals);life.rubik_signal_visual=signals
 	var rail_shape=rail.mesh.create_trimesh_shape();rail_shape.backface_collision=true;shape(structure,rail_shape,Vector3.ZERO)
+	# Documented west end approach strips; exact visible triangles are also
+	# collision, without touching the old cap or currently driven route surfaces.
+	if FileAccess.file_exists("res://world/rubik63_west_end_walls.fm"):
+		var west_end=StaticBody3D.new();west_end.name="RubikWestEndTransitions";west_end.collision_layer=5;add_child(west_end)
+		var end_mesh=display_mesh("rubik63_west_end_walls",west_end,Vector3.ZERO)
+		end_mesh.material_override=wall_detail
+		var end_data=FileAccess.get_file_as_bytes("res://world/rubik63_west_end_wall_collision.fm")
+		var end_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik63_west_end_wall_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik63_west_end_wall_collision.fm")==end_report.collisionSHA256)
+		var end_shape=ConcavePolygonShape3D.new();end_shape.set_faces(end_data.to_vector3_array());end_shape.backface_collision=true;shape(west_end,end_shape,Vector3.ZERO)
+	# Local 160mm-radius coping correction under exact SO401 root59.
+	# Original solid wall/rail shapes remain byte-identical.
+	if FileAccess.file_exists("res://world/rubik65_root59_coping.fm"):
+		var base59=StaticBody3D.new();base59.name="RubikSO401Coping59";base59.collision_layer=5;add_child(base59)
+		var mesh59=display_mesh("rubik65_root59_coping",base59,Vector3.ZERO);mesh59.material_override=wall_detail
+		var bytes59=FileAccess.get_file_as_bytes("res://world/rubik65_root59_coping_collision.fm")
+		var report59=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik65_root59_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik65_root59_coping_collision.fm")==report59.newPatchCollisionSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik50_structure_collision.fm")==report59.collisionUnchangedSHA256)
+		var shape59=ConcavePolygonShape3D.new();shape59.set_faces(bytes59.to_vector3_array());shape59.backface_collision=true;shape(base59,shape59,Vector3.ZERO)
+	# Documented west end rail continuation, paired visible steel geometry and
+	# collision. Existing original rail segments and road surfaces untouched.
+	if FileAccess.file_exists("res://world/rubik67_west_rails.fm"):
+		var west_rail=StaticBody3D.new();west_rail.name="RubikWestEndRails";west_rail.collision_layer=5;add_child(west_rail)
+		display_mesh("rubik67_west_rails",west_rail,Vector3.ZERO)
+		var rail_data=FileAccess.get_file_as_bytes("res://world/rubik67_west_rail_collision.fm")
+		var rail_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik67_west_rail_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik67_west_rail_collision.fm")==rail_report.collisionSHA256)
+		var west_rail_shape=ConcavePolygonShape3D.new();west_rail_shape.set_faces(rail_data.to_vector3_array());west_rail_shape.backface_collision=true;shape(west_rail,west_rail_shape,Vector3.ZERO)
+	# Current measured gap between west R2 coping and supported ramp surface.
+	# Only paired visible asphalt and exact collision; no new traffic lane.
+	if FileAccess.file_exists("res://world/rubik68_west_shoulder.fm"):
+		var shoulder68=StaticBody3D.new();shoulder68.name="RubikWestShoulderSupport";shoulder68.collision_layer=5;add_child(shoulder68)
+		display_mesh("rubik68_west_shoulder",shoulder68,Vector3.ZERO)
+		var data68=FileAccess.get_file_as_bytes("res://world/rubik68_west_shoulder_collision.fm")
+		var report68=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik68_west_shoulder_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik68_west_shoulder_collision.fm")==report68.collisionSHA256)
+		var col68=ConcavePolygonShape3D.new();col68.set_faces(data68.to_vector3_array());col68.backface_collision=true;shape(shoulder68,col68,Vector3.ZERO)
+	# Original visible coping triangles which had no coincident physical support.
+	# Install only source-verified candidates; no extra visual geometry and no held faces.
+	if FileAccess.file_exists("res://tools/rubik70_original_support_qa.json"):
+		var support_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik70_original_support_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_structures.fm")==support_report.structuresSHA256)
+		for row in support_report.surfaces:
+			var fname="res://world/rubik70_original_support_%d.fm"%int(row.surface)
+			if not FileAccess.file_exists(fname):continue
+			assert(FileAccess.get_sha256(fname)==row.collisionSHA256)
+			var original_support=StaticBody3D.new();original_support.name="RubikOriginalSupport%d"%int(row.surface);original_support.collision_layer=5;add_child(original_support)
+			var exact_faces=FileAccess.get_file_as_bytes(fname).to_vector3_array()
+			assert(exact_faces.size()==int(row.triangleCount)*3)
+			var original_shape=ConcavePolygonShape3D.new();original_shape.set_faces(exact_faces);original_shape.backface_collision=true;shape(original_support,original_shape,Vector3.ZERO)
+	# Remaining original S10 areas near a route are released only after the
+	# actual neighboring road-plane checks; keep three conflicting S8 faces held.
+	if FileAccess.file_exists("res://world/rubik71_held_asphalt_support.fm"):
+		var held_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik71_held_support_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_structures.fm")==held_report.structuresSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik71_held_asphalt_support.fm")==held_report.collisionSHA256)
+		var held_body=StaticBody3D.new();held_body.name="RubikHeldAsphaltSupport";held_body.collision_layer=5;add_child(held_body)
+		var held_faces=FileAccess.get_file_as_bytes("res://world/rubik71_held_asphalt_support.fm").to_vector3_array()
+		assert(held_faces.size()==int(held_report.triangleCount)*3)
+		var held_shape=ConcavePolygonShape3D.new();held_shape.set_faces(held_faces);held_shape.backface_collision=true;shape(held_body,held_shape,Vector3.ZERO)
+	# Exact visible lower-side concrete strip. Only independently supported
+	# candidates, preserve all original visual geometry and held road conflicts.
+	if FileAccess.file_exists("res://world/rubik72_lower_shoulder_collision.fm"):
+		var lower_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik72_lower_shoulder_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_shoulders.fm")==lower_report.shouldersSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik72_lower_shoulder_collision.fm")==lower_report.collisionSHA256)
+		var lower_body=StaticBody3D.new();lower_body.name="RubikLowerShoulderSupport";lower_body.collision_layer=5;add_child(lower_body)
+		var lower_faces=FileAccess.get_file_as_bytes("res://world/rubik72_lower_shoulder_collision.fm").to_vector3_array()
+		assert(lower_faces.size()==int(lower_report.triangleCount)*3)
+		var lower_shape=ConcavePolygonShape3D.new();lower_shape.set_faces(lower_faces);lower_shape.backface_collision=true;shape(lower_body,lower_shape,Vector3.ZERO)
+	# Exact visible shoulder portions safely clipped outside continuous
+	# same-level vehicle and pedestrian swept corridors, without new visuals.
+	if FileAccess.file_exists("res://world/rubik73_lower_shoulder_clipped.fm"):
+		var clip_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik73_lower_shoulder_clipped_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_shoulders.fm")==clip_report.shouldersSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik73_lower_shoulder_clipped.fm")==clip_report.collisionSHA256)
+		var clip_body=StaticBody3D.new();clip_body.name="RubikLowerClippedSupport";clip_body.collision_layer=5;add_child(clip_body)
+		var clip_faces=FileAccess.get_file_as_bytes("res://world/rubik73_lower_shoulder_clipped.fm").to_vector3_array()
+		assert(clip_faces.size()==int(clip_report.triangleCount)*3)
+		var clip_shape=ConcavePolygonShape3D.new();clip_shape.set_faces(clip_faces);clip_shape.backface_collision=true;shape(clip_body,clip_shape,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)

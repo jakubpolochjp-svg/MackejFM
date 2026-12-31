@@ -5,10 +5,21 @@ uniform sampler2D rubik_asphalt : source_color, filter_linear_mipmap_anisotropic
 varying vec2 world_xz;
 varying float world_y;
 void vertex(){vec3 p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;world_xz=p.xz;world_y=p.y;}
+float line_coverage(float d,float halfwidth,float footprint){
+	float px=max(footprint,.0001);
+	return clamp(halfwidth+px*.5-d,0.,min(2.*halfwidth,px))/px;
+}
 void fragment(){
 	float edge=abs(UV.x-.5);
 	float margin=1.-smoothstep(.006,.011,abs(edge-.433));
 	float dash=(1.-smoothstep(.005,.012,edge))*step(fract(UV.y/8.),.44);
+	// Analytic pixel coverage for the existing generic lower/approach
+	// markings only. Original lane axes, dimensions and CAD masks unchanged.
+	float local_aa=1.-smoothstep(180.,230.,distance(world_xz,vec2(538.,295.)));
+	float aa_margin=line_coverage(abs(edge-.433),.0085,fwidth(UV.x));
+	float aa_dash=line_coverage(edge,.0085,fwidth(UV.x))*line_coverage(abs(fract(UV.y/8.+.28)-.5),.22,fwidth(UV.y/8.));
+	margin=mix(margin,aa_margin,local_aa);
+	dash=mix(dash,aa_dash,local_aa);
 	float grain=fract(52.982*fract(dot(floor(UV*vec2(180.,25.)),vec2(.06711,.00583))));
 	vec3 asphalt=vec3(.29,.30,.31)*(.92+.16*grain);
 	float local_weight=1.-smoothstep(68.,115.,distance(world_xz,vec2(538.,295.)));
