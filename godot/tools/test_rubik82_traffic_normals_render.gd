@@ -32,8 +32,11 @@ func metrics(img:Image):
 	return [nonbackground,dark]
 func run():
 	assert(DisplayServer.get_name()!="headless","Requires real renderer")
-	var original=load("res://traffic.gdshader").code
-	var corrected=original.replace("\tif(!FRONT_FACING)n=-n;\n\tNORMAL=n;\n","")
+	var active=load("res://traffic.gdshader").code
+	var original=active
+	var corrected=active.replace("\tif(!FRONT_FACING)n=-n;\n\tNORMAL=n;\n","")
+	if original==corrected:
+		original=corrected.replace("vec3 n=normalize(NORMAL);","vec3 n=normalize(NORMAL);\n if(!FRONT_FACING)n=-n; NORMAL=n;")
 	assert(original!=corrected and corrected.contains("cull_disabled"))
 	var old_shader=Shader.new();old_shader.code=original
 	var fix_shader=Shader.new();fix_shader.code=corrected

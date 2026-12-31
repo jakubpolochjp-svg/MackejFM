@@ -1,0 +1,125 @@
+{
+  "source": "Actual stage79 lower camera event revealed black triangles on existing Octestate near mesh. Stage82 original diagnostic actual renderer demonstrated redundant normal inversion; independent actual camera rays demonstrated separate liner intrusion, not simply lighting. Only shared traffic shader normal correction and two original interior liner cap insets, exterior geometry/collision/routes unchanged.",
+  "diagnosticActual": {
+    "run": 52912878842,
+    "job": 163814290639,
+    "renderer": "X11 Mesa llvmpipe Compatibility",
+    "oldOppositeWindingRGBDistance": 1.25782239437103,
+    "correctedRGBDistance": 0,
+    "allEightOriginalMeshes": [
+      {
+        "mesh": "octestate",
+        "dark": [
+          4555,
+          4449
+        ],
+        "nonBackground": 26993
+      },
+      {
+        "mesh": "octestate_near",
+        "dark": [
+          2780,
+          2755
+        ],
+        "nonBackground": 27026
+      },
+      {
+        "mesh": "brok",
+        "dark": [
+          7245,
+          7184
+        ],
+        "nonBackground": 22939
+      },
+      {
+        "mesh": "brok_near",
+        "dark": [
+          6931,
+          6830
+        ],
+        "nonBackground": 23032
+      },
+      {
+        "mesh": "prach",
+        "dark": [
+          4195,
+          4065
+        ],
+        "nonBackground": 30962
+      },
+      {
+        "mesh": "prach_near",
+        "dark": [
+          3918,
+          3836
+        ],
+        "nonBackground": 31117
+      },
+      {
+        "mesh": "mlada",
+        "dark": [
+          1786,
+          1782
+        ],
+        "nonBackground": 26380
+      },
+      {
+        "mesh": "mlada_near",
+        "dark": [
+          1550,
+          1549
+        ],
+        "nonBackground": 26499
+      }
+    ],
+    "images": [
+      {
+        "name": "fleet_octestate_near-fixed.jpg",
+        "size": 52877,
+        "sha256": "5cd14a3af3d87a2c49f437343dbb88d7240c7a1f9797c2a64f87cb7dd88df34a"
+      },
+      {
+        "name": "fleet_octestate_near-old.jpg",
+        "size": 52926,
+        "sha256": "074d433890f586636f3f5b3f8b79e89ff44064f0f38ab6f2ac8a2dc3a4cb1651"
+      },
+      {
+        "name": "fleet_prach_near-fixed.jpg",
+        "size": 55687,
+        "sha256": "4f2d59eb905211aac5c5b8fbe86e8850284875a95bae3e940a7e651549ae417c"
+      },
+      {
+        "name": "fleet_prach_near-old.jpg",
+        "size": 55776,
+        "sha256": "82ae6a12df17fc863ef85ceb2e8dcf76fd1ae56731e6d085fbbc57453e93d8f5"
+      }
+    ]
+  },
+  "liner": {
+    "nearInsetM": [
+      0.002,
+      0.072,
+      0.006
+    ],
+    "farInsetM": [
+      0.002,
+      0.116,
+      0.04
+    ],
+    "roofStationsZ": [
+      0.16,
+      1.5,
+      2.12
+    ],
+    "actualCameraRaysOldLinerNewPaint": 5,
+    "originalAntennaUnchanged": true,
+    "exteriorVerticesFar": 5459,
+    "exteriorVerticesNear": 52793,
+    "trianglesFar": 5556,
+    "trianglesNear": 62690,
+    "changedInteriorVerticesPerLOD": 6,
+    "physicalCollisionUnchanged": true
+  },
+  "actualRuntimeHeadless": "PASS all four near/far original models, exact exterior vertices and indices, original collision dimensions and 14 handoffs",
+  "pending": "Exact standalone new runtime, actual repaired liner renderer A/B and actual live camera, full physical regression. Stable stage81 unchanged."
+}

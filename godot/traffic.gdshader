@@ -5,8 +5,7 @@ uniform float lamps;
 uniform float brakes;
 void fragment(){
 	vec3 n=normalize(NORMAL);
-	if(!FRONT_FACING)n=-n;
-	NORMAL=n;
+	// cull_disabled already applies engine two-sided normal correction.
 	vec3 reflected=mat3(INV_VIEW_MATRIX)*reflect(-VIEW,n);
 	float sky=smoothstep(-.12,.36,reflected.y);
 	float glass=step(.08,COLOR.b-COLOR.r)*(1.-step(.5,UV.y));
