@@ -3,10 +3,10 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
-**Hratelná větev: kontrolovaná etapa75, 7ddf1da98b11b2439630fb13f199f4bd8111ed5c.** Přesný čistý ZIP a kompletní skutečné fyzické/grafické kontroly prošly. Zdrojová pracovní etapa76 níže.
+**Hratelná větev: kontrolovaná etapa76, 8c891db39c1c284a2fbb894aa92894e42f44dc77.** Přesný čistý ZIP a kompletní grafické/fyzické kontroly; předchozí kontrolovaná etapa75: 7ddf1da98b11b2439630fb13f199f4bd8111ed5c.
 
-## Pracovní etapa 76 – původní asfalt přes celý Rubikův nájezd
-Etapa75 skutečné A/B bez zelených výstupků (473/155→0/0 ve dvou stejných výřezech), hladší značení; nově 180–230m přechod původní asfaltové textury ROADKIT243 namísto šachovnicového fallbacku u všech čtyř ramp. Skutečný renderer test 20 instancí/40 hlav, znovu grafika a kontrolovaná QA.
+## Kontrolovaná etapa 76 – původní asfalt přes celý Rubikův nájezd
+Etapa75 skutečné A/B bez zelených výstupků (473/155→0/0 ve dvou stejných výřezech), hladší značení; nově 180–230m přechod původní asfaltové textury ROADKIT243 namísto šachovnicového fallbacku u všech čtyř ramp. Skutečný renderer test 20 instancí/40 hlav, 6 skutečných záběrů a kontrolovaná QA. Úplná skutečná fyzická regrese: 56/56 živých jízd autem a motorkou při 30/60 Hz (20 248,96 m), bez kontaktů, porušení signálu a pěších překryvů; 128 pěších průchodů, 140 průchodů živých NPC všech 10 přechodů, 8 E/W jízd, 176 vnějších pěších zkoušek, 48 bariér mostu, 56 horních, 68 spodních a 16 západních bariér; všech 25 sériových kontrol PASS. Windows, cílové GPU/FPS a přesné nedoložené detaily skutečného exteriéru zůstávají neověřeny.
  
 ## Pracovní etapa 75 – skutečné rendery a materiálové mezery
 Etapa73 úplný fyzický PASS 56 jízd a ostatní regrese, skutečné grafické záběry ukázaly zbývající zelené výstupky u spodní zdi a zubaté generické značení. Vnější rampy 220 řezů/3520 paprsků a 176 skutečných pěších pokusů bez propadu; žádný nový smyšlený násep. Materiálová maska přesných původních 234,083 m² spodních pásů a lokální vyhlazení pruhů; grafické A/B před vydáním.

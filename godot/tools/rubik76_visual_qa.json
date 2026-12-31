@@ -1,5 +1,5 @@
 {
-  "source": "Actually run stage76 exact public candidate graphical renderer, actual visual mast transforms, verified clean ZIP editor and main CHECK. Full physical matrix in progress. No Windows/GPU target FPS claim.",
+  "source": "Exact stage76 standalone public candidate: complete actual graphical A/B and actual full physical regression passed; clean ZIP/editor/main CHECK true. No target Windows/GPU/FPS claim.",
   "graphicalRun": {
     "run": 52904068423,
     "job": 163785535884,
@@ -70,5 +70,181 @@
       "06-west-approach-night.jpg",
       "dc6be65e9a31f6c7a7d4aee6ea3ce7805355aa4c325134eba3fe55eff55d542c"
     ]
-  ]
+  ],
+  "actualVehiclePasses": 56,
+  "actualVehicleMeters": 20248.96357642929,
+  "actualVehicleMatrix": [
+    {
+      "vehicle": "car",
+      "hz": 30,
+      "passed": 14,
+      "m": 5063.0049869578,
+      "minNPC": 2.60415983200073,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    },
+    {
+      "vehicle": "car",
+      "hz": 60,
+      "passed": 14,
+      "m": 5062.84924643414,
+      "minNPC": 2.60995268821716,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    },
+    {
+      "vehicle": "motorcycle",
+      "hz": 30,
+      "passed": 14,
+      "m": 5061.86302530784,
+      "minNPC": 2.63810634613037,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    },
+    {
+      "vehicle": "motorcycle",
+      "hz": 60,
+      "passed": 14,
+      "m": 5061.24631772951,
+      "minNPC": 2.65782785415649,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    }
+  ],
+  "actualPhysicalSerial": {
+    "tests": 25,
+    "exitCode": 0,
+    "failed": [],
+    "walks": {
+      "30": 64,
+      "60": 64
+    },
+    "livePedestrianExits": {
+      "30": 70,
+      "60": 70,
+      "all10Crossings": true,
+      "overlaps": 0,
+      "violations": 0
+    },
+    "activeEastWest": {
+      "30": {
+        "passes": 4,
+        "m": 2769.85483817011
+      },
+      "60": {
+        "passes": 4,
+        "m": 2769.73300862918
+      }
+    },
+    "westRail": {
+      "30": 8,
+      "60": 8
+    },
+    "railBridgeEdges": {
+      "30": 24,
+      "60": 24
+    },
+    "originalUpperBarrier": {
+      "30": 28,
+      "60": 28
+    },
+    "lowerBarrier": {
+      "30": 34,
+      "60": 34
+    },
+    "outerPlayerWalks": {
+      "30": {
+        "passed": 88,
+        "maxSinkM": 0.00128936767578,
+        "maxDropPerFrameM": 0.12935066223145,
+        "maxAir": 2
+      },
+      "60": {
+        "passed": 88,
+        "maxSinkM": 0.00127220153809,
+        "maxDropPerFrameM": 0.12169075012207,
+        "maxAir": 6
+      }
+    },
+    "support": {
+      "probes": 11207,
+      "missing": 0,
+      "deviationOver45cm": 0,
+      "maxHitM": 0.26337432861328
+    },
+    "lighting": {
+      "masts": 20,
+      "heads": 40,
+      "supports": 160,
+      "exactRestored": 18,
+      "shafts": 20,
+      "maxDeltaM": 0.0108528137207
+    },
+    "root59": {
+      "ringRays": 16,
+      "maxDeltaM": 0.00714874267578,
+      "shaftHits": 4,
+      "overlap": 0
+    },
+    "tunnelFixtures": {
+      "fixtures": 12,
+      "lensHits": 12,
+      "baseWallHits": 12,
+      "maxFrontDeltaM": 0.00002484941483,
+      "roadClearanceM": 2.85256019592282
+    },
+    "train": {
+      "clearanceChecks": 231,
+      "roofM": 4.02500009536743,
+      "roadSurfaceAboveM": 5.70309066772461,
+      "bothWays": true
+    },
+    "portal": {
+      "wallRays": 16
+    },
+    "coveredUndersides": {
+      "rays": 165,
+      "maxDeltaM": 0.00000305175781
+    },
+    "lowerShoulder": {
+      "triangles": 137,
+      "rays": 548,
+      "new": 530,
+      "originalNear": 18,
+      "maxDeltaM": 0.01584434509277
+    },
+    "clippedLower": {
+      "triangles": 64,
+      "rays": 256,
+      "new": 248,
+      "originalNear": 8,
+      "maxDeltaM": 0.0089168548584
+    }
+  },
+  "limitations": [
+    "Actual graphical renderer is Mesa software, not target Windows/GPU performance; no 30 FPS claim.",
+    "Public 2018 documentation is project evidence, not proof of all current exterior details."
+  ],
+  "publishedStableRelease": {
+    "branch": "godot-hrat",
+    "commit": "8c891db39c1c284a2fbb894aa92894e42f44dc77",
+    "tree": "ef258fd94a187f4cb68bb5ca9378f306881228ae",
+    "files": 4608,
+    "archiveSHA256": "d815b809a3140ee6d2854cf69530d47a3cb03680937c1effe67242563b96c4a1",
+    "archiveCRCAndGitTree": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "onlyDocumentationDifferences": [
+      "README.md",
+      "ROADMAP.md",
+      "tools/rubik75_preliminary_qa.json",
+      "tools/rubik76_visual_qa.json"
+    ],
+    "actualEditorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true",
+    "branchCAS": "Verified nonforced fast-forward from stage75; remote identical"
+  }
 }
