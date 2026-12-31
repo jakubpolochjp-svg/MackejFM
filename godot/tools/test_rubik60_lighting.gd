@@ -15,6 +15,13 @@ func run():
 		var e65=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik65_lighting_coping_extension.json"))
 		data.records.append_array(e65.records);data.fixtureCount+=e65.fixtureCount;data.headCount+=e65.headCount
 	if l.rubik_design_count!=data.fixtureCount or l.high_heads.size()!=data.headCount or l.count!=4414-data.removedOldGeneric.size():failures.append("runtime counts")
+	# Stage71 restores exact previously visual-only coping/shoulder surfaces.
+	# Require both currently highest support and pre-existing designated cap,
+	# so an unrelated obstacle cannot hide a missing original mast support.
+	var restored=[]
+	for path in ["RubikOriginalSupport8","RubikOriginalSupport10","RubikHeldAsphaltSupport"]:
+		if g.has_node(path):restored.append(g.get_node(path).get_rid())
+	var restored_hits=0
 	var body=l.get_node("RubikSO401SupportedMasts")
 	var model=l.get_node("RubikSO401VisibleMasts")
 	if model.multimesh.instance_count!=data.fixtureCount:failures.append("visible count")
@@ -26,9 +33,17 @@ func run():
 			var ray=PhysicsRayQueryParameters3D.create(q+Vector3.UP*.15,q-Vector3.UP*.2,5,[g.player.get_rid(),g.car.get_rid()]);ray.hit_back_faces=true
 			var hit=g.get_world_3d().direct_space_state.intersect_ray(ray)
 			var expected=body if not r.has("supportBody") else g.get_node(r.supportBody)
-			if hit.is_empty() or hit.collider!=expected:failures.append([r.id,"cap",i])
-			else:
+			if hit.is_empty():failures.append([r.id,"cap",i,"missing"])
+			elif hit.collider==expected:
 				support+=1;max_delta=maxf(max_delta,absf(hit.position.y-p.y))
+			elif hit.collider.get_rid() in restored and absf(hit.position.y-p.y)<=.012:
+				var prior=PhysicsRayQueryParameters3D.create(q+Vector3.UP*.15,q-Vector3.UP*.2,5,[g.player.get_rid(),g.car.get_rid()]+restored);prior.hit_back_faces=true
+				var previous=g.get_world_3d().direct_space_state.intersect_ray(prior)
+				if previous.is_empty() or previous.collider!=expected or absf(previous.position.y-p.y)>.012:
+					failures.append([r.id,"cap restored without original",i])
+				else:
+					support+=1;restored_hits+=1;max_delta=maxf(max_delta,absf(hit.position.y-p.y))
+			else:failures.append([r.id,"cap",i,String(hit.collider.name),hit.position.y-p.y])
 		var h=Vector3(r.heading[0],0,r.heading[1]).normalized()
 		var q=p+Vector3.UP*2.
 		var shaft=PhysicsRayQueryParameters3D.create(q+h*.5,q-h*.5,5,[g.player.get_rid(),g.car.get_rid()]);shaft.hit_back_faces=true
@@ -48,5 +63,5 @@ func run():
 		l.update_lights(p,0.,false)
 		for a in l.units:
 			if a.visible:failures.append([r.id,"day"])
-	print("RUBIK SO401 ",l.rubik_design_count," masts ",l.high_heads.size()," heads ",l.count," ordinary ",support," support ",hits," shaft max delta ",max_delta," light peak ",visible_peak," high ",high_peak," failures ",failures)
+	print("RUBIK SO401 ",l.rubik_design_count," masts ",l.high_heads.size()," heads ",l.count," ordinary ",support," support of which exact restored ",restored_hits,"; ",hits," shaft max delta ",max_delta," light peak ",visible_peak," high ",high_peak," failures ",failures)
 	quit(0 if failures.is_empty() else 1)

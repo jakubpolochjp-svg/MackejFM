@@ -1,0 +1,23 @@
+{
+  "source": "Actual lower edge, visual strip support and mast double-support physical checks; stage72 full live matrix pending; graphics unavailable.",
+  "lowerShoulderAuditFaces": 792,
+  "lowerShoulderRays": 3168,
+  "suspectFaces": 167,
+  "suspectAreaM2": 52.81495096534491,
+  "bodyTriangles": 137,
+  "bodyAreaM2": 34.904619775712504,
+  "heldFaces": 30,
+  "heldAreaM2": 17.910331189632416,
+  "actualSupportRays": 548,
+  "lowerPlayerBarrierPasses": 68,
+  "actualLogs": {
+    "stage72-lower-edge30.log": "LOWER BARRIER MATRIX 30 passed 34 of 34 failures []",
+    "stage72-lower-edge60.log": "LOWER BARRIER MATRIX 60 passed 34 of 34 failures []",
+    "stage72-lower-shoulder.log": "LOWER SHOULDER AUDIT 792 horizontal faces 3168 rays 167 potential unsupported",
+    "stage72-lower-held.log": "HELD ROUTE PHYSICAL 47 triangles 312 rays 0 misses",
+    "stage72-candidate-support.log": "LOWER SHOULDER SUPPORT 137.0 triangles 548 rays 530 new 18 original near, max delta 0.01584434509277 exact visual vertex error 0.0 failures []",
+    "stage72-final-lower-edge30.log": "LOWER BARRIER MATRIX 30 passed 34 of 34 failures []",
+    "stage72-final-lower-edge60.log": "LOWER BARRIER MATRIX 60 passed 34 of 34 failures []",
+    "stage71-final-lighting-B.log": "RUBIK SO401 20 masts 40 heads 4408 ordinary 160 support of which exact restored 18; 20 shaft max delta 0.0108528137207 light peak 6 high 6 failures []"
+  }
+}

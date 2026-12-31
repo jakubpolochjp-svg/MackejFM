@@ -67,3 +67,5 @@ Po odhalení prokazatelného propadu na R2 provedena nezávislá fyzická kontro
 ### 31.12. – další ověřený veřejný kontext, bez nové stavby
 - [Oficiální ŘSD, 26. 2. 2021](https://kraje.rsd.cz/moravskoslezsky/od-pondeli-pokracuje-oprava-silnice-i-48-ve-frydku-mistku/) potvrzuje dokončení jižních ramp před zimou 2020 a severní etapu 2021; [město, 12/2020](https://www.frydekmistek.cz/rampy-estakady-budou-opet-plne-v-provozu/) potvrzuje opětovné otevření první dvojice. Nejde o prováděcí výkresy ani aktuální zaměření.
 - [Město, 2020, Rubikova](https://www.frydekmistek.cz/rubikova-krizovatka-zitra-a-o-vikendu-se-ji-radeji-vyhnete/) popisuje opravu všech čtyř nájezdů, sjezdů a povrchů; [městský zdroj k nájezdovým rampám](https://www.frydekmistek.cz/rubikova-krizovatka-uzavreni-najezdovych-ramp-2/) rozlišuje činnost ŘSD. Nevykreslovat provizorní stavební značení jako současné.
+
+- [Oficiální ŘSD, 29.11.2021, ukončení prací](https://kraje.rsd.cz/moravskoslezsky/konec-dlouhodobych-oprav-na-silnici-i-48/) výslovně potvrzuje plné otevření všech estakádních nájezdů a sjezdů 01.12.2021. Je to datum zprovoznění, nikoli doklad skutečných rozměrů či PDPS.

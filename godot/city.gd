@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="71 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="72 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -1003,6 +1003,16 @@ func bridges():
 		var held_faces=FileAccess.get_file_as_bytes("res://world/rubik71_held_asphalt_support.fm").to_vector3_array()
 		assert(held_faces.size()==int(held_report.triangleCount)*3)
 		var held_shape=ConcavePolygonShape3D.new();held_shape.set_faces(held_faces);held_shape.backface_collision=true;shape(held_body,held_shape,Vector3.ZERO)
+	# Exact visible lower-side concrete strip. Only independently supported
+	# candidates, preserve all original visual geometry and held road conflicts.
+	if FileAccess.file_exists("res://world/rubik72_lower_shoulder_collision.fm"):
+		var lower_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik72_lower_shoulder_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_shoulders.fm")==lower_report.shouldersSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik72_lower_shoulder_collision.fm")==lower_report.collisionSHA256)
+		var lower_body=StaticBody3D.new();lower_body.name="RubikLowerShoulderSupport";lower_body.collision_layer=5;add_child(lower_body)
+		var lower_faces=FileAccess.get_file_as_bytes("res://world/rubik72_lower_shoulder_collision.fm").to_vector3_array()
+		assert(lower_faces.size()==int(lower_report.triangleCount)*3)
+		var lower_shape=ConcavePolygonShape3D.new();lower_shape.set_faces(lower_faces);lower_shape.backface_collision=true;shape(lower_body,lower_shape,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)

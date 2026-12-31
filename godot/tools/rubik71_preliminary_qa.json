@@ -13,7 +13,7 @@
   "stage70BarrierFailures": 4,
   "stage71BarrierPasses": 56,
   "stage71BarrierFailures": 0,
-  "remainingThreeS8Undersides": "Held; original exact upper coping 450mm above identified, physical support check pending.",
+  "remainingThreeS8Undersides": "Not installed, because directly underneath exact upper coping 0.45m above; 165 actual upper support rays pass max 0.000003052m.",
   "actualLogs": {
     "stage70a-probes.log": [
       "ORIGINAL SUPPORT 8 source triangles 1847.0 rays 7388 added 7388 other near surface 0 max delta 0.0533504486084 exact visual vertex error 0.0",
@@ -60,6 +60,9 @@
     ],
     "stage71-edge-60.log": [
       "ORIGINAL BARRIER MATRIX 60 passed 28 of 28 failures []"
+    ],
+    "stage71-final-test_rubik71_three_held_undersides.log": [
+      "THREE HELD UNDERSIDES 165 actual upper support rays max delta 0.00000305175781 failures []"
     ]
   }
 }
