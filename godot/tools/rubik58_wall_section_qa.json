@@ -1,0 +1,3231 @@
+{
+  "floorMissing": 0,
+  "horizontalMisses": 2,
+  "sections": [
+    {
+      "cadPlanGapM": 16.5068833622342,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.74126768112183,
+              "position": [
+                426.017883300781,
+                -23.644998550415,
+                338.130157470703
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.74499702453613,
+              "position": [
+                431.638305664062,
+                -23.644998550415,
+                352.560516357422
+              ]
+            }
+          ],
+          "width": 15.486264705658
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1937780380249,
+              "position": [
+                425.853668212891,
+                -22.7449989318848,
+                337.70849609375
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.19882106781006,
+              "position": [
+                431.803009033203,
+                -22.7449989318848,
+                352.9833984375
+              ]
+            }
+          ],
+          "width": 16.392599105835
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1937780380249,
+              "position": [
+                425.853668212891,
+                -21.7449989318848,
+                337.70849609375
+              ]
+            },
+            null
+          ],
+          "width": null
+        }
+      ],
+      "station": -120.0
+    },
+    {
+      "cadPlanGapM": 16.4673541978089,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.6995062828064,
+              "position": [
+                430.485321044922,
+                -23.644998550415,
+                335.823455810547
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.78606176376343,
+              "position": [
+                436.10546875,
+                -23.644998550415,
+                350.253173828125
+              ]
+            }
+          ],
+          "width": 15.4855680465698
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.15201663970947,
+              "position": [
+                430.321105957031,
+                -22.7449989318848,
+                335.401794433594
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.23858261108398,
+              "position": [
+                436.269714355469,
+                -22.7449989318848,
+                350.674835205078
+              ]
+            }
+          ],
+          "width": 16.3905992507935
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.15201663970947,
+              "position": [
+                430.321105957031,
+                -21.7449989318848,
+                335.401794433594
+              ]
+            },
+            null
+          ],
+          "width": null
+        }
+      ],
+      "station": -115.0
+    },
+    {
+      "cadPlanGapM": 16.4323501034395,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.65575551986694,
+              "position": [
+                434.952911376953,
+                -23.644998550415,
+                333.517211914062
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.82801628112793,
+              "position": [
+                440.572418212891,
+                -23.644998550415,
+                347.945251464844
+              ]
+            }
+          ],
+          "width": 15.4837718009949
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1082649230957,
+              "position": [
+                434.788696289062,
+                -22.7449989318848,
+                333.095550537109
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.28049755096436,
+              "position": [
+                440.736633300781,
+                -22.7449989318848,
+                348.366882324219
+              ]
+            }
+          ],
+          "width": 16.3887624740601
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1082649230957,
+              "position": [
+                434.788696289062,
+                -21.7449989318848,
+                333.095550537109
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.28049755096436,
+              "position": [
+                440.736633300781,
+                -21.7449989318848,
+                348.366882324219
+              ]
+            }
+          ],
+          "width": 16.3887624740601
+        }
+      ],
+      "station": -110.0
+    },
+    {
+      "cadPlanGapM": 16.3990123390907,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.66170644760132,
+              "position": [
+                439.420379638672,
+                -23.644998550415,
+                331.210510253906
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.82077884674072,
+              "position": [
+                445.039398193359,
+                -23.644998550415,
+                345.637359619141
+              ]
+            }
+          ],
+          "width": 15.482485294342
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.11422729492188,
+              "position": [
+                439.256134033203,
+                -22.7449989318848,
+                330.788848876953
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.27329921722412,
+              "position": [
+                445.203643798828,
+                -22.7449989318848,
+                346.059020996094
+              ]
+            }
+          ],
+          "width": 16.387526512146
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.11422729492188,
+              "position": [
+                439.256134033203,
+                -21.7449989318848,
+                330.788848876953
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.27329921722412,
+              "position": [
+                445.203643798828,
+                -21.7449989318848,
+                346.059020996094
+              ]
+            }
+          ],
+          "width": 16.387526512146
+        }
+      ],
+      "station": -105.0
+    },
+    {
+      "cadPlanGapM": 16.3823598920936,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.68604707717896,
+              "position": [
+                443.888275146484,
+                -23.644998550415,
+                328.905059814453
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.79477787017822,
+              "position": [
+                449.506713867188,
+                -23.644998550415,
+                343.330352783203
+              ]
+            }
+          ],
+          "width": 15.4808249473572
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.13852787017822,
+              "position": [
+                443.724060058594,
+                -22.7449989318848,
+                328.483428955078
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.24728775024414,
+              "position": [
+                449.670928955078,
+                -22.7449989318848,
+                343.752014160156
+              ]
+            }
+          ],
+          "width": 16.3858156204224
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.13852787017822,
+              "position": [
+                443.724060058594,
+                -21.7449989318848,
+                328.483428955078
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.24728775024414,
+              "position": [
+                449.670928955078,
+                -21.7449989318848,
+                343.752014160156
+              ]
+            }
+          ],
+          "width": 16.3858156204224
+        }
+      ],
+      "station": -100.0
+    },
+    {
+      "cadPlanGapM": 16.36534669061,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.69033670425415,
+              "position": [
+                448.369873046875,
+                -23.644998550415,
+                326.634674072266
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.75956773757935,
+              "position": [
+                453.977081298828,
+                -23.644998550415,
+                341.031158447266
+              ]
+            }
+          ],
+          "width": 15.4499044418335
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1419677734375,
+              "position": [
+                448.205963134766,
+                -22.7449989318848,
+                326.213836669922
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.21114158630371,
+              "position": [
+                454.140991210938,
+                -22.7449989318848,
+                341.451934814453
+              ]
+            }
+          ],
+          "width": 16.3531093597412
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1419677734375,
+              "position": [
+                448.205963134766,
+                -21.7449989318848,
+                326.213836669922
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.21114158630371,
+              "position": [
+                454.140991210938,
+                -21.7449989318848,
+                341.451934814453
+              ]
+            }
+          ],
+          "width": 16.3531093597412
+        }
+      ],
+      "station": -95.0
+    },
+    {
+      "cadPlanGapM": 16.3116921258736,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.65345478057861,
+              "position": [
+                452.874908447266,
+                -23.644998550415,
+                324.424499511719
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.79883575439453,
+              "position": [
+                458.482971191406,
+                -23.644998550415,
+                338.823211669922
+              ]
+            }
+          ],
+          "width": 15.4522905349731
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1050853729248,
+              "position": [
+                452.710998535156,
+                -22.7449989318848,
+                324.003662109375
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.25043869018555,
+              "position": [
+                458.646881103516,
+                -22.7449989318848,
+                339.244018554688
+              ]
+            }
+          ],
+          "width": 16.3555240631104
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1050853729248,
+              "position": [
+                452.710998535156,
+                -21.7449989318848,
+                324.003662109375
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.25043869018555,
+              "position": [
+                458.646881103516,
+                -21.7449989318848,
+                339.244018554688
+              ]
+            }
+          ],
+          "width": 16.3555240631104
+        }
+      ],
+      "station": -90.0
+    },
+    {
+      "cadPlanGapM": 16.2827279852658,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.63904857635498,
+              "position": [
+                457.379913330078,
+                -23.644998550415,
+                322.214294433594
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.81507778167725,
+              "position": [
+                462.988647460938,
+                -23.644998550415,
+                336.614715576172
+              ]
+            }
+          ],
+          "width": 15.4541263580322
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.090651512146,
+              "position": [
+                457.216003417969,
+                -22.7449989318848,
+                321.793487548828
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.26670932769775,
+              "position": [
+                463.152557373047,
+                -22.7449989318848,
+                337.035552978516
+              ]
+            }
+          ],
+          "width": 16.3573608398438
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.090651512146,
+              "position": [
+                457.216003417969,
+                -21.7449989318848,
+                321.793487548828
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.26670932769775,
+              "position": [
+                463.152557373047,
+                -21.7449989318848,
+                337.035552978516
+              ]
+            }
+          ],
+          "width": 16.3573608398438
+        }
+      ],
+      "station": -85.0
+    },
+    {
+      "cadPlanGapM": 16.2534314233442,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.66488552093506,
+              "position": [
+                461.884948730469,
+                -23.644998550415,
+                320.004119873047
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.79068088531494,
+              "position": [
+                467.494201660156,
+                -23.644998550415,
+                334.405883789062
+              ]
+            }
+          ],
+          "width": 15.45556640625
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.11651611328125,
+              "position": [
+                461.721038818359,
+                -22.7449989318848,
+                319.583282470703
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.24224376678467,
+              "position": [
+                467.658081054688,
+                -22.7449989318848,
+                334.82666015625
+              ]
+            }
+          ],
+          "width": 16.3587598800659
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.11651611328125,
+              "position": [
+                461.721038818359,
+                -21.7449989318848,
+                319.583282470703
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.24224376678467,
+              "position": [
+                467.658081054688,
+                -21.7449989318848,
+                334.82666015625
+              ]
+            }
+          ],
+          "width": 16.3587598800659
+        }
+      ],
+      "station": -80.0
+    },
+    {
+      "cadPlanGapM": 16.2579672867157,
+      "expectedLowerY": -24.1209983825684,
+      "floorY": -24.144998550415,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.69646310806274,
+              "position": [
+                466.3896484375,
+                -23.644998550415,
+                317.793090820312
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.76229333877563,
+              "position": [
+                472.000091552734,
+                -23.644998550415,
+                332.197814941406
+              ]
+            }
+          ],
+          "width": 15.4587564468384
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14809417724609,
+              "position": [
+                466.225738525391,
+                -22.7449989318848,
+                317.372253417969
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.2138843536377,
+              "position": [
+                472.163970947266,
+                -22.7449989318848,
+                332.618621826172
+              ]
+            }
+          ],
+          "width": 16.3619785308838
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14809417724609,
+              "position": [
+                466.225738525391,
+                -21.7449989318848,
+                317.372253417969
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.2138843536377,
+              "position": [
+                472.163970947266,
+                -21.7449989318848,
+                332.618621826172
+              ]
+            }
+          ],
+          "width": 16.3619785308838
+        }
+      ],
+      "station": -75.0
+    },
+    {
+      "cadPlanGapM": 16.2140385204605,
+      "expectedLowerY": -24.097526550293,
+      "floorY": -24.1148376464844,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.7119517326355,
+              "position": [
+                470.915313720703,
+                -23.6148376464844,
+                315.635925292969
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.7138843536377,
+              "position": [
+                476.513793945312,
+                -23.6148376464844,
+                330.009979248047
+              ]
+            }
+          ],
+          "width": 15.4258360862732
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.16263675689697,
+              "position": [
+                470.751739501953,
+                -22.7148380279541,
+                315.215972900391
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.16456890106201,
+              "position": [
+                476.677368164062,
+                -22.7148380279541,
+                330.429931640625
+              ]
+            }
+          ],
+          "width": 16.327205657959
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.16263675689697,
+              "position": [
+                470.751739501953,
+                -21.7148380279541,
+                315.215972900391
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.16456890106201,
+              "position": [
+                476.677368164062,
+                -21.7148380279541,
+                330.429931640625
+              ]
+            }
+          ],
+          "width": 16.327205657959
+        }
+      ],
+      "station": -70.0
+    },
+    {
+      "cadPlanGapM": 16.1949698990189,
+      "expectedLowerY": -24.0244274139404,
+      "floorY": -24.0419807434082,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.63299036026001,
+              "position": [
+                475.476135253906,
+                -23.5419807434082,
+                313.568939208984
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.78930902481079,
+              "position": [
+                481.073333740234,
+                -23.5419807434082,
+                327.939697265625
+              ]
+            }
+          ],
+          "width": 15.4222993850708
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.08366394042969,
+              "position": [
+                475.312591552734,
+                -22.6419811248779,
+                313.148986816406
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.23999309539795,
+              "position": [
+                481.236907958984,
+                -22.6419811248779,
+                328.359649658203
+              ]
+            }
+          ],
+          "width": 16.3236570358276
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.08366394042969,
+              "position": [
+                475.312591552734,
+                -21.6419811248779,
+                313.148986816406
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.23999309539795,
+              "position": [
+                481.236907958984,
+                -21.6419811248779,
+                328.359649658203
+              ]
+            }
+          ],
+          "width": 16.3236570358276
+        }
+      ],
+      "station": -65.0
+    },
+    {
+      "cadPlanGapM": 16.1735182176487,
+      "expectedLowerY": -23.9521350860596,
+      "floorY": -23.9689273834229,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.59775161743164,
+              "position": [
+                480.036926269531,
+                -23.4689273834229,
+                311.501983642578
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.82080745697021,
+              "position": [
+                485.632751464844,
+                -23.4689273834229,
+                325.869262695312
+              ]
+            }
+          ],
+          "width": 15.4185590744019
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.04842472076416,
+              "position": [
+                479.873382568359,
+                -22.5689277648926,
+                311.08203125
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.27149200439453,
+              "position": [
+                485.796325683594,
+                -22.5689277648926,
+                326.289215087891
+              ]
+            }
+          ],
+          "width": 16.3199167251587
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.04842472076416,
+              "position": [
+                479.873382568359,
+                -21.5689277648926,
+                311.08203125
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.27149200439453,
+              "position": [
+                485.796325683594,
+                -21.5689277648926,
+                326.289215087891
+              ]
+            }
+          ],
+          "width": 16.3199167251587
+        }
+      ],
+      "station": -60.0
+    },
+    {
+      "cadPlanGapM": 16.16759402937,
+      "expectedLowerY": -23.8792285919189,
+      "floorY": -23.8960075378418,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.58815717697144,
+              "position": [
+                484.597686767578,
+                -23.3960075378418,
+                309.434906005859
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.82713747024536,
+              "position": [
+                490.192352294922,
+                -23.3960075378418,
+                323.799133300781
+              ]
+            }
+          ],
+          "width": 15.4152946472168
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.03883075714111,
+              "position": [
+                484.434143066406,
+                -22.4960079193115,
+                309.014953613281
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.27781105041504,
+              "position": [
+                490.355895996094,
+                -22.4960079193115,
+                324.219085693359
+              ]
+            }
+          ],
+          "width": 16.3166418075562
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.03883075714111,
+              "position": [
+                484.434143066406,
+                -21.4960079193115,
+                309.014953613281
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.27781105041504,
+              "position": [
+                490.355895996094,
+                -21.4960079193115,
+                324.219085693359
+              ]
+            }
+          ],
+          "width": 16.3166418075562
+        }
+      ],
+      "station": -55.0
+    },
+    {
+      "cadPlanGapM": 16.1390247905784,
+      "expectedLowerY": -23.8061199188232,
+      "floorY": -23.8231582641602,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.59473657608032,
+              "position": [
+                489.158569335938,
+                -23.3231582641602,
+                307.368103027344
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.81658554077148,
+              "position": [
+                494.751770019531,
+                -23.3231582641602,
+                321.728637695312
+              ]
+            }
+          ],
+          "width": 15.4113221168518
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.04538249969482,
+              "position": [
+                488.995025634766,
+                -22.4231586456299,
+                306.948181152344
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.2672700881958,
+              "position": [
+                494.915344238281,
+                -22.4231586456299,
+                322.148590087891
+              ]
+            }
+          ],
+          "width": 16.3126525878906
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.04538249969482,
+              "position": [
+                488.995025634766,
+                -21.4231586456299,
+                306.948181152344
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.2672700881958,
+              "position": [
+                494.915344238281,
+                -21.4231586456299,
+                322.148590087891
+              ]
+            }
+          ],
+          "width": 16.3126525878906
+        }
+      ],
+      "station": -50.0
+    },
+    {
+      "cadPlanGapM": 16.1001150962044,
+      "expectedLowerY": -23.733060836792,
+      "floorY": -23.7502307891846,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.61435079574585,
+              "position": [
+                493.723327636719,
+                -23.2502307891846,
+                305.311248779297
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.80293321609497,
+              "position": [
+                499.318695068359,
+                -23.2502307891846,
+                319.677337646484
+              ]
+            }
+          ],
+          "width": 15.4172840118408
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.06487083435059,
+              "position": [
+                493.559814453125,
+                -22.3502311706543,
+                304.891448974609
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.2532205581665,
+              "position": [
+                499.482116699219,
+                -22.3502311706543,
+                320.096923828125
+              ]
+            }
+          ],
+          "width": 16.3180913925171
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.06487083435059,
+              "position": [
+                493.559814453125,
+                -21.3502311706543,
+                304.891448974609
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.2532205581665,
+              "position": [
+                499.482116699219,
+                -21.3502311706543,
+                320.096923828125
+              ]
+            }
+          ],
+          "width": 16.3180913925171
+        }
+      ],
+      "station": -45.0
+    },
+    {
+      "cadPlanGapM": 16.0800143377241,
+      "expectedLowerY": -23.6600780487061,
+      "floorY": -23.6771507263184,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.63242959976196,
+              "position": [
+                498.295196533203,
+                -23.1771507263184,
+                303.272674560547
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.84479093551636,
+              "position": [
+                503.912322998047,
+                -23.1771507263184,
+                317.694610595703
+              ]
+            }
+          ],
+          "width": 15.4772205352783
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.0829496383667,
+              "position": [
+                498.131683349609,
+                -22.2771511077881,
+                302.852874755859
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.29503917694092,
+              "position": [
+                504.075714111328,
+                -22.2771511077881,
+                318.114166259766
+              ]
+            }
+          ],
+          "width": 16.3779888153076
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.0829496383667,
+              "position": [
+                498.131683349609,
+                -21.2771511077881,
+                302.852874755859
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.29503917694092,
+              "position": [
+                504.075714111328,
+                -21.2771511077881,
+                318.114166259766
+              ]
+            }
+          ],
+          "width": 16.3779888153076
+        }
+      ],
+      "station": -40.0
+    },
+    {
+      "cadPlanGapM": 16.0827057920309,
+      "expectedLowerY": -23.5876960754395,
+      "floorY": -23.6042900085449,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.69335174560547,
+              "position": [
+                502.866882324219,
+                -23.1042900085449,
+                301.233642578125
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.84406566619873,
+              "position": [
+                508.505859375,
+                -23.1042900085449,
+                315.711669921875
+              ]
+            }
+          ],
+          "width": 15.5374174118042
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14386081695557,
+              "position": [
+                502.703399658203,
+                -22.2042903900146,
+                300.813842773438
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.29435348510742,
+              "position": [
+                508.669281005859,
+                -22.2042903900146,
+                316.131256103516
+              ]
+            }
+          ],
+          "width": 16.438214302063
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14386081695557,
+              "position": [
+                502.703399658203,
+                -21.2042903900146,
+                300.813842773438
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.29435348510742,
+              "position": [
+                508.669281005859,
+                -21.2042903900146,
+                316.131256103516
+              ]
+            }
+          ],
+          "width": 16.438214302063
+        }
+      ],
+      "station": -35.0
+    },
+    {
+      "cadPlanGapM": 16.0674630229876,
+      "expectedLowerY": -23.5503063201904,
+      "floorY": -23.5748691558838,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.77158784866333,
+              "position": [
+                507.438751220703,
+                -23.0748691558838,
+                299.195037841797
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.82563018798828,
+              "position": [
+                513.099426269531,
+                -23.0748691558838,
+                313.728790283203
+              ]
+            }
+          ],
+          "width": 15.5972180366516
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.22213649749756,
+              "position": [
+                507.275238037109,
+                -22.1748695373535,
+                298.775207519531
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.27590751647949,
+              "position": [
+                513.262817382812,
+                -22.1748695373535,
+                314.148376464844
+              ]
+            }
+          ],
+          "width": 16.4980440139771
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.22213649749756,
+              "position": [
+                507.275238037109,
+                -21.1748695373535,
+                298.775207519531
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.27590751647949,
+              "position": [
+                513.262817382812,
+                -21.1748695373535,
+                314.148376464844
+              ]
+            }
+          ],
+          "width": 16.4980440139771
+        }
+      ],
+      "station": -30.0
+    },
+    {
+      "cadPlanGapM": 16.055931956458,
+      "expectedLowerY": -23.5424346923828,
+      "floorY": -23.5668067932129,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.86518716812134,
+              "position": [
+                512.010437011719,
+                -23.0668067932129,
+                297.156005859375
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.79224491119385,
+              "position": [
+                517.692932128906,
+                -23.0668067932129,
+                311.745880126953
+              ]
+            }
+          ],
+          "width": 15.6574320793152
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.31570720672607,
+              "position": [
+                511.846923828125,
+                -22.1668071746826,
+                296.736206054688
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.24257278442383,
+              "position": [
+                517.856384277344,
+                -22.1668071746826,
+                312.165496826172
+              ]
+            }
+          ],
+          "width": 16.5582799911499
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.31570720672607,
+              "position": [
+                511.846923828125,
+                -21.1668071746826,
+                296.736206054688
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.24257278442383,
+              "position": [
+                517.856384277344,
+                -21.1668071746826,
+                312.165496826172
+              ]
+            }
+          ],
+          "width": 16.5582799911499
+        }
+      ],
+      "station": -25.0
+    },
+    {
+      "cadPlanGapM": 16.2708512822562,
+      "expectedLowerY": -23.4642391204834,
+      "floorY": -23.4885349273682,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.63048553466797,
+              "position": [
+                558.547973632812,
+                -22.9885349273682,
+                278.872650146484
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.04350566864014,
+              "position": [
+                564.236450195312,
+                -22.9885349273682,
+                293.477966308594
+              ]
+            }
+          ],
+          "width": 15.6739912033081
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.08056354522705,
+              "position": [
+                558.384582519531,
+                -22.0885353088379,
+                278.453277587891
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.49350452423096,
+              "position": [
+                564.399780273438,
+                -22.0885353088379,
+                293.897277832031
+              ]
+            }
+          ],
+          "width": 16.574068069458
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.08056354522705,
+              "position": [
+                558.384582519531,
+                -21.0885353088379,
+                278.453277587891
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.49350452423096,
+              "position": [
+                564.399780273438,
+                -21.0885353088379,
+                293.897277832031
+              ]
+            }
+          ],
+          "width": 16.574068069458
+        }
+      ],
+      "station": 25.0
+    },
+    {
+      "cadPlanGapM": 16.2650586463285,
+      "expectedLowerY": -23.4561080932617,
+      "floorY": -23.480806350708,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.65381193161011,
+              "position": [
+                563.24169921875,
+                -22.980806350708,
+                277.146911621094
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.95567560195923,
+              "position": [
+                568.906799316406,
+                -22.980806350708,
+                291.692108154297
+              ]
+            }
+          ],
+          "width": 15.6094875335693
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.10389614105225,
+              "position": [
+                563.078369140625,
+                -22.0808067321777,
+                276.727508544922
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.40567398071289,
+              "position": [
+                569.070129394531,
+                -22.0808067321777,
+                292.111419677734
+              ]
+            }
+          ],
+          "width": 16.5095701217651
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.10389614105225,
+              "position": [
+                563.078369140625,
+                -21.0808067321777,
+                276.727508544922
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.40567398071289,
+              "position": [
+                569.070129394531,
+                -21.0808067321777,
+                292.111419677734
+              ]
+            }
+          ],
+          "width": 16.5095701217651
+        }
+      ],
+      "station": 30.0
+    },
+    {
+      "cadPlanGapM": 16.2594582011283,
+      "expectedLowerY": -23.4360027313232,
+      "floorY": -23.4613590240479,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.67703008651733,
+              "position": [
+                567.935424804688,
+                -22.9613590240479,
+                275.421173095703
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.86773777008057,
+              "position": [
+                573.577026367188,
+                -22.9613590240479,
+                289.906066894531
+              ]
+            }
+          ],
+          "width": 15.5447678565979
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1270866394043,
+              "position": [
+                567.772094726562,
+                -22.0613594055176,
+                275.001800537109
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.31776523590088,
+              "position": [
+                573.740356445312,
+                -22.0613594055176,
+                290.325408935547
+              ]
+            }
+          ],
+          "width": 16.4448518753052
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1270866394043,
+              "position": [
+                567.772094726562,
+                -21.0613594055176,
+                275.001800537109
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.31776523590088,
+              "position": [
+                573.740356445312,
+                -21.0613594055176,
+                290.325408935547
+              ]
+            }
+          ],
+          "width": 16.4448518753052
+        }
+      ],
+      "station": 35.0
+    },
+    {
+      "cadPlanGapM": 16.2538577559282,
+      "expectedLowerY": -23.4143562316895,
+      "floorY": -23.439697265625,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.70054960250854,
+              "position": [
+                572.628967285156,
+                -22.939697265625,
+                273.695190429688
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.78012847900391,
+              "position": [
+                578.247314453125,
+                -22.939697265625,
+                288.120361328125
+              ]
+            }
+          ],
+          "width": 15.4806780815125
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.15063285827637,
+              "position": [
+                572.465637207031,
+                -22.0396976470947,
+                273.275787353516
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.2301549911499,
+              "position": [
+                578.41064453125,
+                -22.0396976470947,
+                288.539703369141
+              ]
+            }
+          ],
+          "width": 16.3807878494263
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.15063285827637,
+              "position": [
+                572.465637207031,
+                -21.0396976470947,
+                273.275787353516
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.2301549911499,
+              "position": [
+                578.41064453125,
+                -21.0396976470947,
+                288.539703369141
+              ]
+            }
+          ],
+          "width": 16.3807878494263
+        }
+      ],
+      "station": 40.0
+    },
+    {
+      "cadPlanGapM": 16.2491393083767,
+      "expectedLowerY": -23.3992176055908,
+      "floorY": -23.419038772583,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.72598934173584,
+              "position": [
+                577.322387695312,
+                -22.919038772583,
+                271.968566894531
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.69095468521118,
+              "position": [
+                582.917602539062,
+                -22.919038772583,
+                286.334350585938
+              ]
+            }
+          ],
+          "width": 15.416944026947
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.17606735229492,
+              "position": [
+                577.158996582031,
+                -22.0190391540527,
+                271.549194335938
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14098167419434,
+              "position": [
+                583.080932617188,
+                -22.0190391540527,
+                286.753692626953
+              ]
+            }
+          ],
+          "width": 16.3170490264893
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.17606735229492,
+              "position": [
+                577.158996582031,
+                -21.0190391540527,
+                271.549194335938
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14098167419434,
+              "position": [
+                583.080932617188,
+                -21.0190391540527,
+                286.753692626953
+              ]
+            }
+          ],
+          "width": 16.3170490264893
+        }
+      ],
+      "station": 45.0
+    },
+    {
+      "cadPlanGapM": 16.2337654766223,
+      "expectedLowerY": -23.3728981018066,
+      "floorY": -23.3980007171631,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.69301223754883,
+              "position": [
+                582.043395996094,
+                -22.8980007171631,
+                270.312927246094
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.71529531478882,
+              "position": [
+                587.635498046875,
+                -22.8980007171631,
+                284.670654296875
+              ]
+            }
+          ],
+          "width": 15.4083075523376
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14350318908691,
+              "position": [
+                581.8798828125,
+                -21.9980010986328,
+                269.893157958984
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.16573619842529,
+              "position": [
+                587.798950195312,
+                -21.9980010986328,
+                285.090393066406
+              ]
+            }
+          ],
+          "width": 16.3092393875122
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14350318908691,
+              "position": [
+                581.8798828125,
+                -20.9980010986328,
+                269.893157958984
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.16573619842529,
+              "position": [
+                587.798950195312,
+                -20.9980010986328,
+                285.090393066406
+              ]
+            }
+          ],
+          "width": 16.3092393875122
+        }
+      ],
+      "station": 50.0
+    },
+    {
+      "cadPlanGapM": 16.2430189048652,
+      "expectedLowerY": -23.3512516021729,
+      "floorY": -23.3763427734375,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.60586738586426,
+              "position": [
+                586.785461425781,
+                -22.8763427734375,
+                268.71142578125
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.80191850662231,
+              "position": [
+                592.377380371094,
+                -22.8763427734375,
+                283.068664550781
+              ]
+            }
+          ],
+          "width": 15.4077858924866
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.05630874633789,
+              "position": [
+                586.622009277344,
+                -21.9763431549072,
+                268.291687011719
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.25235939025879,
+              "position": [
+                592.540832519531,
+                -21.9763431549072,
+                283.488403320312
+              ]
+            }
+          ],
+          "width": 16.3086681365967
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.05630874633789,
+              "position": [
+                586.622009277344,
+                -20.9763431549072,
+                268.291687011719
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.25235939025879,
+              "position": [
+                592.540832519531,
+                -20.9763431549072,
+                283.488403320312
+              ]
+            }
+          ],
+          "width": 16.3086681365967
+        }
+      ],
+      "station": 55.0
+    },
+    {
+      "cadPlanGapM": 16.2400949653306,
+      "expectedLowerY": -23.3306102752686,
+      "floorY": -23.3556785583496,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.56469488143921,
+              "position": [
+                591.527404785156,
+                -22.8556785583496,
+                267.109375
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.8431191444397,
+              "position": [
+                597.119323730469,
+                -22.8556785583496,
+                281.466644287109
+              ]
+            }
+          ],
+          "width": 15.4078140258789
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.01515865325928,
+              "position": [
+                591.363891601562,
+                -21.9556789398193,
+                266.689636230469
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.29358863830566,
+              "position": [
+                597.282775878906,
+                -21.9556789398193,
+                281.886413574219
+              ]
+            }
+          ],
+          "width": 16.3087472915649
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.01515865325928,
+              "position": [
+                591.363891601562,
+                -20.9556789398193,
+                266.689636230469
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.29358863830566,
+              "position": [
+                597.282775878906,
+                -20.9556789398193,
+                281.886413574219
+              ]
+            }
+          ],
+          "width": 16.3087472915649
+        }
+      ],
+      "station": 60.0
+    },
+    {
+      "cadPlanGapM": 16.2511500732315,
+      "expectedLowerY": -23.3099708557129,
+      "floorY": -23.3350124359131,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.54794263839722,
+              "position": [
+                596.269226074219,
+                -22.8350124359131,
+                265.50732421875
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.85995054244995,
+              "position": [
+                601.861206054688,
+                -22.8350124359131,
+                279.864654541016
+              ]
+            }
+          ],
+          "width": 15.4078931808472
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.99838352203369,
+              "position": [
+                596.105773925781,
+                -21.9350128173828,
+                265.087585449219
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.31042003631592,
+              "position": [
+                602.024658203125,
+                -21.9350128173828,
+                280.284423828125
+              ]
+            }
+          ],
+          "width": 16.3088035583496
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.99838352203369,
+              "position": [
+                596.105773925781,
+                -20.9350128173828,
+                265.087585449219
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.31042003631592,
+              "position": [
+                602.024658203125,
+                -20.9350128173828,
+                280.284423828125
+              ]
+            }
+          ],
+          "width": 16.3088035583496
+        }
+      ],
+      "station": 65.0
+    },
+    {
+      "cadPlanGapM": 16.2625126693684,
+      "expectedLowerY": -23.2883243560791,
+      "floorY": -23.3133354187012,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.54638433456421,
+              "position": [
+                601.011169433594,
+                -22.8133354187012,
+                263.905364990234
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.86170768737793,
+              "position": [
+                606.603149414062,
+                -22.8133354187012,
+                278.262908935547
+              ]
+            }
+          ],
+          "width": 15.4080920219421
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.99684762954712,
+              "position": [
+                600.84765625,
+                -21.9133358001709,
+                263.485626220703
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.31219959259033,
+              "position": [
+                606.766662597656,
+                -21.9133358001709,
+                278.682678222656
+              ]
+            }
+          ],
+          "width": 16.3090472221375
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.99684762954712,
+              "position": [
+                600.84765625,
+                -20.9133358001709,
+                263.485626220703
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.31219959259033,
+              "position": [
+                606.766662597656,
+                -20.9133358001709,
+                278.682678222656
+              ]
+            }
+          ],
+          "width": 16.3090472221375
+        }
+      ],
+      "station": 70.0
+    },
+    {
+      "cadPlanGapM": 16.2865802056123,
+      "expectedLowerY": -23.2676124572754,
+      "floorY": -23.2925300598145,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.59043550491333,
+              "position": [
+                605.754638671875,
+                -22.7925300598145,
+                262.307312011719
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.84624767303467,
+              "position": [
+                611.356994628906,
+                -22.7925300598145,
+                276.691497802734
+              ]
+            }
+          ],
+          "width": 15.436683177948
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.0411491394043,
+              "position": [
+                605.591064453125,
+                -21.8925304412842,
+                261.887329101562
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.29739665985107,
+              "position": [
+                611.520751953125,
+                -21.8925304412842,
+                277.111877441406
+              ]
+            }
+          ],
+          "width": 16.3385457992554
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.0411491394043,
+              "position": [
+                605.591064453125,
+                -20.8925304412842,
+                261.887329101562
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.29739665985107,
+              "position": [
+                611.520751953125,
+                -20.8925304412842,
+                277.111877441406
+              ]
+            }
+          ],
+          "width": 16.3385457992554
+        }
+      ],
+      "station": 75.0
+    },
+    {
+      "cadPlanGapM": 16.3235503444684,
+      "expectedLowerY": -23.2469673156738,
+      "floorY": -23.2718200683594,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.59215831756592,
+              "position": [
+                610.515808105469,
+                -22.7718200683594,
+                260.7548828125
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.92332696914673,
+              "position": [
+                616.146850585938,
+                -22.7718200683594,
+                275.212463378906
+              ]
+            }
+          ],
+          "width": 15.5154852867126
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.04287147521973,
+              "position": [
+                610.352233886719,
+                -21.8718204498291,
+                260.334899902344
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.37448215484619,
+              "position": [
+                616.310546875,
+                -21.8718204498291,
+                275.632873535156
+              ]
+            }
+          ],
+          "width": 16.4173536300659
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.04287147521973,
+              "position": [
+                610.352233886719,
+                -20.8718204498291,
+                260.334899902344
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.37448215484619,
+              "position": [
+                616.310546875,
+                -20.8718204498291,
+                275.632873535156
+              ]
+            }
+          ],
+          "width": 16.4173536300659
+        }
+      ],
+      "station": 80.0
+    },
+    {
+      "cadPlanGapM": 16.3738595107892,
+      "expectedLowerY": -23.2263240814209,
+      "floorY": -23.2511310577393,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.63462257385254,
+              "position": [
+                615.277038574219,
+                -22.7511310577393,
+                259.202392578125
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.96006202697754,
+              "position": [
+                620.936767578125,
+                -22.7511310577393,
+                273.733795166016
+              ]
+            }
+          ],
+          "width": 15.5946846008301
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.08533573150635,
+              "position": [
+                615.113464355469,
+                -21.851131439209,
+                258.782409667969
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.41121101379395,
+              "position": [
+                621.100524902344,
+                -21.851131439209,
+                274.154174804688
+              ]
+            }
+          ],
+          "width": 16.4965467453003
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.08533573150635,
+              "position": [
+                615.113464355469,
+                -20.851131439209,
+                258.782409667969
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.41121101379395,
+              "position": [
+                621.100524902344,
+                -20.851131439209,
+                274.154174804688
+              ]
+            }
+          ],
+          "width": 16.4965467453003
+        }
+      ],
+      "station": 85.0
+    },
+    {
+      "cadPlanGapM": 16.4276141906594,
+      "expectedLowerY": -23.2046813964844,
+      "floorY": -23.2294330596924,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.6952052116394,
+              "position": [
+                620.038330078125,
+                -22.7294330596924,
+                257.650115966797
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.97777223587036,
+              "position": [
+                625.726440429688,
+                -22.7294330596924,
+                272.254486083984
+              ]
+            }
+          ],
+          "width": 15.6729774475098
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14594650268555,
+              "position": [
+                619.874755859375,
+                -21.8294334411621,
+                257.230102539062
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.42895030975342,
+              "position": [
+                625.890197753906,
+                -21.8294334411621,
+                272.674896240234
+              ]
+            }
+          ],
+          "width": 16.574896812439
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.14594650268555,
+              "position": [
+                619.874755859375,
+                -20.8294334411621,
+                257.230102539062
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.42895030975342,
+              "position": [
+                625.890197753906,
+                -20.8294334411621,
+                272.674896240234
+              ]
+            }
+          ],
+          "width": 16.574896812439
+        }
+      ],
+      "station": 90.0
+    },
+    {
+      "cadPlanGapM": 16.4729359717755,
+      "expectedLowerY": -23.1840400695801,
+      "floorY": -23.2087249755859,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.7885160446167,
+              "position": [
+                624.799255371094,
+                -22.7087249755859,
+                256.096954345703
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.96376276016235,
+              "position": [
+                630.516174316406,
+                -22.7087249755859,
+                270.775207519531
+              ]
+            }
+          ],
+          "width": 15.7522788047791
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.23922824859619,
+              "position": [
+                624.635681152344,
+                -21.8087253570557,
+                255.676971435547
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.41493988037109,
+              "position": [
+                630.679931640625,
+                -21.8087253570557,
+                271.195617675781
+              ]
+            }
+          ],
+          "width": 16.6541681289673
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.23922824859619,
+              "position": [
+                624.635681152344,
+                -20.8087253570557,
+                255.676971435547
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.41493988037109,
+              "position": [
+                630.679931640625,
+                -20.8087253570557,
+                271.195617675781
+              ]
+            }
+          ],
+          "width": 16.6541681289673
+        }
+      ],
+      "station": 95.0
+    },
+    {
+      "cadPlanGapM": 16.5477340924608,
+      "expectedLowerY": -23.1633949279785,
+      "floorY": -23.1880149841309,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.89447832107544,
+              "position": [
+                629.560546875,
+                -22.6880149841309,
+                254.544723510742
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.93659400939941,
+              "position": [
+                635.306091308594,
+                -22.6880149841309,
+                269.29638671875
+              ]
+            }
+          ],
+          "width": 15.8310723304749
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.34519100189209,
+              "position": [
+                629.39697265625,
+                -21.7880153656006,
+                254.124740600586
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.38774967193604,
+              "position": [
+                635.469787597656,
+                -21.7880153656006,
+                269.716796875
+              ]
+            }
+          ],
+          "width": 16.7329406738281
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.34519100189209,
+              "position": [
+                629.39697265625,
+                -20.7880153656006,
+                254.124740600586
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.38774967193604,
+              "position": [
+                635.469787597656,
+                -20.7880153656006,
+                269.716796875
+              ]
+            }
+          ],
+          "width": 16.7329406738281
+        }
+      ],
+      "station": 100.0
+    },
+    {
+      "cadPlanGapM": 16.621622147798,
+      "expectedLowerY": -23.1416072845459,
+      "floorY": -23.1657314300537,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.98993921279907,
+              "position": [
+                634.342956542969,
+                -22.6657314300537,
+                253.046905517578
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.02576732635498,
+              "position": [
+                640.155517578125,
+                -22.6657314300537,
+                267.970611572266
+              ]
+            }
+          ],
+          "width": 16.0157065391541
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.4422025680542,
+              "position": [
+                634.178833007812,
+                -21.7657318115234,
+                252.625473022461
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.47853755950928,
+              "position": [
+                640.31982421875,
+                -21.7657318115234,
+                268.392517089844
+              ]
+            }
+          ],
+          "width": 16.9207401275635
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.4422025680542,
+              "position": [
+                634.178833007812,
+                -20.7657318115234,
+                252.625473022461
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.47853755950928,
+              "position": [
+                640.31982421875,
+                -20.7657318115234,
+                268.392517089844
+              ]
+            }
+          ],
+          "width": 16.9207401275635
+        }
+      ],
+      "station": 105.0
+    },
+    {
+      "cadPlanGapM": 16.7060932381335,
+      "expectedLowerY": -23.1208190917969,
+      "floorY": -23.1448783874512,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.93848705291748,
+              "position": [
+                639.184265136719,
+                -22.6448783874512,
+                251.700012207031
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.1309232711792,
+              "position": [
+                645.016296386719,
+                -22.6448783874512,
+                266.673767089844
+              ]
+            }
+          ],
+          "width": 16.0694103240967
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.3907642364502,
+              "position": [
+                639.020141601562,
+                -21.7448787689209,
+                251.278564453125
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.58374404907227,
+              "position": [
+                645.1806640625,
+                -21.7448787689209,
+                267.095703125
+              ]
+            }
+          ],
+          "width": 16.9745082855225
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.3907642364502,
+              "position": [
+                639.020141601562,
+                -20.7448787689209,
+                251.278564453125
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.58374404907227,
+              "position": [
+                645.1806640625,
+                -20.7448787689209,
+                267.095703125
+              ]
+            }
+          ],
+          "width": 16.9745082855225
+        }
+      ],
+      "station": 110.0
+    },
+    {
+      "cadPlanGapM": 16.7969221155477,
+      "expectedLowerY": -23.1001777648926,
+      "floorY": -23.1241302490234,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.92460536956787,
+              "position": [
+                644.025512695312,
+                -22.6241302490234,
+                250.353103637695
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.19862842559814,
+              "position": [
+                649.877075195312,
+                -22.6241302490234,
+                265.377014160156
+              ]
+            }
+          ],
+          "width": 16.123233795166
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.37691879272461,
+              "position": [
+                643.861328125,
+                -21.7241306304932,
+                249.931640625
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.65142726898193,
+              "position": [
+                650.041381835938,
+                -21.7241306304932,
+                265.798950195312
+              ]
+            }
+          ],
+          "width": 17.0283460617065
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.37691879272461,
+              "position": [
+                643.861328125,
+                -20.7241306304932,
+                249.931640625
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.65142726898193,
+              "position": [
+                650.041381835938,
+                -20.7241306304932,
+                265.798950195312
+              ]
+            }
+          ],
+          "width": 17.0283460617065
+        }
+      ],
+      "station": 115.0
+    },
+    {
+      "cadPlanGapM": 16.8887147229239,
+      "expectedLowerY": -23.079532623291,
+      "floorY": -23.1033706665039,
+      "rays": [
+        {
+          "aboveRoad": 0.5,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 7.93535041809082,
+              "position": [
+                648.866760253906,
+                -22.6033706665039,
+                249.006149291992
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.24246501922607,
+              "position": [
+                654.738098144531,
+                -22.6033706665039,
+                264.080932617188
+              ]
+            }
+          ],
+          "width": 16.1778154373169
+        },
+        {
+          "aboveRoad": 1.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.38764953613281,
+              "position": [
+                648.702575683594,
+                -21.7033710479736,
+                248.584701538086
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.69517803192139,
+              "position": [
+                654.902404785156,
+                -21.7033710479736,
+                264.502777099609
+              ]
+            }
+          ],
+          "width": 17.0828275680542
+        },
+        {
+          "aboveRoad": 2.4,
+          "sides": [
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.38764953613281,
+              "position": [
+                648.702575683594,
+                -20.7033710479736,
+                248.584701538086
+              ]
+            },
+            {
+              "collider": "RubikLegacyStructures",
+              "distance": 8.69517803192139,
+              "position": [
+                654.902404785156,
+                -20.7033710479736,
+                264.502777099609
+              ]
+            }
+          ],
+          "width": 17.0828275680542
+        }
+      ],
+      "station": 120.0
+    }
+  ],
+  "summary": {
+    "sections": 40,
+    "floorMisses": 0,
+    "horizontalRaysAtHeightsM": [
+      0.5,
+      1.4,
+      2.4
+    ],
+    "lowerWidthM": [
+      15.4077858924866,
+      16.1778154373169
+    ],
+    "wallClearWidthAt1_4mM": [
+      16.3086681365967,
+      17.0828275680542
+    ],
+    "planGapM": [
+      16.055931956458032,
+      16.88871472292387
+    ],
+    "planVsGameWidthMAEM": 0.15305248565672586,
+    "widthRMSM": 0.19035016730554116,
+    "maxWidthDeltaM": 0.5023480346918667,
+    "maxAbsLateralWallDeltaM": 0.3580829638723585,
+    "maxAbsCenterDeltaM": 0.2064743411708461,
+    "floorDeltaM": [
+      -0.025356292724701746,
+      -0.01659393310540125
+    ],
+    "higherRaysMissing": [
+      [
+        -120.0,
+        2.4
+      ],
+      [
+        -115.0,
+        2.4
+      ]
+    ],
+    "interpretation": "All 40 lower and midheight opposing physical faces found. Two 2.4m-high rays at west outer end are consistent with low end-wall height, not evidence of a tunnel-side hole; inspect real end transition before any further alteration. Existing 0.5m curb clear width is within 2018 measured range 15.16\u201316.59m. Plan projection and actual face elevations are not equivalent, no automatic wall relocation. Verified tunnel portal closure separately."
+  }
+}

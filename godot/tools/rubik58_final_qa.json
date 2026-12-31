@@ -1,0 +1,82 @@
+{
+  "trimGeometry": {
+    "structuresSHA256": "20888954cc1c42be4a2c4921cc70ea881dc48c9a9d5b9be82a04b2ad53a97f28",
+    "collisionSHA256": "fe1117b740d26ec642078a1a521f84a1444e4adcad6efffd321dfdf785078ef4",
+    "matchedFacesClipped": 558,
+    "uncoveredEdgeFacesHeld": 22
+  },
+  "playerTests": [
+    {
+      "run": "stage58-trim-live-car-30",
+      "passed": 14,
+      "meters": 5062.71630595381,
+      "yieldSamples": 45543,
+      "vehicleContacts": 0,
+      "driverRedWaits": 19396,
+      "npcSignalViolations": 0,
+      "localPedestrianOverlaps": 0,
+      "northTurnYields": 17140
+    },
+    {
+      "run": "stage58-trim-live-car-60",
+      "passed": 14,
+      "meters": 5062.43227819766,
+      "yieldSamples": 102420,
+      "vehicleContacts": 0,
+      "driverRedWaits": 35875,
+      "npcSignalViolations": 0,
+      "localPedestrianOverlaps": 0,
+      "northTurnYields": 37375
+    },
+    {
+      "run": "stage58-trim-live-motorcycle-30",
+      "passed": 14,
+      "meters": 5061.91834396331,
+      "yieldSamples": 19627,
+      "vehicleContacts": 0,
+      "driverRedWaits": 7364,
+      "npcSignalViolations": 0,
+      "localPedestrianOverlaps": 0,
+      "northTurnYields": 5776
+    },
+    {
+      "run": "stage58-trim-live-motorcycle-60",
+      "passed": 14,
+      "meters": 5061.39146692988,
+      "yieldSamples": 39284,
+      "vehicleContacts": 0,
+      "driverRedWaits": 21140,
+      "npcSignalViolations": 0,
+      "localPedestrianOverlaps": 0,
+      "northTurnYields": 11659
+    }
+  ],
+  "totalMeters": 20248.45839504466,
+  "totalRuns": 56,
+  "yieldSamples": 206874,
+  "driverRedWaits": 83775,
+  "northTurnYields": 71950,
+  "physicalSupport": {
+    "rays": 11207,
+    "misses": 0,
+    "maxDeviationM": 0.26337432861328,
+    "bridgeProfiles": 57,
+    "trainClearance": 231,
+    "tunnelPortalRays": 16,
+    "walks": 128,
+    "walkMeters": 2432.63417396322,
+    "edgeBarrierAttempts": 48,
+    "edgeBarrierRays": 192
+  },
+  "population": {
+    "secondsEach30And60": 1200,
+    "completedCrossingsEach": 70,
+    "protectedPedPhasesEach": 10,
+    "allCrossings": 10,
+    "vehicleOverlap": 0,
+    "vehiclePedestrianOverlap": 0,
+    "pedestrianOverlap": 0,
+    "signalViolations": 0
+  },
+  "limits": "Actual Godot 4.7.2 headless fixed physics rates and real Mesa software-rendered GUI images. Actual player with conservative test driver, not forced controls. Windows/GPU FPS and exact contemporary as-built survey not measured."
+}
