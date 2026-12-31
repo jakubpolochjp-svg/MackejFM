@@ -1,4 +1,4 @@
-name: Rubikova exact stage77 graphical and visible fixtures QA
+name: Rubikova exact stage78 graphical and visible fixtures QA
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -16,20 +16,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact publicly committed stage77 project
+      - name: Fetch and verify exact publicly committed stage78 project
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/997f7cd8fe02fe624b294a29509cc1e0e8191f19.zip -o candidate.zip
-          echo 'd48ae07b4c45999499afd1af733b1c2422e0a8f03ee71e04835f8e6bfc9c57fe  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/e80441927932a7edeef4879a0f154eb46ec564e4.zip -o candidate.zip
+          echo 'b152ac0c5095cc5ff6f3534c4a8e6a3bba958ee64d26fe200a4b413db8d578a7  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-997f7cd8fe02fe624b294a29509cc1e0e8191f19 project
+          mv MackejFM-e80441927932a7edeef4879a0f154eb46ec564e4 project
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, four supported signal-mast close-ups
+      - name: Real Godot Compatibility software renderer, same-pose upper paving A/B plus six overview views
         shell: bash
         run: |
           set -euxo pipefail
@@ -41,8 +41,11 @@ jobs:
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
           timeout 150 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/test_rubik76_visible_masts.gd
           timeout 150 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/test_rubik65_root59.gd
-          timeout 420 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --script tools/render_rubik77_masts.gd
-          test "$(find captures -name '*.jpg' | wc -l)" -eq 4
+          timeout 420 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --script tools/render_rubik75_actual.gd
+          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --script tools/render_rubik77_masts.gd 2>&1 | tee actual-stage78-paving.log
+          ! grep -Ei 'shader compilation failed|shader error|ERROR:.*shader' actual-stage78-paving.log
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 10
+          rm captures/07-mast-northOpp.jpg captures/07-mast-southMain.jpg captures/07-mast-westLowerRamp.jpg captures/06-west-approach-night.jpg
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
         run: |
