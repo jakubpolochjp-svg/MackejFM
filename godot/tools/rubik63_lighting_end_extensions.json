@@ -1,0 +1,57 @@
+{
+  "source": "Exact public SO401 roots 12,17, supported by actual newly modeled and physically tested registered end transitions. Design interpretation, not surveyed as-built.",
+  "records": [
+    {
+      "id": 12,
+      "bank": 1,
+      "position": [
+        396.42608938396086,
+        -23.5744590759277,
+        353.2326023372583
+      ],
+      "heading": [
+        0.4885079795231565,
+        0.8725594271694067
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportBody": "RubikWestEndTransitions",
+      "ringSupport": 8,
+      "maxRingDeviation": 0.00736427307128906
+    },
+    {
+      "id": 17,
+      "bank": 2,
+      "position": [
+        405.5071347103334,
+        -23.6409931182861,
+        368.1553826835338
+      ],
+      "heading": [
+        0.47543297310938765,
+        0.8797519469034258
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportBody": "RubikWestEndTransitions",
+      "ringSupport": 8,
+      "maxRingDeviation": 0.0067291259765625
+    }
+  ],
+  "fixtureCount": 2,
+  "headCount": 4,
+  "removedOldGeneric": [
+    {
+      "index": 593,
+      "reason": "Old illustrative terrain-lamp estimation 1.99m from newly supported SO401 root17 and 0.439m from actual new wall strip, avoid duplicate."
+    }
+  ],
+  "held": [
+    {
+      "id": 59,
+      "reason": "Original main coping root at two unequal visible surfaces; not displaced or fabricated."
+    }
+  ]
+}

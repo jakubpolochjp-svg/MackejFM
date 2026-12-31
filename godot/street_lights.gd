@@ -143,6 +143,12 @@ func initialize(city):
 	var design=null
 	if FileAccess.file_exists("res://tools/rubik60_lighting_support.json"):
 		design=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik60_lighting_support.json"))
+		if FileAccess.file_exists("res://tools/rubik63_lighting_end_extensions.json") and city.has_node("RubikWestEndTransitions"):
+			var west=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik63_lighting_end_extensions.json"))
+			# The two new roots rest on the actual newly modeled western walls;
+			# the original 58 small cap patches remain exactly unchanged.
+			design.records.append_array(west.records)
+			design.removedOldGeneric.append_array(west.removedOldGeneric)
 		for row in design.removedOldGeneric:renew[int(row.index)]=true
 	for i in range(0,placements.size(),4):
 		if renew.has(int(i/4)):continue

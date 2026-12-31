@@ -7,6 +7,10 @@ func run():
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik60_lighting_support.json"))
 	var l=g.streetlights
 	var failures=[];var support=0;var hits=0;var max_delta=0.;var visible_peak=0;var high_peak=0
+	if FileAccess.file_exists("res://tools/rubik63_lighting_end_extensions.json"):
+		var e63=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik63_lighting_end_extensions.json"))
+		data.records.append_array(e63.records);data.fixtureCount+=e63.fixtureCount;data.headCount+=e63.headCount
+		data.removedOldGeneric.append_array(e63.removedOldGeneric)
 	if l.rubik_design_count!=data.fixtureCount or l.high_heads.size()!=data.headCount or l.count!=4414-data.removedOldGeneric.size():failures.append("runtime counts")
 	var body=l.get_node("RubikSO401SupportedMasts")
 	var model=l.get_node("RubikSO401VisibleMasts")
@@ -18,7 +22,8 @@ func run():
 			var a=i*TAU/8.;var q=p+Vector3(cos(a),0,sin(a))*.14
 			var ray=PhysicsRayQueryParameters3D.create(q+Vector3.UP*.15,q-Vector3.UP*.2,5,[g.player.get_rid(),g.car.get_rid()]);ray.hit_back_faces=true
 			var hit=g.get_world_3d().direct_space_state.intersect_ray(ray)
-			if hit.is_empty() or hit.collider!=body:failures.append([r.id,"cap",i])
+			var expected=body if not r.has("supportBody") else g.get_node(r.supportBody)
+			if hit.is_empty() or hit.collider!=expected:failures.append([r.id,"cap",i])
 			else:
 				support+=1;max_delta=maxf(max_delta,absf(hit.position.y-p.y))
 		var h=Vector3(r.heading[0],0,r.heading[1]).normalized()

@@ -28,7 +28,11 @@ func run():
 	if FileAccess.file_exists("res://tools/rubik60_lighting_support.json"):
 		var data60=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik60_lighting_support.json"))
 		renew=data60.removedOldGeneric.size()
-		assert(g.streetlights.rubik_design_count==data60.fixtureCount)
+		var count60=int(data60.fixtureCount)
+		if FileAccess.file_exists("res://tools/rubik63_lighting_end_extensions.json"):
+			var e63=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik63_lighting_end_extensions.json"))
+			renew+=e63.removedOldGeneric.size();count60+=int(e63.fixtureCount)
+		assert(g.streetlights.rubik_design_count==count60)
 	assert(raw-new==6 and g.streetlights.count==new-renew)
 	print("SUPPORT probes ",total," missing ",missing," deviations over .45m ",off," maxhit ",maxerr," light poles removed ",raw-new+renew)
 	g.queue_free();await process_frame
