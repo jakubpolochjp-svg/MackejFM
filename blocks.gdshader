@@ -15,14 +15,14 @@ void vertex(){
 	vec2 tangent=vec2(slope.y,-slope.x);
 	finish_uv=UV.x< -1.5 ? vec2(dot(VERTEX.xz,tangent)/3.6,dot(VERTEX.xz,slope)/2.8)
 		: vec2(dot(VERTEX.xz,tangent)/4.5,VERTEX.y/9.);
-	if(UV2.x>.5 && textureLod(replacements,vec2((UV2.x+.5)/1024.,.5),0.).r>.5){
+	if(UV2.x>.5 && textureLod(replacements,vec2((UV2.x+.5)/float(textureSize(replacements,0).x),.5),0.).r>.5){
 		VERTEX=vec3(0.);
 	}
 }
 void fragment(){
 	// Fragment guard also prevents a detailed model/fallback depth conflict
 	// if a Compatibility driver does not collapse a vertex as expected.
-	if(replacement_slot>.5 && texture(replacements,vec2((replacement_slot+.5)/1024.,.5)).r>.5)discard;
+	if(replacement_slot>.5 && texture(replacements,vec2((replacement_slot+.5)/float(textureSize(replacements,0).x),.5)).r>.5)discard;
 	vec3 n=normalize(NORMAL);
 	// Godot handles two-sided normals with cull_disabled. Do not flip
 	// them twice: that makes fallback facades look patchy.
