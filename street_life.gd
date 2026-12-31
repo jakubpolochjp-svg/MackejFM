@@ -41,6 +41,19 @@ var rubik_open_enabled=true # Scoped validated local routes; city continuation h
 var rubik_spawn_visits={}
 var rubik_handoffs={}
 var rubik_handoff_count=0
+# Four protected approach groups are a GAME simulation. The public design
+# locates markings but does not publish an actual current phase program.
+var rubik_signal_enabled=true
+var rubik_signal_rows={}
+var rubik_signal_visual=null
+var rubik_signal_group=0
+var rubik_signal_state=0 # green, yellow, all red
+var rubik_signal_elapsed=0.
+var rubik_signal_wait_ticks=0
+var rubik_signal_phase_changes=0
+var rubik_signal_violations=0
+var rubik_signal_entries=[0,0,0,0]
+var rubik_signal_clearance_ticks=0
 const RUBIK_CENTER=Vector2(538.,295.)
 const CROSS_STEP=2.
 const CROSS_SAMPLES=10
@@ -180,6 +193,14 @@ func initialize():
 	elif FileAccess.file_exists("res://world/rubik53_traffic.fm"):
 		read_paths("rubik53_traffic",lanes,cars_at,32)
 	rubik_route_end=lanes.size()
+	if FileAccess.file_exists("res://world/rubik56_signal_stops.fm"):
+		var plan=JSON.parse_string(FileAccess.get_file_as_string("res://world/rubik56_signal_stops.fm"))
+		if typeof(plan)==TYPE_DICTIONARY:
+			for r in plan.routes:
+				var idx=rubik_route_begin+int(r.routeIndex)
+				if idx>=rubik_route_end:continue
+				if r.controlled and (r.stopAt<0. or r.exitAt>lanes[idx].size()-2):continue
+				rubik_signal_rows[idx]=r
 	base_lane_count=lanes.size()
 	base_path_count=paths.size()
 	civilians.initialize(loader)
@@ -292,6 +313,9 @@ func populate(people,jump,actor,parked):
 					# Only populate a directed segment near Rubikova, with its
 					# far endpoint currently beyond the normal removal radius.
 					if not rubik_active or ref.y>=candidate_route.size()-36:continue
+					# Never create a new vehicle already in or beyond the
+					# intersection's controlled section.
+					if rubik_signal_enabled and rubik_signal_rows.has(ref.x) and ref.y>float(rubik_signal_rows[ref.x].spawnBefore):continue
 					if candidate_route[-1].distance_squared_to(focus)<(radius+30.)*(radius+30.):continue
 				var d=p.distance_squared_to(focus)
 				if d>radius*radius or d<(36. if jump else radius*radius*.55):continue
@@ -385,8 +409,15 @@ func car_obstacle_limit(a,pose):
 # an occupied crossing; the final overlap test remains authoritative.
 func forecast(a):
 	var path:Array[Transform3D]=[]
+	var cap=INF
+	if a.open_route and rubik_signal_enabled and rubik_signal_rows.has(a.route_index):
+		var r=rubik_signal_rows[a.route_index]
+		if r.controlled and not rubik_green(int(r.group)) and a.at<=float(r.commitAt):
+			cap=maxf(0.,float(r.stopAt)-a.at)
 	for i in CROSS_SAMPLES:
-		path.append(route_pose(a,i*CROSS_STEP))
+		# A vehicle held at a red cannot reserve fictitious future
+		# positions through an occupied intersection.
+		path.append(route_pose(a,minf(i*CROSS_STEP,cap)))
 	return path
 
 func predict_crossings():
@@ -543,6 +574,30 @@ func predict_bus_crossings():
 				if bt<=nt+.25 and nt-bt<=2.0 and bus_overlap(npc[i],path[j]):
 					crossing_limits[a]=minf(crossing_limits.get(a,INF),maxf(0.,(i*CROSS_STEP-3.)*.8))
 
+func rubik_green(group:int)->bool:
+	return not rubik_signal_enabled or (rubik_signal_state==0 and rubik_signal_group==group)
+
+func rubik_clear()->bool:
+	for a in vehicles:
+		if not a.open_route or not rubik_signal_rows.has(a.route_index):continue
+		var r=rubik_signal_rows[a.route_index]
+		if r.controlled and a.at>float(r.commitAt) and a.at<float(r.exitAt):return false
+	return true
+
+func update_rubik_signal(dt:float):
+	if rubik_signal_rows.is_empty() or not rubik_signal_enabled:return
+	rubik_signal_elapsed+=dt
+	if rubik_signal_state==0 and rubik_signal_elapsed>=18.:
+		rubik_signal_state=1;rubik_signal_elapsed=0.
+	elif rubik_signal_state==1 and rubik_signal_elapsed>=3.:
+		rubik_signal_state=2;rubik_signal_elapsed=0.
+	elif rubik_signal_state==2 and rubik_signal_elapsed>=3.:
+		if rubik_clear():
+			rubik_signal_group=(rubik_signal_group+1)%4;rubik_signal_phase_changes+=1
+			rubik_signal_state=0;rubik_signal_elapsed=0.
+		else:rubik_signal_clearance_ticks+=1
+	if is_instance_valid(rubik_signal_visual):rubik_signal_visual.set_game_state(rubik_signal_group,rubik_signal_state)
+
 func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	# Exact overlapping legacy samples permit a continuous route-index
 	# handoff; transform and velocity stay unchanged on the switching tick.
@@ -555,6 +610,13 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var pos=a.root.position
 	var dir=a.forward
 	var limit=minf(a.cruise,crossing_limits.get(a,INF))
+	var signal_stop=INF;var signal_row=null
+	if a.open_route and rubik_signal_enabled and rubik_signal_rows.has(a.route_index):
+		signal_row=rubik_signal_rows[a.route_index]
+		if signal_row.controlled and not rubik_green(int(signal_row.group)) and a.at<=float(signal_row.commitAt):
+			signal_stop=float(signal_row.stopAt)
+			limit=minf(limit,maxf(0.,(signal_stop-a.at)*.85))
+			if signal_stop-a.at<1. and a.speed<.5:rubik_signal_wait_ticks+=1
 	if a.open_route:
 		# Endpoints never wrap. If followed all the way to an endpoint,
 		# the car stops and remains until the normal distance pool removes it.
@@ -589,7 +651,10 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 		var along=dir.dot(delta)
 		if along<0:continue
 		var cross=absf(delta.dot(a.root.basis.x))
-		if absf(b.forward.dot(dir))>=.84 and cross<2.14:
+		# Following is only for traffic moving in the same direction.
+		# Opposing turning traffic uses actual swept conflict reservation,
+		# not mutual "follow the stopped oncoming car" limits.
+		if b.forward.dot(dir)>=.84 and cross<2.14:
 			limit=minf(limit,maxf(0,(along-5.25)*1.24))
 	for b in walkers:
 		var delta=b.root.position-pos
@@ -601,6 +666,12 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 		a.view.material_override.set_shader_parameter("brakes",1. if slowing else 0.)
 	a.speed=move_toward(a.speed,limit,dt*(7.6 if slowing else 2.45))
 	var next=minf(a.at+dt*a.speed,a.route.size()-2.) if a.open_route else fposmod(a.at+dt*a.speed,a.route.size())
+	# Stop the center before the actual painted bar. A vehicle committed
+	# during a green remains free to leave the conflict area.
+	if is_finite(signal_stop):
+		next=minf(next,maxf(a.at,signal_stop))
+		if next>=signal_stop-.01:a.speed=0.
+	var signal_crossing=signal_row!=null and signal_row.controlled and a.at<=float(signal_row.commitAt) and next>float(signal_row.commitAt)
 	var head=a.sample(next+1.34)
 	var rear=a.sample(next-1.34)
 	var heading=(head-rear).normalized()
@@ -617,6 +688,9 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 		a.brake=true
 		a.view.material_override.set_shader_parameter("brakes",1.)
 	else:
+		if signal_crossing:
+			if rubik_green(int(signal_row.group)):rubik_signal_entries[int(signal_row.group)]+=1
+			else:rubik_signal_violations+=1
 		a.forward=heading
 		a.at=next
 		a.root.transform=target
@@ -669,6 +743,7 @@ func set_population_enabled(value:bool):
 func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.,height_at:Callable=Callable(),bus_data=null):
 	focus=point
 	external_bus=bus_data
+	update_rubik_signal(dt)
 	if not population_enabled:return
 	elapsed+=dt
 	var jump=anchor.distance_squared_to(focus)>65*65

@@ -9,7 +9,7 @@ func run():
 		if arg.begins_with("--physics-hz="):hz=int(arg.get_slice("=",1))
 	Engine.physics_ticks_per_second=hz;var dt=1./hz
 	var g=load("res://main.tscn").instantiate();root.add_child(g);await physics_frame
-	g.busy=true;g.life.set_population_enabled(false);g.life.rubik_handoffs.clear() # Test finite route alone, before city handoff.
+	g.busy=true;g.life.set_population_enabled(false);g.life.rubik_signal_enabled=false;g.life.rubik_handoffs.clear() # Test finite route alone, before city handoff.
 	var manifest=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik54_traffic_manifest.json"))
 	var failures=[];var checked=0;var traveled=0.
 	var far=Vector3(7000,0,5000)

@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Etapa 56 – funkční řízení NPC na Rubikově
+Deset stop čar z veřejného CAD, samostatný spodní průtah, čtyři oddělené simulované směrové fáze, skutečná kontrola uvolnění. Dlouhodobá regrese protisměrů. Dále přesnější fyzická poloha semaforů mimo chodníky, skutečné lokální pěší trasy se samostatnou bezpečnou herní fází, východní/západní napojení městského provozu. Žádné tvrzení o aktuálním reálném programu řízení.
+
 ## Pracovní etapa 55 – plynulé předání sever/jih
 6 severních a jižních směrů propojených s původními městskými smyčkami přes totožné fyzicky podložené vzorky. Ověřit čisté vydání, vyřešit východní/západní napojení na skutečné navazující silnice bez skoků; následně pravidla světel a lokální pěší provoz.
 

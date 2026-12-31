@@ -9,7 +9,7 @@ func run():
 		if arg.begins_with("--seconds="):seconds=int(arg.get_slice("=",1))
 	Engine.physics_ticks_per_second=hz;var dt=1./hz
 	var g=load("res://main.tscn").instantiate();root.add_child(g);await physics_frame
-	g.busy=true;g.life.rubik_open_enabled=true;g.life.set_population_enabled(false);g.reset();await physics_frame
+	g.busy=true;g.life.rubik_open_enabled=true;g.life.rubik_signal_enabled=false;g.life.set_population_enabled(false);g.reset();await physics_frame
 	g.prioritize(Vector3(528,-16.6,299));await physics_frame;await physics_frame
 	g.player.position=Vector3(528,-16.5,299)
 	g.car.position=Vector3(0,0,0)

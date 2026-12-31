@@ -1,9 +1,9 @@
 extends Node3D
-# Reference-based exterior signal models. Two shared cosmetic phases; not an NPC
-# traffic-rule controller. No additional colliders are put in driving lanes.
-var time=0.
+# Reference-based exterior signal models, driven by conservative game approach phases.
+# Current real-world adaptive program is not reproduced; no new road colliders.
 var lens_materials=[]
 var phase=-1
+var approach=-1
 func _ready():
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik49_qa.json"))
 	var metal=StandardMaterial3D.new();metal.albedo_color=Color("858b8e");metal.metallic=.55;metal.roughness=.65
@@ -13,7 +13,7 @@ func _ready():
 	var ring=CylinderMesh.new();ring.top_radius=.12;ring.bottom_radius=.12;ring.height=.09;ring.radial_segments=12;ring.material=black
 	var colors=[Color("e32a23"),Color("e3b132"),Color("34c86a")]
 	var lens_meshes=[]
-	for group in 2:
+	for group in 4:
 		var list=[]
 		for j in 3:
 			var mat=StandardMaterial3D.new();mat.albedo_color=colors[j].darkened(.7);mat.emission_enabled=true;mat.emission=colors[j];mat.emission_energy_multiplier=0.
@@ -31,20 +31,18 @@ func _ready():
 		for j in 3:
 			var y=3.35-float(j)*.30
 			var rim=part(stand,ring,Vector3(0,y,-.245));rim.rotation.x=PI*.5
-			var lamp=part(stand,lens_meshes[int(s.group)][j],Vector3(0,y,-.303));lamp.rotation.x=PI*.5
+			var group=0 if String(s.id).begins_with("north") else 1 if String(s.id).begins_with("south") else 2 if String(s.id).begins_with("west") else 3
+			var lamp=part(stand,lens_meshes[group][j],Vector3(0,y,-.303));lamp.rotation.x=PI*.5
 			lamp.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	update_phase(0)
+	set_game_state(0,0)
 func part(parent:Node3D,mesh:Mesh,offset:Vector3)->MeshInstance3D:
 	var m=MeshInstance3D.new();m.mesh=mesh;parent.add_child(m);m.position=offset;return m
-func _process(dt):
-	time=fmod(time+dt,56.)
-	var state=0 if time<24. else 1 if time<27. else 2 if time<28. else 3 if time<52. else 4 if time<55. else 2
-	if state!=phase:update_phase(state)
-func update_phase(state:int):
-	phase=state
-	var active=[2,0] if phase==0 else [1,0] if phase==1 else [0,2] if phase==3 else [0,1] if phase==4 else [0,0]
+func set_game_state(group:int,state:int):
+	if approach==group and phase==state:return
+	approach=group;phase=state
 	var colors=[Color("e32a23"),Color("e3b132"),Color("34c86a")]
-	for group in 2:
+	for i in 4:
+		var active=2 if approach==i and phase==0 else 1 if approach==i and phase==1 else 0
 		for j in 3:
-			var mat=lens_materials[group*3+j] as StandardMaterial3D
-			var on=active[group]==j;mat.albedo_color=colors[j] if on else colors[j].darkened(.75);mat.emission_energy_multiplier=1.65 if on else 0.
+			var mat=lens_materials[i*3+j] as StandardMaterial3D
+			var on=active==j;mat.albedo_color=colors[j] if on else colors[j].darkened(.75);mat.emission_energy_multiplier=1.65 if on else 0.
