@@ -971,7 +971,12 @@ func bridges():
 	var traced_surface=display_mesh("rubik90_crossing_surface" if crossing_repair else "rubik52_surface",self,Vector3.ZERO)
 	traced_surface.name="rubik52_surface"
 	traced_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var traced_paint=display_mesh("rubik81_cad_paint" if north_repair else "rubik50_cad_paint",self,Vector3.ZERO);traced_paint.name="rubik50_cad_paint"
+	var east_paint=FileAccess.file_exists("res://world/rubik90_east_cad_paint.fm")
+	if east_paint:
+		var east_paint_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_paint_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik81_cad_paint.fm")==east_paint_report.sourceSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_east_cad_paint.fm")==east_paint_report.outputSHA256)
+	var traced_paint=display_mesh("rubik90_east_cad_paint" if east_paint else ("rubik81_cad_paint" if north_repair else "rubik50_cad_paint"),self,Vector3.ZERO);traced_paint.name="rubik50_cad_paint"
 	traced_paint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Exact visible 2024 OSTR69 northern dashes beyond the C401.02 drawing;
 	# a separate visual-only mesh, no route or physical terrain modification.
@@ -1121,6 +1126,11 @@ func bridges():
 		assert(FileAccess.get_sha256("res://world/rubik90_east_gap_collision.fm")==east_report.collisionSHA256)
 		var east=StaticBody3D.new();east.name="RubikEastTransitionSupport";east.collision_layer=5;add_child(east)
 		display_mesh("rubik90_east_gap",east,Vector3.ZERO)
+		if FileAccess.file_exists("res://world/rubik90_east_seam_visual.fm"):
+			var seam=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_seam_visual_qa.json"))
+			assert(FileAccess.get_sha256("res://world/rubik90_east_seam_visual.fm")==seam.outputSHA256)
+			var skin=display_mesh("rubik90_east_seam_visual",east,Vector3.ZERO)
+			skin.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var east_faces=FileAccess.get_file_as_bytes("res://world/rubik90_east_gap_collision.fm").to_vector3_array()
 		assert(east_faces.size()==int(east_report.newCollisionTriangles)*3)
 		var east_shape=ConcavePolygonShape3D.new();east_shape.backface_collision=true;east_shape.set_faces(east_faces);shape(east,east_shape,Vector3.ZERO)
