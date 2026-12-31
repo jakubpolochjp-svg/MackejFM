@@ -25,6 +25,18 @@ func initialize(loader):
 	mat.set_shader_parameter("streets",streets)
 	mat.set_shader_parameter("atlas",atlas)
 	mat.set_shader_parameter("relief",ImageTexture.create_from_image(relief))
+	# Exact original lower shoulder polygon terrain material only: no grass
+	# showing through its already physically supported paved surface.
+	if FileAccess.file_exists("res://world/rubik75_shoulder_visual_mask.fm"):
+		var shoulder_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik75_shoulder_visual_mask_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_shoulders.fm")==shoulder_report.shouldersSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik75_shoulder_visual_mask.fm")==shoulder_report.maskSHA256)
+		var shoulder_mask=Image.new();assert(shoulder_mask.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/rubik75_shoulder_visual_mask.fm"))==OK)
+		mat.set_shader_parameter("rubik_shoulder_mask",ImageTexture.create_from_image(shoulder_mask))
+		mat.set_shader_parameter("rubik_shoulder_origin",Vector2(shoulder_report.originXZ[0],shoulder_report.originXZ[1]))
+		mat.set_shader_parameter("rubik_shoulder_size",Vector2(shoulder_report.sizeM[0],shoulder_report.sizeM[1]))
+		mat.set_shader_parameter("rubik_shoulder_enabled",true)
+
 	high=loader.mesh("region2")
 	low=loader.mesh("region6")
 	for z in 21:

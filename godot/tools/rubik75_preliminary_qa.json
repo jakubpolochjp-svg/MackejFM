@@ -1,0 +1,15 @@
+{
+  "source": "Actual graphical stage73 evidence exposed lower green terrain within exact existing paved shoulder. Physical exterior access audit and actual player walks passed (no exterior geometry changes needed); two camera views corrected to actual floor. New material mask and generic road-mark coverage candidates for graphical A/B, not yet rendered.",
+  "outerSections": 220,
+  "outerFloorRays": 3520,
+  "outerMisses": 0,
+  "actualOuterWalkPasses": 176,
+  "materialMaskAreaM2": 234.08347080741078,
+  "actualPixelProjectionAllWithinSourceShoulder": true,
+  "actualLogs": {
+    "stage75-outer-audit-B.log": "OUTER RAMP SUPPORT 220 sections 3520 physical rays 0 missed",
+    "stage75-outer-player-30.log": "OUTER WALK MATRIX 30 passed 88 blocked or curb 1 max sink 0.00128936767578 max drop/frame 0.12935066223145 max air 2 failures []",
+    "stage75-outer-player-60.log": "OUTER WALK MATRIX 60 passed 88 blocked or curb 1 max sink 0.00127220153809 max drop/frame 0.12169075012207 max air 6 failures []",
+    "stage75-candidate-support.log": "SUPPORT probes 11207 missing 0 deviations over .45m 0 maxhit 0.26337432861328 light poles removed 12"
+  }
+}

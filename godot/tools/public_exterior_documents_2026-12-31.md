@@ -69,3 +69,7 @@ Po odhalení prokazatelného propadu na R2 provedena nezávislá fyzická kontro
 - [Město, 2020, Rubikova](https://www.frydekmistek.cz/rubikova-krizovatka-zitra-a-o-vikendu-se-ji-radeji-vyhnete/) popisuje opravu všech čtyř nájezdů, sjezdů a povrchů; [městský zdroj k nájezdovým rampám](https://www.frydekmistek.cz/rubikova-krizovatka-uzavreni-najezdovych-ramp-2/) rozlišuje činnost ŘSD. Nevykreslovat provizorní stavební značení jako současné.
 
 - [Oficiální ŘSD, 29.11.2021, ukončení prací](https://kraje.rsd.cz/moravskoslezsky/konec-dlouhodobych-oprav-na-silnici-i-48/) výslovně potvrzuje plné otevření všech estakádních nájezdů a sjezdů 01.12.2021. Je to datum zprovoznění, nikoli doklad skutečných rozměrů či PDPS.
+
+### 31.12. – další skutečný veřejný kontext
+- [Oficiální město, 12.11.2024](https://www.frydekmistek.cz/odbornici-zkontrolovali-toky-na-panskych-novych-dvorech/) a [zpravodaj, 10/2024, str. 8](https://admin-storage.munipolis.com/fm/bulletin/df4a4e47-cf68-4dad-88de-5edf75e8ba98.pdf#page=8) potvrzují zaplavení spodní Rubikovy v září 2024. Proto má uživatelova zářijová 2025 fotografie vyšší prioritu před 2020 a staršími snímky; povodňový stav nezobrazujeme jako současný.
+- Ověřen znovu veřejný dokumentový odkaz [1903241](https://api.tenderarena.cz/ta/profil/stahovani-dokumentu/dokument/1903241) přesměrovává na dynamickou oficiální [stránku stahování](https://tenderarena.cz/stahovani-souboru/zakazka/1903241) s Turnstile. Žádné obcházení, žádný potvrzený PDF/PDPS estakády. Ponechat jako odkaz na seznam dokumentů, ne jako výkres.

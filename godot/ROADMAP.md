@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 75 – skutečné rendery a materiálové mezery
+Etapa73 úplný fyzický PASS 56 jízd a ostatní regrese, skutečné grafické záběry ukázaly zbývající zelené výstupky u spodní zdi a zubaté generické značení. Vnější rampy 220 řezů/3520 paprsků a 176 skutečných pěších pokusů bez propadu; žádný nový smyšlený násep. Materiálová maska přesných původních 234,083 m² spodních pásů a lokální vyhlazení pruhů; grafické A/B před vydáním.
+ 
 ## Pracovní etapa 73 – fyzický celoplošný re-audit
 64 oříznutých přesných původních ploch mimo trasy, 15,126 m², 256 skutečných paprsků. 2,571 m² ve swept koridoru nepřidáno, protože 200 skutečných paprsků prokazuje již funkční podlahu. Nový úplný audit 792 spodních ploch/3168 paprsků bez nedostatku; opakovaný audit 2799 původních horních ploch/11196 paprsků má pouze tři překryté prokazatelně podpírané spodní plochy. 68 skutečných dolních bariér PASS. Nadále skutečná grafika a plná regrese, nepřeskakovat jinam.
  
