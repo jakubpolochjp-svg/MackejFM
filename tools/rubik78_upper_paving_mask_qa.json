@@ -1,0 +1,25 @@
+{
+  "source": "Original rubik52_surface group1 red paving, exact 1405 triangles; mask conservatively enables only cells whose center and four corners lie in same continuous existing surface; material-only green terrain cutoff close above original paving, no collision/geometry changes.",
+  "surfaceSHA256": "67ffb85d434ce17390efbc6582e5af01b0427eb7f791f538757994c3383f845e",
+  "maskSHA256": "c3832d46560f8002ccca29e36ed803894f7b07294a9f7043f121c4d05f4b0b86",
+  "originXZ": [
+    511.0,
+    273.0
+  ],
+  "sizeM": [
+    43.0,
+    44.0
+  ],
+  "pixels": [
+    688,
+    704
+  ],
+  "pixelSizeM": 0.0625,
+  "heightBaseM": -20.0,
+  "heightRangeM": 6.0,
+  "sourceTriangles": 1405,
+  "centerCoverageM2": 179.42578125,
+  "conservativeCoverageM2": 175.48046875,
+  "pixelsEnabled": 44923,
+  "heightQuantizationM": 9.155413138017853e-05
+}

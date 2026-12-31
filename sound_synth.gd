@@ -6,7 +6,8 @@ const SPECS={
 	"step_soft":[.20,false], "step_hard":[.18,false], "run_soft":[.19,false], "run_hard":[.18,false], "horn":[.42,false],
 	"brake":[.36,false], "ui":[.09,false], "pulse":[.19,false], "confirm":[.15,false],
 	"bump":[.27,false], "rail_cabin":[2.0,true], "rail_door":[.62,false], "rail_brake":[.85,false],
-	"bus_engine":[2.0,true], "bus_door":[.72,false], "bus_brake":[.58,false]
+	"bus_engine":[2.0,true], "bus_door":[.72,false], "bus_brake":[.58,false],
+	"crossing_wait":[.07,false], "crossing_walk":[.085,false]
 }
 static func make(name:String) -> AudioStreamWAV:
 	assert(SPECS.has(name))
@@ -81,6 +82,12 @@ static func make(name:String) -> AudioStreamWAV:
 			"ui":sample=env*(.29*sin(TAU*640*t)+.08*smooth_noise)
 			"pulse":sample=env*(.34*sin(TAU*(185*t+1900*t*t))+.13*smooth_noise)
 			"confirm":sample=env*(.25*sin(TAU*(330*t+950*t*t))+.06*sin(TAU*660*t))
+			"crossing_wait","crossing_walk":
+				# Original short nonmusical mechanical signal ticks; game feedback
+				# only, not a reconstruction of actual accessible-signal cadence.
+				var f=710. if name=="crossing_wait" else 980.
+				var edge=smoothstep(0.,.004,t)*(1.-smoothstep(.030,duration,t))
+				sample=edge*(.22*sin(TAU*f*t)+.06*sin(TAU*f*1.83*t)+.035*smooth_noise)
 			"bump":sample=env*(.34*smooth_noise+.20*sin(TAU*52*t)*exp(-t*13.))
 		samples[i]=clampf(sample,-.85,.85)
 	if looping:

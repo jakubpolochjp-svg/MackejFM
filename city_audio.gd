@@ -18,6 +18,14 @@ var train_was_moving=false
 var bus_motion_known=false
 var bus_was_moving=false
 var event_counts={}
+const CROSSING_IDS=["crossing_a","crossing_b"]
+const CROSSING_RADIUS=18.
+const CROSSING_MAX_VERTICAL=3.0
+const CROSSING_INTERVAL_WAIT=1.20
+const CROSSING_INTERVAL_WALK=.38
+var crossing_left=[0.,0.]
+var crossing_mode=[-1,-1]
+
 const TRAFFIC_IDS=["traffic","traffic_b"]
 # Two bounded spatial voices. A voice keeps its assigned NPC until it
 # fades out, so crossing vehicles do not teleport a running sound.
@@ -56,6 +64,12 @@ func initialize():
 		p.max_distance=50.
 		add_child(p)
 		emitters[name]=p
+	# Two bounded Rubikova pedestrian-source voices, only near the upper
+	# signals. They never replay a stale cue when the map/menu closes.
+	for name in CROSSING_IDS:
+		var p=AudioStreamPlayer3D.new()
+		p.bus="FM_Effects";p.unit_size=3.;p.max_distance=CROSSING_RADIUS
+		add_child(p);emitters[name]=p
 	var ui=AudioStreamPlayer.new()
 	ui.bus="FM_Effects"
 	add_child(ui)
@@ -92,7 +106,9 @@ func set_paused(value:bool,allow_effects=false):
 	keep_effects=allow_effects
 	for name in ["wind","engine","road","rail","traffic","traffic_b","rail_cabin","bus_engine","foot","car_fx","world_fx","train_fx","bus_fx","bus_brake_fx"]:
 		if emitters.has(name):emitters[name].stream_paused=value
-	if value:previous=Vector3.INF
+	if value:
+		previous=Vector3.INF
+		reset_crossings()
 	set_volume(volume)
 
 func loop(name,point,gain,pitch):
@@ -120,6 +136,7 @@ func impact(point:Vector3,strength:float):
 	effect("bump","car_fx",point,clampf(strength/18.,.18,.44))
 
 func reset_motion():
+	reset_crossings()
 	for i in traffic_voices.size():
 		traffic_voices[i]={"id":-1,"gain":0.,"pitch":.68}
 		if emitters.has(TRAFFIC_IDS[i]):loop(TRAFFIC_IDS[i],Vector3.ZERO,0.,.68)
@@ -131,6 +148,39 @@ func reset_motion():
 	train_was_moving=false
 	bus_motion_known=false
 	bus_was_moving=false
+
+func reset_crossings():
+	for i in CROSSING_IDS.size():
+		crossing_left[i]=0.;crossing_mode[i]=-1
+		if emitters.has(CROSSING_IDS[i]):emitters[CROSSING_IDS[i]].stop()
+
+func update_crossing_audio(dt:float,actor:Vector3,sources:PackedVector3Array,green:bool):
+	if not started:return
+	if paused or muted or volume<=0. or not actor.is_finite() or not is_finite(dt) or dt<=0.:
+		reset_crossings();return
+	for i in CROSSING_IDS.size():
+		var id=CROSSING_IDS[i]
+		var inside=false
+		var distance=INF
+		if i<sources.size():
+			var p=sources[i]
+			distance=actor.distance_to(p)
+			inside=p.is_finite() and distance<CROSSING_RADIUS and absf(actor.y-(p.y-2.38))<CROSSING_MAX_VERTICAL
+		if not inside:
+			if crossing_mode[i]!=-1:emitters[id].stop()
+			crossing_left[i]=0.;crossing_mode[i]=-1
+			continue
+		var mode=1 if green else 0
+		if crossing_mode[i]!=mode:
+			crossing_mode[i]=mode;crossing_left[i]=0.
+			emitters[id].stop()
+		crossing_left[i]-=dt
+		if crossing_left[i]<=0.:
+			# One pulse max per frame, no catch-up burst after pausing.
+			var interval=CROSSING_INTERVAL_WALK if green else CROSSING_INTERVAL_WAIT
+			crossing_left[i]=maxf(0.,crossing_left[i]+interval) if crossing_left[i]>-interval else interval
+			var gain=.19*(1.-smoothstep(8.,CROSSING_RADIUS,distance))
+			if gain>.002:effect("crossing_walk" if green else "crossing_wait",id,sources[i],gain)
 
 func hard_surface(point:Vector3):
 	var core=point.x>=-1070 and point.x<978 and point.z>=-1040 and point.z<976

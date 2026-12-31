@@ -110,5 +110,22 @@
     "editorImport": "PASS",
     "mainCheck": "CHECK true",
     "byteComparison": "All runtime and test bytes identical to locally physically tested work; only five docs differ."
+  },
+  "publishedStableRelease": {
+    "branch": "godot-hrat",
+    "commit": "3c34ef90c5d6b69cc081cff648904ddbbf0942e6",
+    "tree": "52f592d1e5560819beed7988a19d059a91a0b6e1",
+    "files": 4619,
+    "archiveSHA256": "f47b4f7d2aed5d548aaeb69cbd91498c9461defb329687810a9575d0caddb48a",
+    "archiveCRCAndGitTree": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "onlyDocumentationDifferences": [
+      "README.md",
+      "ROADMAP.md",
+      "tools/rubik77_preliminary_qa.json"
+    ],
+    "actualEditorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true",
+    "branchCAS": "Verified nonforced fast-forward from stage76; remote identical"
   }
 }

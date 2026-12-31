@@ -2388,6 +2388,10 @@ func update_city_sound(dt,run=false,brake=false):
 		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
 	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,actor,-1.,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding,traffic_sources)
+	var signal_visual=life.rubik_signal_visual
+	if signal_visual!=null and life.rubik_signal_enabled:
+		city_sound.update_crossing_audio(dt,actor,signal_visual.pedestrian_audio_positions,life.rubik_walk_green())
+	else:city_sound.update_crossing_audio(dt,actor,PackedVector3Array(),false)
 
 func update_walk_marker():
 	if not walk_task.active:
