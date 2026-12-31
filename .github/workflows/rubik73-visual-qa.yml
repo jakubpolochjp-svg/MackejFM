@@ -1,4 +1,4 @@
-name: Zamecke stage91b optimized closed shadow proxy diagnosis
+name: Zamecke stage91 integrated castle source-shadow actual A/B
 on:
   push:
     branches:
@@ -13,27 +13,22 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch exact released stage90 and pinned optimized source-only proxies
+      - name: Fetch and verify exact integrated castle candidate and capture script
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/3b067352c86ae94834471b1916abbd595c46c4ee.zip -o candidate.zip
-          echo '2c7ca65cae4de620e7a6a292f4fe47bcfe7cb7040cba0bb3ef499d2e8de0a110  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/b829b129e0eff2e81eb121ae5399806d6b6754d3.zip -o candidate.zip
+          echo 'a1b3070933f375ff47e9a75eda34bbe3af0e80fa5cb0aa0c8e73e75c7c290cb7  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-3b067352c86ae94834471b1916abbd595c46c4ee project
-          base=https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/475fdb040317c92c522001d6aa1d219913940cdc/godot
-          curl --fail --location --retry 2 "$base/tools/render_castle_optimized_shadow_proxy.gd" -o project/tools/render_castle_optimized_shadow_proxy.gd
-          echo '4b6eabc35670614e3054ca7e0080ab3a80828c13c9124c03f65a4f046f2e7969  project/tools/render_castle_optimized_shadow_proxy.gd' | sha256sum --check
-          curl --fail --location --retry 2 "$base/world/castle_shadow_proxy_015opt.fm" -o project/world/castle_shadow_proxy_015opt.fm
-          echo '24c4ae563fd7349044ce1000836b20cd3977174a7a272981face1695834446d2  project/world/castle_shadow_proxy_015opt.fm' | sha256sum --check
-          curl --fail --location --retry 2 "$base/world/castle_shadow_proxy_020.fm" -o project/world/castle_shadow_proxy_020.fm
-          echo 'acebedfbdc20124cd7aa44a81b3c97c79f71695f115565828cefa3ec1cb842d0  project/world/castle_shadow_proxy_020.fm' | sha256sum --check
+          mv MackejFM-b829b129e0eff2e81eb121ae5399806d6b6754d3 project
+          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/414e36fb36d9a53111bf22eb8233730b6247db79/godot/tools/render_castle91_runtime_ab.gd -o project/tools/render_castle91_runtime_ab.gd
+          echo 'c3b74d48f3ed7cba36eabb1e487e283361a4c45ea322fc174481e5daaef22ac1  project/tools/render_castle91_runtime_ab.gd' | sha256sum --check
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Actual exterior graphics and continuous ground-shadow comparison
+      - name: Actual integrated same-camera shadow-only before and after
         shell: bash
         run: |
           set -euxo pipefail
@@ -43,9 +38,9 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_castle_optimized_shadow_proxy.gd 2>&1 | tee actual-castle.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_castle91_runtime_ab.gd 2>&1 | tee actual-castle.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-castle.log
-          test "$(find captures -name '*.jpg' | wc -l)" -eq 9
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 6
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
         run: |
