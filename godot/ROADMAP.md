@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Příprava 57 – NPC chodci
+Čtyři ověřené pěší cesty, 767 fyzicky podložených půlmetrových vzorků, deset přechodů. Připravit samostatné simulované pěší volno a kontrolu obsazení před rozjezdem aut; následně přesné bezpečné stožáry mimo průchod. Kandidát nepronáší novou herní aktivaci.
+
 ## Etapa 56 – funkční řízení NPC na Rubikově
 Deset stop čar z veřejného CAD, samostatný spodní průtah, čtyři oddělené simulované směrové fáze, skutečná kontrola uvolnění. Dlouhodobá regrese protisměrů. Dále přesnější fyzická poloha semaforů mimo chodníky, skutečné lokální pěší trasy se samostatnou bezpečnou herní fází, východní/západní napojení městského provozu. Žádné tvrzení o aktuálním reálném programu řízení.
 
