@@ -1,0 +1,45 @@
+{
+  "sourceModelSHA256": "b9611e856cca00435c6d13412c93aad21013aad8fc74042a4010577083825d9e",
+  "sourceMapSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "footprintInsetM": 0.15,
+      "gridM": 1.0,
+      "roofInsetM": 0.2,
+      "sourceFootprintM2": 2927.354449999996,
+      "proxyFootprintM2": 2842.542457555003,
+      "triangleCount": 8960,
+      "vertexCount": 4480,
+      "closedEdges": 13440,
+      "roofCentroidOvershootMaxM": -0.039999999999995595,
+      "roofCentroidOver10cm": 0,
+      "roofCentroidMedianDeltaM": -0.202997049546072,
+      "sourceRoofConstraintRows": 2014,
+      "unknownSampleCount": 848,
+      "maxConservativeLoweringM": 14.661982353225229,
+      "medianConservativeLoweringM": 0.0,
+      "packedSHA256": "24c4ae563fd7349044ce1000836b20cd3977174a7a272981face1695834446d2",
+      "packedAsset": "castle_shadow_proxy_015opt.fm"
+    },
+    {
+      "footprintInsetM": 0.2,
+      "gridM": 1.0,
+      "roofInsetM": 0.25,
+      "sourceFootprintM2": 2927.354449999996,
+      "proxyFootprintM2": 2814.260086094384,
+      "triangleCount": 8936,
+      "vertexCount": 4468,
+      "closedEdges": 13404,
+      "roofCentroidOvershootMaxM": -0.03999999999999737,
+      "roofCentroidOver10cm": 0,
+      "roofCentroidMedianDeltaM": -0.2526303052922856,
+      "sourceRoofConstraintRows": 1677,
+      "unknownSampleCount": 509,
+      "maxConservativeLoweringM": 14.542275293695203,
+      "medianConservativeLoweringM": 0.0,
+      "packedSHA256": "acebedfbdc20124cd7aa44a81b3c97c79f71695f115565828cefa3ec1cb842d0",
+      "packedAsset": "castle_shadow_proxy_020.fm"
+    }
+  ]
+}

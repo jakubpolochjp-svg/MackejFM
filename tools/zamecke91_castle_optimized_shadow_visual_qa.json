@@ -1,0 +1,134 @@
+{
+  "sourceStable": "3b067352c86ae94834471b1916abbd595c46c4ee",
+  "sourceDiagnostic": "475fdb040317c92c522001d6aa1d219913940cdc",
+  "ciRun": 52955251418,
+  "ciJob": 163954534337,
+  "renderer": "Actual Godot 4.7.2 Compatibility X11 Mesa llvmpipe 1280x720",
+  "captureSHA256": {
+    "02-east-baseline.jpg": "1e570ed75c98d1df490feeac8dcb82441a8a34861b538e5bd054151f2c394695",
+    "03-west-baseline.jpg": "764634a45ff13a877fa0c977ab542f0d39634b3634c03459cc17e265604a8624",
+    "02-east-proxy-015opt.jpg": "41ae996b8f9053da552c204b5208dd3c5b242866eb377087bbce0d00b3a833fb",
+    "01-south-baseline.jpg": "a559a0451e719d301aba08e7583cc1af9e8aa4451ba02541ebca9945c7657ea4",
+    "03-west-proxy-020.jpg": "b8b52903665b2e06a1ada24baf18ff61d1415d0a21eccdc5ed786cf82dc8b155",
+    "03-west-proxy-015opt.jpg": "e6c159552eb4f69183359d6d3e6a72330d5f16b36601dae841bff50df9e901c4",
+    "01-south-proxy-015opt.jpg": "2c9ec48457fe0adc4d8c5a4cee602651ab1dd6c3dc7d47496399842e45383847",
+    "01-south-proxy-020.jpg": "9bcf12b722e8b40c6fbf5d7e748660cf21505137af9a7bd96076dc30c8e46c8a",
+    "02-east-proxy-020.jpg": "1d4634f77a381902c3f882a58d2db3364e3167171c29e947bf0ff6ac7aeae9d5"
+  },
+  "facadeROIs": {
+    "south": [
+      [
+        400,
+        358,
+        510,
+        388
+      ],
+      [
+        280,
+        380,
+        345,
+        420
+      ],
+      [
+        650,
+        425,
+        685,
+        460
+      ]
+    ],
+    "west": [
+      [
+        670,
+        415,
+        740,
+        520
+      ],
+      [
+        550,
+        400,
+        620,
+        450
+      ],
+      [
+        812,
+        370,
+        850,
+        430
+      ]
+    ]
+  },
+  "facadeNeighborContrast": {
+    "south": {
+      "baseline": [
+        5.1832981827129245,
+        5.300244878985864,
+        2.535294117647059
+      ],
+      "proxy-015opt": [
+        4.889122640514605,
+        2.696381004478961,
+        1.211344537815126
+      ],
+      "proxy-020": [
+        4.872412994225711,
+        2.4986515604454307,
+        1.1932773109243697
+      ]
+    },
+    "west": {
+      "baseline": [
+        3.341075188901276,
+        4.195533020661681,
+        5.494021921118263
+      ],
+      "proxy-015opt": [
+        2.3477932393693264,
+        2.149195504288672,
+        3.4242917761651035
+      ],
+      "proxy-020": [
+        1.989939790483269,
+        2.137189194518387,
+        3.0422651911501157
+      ]
+    }
+  },
+  "eastGroundROI": [
+    170,
+    535,
+    540,
+    655
+  ],
+  "groundStats": {
+    "baseline": {
+      "neighborContrast": 1.4563696271252464,
+      "groundShadowIoU": 1.0,
+      "shadowPixels": 12377
+    },
+    "proxy-015opt": {
+      "neighborContrast": 1.4774574482250236,
+      "groundShadowIoU": 0.9210632625030298,
+      "shadowPixels": 11400
+    },
+    "proxy-020": {
+      "neighborContrast": 1.48466064787203,
+      "groundShadowIoU": 0.9031267673911287,
+      "shadowPixels": 11178
+    }
+  },
+  "optimized015vsUnoptimized015": {
+    "01-south": {
+      "meanAbsRGB": 0.0,
+      "nonzeroPixels": 0
+    },
+    "02-east": {
+      "meanAbsRGB": 0.0,
+      "nonzeroPixels": 0
+    },
+    "03-west": {
+      "meanAbsRGB": 0.0,
+      "nonzeroPixels": 0
+    }
+  },
+  "choice": "015opt retains more actual ground-shadow coverage than 020, nearly same improvement of facade self-shadow stripes. Optimized bottom produces bitwise identical three rendered RGB images. Only shadow mesh 8960 triangles, not visible mesh or collision; original geometry is untouched. No claim measured Windows FPS. Existing source geometry/vertex-color issues remain."
+}

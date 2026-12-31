@@ -516,6 +516,11 @@ func tree_batch(mesh,transforms,detail):
 # Attach physics and scene nodes on the main thread.
 var houses=[]
 var resident={}
+# Source-only exterior cast proxy, lazily cached only when the exact castle
+# is streamed. Original visible geometry and collision are untouched.
+var castle_shadow_spec:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_castle_shadow.fm")) if FileAccess.file_exists("res://world/zamecke_castle_shadow.fm") else {}
+var castle_shadow_mesh:ArrayMesh=null
+
 var replacement_mask=Image.create(1024,1,false,Image.FORMAT_R8)
 var replacement_texture=ImageTexture.create_from_image(replacement_mask)
 var mask_dirty=false
@@ -582,6 +587,16 @@ func attach_house(row,result):
 	facade.mesh=assets.upload(visual_parts)
 	facade.name=row[0]
 	body.add_child(facade)
+	if not castle_shadow_spec.is_empty() and row[0]==castle_shadow_spec.owner:
+		assert(FileAccess.get_sha256("res://world/"+row[0]+".fm")==castle_shadow_spec.sourceSHA256)
+		assert(FileAccess.get_sha256("res://world/"+castle_shadow_spec.asset+".fm")==castle_shadow_spec.assetSHA256)
+		if castle_shadow_mesh==null:
+			castle_shadow_mesh=assets.mesh(castle_shadow_spec.asset)
+			assert(castle_shadow_mesh.get_surface_count()==1 and castle_shadow_mesh.surface_get_array_index_len(0)==int(castle_shadow_spec.triangleCount)*3)
+		var shadow=MeshInstance3D.new();shadow.name="CastleClosedShadowProxy";shadow.mesh=castle_shadow_mesh
+		shadow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		facade.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		body.add_child(shadow)
 	if not result[1].is_empty():
 		var hull=ConcavePolygonShape3D.new()
 		hull.backface_collision=true

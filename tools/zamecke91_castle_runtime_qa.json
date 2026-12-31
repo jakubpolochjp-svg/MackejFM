@@ -1,0 +1,88 @@
+{
+  "candidate": "b829b129e0eff2e81eb121ae5399806d6b6754d3",
+  "archiveSHA256": "a1b3070933f375ff47e9a75eda34bbe3af0e80fa5cb0aa0c8e73e75c7c290cb7",
+  "zipFiles": 4829,
+  "zipCRC": true,
+  "exactGitTree": true,
+  "windowsNames": true,
+  "noCacheOrEXE": true,
+  "mainCheck": true,
+  "actualExactGroupsPassed": 10,
+  "groups": [
+    {
+      "test": "test_castle_shadow_proxy-30",
+      "logSHA256": "73310e5f48476b58cff6ef05572f279b8e4482c87586b4b5d74c7d77c222b69f",
+      "summary": "CASTLE SHADOW PROXY PASS 30 Hz visible triangles 125137 original collision faces 12752 shadow only triangles 8960.0 unload/reload exact, one proxy"
+    },
+    {
+      "test": "test_castle_shadow_proxy-60",
+      "logSHA256": "472ccc0f992bdb96208c686ab77369184c5ef9f407447858b95bbbf13fc8b8ff",
+      "summary": "CASTLE SHADOW PROXY PASS 60 Hz visible triangles 125137 original collision faces 12752 shadow only triangles 8960.0 unload/reload exact, one proxy"
+    },
+    {
+      "test": "test_rubik90_east_floor-60",
+      "logSHA256": "eaf79ecc02503195d681d0af5e0079b2decdf333c4a3f1c29a70c7eb2c9b61b1",
+      "summary": "RUBIK90 EAST FLOOR 166701 actual rays; upper 166701 bounded low holes []"
+    },
+    {
+      "test": "test_rubik90_east_gap-60",
+      "logSHA256": "f33368f136ce6c9ef5fb7a48943e6c11d4962600f7de824cfc0df80336ae1cfa",
+      "summary": "RUBIK90 EAST GAP MATRIX 60 stations 14 walks 22 original barrier stops 5 unchanged curb descents 1 drop/frame 0.33747100830078 air 6 failures []"
+    },
+    {
+      "test": "test_rubik90_east_paint-60",
+      "logSHA256": "0a4f6b085bbaf51a6bc50a373c5df36385a424586ee61ac31edc21925c2d410a",
+      "summary": "RUBIK90 EAST CAD 717 vertices, 233 changed, 4 numerical points, height 0.03194999694824..0.03204536437988 delta xz 0.0 failures []"
+    },
+    {
+      "test": "test_rubik90_inner_gap-60",
+      "logSHA256": "5e1f2248efb1f33bf28e0e6459ca86ed4995044b0583480411e10a652580218f",
+      "summary": "RUBIK90 GAP MATRIX 60 stations 34 walks 68 drop/frame 0.0996265411377 air 5 failures []"
+    },
+    {
+      "test": "test_rubik90_south_walk-60",
+      "logSHA256": "b6f467a02197b76440786647d571729ad4318e1597a1716e67ddc3bbaf431671",
+      "summary": "SOUTH WALK90 MATRIX 60 rays 140 max step 0.10405158996582 walks 6 barriers 3 failures []"
+    },
+    {
+      "test": "test_zamecke_1257_door-60",
+      "logSHA256": "a94a7ba510bef418834a057b6afd86f8b29676cc2933b05e6545b0510d09f223",
+      "summary": "PASS 1257 exact door visual copy 172 triangles 308 vertices 4 original glass tags; original collision unchanged 3 rays; 60 Hz; u -1.18063354492188..-0.13063348829746 depth -0.6460394859314..-0.54990929365158"
+    },
+    {
+      "test": "test_zamecke_square_roof_orientation-30",
+      "logSHA256": "a30938208b9eff3c10fd740267b382117fc3abe7fe1ee4133171e8ea4c84551c",
+      "summary": "PASS 14 square roofs; 16385 triangles 48905 normals, 21388 original collision faces unchanged, 30 Hz"
+    },
+    {
+      "test": "test_zamecke_square_roof_orientation-60",
+      "logSHA256": "91a0cf171ca0d0ed485fcd3141fb2df83db5b4544bf0ec884a5071816f53d761",
+      "summary": "PASS 14 square roofs; 16385 triangles 48905 normals, 21388 original collision faces unchanged, 60 Hz"
+    }
+  ],
+  "sourceVisualTriangles": 125137,
+  "originalCollisionTriangles": 12752,
+  "newShadowOnlyTriangles": 8960,
+  "runtimeStreamingUnloadReload": true,
+  "physicalSourcePreserved": true,
+  "limits": "No change to original visual mesh/materials/physical collision. 14 existing roof changes and latest Rubikova local support also verified. Target Windows GPU FPS unverified. Broad drives and real integrated graphics separate.",
+  "broadRuns": [
+    {
+      "hz": 30,
+      "logSHA256": "2e5cc2d39559ea3bffec291c0d11264c913c487c9c706bd4352d41427111a5a3",
+      "distanceM": 16759,
+      "failures": 0
+    },
+    {
+      "hz": 60,
+      "logSHA256": "a7dc5aa87a5582c6f3358fe9d0ec4273abfb216643779d6826ee9bff87b7c020",
+      "distanceM": 16759,
+      "failures": 0
+    }
+  ],
+  "broadDistanceM": 33518,
+  "broadFailures": 0,
+  "actualIntegratedVisualRun": 52955983356,
+  "actualIntegratedVisualJob": 163956961442,
+  "actualIntegratedVisualPassed": true
+}
