@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 94 – Tři původní exteriéry DOT ve Frýdku
+Na třídě T. G. Masaryka 493 a v Žižkově 436 a 2494–2495 nahradily rekonstrukce z verze 93 upravené modely DOT. Dvojčíslí tvoří jednu budovu. Původní geometrie zahrnuje obloukové výlohy, členění oken, římsy, přístřešky a střechy. Poloha je srovnaná s půdorysy hry. Na Žižkově se změnilo výškové usazení o 61 a 11 cm, aby svah nezakrýval spodní okna. Dveře jsou pouze vizuální. Kolize zůstávají na původních herních blocích.
+
+Kontrola vychází z montáží DOT a popisů v dávkách 397, 396 a 401 z revize 2797c238. Panoramata nebyla nezávisle ověřena. Zejména boční a zadní stěny jsou v podkladech zjednodušené. U č. 493 je součet přesahů průmětu střechy na sousední parcely přibližně 0,026 m². Kontrolní hodnoty jsou v tools/dot94.json. Test tools/test_dot94.gd zkouší tři body na každém průčelí, viditelnost, materiálové plochy a uvolnění po odjezdu. Ve zdrojové větvi jsou ve screenshots/94 porovnání ze hry, vlevo 93 a vpravo 94. Výkon na grafické kartě ve Windows nebyl měřen.
+
 ## 93 – Rekonstrukce 157 budov Frýdku
 Na všech 157 zbývajících parcelách z přehledu tools/audit216.json přibyly samostatné herní modely. Celý seznam tak pokrývá 59 verzí z HTML a 157 rekonstrukcí. Původní pracovní GLB mají neuzavřené připomínky a nejsou součástí vydání. Rekonstrukce využívají barevné vzorky z podkladů DOT a geometrii ověřených herních bloků. Zachovávají jejich střechy, základy a kolize. Okna, římsy, výlohy a neprůchozí vstupy jsou přibližné. U pěti méně doložených objektů vychází počet oken z původního členění bloku. U domu na třídě T. G. Masaryka 493 jsou tři obloukové výlohy a okrové horní patro.
 
