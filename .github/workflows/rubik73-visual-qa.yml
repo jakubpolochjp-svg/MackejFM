@@ -1,4 +1,4 @@
-name: Rubikova stage90d local east transition actual graphics
+name: Rubikova stage90e exact CAD stripe and seam visual A/B
 on:
   push:
     branches:
@@ -13,20 +13,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact local diagnostic candidate
+      - name: Fetch and verify exact visual diagnostic candidate
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/3f472637aed66ec62efa05b7a216dfb8f892c694.zip -o candidate.zip
-          echo '0ddc3a016c73f5a692dd66bfea361fe28d5851c6e8c10a60b632f61d4c50ace1  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/52915a74aba822f9b567dfeff4571418fa9ecae9.zip -o candidate.zip
+          echo '0ba428e2e85661f0ee2e76ad433be1d8eed161cdc324920481c9f7d89b584758  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-3f472637aed66ec62efa05b7a216dfb8f892c694 project
+          mv MackejFM-52915a74aba822f9b567dfeff4571418fa9ecae9 project
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, four sets of three identical-camera states
+      - name: Real Godot Compatibility software renderer, three identical-camera states
         shell: bash
         run: |
           set -euxo pipefail
@@ -36,7 +36,7 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik90d_east_ab.gd 2>&1 | tee actual-transition.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik90e_east_ab.gd 2>&1 | tee actual-transition.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-transition.log
           test "$(find captures -name '*.jpg' | wc -l)" -eq 12
       - name: Return exact rendered JPEGs in job logs without artifact storage
