@@ -39,6 +39,8 @@ var rubik_route_begin=-1
 var rubik_route_end=-1
 var rubik_open_enabled=true # Scoped validated local routes; city continuation handoff remains separate.
 var rubik_spawn_visits={}
+var rubik_handoffs={}
+var rubik_handoff_count=0
 const RUBIK_CENTER=Vector2(538.,295.)
 const CROSS_STEP=2.
 const CROSS_SAMPLES=10
@@ -161,7 +163,19 @@ func initialize():
 	read_paths("traffic",lanes,cars_at,32)
 	read_paths("footpaths",paths,people_at,17)
 	rubik_route_begin=lanes.size()
-	if FileAccess.file_exists("res://world/rubik54_traffic.fm"):
+	if FileAccess.file_exists("res://world/rubik55_traffic.fm"):
+		read_paths("rubik55_traffic",lanes,cars_at,32)
+		var handoff_data=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik55_handoff_candidates.json"))
+		if typeof(handoff_data)==TYPE_DICTIONARY:
+			for r in handoff_data.routes:
+				if r.handoff==null:continue
+				var h=r.handoff;var idx=rubik_route_begin+int(h.routeIndex);var legacy=int(h.legacyRoute)
+				if idx>=lanes.size() or legacy<0 or legacy>=rubik_route_begin:continue
+				var valid=true
+				for k in range(-1,3):
+					if lanes[idx][int(h.openAt)+k].distance_to(lanes[legacy][(int(h.legacyAt)+k)%lanes[legacy].size()])>.0001:valid=false
+				if valid:rubik_handoffs[idx]=h
+	elif FileAccess.file_exists("res://world/rubik54_traffic.fm"):
 		read_paths("rubik54_traffic",lanes,cars_at,32)
 	elif FileAccess.file_exists("res://world/rubik53_traffic.fm"):
 		read_paths("rubik53_traffic",lanes,cars_at,32)
@@ -530,6 +544,14 @@ func predict_bus_crossings():
 					crossing_limits[a]=minf(crossing_limits.get(a,INF),maxf(0.,(i*CROSS_STEP-3.)*.8))
 
 func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
+	# Exact overlapping legacy samples permit a continuous route-index
+	# handoff; transform and velocity stay unchanged on the switching tick.
+	if a.open_route and rubik_handoffs.has(a.route_index):
+		var h=rubik_handoffs[a.route_index]
+		if a.at>=float(h.openAt):
+			a.route_index=int(h.legacyRoute);a.route=lanes[a.route_index]
+			a.at=float(h.legacyAt)+a.at-float(h.openAt)
+			a.open_route=false;a.finished=false;rubik_handoff_count+=1
 	var pos=a.root.position
 	var dir=a.forward
 	var limit=minf(a.cruise,crossing_limits.get(a,INF))

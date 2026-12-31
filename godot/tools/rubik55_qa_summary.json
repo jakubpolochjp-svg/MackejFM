@@ -1,0 +1,20 @@
+{
+  "rubik55-handoff-support.log": [
+    "HANDOFF SUPPORT 96 max 0.00526602172852 failures []"
+  ],
+  "rubik55-handoffs-30.log": [
+    "HANDOFF MATRIX 30 passed 6 count 6 max step 0.37258857488632 failures []"
+  ],
+  "rubik55-handoffs-60.log": [
+    "HANDOFF MATRIX 60 passed 6 count 6 max step 0.18712717294693 failures []"
+  ],
+  "rubik55-pop.log": [
+    "POPULATION MATRIX 60 peak local 8 route IDs [\"4\", \"3\", \"5\", \"11\", \"12\", \"9\", \"7\", \"2\", \"10\", \"6\", \"8\", \"13\"] upper 13271 lower 1052 moving upper 13271 moving lower 1052 spawns { 246: 5, 245: 6, 247: 6, 248: 5, 253: 6, 243: 6, 251: 6, 254: 6, 242: 5, 250: 5, 249: 5, 244: 5, 255: 5, 252: 6 } overlaps sampled 0 failures []"
+  ],
+  "rubik55-life.log": [
+    "PASS civilian skins, walking cycles and vehicle movement"
+  ],
+  "rubik55-live-s-n.log": [
+    "LIVE MATRIX car passed 1 m 221.889625570115 failed [] peak NPC 14 walkers 13 yield 3746 contacts 0 core peak 4 core moving samples 9936 minimum NPC m 3.19367718696594"
+  ]
+}

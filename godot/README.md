@@ -1,10 +1,13 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
-**Etapa 54 – lokální živý provoz Rubikovy a čitelnější osvětlení tunelu.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
+**Pracovní etapa 55 – šest plynulých návazností NPC na městskou síť.** Samostatný Godot projekt pro renderer Compatibility (cílový Godot 4.7.2; čistý import a hlavní scéna kontrolovány v Godot 4.7.2 headless). Výchozí HTML hra zůstává samostatná. V ZIPu větve `godot-hrat` je `project.godot` v kořeni projektu; ve zdrojové větvi `godot-development` je pod `godot/`. Nepotřebuješ EXE ani webový server.
 
 ## Spuštění ve Windows přes Steam
 
 [Stáhnout hratelný projekt z GitHubu](https://github.com/jakubpolochjp-svg/MackejFM/archive/refs/heads/godot-hrat.zip). V [Godotu ze Steamu](https://store.steampowered.com/app/404790/Godot_Engine/) zvol Importovat, vyber stažený ZIP a novou prázdnou složku. Otevři projekt a stiskni F5. Ochranu Windows nech zapnutou.
+
+## Etapa 55 – šest plynulých napojení
+Severní a jižní výjezd propojeny se stávajícími směrovými trasami města 147 a 110. Doložený společný úsek 12 m: prvních 8 m jemně srovná zjištěný rozdíl 0,375/0,258 m, poté jsou staré a nové vzorky souřadnic skutečně identické. Controller nepřesouvá model ani rychlost, pouze přepne index trasy v totožných vzorcích. 96 skutečných kolizních paprsků, max chyba 0,0053 m. Fyzický krok NPC 6/6 přenosů při 30 i 60 Hz a nejméně 25 m skutečné navazující jízdy po každém, žádný skok. Regrese populace (180 s), výchozí městský provoz ve čtyřech oblastech a živá jízda S→N prošly. Východní a západní pokračování jsou stále konečné mimo jádro, nikoli odhadnuté smyčky; semafory a pěší NPC další krok. Hratelná etapa 54 zůstává stabilní, dokud není 55 ověřena z čistého ZIPu.
 
 ## Etapa 54 – reálné průjezdy NPC i hráče, osvětlení tunelu
 Všech 14 místních směrů má samostatná skutečná pokračování po doložených původních silnicích a rampách. Konečné trasy NPC byly prodlouženy mimo původní testované nájezdy na 568–866 m, jejich konce od středu 236–495 m. Neověřený první bod na západním příjezdu byl po fyzickém propadu paprsku záměrně oříznut o 6,6 m na spolehlivý začátek. 14 fyzických jízd autem přes celá delší pokračování, 10 384,21 m, bez bočních kontaktů; 10 411 kontrol podpory (max 0,091 m). Skutečný NPC řadič 14/14 tras při 30 i 60 fyzických Hz, 20 620,82 m součtem obou průchodů, správná oddělená úroveň a žádný skok mezi koncem a začátkem. V reálném 600s provozu 8 místních NPC aut, ve středu pozorováno 13 ze 14 tras, všechny se vygenerovaly, nulové vzorkované SAT překryvy a žádné dlouhé zastavení. 
