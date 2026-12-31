@@ -10,10 +10,10 @@ func run():
 	var g=load("res://main.tscn").instantiate();root.add_child(g);await physics_frame
 	g.busy=true;g.life.set_population_enabled(false)
 	var registry=preload("res://zamecke_square_roof_orientation.gd").REGISTRY
-	assert(registry.size()==11)
+	assert(registry.size()==14)
 	var total_triangles=0;var total_vertices=0;var collision_faces=0
 	for id in registry:
-		var row=g.by_id[id];var spec=registry[id];var part:int=int(spec.part)
+		var row=g.by_id[id];var spec=registry[id];var part:int=int(spec.part);var limit=float(spec.get("minAbsNormalY",.8))
 		assert(await g.settle(g.location(row)));await physics_frame
 		assert(g.resident.has(id) and g.model_visible(id))
 		var body=g.resident[id];var inst:MeshInstance3D=body.get_child(0)
@@ -38,8 +38,8 @@ func run():
 					triangles+=1
 					for i in 3:chosen[ix[j+i]]=true
 					var gn=(v[ix[j+1]]-v[ix[j]]).cross(v[ix[j+2]]-v[ix[j]]).normalized()
-					assert(n[ix[j]].y>.8 and n[ix[j+1]].y>.8 and n[ix[j+2]].y>.8,id)
-					if (v[ix[j+1]]-v[ix[j]]).cross(v[ix[j+2]]-v[ix[j]]).length_squared()>1.e-12:assert(gn.y<-.8,id)
+					assert(n[ix[j]].y>limit and n[ix[j+1]].y>limit and n[ix[j+2]].y>limit,id)
+					if (v[ix[j+1]]-v[ix[j]]).cross(v[ix[j+2]]-v[ix[j]]).length_squared()>1.e-12:assert(gn.y<-limit,id)
 				else:assert(ix[j+1]==bi[j+1] and ix[j+2]==bi[j+2],id)
 			for i in n.size():
 				if chosen.has(i):
@@ -59,6 +59,6 @@ func run():
 		assert(faces==source[1],id+" original exact collision triangles")
 		collision_faces+=faces.size()/3
 		print("PASS ROOF ",id," ",spec.flip," reversed triangles ",spec.normalVertices," source normals; original collision triangles ",faces.size()/3," actual ",hz," Hz")
-	assert(total_triangles==13025 and total_vertices==38848)
-	print("PASS 11 square roofs; ",total_triangles," triangles ",total_vertices," normals, ",collision_faces," original collision faces unchanged, ",hz," Hz")
+	assert(total_triangles==16385 and total_vertices==48905)
+	print("PASS 14 square roofs; ",total_triangles," triangles ",total_vertices," normals, ",collision_faces," original collision faces unchanged, ",hz," Hz")
 	g.queue_free();await process_frame;quit()

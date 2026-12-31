@@ -1,0 +1,283 @@
+{
+  "datumApproxBpvToGameOffsetM": -319.9939797101751,
+  "sourceMainWorldSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16",
+  "sourceRawSHA256": {
+    "square-wfs.xml": "d931f6e0123d2427fc0a0ada020605aa89c7949aa775150e6f0433ec2ccd5c70",
+    "square-dmp.tif": "b93fa3a1c153ab845a4a1df3543f6b5637827b65b944fd64d292661c6c5e7bb4",
+    "square-ortho2024.jpg": "afef107268347bdcea54bf5c0470318e0c403ff2e497b17bfbbfe91a9cfac6e2"
+  },
+  "sourceBBoxEPSG5514": [
+    -467450,
+    -1118670,
+    -467250,
+    -1118530
+  ],
+  "orthoYear": 2024,
+  "orthoSheet": "OSTR69",
+  "orthoUpdateDate": "2024-04-29",
+  "dmpYear": 2024,
+  "nativeResolutionM": {
+    "ortho": 0.125,
+    "DMP": 0.5
+  },
+  "roofAudit": [
+    {
+      "id": "BU.29274917",
+      "address": "Zámecké nám. 1255, Frýdek-Místek",
+      "wfsBU": "BU.1929246",
+      "ruianSO": "20194463",
+      "legalMapIoU": 0.9989670481581242,
+      "legalAreaM2": 215.1730500001902,
+      "gameAreaM2": 215.10240000000164,
+      "legalRingEPSG5514": [
+        [
+          -467355.27,
+          -1118609.34
+        ],
+        [
+          -467361.88,
+          -1118636.79
+        ],
+        [
+          -467353.86,
+          -1118638.48
+        ],
+        [
+          -467348.35,
+          -1118611.2
+        ],
+        [
+          -467355.27,
+          -1118609.34
+        ]
+      ],
+      "nativeInteriorSamples": 791,
+      "allRoofFeatures": {
+        "hits": 791,
+        "medianSignedM": 0.03432916869246583,
+        "medianAbsM": 0.11069956588210061,
+        "p90AbsM": 0.4314052056364517,
+        "within20cm": 595,
+        "within35cm": 702,
+        "within50cm": 718
+      },
+      "mainTexturedRoof": {
+        "hits": 788,
+        "medianSignedM": 0.03285946404176343,
+        "medianAbsM": 0.11042508032102205,
+        "p90AbsM": 0.3857983954191701,
+        "within20cm": 599,
+        "within35cm": 704,
+        "within50cm": 719
+      }
+    },
+    {
+      "id": "BU.29274918",
+      "address": "Zámecké nám. 1256, Frýdek-Místek",
+      "wfsBU": "BU.2428341",
+      "ruianSO": "20194471",
+      "legalMapIoU": 0.999285776986519,
+      "legalAreaM2": 188.89979999965212,
+      "gameAreaM2": 188.83210000000008,
+      "legalRingEPSG5514": [
+        [
+          -467362.14,
+          -1118607.53
+        ],
+        [
+          -467368.39,
+          -1118635.98
+        ],
+        [
+          -467367.99,
+          -1118636.07
+        ],
+        [
+          -467367.69,
+          -1118634.66
+        ],
+        [
+          -467362.02,
+          -1118635.93
+        ],
+        [
+          -467362.18,
+          -1118636.73
+        ],
+        [
+          -467361.88,
+          -1118636.79
+        ],
+        [
+          -467355.27,
+          -1118609.34
+        ],
+        [
+          -467362.14,
+          -1118607.53
+        ]
+      ],
+      "nativeInteriorSamples": 685,
+      "allRoofFeatures": {
+        "hits": 685,
+        "medianSignedM": -0.1381666574000633,
+        "medianAbsM": 0.14999783942988643,
+        "p90AbsM": 0.43014360881718416,
+        "within20cm": 430,
+        "within35cm": 585,
+        "within50cm": 628
+      },
+      "mainTexturedRoof": {
+        "hits": 682,
+        "medianSignedM": -0.1529813382456382,
+        "medianAbsM": 0.1563284208129403,
+        "p90AbsM": 0.5834382520453232,
+        "within20cm": 406,
+        "within35cm": 557,
+        "within50cm": 603
+      }
+    },
+    {
+      "id": "BU.29274924",
+      "address": "Zámecké nám. 1263, Frýdek-Místek",
+      "wfsBU": "BU.2438763",
+      "ruianSO": "20194544",
+      "legalMapIoU": 0.9996051017534595,
+      "legalAreaM2": 334.3500000008824,
+      "gameAreaM2": 334.34065000000186,
+      "legalRingEPSG5514": [
+        [
+          -467413.13,
+          -1118588.13
+        ],
+        [
+          -467419.19,
+          -1118592.55
+        ],
+        [
+          -467424.69,
+          -1118601.61
+        ],
+        [
+          -467425.56,
+          -1118601.03
+        ],
+        [
+          -467425.61,
+          -1118601.11
+        ],
+        [
+          -467429.17,
+          -1118598.88
+        ],
+        [
+          -467434.52,
+          -1118606.82
+        ],
+        [
+          -467430.7,
+          -1118609.26
+        ],
+        [
+          -467420.12,
+          -1118615.0
+        ],
+        [
+          -467406.17,
+          -1118591.76
+        ],
+        [
+          -467413.13,
+          -1118588.13
+        ]
+      ],
+      "nativeInteriorSamples": 1252,
+      "allRoofFeatures": {
+        "hits": 1041,
+        "medianSignedM": -0.13156078167526175,
+        "medianAbsM": 0.18074248007849292,
+        "p90AbsM": 0.37073985933869835,
+        "within20cm": 557,
+        "within35cm": 899,
+        "within50cm": 973
+      },
+      "mainTexturedRoof": {
+        "hits": 930,
+        "medianSignedM": -0.14200604077259982,
+        "medianAbsM": 0.1784642386470523,
+        "p90AbsM": 0.3526290643335699,
+        "within20cm": 498,
+        "within35cm": 828,
+        "within50cm": 898
+      }
+    }
+  ],
+  "scope": "Three exact source steep or mixed high roof surfaces on existing original square models. Only clockwise winding/normal orientation of selected existing upper roof triangles, no rebuild or texture. 1263 has incomplete actual roof sample coverage; do not infer missing wing or present as finished. Castle held separately.",
+  "publicSources": {
+    "legal": "https://services.cuzk.gov.cz/wfs/inspire-bu-wfs.asp",
+    "dmp": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmp/ImageServer",
+    "ortho": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer",
+    "orthoMetadata": "https://ags.cuzk.gov.cz/arcgis/rest/services/Metadata/MapServer/12/query",
+    "dmpMetadata": "https://ags.cuzk.gov.cz/arcgis/rest/services/Metadata/MapServer/19/query"
+  },
+  "selectedExactSourceParts": [
+    {
+      "address": 1255,
+      "part": 1,
+      "sha": "368b3a88b04b970e37de26492e5c1f9015f9ecf475894281e12f3608f6cbfb8a",
+      "vertices": 6701,
+      "triangles": 2234,
+      "flip": 1114,
+      "normalVertices": 3342,
+      "minAbsNormalY": 0.5,
+      "roofLikeTriangles": 2234,
+      "roofProjectedAreaM2": 215.17503544678922,
+      "gridHits": 3444,
+      "gridMultiHits": 0,
+      "textureSHA256": "ac8c3a0b40ff11b511afde84b6aa9d8affe264f3c1921febe94150e5cd2ed9e7",
+      "id": "BU.29274917"
+    },
+    {
+      "address": 1256,
+      "part": 1,
+      "sha": "5286da638e86e31192a4d191aa595229dca35f4ffc98106c47b942871ccf6b92",
+      "vertices": 6004,
+      "triangles": 2032,
+      "flip": 1027,
+      "normalVertices": 3062,
+      "minAbsNormalY": 0.5,
+      "roofLikeTriangles": 2031,
+      "roofProjectedAreaM2": 188.8635633319912,
+      "gridHits": 3024,
+      "gridMultiHits": 0,
+      "textureSHA256": "544e1baa024a1ed91f51d23e10d8ca7771d8243275ef26d0c0b04b8d04fb1193",
+      "id": "BU.29274918"
+    },
+    {
+      "address": 1263,
+      "part": 1,
+      "sha": "28b0b10ae7d753d60242ecdc3ecfacac8ac40796ada6295c3178b91b07433644",
+      "vertices": 7473,
+      "triangles": 2811,
+      "flip": 1219,
+      "normalVertices": 3653,
+      "minAbsNormalY": 0.5,
+      "roofLikeTriangles": 2475,
+      "roofProjectedAreaM2": 246.46808134845287,
+      "gridHits": 3942,
+      "gridMultiHits": 0,
+      "textureSHA256": "94ba60cef2150032b8d8a4a577a8d8863f5cecb0f6795def1a5ed45646ca9f6d",
+      "id": "BU.29274924"
+    }
+  ],
+  "extraFlips": 3360,
+  "extraNormalVertices": 10057,
+  "extraSingleGridHits": 10410,
+  "extraRoofProjectedAreaM2": 650.5066801272333,
+  "combinedOwners": 14,
+  "combinedFlips": 16385,
+  "combinedNormals": 48905,
+  "combinedSingleGridHits": 53375,
+  "combinedRoofProjectedAreaM2": 3335.3021513186395,
+  "limitations": "Native DMP comparison uses approximate adjacent verified datum; 1263 all source roof hits 1041/1252 and corrected textured part hits 930. No current surveyed completion claim. Public raw sources and images not in project."
+}
