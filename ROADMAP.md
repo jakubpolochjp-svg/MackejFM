@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Etapa 59 – všech 14 předání Rubikovy do města
+Osm nových východních/západních předání do původních městských tras, šest N/S zachováno. Reálné podložené jízdní dráhy, skutečné předání i souběžné slučování NPC, hráčův fyzický průjezd dlouhých úseků, živá pěší síť ověřena. Pokračovat ověřením konečné jízdní matice a čistého samostatného ZIPu; další Rubikova: konstrukční a světelné detaily proti veřejným výkresům, doložené současné fotografie, nikoliv domy ani nové zóny. Přesná zakázka ŘSD nalezena, skutečná PDPS estakády ještě nezískána.
+
 ## Pracovní etapa 57 – živá pěší síť
 Všech 10 skutečných přechodů, čtyři souvislé pěší trasy, dvě oddělené stopy na sdílených úsecích s fyzickým podložením a ověřeným odstupem. Samostatná simulovaná pěší fáze a skutečná kontrola obsazení před rozjezdem aut. Dva bezpečně přesunuté stožáry dle projektových symbolů s ověřeným podkladem. Po kompletní jízdní matici, grafickém běhu a čistém ZIP importu vydat hratelnou větev. Nově ověřena samostatná PDPS opěrných zdí Rubikovy z 11/2018: přesné geometrické výkresy pro registraci a nápravu výšek/povrchů proti současné scéně. Dále dokončit plynulé východní/západní napojení. Bez tvrzení o aktuálním reálném programu řízení, as-built přesnosti a FPS na Windows.
 

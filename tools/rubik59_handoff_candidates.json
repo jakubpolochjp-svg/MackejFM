@@ -1,0 +1,334 @@
+{
+  "source": "Physically driven four E/W routes, eight added handoffs to exact legacy sample sequences; preserve six existing N/S handoffs and original stop-index data. Candidate until actual NPC QA.",
+  "sha256": "dd58517573021349514ce01e0668608f0ea5cb10543017fef41e94aa732b1573",
+  "routes": [
+    {
+      "id": "full_lower_166981679_-1.6",
+      "level": "lower",
+      "points": 1540,
+      "lengthM": 863.6643444331177,
+      "maxGradePerM": 0.15308761596679688,
+      "startDistanceM": 494.81681477315254,
+      "endDistanceM": 362.62360026573805,
+      "handoff": {
+        "routeIndex": 0,
+        "openAt": 1536,
+        "legacyRoute": 237,
+        "legacyAt": 2089,
+        "continuityMaxM": 0.0,
+        "sourceRoadIds": [
+          "244008427",
+          "38054550",
+          "38059289",
+          "38059312",
+          "493036653",
+          "542417465"
+        ],
+        "tailLengthM": 674.7691650390625,
+        "joinGapM": 0.0
+      }
+    },
+    {
+      "id": "full_lower_166981679_+1.6",
+      "level": "lower",
+      "points": 1542,
+      "lengthM": 865.9723800829933,
+      "maxGradePerM": 0.11512184143066406,
+      "startDistanceM": 495.50435974683603,
+      "endDistanceM": 363.1137498378162,
+      "handoff": {
+        "routeIndex": 1,
+        "openAt": 1538,
+        "legacyRoute": 237,
+        "legacyAt": 2089,
+        "continuityMaxM": 0.0,
+        "sourceRoadIds": [
+          "244008427",
+          "38054550",
+          "38059289",
+          "38059312",
+          "493036653",
+          "542417465"
+        ],
+        "tailLengthM": 674.7677001953125,
+        "joinGapM": 0.0
+      }
+    },
+    {
+      "id": "full_lower_166981685_-1.6",
+      "level": "lower",
+      "points": 1520,
+      "lengthM": 852.8650513864129,
+      "maxGradePerM": 0.13214874267578125,
+      "startDistanceM": 355.24872251014614,
+      "endDistanceM": 493.11098352408834,
+      "handoff": {
+        "routeIndex": 2,
+        "openAt": 1516,
+        "legacyRoute": 206,
+        "legacyAt": 217,
+        "continuityMaxM": 0.0,
+        "sourceRoadIds": [
+          "1067219971",
+          "29357953",
+          "542417464",
+          "420795167",
+          "542417463",
+          "27561519",
+          "27561520",
+          "1067219968",
+          "542417462"
+        ],
+        "tailLengthM": 665.6632690429688,
+        "joinGapM": 0.0
+      }
+    },
+    {
+      "id": "full_lower_166981685_+1.6",
+      "level": "lower",
+      "points": 1523,
+      "lengthM": 857.1854380229144,
+      "maxGradePerM": 0.099151611328125,
+      "startDistanceM": 361.3756577544557,
+      "endDistanceM": 492.52045667417815,
+      "handoff": {
+        "routeIndex": 3,
+        "openAt": 1519,
+        "legacyRoute": 206,
+        "legacyAt": 217,
+        "continuityMaxM": 0.0,
+        "sourceRoadIds": [
+          "1067219971",
+          "29357953",
+          "542417464",
+          "420795167",
+          "542417463",
+          "27561519",
+          "27561520",
+          "1067219968",
+          "542417462"
+        ],
+        "tailLengthM": 665.474365234375,
+        "joinGapM": 0.0
+      }
+    },
+    {
+      "id": "extended_N_to_S",
+      "level": "upper",
+      "points": 613,
+      "lengthM": 600.030464242135,
+      "maxGradePerM": 0.07632064819335938,
+      "startDistanceM": 357.9373698756424,
+      "endDistanceM": 236.3983239806211,
+      "handoff": {
+        "routeIndex": 4,
+        "openAt": 609,
+        "legacyRoute": 110,
+        "legacyAt": 209,
+        "joinGapM": 0.2577705979347229,
+        "headingDot": 0.9978679418563843,
+        "continuityMaxM": 1.6077746776921858e-13
+      }
+    },
+    {
+      "id": "extended_N_to_E",
+      "level": "upper",
+      "points": 1528,
+      "lengthM": 861.9626276886534,
+      "maxGradePerM": 0.10103225708007812,
+      "startDistanceM": 357.9373698756424,
+      "endDistanceM": 492.52045667417815,
+      "handoff": {
+        "routeIndex": 5,
+        "openAt": 1524,
+        "legacyRoute": 206,
+        "legacyAt": 217,
+        "continuityMaxM": 0.0,
+        "sourceRoadIds": [
+          "1067219971",
+          "29357953",
+          "542417464",
+          "420795167",
+          "542417463",
+          "27561519",
+          "27561520",
+          "1067219968",
+          "542417462"
+        ],
+        "tailLengthM": 665.474365234375,
+        "joinGapM": 0.0
+      }
+    },
+    {
+      "id": "extended_N_to_W",
+      "level": "upper",
+      "points": 1374,
+      "lengthM": 697.5633647166092,
+      "maxGradePerM": 0.07425212860107422,
+      "startDistanceM": 357.9373698756424,
+      "endDistanceM": 363.1137498378162,
+      "handoff": {
+        "routeIndex": 6,
+        "openAt": 1370,
+        "legacyRoute": 237,
+        "legacyAt": 2089,
+        "continuityMaxM": 0.0,
+        "sourceRoadIds": [
+          "244008427",
+          "38054550",
+          "38059289",
+          "38059312",
+          "493036653",
+          "542417465"
+        ],
+        "tailLengthM": 674.7677001953125,
+        "joinGapM": 0.0
+      }
+    },
+    {
+      "id": "extended_S_to_N",
+      "level": "upper",
+      "points": 615,
+      "lengthM": 601.5704995292396,
+      "maxGradePerM": 0.08917236328125,
+      "startDistanceM": 236.450588801319,
+      "endDistanceM": 358.24039748853863,
+      "handoff": {
+        "routeIndex": 7,
+        "openAt": 611,
+        "legacyRoute": 147,
+        "legacyAt": 968,
+        "joinGapM": 0.3747931718826294,
+        "headingDot": 0.9955043196678162,
+        "continuityMaxM": 0.0
+      }
+    },
+    {
+      "id": "extended_S_to_W",
+      "level": "upper",
+      "points": 1283,
+      "lengthM": 606.5587250279831,
+      "maxGradePerM": 0.0891265869140625,
+      "startDistanceM": 236.450588801319,
+      "endDistanceM": 363.1137498378162,
+      "handoff": {
+        "routeIndex": 8,
+        "openAt": 1279,
+        "legacyRoute": 237,
+        "legacyAt": 2089,
+        "continuityMaxM": 0.0,
+        "sourceRoadIds": [
+          "244008427",
+          "38054550",
+          "38059289",
+          "38059312",
+          "493036653",
+          "542417465"
+        ],
+        "tailLengthM": 674.7677001953125,
+        "joinGapM": 0.0
+      }
+    },
+    {
+      "id": "extended_S_to_E",
+      "level": "upper",
+      "points": 1373,
+      "lengthM": 707.1115463803004,
+      "maxGradePerM": 0.10129547119140625,
+      "startDistanceM": 236.450588801319,
+      "endDistanceM": 492.52045667417815,
+      "handoff": {
+        "routeIndex": 9,
+        "openAt": 1369,
+        "legacyRoute": 206,
+        "legacyAt": 217,
+        "continuityMaxM": 0.0,
+        "sourceRoadIds": [
+          "1067219971",
+          "29357953",
+          "542417464",
+          "420795167",
+          "542417463",
+          "27561519",
+          "27561520",
+          "1067219968",
+          "542417462"
+        ],
+        "tailLengthM": 665.474365234375,
+        "joinGapM": 0.0
+      }
+    },
+    {
+      "id": "extended_W_to_N",
+      "level": "upper",
+      "points": 741,
+      "lengthM": 728.1745506684271,
+      "maxGradePerM": 0.09349250793457031,
+      "startDistanceM": 361.3756577544557,
+      "endDistanceM": 358.24039748853863,
+      "handoff": {
+        "routeIndex": 10,
+        "openAt": 737,
+        "legacyRoute": 147,
+        "legacyAt": 968,
+        "joinGapM": 0.3747931718826294,
+        "headingDot": 0.9955042004585266,
+        "continuityMaxM": 0.0
+      }
+    },
+    {
+      "id": "extended_W_to_S",
+      "level": "upper",
+      "points": 581,
+      "lengthM": 568.3557543979763,
+      "maxGradePerM": 0.0754852294921875,
+      "startDistanceM": 361.3756577544557,
+      "endDistanceM": 236.3983239806211,
+      "handoff": {
+        "routeIndex": 11,
+        "openAt": 577,
+        "legacyRoute": 110,
+        "legacyAt": 209,
+        "joinGapM": 0.2577705979347229,
+        "headingDot": 0.9978673458099365,
+        "continuityMaxM": 1.6077746776921858e-13
+      }
+    },
+    {
+      "id": "extended_E_to_N",
+      "level": "upper",
+      "points": 854,
+      "lengthM": 840.6961845753971,
+      "maxGradePerM": 0.11210250854492188,
+      "startDistanceM": 495.50435974683603,
+      "endDistanceM": 358.24039748853863,
+      "handoff": {
+        "routeIndex": 12,
+        "openAt": 850,
+        "legacyRoute": 147,
+        "legacyAt": 968,
+        "joinGapM": 0.3747931718826294,
+        "headingDot": 0.9955040812492371,
+        "continuityMaxM": 0.0
+      }
+    },
+    {
+      "id": "extended_E_to_S",
+      "level": "upper",
+      "points": 757,
+      "lengthM": 744.112557160121,
+      "maxGradePerM": 0.11367607116699219,
+      "startDistanceM": 495.50435974683603,
+      "endDistanceM": 236.3983239806211,
+      "handoff": {
+        "routeIndex": 13,
+        "openAt": 753,
+        "legacyRoute": 110,
+        "legacyAt": 209,
+        "joinGapM": 0.2577705979347229,
+        "headingDot": 0.9978681206703186,
+        "continuityMaxM": 1.6077746776921858e-13
+      }
+    }
+  ]
+}
