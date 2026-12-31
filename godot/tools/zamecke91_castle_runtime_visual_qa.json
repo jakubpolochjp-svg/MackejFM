@@ -1,0 +1,42 @@
+{
+  "candidate": "b829b129e0eff2e81eb121ae5399806d6b6754d3",
+  "archiveSHA256": "a1b3070933f375ff47e9a75eda34bbe3af0e80fa5cb0aa0c8e73e75c7c290cb7",
+  "ciRun": 52955983356,
+  "ciJob": 163956961442,
+  "renderer": "Actual Godot GL Compatibility X11 Mesa llvmpipe 1280x720 integrated runtime mesh",
+  "captureSHA256": {
+    "03-west-before.jpg": "764634a45ff13a877fa0c977ab542f0d39634b3634c03459cc17e265604a8624",
+    "02-east-before.jpg": "221f61f4f996c53e9e6d6bc7b9dc0190b7ce1ac87457d2f45bcdc93c34bced59",
+    "03-west-after.jpg": "e6c159552eb4f69183359d6d3e6a72330d5f16b36601dae841bff50df9e901c4",
+    "01-south-before.jpg": "a559a0451e719d301aba08e7583cc1af9e8aa4451ba02541ebca9945c7657ea4",
+    "01-south-after.jpg": "2c9ec48457fe0adc4d8c5a4cee602651ab1dd6c3dc7d47496399842e45383847",
+    "02-east-after.jpg": "0bcce382a39a9d6f71c10472a609a4ab19303b17974bacfd5c1e451a27c2b0cf"
+  },
+  "actualIntegratedVsDiagnostic": {
+    "01-south-before": {
+      "meanAbsRGB": 0.0,
+      "pixelsOver12": 0
+    },
+    "01-south-after": {
+      "meanAbsRGB": 0.0,
+      "pixelsOver12": 0
+    },
+    "02-east-before": {
+      "meanAbsRGB": 0.000726634837962963,
+      "pixelsOver12": 0
+    },
+    "02-east-after": {
+      "meanAbsRGB": 0.0006589988425925926,
+      "pixelsOver12": 0
+    },
+    "03-west-before": {
+      "meanAbsRGB": 0.0,
+      "pixelsOver12": 0
+    },
+    "03-west-after": {
+      "meanAbsRGB": 0.0,
+      "pixelsOver12": 0
+    }
+  },
+  "conclusion": "Same actual image improvement after streaming in candidate. All three views match diagnostic states, zero pixels differ by more than 12/255, major source-shadow artifact reduction, contiguous cast ground shadows. Castle source geometry and roof/facade completeness still separate, target Windows FPS unmeasured."
+}
