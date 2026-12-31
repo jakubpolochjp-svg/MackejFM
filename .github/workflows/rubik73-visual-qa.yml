@@ -1,4 +1,4 @@
-name: Rubikova exact stage80 graphical and visible fixtures QA
+name: Rubikova exact stage81 graphical and visible fixtures QA
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -16,20 +16,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact publicly committed stage80 project
+      - name: Fetch and verify exact publicly committed stage81 project
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/8ba5212b85d69bbe17b429ef7a7ec1c26c61bb2e.zip -o candidate.zip
-          echo 'eb524793b397ec46b78058af81161cf9eee98af1a41ad3a39ba031d1f3398f34  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/df743b8865a5608ff083c0b7e70e0787f577b890.zip -o candidate.zip
+          echo '67d3e78ba76424a92fa7748ea293fd2c53449a5c5be74a3ba69cfbc314e9d172  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-8ba5212b85d69bbe17b429ef7a7ec1c26c61bb2e project
+          mv MackejFM-df743b8865a5608ff083c0b7e70e0787f577b890 project
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, four identical-camera north approach material A/B views
+      - name: Real Godot Compatibility software renderer, four real supported north approach views
         shell: bash
         run: |
           set -euxo pipefail
@@ -39,8 +39,8 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik80_north_ab.gd 2>&1 | tee actual-north.log
-          ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-north.log
+          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik81_north_ground.gd 2>&1 | tee actual-north-ground.log
+          ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-north-ground.log
           test "$(find captures -name '*.jpg' | wc -l)" -eq 4
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
