@@ -1,0 +1,107 @@
+{
+  "activeTrafficSHA256": "dd58517573021349514ce01e0668608f0ea5cb10543017fef41e94aa732b1573",
+  "supportRays": 5314,
+  "maxAdjacentFloorDeltaMeters": 0.08338165283203,
+  "actualPlayerCarLongTailRuns": 8,
+  "actualPlayerCarLongTailMeters": 5541.84377098502,
+  "npcHandoffs": {
+    "eastWest": 16,
+    "meters": 11314.71983427368,
+    "floorSamples": 10738,
+    "maxFloorDeltaMeters": 0.0088254699707,
+    "maxPhysicsStep30": 0.38548073172569,
+    "maxPhysicsStep60": 0.19274507462978,
+    "northSouth": 12,
+    "legacyRouteEast": 206,
+    "legacyRouteWest": 237
+  },
+  "playerFollowingActualNPC": {
+    "runs": 4,
+    "meters": 2782.68491073401,
+    "contacts": 0,
+    "sideContacts": 0
+  },
+  "simultaneousMergePairs": {
+    "pairs": 4,
+    "overlapSamples": 0,
+    "stallSamples": 0
+  },
+  "livePopulation": {
+    "testSecondsEach": 1200,
+    "hz": [
+      30,
+      60
+    ],
+    "pedestrianCrossingsEach": 70,
+    "uniqueCrosswalksEach": 10,
+    "lateCrossingsEach": 34,
+    "violations": 0,
+    "overlaps": 0
+  },
+  "localLivePlayerMatrix": [
+    {
+      "vehicle": "car",
+      "physicsHz": 30,
+      "passed": 14,
+      "meters": 5062.77216326064,
+      "yieldSamples": 52846,
+      "contacts": 0,
+      "redWaits": 17839,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 20643
+    },
+    {
+      "vehicle": "car",
+      "physicsHz": 60,
+      "passed": 14,
+      "meters": 5062.43227819766,
+      "yieldSamples": 102420,
+      "contacts": 0,
+      "redWaits": 35875,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 37375
+    },
+    {
+      "vehicle": "motorcycle",
+      "physicsHz": 30,
+      "passed": 14,
+      "meters": 5062.02394450644,
+      "yieldSamples": 19482,
+      "contacts": 0,
+      "redWaits": 8508,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 2559
+    },
+    {
+      "vehicle": "motorcycle",
+      "physicsHz": 60,
+      "passed": 14,
+      "meters": 5061.45791338985,
+      "yieldSamples": 28934,
+      "contacts": 0,
+      "redWaits": 13690,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 12085
+    }
+  ],
+  "totals": {
+    "passed": 56,
+    "meters": 20248.686299354587,
+    "yieldSamples": 203682,
+    "contacts": 0,
+    "redWaits": 75912,
+    "signalViolations": 0,
+    "pedestrianOverlaps": 0,
+    "northTurnYields": 72662
+  },
+  "limitations": [
+    "Long new tails tested with car, not motorcycle.",
+    "No physical Windows/GPU FPS measured.",
+    "As-built street details and real signal timing not claimed.",
+    "Fresh remote ZIP QA separate."
+  ]
+}

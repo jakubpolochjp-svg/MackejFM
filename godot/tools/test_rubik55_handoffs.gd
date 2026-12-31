@@ -10,8 +10,9 @@ func run():
 	var g=load("res://main.tscn").instantiate();root.add_child(g);await physics_frame
 	g.busy=true;g.life.set_population_enabled(false)
 	var far=Vector3(7000,0,5000);var fail=[];var checked=0;var max_step=0.
-	if g.life.rubik_handoffs.size()!=6:print("HANDOFF metadata count ",g.life.rubik_handoffs.size());quit(1);return
-	for idx in g.life.rubik_handoffs.keys():
+	var ns=g.life.rubik_handoffs.keys().filter(func(idx):return int(g.life.rubik_handoffs[idx].legacyRoute) in [110,147])
+	if ns.size()!=6:print("N/S HANDOFF metadata count ",ns.size());quit(1);return
+	for idx in ns:
 		var h=g.life.rubik_handoffs[idx];var route=g.life.lanes[idx]
 		g.life.spawn_car(route,int(h.openAt)-15,idx)
 		var a=g.life.vehicles[0];var prev=a.root.position;var switched=false;var continued=0.;var peak=0.

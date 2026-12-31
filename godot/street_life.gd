@@ -199,9 +199,10 @@ func initialize():
 	read_paths("traffic",lanes,cars_at,32)
 	read_paths("footpaths",paths,people_at,17)
 	rubik_route_begin=lanes.size()
-	if FileAccess.file_exists("res://world/rubik55_traffic.fm"):
-		read_paths("rubik55_traffic",lanes,cars_at,32)
-		var handoff_data=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik55_handoff_candidates.json"))
+	if FileAccess.file_exists("res://world/rubik59_traffic.fm") or FileAccess.file_exists("res://world/rubik55_traffic.fm"):
+		var stage="59" if FileAccess.file_exists("res://world/rubik59_traffic.fm") else "55"
+		read_paths("rubik"+stage+"_traffic",lanes,cars_at,32)
+		var handoff_data=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik"+stage+"_handoff_candidates.json"))
 		if typeof(handoff_data)==TYPE_DICTIONARY:
 			for r in handoff_data.routes:
 				if r.handoff==null:continue
