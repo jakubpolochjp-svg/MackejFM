@@ -1,0 +1,17 @@
+{
+  "sourceSurface": 13,
+  "oldTriangles": 11476,
+  "clippedOriginalTriangles": 558,
+  "newTriangles": 11797,
+  "untouchedUncoveredTriangles": 22,
+  "maxProtrusionPlusMarginM": 0.4150010681152344,
+  "collisionReplacedExactly": 558,
+  "collisionBefore": 19856,
+  "collisionAfter": 20177,
+  "identifiedScreenshotTrianglesClipped": [
+    true,
+    true,
+    true
+  ],
+  "note": "Candidate only; no physical/render QA yet. Every modified visual triangle matched exact old collision geometry. Preserve all other surfaces."
+}
