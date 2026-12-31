@@ -1,0 +1,74 @@
+{
+  "stable": "dc1307e77dec7ce9e9bde700df4fab1c0c137f87",
+  "workflowCommit": "fd3e063728e6a394505afd47238e3b1579fb0dda",
+  "ciRun": 52935243637,
+  "ciJob": 163887669972,
+  "imageSHA256": {
+    "01-south-baseline.jpg": "a559a0451e719d301aba08e7583cc1af9e8aa4451ba02541ebca9945c7657ea4",
+    "02-castle-local-cast-off.jpg": "1ebfc0aac71d43f14cb58b5d2370a214689732d1b6c14f79504aa5a709e5bb41",
+    "03-normal-bias-zero.jpg": "320363e7acdaf3d0c907d30a370a2824a4a3e75a0d28c91ecb9af77a49199633",
+    "04-shadow-bias-06.jpg": "eb0f3a38214decd631dcfd0fd7710154b8523e79a7908ff196f0f9555cf4308b",
+    "05-reverse-cull.jpg": "31db5d189ad02e5cbe7cf52db1f804a0fc4c32b923ff13d270466e15406e2711"
+  },
+  "renderer": "X11 Mesa llvmpipe Compatibility",
+  "size": [
+    1280,
+    720
+  ],
+  "fixedCameraROIs": [
+    {
+      "roi": [
+        400,
+        358,
+        510,
+        388
+      ],
+      "neighborLuma": [
+        6.572466788990826,
+        1.7006318042813449,
+        4.247538409785933,
+        6.2600337614678905,
+        8.80894373088685
+      ]
+    },
+    {
+      "roi": [
+        280,
+        380,
+        345,
+        420
+      ],
+      "neighborLuma": [
+        7.787016718749999,
+        3.1268549218749992,
+        5.346324453124998,
+        7.764983749999999,
+        10.452797421875
+      ]
+    },
+    {
+      "roi": [
+        650,
+        425,
+        685,
+        460
+      ],
+      "neighborLuma": [
+        4.18233294117647,
+        1.9121926050420195,
+        8.49328907563025,
+        4.047638151260502,
+        8.637375294117646
+      ]
+    }
+  ],
+  "variants": [
+    "01-south-baseline.jpg",
+    "02-castle-local-cast-off.jpg",
+    "03-normal-bias-zero.jpg",
+    "04-shadow-bias-06.jpg",
+    "05-reverse-cull.jpg"
+  ],
+  "observation": "Castle-only shadow casting disabled removes most severe stripes while unrelated tree and building shadows remain. It also removes castle casting, so disabling is diagnostic, not final fix. Global normal bias zero, shadow bias 0.6 and reverse cull do not solve the defect. Try local shadow-only inset proxy preserving original exact visual mesh and collision, verify actual cast ground shadows. Subtle vertex-color stripes still a distinct issue.",
+  "runtimeChanges": false
+}
