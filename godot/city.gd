@@ -868,7 +868,18 @@ func bridges():
 	var b=StaticBody3D.new()
 	b.collision_layer=5
 	add_child(b)
-	var deck=display_mesh("rubik_adjusted_decks",b,Vector3.ZERO)
+	# Three isolated original raised north at-grade approach ribbon
+	# components were physically diagnosed inside documented lanes, well
+	# outside the M7 slab. Independent underlying terrain support verified.
+	var north_repair=FileAccess.file_exists("res://tools/rubik81_north_ground_repair_qa.json")
+	if north_repair:
+		var repair_info=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik81_north_ground_repair_qa.json"))
+		for k in ["deck","outer","girders","paint","traffic"]:
+			var row=repair_info.assets[k]
+			assert(FileAccess.get_sha256("res://world/"+row.source)==row.sourceSHA256)
+			assert(FileAccess.get_sha256("res://world/"+row.output)==row.outputSHA256)
+	var deck=display_mesh("rubik81_adjusted_decks" if north_repair else "rubik_adjusted_decks",b,Vector3.ZERO)
+	deck.name="rubik_adjusted_decks"
 	var mat=ShaderMaterial.new()
 	mat.shader=preload("res://bridge.gdshader")
 	deck.material_override=mat
@@ -878,9 +889,9 @@ func bridges():
 	# Preserve original physics; isolate the exact lower tunnel draw
 	# surface so local lamps do not compete with distant bridge lights.
 	deck.hide()
-	var deck_outer=display_mesh("rubik54_deck_outer",self,Vector3.ZERO);deck_outer.material_override=mat
+	var deck_outer=display_mesh("rubik81_deck_outer" if north_repair else "rubik54_deck_outer",self,Vector3.ZERO);deck_outer.material_override=mat;deck_outer.name="rubik54_deck_outer"
 	var deck_tunnel=display_mesh("rubik54_deck_tunnel",self,Vector3.ZERO);deck_tunnel.material_override=mat
-	display_mesh("rubik_adjusted_girders",self,Vector3.ZERO)
+	var girder=display_mesh("rubik81_adjusted_girders" if north_repair else "rubik_adjusted_girders",self,Vector3.ZERO);girder.name="rubik_adjusted_girders"
 	# The precise upper plate exported from the existing HTML source, rather
 	# than overlapping interpolated ribbons. Original lower deck remains.
 	var plate=StaticBody3D.new();plate.name="RubikLegacyPlate";plate.collision_layer=5;add_child(plate)
@@ -922,7 +933,7 @@ func bridges():
 	var side_shape=side_closure.mesh.create_trimesh_shape();side_shape.backface_collision=true;shape(structure,side_shape,Vector3.ZERO)
 	var traced_surface=display_mesh("rubik52_surface",self,Vector3.ZERO)
 	traced_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var traced_paint=display_mesh("rubik50_cad_paint",self,Vector3.ZERO)
+	var traced_paint=display_mesh("rubik81_cad_paint" if north_repair else "rubik50_cad_paint",self,Vector3.ZERO);traced_paint.name="rubik50_cad_paint"
 	traced_paint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var islands=display_mesh("rubik49_islands",plate,Vector3.ZERO)
 	var island_mat=ShaderMaterial.new();island_mat.shader=preload("res://rubik49_island.gdshader")

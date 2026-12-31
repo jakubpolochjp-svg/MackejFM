@@ -1,0 +1,61 @@
+{
+  "source": "Actual internal old north ribbon edge observed in stage80 plan/driver view. Three isolated at-grade generic deck and girder components outside M7 slab. Full original packed sources preserved. Local physics/paint/routes exact reprojection.",
+  "underlying": {
+    "pairs": 560,
+    "misses": 0,
+    "maxOldDropM": 0.14628124237061,
+    "minOldDropM": 0.06398105621338
+  },
+  "projectionPairs": 491,
+  "removed": {
+    "deckFaces": 140,
+    "visibleOuterFaces": 140,
+    "girderFaces": 316,
+    "deckAreaM2": 289.2234802246094,
+    "nearestRealSlabCoordinateGapM": 19.04146804447862
+  },
+  "paint": {
+    "vertices": 1077,
+    "faces": 359,
+    "exactXZ": true,
+    "unchangedFaces": 18442
+  },
+  "npc": {
+    "localPoints": 111,
+    "routes": 6,
+    "handoffsExact": 14,
+    "routeIndicesAndXZUnchanged": true
+  },
+  "actualTests": [
+    {
+      "hz": 30,
+      "sections": 1161,
+      "oldMaxStepM": 0.124454498291,
+      "newMaxStepM": 0.04792022705078,
+      "underlying560MaxErrorM": 9.5367437e-7,
+      "paintMaxErrorM": 1.2207036e-7,
+      "npcMaxErrorM": 1.6784673e-7,
+      "walks": 6,
+      "cars": 6,
+      "walkMaxDropPerFrameM": 0.00327491760254,
+      "carMaxDropPerFrameM": 0.00264644622803,
+      "failures": []
+    },
+    {
+      "hz": 60,
+      "sections": 1161,
+      "oldMaxStepM": 0.124454498291,
+      "newMaxStepM": 0.04792022705078,
+      "underlying560MaxErrorM": 9.5367437e-7,
+      "paintMaxErrorM": 1.2207036e-7,
+      "npcMaxErrorM": 1.6784673e-7,
+      "walks": 6,
+      "cars": 6,
+      "walkMaxDropPerFrameM": 0.00164031982422,
+      "carMaxDropPerFrameM": 0.00135040283203,
+      "failures": []
+    }
+  ],
+  "localMainCheck": "CHECK true",
+  "pending": "Exact standalone, actual graphical same-pose A/B, full live physical matrix. Stable80 unchanged."
+}
