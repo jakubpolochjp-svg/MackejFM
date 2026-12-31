@@ -1,7 +1,4 @@
-name: Rubikova stage90c latest user mark, upper slit and road transitions
-# One explicitly scoped run on the public development branch. Normal source
-# pushes cannot trigger this job. No releases, no paid runners, no artifacts
-# or cache, no credentials, no writes from the job.
+name: Rubikova stage90d local east transition actual graphics
 on:
   push:
     branches:
@@ -16,24 +13,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact controlled stage88 project and stage89 diagnostic
+      - name: Fetch and verify exact local diagnostic candidate
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/66ececc4ce807bc4841bacd90ea84f08f91492a0.zip -o candidate.zip
-          echo 'e53c995f2ac6614814c522b318d70aa7db461312c222e24ace79bce312f29c1f  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/3f472637aed66ec62efa05b7a216dfb8f892c694.zip -o candidate.zip
+          echo '0ddc3a016c73f5a692dd66bfea361fe28d5851c6e8c10a60b632f61d4c50ace1  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-66ececc4ce807bc4841bacd90ea84f08f91492a0 project
-          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/e267e9c5e3b395ddaabcbe499bcd9fc4174914c1/godot/tools/render_rubik90c_ab.gd -o project/tools/render_rubik90c_ab.gd
-          echo '9987ec4de658be0babe3c21b71146800ef5ef2dc8f5892bc2a91a76a6c863e5d  project/tools/render_rubik90c_ab.gd' | sha256sum --check
-          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/7756b357c867b1d9f0bdf5465043097dea9fd103/godot/world/rubik90_crossing_surface.fm -o project/world/rubik90a_crossing_snapshot.fm
-          echo 'e69acb0183ee5e01133086639fa872c619f85b83f012d777bb6e75c702486178  project/world/rubik90a_crossing_snapshot.fm' | sha256sum --check
+          mv MackejFM-3f472637aed66ec62efa05b7a216dfb8f892c694 project
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, sixteen actual local same-camera before and after views
+      - name: Real Godot Compatibility software renderer, four sets of three identical-camera states
         shell: bash
         run: |
           set -euxo pipefail
@@ -43,9 +36,9 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik90c_ab.gd 2>&1 | tee actual-transition.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik90d_east_ab.gd 2>&1 | tee actual-transition.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-transition.log
-          test "$(find captures -name '*.jpg' | wc -l)" -eq 16
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 12
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
         run: |
