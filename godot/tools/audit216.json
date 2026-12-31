@@ -1,0 +1,2175 @@
+{
+ "source": "2797c238e449a7c8bc57481793f96ec4e8dbb31f",
+ "columns": [
+  "mapId",
+  "modelId",
+  "address",
+  "nearestSquareMeters",
+  "baseBlock",
+  "footprintIoU",
+  "releaseGate",
+  "glbSHA256"
+ ],
+ "rows": [
+  [
+   "BU.29274623",
+   "BP-20190034",
+   "tř. T. G. Masaryka 493, Frýdek-Místek (Frýdek)",
+   585,
+   "block_17_13",
+   0.92462,
+   "BLOCKED_493_HISTORIC_SHARED_LEGAL_EDGES_NATIVE_ROOF_AND_ORNAMENT_REVIEW",
+   "58855323d3773e72eb9acf831cb6f2bec442cf04a05cf37e00d6785b9f1f8ec4"
+  ],
+  [
+   "BU.29274825",
+   "BP-20193238",
+   "tř. T. G. Masaryka 1120, Frýdek-Místek (Frýdek)",
+   645,
+   "block_17_15",
+   0.93393,
+   "BLOCKED_1120_SIMPLIFIED_PUBLIC_ARCHITECTURAL_MASS_ADJACENT_LEGACY_REVIEW",
+   "0c9aadd1e36038a0eaed0dbb7a4d20bec85d0e9865b363934c279c0195085f7b"
+  ],
+  [
+   "BU.29274575",
+   "BP-20189460",
+   "Žižkova 436, Frýdek-Místek (Frýdek)",
+   647,
+   "block_17_13",
+   0.92883,
+   "BLOCKED_436_PARTIAL_CURRENT_FACADE_CANOPY_AND_NATIVE_ROOF_REVIEW",
+   "5c5febcaad544fd76f86fcfbc2aa59413297a0bafde097cefb3299764c284eba"
+  ],
+  [
+   "BU.29274826",
+   "BP-20193246",
+   "tř. T. G. Masaryka 1121, Frýdek-Místek (Frýdek)",
+   656,
+   "block_17_14",
+   0.93257,
+   "BLOCKED_1118_1121_ATOMIC_SHARED_WALL_NATIVE_ROOF_ORNAMENT_TERRAIN_LEGACY_REVIEW",
+   "b7969de4b2316b09248a9659745cd8f72f10e6c358d813e7be1f838ceaa603ed"
+  ],
+  [
+   "BU.29274823",
+   "BP-20193211",
+   "tř. T. G. Masaryka 1118, Frýdek-Místek (Frýdek)",
+   674,
+   "block_17_15",
+   0.94104,
+   "BLOCKED_1118_1121_ATOMIC_SHARED_WALL_NATIVE_ROOF_ORNAMENT_TERRAIN_LEGACY_REVIEW",
+   "2448c134ffd9aa8edd87f281028dc4279bab026a1db2db687c70f0af17e8bb91"
+  ],
+  [
+   "BU.29274817",
+   "BP-20193157",
+   "Krátká 1112, Frýdek-Místek (Frýdek)",
+   679,
+   "block_16_15",
+   0.91918,
+   "BLOCKED_1112_PARTIAL_CURRENT_FACADE_NATIVE_REAR_ROOF_REVIEW",
+   "2b138c7065bcbc1bee346cc76d9ba25d66907245d0b5a62548a114bbd54f02fd"
+  ],
+  [
+   "BU.29274998",
+   "BP-20195451",
+   "tř. T. G. Masaryka 1365, Frýdek-Místek (Frýdek)",
+   694,
+   "block_17_15",
+   0.94113,
+   "BLOCKED_1365_BALCONY_NATIVE_EDGE_TERRAIN_LEGACY_REVIEW",
+   "def7e33f392e9090c9841aa4c8d32a637f7e43dd0f2c89fcf4a624bb862ede16"
+  ],
+  [
+   "BU.29275749",
+   "BP-20203772",
+   "Žižkova 2494–2495, Frýdek-Místek (Frýdek)",
+   703,
+   "block_18_13",
+   0.93021,
+   "BLOCKED_2494_2495_PARTIAL_CURRENT_FACADE_CANOPY_AND_NATIVE_REVIEW",
+   "c7d1f541f4cb1f1db10ba0e7cf30f19858a9c9e356b30e72817bdfab0444c77c"
+  ],
+  [
+   "BU.29274810",
+   "BP-20193084",
+   "Těšínská 1105, Frýdek-Místek (Frýdek)",
+   705,
+   "block_16_16",
+   0.92044,
+   "BLOCKED_1105_PHOTO_CONDITIONED_EAVE_ROOF_TERRAIN_AND_GABLE_REVIEW",
+   "a88fc62d92cf8c2c3001179ec5c89b64c04c97651a798b67722d52c06cd74002"
+  ],
+  [
+   "BU.29275583",
+   "BP-20201826",
+   "tř. T. G. Masaryka 2299, Frýdek-Místek (Frýdek)",
+   708,
+   "block_17_15",
+   0.93807,
+   "BLOCKED_2299_1111_SHARED_WALL_CURRENT_LEGACY_REVIEW",
+   "9b278eb1bd26858affade6d58eec8f1f645727c5974e97aeeb51b8431c61fb83"
+  ],
+  [
+   "BU.29274860",
+   "BP-20193734",
+   "Krátká 1177, Frýdek-Místek (Frýdek)",
+   710,
+   "block_16_16",
+   0.9341,
+   "BLOCKED_1177_PARTIAL_FACADE_NATIVE_EDGE_CANOPY_COLLISION_REVIEW",
+   "bd47adbea39e7cd96bc83338daf45b3784d19d63f6ecaf2ada282cc3fb660854"
+  ],
+  [
+   "BU.29274991",
+   "BP-20195389",
+   "Krátká 1358, Frýdek-Místek (Frýdek)",
+   728,
+   "block_17_16",
+   0.92617,
+   "BLOCKED_1358_CANOPY_UNVERIFIED_FACADES_LEGACY_REVIEW",
+   "806c0e035f074d97c9286eb0b42c93d503af2d5e00db7a52683d3503e10544be"
+  ],
+  [
+   "BU.29274809",
+   "BP-20193076",
+   "Těšínská 1104, Frýdek-Místek (Frýdek)",
+   736,
+   "block_16_16",
+   0.92741,
+   "BLOCKED_1104_MANSARD_SOURCE_NATIVE_LOCAL_HEIGHT_CONFLICT_REVIEW",
+   "9f0a965bdb9d6fff0812f665021b392457ac2cd007317a0af916f4e387540494"
+  ],
+  [
+   "BU.29274697",
+   "BP-20191065",
+   "Sadová 606, Frýdek-Místek (Frýdek)",
+   751,
+   "block_18_15",
+   0.95363,
+   "BLOCKED_606_604_605_AND_20193548_JOIN_REAR_REVIEW",
+   "e1a44c9796d45553cf1d441cec7f0702ec5c71d111c32b5b8a3a1e3ed8ae859e"
+  ],
+  [
+   "BU.29274845",
+   "BP-20193548",
+   "Sadová 1158, Frýdek-Místek (Frýdek)",
+   752,
+   "block_18_14",
+   0.94427,
+   "BLOCKED_1158_606_604_605_TERRAIN_JOIN_REVIEW",
+   "f3fa32f87692dbf5b2895220fddae75b17dcb3b2453742d07068d29ef39869c5"
+  ],
+  [
+   "BU.29274808",
+   "BP-20193068",
+   "Těšínská 1103, Frýdek-Místek (Frýdek)",
+   758,
+   "block_17_16",
+   0.92328,
+   "BLOCKED_1103_BALCONY_ROOF_NATIVE_EDGE_LEGACY_REVIEW",
+   "52cfdce40a5f9b064b533d0ed07ebe44349363451e6711af00a943332367969d"
+  ],
+  [
+   "BU.29275004",
+   "BP-20195524",
+   "Mánesova 1372, Frýdek-Místek (Frýdek)",
+   778,
+   "block_19_12",
+   0.8894,
+   "BLOCKED_1372_SHARED_1373_PARTIAL_FACADE_TERRACE_AND_NATIVE_REVIEW",
+   "5bed45f629b595fb6912e8caa59ba78ca581e355d9a948a88d805323e8894973"
+  ],
+  [
+   "BU.29274696",
+   "BP-20191057",
+   "Sadová 605, Frýdek-Místek (Frýdek)",
+   783,
+   "block_18_15",
+   0.94195,
+   "BLOCKED_605_PARTIAL_LOWER_604_606_JOIN_REVIEW",
+   "200877cdbacd49463d51dff1c4d49f46a6d6a583a6c0514a174ac3efcbf2724a"
+  ],
+  [
+   "BU.29274695",
+   "BP-20191049",
+   "Sadová 604, Frýdek-Místek (Frýdek)",
+   784,
+   "block_18_15",
+   0.95485,
+   "BLOCKED_604_605_606_JOIN_AND_REAR_REVIEW",
+   "d5a9a4573a678b3afe85b519e8b91c88b594d805fba77c5d0b493ed9772f7e23"
+  ],
+  [
+   "BU.29274812",
+   "BP-20193106",
+   "tř. T. G. Masaryka 1107, Frýdek-Místek (Frýdek)",
+   791,
+   "block_17_16",
+   0.93844,
+   "BLOCKED_1107_TERRAIN_NATIVE_EDGE_AND_1108_JOIN_LEGACY_REVIEW",
+   "2718bf50566ea8c0885fcbd73dfa65ee8b1477fefaee3ff703836fc36df08a40"
+  ],
+  [
+   "BU.29275001",
+   "BP-20195494",
+   "Mánesova 1369, Frýdek-Místek (Frýdek)",
+   791,
+   "block_19_13",
+   0.89988,
+   "BLOCKED_1369_PARTIAL_CURRENT_FACADE_CANOPY_AND_NATIVE_REVIEW",
+   "3a3bb5ad50f9d1391a13ec4a33d0ce9d54af76377b9bec2a19ed03c62f8841e2"
+  ],
+  [
+   "BU.29275423",
+   "BP-20200137",
+   "Mánesova 2120, Frýdek-Místek (Frýdek)",
+   806,
+   "block_19_12",
+   0.90184,
+   "BLOCKED_2120_PARTIAL_CURRENT_FACADE_AND_NATIVE_ROOF_REVIEW",
+   "e0ca2aa3127e83052b5ea3ed360f7e375186a6645042b35292ff3b02fd6137de"
+  ],
+  [
+   "BU.29274684",
+   "BP-20190913",
+   "Národních mučedníků 591, Frýdek-Místek (Frýdek)",
+   809,
+   "block_19_14",
+   0.92751,
+   "BLOCKED_591_HISTORIC_ROOF_RELIEF_SOURCE_LEGACY_REVIEW",
+   "ef29d334d98e9932be5ef99deea856809c32b3f5013e15c4ad51050b8d7c67d1"
+  ],
+  [
+   "BU.29275653",
+   "BP-20202628",
+   "Sadová 2379 (Česká pošta), Frýdek-Místek (Frýdek)",
+   818,
+   "block_18_15",
+   0.95523,
+   "BLOCKED_POSTA_NATIVE_EDGE_AND_FACADE_REVIEW",
+   "5b20528e19fbe81871ac7f03fe53dd96e96e633b486482981c901569d9fb4742"
+  ],
+  [
+   "BU.29274581",
+   "BP-20189559",
+   "Národních mučedníků 445, Frýdek-Místek (Frýdek)",
+   829,
+   "block_19_14",
+   0.92085,
+   "BLOCKED_445_446_447_ATOMIC_SHARED_ROOF_NATIVE_EDGE_CANOPY_LEGACY_REVIEW",
+   "afdebb8378c63e1f327a399139c188964c4ff6344ae424c5b6f61a06029c688e"
+  ],
+  [
+   "BU.29275758",
+   "BP-20203993",
+   "Cihelní 2516, Frýdek-Místek (Frýdek)",
+   834,
+   "block_20_12",
+   0.89467,
+   "BLOCKED_2516_NATIVE_HEIGHT_CONFLICT_CURRENT_FACADE_REVIEW",
+   "058b6a011f0c8511a481a3042f575d2470e13f53f362c4e5ecadaa93110724bf"
+  ],
+  [
+   "BU.29275787",
+   "BP-20204329",
+   "Cihelní 2549, Frýdek-Místek (Frýdek)",
+   841,
+   "block_20_13",
+   0.87435,
+   "BLOCKED_2549_PARTIAL_CURRENT_FACADE_AND_MAP_REVIEW",
+   "83d7ceab67133a68e09bcc239f04bc89e416c9b775e439e16b73a9e8f9adc71e"
+  ],
+  [
+   "BU.29274582",
+   "BP-20189567",
+   "Národních mučedníků 446, Frýdek-Místek (Frýdek)",
+   847,
+   "block_19_13",
+   0.9203,
+   "BLOCKED_445_446_447_ATOMIC_SHARED_ROOF_NATIVE_EDGE_CANOPY_LEGACY_REVIEW",
+   "50b7a83075ce3f2894b7bfb8c95b4da55202097c206b7557c1c122708b92028d"
+  ],
+  [
+   "BU.29274698",
+   "BP-20191090",
+   "Sadová 609, Frýdek-Místek (Frýdek)",
+   854,
+   "block_19_14",
+   0.94769,
+   "BLOCKED_609_3469_SHARED_ROOF_REAR_SOURCE",
+   "304bd240655015e4cc0fc31bee65596124e7ba4016d32c26b556bd1bb8e9dc05"
+  ],
+  [
+   "BU.29275607",
+   "BP-20202067",
+   "Nádražní 2323, Frýdek-Místek (Frýdek)",
+   861,
+   "block_17_17",
+   0.93713,
+   "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW",
+   "49b89dba3351448cca9028a71220e4213108ae4dd67f2c7175d2b75d800c8a23"
+  ],
+  [
+   "BU.29274805",
+   "BP-20193033",
+   "Nádražní 1100, Frýdek-Místek (Frýdek)",
+   861,
+   "block_18_17",
+   0.94412,
+   "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW",
+   "cff701556b94f5f8b31cf4769c788fafff0c877b975168d790ed9fc5eb5b1b0f"
+  ],
+  [
+   "BU.29275608",
+   "BP-20202075",
+   "Těšínská 2324, Frýdek-Místek (Frýdek)",
+   863,
+   "block_17_17",
+   0.93937,
+   "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW",
+   "8868da07babcb1409cb23a47e71c74a01b9d9824265ef5b2820f663173cf67f3"
+  ],
+  [
+   "BU.29274583",
+   "BP-20189575",
+   "Národních mučedníků 447, Frýdek-Místek (Frýdek)",
+   865,
+   "block_20_13",
+   0.91998,
+   "BLOCKED_445_446_447_ATOMIC_SHARED_ROOF_NATIVE_EDGE_CANOPY_LEGACY_REVIEW",
+   "8328dabaf2289371e54f36bb0210ecca563d51f0dca646329405dfeac04cc3ce"
+  ],
+  [
+   "BU.31922506",
+   "BP-20193025",
+   "T. G. Masaryka 1099, Frýdek-Místek (Frýdek)",
+   868,
+   "block_18_17",
+   0.92138,
+   "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW",
+   "59eb0a401c3647510bf283a674f631e408c2964a7925445e87a4a5fa7886e4a0"
+  ],
+  [
+   "BU.29275632",
+   "BP-20202334",
+   "Cihelní 2350, Frýdek-Místek (Frýdek)",
+   871,
+   "block_20_13",
+   0.8993,
+   "BLOCKED_2350_2351_SHARED_LEGAL_EDGE_CURRENT_FACADE_REVIEW",
+   "d08dd2bd0381e6482bb9cf164ea0c8c1c2d4739f820cebc11ec32d01f18ddfb2"
+  ],
+  [
+   "BU.29275633",
+   "BP-20202342",
+   "Cihelní 2351, Frýdek-Místek (Frýdek)",
+   879,
+   "block_20_12",
+   0.88289,
+   "BLOCKED_2350_2351_SHARED_LEGAL_EDGE_CURRENT_FACADE_REVIEW",
+   "d0873dc747b2dbd17bd54a47c62bbc95ff71237e7a110ca4f192072bc50c7e05"
+  ],
+  [
+   "BU.31155799",
+   "BP-62743104",
+   "Viléma Závady 3679, Frýdek-Místek (Frýdek)",
+   883,
+   "block_18_16",
+   0.92871,
+   "BLOCKED_3679_DMP_BALCONY_AND_ADJOINING_637_REVIEW",
+   "e0b466dc1fb62ab8e1869364ec0759972a56a3b9fcb897a4e25eeaf084866ec4"
+  ],
+  [
+   "BU.29275425",
+   "BP-20200153",
+   "Cihelní 2122, Frýdek-Místek (Frýdek)",
+   909,
+   "block_20_12",
+   0.88444,
+   "BLOCKED_2122_PHOTO_NATIVE_DORMER_HEIGHT_CONFLICT_CURRENT_REVIEW",
+   "b811f13a49dc7cfd9eb3ed4013ef63d423a7925081b053db6fad052598064ede"
+  ],
+  [
+   "BU.29931569",
+   "BP-27615251",
+   "Viléma Závady 3419, Frýdek-Místek (Frýdek)",
+   942,
+   "block_19_16",
+   0.93932,
+   "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL",
+   "4d00ddfd9d2b3f6732036fbb5ccfa4722c602668a44492434d173dd0d0cfa95b"
+  ],
+  [
+   "BU.29275786",
+   "BP-20204311",
+   "Národních mučedníků 2546, Frýdek-Místek (Frýdek)",
+   945,
+   "block_20_13",
+   0.93761,
+   "BLOCKED_2546_NATIVE_EDGE_CANOPY_AND_LEGACY_REVIEW",
+   "d93160161d32419e1b7381c4676bb29ee913747825ae521759609401f9991045"
+  ],
+  [
+   "BU.29274347",
+   "BP-20186746",
+   "Cihelní 152, Frýdek-Místek (Frýdek)",
+   945,
+   "block_21_12",
+   0.90168,
+   "BLOCKED_152_PARTIAL_ROOF_RENOVATION_CURRENT_FACADE_REVIEW",
+   "755367ef06ddb4095c2fcc0b54abb60c0e499d307b669ed356c546c688d8f65b"
+  ],
+  [
+   "BU.29275635",
+   "BP-20202377",
+   "Národních mučedníků 2354, Frýdek-Místek (Frýdek)",
+   1001,
+   "block_21_13",
+   0.93131,
+   "BLOCKED_2353_2354_ATOMIC_SHARED_ROOF_CANOPY_PLACEMENT_LEGACY_REVIEW",
+   "f03a9508f12840c30d71aa96791ddeca4eac6c0b0469629e2e6e52256533bbbf"
+  ],
+  [
+   "BU.29275634",
+   "BP-20202369",
+   "Národních mučedníků 2353, Frýdek-Místek (Frýdek)",
+   1008,
+   "block_21_14",
+   0.93142,
+   "BLOCKED_2353_2354_ATOMIC_SHARED_ROOF_CANOPY_PLACEMENT_LEGACY_REVIEW",
+   "5670de8a5485b8530dfc1c6118b174d4ffa62087801777f50068bba6bfbed1fe"
+  ],
+  [
+   "BU.29968472",
+   "BP-30075564",
+   "Novodvorská 3478, Frýdek-Místek (Frýdek)",
+   1022,
+   "block_20_16",
+   0.91913,
+   "BLOCKED_UNDATED_FACADE_SOURCE_AND_ORIENTATION_REVIEW",
+   "f00bcb2b7a7d61dd8c2f9fde4b73bd8e82ddbb93354b75e12667d3cc0415df25"
+  ],
+  [
+   "OB.91730094",
+   "BP-20201664",
+   "Národních mučedníků 2283, Frýdek-Místek (Frýdek)",
+   1033,
+   "suburb_21_13",
+   0.92902,
+   "BLOCKED_2283_2284_2285_ATOMIC_SHARED_ROOF_PARTIAL_LEGACY_REVIEW",
+   "0a1e18bec6b6b24846d0b7c54e89100c929758b24e4560aa6f78ce9ac2259679"
+  ],
+  [
+   "OB.91730304",
+   "BP-20201672",
+   "Národních mučedníků 2284, Frýdek-Místek (Frýdek)",
+   1039,
+   "suburb_22_14",
+   0.92873,
+   "BLOCKED_2283_2284_2285_ATOMIC_SHARED_ROOF_PARTIAL_LEGACY_REVIEW",
+   "a31c8fba23f594aab9962f291473d6bce1f8573d721456714afd1ee51ba529ce"
+  ],
+  [
+   "BU.29274790",
+   "BP-20192851",
+   "Slezská 1082, Frýdek-Místek (Frýdek)",
+   1041,
+   "block_18_19",
+   0.9405,
+   "BLOCKED_2026_RECONSTRUCTION_NO_AS_BUILT",
+   "4dace86d3e62eca3b42016465b893bf26432e999a3a8ab0bf5a1e5c3cfb42ca0"
+  ],
+  [
+   "OB.91730571",
+   "BP-20201681",
+   "Národních mučedníků 2285, Frýdek-Místek (Frýdek)",
+   1046,
+   "suburb_22_14",
+   0.92685,
+   "BLOCKED_2283_2284_2285_ATOMIC_SHARED_ROOF_PARTIAL_LEGACY_REVIEW",
+   "514d16fb8d6d9c5794306346f05086aaa532523d248e1fba5f032e54b49a5913"
+  ],
+  [
+   "OB.91730766",
+   "BP-20199929",
+   "Národních mučedníků 2099, Frýdek-Místek (Frýdek)",
+   1066,
+   "suburb_22_13",
+   0.92419,
+   "BLOCKED_2099_2100_2101_ATOMIC_SHARED_ROOF_HEIGHT_LEGACY_REVIEW",
+   "586f2889763c2b22f90b75efb5ee756c9b89458a64d6a024be8bbf7eccbec705"
+  ],
+  [
+   "OB.91730596",
+   "BP-20199937",
+   "Národních mučedníků 2100, Frýdek-Místek (Frýdek)",
+   1071,
+   "suburb_22_13",
+   0.92286,
+   "BLOCKED_2099_2100_2101_ATOMIC_SHARED_ROOF_HEIGHT_LEGACY_REVIEW",
+   "c528a2840216f0c7e71f3ee1a7f96909e7832d6a0751d0befd24d0f3d823d400"
+  ],
+  [
+   "OB.91730283",
+   "BP-20199945",
+   "Národních mučedníků 2101, Frýdek-Místek (Frýdek)",
+   1077,
+   "suburb_22_14",
+   0.92422,
+   "BLOCKED_2099_2100_2101_ATOMIC_SHARED_ROOF_HEIGHT_LEGACY_REVIEW",
+   "c1d413fcffac1e90081a935d2438b645cffce7148c2d0f9e875fa610b8c5ecb6"
+  ],
+  [
+   "BU.29274764",
+   "BP-20192568",
+   "Slezská 761, Frýdek-Místek (Frýdek)",
+   1090,
+   "block_19_19",
+   0.96653,
+   "BLOCKED_SIMON761_NATIVE_ROOF_FRONTAGE_AND_REAR_REVIEW",
+   "3d6b2c2369a77832a6156899bbe83603f6f310298d3a7c0454ba46099529cd57"
+  ],
+  [
+   "OB.91730130",
+   "BP-20190883",
+   "Národních mučedníků 588, Frýdek-Místek (Frýdek)",
+   1099,
+   "suburb_22_13",
+   0.92614,
+   "BLOCKED_588_589_590_SHARED_ROOF_AND_LEGACY_REVIEW",
+   "369ce06bcc396600a8275ad554d7598d9878e084ae6603b552c0ba7e412757de"
+  ],
+  [
+   "OB.91730330",
+   "BP-20190891",
+   "Národních mučedníků 589, Frýdek-Místek (Frýdek)",
+   1105,
+   "suburb_22_13",
+   0.92811,
+   "BLOCKED_588_589_590_SHARED_ROOF_AND_LEGACY_REVIEW",
+   "5c4ea80ee0e8977d06ae1eb9960d3d8b5708bf5bf088b419bbd89bb85521a920"
+  ],
+  [
+   "OB.91730225",
+   "BP-20190905",
+   "Národních mučedníků 590, Frýdek-Místek (Frýdek)",
+   1111,
+   "suburb_22_14",
+   0.92757,
+   "BLOCKED_588_589_590_SHARED_ROOF_AND_LEGACY_REVIEW",
+   "098d448fb9bae9de2986100b2e3ca182a16af802234304e8abc90cb7423a0495"
+  ],
+  [
+   "BU.29274787",
+   "BP-20192827",
+   "Slezská 1079, Frýdek-Místek (Frýdek)",
+   1127,
+   "block_19_19",
+   0.94683,
+   "BLOCKED_KRIVY_PES_REAR_2019_AND_DMP_OUTLIER_REVIEW",
+   "4987f042aec90e2baecde1e62a950cead1e6753f89200a39bc8a4fd58e1288ca"
+  ],
+  [
+   "OB.91730764",
+   "BP-26489694",
+   "Horymírova 3450, Frýdek-Místek (Frýdek)",
+   1143,
+   "suburb_23_12",
+   0.998,
+   "BLOCKED_3450_MIXED_DATE_CURRENT_RETAIL_FACADE_REVIEW",
+   "f017ed781de9119badb49035708b021f347591e0c93131b96a956a36d345183b"
+  ],
+  [
+   "BU.29274765",
+   "BP-20192576",
+   "Slezská 763, Frýdek-Místek (Frýdek)",
+   1172,
+   "block_20_19",
+   0.9485,
+   "BLOCKED_SEKEROVA_VILA_NATIVE_ROOF_CONFLICT_AND_REAR_SOURCE_REVIEW",
+   "f95603b15ebaec6cc38121a376b3eb509a2ae088bf508f0d81a833e761e8a137"
+  ],
+  [
+   "BU.29275767",
+   "BP-20204086",
+   "Bavlnářská 2525, Frýdek-Místek (Frýdek)",
+   1213,
+   "block_19_20",
+   0.93216,
+   "BLOCKED_2525_TRIPLE_JOIN_REAR_SOURCE",
+   "fbe3f368f0737b451eeebde9f4454e126bea7a3e1f80e8b57e032f2b4edf50a1"
+  ],
+  [
+   "BU.29274767",
+   "BP-20192592",
+   "Slezská 765, Frýdek-Místek (Frýdek)",
+   1220,
+   "block_20_20",
+   0.92643,
+   "BLOCKED_765_REAR_DORMER_ELEVATIONS_AND_WEBGL_REVIEW",
+   "9742656e3448b2b0e833f0f677c1fa25241e42eaf43e7959e7546ea13fb935d9"
+  ],
+  [
+   "BU.29275768",
+   "BP-20204094",
+   "Bavlnářská 2526, Frýdek-Místek (Frýdek)",
+   1228,
+   "block_20_20",
+   0.93269,
+   "BLOCKED_2526_HISTORICAL_2019_CURRENT_REVIEW",
+   "e6479e089a1133949b4717041907aa4ddf10551f1fe0e48adec373eba876bc86"
+  ],
+  [
+   "BU.29275769",
+   "BP-20204108",
+   "Bavlnářská 2527, Frýdek-Místek (Frýdek)",
+   1244,
+   "block_20_20",
+   0.93268,
+   "BLOCKED_2527_HISTORICAL_2019_CURRENT_REVIEW",
+   "f7044d9ca51f2ab4a92dfd902374cf5dd911f59def72c869ab51fb3f59a8b4e8"
+  ],
+  [
+   "BU.29275618",
+   "BP-20202199",
+   "Slezská 2336, Frýdek-Místek (Frýdek)",
+   1256,
+   "block_20_20",
+   0.92394,
+   "BLOCKED_2336_REAR_EAST_BALCONY_AND_WEBGL_REVIEW",
+   "895d39dc39372d9d4f20e5c7b1c66979bb5518fa443088bbb500009a362088c2"
+  ],
+  [
+   "BU.29275785",
+   "BP-20204272",
+   "Slezská 2544/2545, Frýdek-Místek (Frýdek)",
+   1287,
+   "block_21_20",
+   0.93244,
+   "BLOCKED_2544_2545_REAR_AND_WEBGL_REVIEW",
+   "9636e171803173d411f26c16835c008ee422aaf2b1b85f771dbc2935f53793fd"
+  ],
+  [
+   "BU.29275617",
+   "BP-20202172",
+   "Bavlnářská 2334, Frýdek-Místek (Frýdek)",
+   1294,
+   "block_20_20",
+   0.92115,
+   "BLOCKED_PAIR_2333_2334_SHARED_ROOF_REAR_SOURCE",
+   "c9424744164955649a59d59f398d6bf53bdbfac023eeac5b5257af842b96a5e9"
+  ],
+  [
+   "BU.29275616",
+   "BP-20202164",
+   "Bavlnářská 2333, Frýdek-Místek (Frýdek)",
+   1308,
+   "block_21_20",
+   0.92239,
+   "BLOCKED_PAIR_2333_2334_SHARED_ROOF_REAR_SOURCE",
+   "d0002d5fb04e6ba4c36dec1a840127f3a2274aa6beeacab0aaebac812873708d"
+  ],
+  [
+   "OB.91730039",
+   "BP-20209801",
+   "Dr. M. Tyrše 3106, Frýdek-Místek (Frýdek)",
+   1317,
+   "suburb_23_17",
+   0.96473,
+   "BLOCKED_3106_DMP_LOW_EDGE_AND_REAR_SOURCE",
+   "06440b6ff8125e91e3c47a858d0edfb3d2170877bc7d094606539cf0db0a08e7"
+  ],
+  [
+   "OB.91708444",
+   "BP-20210132",
+   "M. Chasáka 3142, Frýdek-Místek (Frýdek)",
+   1342,
+   "suburb_23_18",
+   0.95627,
+   "BLOCKED_TOWER_NATIVE_EDGE_AND_LEGACY_FACADE_REVIEW",
+   "fa8c628fc9c4bcf8f67bab1229f7231db985601be65129f2d15f687cb235b79f"
+  ],
+  [
+   "BU.29274770",
+   "BP-20192622",
+   "Slezská 768, Frýdek-Místek (Frýdek)",
+   1355,
+   "block_21_21",
+   0.95136,
+   "BLOCKED_768_769_SHARED_ROOF_MAP_OWNERSHIP_AND_WEBGL_REVIEW",
+   "e9dbce0dabd18250179c62f6302f7e92542dacf10fffa6906d10e0e5fbac51fc"
+  ],
+  [
+   "BU.29274589",
+   "BP-20189656",
+   "Bavlnářská 455, Frýdek-Místek (Frýdek)",
+   1382,
+   "suburb_21_21",
+   0.94291,
+   "BLOCKED_455_SIMPLIFIED_PUBLIC_ARCHITECTURAL_MASS_ONLY",
+   "3a486324bc7cde9ffd7e6f7000d53f127511af9e44ee4160f0baee3f23ddbea8"
+  ],
+  [
+   "OB.91730672",
+   "BP-20192151",
+   "Jiřího z Poděbrad 720, Frýdek-Místek (Frýdek)",
+   1419,
+   "suburb_25_16",
+   0.88749,
+   "BLOCKED_720_SEVERE_NATIVE_ROOF_CONFLICT",
+   "cb5e485d409d9885c9a7812afdda2e49e01446fa1ca0579058651e2d54946862"
+  ],
+  [
+   "OB.91708483",
+   "BP-20207301",
+   "Na Veselé 2849, Frýdek-Místek (Frýdek)",
+   1440,
+   "suburb_21_22",
+   0.92571,
+   "BLOCKED_2849_BALCONY_DEPTH_AND_HIDDEN_FACADES",
+   "05bd45bbb0c60c868ba6fb745c6a38e486b3ee2c54210082c5fd565f28beb4f3"
+  ],
+  [
+   "OB.91708520",
+   "BP-20192720",
+   "Na Veselé 778, Frýdek-Místek (Frýdek)",
+   1460,
+   "suburb_22_22",
+   0.91414,
+   "BLOCKED_778_DMP_ROOF_REAR_SOURCE",
+   "34ee745d059d76893bbe6d7b5cbe99a18c6cde906205aa19fd98b160a1c340bf"
+  ],
+  [
+   "OB.91708470",
+   "BP-20192738",
+   "Na Veselé 779, Frýdek-Místek (Frýdek)",
+   1476,
+   "suburb_22_22",
+   0.91512,
+   "BLOCKED_779_PARTIAL_UPPER_GABLE_CURRENT_REVIEW",
+   "5e9992a515919ac2558f52af18579ba209962f3d07c18f7b43e3fc2087c1c0a2"
+  ],
+  [
+   "OB.216581193",
+   "BP-42385598",
+   "Jana Čapka / Novodvorská – samostatný vedlejší objekt bez č.p., Frýdek-Místek (Frýdek)",
+   1534,
+   "suburb_25_18",
+   0.90155,
+   "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL",
+   "2b48d0f805dbed95ce997c16a07a24b870c8276587c164dffb52568e0c67fe18"
+  ],
+  [
+   "OB.91708540",
+   "BP-20201451",
+   "Na Veselé 2261, Frýdek-Místek (Frýdek)",
+   1540,
+   "suburb_22_22",
+   0.90221,
+   "BLOCKED_2261_ASYMMETRIC_ROOF_AND_BALCONY_REVIEW",
+   "7ac0d8d9bab9652e2e01e4459ebe756d2c12b0a958842f87efdc312d55337c36"
+  ],
+  [
+   "OB.91730709",
+   "BP-20198736",
+   "Dobrovského 1948, Frýdek-Místek (Frýdek)",
+   1546,
+   "suburb_26_17",
+   0.90588,
+   "BLOCKED_DMP1949_GROUND_RETURNS_AND_PAIRED_WEBGL_REVIEW",
+   "08e9f0e5e1e18723a24f15b8c52bd9d3d9ff8334a00fb135507ca47766405048"
+  ],
+  [
+   "OB.91730108",
+   "BP-20198744",
+   "Dobrovského 1949, Frýdek-Místek (Frýdek)",
+   1552,
+   "suburb_26_17",
+   0.9018,
+   "BLOCKED_DMP1949_GROUND_RETURNS_AND_PAIRED_WEBGL_REVIEW",
+   "ae28a215e2e6ab4db05a74702f6ea71665e1de19a71adb6881a4dcb616a032db"
+  ],
+  [
+   "OB.91708600",
+   "BP-20209631",
+   "Jana Čapka 3086, Frýdek-Místek (Frýdek), jeden zákonný objekt se třemi fasádními moduly",
+   1582,
+   "suburb_26_19",
+   0.32844,
+   "BLOCKED_ACTUAL_WEBGL_Q1_Q2_LEGACY_NOVOD_194_ADAPTER",
+   "40862036f7ca569c7f285753aa78e5ccd03ef6874d775a7acee98dd1861f1db6"
+  ],
+  [
+   "OB.91708575",
+   "BP-20201460",
+   "Na Veselé 2262, Frýdek-Místek (Frýdek)",
+   1622,
+   "suburb_24_22",
+   0.90626,
+   "BLOCKED_2262_HISTORICAL_WINDOW_GROUPS_CURRENT_REVIEW",
+   "5bcd8a6cf7de1ea3b11fc0847be1e9deb004f03f57be7af9a14e3055cebfcb60"
+  ],
+  [
+   "OB.91708411",
+   "BP-20206950",
+   "Na Veselé 2813, Frýdek-Místek (Frýdek)",
+   1650,
+   "suburb_24_22",
+   0.90771,
+   "BLOCKED_2813_DISTANT_HISTORICAL_FACADE_CURRENT_REVIEW",
+   "27886edee6e9cfa21e64c067c9a92363a5a46a33d500383bbcff2fb0c01cf837"
+  ],
+  [
+   "OB.91708366",
+   "BP-20201478",
+   "Dobrovského 2263, Frýdek-Místek (Frýdek)",
+   1671,
+   "suburb_27_17",
+   0.90526,
+   "BLOCKED_DMP2263_WEST_ROOF_CONFLICT_AND_WEBGL_ALPHA_REVIEW",
+   "9bc093aa0e1961ac0a81c357ab8c40bd42e08898d1128d7b615e323a3ef31f68"
+  ],
+  [
+   "OB.91708570",
+   "BP-20192690",
+   "Dr. Petra 775, Frýdek-Místek (Frýdek)",
+   1701,
+   "suburb_25_22",
+   0.91025,
+   "BLOCKED_775_NATIVE_ROOF_AND_SHARED_NEIGHBOR_REVIEW",
+   "2f72158a28e7ba70548e59c10b814f48df585c73a74195c11c8e1cbdab7775b2"
+  ],
+  [
+   "OB.91708453",
+   "BP-20199384",
+   "Dr. Petra 2014, Frýdek-Místek (Frýdek)",
+   1716,
+   "suburb_25_22",
+   0.90172,
+   "BLOCKED_2014_CROSS_GABLE_NATIVE_REVIEW",
+   "47080c795091247efda12224b2566566d976cb14fc12c511b60848de879b2bf9"
+  ],
+  [
+   "OB.91708412",
+   "BP-20199392",
+   "Dr. Petra 2015, Frýdek-Místek (Frýdek)",
+   1739,
+   "suburb_25_22",
+   0.87908,
+   "BLOCKED_PAIR_2015_2016_SAME_SEAM_AND_REAR_ROOF",
+   "897c7d1192aae6d0617ab20b1d266e7b1e383bd2347aba0ea4ab8872eedbb753"
+  ],
+  [
+   "OB.91708583",
+   "BP-20199406",
+   "Dr. Petra 2016, Frýdek-Místek (Frýdek)",
+   1743,
+   "suburb_25_22",
+   0.86433,
+   "BLOCKED_PAIR_2015_2016_SAME_SEAM_AND_REAR_ROOF",
+   "b5c767e925a898fe6a5108d3890b9acc2f23a18c0914980d5dccfa8f85a06171"
+  ],
+  [
+   "OB.200034929",
+   "BP-51914255",
+   "Dobrovského 3680, Frýdek-Místek (Frýdek)",
+   1757,
+   "suburb_28_17",
+   0.98144,
+   "BLOCKED_ACTUAL_WEBGL_Q1_Q2_LEGACY_SHOPS_PARADA",
+   "235b2c0f1709f81e07069418ee624aec1f16dc16666a9a75baf0fc2855e31b00"
+  ],
+  [
+   "OB.91708616",
+   "BP-20207824",
+   "Lipová 2901, Frýdek-Místek (Frýdek)",
+   1782,
+   "suburb_26_22",
+   0.92033,
+   "BLOCKED_2901_PARTIAL_FRONT_TRIPLE_REVIEW",
+   "a61ebe72b0e6e2d7434a061c496d0b7d9ff43d937f047c56678d3ebf619226e2"
+  ],
+  [
+   "OB.91708604",
+   "BP-20199414",
+   "Dr. Petra 2017, Frýdek-Místek (Frýdek)",
+   1789,
+   "suburb_25_23",
+   0.91194,
+   "BLOCKED_2017_MIXED_DATE_OBSCURED_FACADE_REVIEW",
+   "f715c53bbba8858173089af9cf1279919180298e0508407e4aaf24f7cedd8ad1"
+  ],
+  [
+   "OB.91708542",
+   "BP-20207832",
+   "Lipová 2902, Frýdek-Místek (Frýdek)",
+   1795,
+   "suburb_26_22",
+   0.93024,
+   "BLOCKED_2902_TRIPLE_JOIN_REAR_SOURCE",
+   "36476c549f8994442679ce29899eb1de596dd3086147376e66a2531b7b0eb558"
+  ],
+  [
+   "OB.91708490",
+   "BP-20207841",
+   "Lipová 2903, Frýdek-Místek (Frýdek)",
+   1808,
+   "suburb_26_22",
+   0.92887,
+   "BLOCKED_2903_PARTIAL_FRONT_TRIPLE_REVIEW",
+   "07856eeddf7d5cc1989d9d74b53bb8ff413092c92537304a96521c4a772b2203"
+  ],
+  [
+   "OB.91708619",
+   "BP-27309142",
+   "Slavíčkova 3564, Frýdek-Místek (Frýdek)",
+   1873,
+   "suburb_29_19",
+   0.90552,
+   "BLOCKED_3564_HEAVILY_OBSCURED_CURRENT_EXTERIOR",
+   "9b01850f99f1c677ff23d4642848d7394be0658329f44006667e32e1e7f81d82"
+  ],
+  [
+   "OB.295291069",
+   "BP-30075661",
+   "Nové Dvory-Kamenec 3524, Frýdek-Místek (Frýdek)",
+   1917,
+   "suburb_30_18",
+   0.92515,
+   "BLOCKED_3524_PARTIAL_FACADE_SOURCE",
+   "180cf0a32df45a5d6627496b75c11bd4e67668945937759ad40a03413ecbc5d4"
+  ],
+  [
+   "OB.1488015509",
+   "BP-152825789",
+   "Nové Dvory-Kamenec 3944, Frýdek-Místek (Frýdek)",
+   1917,
+   "suburb_30_18",
+   0.87061,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+   "5ccb58e0c673fe4dfe62fc0ac42c3b7be852d47fd34db5c5f087eab32d0e4dd5"
+  ],
+  [
+   "OB.1488015508",
+   "BP-152072756",
+   "Nové Dvory-Kamenec 3945, Frýdek-Místek (Frýdek)",
+   1925,
+   "suburb_30_18",
+   0.86723,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+   "4576b5156c45f28aef63b6b650cec744165ce80601ac5f8e37b4b8b5ac8fea30"
+  ],
+  [
+   "OB.91708541",
+   "BP-27664058",
+   "Nové Dvory-Podhůří 3642, Frýdek-Místek (Frýdek, při Slezské)",
+   1932,
+   "suburb_28_22",
+   0.91092,
+   "BLOCKED_NEUTRAL_SIDES_PHOTO_REVIEW",
+   "2395b56bc65d171eec561a7fc74763abdae0b85e00f92080a455b35c6b18e318"
+  ],
+  [
+   "OB.1488015507",
+   "BP-152826106",
+   "Nové Dvory-Kamenec 3946, Frýdek-Místek (Frýdek)",
+   1932,
+   "suburb_30_18",
+   0.88199,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+   "1d7121e2ef4e5f58797ce249707cfc0ef28d74eee66fe8d2369575c5924de6d2"
+  ],
+  [
+   "OB.1488015506",
+   "BP-152825908",
+   "Nové Dvory-Kamenec 3947, Frýdek-Místek (Frýdek)",
+   1940,
+   "suburb_30_18",
+   0.88339,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+   "59178368a14f301d6dd28b1740daf57efcdf416c491d1754cc5563a6b4ac36ac"
+  ],
+  [
+   "OB.1488015505",
+   "BP-152074511",
+   "Nové Dvory-Kamenec 3948, Frýdek-Místek (Frýdek)",
+   1947,
+   "suburb_30_18",
+   0.87779,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+   "2a4521e409ec7f4c4c33174fdafe7258c2684c583425a57099fbb402b4e834d2"
+  ],
+  [
+   "OB.91708363",
+   "BP-20202296",
+   "Slavíčkova 2346, Frýdek-Místek (Frýdek)",
+   1952,
+   "suburb_29_20",
+   0.87383,
+   "BLOCKED_2346_PARTIAL_LEGAL_FACADE_EXTENSION_MAP_REVIEW",
+   "18758d3f4a71136a310d7b51a679a1f67ed791176d5e5c2455cfdcbb6894362b"
+  ],
+  [
+   "OB.1488015504",
+   "BP-152074911",
+   "Nové Dvory-Kamenec 3949, Frýdek-Místek (Frýdek)",
+   1954,
+   "suburb_30_18",
+   0.88735,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3944_3949",
+   "96b4405dfabe4a0d2b3665cf24a5eb1a45b8971a6474d8c2b4e2359496fca7ca"
+  ],
+  [
+   "OB.91708546",
+   "BP-20199023",
+   "Slavíčkova 1977, Frýdek-Místek (Frýdek)",
+   1964,
+   "suburb_29_21",
+   0.91068,
+   "BLOCKED_1977_NATIVE_REAR_EXTENSION_REVIEW",
+   "e7cfc50e7092c00c90dee349d4fac9dc9f75efc7655c50f4ae2570e71c109b14"
+  ],
+  [
+   "OB.91708356",
+   "BP-27631125",
+   "Nové Dvory-Podhůří 3606/3609, Frýdek-Místek (Frýdek)",
+   1971,
+   "suburb_28_22",
+   0.94205,
+   "BLOCKED_3606_3609_ALIAS_REAR_SOURCE",
+   "1d8a4e28abc25b26c68d8b25c3af794dd1ec5193682a58d8ed3e6bab6e94b504"
+  ],
+  [
+   "OB.1412669105",
+   "BP-151407908",
+   "Nové Dvory-Kamenec 3950, Frýdek-Místek (Frýdek)",
+   1980,
+   "suburb_30_18",
+   0.89113,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3950_3955",
+   "6354cd2f3437e46ab5513eb75a23f65a1d85a30959acaccb72587e5b34bb3718"
+  ],
+  [
+   "OB.1412669104",
+   "BP-151410780",
+   "Nové Dvory-Kamenec 3951, Frýdek-Místek (Frýdek)",
+   1988,
+   "suburb_30_18",
+   0.8842,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3950_3955",
+   "716da9c326226518752fe4069f59a09f94569f56f5d9f65a547fa0ec6e7b750e"
+  ],
+  [
+   "OB.295291077",
+   "BP-46621695",
+   "Slezská, samostatná stavba u č.p. 1975 (SO46621695), Frýdek-Místek (Frýdek)",
+   1994,
+   "suburb_29_21",
+   0.92747,
+   "BLOCKED_1975_PAIR_NATIVE_ROOF_REVIEW",
+   "437e6652aa34a6d1e5b74013a2956e977fbf0fafccd2bef4f010edfcfa440bbe"
+  ],
+  [
+   "OB.1412669103",
+   "BP-151411948",
+   "Nové Dvory-Kamenec 3952, Frýdek-Místek (Frýdek)",
+   1995,
+   "suburb_30_18",
+   0.88357,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3950_3955",
+   "ed6b16e5b354c942010598b935cc0dc7befcf79f7f837d786c7b4b4adfc55141"
+  ],
+  [
+   "OB.91708566",
+   "BP-20199007",
+   "Slezská 1975, Frýdek-Místek (Frýdek)",
+   1998,
+   "suburb_29_21",
+   0.89719,
+   "BLOCKED_1975_DMP_ROOF_CONFLICT_AND_SEAM_REVIEW",
+   "f697777dc4c7a64e6aca5f37ee2115baaac6867cd80a7946dffdf947e65c99b6"
+  ],
+  [
+   "OB.1412669102",
+   "BP-151412391",
+   "Nové Dvory-Kamenec 3953, Frýdek-Místek (Frýdek)",
+   2002,
+   "suburb_30_18",
+   0.87786,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3950_3955",
+   "db29f8968cbcf1a25445d8ce8fbb67fff7e2d6f306cda242e474510dc4317ce1"
+  ],
+  [
+   "OB.1412669101",
+   "BP-151053928",
+   "Nové Dvory-Kamenec 3954, Frýdek-Místek (Frýdek)",
+   2009,
+   "suburb_31_18",
+   0.87805,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3950_3955",
+   "be74c2ee48d2dc7c360a43a2ee04275b18948373fec0f8cdb9febdd366c14e50"
+  ],
+  [
+   "OB.1412669100",
+   "BP-151054479",
+   "Nové Dvory-Kamenec 3955, Frýdek-Místek (Frýdek)",
+   2016,
+   "suburb_31_18",
+   0.89121,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3950_3955",
+   "14b392263b5b360b5bd3f93eab50b6d5d14965e7514d10d17b3352efd8e1948c"
+  ],
+  [
+   "OB.1488015510",
+   "BP-152075640",
+   "Nové Dvory-Kamenec 3956, Frýdek-Místek (Frýdek)",
+   2030,
+   "suburb_31_18",
+   0.87459,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3956_3960",
+   "ef10255cd751d24b62c911d5282ec528f104822a1a2874bcf70db32863d10743"
+  ],
+  [
+   "OB.114879524",
+   "BP-20199325",
+   "Nové Dvory-Podhůří 2007, Frýdek-Místek (Frýdek)",
+   2038,
+   "suburb_29_22",
+   0.93362,
+   "BLOCKED_2007_NATIVE_REAR_AND_LEGAL_EXTENSION_REVIEW",
+   "44a43baea1d98cb654a1fc111ad2c2a099b5ed3b9505d7285e916336dc2666e4"
+  ],
+  [
+   "OB.1488015511",
+   "BP-152519203",
+   "Nové Dvory-Kamenec 3957, Frýdek-Místek (Frýdek)",
+   2039,
+   "suburb_31_18",
+   0.85489,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3956_3960",
+   "35bf126ff9fdea547e0c0f749f81c5b5ddb9b12f3b6f78b2236cc245a079df68"
+  ],
+  [
+   "OB.1488015512",
+   "BP-152523545",
+   "Nové Dvory-Kamenec 3958, Frýdek-Místek (Frýdek)",
+   2047,
+   "suburb_31_18",
+   0.85356,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3956_3960",
+   "64de9340152cabcca624c16dddf5a0ae49a9208154e022c55c5130082488084f"
+  ],
+  [
+   "OB.1488015513",
+   "BP-152826521",
+   "Nové Dvory-Kamenec 3959, Frýdek-Místek (Frýdek)",
+   2056,
+   "suburb_31_18",
+   0.86261,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3956_3960",
+   "d367f6896f4a9ba79269513db2bd497b21a411ad25e7b004b2d44538aef5eda0"
+  ],
+  [
+   "OB.1488015514",
+   "BP-152076808",
+   "Nové Dvory-Kamenec 3960, Frýdek-Místek (Frýdek)",
+   2064,
+   "suburb_31_18",
+   0.8759,
+   "BLOCKED_PHOTO_HEIGHT_CONFLICT_ROW_3956_3960",
+   "5a44597010c4d7f1f007b512befa637d480bb8971694b9c3ca1192ad72a5645e"
+  ],
+  [
+   "OB.295291005",
+   "BP-54254027",
+   "Nové Dvory-Kamenec 3675, Frýdek-Místek (Frýdek)",
+   2068,
+   "suburb_31_18",
+   0.91944,
+   "BLOCKED_3675_PARTIAL_CURRENT_EXTERIOR_NATIVE_MAP_REVIEW",
+   "a98862a3908bc6857019ced31e04eefb0ea9115573130ff7ef942eac6df93288"
+  ],
+  [
+   "OB.114880544",
+   "BP-20199104",
+   "Nové Dvory-Podhůří 1985, Frýdek-Místek (Frýdek)",
+   2086,
+   "suburb_29_22",
+   0.90592,
+   "BLOCKED_1985_PARTIAL_UPPER_GABLE_DMP_REVIEW",
+   "e3ede3a805d08f5003ac57bdd9f17bdc09c6e03c0feab7b4e13e41b57ed912fb"
+  ],
+  [
+   "OB.114880133",
+   "BP-30075866",
+   "Nové Dvory-Podhůří 3611, Frýdek-Místek (Frýdek)",
+   2089,
+   "suburb_29_23",
+   0.9354,
+   "BLOCKED_3611_REAR_SOURCE",
+   "4ec5222cc73d670b3dcb70133f65a2c84cf1283b431e2b6d43fde2c851351730"
+  ],
+  [
+   "OB.114879304",
+   "BP-20198973",
+   "Nové Dvory-Kamenec 1972, Frýdek-Místek (Frýdek)",
+   2097,
+   "suburb_31_19",
+   0.91918,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "98727b6c673ee336689fad84d4fed52f2ba1448a19ef84f33a372a5d8464b54f"
+  ],
+  [
+   "OB.114880452",
+   "BP-27423875",
+   "Nové Dvory-Podhůří 3544, Frýdek-Místek (Frýdek)",
+   2114,
+   "suburb_29_23",
+   0.94381,
+   "BLOCKED_3544_REAR_NATIVE_SOURCE_REVIEW",
+   "0ee6c56da721223d10997b644e1d38643249495a7a3104cec1dfcfaca9ae9aa9"
+  ],
+  [
+   "OB.938094945",
+   "BP-104680075",
+   "Nové Dvory-Kamenec 3879, Frýdek-Místek (Frýdek)",
+   2122,
+   "suburb_32_19",
+   0.89473,
+   "BLOCKED_3879_3882_ROW_NATIVE_HEIGHT_AND_JOINT_REVIEW",
+   "e8ddc7d9a41227cf57d9c09afa4a76a5b1455cac28d0de161946639a8f07281e"
+  ],
+  [
+   "OB.1233646117",
+   "BP-104680750",
+   "Nové Dvory-Kamenec 3880, Frýdek-Místek (Frýdek)",
+   2124,
+   "suburb_32_19",
+   0.89452,
+   "BLOCKED_3879_3882_ROW_NATIVE_HEIGHT_AND_JOINT_REVIEW",
+   "0e70843884855777e980fa17737bdb5e9186c72ed80961c026a378e1cc624412"
+  ],
+  [
+   "OB.1233646116",
+   "BP-104681063",
+   "Nové Dvory-Kamenec 3881, Frýdek-Místek (Frýdek)",
+   2128,
+   "suburb_32_19",
+   0.89618,
+   "BLOCKED_3879_3882_ROW_NATIVE_HEIGHT_AND_JOINT_REVIEW",
+   "062068c04026d3149631bfbd3ec4dfe2d2e3dae403c3952254d564d6e304b002"
+  ],
+  [
+   "OB.1233646115",
+   "BP-104680491",
+   "Nové Dvory-Kamenec 3882, Frýdek-Místek (Frýdek)",
+   2131,
+   "suburb_32_19",
+   0.90062,
+   "BLOCKED_3879_3882_ROW_NATIVE_HEIGHT_AND_JOINT_REVIEW",
+   "a95c80bfada079b24a51216f615ddd8be4b7ec8ca9aaacbdbe5ba8e612e777f4"
+  ],
+  [
+   "OB.114880248",
+   "BP-78946239",
+   "Nové Dvory-Kamenec 3671, Frýdek-Místek (Frýdek)",
+   2140,
+   "suburb_33_16",
+   0.91812,
+   "BLOCKED_3671_NATIVE_HEIGHT_AND_DISTANT_FACADE_REVIEW",
+   "6111d8a60949a76f1fc60716423dfffdae1dfa675651a868fde85270ed2ea3ea"
+  ],
+  [
+   "OB.114880514",
+   "BP-53966562",
+   "Nové Dvory-Kamenec 3685, Frýdek-Místek (Frýdek)",
+   2141,
+   "suburb_32_19",
+   0.91815,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "a448173ebcf3e0861092ce7b67d13b1d401975e4635f7b1b710933f325d6b4be"
+  ],
+  [
+   "OB.114880298",
+   "BP-78946433",
+   "Nové Dvory-Kamenec 3670, Frýdek-Místek (Frýdek)",
+   2150,
+   "suburb_33_16",
+   0.90303,
+   "BLOCKED_3670_NATIVE_EDGE_AND_DISTANT_FACADE_REVIEW",
+   "1bd4cc171f3b14f65cd80de149b5c570653621fa0ac61b54f6dcc5f3e025cfb6"
+  ],
+  [
+   "OB.1488015502",
+   "BP-151917663",
+   "Nové Dvory-Kamenec 3972, Frýdek-Místek (Frýdek)",
+   2151,
+   "suburb_32_18",
+   0.94523,
+   "BLOCKED_3972_NATIVE_EDGE_AND_PUBLIC_EXTERIOR_REVIEW",
+   "30792aaf33b39058556bd09c04a0f6766b92a1481b552f96870722d30ff0f1a5"
+  ],
+  [
+   "OB.441834694",
+   "BP-82610266",
+   "Nové Dvory-Kamenec 3758, Frýdek-Místek (Frýdek)",
+   2155,
+   "suburb_32_19",
+   0.91729,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "8153e7e19ec0468da1fbfecf9c977053207b9fe107f217d55719d264ac7bf07d"
+  ],
+  [
+   "OB.295291078",
+   "BP-20198825",
+   "Nové Dvory-Kamenec 1957, Frýdek-Místek (Frýdek)",
+   2167,
+   "suburb_33_15",
+   0.92315,
+   "BLOCKED_1957_PHOTO_NATIVE_HEIGHT_CONFLICT_SHARED_LEGAL_EDGE_REVIEW",
+   "ee1ea83323c67c708399868507b13ab6c077bd4343af1f7473f7aa4760168abb"
+  ],
+  [
+   "OB.295291092",
+   "BP-54307929",
+   "Nové Dvory-Kamenec 3669, Frýdek-Místek (Frýdek)",
+   2172,
+   "suburb_33_16",
+   0.9099,
+   "BLOCKED_3669_DISTANT_OBSCURED_FACADE_PV_NATIVE_EDGE_REVIEW",
+   "45cf3d420447724632ec5473d6d300d6f958c5ae0659d05478b373a8665fd563"
+  ],
+  [
+   "OB.938094946",
+   "BP-104585030",
+   "Nové Dvory-Kamenec 3878, Frýdek-Místek (Frýdek)",
+   2182,
+   "suburb_32_20",
+   0.91574,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "ac26d8b9b3ea5619edd93fc40da7b835cc77db9dcce9137f5221f7dbe8ceb68d"
+  ],
+  [
+   "OB.938094948",
+   "BP-103354310",
+   "Nové Dvory-Kamenec 3867, Frýdek-Místek (Frýdek)",
+   2192,
+   "suburb_32_19",
+   0.9141,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "4da7067df70f8faa7c319bc81e0eaba420aa37e1766a6787723ba4dfd7e66b25"
+  ],
+  [
+   "OB.295291090",
+   "BP-51020645",
+   "Nové Dvory-Kamenec 3668, Frýdek-Místek (Frýdek)",
+   2192,
+   "suburb_33_16",
+   0.91674,
+   "BLOCKED_3668_PARTIAL_CURRENT_EXTERIOR_NATIVE_ROOF_REVIEW",
+   "64440c10685b7f34aa54ca5ae9dc421ea72e10b0f4f0a85dca94d369d0b496ef"
+  ],
+  [
+   "OB.295291088",
+   "BP-51755700",
+   "Nové Dvory-Kamenec 3667, Frýdek-Místek (Frýdek)",
+   2198,
+   "suburb_33_16",
+   0.92493,
+   "BLOCKED_3667_PARTIAL_CURRENT_EXTERIOR_NATIVE_ROOF_REVIEW",
+   "dbe4feefc283fff2861c792c25df41b060bffc1f35dc055055359ba865a57d0b"
+  ],
+  [
+   "OB.654058816",
+   "BP-95318259",
+   "Nové Dvory-Kamenec 3807, Frýdek-Místek (Frýdek)",
+   2200,
+   "suburb_32_19",
+   0.9174,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "c0097dfcdf2a6080ddadd93c6923225a6ce5e5be0129d1cbc3e93cdcc31abccb"
+  ],
+  [
+   "OB.114880506",
+   "BP-24873438",
+   "Nové Dvory-Podhůří 3271, Frýdek-Místek (Frýdek)",
+   2204,
+   "suburb_31_23",
+   0.9277,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "da3e6018e8e886289edce266910c5d83d4ff40d8e996154e65c16b47b6af04a9"
+  ],
+  [
+   "OB.114879473",
+   "BP-20199121",
+   "Slezská 1987, Frýdek-Místek (Frýdek)",
+   2207,
+   "suburb_31_22",
+   0.92065,
+   "BLOCKED_1987_REAR_EXTENSION_AND_WEBGL_REVIEW",
+   "c41706491b4788488122cc3f849831ef7b997af64fa5416f956ec5423f290ca8"
+  ],
+  [
+   "OB.654058817",
+   "BP-94777128",
+   "Nové Dvory-Kamenec 3801, Frýdek-Místek (Frýdek)",
+   2207,
+   "suburb_33_19",
+   0.90357,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "54b80a762f82d4cc30b5f040eb2b2c5ab0faa23de1bb1f43e8b6745b78c6f61a"
+  ],
+  [
+   "OB.114879666",
+   "BP-20199112",
+   "Nové Dvory-Podhůří 1986, Frýdek-Místek (Frýdek)",
+   2207,
+   "suburb_31_23",
+   0.92053,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "17bfbe2f86ecc0641af59861afd57b6bdf50287cbabaeb4d68155134e37482b0"
+  ],
+  [
+   "OB.114880387",
+   "BP-20199309",
+   "Nové Dvory-Podhůří 2005, Frýdek-Místek (Frýdek)",
+   2207,
+   "suburb_30_23",
+   0.91904,
+   "BLOCKED_2005_CROSS_GABLE_NATIVE_HEIGHT_REVIEW",
+   "0c84d3ddc15c37ed605ae85d7b0b1952669d2ec4f75bf6801c720467e6835479"
+  ],
+  [
+   "OB.114880078",
+   "BP-20210981",
+   "Nové Dvory-Kamenec 3255, Frýdek-Místek (Frýdek)",
+   2217,
+   "suburb_33_17",
+   0.91215,
+   "BLOCKED_3255_NATIVE_EDGE_AND_PUBLIC_EXTERIOR_REVIEW",
+   "0422f98dc68c76f4512e14a0886ae3cd27f88aa05fb0bba30b348bcb404bc727"
+  ],
+  [
+   "OB.938094947",
+   "BP-97215040",
+   "Nové Dvory-Kamenec 3820, Frýdek-Místek (Frýdek)",
+   2220,
+   "suburb_32_20",
+   0.91082,
+   "BLOCKED_3820_NATIVE_LOW_EDGE_HEIGHT_REVIEW",
+   "1c724711c596cdcd0cbfbba673beeefddd0e25f165557426bd7f12aa6becb3a5"
+  ],
+  [
+   "OB.627876372",
+   "BP-94732507",
+   "Nové Dvory-Kamenec 3798, Frýdek-Místek (Frýdek)",
+   2220,
+   "suburb_33_18",
+   0.91814,
+   "BLOCKED_3798_OBSCURED_PUBLIC_FACADE_AND_NATIVE_LOW_RETURNS",
+   "3a7e36204a546eab4a1f7e428ef265d4249aa01bb6d50771971bd119db01e1dc"
+  ],
+  [
+   "OB.687741565",
+   "BP-103664025",
+   "Nové Dvory-Podhůří 3870, Frýdek-Místek (Frýdek)",
+   2225,
+   "suburb_31_22",
+   0.90444,
+   "BLOCKED_3870_PARTIAL_DISTANT_EAST_FACADE",
+   "15c03abaf5cc45ee678a5cf8c656af5da092e38909536d08c26bd913a6d2abdb"
+  ],
+  [
+   "OB.441834693",
+   "BP-83781706",
+   "Nové Dvory-Kamenec 3759, Frýdek-Místek (Frýdek)",
+   2226,
+   "suburb_33_19",
+   0.90806,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "a054b65003e86c3f885340f24982c415bef01efd067c2b066ebd1083d6f6b2ff"
+  ],
+  [
+   "OB.654058813",
+   "BP-90710100",
+   "Nové Dvory-Kamenec 3776, Frýdek-Místek (Frýdek)",
+   2239,
+   "suburb_33_20",
+   0.92519,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "70dbc5647d486617b172c5e3c7ba40195d59444c8d9feedb881dba1ecfc47906"
+  ],
+  [
+   "OB.654058812",
+   "BP-88731791",
+   "Nové Dvory-Kamenec 3771, Frýdek-Místek (Frýdek)",
+   2246,
+   "suburb_33_19",
+   0.90385,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "ae8bf1fd62c264b4e6ab1d61daec139295a94a65a49ab5d75d95278be7a5bc30"
+  ],
+  [
+   "OB.114880502",
+   "BP-20199147",
+   "Slezská 1989, Frýdek-Místek (Frýdek)",
+   2252,
+   "suburb_32_22",
+   0.92873,
+   "BLOCKED_1989_REAR_AND_WEBGL_REVIEW",
+   "7195b14106f771a4a7330c2bbba822f32bfe16533bed7e8ec9e76dbb792e58e2"
+  ],
+  [
+   "OB.114879618",
+   "BP-20199139",
+   "Slezská 1988, Frýdek-Místek (Frýdek)",
+   2257,
+   "suburb_32_22",
+   0.92784,
+   "BLOCKED_1988_OCCLUDED_FACADES_AND_WEBGL_REVIEW",
+   "743f80af04de81b586583ee1058bb8ffc9cadac5b79f152ca3993016d844afee"
+  ],
+  [
+   "OB.441834696",
+   "BP-80599869",
+   "Nové Dvory-Kamenec 3749, Frýdek-Místek (Frýdek)",
+   2258,
+   "suburb_33_20",
+   0.89952,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "b85a7c739ea87cce9486b3a440d2f52b26b8acd43e22617cc7628a999e3de9f0"
+  ],
+  [
+   "OB.114879888",
+   "BP-20198833",
+   "Nové Dvory-Kamenec 1958, Frýdek-Místek (Frýdek)",
+   2259,
+   "suburb_33_18",
+   0.91678,
+   "BLOCKED_1958_NATIVE_EDGE_HEIGHT_REVIEW",
+   "d473c47e7da7a20a9ecaa16ee825f40918875f69929fe6912f1dd04fba3f0cd4"
+  ],
+  [
+   "OB.654058815",
+   "BP-94247421",
+   "Nové Dvory-Kamenec 3790, Frýdek-Místek (Frýdek)",
+   2268,
+   "suburb_33_19",
+   0.91049,
+   "BLOCKED_3790_PARTIAL_NORTH_FACADE_SOURCE",
+   "353f85c98ce231438f4a7f42d6c47bee244bd3e09545cc3dfa694d4efa12ebd2"
+  ],
+  [
+   "OB.114880242",
+   "BP-20198949",
+   "Slezská 1969, Frýdek-Místek (Frýdek)",
+   2273,
+   "suburb_32_21",
+   0.90709,
+   "BLOCKED_1969_DMP_EDGE_AND_ROOF_CONFLICT_REVIEW",
+   "809c830a41c1f487ec7dde1c6e777d67c23d8c9b5d4293d4cbe80c2e8525a73a"
+  ],
+  [
+   "OB.114879780",
+   "BP-20198868",
+   "Nové Dvory-Kamenec 1961, Frýdek-Místek (Frýdek)",
+   2278,
+   "suburb_34_17",
+   0.89509,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "b01dd8d5ec4484f4e10d4baabb6203b93e5ad5e2779ca7e2c6652e34752728eb"
+  ],
+  [
+   "OB.654058814",
+   "BP-95317325",
+   "Nové Dvory-Kamenec 3806, Frýdek-Místek (Frýdek)",
+   2288,
+   "suburb_33_19",
+   0.90664,
+   "BLOCKED_3806_PARTIAL_EAST_WINDOW_ROOF_SOURCE",
+   "e3c5eca0a1e6e69eea13ebfbde6350a4b5407ec1b0f57c135bd9f7ffe192b923"
+  ],
+  [
+   "OB.838944588",
+   "BP-100162126",
+   "Nové Dvory-Podhůří 3832, Frýdek-Místek (Frýdek)",
+   2295,
+   "suburb_32_22",
+   0.9421,
+   "BLOCKED_3832_3834_GROUP_LINK_ROOF_REAR_BALCONY_REVIEW",
+   "6d4b138c93d46c3b1e78991eab17af6fab82c35892e19b9f756a2f844e4ea05d"
+  ],
+  [
+   "OB.687741564",
+   "BP-100086497",
+   "Nové Dvory-Podhůří 3831, Frýdek-Místek (Frýdek)",
+   2295,
+   "suburb_31_23",
+   0.94401,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "260bbfb99bdf4e24a7febe8afb8b6bccc11d2ce14e5ebf860782d0b8444794ca"
+  ],
+  [
+   "OB.114880066",
+   "BP-20198841",
+   "Nové Dvory-Kamenec 1959, Frýdek-Místek (Frýdek)",
+   2298,
+   "suburb_34_18",
+   0.90465,
+   "BLOCKED_SHARED_WALL_1959_1169_JOINT_REVIEW",
+   "c2e7c387727da92bf387c9468f5fef1493af17985bfeeff9c1b79c2a55841b7c"
+  ],
+  [
+   "OB.838944589",
+   "BP-100163301",
+   "Nové Dvory-Podhůří 3835, Frýdek-Místek (Frýdek)",
+   2304,
+   "suburb_32_23",
+   0.94557,
+   "BLOCKED_3835_3837_GROUP_LINK_HEIGHT_AND_REAR_REVIEW",
+   "3f092b81ecdaebbbec2c94dd82fae09c8d3c602625531527b9511c39cbe70f8d"
+  ],
+  [
+   "OB.114880177",
+   "BP-46622632",
+   "Nové Dvory-Kamenec – samostatný vedlejší objekt bez č.p., Frýdek-Místek (Frýdek)",
+   2316,
+   "suburb_34_19",
+   0.94176,
+   "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL",
+   "de1ccbd9dfc626fb2ad25cf8ae1e6edf75929c1f9ab3c204cd159c59c1a718f8"
+  ],
+  [
+   "OB.838944601",
+   "BP-100171028",
+   "Nové Dvory-Podhůří 3847, Frýdek-Místek (Frýdek)",
+   2316,
+   "suburb_32_23",
+   0.92712,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "838c8a2310e5a211501f9e74f767d15eaa10cd598ffa8628b25741ff4db25362"
+  ],
+  [
+   "OB.838944587",
+   "BP-100162240",
+   "Nové Dvory-Podhůří 3833, Frýdek-Místek (Frýdek)",
+   2322,
+   "suburb_32_22",
+   0.93745,
+   "BLOCKED_3832_3834_GROUP_LINK_ROOF_REAR_BALCONY_REVIEW",
+   "70508679512fa5c332e3fd4cccb5a8dfb58870593b24dfca6dff58ff02430b17"
+  ],
+  [
+   "OB.838944600",
+   "BP-100171125",
+   "Nové Dvory-Podhůří 3846, Frýdek-Místek (Frýdek)",
+   2323,
+   "suburb_32_23",
+   0.92606,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "ca7aad3362c4e7bef2a91c779372de7fb5980f18bfe0b1d0c7a4ab7d65fbee05"
+  ],
+  [
+   "OB.838944590",
+   "BP-100164161",
+   "Nové Dvory-Podhůří 3836, Frýdek-Místek (Frýdek)",
+   2330,
+   "suburb_32_23",
+   0.94036,
+   "BLOCKED_3835_3837_GROUP_LINK_HEIGHT_AND_REAR_REVIEW",
+   "1b202b0ea1381df37b6a7d0b18e37a037bcae8c12f13a34c72c48f1e0d3133ee"
+  ],
+  [
+   "OB.1488015500",
+   "BP-151198977",
+   "Nové Dvory-Podhůří 3961, Frýdek-Místek (Frýdek) (WFS označení; ADR mimo stopu)",
+   2330,
+   "suburb_32_23",
+   0.8991,
+   "BLOCKED_3961_ADDRESS_POINT_OUTSIDE_LEGAL_REVIEW",
+   "f4711dd179b7d8337ebe521fd94d6bb8e62959353d0dd77cce442be9a66ef37f"
+  ],
+  [
+   "OB.838944599",
+   "BP-100170986",
+   "Nové Dvory-Podhůří 3845, Frýdek-Místek (Frýdek)",
+   2331,
+   "suburb_32_23",
+   0.92532,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "4054049b6982d8b09eb75f87ce6c1093b3faf83873781b0f128142e03313adcc"
+  ],
+  [
+   "OB.1180263548",
+   "BP-117808890",
+   "Nové Dvory-Podhůří 3903, Frýdek-Místek (Frýdek)",
+   2334,
+   "suburb_33_22",
+   0.91794,
+   "BLOCKED_3903_REAR_NATIVE_EAVES_REVIEW",
+   "fe3e59baf782a900ee1140a32d359b5b5fa66466b17fe09d3b6d83d1a1bde55d"
+  ],
+  [
+   "OB.295291076",
+   "BP-27250750",
+   "Nové Dvory-Kamenec 3532, Frýdek-Místek (Frýdek)",
+   2335,
+   "suburb_35_15",
+   0.89991,
+   "BLOCKED_3532_HISTORICAL_2023_FACADE_CURRENT_REVIEW",
+   "dc55517862a6086d8e30a383432f2fb184c1ae0aaeee51c39a29089374065f43"
+  ],
+  [
+   "OB.838944598",
+   "BP-100170854",
+   "Nové Dvory-Podhůří 3844, Frýdek-Místek (Frýdek)",
+   2338,
+   "suburb_32_23",
+   0.92255,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "936bc93a51f7dcbe6a5d9a62a784ca1c4b7bc7e0ef9c18f9619551a93938fb7d"
+  ],
+  [
+   "OB.114880037",
+   "BP-20198850",
+   "Nové Dvory-Kamenec 1960, Frýdek-Místek (Frýdek)",
+   2344,
+   "suburb_34_18",
+   0.90156,
+   "BLOCKED_1960_NATIVE_EDGE_HEIGHT_REVIEW",
+   "bd5b55d6aa181b59399fc1fcafd825510aacde117da06e10a1a9a2c46fde0eaa"
+  ],
+  [
+   "OB.838944597",
+   "BP-100170838",
+   "Nové Dvory-Podhůří 3843, Frýdek-Místek (Frýdek)",
+   2346,
+   "suburb_32_23",
+   0.92128,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "281cb9681eb21d2d77310e52d2a43c173b7a6a45e97961660844010943a1d73e"
+  ],
+  [
+   "OB.838944586",
+   "BP-100162339",
+   "Nové Dvory-Podhůří 3834, Frýdek-Místek (Frýdek)",
+   2349,
+   "suburb_32_22",
+   0.93482,
+   "BLOCKED_3832_3834_GROUP_LINK_ROOF_REAR_BALCONY_REVIEW",
+   "3f591c95ee3128905099d07e2d154484c64b1c9f71e8d588deed106bf4568c50"
+  ],
+  [
+   "OB.1488015499",
+   "BP-151517851",
+   "Nové Dvory-Podhůří 3962, Frýdek-Místek (Frýdek)",
+   2349,
+   "suburb_32_23",
+   0.89863,
+   "BLOCKED_3962_CURRENT_REAR_NATIVE_EDGE_REVIEW",
+   "16f7079db5bce82d66417190d3bba9ddf1d6c581ee76ace0878ad4fca006887a"
+  ],
+  [
+   "OB.838944596",
+   "BP-100170790",
+   "Nové Dvory-Podhůří 3842, Frýdek-Místek (Frýdek)",
+   2353,
+   "suburb_32_23",
+   0.91784,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "4aaab3ed5863325f634739291d27080c03dc5064d2d11d1fd7a32ce4374bf15f"
+  ],
+  [
+   "OB.838944591",
+   "BP-100164391",
+   "Nové Dvory-Podhůří 3837, Frýdek-Místek (Frýdek)",
+   2358,
+   "suburb_32_23",
+   0.94422,
+   "BLOCKED_3835_3837_GROUP_LINK_HEIGHT_AND_REAR_REVIEW",
+   "e22ad09a0ca7db703e95ef561e87fa139ea39a41755d8b6b4afbb25aee8e3aeb"
+  ],
+  [
+   "OB.838944595",
+   "BP-100169856",
+   "Nové Dvory-Podhůří 3841, Frýdek-Místek (Frýdek)",
+   2360,
+   "suburb_32_23",
+   0.92185,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "55c253a90b978ee8360e6a8eca0d42933ee1f0ff3cd77938ef9aa5b565dbbc66"
+  ],
+  [
+   "OB.1233646122",
+   "BP-118956027",
+   "Nové Dvory-Kamenec 3906, Frýdek-Místek (Frýdek)",
+   2360,
+   "suburb_35_18",
+   0.92338,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "dbd88f02026e9fb0be4d4c6664b2811a1ae72935fc1f2ce6efaa0e40f986a13a"
+  ],
+  [
+   "OB.295291029",
+   "BP-27340937",
+   "Nové Dvory-Kamenec 3517, Frýdek-Místek (Frýdek)",
+   2365,
+   "suburb_35_15",
+   0.91039,
+   "BLOCKED_3517_HISTORICAL_2023_NATIVE_HEIGHT_CURRENT_REVIEW",
+   "ff1b611fd57dcb2551c93477e74edf88c0802f718ef468b324e1da1501238bb8"
+  ],
+  [
+   "OB.838944594",
+   "BP-100169767",
+   "Nové Dvory-Podhůří 3840, Frýdek-Místek (Frýdek)",
+   2368,
+   "suburb_32_23",
+   0.91959,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "c027fa10f62ff232e15279051885cafa0bd1c06286732999280099afaec3e432"
+  ],
+  [
+   "OB.1488015498",
+   "BP-151517975",
+   "Nové Dvory-Podhůří 3963, Frýdek-Místek (Frýdek)",
+   2369,
+   "suburb_32_23",
+   0.89454,
+   "BLOCKED_3963_NATIVE_EDGE_AND_REAR_REVIEW",
+   "da183af8c923539f7e1e7c468530aca54cdac772e7a51d826c8965b1ffad2fa8"
+  ],
+  [
+   "OB.1239953240",
+   "BP-120168189",
+   "Nové Dvory-Kamenec 3917, Frýdek-Místek (Frýdek)",
+   2373,
+   "suburb_35_18",
+   0.88847,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "25e9cb645950af1891695956a080cf2b8a0d40d9daa6e401b6edc30476a700c9"
+  ],
+  [
+   "OB.838944593",
+   "BP-100168205",
+   "Nové Dvory-Podhůří 3839, Frýdek-Místek (Frýdek)",
+   2375,
+   "suburb_32_23",
+   0.91383,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "e471bf08ac1535df2b059081e9e1ad9002982a01e6892c3044fd22d383c62982"
+  ],
+  [
+   "OB.838944592",
+   "BP-100167501",
+   "Nové Dvory-Podhůří 3838, Frýdek-Místek (Frýdek)",
+   2383,
+   "suburb_32_23",
+   0.91574,
+   "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+   "d4b4fe9e79d86a9989ccdc213e5ac543fecae9800abf850debddff2adae5ce77"
+  ],
+  [
+   "OB.1239953239",
+   "BP-120256070",
+   "Nové Dvory-Kamenec 3918, Frýdek-Místek (Frýdek)",
+   2383,
+   "suburb_35_18",
+   0.87977,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "192adb16a64aa8a9a22ebf7b49de3d31fe0e24b0246d3de7b98c1329cd99a794"
+  ],
+  [
+   "OB.295291085",
+   "BP-27591239",
+   "Nové Dvory-Kamenec 3572, Frýdek-Místek (Frýdek)",
+   2384,
+   "suburb_35_18",
+   0.8932,
+   "BLOCKED_3572_NATIVE_ROOF_EDGE_INDEPENDENT_REVIEW",
+   "8a8f6f889f702838f4c7bc3e069ab856e77654b424070239b9901ae64d2e8780"
+  ],
+  [
+   "OB.627876371",
+   "BP-93168101",
+   "Nové Dvory-Podhůří 3779, Frýdek-Místek (Frýdek)",
+   2398,
+   "suburb_33_23",
+   0.93132,
+   "BLOCKED_3779_PARTIAL_WOOD_UPPER_NO_OPENINGS",
+   "88be79e0aefd38623c610c01193b527cee9da2ef5379b61e99a9f03bb52a1d25"
+  ],
+  [
+   "OB.295291014",
+   "BP-51098032",
+   "Nové Dvory-Kamenec 3598, Frýdek-Místek (Frýdek)",
+   2422,
+   "suburb_35_17",
+   0.92058,
+   "BLOCKED_3598_COMPLEX_HIP_AND_PARTIAL_PUBLIC_FACADE_REVIEW",
+   "9ec698a9628bf5dad5f9f0b7d3cbde9793bff864a1467fb1cf2df9052d1ea0cd"
+  ],
+  [
+   "OB.380714766",
+   "BP-79971521",
+   "Nové Dvory-Kamenec 3741, Frýdek-Místek (Frýdek)",
+   2427,
+   "suburb_35_18",
+   0.90465,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "f11bbd3c4e7e58521321a20d1db84bf86644e56fd3e92a1230db3bfead815960"
+  ],
+  [
+   "OB.114879354",
+   "BP-20198892",
+   "Nové Dvory-Kamenec 1964, Frýdek-Místek (Frýdek)",
+   2433,
+   "suburb_35_19",
+   0.93831,
+   "BLOCKED_1964_DMP_ROOF_EDGE_AND_REAR_SOURCE",
+   "c9a0afb991f3fa811d29009c886cee8aaf24dd486ed4f5cae9628fe2dde07ff2"
+  ],
+  [
+   "OB.938095423",
+   "BP-104007745",
+   "Nové Dvory-Kamenec 3874, Frýdek-Místek (Frýdek)",
+   2442,
+   "suburb_35_18",
+   0.90659,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "6ee2e7d2518ad5241d430826e574d19beec9c2924d97ac593bf29ead521b3a47"
+  ],
+  [
+   "OB.938095425",
+   "BP-101416717",
+   "Nové Dvory-Kamenec 3854, Frýdek-Místek (Frýdek)",
+   2447,
+   "suburb_36_18",
+   0.90625,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "be413e2d695dfb604ce08c4dea89fff4cac33dbf43df2be1bd097149202402d3"
+  ],
+  [
+   "OB.292337480",
+   "BP-79083129",
+   "Nové Dvory-Kamenec 3734, Frýdek-Místek (Frýdek)",
+   2456,
+   "suburb_36_18",
+   0.89623,
+   "BLOCKED_3734_3750_PAIR_NATIVE_HEIGHT_AND_DORMER_REVIEW",
+   "30faeecdd7fa0845eb1132f8b4f43575d4efc3cc0f1f7c1b6e63ddaafc42a334"
+  ],
+  [
+   "OB.759622889",
+   "BP-80872417",
+   "Nové Dvory-Kamenec 3750, Frýdek-Místek (Frýdek)",
+   2460,
+   "suburb_36_18",
+   0.89774,
+   "BLOCKED_3734_3750_PAIR_NATIVE_HEIGHT_AND_DORMER_REVIEW",
+   "cf2a47142842c7898b31cc6016087b8ec563c6f6381c07ede75bcc1dfde263aa"
+  ],
+  [
+   "OB.114880428",
+   "BP-20198931",
+   "Slezská 1968, Frýdek-Místek (Frýdek)",
+   2464,
+   "suburb_34_21",
+   0.89519,
+   "BLOCKED_1968_SEVERE_DMP_FOOTPRINT_ROOF_CONFLICT_AND_SEAM_REVIEW",
+   "843b7f446a14bb571313a7f478220e2db0e1682c170f58fc9895a8fd3da90fa5"
+  ],
+  [
+   "OB.759622888",
+   "BP-98355554",
+   "Nové Dvory-Kamenec 3826, Frýdek-Místek (Frýdek)",
+   2470,
+   "suburb_36_18",
+   0.88891,
+   "BLOCKED_3826_LEGAL_BALCONY_NATIVE_EDGE_REVIEW",
+   "cce6e1a62e0454805694316a9b05a65accd829873eb577cff2a9ebeb2ac22a53"
+  ],
+  [
+   "OB.938095424",
+   "BP-104283408",
+   "Nové Dvory-Kamenec 3875, Frýdek-Místek (Frýdek)",
+   2489,
+   "suburb_36_18",
+   0.89947,
+   "BLOCKED_3875_LEGAL_EXTERNAL_WING_REVIEW",
+   "aa4f0274148ccd184c734affd52944b4bd477e00d71cf1730b74bbbc6b87ed94"
+  ],
+  [
+   "OB.114879834",
+   "BP-20199171",
+   "Slezská 1992, Frýdek-Místek (Frýdek)",
+   2522,
+   "suburb_35_22",
+   0.90084,
+   "BLOCKED_1992_LOW_DMP_REAR_AND_WEBGL_REVIEW",
+   "b97a18b326e8a92aca39fd1dc200a9d79305102311fdd06b3fb4f2136582b3f0"
+  ],
+  [
+   "OB.295291028",
+   "BP-51470721",
+   "Nové Dvory-Kamenec 3628, Frýdek-Místek (Frýdek)",
+   2526,
+   "suburb_36_18",
+   0.9241,
+   "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+   "d7f1e283f518104e1f30d8d35b7add1235d1260ac28b99b379b6d1c0a942a8dc"
+  ],
+  [
+   "OB.295291059",
+   "BP-20198922",
+   "Slezská 1967, Frýdek-Místek (Frýdek)",
+   2554,
+   "suburb_35_21",
+   0.94623,
+   "BLOCKED_1967_NEIGHBOR_ROOF_AND_LEGACY_REVIEW",
+   "24fd616675dede15bdf45ab94018d341836aea6a75818e456e2c6058bdf3e746"
+  ],
+  [
+   "OB.114879816",
+   "BP-20199180",
+   "Slezská 1993, Frýdek-Místek (Frýdek)",
+   2563,
+   "suburb_35_22",
+   0.92051,
+   "BLOCKED_1993_LOW_SOUTH_LEGAL_PROJECTION_AND_SEAM_REVIEW",
+   "2cb1195f1bfff373802859f6c8265fb4de59fa10584995fef1a0c4e0675b75f6"
+  ],
+  [
+   "OB.266050451",
+   "BP-20199198",
+   "Na Podvolání 1994, Frýdek-Místek (Frýdek, při Slezské)",
+   2571,
+   "suburb_35_22",
+   0.89459,
+   "BLOCKED_1993_PAIR_NATIVE_ROOF_AND_WALL_REVIEW",
+   "ef55f73bd81d804b97357859f660c3f95913bddba9559c2314cf4fe1dcc76e46"
+  ],
+  [
+   "OB.266050455",
+   "BP-93393881",
+   "Nové Dvory-Podhůří 3781, Frýdek-Místek (Frýdek)",
+   2597,
+   "suburb_35_24",
+   0.91803,
+   "BLOCKED_3781_PARTIAL_CURRENT_FACADE_NATIVE_EDGE_REVIEW",
+   "c10c30227229d2234e641491dc49e0ba3fb1fde5690c3925cc5c0f9d72c9f32e"
+  ],
+  [
+   "OB.627876369",
+   "BP-80906672",
+   "Na Podvolání, samostatný objekt SO80906672, Frýdek-Místek (Frýdek)",
+   2600,
+   "suburb_36_22",
+   0.90721,
+   "BLOCKED_NEUTRAL_OTHER_SIDES_ARCHITECTURAL_SHELL",
+   "9657f4ef54623b0f8c8e3203ad66921a89cee6ff76efbef33b2649117fb6974f"
+  ],
+  [
+   "OB.114880354",
+   "BP-20194722",
+   "Slezská 1292, Frýdek-Místek (Frýdek)",
+   2619,
+   "suburb_36_22",
+   0.9464,
+   "BLOCKED_1292_PUBLIC_ARCHITECTURE_ONLY_ROOF_WEBGL_REVIEW",
+   "3dad82085bf52f776efc446d4d7f92cb6f88ef8f433be8be58507b4b934e069f"
+  ],
+  [
+   "OB.114879292",
+   "BP-20199228",
+   "Na Podvolání 1997, Frýdek-Místek (Frýdek)",
+   2624,
+   "suburb_36_22",
+   0.86877,
+   "BLOCKED_1997_TERRACE_NATIVE_ROOF_REVIEW",
+   "393ddb38bec1de0e789acef7b5fc6b70535dd6dae007b9d67414d0cc6729c36b"
+  ],
+  [
+   "OB.295291041",
+   "BP-20206488",
+   "Slezská 2766, Frýdek-Místek (Frýdek)",
+   2627,
+   "suburb_36_21",
+   0.91996,
+   "BLOCKED_2766_MANSARD_NATIVE_ROOF_CONFLICT_AND_WEBGL_REVIEW",
+   "63e6217178075aa1edcdbcc8556c40cc2241d540537d015346656c176c53cadd"
+  ],
+  [
+   "OB.687734688",
+   "BP-80099025",
+   "Slezská 3742, Frýdek-Místek (Frýdek)",
+   2658,
+   "suburb_37_21",
+   0.95164,
+   "BLOCKED_3742_LOW_DMP_REAR_AND_WEBGL_REVIEW",
+   "7cd77cda3e8f55057cd16094d161f3dd0e67f332664bf58eda05f76e42776776"
+  ],
+  [
+   "OB.114880093",
+   "BP-20199244",
+   "Na Podvolání 1999, Frýdek-Místek (Frýdek)",
+   2663,
+   "suburb_36_23",
+   0.89999,
+   "BLOCKED_NEUTRAL_SIDES_PHOTO_REVIEW",
+   "ad893c9b9b47b35172aa784baacfb62424e91175d5262f1b9f80ea8017c68ee6"
+  ],
+  [
+   "OB.114879343",
+   "BP-20207051",
+   "Slezská 2823, Frýdek-Místek (Frýdek)",
+   2665,
+   "suburb_36_22",
+   0.96213,
+   "BLOCKED_2823_LOW_DMP_REAR_AND_WEBGL_REVIEW",
+   "1e3e1e20be860ab480470e72211dc7b7b297dcdd4fca324c079a9b491dc8ab94"
+  ],
+  [
+   "OB.114880220",
+   "BP-25093274",
+   "Na Podvolání 3292, Frýdek-Místek (Frýdek)",
+   2690,
+   "suburb_36_23",
+   0.94168,
+   "BLOCKED_3292_SHARED_LEGAL_WALL_AND_NATIVE_EDGE_REVIEW",
+   "763f41496fc555d548f0fedecd70ed8bfa896629680f6f40d30efb65ac530e54"
+  ],
+  [
+   "OB.627876362",
+   "BP-90625781",
+   "Nové Dvory-Podhůří 3774, Frýdek-Místek (Frýdek)",
+   2741,
+   "suburb_36_24",
+   0.92474,
+   "BLOCKED_3774_HISTORICAL_2023_PV_FACADE_CURRENT_REVIEW",
+   "78bf6512b257378aa82bd5a41f6c6ba3d1d5ca4441e5d60e665cc708dd0f4ebc"
+  ],
+  [
+   "OB.114879336",
+   "BP-20199252",
+   "Slezská 2000, Frýdek-Místek (Frýdek)",
+   2750,
+   "suburb_37_22",
+   0.93815,
+   "BLOCKED_2000_REAR_LOW_DMP_WEBGL_REVIEW",
+   "2b7f20ce44e8ac066cf62b84b73e6094cb81b1db017d9c65f6f1364b91349495"
+  ],
+  [
+   "OB.1180263549",
+   "BP-118512579",
+   "Nové Dvory-Podhůří 3904, Frýdek-Místek (Frýdek)",
+   2780,
+   "suburb_37_24",
+   0.92759,
+   "BLOCKED_3904_HISTORICAL_2023_CURRENT_FACADE_NATIVE_EDGE_REVIEW",
+   "f2288f8adb78c7a58cb986388924ac2dc8e33811469f087c4d2fb8902afcd6b9"
+  ]
+ ]
+}

@@ -1,5 +1,12 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 92 – Původní budovy Frýdku a Místku
+V okolí náměstí Svobody se načítá 38 dalších původních modelů včetně Avionu. Ve Frýdku přibylo 59 původních modelů na parcelách z přehledu DOT, například M. Chasáka 3142 a Jana Čapka 3086. Zdrojem je geometrie a deset sdílených textur ze scény outerWorld v HTML verzi 6b850305d2e2577cb0122dd980fc13686f739123. Část domů používá obecné textury z HTML. Celkem přibylo 26 598 trojúhelníků ve streamovaných modelech. Ve větší vzdálenosti zůstávají původní zjednodušené budovy. Kolize stále používají původní tvary, výška střechy kolize se může lišit od vizuálního modelu.
+
+Všechny záznamy obou registrů HTML již měly odpovídající mapové ID. Zdrojový přehled tools/audit216.json uvádí 216 samostatných pracovních návrhů DOT s kontrolními součty, polohou vůči nejbližšímu náměstí a důvodem odkladu. Žádné z těchto rozpracovaných GLB se nevydává. U domu Jana Čapka 3086 se pracovní návrh týká více parcel, proto je v přehledu nízká shoda s jedinou parcelou. Původní HTML model v této verzi odpovídá samostatné parcele.
+
+Kontrola tools/test_html92.gd ověřuje načtení, skrytí zjednodušené geometrie, počet trojúhelníků, materiály, zásah do kolizního bloku pod každým modelem a uvolnění při odjezdu. Ve zdrojové složce screenshots/92 je vlevo 91.2 a vpravo 92. Snímky vznikly v Godotu 4.7.2 při softwarovém vykreslování. FPS ve Windows nejsou změřené.
+
 ## 91.2 – Stíny v ulicích Frýdku a Místku
 Upravený posun slunečních stínů omezuje hranaté skvrny na omítce a cihlách. Detailní domy vrhají stín z obou stran stěn a střech, aby na chodník neprosvítaly pruhy světla. Zámek dál používá vlastní zjednodušenou geometrii pro stín. Původní modely, textury a kolize zůstaly zachované.
 
