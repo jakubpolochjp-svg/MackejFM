@@ -57,5 +57,144 @@
     }
   ],
   "localMainCheck": "CHECK true",
-  "pending": "Exact standalone, actual graphical same-pose A/B, full live physical matrix. Stable80 unchanged."
+  "actualVehicleMatrix": {
+    "stage81-live-car-30.log": "LIVE MATRIX car passed 14 m 5062.77840564655 failed [] peak NPC 14 walkers 13 yield 51910 contacts 0 core peak 8 core moving samples 74863 minimum NPC m 2.6048538684845 driver red waits 18020 signal violations 0 pedestrian overlap 0 north turn yields 22675",
+    "stage81-live-car-60.log": "LIVE MATRIX car passed 14 m 5062.4998055565 failed [] peak NPC 14 walkers 13 yield 97588 contacts 0 core peak 8 core moving samples 142792 minimum NPC m 2.60818362236023 driver red waits 36019 signal violations 0 pedestrian overlap 0 north turn yields 28957",
+    "stage81-live-motorcycle-30.log": "LIVE MATRIX motorcycle passed 14 m 5061.55855345856 failed [] peak NPC 14 walkers 13 yield 27761 contacts 0 core peak 8 core moving samples 52202 minimum NPC m 2.63703656196594 driver red waits 12946 signal violations 0 pedestrian overlap 0 north turn yields 6732",
+    "stage81-live-motorcycle-60.log": "LIVE MATRIX motorcycle passed 14 m 5061.3024149149 failed [] peak NPC 14 walkers 13 yield 29762 contacts 0 core peak 8 core moving samples 79336 minimum NPC m 2.65688920021057 driver red waits 10057 signal violations 0 pedestrian overlap 0 north turn yields 14454"
+  },
+  "actualVehiclePasses": 56,
+  "actualVehicleMeters": 20248.13917957651,
+  "actualSerialTests": {
+    "stage81-clean-test_city_audio.log": "PASS original sound PCM, loops, routed events, positions, pitch, mute and pause",
+    "stage81-clean-test_rubik48_train.log": "PASS Rubik railway actual train both ways; clearance checks 231 roof 4.02500009536743 road surface above 5.70309066772461 m",
+    "stage81-clean-test_rubik50_support.log": "SUPPORT probes 11207 missing 0 deviations over .45m 0 maxhit 0.26337432861328 light poles removed 12",
+    "stage81-clean-test_rubik50_tunnel.log": "PASS 16 continuous portal wall collision rays; central island signal poles absent",
+    "stage81-clean-test_rubik51_bridge_edges-30.log": "EDGE 1.0 (563.3273, -19.09516, 340.5511) contacts 55 outward -0.35533541440964 drop -0.00127983093262 PASS true",
+    "stage81-clean-test_rubik51_bridge_edges-60.log": "EDGE 1.0 (563.3273, -19.09516, 340.5511) contacts 110 outward -0.3551253080368 drop -0.00198364257812 PASS true",
+    "stage81-clean-test_rubik51_walks-30.log": "WALK51 MATRIX 30 Hz passed 64 m 1217.10189533234 failed []",
+    "stage81-clean-test_rubik51_walks-60.log": "WALK51 MATRIX 60 Hz passed 64 m 1215.61949615553 failed []",
+    "stage81-clean-test_rubik54_route_support.log": "POP SUPPORT 15844 max error 0.09087770080566 failures 0 examples []",
+    "stage81-clean-test_rubik55_handoffs-30.log": "HANDOFF MATRIX 30 passed 6 count 6 max step 0.37258857488632 failures []",
+    "stage81-clean-test_rubik55_handoffs-60.log": "HANDOFF MATRIX 60 passed 6 count 6 max step 0.18712717294693 failures []",
+    "stage81-clean-test_rubik57_clearance.log": "PASS player zebra holds 180 steps; 4 red car groups, 2 pedestrian lens states; committed pedestrian holds 600 steps, then vehicle green",
+    "stage81-clean-test_rubik57_live-30.log": "LIVE WALK MATRIX 30 seconds 1200 local routes 4 peak 4 phase ticks 6732 ped phases 10 ped waits 100523 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 13425 late exits 34 vehicle entries [30, 29, 18, 20] late [15, 14, 10, 10] upper moving 31576 lower moving 10456 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []",
+    "stage81-clean-test_rubik57_live-60.log": "LIVE WALK MATRIX 60 seconds 1200 local routes 4 peak 4 phase ticks 13456 ped phases 10 ped waits 200611 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 26882 late exits 34 vehicle entries [30, 29, 18, 19] late [13, 14, 9, 8] upper moving 61359 lower moving 21579 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []",
+    "stage81-clean-test_rubik59_npc_handoffs.log": "EW NPC MATRIX 60 transferred 8 meters 5657.31761045195 support 5369 max floor delta 0.0088254699707 max step 0.19274507462978 failures []",
+    "stage81-clean-test_rubik60_lighting.log": "RUBIK SO401 20 masts 40 heads 4408 ordinary 160 support of which exact restored 18; 20 shaft max delta 0.0108528137207 light peak 6 high 6 failures []",
+    "stage81-clean-test_rubik63_active_exit_drives-30.log": "ACTIVE EW DRIVE MATRIX 30 checked 4 meters 2769.93665457796 failures []",
+    "stage81-clean-test_rubik63_active_exit_drives-60.log": "ACTIVE EW DRIVE MATRIX 60 checked 4 meters 2769.78536565276 failures []",
+    "stage81-clean-test_rubik65_root59.log": "ROOT59 intended (649.8424, -20.01956, 266.2995) actual renderer transform unobservable in headless ring 16 max 0.00714874267578 shaft directional hits 4 original collider overlap 0 failures []",
+    "stage81-clean-test_rubik66_tunnel_lights.log": "TUNNEL FIXTURES 12 actual lens contacts 12 base wall hits; max front delta 0.00002484941483 road clearance 2.85256019592282 solid parts 24 pools 6 failures []",
+    "stage81-clean-test_rubik67_west_rails-30.log": "WEST RAIL MATRIX 30 new rays 650 original joint rays 0 actual barrier tests 8 failures []",
+    "stage81-clean-test_rubik67_west_rails-60.log": "WEST RAIL MATRIX 60 new rays 650 original joint rays 0 actual barrier tests 8 failures []",
+    "stage81-clean-test_rubik70_original_edges-30.log": "ORIGINAL BARRIER MATRIX 30 passed 28 of 28 failures []",
+    "stage81-clean-test_rubik70_original_edges-60.log": "ORIGINAL BARRIER MATRIX 60 passed 28 of 28 failures []",
+    "stage81-clean-test_rubik71_three_held_undersides.log": "THREE HELD UNDERSIDES 165 actual upper support rays max delta 0.00000305175781 failures []",
+    "stage81-clean-test_rubik72_lower_edges-30.log": "LOWER BARRIER MATRIX 30 passed 34 of 34 failures []",
+    "stage81-clean-test_rubik72_lower_edges-60.log": "LOWER BARRIER MATRIX 60 passed 34 of 34 failures []",
+    "stage81-clean-test_rubik72_lower_shoulder.log": "LOWER SHOULDER SUPPORT 137.0 triangles 548 rays 530 new 18 original near, max delta 0.01584434509277 exact visual vertex error 0.0 failures []",
+    "stage81-clean-test_rubik73_clipped_support.log": "CLIPPED LOWER SUPPORT 64.0 triangles 256 rays 248 new 8 original near, max delta 0.0089168548584 exact visual plane max error 0.00001525878906 failures []",
+    "stage81-clean-test_rubik75_outer_ramp_player-30.log": "OUTER WALK MATRIX 30 passed 88 blocked or curb 1 max sink 0.00128936767578 max drop/frame 0.12935066223145 max air 2 failures []",
+    "stage81-clean-test_rubik75_outer_ramp_player-60.log": "OUTER WALK MATRIX 60 passed 88 blocked or curb 1 max sink 0.00127220153809 max drop/frame 0.12169075012207 max air 6 failures []",
+    "stage81-clean-test_rubik77_signal_masts-30.log": "SIGNAL MAST MATRIX 30 masts 6 shaft rays 144 foot rays 48 max foot delta 0.01960754394531 actual player approaches 12 refuge omissions 2 failures []",
+    "stage81-clean-test_rubik77_signal_masts-60.log": "SIGNAL MAST MATRIX 60 masts 6 shaft rays 144 foot rays 48 max foot delta 0.01960754394531 actual player approaches 12 refuge omissions 2 failures []",
+    "stage81-clean-test_rubik78_crossing_audio-30.log": "RUBIK CROSSING AUDIO 30 two actual source transforms [(549.233, -15.37168, 306.986), (542.603, -14.10412, 269.002)] wait ticks 3 walk ticks 8 red/clearance immediate, upper-only, distance cutoff, mute, pause, independent source and controller disabled PASS",
+    "stage81-clean-test_rubik78_crossing_audio-60.log": "RUBIK CROSSING AUDIO 60 two actual source transforms [(549.233, -15.37168, 306.986), (542.603, -14.10412, 269.002)] wait ticks 3 walk ticks 8 red/clearance immediate, upper-only, distance cutoff, mute, pause, independent source and controller disabled PASS",
+    "stage81-clean-test_rubik81_north_ground-30.log": "NORTH GROUND MATRIX 30 section samples 1161 old adjacent max 0.124454498291 new adjacent max 0.04792022705078 actual underlying 560 max delta 0.00000095367437 paint 1077 max error 0.00000012207036 local NPC samples 111 max error 0.00000016784673 exact handoffs 14 actual transverse walks 6 cars 6 walk drop 0.00327491760254 car drop 0.00264644622803 failures []",
+    "stage81-clean-test_rubik81_north_ground-60.log": "NORTH GROUND MATRIX 60 section samples 1161 old adjacent max 0.124454498291 new adjacent max 0.04792022705078 actual underlying 560 max delta 0.00000095367437 paint 1077 max error 0.00000012207036 local NPC samples 111 max error 0.00000016784673 exact handoffs 14 actual transverse walks 6 cars 6 walk drop 0.00164031982422 car drop 0.00135040283203 failures []",
+    "stage81-clean-test_traffic_audio_mix.log": "PASS two stable traffic voices, hysteresis, fades, pitch, cab volume, reset, pause and mute"
+  },
+  "actualGraphicalQA": {
+    "run": 52912143638,
+    "job": 163811904411,
+    "renderer": "X11 Mesa llvmpipe LLVM20.1.2 GL Compatibility 1280x720",
+    "fourActualViews": [
+      {
+        "name": "01-plan.jpg",
+        "size": 214126,
+        "sha256": "cea84128ca1d49eb4553744dc94739b416b62f4bbf3c053abd0c8a8f2d76e173"
+      },
+      {
+        "name": "02-north-driver.jpg",
+        "size": 190534,
+        "sha256": "b47142b91aaa75b4592fb9d099905f9df6e523e4a3ac88791363fe65ba4218d2"
+      },
+      {
+        "name": "03-cross-former-ribbon.jpg",
+        "size": 193767,
+        "sha256": "23be3354680348863b178d1167a9425c5c3d374fd2a046c25a09cae77fb4d621"
+      },
+      {
+        "name": "04-north-opposite.jpg",
+        "size": 203432,
+        "sha256": "c060773608382faccb56e8292a3af6734c51870ef46b23a01c6d0261b897983a"
+      }
+    ],
+    "sameDriverEye": [
+      510.5,
+      -13.185,
+      240
+    ],
+    "samePhysicalFloorY": -14.835,
+    "oldCurbAndExposedSideVisuallyGone": true,
+    "actualDarkPixelAB": {
+      "exposedEndROI": [
+        250,
+        620,
+        350,
+        685
+      ],
+      "darkBelow60": [
+        774,
+        0
+      ],
+      "broaderFormerEdgeROI": [
+        300,
+        490,
+        560,
+        670
+      ],
+      "darkBelow60Broader": [
+        737,
+        0
+      ]
+    },
+    "shaderErrors": 0
+  },
+  "cleanStandalone": {
+    "commit": "df743b8865a5608ff083c0b7e70e0787f577b890",
+    "tree": "e00896ee79e3221d738508199154882a520d19b1",
+    "files": 4667,
+    "archiveSHA256": "67d3e78ba76424a92fa7748ea293fd2c53449a5c5be74a3ba69cfbc314e9d172",
+    "crcWindowsExeCacheTree": "PASS",
+    "editorImport": "PASS",
+    "mainCheck": "CHECK true",
+    "byteComparison": "All runtime/test files equal modified physically tested work; only six docs differ."
+  },
+  "fullNPCRouteSupport": {
+    "actualPoints15844": 15844,
+    "maxErrorM": 0.09087770080566,
+    "failures": 0,
+    "NSActualTransfersBothRates": 6,
+    "EWActualTransfers": 8
+  },
+  "limitations": "Software graphical rendering; target Windows/GPU/FPS and real as-built terrain not verified. Surrounding buildings and logo not complete. Existing CAD source range respected; no extrapolated road beyond source lines.",
+  "publishedStableRelease": {
+    "branch": "godot-hrat",
+    "commit": "b9c2f1d8d135f0ba17449bc5229237047e64f5f6",
+    "tree": "08b4725d1e230e109311c4f30a71d8e92770bcef",
+    "files": 4667,
+    "archiveSHA256": "4f4fc15d748f99183392b793b5b83299bf7809afee783b641b36efd8c20cd313",
+    "archiveCRCAndGitTree": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "onlyDocumentationDifferences": [
+      "README.md",
+      "ROADMAP.md",
+      "tools/rubik81_preliminary_qa.json"
+    ],
+    "actualEditorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true",
+    "branchCAS": "Verified nonforced fast-forward from stage80; remote identical"
+  }
 }
