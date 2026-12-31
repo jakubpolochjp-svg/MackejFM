@@ -1,0 +1,250 @@
+{
+  "exactCandidate": "6e2dbf346cbb9a5673519c76ae38412ce305e42a",
+  "exactCandidateTree": "ca5d2c9e6540dd971886ca2368d5d0a9209a5d37",
+  "exactCandidateZipSHA256": "e10a6e79960c05eee96339509ea4967b7beff1815c3a6fce9f16137442b17602",
+  "exactCandidateFiles": 4726,
+  "checks": {
+    "archiveCRCAndGitTree": true,
+    "windowsNamesNoEXEOrCache": true,
+    "cleanImportMainCHECK": true,
+    "localRuntimeBitIdenticalToExactCandidate": true,
+    "cleanGroups": 62,
+    "allCleanGroupsPass": true
+  },
+  "actualVisual": {
+    "ciRun": 52925279888,
+    "ciJob": 163854802178,
+    "renderer": "X11 Mesa llvmpipe Compatibility",
+    "size": [
+      1280,
+      720
+    ],
+    "imageSHA256": {
+      "01-front-player-after.jpg": "434a318c248d2a534fb54ef0e8a4a57207eac32d7f11145d8248f605570b3454",
+      "01-front-player-before.jpg": "2a1fdf465834d0a70a28aa979e9fdf9f2cd1d20ffd75b7df1d69cceca0defae9",
+      "02-east-player-after.jpg": "525999f8d8bd8f2e854bce578f316567878855d41a85dd017c8eb03b5d17e739",
+      "02-east-player-before.jpg": "e74007b9470feabf840de3e1b0c349448dd548b156599100b44861ff5a440878",
+      "03-square-context-after.jpg": "7d2cecd060fd5f7ed641a4e2a4f4c1df2dc3d3f278d3d2d70dcc4c777fa2a642",
+      "03-square-context-before.jpg": "261b60bad47a3529dc462f9a58250b018568add352cad245c25459cdfd1d246d"
+    },
+    "frontLumaColumnMeanStd": {
+      "aboveWindows": [
+        3.139245350495238,
+        0.0
+      ],
+      "midband": [
+        4.395699073754396,
+        0.06123891756900566
+      ],
+      "betweenWindows": [
+        0.9547163706219084,
+        0.09794123312190527
+      ],
+      "groundStrip": [
+        0.8820895046920879,
+        0.06766690017497445
+      ]
+    },
+    "roiPx": {
+      "aboveWindows": [
+        410,
+        96,
+        885,
+        120
+      ],
+      "midband": [
+        402,
+        271,
+        881,
+        284
+      ],
+      "betweenWindows": [
+        595,
+        100,
+        650,
+        210
+      ],
+      "groundStrip": [
+        650,
+        365,
+        700,
+        479
+      ],
+      "centerDoor": [
+        563,
+        352,
+        628,
+        506
+      ]
+    },
+    "centerDoorMeanLuma": [
+      39.42565026973027,
+      69.47328581418581
+    ],
+    "centerDoorLumaStd": [
+      0.6917905374105491,
+      16.085756111251527
+    ],
+    "protectedRegion": "x<365 or x>925 or y>550",
+    "protectedPixels": 612489,
+    "protectedRGBChangeOver12": 0,
+    "protectedMeanAbsRGB": 0.12440223416257272,
+    "protectedMaxRGBChange": 7,
+    "manualInspection": "All six exact same-camera actual views reviewed. One frontage main flat plaster streaks visibly eliminated and second wooden door present; adjacent building, ground, roof, physical collision unchanged. No completed whole facade/city claim."
+  },
+  "exactLocalRepair": {
+    "sourceTrianglesPreserved": 11498,
+    "normalizedSelectedVertices": 1039,
+    "changedGPUVertexColors": 981,
+    "sourceTrianglePlaneCount": 863,
+    "sourcePlaneAreaM2": 61.16557312011719,
+    "excludedSharedVertices": 10,
+    "doorOverlayTriangles": 172,
+    "doorOverlayVertices": 308,
+    "doorExactGlassTags": 4,
+    "originalThreeCollisionRaysUnchangedAt30And60": true
+  },
+  "roofAudit": {
+    "scope": "Public exterior only, no replacement of the already matching roof geometry or texture. Separate shadow artifact outstanding. No full as-built claim.",
+    "officialRoofDPS": "https://www.zakazkyfm.cz/contract_display_1575.html",
+    "zipSHA256": "979b64dd9688f7102529441d90224d7dc6a09708eaf15cece164ff0da22c2188",
+    "proposedRoofPlanSHA256": "bd7407db2e4017f5a535598f8ae2a5802c7d0306c9ce37ea5c7e9d92187f2efe",
+    "proposedNorthElevationSHA256": "e2ef31cb096b891682a9a3dd86a3148576479508b53020b42f5bab19c505bba6",
+    "design": "DSP+DPS May 2021: red-brown RAL3011 standing-seam smooth metal, two 11 degree roofs, central 45 degree skylight; 3650x5700 mm inner plan; northern elevation +10.2m eaves/+15.54m skylight top; two exterior doors.",
+    "actualOrtho2024": "Visible red roof, central skylight and small protrusions agree with main design. Original embedded standing-seam texture already matches; no new texture assigned.",
+    "existingRoofTextureSHA256": "1a354d416523cf872138fe1f4200086125dc520660b28b73d908328346388d8a",
+    "wfsBU": "BU.2428702",
+    "ruianSO": "20194480",
+    "legalMapIoU": 0.9992942186565207,
+    "legalMapAreaM2": 226.05500935786372,
+    "bboxEPSG5514": [
+      -467410,
+      -1118670,
+      -467320,
+      -1118570
+    ],
+    "orthoSheet": "OSTR69",
+    "orthoYear": 2024,
+    "orthoUpdateDate": "2024-04-29",
+    "dmpYear": 2024,
+    "dmpNativeM": 0.5,
+    "orthoNativeM": 0.125,
+    "sourceRawSHA256": {
+      "ortho": "66bb82d1433a7e705e9c61eb3dae5187c4fbb2a9abbfc8e11ff6638468652f99",
+      "dmp": "4ff6310a65418a8c95219edbfb2a79b6fa8134cb7c11a14fc64e73dcfc95f434",
+      "dmr": "b6caf5c39f3cae98ead08de9604b9e6074475ae88083caa7342794bb7fc12837",
+      "wfsBBox": "6085eeef89b67c0a4f90ef8a59bdb746aef918739e9777ecebb879917d5009ad"
+    },
+    "approxBpvToGameOffsetM": -319.9939797101751,
+    "nativeInteriorSamples": 831,
+    "sourceAllRoofAndProtrusionHits": 831,
+    "allSurfaceMedianAbsM": 0.08644436251364596,
+    "allSurfaceP90AbsM": 1.0231118747832966,
+    "mainTexturedRoofHits": 828,
+    "mainRoofMedianAbsM": 0.08136864012797673,
+    "mainRoofP90AbsM": 0.29962349338146643,
+    "mainRoofWithin20cm": 712,
+    "mainRoofWithin35cm": 755,
+    "mainRoofWithin50cm": 771,
+    "sourceMainRoofProjectedAreaM2": 226.09158801703126,
+    "limitations": "Approximate datum from previous adjacent WFS/DMP alignment. Protrusion outliers retained. No actual Windows GPU/FPS. No source raw photo, raw WFS/DMP or drawings in project."
+  },
+  "zone": {
+    "owners": 163,
+    "detailedOwners": 135,
+    "facadePending": 28,
+    "measuredPartial": 4,
+    "genericPending": 24
+  },
+  "exactCleanGroups": [
+    "test_building_overlap_index",
+    "test_city_audio",
+    "test_daisy_textures",
+    "test_facade_normal_contract",
+    "test_hasicska_3036_stepped-30",
+    "test_hasicska_3036_stepped-60",
+    "test_model_materials",
+    "test_rubik48_train",
+    "test_rubik50_support",
+    "test_rubik50_tunnel",
+    "test_rubik51_bridge_edges-30",
+    "test_rubik51_bridge_edges-60",
+    "test_rubik51_walks-30",
+    "test_rubik51_walks-60",
+    "test_rubik54_route_support",
+    "test_rubik55_handoffs-30",
+    "test_rubik55_handoffs-60",
+    "test_rubik57_clearance",
+    "test_rubik57_live-30",
+    "test_rubik57_live-60",
+    "test_rubik59_npc_handoffs",
+    "test_rubik60_lighting",
+    "test_rubik63_active_exit_drives-30",
+    "test_rubik63_active_exit_drives-60",
+    "test_rubik65_root59",
+    "test_rubik66_tunnel_lights",
+    "test_rubik67_west_rails-30",
+    "test_rubik67_west_rails-60",
+    "test_rubik70_original_edges-30",
+    "test_rubik70_original_edges-60",
+    "test_rubik71_three_held_undersides",
+    "test_rubik72_lower_edges-30",
+    "test_rubik72_lower_edges-60",
+    "test_rubik72_lower_shoulder",
+    "test_rubik73_clipped_support",
+    "test_rubik75_outer_ramp_player-30",
+    "test_rubik75_outer_ramp_player-60",
+    "test_rubik77_signal_masts-30",
+    "test_rubik77_signal_masts-60",
+    "test_rubik78_crossing_audio-30",
+    "test_rubik78_crossing_audio-60",
+    "test_rubik81_north_ground-30",
+    "test_rubik81_north_ground-60",
+    "test_rubik82_fleet_runtime",
+    "test_rubik83_north_crossing-30",
+    "test_rubik83_north_crossing-60",
+    "test_rubik83_north_transition",
+    "test_rubik84_north_paint",
+    "test_source_material_reuse",
+    "test_stepnice_1265_measured-30",
+    "test_stepnice_1265_measured-60",
+    "test_traffic_audio_mix",
+    "test_zamecke_1257_door-30",
+    "test_zamecke_1257_door-60",
+    "test_zamecke_measured_shells-30",
+    "test_zamecke_measured_shells-60",
+    "test_zamecke_pustky",
+    "test_zamecke_retail",
+    "test_zamecke_source_archive",
+    "test_zamecke_wall",
+    "test_zamecke_zone-30",
+    "test_zamecke_zone-60"
+  ],
+  "roadLiveMatrix": {
+    "routesPassed": 56,
+    "routesDistanceM": 20247.46697994978,
+    "individualMatrixDistanceM": {
+      "car30": 5062.83763196757,
+      "car60": 5061.7216873646,
+      "motorcycle30": 5061.55894829305,
+      "motorcycle60": 5061.34871232456
+    },
+    "contacts": 0,
+    "signalViolations": 0,
+    "pedestrianOverlap": 0
+  },
+  "generalFreeDrives": {
+    "30HzDistanceM": 16759,
+    "60HzDistanceM": 16759,
+    "failures": 0
+  },
+  "shadowPrecisionDiagnostic": {
+    "sourceOnlyCIRun": 52926939040,
+    "ciJob": 163860199861,
+    "depthChangeProtectedComparison": "16 vs higher depth precision, 2 of 921600 pixels max RGB >12, mean abs .0339, visually unchanged roof acne",
+    "bias06": "2077 pixels >12, mean .6471; does not eliminate artifact",
+    "normal0": "292537 pixels >12, mean 7.0694; widespread blotching",
+    "reverseCull": "251456 pixels >12, mean 7.3251; worsens blotches",
+    "runtimeChange": false
+  }
+}
