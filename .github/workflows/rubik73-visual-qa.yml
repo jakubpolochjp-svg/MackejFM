@@ -1,4 +1,4 @@
-name: Rubikova stage90 exact final release graphics and SO401 masts
+name: Zamecke stage91 closed local castle shadow proxy diagnosis
 on:
   push:
     branches:
@@ -13,22 +13,27 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact final candidate and read-only capture script
+      - name: Fetch exact released stage90 and pinned source-only proxy candidates
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/14ae38139fd05658ccd02b9417f592edca2dbd66.zip -o candidate.zip
-          echo 'a3d46aa55960be04a93444169725e3bf9bee0b961092ae0cc2e6e500f20b5841  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/3b067352c86ae94834471b1916abbd595c46c4ee.zip -o candidate.zip
+          echo '2c7ca65cae4de620e7a6a292f4fe47bcfe7cb7040cba0bb3ef499d2e8de0a110  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-14ae38139fd05658ccd02b9417f592edca2dbd66 project
-          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/3791e59b7734bafc292ec6e438877e2c2edaae05/godot/tools/render_rubik90_final.gd -o project/tools/render_rubik90_final.gd
-          echo '348b422a8d987f4700efec2d121d2d3c6f93605b6a1c40b372eb48595dd93081  project/tools/render_rubik90_final.gd' | sha256sum --check
+          mv MackejFM-3b067352c86ae94834471b1916abbd595c46c4ee project
+          base=https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/4db80a8c02a7aa22ed53f5396dee217b185e560a/godot
+          curl --fail --location --retry 2 "$base/tools/render_castle_closed_shadow_proxy.gd" -o project/tools/render_castle_closed_shadow_proxy.gd
+          echo '69d52e9fcbd23ef6e95dd8ffd3163cbb62374c918139f706f97bc1f7f52d86bc  project/tools/render_castle_closed_shadow_proxy.gd' | sha256sum --check
+          curl --fail --location --retry 2 "$base/world/castle_shadow_proxy_015.fm" -o project/world/castle_shadow_proxy_015.fm
+          echo 'c99b8fec334350f8f1866133f0a517c88ace91850388f6aee8ff8b92d24a0836  project/world/castle_shadow_proxy_015.fm' | sha256sum --check
+          curl --fail --location --retry 2 "$base/world/castle_shadow_proxy_025.fm" -o project/world/castle_shadow_proxy_025.fm
+          echo '32e53869a943a49e0798c9f2e74b27846270f03b59c7295b4d0230bb82f1f975  project/world/castle_shadow_proxy_025.fm' | sha256sum --check
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, final actual user locations and mast transform test
+      - name: Real Godot Compatibility software renderer, three identical-camera states per exterior view
         shell: bash
         run: |
           set -euxo pipefail
@@ -38,12 +43,9 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik90_final.gd 2>&1 | tee actual-transition.log
-          ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-transition.log
-          test "$(find captures -name '*.jpg' | wc -l)" -eq 5
-          timeout 120 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/test_rubik76_visible_masts.gd 2>&1 | tee masts.log
-          grep -F 'ACTUAL SO401 VISUAL 20 of 20 exact mast transforms, 40 head anchors /40' masts.log
-          ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' masts.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_castle_closed_shadow_proxy.gd 2>&1 | tee actual-castle.log
+          ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-castle.log
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 9
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
         run: |
