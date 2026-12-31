@@ -36,6 +36,12 @@ for z in np.arange(262.,269.51,.125):
 edge.extend([[539.83,269.71],[540.23,269.84],[540.08,270.32]])
 hulls['NE_outer_approach_line45']=Polygon([[x-5,z] for x,z in edge]+edge[::-1]).buffer(0)
 cross['NE_outer_approach_line45']=[45,163]
+# Actual first stage90b A/B still shows a small triangular paver wedge
+# on the asphalt approach immediately WEST of stripe163. The exact
+# 2024 orthophoto and fixed camera world projection corroborate this
+# polygon, safely inside the road between curve45 and zebra163.
+hulls['NE_outer_transition_inside_road']=Polygon([[536.7,270.0],[539.65,269.45],[540.28,270.27],[539.20,272.98],[538.0,272.9],[536.7,270.45]]).buffer(0)
+cross['NE_outer_transition_inside_road']=[45,163]
 mask=union_all(list(hulls.values()))
 # Verify every removed fragment lies within already existing upper asphalt
 # visual mesh; no patch, texture or new geometry on the actual road.
@@ -77,5 +83,5 @@ for part,f in enumerate(old):
  out.append(new);report.append({'part':part,'sourceTriangles':len(ix),'retainedExactTriangles':len(keep),'splitOriginalTriangles':removed,'newClippedTriangles':len(append),'removedAreaM2':area,'outsideAsphaltM2':miss,'crossingAreasM2':areas})
 raw=b''.join(struct.pack('<I',len(f))+f for q in out for f in q)
 path=W/'rubik90_crossing_surface.fm';path.write_bytes(struct.pack('<II',len(raw),len(out))+zlib.compress(raw,4))
-r={'source':'User screenshots 2 and 4 plus annotated screenshot at 11:04 CET (NE outer approach). Exact registered publicly documented CAD C401.02 zebra stripe polygons, hull eroded 0.10m; adjacent NE road side bounded by exact outer curve45 and stripe163. Visual-only correction only where original existing asphalt covers every removed fragment. Original triangle arrays and textures retained byte-for-byte; only explicitly clipped face indices replaced; no actual island/collision/marking/route changes.','sourceSHA256':hashlib.sha256((W/'rubik52_surface.fm').read_bytes()).hexdigest(),'outputSHA256':hashlib.sha256(path.read_bytes()).hexdigest(),'crossingCadPolygonIds':cross,'parts':report}
+r={'source':'User screenshots 2 and 4 plus annotated screenshot at 11:04 CET (NE outer approach). Exact registered publicly documented CAD C401.02 zebra stripe polygons, hull eroded 0.10m; adjacent NE road side bounded by exact outer curve45 and stripe163, plus actual residual wedge inside road verified from registered 2024 0.125m orthophoto and fixed camera. Visual-only correction only where original existing asphalt covers every removed fragment. Original triangle arrays and textures retained byte-for-byte; only explicitly clipped face indices replaced; no actual island/collision/marking/route changes.','sourceSHA256':hashlib.sha256((W/'rubik52_surface.fm').read_bytes()).hexdigest(),'outputSHA256':hashlib.sha256(path.read_bytes()).hexdigest(),'crossingCadPolygonIds':cross,'parts':report}
 (P/'tools/rubik90_crossing_surface_qa.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r,indent=2))
