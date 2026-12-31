@@ -1,0 +1,118 @@
+[
+  {
+    "crossing": "NW_outer",
+    "rays": 1234,
+    "adjacentPairs": 2373,
+    "maxStepM": 0.007150650024399852,
+    "maxPair": [
+      [
+        "NW_outer",
+        512.4375,
+        278.1875,
+        -16.4717903137207,
+        0.998014569282532,
+        "RubikLegacyPlate"
+      ],
+      [
+        "NW_outer",
+        512.4375,
+        278.3125,
+        -16.4789409637451,
+        0.998014569282532,
+        "RubikLegacyPlate"
+      ]
+    ],
+    "jumpsOver10cm": 0,
+    "firstLargestPairs": [],
+    "colliders": {
+      "RubikLegacyPlate": 1234
+    }
+  },
+  {
+    "crossing": "NE_outer",
+    "rays": 996,
+    "adjacentPairs": 1914,
+    "maxStepM": 0.007705688476502104,
+    "maxPair": [
+      [
+        "NE_outer",
+        542.1875,
+        274.8125,
+        -16.5710716247559,
+        0.997605085372925,
+        "RubikLegacyPlate"
+      ],
+      [
+        "NE_outer",
+        542.1875,
+        274.9375,
+        -16.5787773132324,
+        0.997605085372925,
+        "RubikLegacyPlate"
+      ]
+    ],
+    "jumpsOver10cm": 0,
+    "firstLargestPairs": [],
+    "colliders": {
+      "RubikLegacyPlate": 996
+    }
+  },
+  {
+    "crossing": "SW_inner",
+    "rays": 1181,
+    "adjacentPairs": 2263,
+    "maxStepM": 0.004776000976598027,
+    "maxPair": [
+      [
+        "SW_inner",
+        530.0625,
+        305.8125,
+        -17.4707870483398,
+        0.999002993106842,
+        "RubikLegacyPlate"
+      ],
+      [
+        "SW_inner",
+        530.0625,
+        305.9375,
+        -17.4755630493164,
+        0.999002993106842,
+        "RubikLegacyPlate"
+      ]
+    ],
+    "jumpsOver10cm": 0,
+    "firstLargestPairs": [],
+    "colliders": {
+      "RubikLegacyPlate": 1181
+    }
+  },
+  {
+    "crossing": "SW_outer",
+    "rays": 1044,
+    "adjacentPairs": 2013,
+    "maxStepM": 0.0062255859375,
+    "maxPair": [
+      [
+        "SW_outer",
+        531.5625,
+        320.5625,
+        -17.8584365844727,
+        0.999075293540955,
+        "RubikLegacyPlate"
+      ],
+      [
+        "SW_outer",
+        531.6875,
+        320.5625,
+        -17.8646621704102,
+        0.998727083206177,
+        "RubikLegacyPlate"
+      ]
+    ],
+    "jumpsOver10cm": 0,
+    "firstLargestPairs": [],
+    "colliders": {
+      "RubikLegacyPlate": 1044
+    }
+  }
+]

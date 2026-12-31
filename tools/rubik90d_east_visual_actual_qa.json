@@ -1,0 +1,59 @@
+{
+  "candidate": "3f472637aed66ec62efa05b7a216dfb8f892c694",
+  "archiveSHA256": "0ddc3a016c73f5a692dd66bfea361fe28d5851c6e8c10a60b632f61d4c50ace1",
+  "run": 52949829374,
+  "job": 163936455944,
+  "renderer": "Godot 4.7.2 Compatibility X11 Mesa llvmpipe 1280x720 actual running game",
+  "captures": {
+    "01-east-user-view-after.jpg": {
+      "sha256": "c8267a797031d4b78398722593e216bf3f78e714932affd080d246ef9448ccdc",
+      "bytes": 214136
+    },
+    "01-east-user-view-before.jpg": {
+      "sha256": "a5cf5ca375b1102a280346e4ea2986eb1c31253e3f27eb322588e249daeff025",
+      "bytes": 213249
+    },
+    "01-east-user-view-gap-only.jpg": {
+      "sha256": "aa8e7175adb45bb8a3913e6419719995d4227b5ab28cfbcafb9869a434eef872",
+      "bytes": 213084
+    },
+    "02-east-user-night-after.jpg": {
+      "sha256": "8754333d7807b06aaf569e6d21facfbdd2232efd0ed963aadc789538ea810627",
+      "bytes": 159967
+    },
+    "02-east-user-night-before.jpg": {
+      "sha256": "a686d83e685197bb75930a3107725137261f7be98fbe524994ffc7b13c418868",
+      "bytes": 154677
+    },
+    "02-east-user-night-gap-only.jpg": {
+      "sha256": "7526ec2ee5ef2d358899e69f2791416c841c1f4138cca971616464d34f525dc1",
+      "bytes": 156484
+    },
+    "03-east-upper-opposite-after.jpg": {
+      "sha256": "641b09aaaa01ec7c73d4707b93369c63d0b959fed5533cf2bd7bdea632a9e35d",
+      "bytes": 208227
+    },
+    "03-east-upper-opposite-before.jpg": {
+      "sha256": "af5a73f0e979da5087bf467aa4fe7c13a0e767a1db5e7356b3d7639b6562e30c",
+      "bytes": 211243
+    },
+    "03-east-upper-opposite-gap-only.jpg": {
+      "sha256": "4ee870e7a29fa35d46c4a992e0bd7433ea7e9c3e381b69991722ce909a3655eb",
+      "bytes": 210060
+    },
+    "04-east-top-after.jpg": {
+      "sha256": "0a156af51df59804880823d2d9514527751bacb167cbc8048cdf7b70be899cb9",
+      "bytes": 147203
+    },
+    "04-east-top-before.jpg": {
+      "sha256": "15b48b88e6c7c6331bee79cc2c883c7d4ec6b7a4879e55e64f17da96574f75fd",
+      "bytes": 149208
+    },
+    "04-east-top-gap-only.jpg": {
+      "sha256": "388ed2ab9e5415240e06a1eaaf53b6f8d59446f6dccb2b069499522295a914cc",
+      "bytes": 148841
+    }
+  },
+  "finding": "Actual user view and opposite camera: visually large dark overlapping asphalt ripples disappear after S10 clipping; previously isolated white patch becomes recognizable exact continuous edge stripe, but some stripe segments remain hidden and thin green/dark seam is still visible. Stage90e is separately tested; do not treat 90d as final.",
+  "limits": "Visual renderer software GPU; subsequent 90d precision colliders are invisible. No Windows FPS claim."
+}

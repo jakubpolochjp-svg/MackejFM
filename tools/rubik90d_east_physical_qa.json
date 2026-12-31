@@ -1,0 +1,39 @@
+{
+  "source": "Exact stage90c before, local stage90d final runtime after. 5cm coarse then independent fixed 2.5cm grid.",
+  "beforeSHA256": "047bbeaf56c02b043d3fbca9d86b502335a8c96b9db84d7cb48e94e4a181804f",
+  "finalFineSHA256": "306d8e1ed53346f6be1aa73a19987eba91b721230467170f3701cb2822fd16d9",
+  "coarseRays": 41951,
+  "fineRays": 166701,
+  "coarseProtectedUpperSamples": 40644,
+  "protectedMaxDeltaM": 0,
+  "protectedChangedOver1mm": 0,
+  "targetedNewSupportSamples": 1307,
+  "targetedWorstAbsGradeDeltaM": 0.11507320404049892,
+  "targetedColliders": {
+    "RubikEastTransitionSupport": 1307
+  },
+  "finerBoundedHolesAfterWeldAndCollars": 0,
+  "initialOpenRows": 179,
+  "finerResidualRows": 31,
+  "precisionCollars": 7,
+  "actualWalkMatrix": {
+    "30Hz": {
+      "traversals": 22,
+      "originalBarrierStops": 5,
+      "unchangedCurbDescents": 1,
+      "failures": 0
+    },
+    "60Hz": {
+      "traversals": 22,
+      "originalBarrierStops": 5,
+      "unchangedCurbDescents": 1,
+      "failures": 0
+    }
+  },
+  "stage90cBaseline60Hz": {
+    "traversals": 21,
+    "originalBarrierOrCurbFailures": 6,
+    "additionalGapBlockedTraversal": 1
+  },
+  "limits": "Original rail stops and existing curb descent are deliberately preserved. Test goal is safe support/no fall, no claim of walkability through barriers. Visual and complete road QA separate."
+}

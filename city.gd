@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="76 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="90B • RUBIKOVA DETAIL QA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -928,7 +928,13 @@ func bridges():
 	mat.set_shader_parameter("rubik_mark_mask",ImageTexture.create_from_image(markmask))
 	var exact_shape=surface.mesh.create_trimesh_shape();exact_shape.backface_collision=true;shape(plate,exact_shape,Vector3.ZERO)
 	var structure=StaticBody3D.new();structure.name="RubikLegacyStructures";add_child(structure)
-	var walls=display_mesh("rubik50_structures",structure,Vector3.ZERO)
+	var east_visual=FileAccess.file_exists("res://world/rubik90_east_structures.fm")
+	if east_visual:
+		var east_visual_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_visual_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_structures.fm")==east_visual_report.sourceSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_east_structures.fm")==east_visual_report.outputSHA256)
+	var walls=display_mesh("rubik90_east_structures" if east_visual else "rubik50_structures",structure,Vector3.ZERO)
+	walls.name="rubik50_structures" # Preserve existing runtime node contract.
 	# Grey mineral texture interpreted from the provided street-level reference.
 	# Only retaining walls and the underside are changed, not original curbs/rails.
 	var concrete_detail=ShaderMaterial.new();concrete_detail.shader=preload("res://rubik49_concrete.gdshader")
@@ -958,9 +964,20 @@ func bridges():
 	shape(plate,continuous,Vector3.ZERO)
 	var side_closure=display_mesh("rubik50_side_closure",structure,Vector3.ZERO);side_closure.material_override=concrete_detail
 	var side_shape=side_closure.mesh.create_trimesh_shape();side_shape.backface_collision=true;shape(structure,side_shape,Vector3.ZERO)
-	var traced_surface=display_mesh("rubik52_surface",self,Vector3.ZERO)
+	var crossing_repair=FileAccess.file_exists("res://world/rubik90_crossing_surface.fm")
+	if crossing_repair:
+		var crossing_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_crossing_surface_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik52_surface.fm")==crossing_report.sourceSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_crossing_surface.fm")==crossing_report.outputSHA256)
+	var traced_surface=display_mesh("rubik90_crossing_surface" if crossing_repair else "rubik52_surface",self,Vector3.ZERO)
+	traced_surface.name="rubik52_surface"
 	traced_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var traced_paint=display_mesh("rubik81_cad_paint" if north_repair else "rubik50_cad_paint",self,Vector3.ZERO);traced_paint.name="rubik50_cad_paint"
+	var east_paint=FileAccess.file_exists("res://world/rubik90_east_cad_paint.fm")
+	if east_paint:
+		var east_paint_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_paint_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik81_cad_paint.fm")==east_paint_report.sourceSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_east_cad_paint.fm")==east_paint_report.outputSHA256)
+	var traced_paint=display_mesh("rubik90_east_cad_paint" if east_paint else ("rubik81_cad_paint" if north_repair else "rubik50_cad_paint"),self,Vector3.ZERO);traced_paint.name="rubik50_cad_paint"
 	traced_paint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Exact visible 2024 OSTR69 northern dashes beyond the C401.02 drawing;
 	# a separate visual-only mesh, no route or physical terrain modification.
@@ -989,6 +1006,20 @@ func bridges():
 	add_rubik49_lights()
 	var signals=preload("res://rubik49_signals.gd").new();signals.name="RubikSignals";add_child(signals);life.rubik_signal_visual=signals
 	var rail_shape=rail.mesh.create_trimesh_shape();rail_shape.backface_collision=true;shape(structure,rail_shape,Vector3.ZERO)
+	# User stage88 feedback: only the measured missing southwest railway
+	# sidewalk continuation, including the exposed outside edge. Source road,
+	# terrain, existing guardrail, rail tracks and traffic remain unchanged.
+	if FileAccess.file_exists("res://world/rubik90_south_walk.fm"):
+		var walk_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_south_walk_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik90_south_walk.fm")==walk_report.walkSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_south_walk_edge.fm")==walk_report.edgeSHA256)
+		var walk_body=StaticBody3D.new();walk_body.name="RubikSouthWalkContinuation";walk_body.collision_layer=5;add_child(walk_body)
+		var walk=display_mesh("rubik90_south_walk",walk_body,Vector3.ZERO)
+		var walk_shape=walk.mesh.create_trimesh_shape();walk_shape.backface_collision=true;shape(walk_body,walk_shape,Vector3.ZERO)
+		var edge_body=StaticBody3D.new();edge_body.name="RubikSouthWalkOuterEdge";edge_body.collision_layer=5;add_child(edge_body)
+		var walk_edge=display_mesh("rubik90_south_walk_edge",edge_body,Vector3.ZERO)
+		walk_edge.set_surface_override_material(0,concrete_detail)
+		var edge_shape=walk_edge.mesh.create_trimesh_shape();edge_shape.backface_collision=true;shape(edge_body,edge_shape,Vector3.ZERO)
 	# Documented west end approach strips; exact visible triangles are also
 	# collision, without touching the old cap or currently driven route surfaces.
 	if FileAccess.file_exists("res://world/rubik63_west_end_walls.fm"):
@@ -1070,6 +1101,51 @@ func bridges():
 		var clip_faces=FileAccess.get_file_as_bytes("res://world/rubik73_lower_shoulder_clipped.fm").to_vector3_array()
 		assert(clip_faces.size()==int(clip_report.triangleCount)*3)
 		var clip_shape=ConcavePolygonShape3D.new();clip_shape.set_faces(clip_faces);clip_shape.backface_collision=true;shape(clip_body,clip_shape,Vector3.ZERO)
+	# User-reported narrow upper ramp drop: only adjacent measured gap
+	# intervals between the existing shoulder and the supported road.
+	# Existing visible and physical surfaces remain unchanged.
+	if FileAccess.file_exists("res://world/rubik90_inner_gap.fm"):
+		var gap_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_inner_gap_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik90_inner_gap.fm")==gap_report.visualSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_inner_gap_collision.fm")==gap_report.collisionSHA256)
+		var gap_body=StaticBody3D.new();gap_body.name="RubikUpperInnerGapSupport";gap_body.collision_layer=5;add_child(gap_body)
+		display_mesh("rubik90_inner_gap",gap_body,Vector3.ZERO)
+		var gap_faces=FileAccess.get_file_as_bytes("res://world/rubik90_inner_gap_collision.fm").to_vector3_array()
+		assert(gap_faces.size()==int(gap_report.newCollisionTriangles)*3)
+		var gap_shape=ConcavePolygonShape3D.new();gap_shape.set_faces(gap_faces);gap_shape.backface_collision=true;shape(gap_body,gap_shape,Vector3.ZERO)
+		if FileAccess.file_exists("res://world/rubik90_inner_gap_weld.fm"):
+			var weld_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_inner_gap_weld_qa.json"))
+			assert(FileAccess.get_sha256("res://world/rubik90_inner_gap_collision.fm")==weld_report.sourceCollisionSHA256)
+			assert(FileAccess.get_sha256("res://world/rubik90_inner_gap_weld.fm")==weld_report.weldSHA256)
+			var weld_faces=FileAccess.get_file_as_bytes("res://world/rubik90_inner_gap_weld.fm").to_vector3_array()
+			assert(weld_faces.size()==int(weld_report.collisionTriangles)*3)
+			var weld_shape=ConcavePolygonShape3D.new();weld_shape.set_faces(weld_faces);weld_shape.backface_collision=true;shape(gap_body,weld_shape,Vector3.ZERO)
+	# Local east approach: actual 5cm ray-verified missing upper floor.
+	if FileAccess.file_exists("res://world/rubik90_east_gap.fm"):
+		var east_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_gap_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik90_east_gap.fm")==east_report.visualSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_east_gap_collision.fm")==east_report.collisionSHA256)
+		var east=StaticBody3D.new();east.name="RubikEastTransitionSupport";east.collision_layer=5;add_child(east)
+		display_mesh("rubik90_east_gap",east,Vector3.ZERO)
+		var east_faces=FileAccess.get_file_as_bytes("res://world/rubik90_east_gap_collision.fm").to_vector3_array()
+		assert(east_faces.size()==int(east_report.newCollisionTriangles)*3)
+		var east_shape=ConcavePolygonShape3D.new();east_shape.backface_collision=true;east_shape.set_faces(east_faces);shape(east,east_shape,Vector3.ZERO)
+		if FileAccess.file_exists("res://world/rubik90_east_weld.fm"):
+			var weld=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_weld_qa.json"))
+			assert(FileAccess.get_sha256("res://world/rubik90_east_weld.fm")==weld.visualSHA256)
+			assert(FileAccess.get_sha256("res://world/rubik90_east_weld_collision.fm")==weld.collisionSHA256)
+			display_mesh("rubik90_east_weld",east,Vector3.ZERO)
+			var weld_faces=FileAccess.get_file_as_bytes("res://world/rubik90_east_weld_collision.fm").to_vector3_array()
+			assert(weld_faces.size()==int(weld.newCollisionTriangles)*3)
+			var east_weld=ConcavePolygonShape3D.new();east_weld.backface_collision=true;east_weld.set_faces(weld_faces);shape(east,east_weld,Vector3.ZERO)
+			if FileAccess.file_exists("res://world/rubik90_east_pinholes.fm"):
+				var pin=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_east_pinholes_qa.json"))
+				assert(FileAccess.get_sha256("res://world/rubik90_east_gap_collision.fm")==pin.sourceGapSHA256)
+				assert(FileAccess.get_sha256("res://world/rubik90_east_weld_collision.fm")==pin.sourceWeldSHA256)
+				assert(FileAccess.get_sha256("res://world/rubik90_east_pinholes.fm")==pin.collarSHA256)
+				var pin_faces=FileAccess.get_file_as_bytes("res://world/rubik90_east_pinholes.fm").to_vector3_array()
+				assert(pin_faces.size()==int(pin.collisionTriangles)*3)
+				var pin_shape=ConcavePolygonShape3D.new();pin_shape.backface_collision=true;pin_shape.set_faces(pin_faces);shape(east,pin_shape,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)

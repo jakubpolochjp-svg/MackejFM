@@ -1,0 +1,94 @@
+{
+  "source": "Seven exact measured numeric collision ray pinholes, all within 0.00005m of a verified candidate triangle projection. Local 30mm collar 1mm lower than adjacent candidate plane; no visual mesh, no original terrain/roads altered.",
+  "sourceCollisionSHA256": "749c5ae4ffa40f87520f9ac2344e8ff599e0c651d5f7ba7edd6bfad1f4fe056d",
+  "collars": 7,
+  "collisionTriangles": 14,
+  "totalAreaM2": 0.006299999999999999,
+  "weldSHA256": "db2560f44a66bb75c13429018c599e96ae13a8b7cce1ba248dcf877c00c2204b",
+  "rows": [
+    {
+      "s": -123.0,
+      "side": -1.0,
+      "offset": 0.0,
+      "xz": [
+        422.195068359375,
+        336.581176757812
+      ],
+      "expectedY": -21.98710346221925,
+      "actualY": -23.8373832702637,
+      "distanceNearestPatchM": 0.0
+    },
+    {
+      "s": -87.25,
+      "side": 1.0,
+      "offset": 0.1,
+      "xz": [
+        461.856170654297,
+        339.906616210938
+      ],
+      "expectedY": -20.33123970031737,
+      "actualY": -24.2411861419678,
+      "distanceNearestPatchM": 1.4019974805639239e-06
+    },
+    {
+      "s": -73.75,
+      "side": 1.0,
+      "offset": 0.15,
+      "xz": [
+        474.146087646484,
+        334.263488769531
+      ],
+      "expectedY": -19.554817199707003,
+      "actualY": -23.5134925842285,
+      "distanceNearestPatchM": 1.3287256884557627e-06
+    },
+    {
+      "s": -73.25,
+      "side": 1.0,
+      "offset": 0.1,
+      "xz": [
+        474.578399658203,
+        333.995788574219
+      ],
+      "expectedY": -19.546375656127942,
+      "actualY": -23.5440006256104,
+      "distanceNearestPatchM": 9.081424380601995e-07
+    },
+    {
+      "s": 43.0,
+      "side": 1.0,
+      "offset": 0.15,
+      "xz": [
+        582.337890625,
+        290.356689453125
+      ],
+      "expectedY": -17.83359718322755,
+      "actualY": -21.7807636260986,
+      "distanceNearestPatchM": 2.3507115684631053e-06
+    },
+    {
+      "s": 87.75,
+      "side": 1.0,
+      "offset": 0.05,
+      "xz": [
+        625.190307617188,
+        277.077545166016
+      ],
+      "expectedY": -19.1806840896606,
+      "actualY": -22.0105247497559,
+      "distanceNearestPatchM": 5.3068087383074773e-08
+    },
+    {
+      "s": 101.5,
+      "side": 1.0,
+      "offset": 0.15,
+      "xz": [
+        638.374206542969,
+        273.040863037109
+      ],
+      "expectedY": -19.70942993164066,
+      "actualY": -21.267427444458,
+      "distanceNearestPatchM": 1.719622498132651e-06
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "candidatePhysics": "49d8c1abe30c6ffb246fc8cfa5d7cd3aa083ea76",
+  "finalCandidate": "14ae38139fd05658ccd02b9417f592edca2dbd66",
+  "source": "Actual Godot motion under deterministic fixed-fps 60 headless simulation, independent physics ticks 30/60, live NPC and signal rules. Final changes after this exact tested physics candidate are rendering/material and diagnostic node path only; collision asset bytes unchanged.",
+  "matrixRuns": [
+    {
+      "name": "matrix-30-car",
+      "sha256": "4c3e73d5b487f9b62b1c3a7bce8d0e50508e16835dcad71cb8afdaedd0d5e795",
+      "summary": "LIVE MATRIX car passed 14 m 5063.07957242633 failed [] peak NPC 14 walkers 13 yield 45102 contacts 0 core peak 8 core moving samples 66890 minimum NPC m 2.60495972633362 driver red waits 16335 signal violations 0 pedestrian overlap 0 north turn yields 15976",
+      "exit": 0
+    },
+    {
+      "name": "matrix-30-motorcycle",
+      "sha256": "ce3d81c55b54f51af67e6080a568e5fe390f5198328027d00204a79635cdc803",
+      "summary": "LIVE MATRIX motorcycle passed 14 m 5061.66982427229 failed [] peak NPC 14 walkers 13 yield 19485 contacts 0 core peak 8 core moving samples 44882 minimum NPC m 2.6375949382782 driver red waits 8512 signal violations 0 pedestrian overlap 0 north turn yields 2559",
+      "exit": 0
+    },
+    {
+      "name": "matrix-60-car",
+      "sha256": "083ae5e900d9a25ef42b735055370d44e3193419ddf0119fc854a4dfc71cf8bb",
+      "summary": "LIVE MATRIX car passed 14 m 5061.66302625369 failed [] peak NPC 14 walkers 13 yield 87637 contacts 0 core peak 8 core moving samples 127617 minimum NPC m 2.60819482803345 driver red waits 28837 signal violations 0 pedestrian overlap 0 north turn yields 12550",
+      "exit": 0
+    },
+    {
+      "name": "matrix-60-motorcycle",
+      "sha256": "2d4b8e48c20ea66fdd73c1a67da6b66d81f0077bc320ba87b8cca802ca9babf5",
+      "summary": "LIVE MATRIX motorcycle passed 14 m 5061.50497667703 failed [] peak NPC 14 walkers 13 yield 32776 contacts 0 core peak 8 core moving samples 85315 minimum NPC m 2.65671515464783 driver red waits 12209 signal violations 0 pedestrian overlap 0 north turn yields 14676",
+      "exit": 0
+    }
+  ],
+  "matrixPassed": 56,
+  "matrixDistanceM": 20247.91739962934,
+  "contacts": 0,
+  "signalViolations": 0,
+  "pedestrianOverlap": 0,
+  "broadRuns": [
+    {
+      "name": "broad-30-none",
+      "sha256": "4f8821e72995de5cc5f76fa50e3c6bad99a7898bc3000eb39e6f83ae5b483627",
+      "summary": "DISTANCE 16759.0 failures 0",
+      "exit": 0
+    },
+    {
+      "name": "broad-60-none",
+      "sha256": "dcff938851e14bc1e56d804a2511307b0598a24a0e6c57f57ae4c2f95ef392c1",
+      "summary": "DISTANCE 16759.0 failures 0",
+      "exit": 0
+    }
+  ],
+  "broadDistanceM": 33518,
+  "broadFailures": 0,
+  "limits": "Target Windows device, GPU and FPS unverified."
+}

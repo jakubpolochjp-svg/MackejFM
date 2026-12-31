@@ -1,0 +1,17 @@
+{
+  "source": "Exact CAD polygon187 only; actual physical rays at every original vertex, only upward adjustment to 32mm above support when previously lower. Four duplicate vertices at two original numerical ray edges independently verified by eight 1cm neighbors each. Preserve all original x/z, indices, colors, UVs and texture; other paint unchanged.",
+  "sourceSHA256": "56cb72f7bab1b96de6ab110844a5e79ec8ed5bc2e992db9b893cf7e94baa38a2",
+  "outputSHA256": "fd90435496828e262ec4fe012e8f4e9755201095dc55bcdd6487e6243af52a64",
+  "probeSHA256": "a324a098ac17e3d66cbb37b3c53d68236acd7fd8573e63862db84e590fd3be63",
+  "polygon": 187,
+  "qualifiedVertices": 717,
+  "numericalEdgeVertices": 4,
+  "oldMinOffsetM": -0.022212982177720164,
+  "oldMaxOffsetM": 0.03204536437991834,
+  "oldBelowFloor": 104,
+  "changedVertices": 233,
+  "affectedTriangles": 87,
+  "unchangedTriangles": 18714,
+  "maxLiftM": 0.05421298217772019,
+  "originalXZUnchanged": true
+}

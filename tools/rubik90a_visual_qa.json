@@ -1,0 +1,33 @@
+{
+  "candidate": "71e5efcf120a63d583c270e539b755d11da643ba",
+  "tree": "b2ffa02501ee12f4ce9b1bb27f7b6f0d5fbce849",
+  "zipSHA256": "c502b6ccce64d422b36c11a5ba67358b4702b380e49be14eea362d2f87345584",
+  "files": 4757,
+  "exactArchiveCRCAndWindowsNames": true,
+  "exactCleanImportMainCHECK": true,
+  "exactCleanNewTest30And60": {
+    "eachRays": 140,
+    "eachWalks": 6,
+    "eachBarrierTests": 3,
+    "maxVerticalStepM": 0.10405158996582,
+    "failures": 0
+  },
+  "ciRun": 52943207453,
+  "ciJob": 163914288940,
+  "imageSHA256": {
+    "04-ne-outer-cross-after.jpg": "66cfb82bb5fda9f01b33fefd092165af2ad0facd07f3adc3ed6c95575735f4cb",
+    "02-rail-walk-after.jpg": "000f6a00fae2f86506c4a2ba0e135d0224a4b51758ff949d6e2eda33ebb093ab",
+    "03-nw-outer-cross-after.jpg": "ea63750aa0dbee7ddfb24aabc43bd699a0bda1b2072e83ae9621bf3d772b344c",
+    "02-rail-walk-before.jpg": "bbca2c6b06f6623e045c966abd486cea122396af4da707e4b7065024c67a0f42",
+    "05-sw-outer-cross-before.jpg": "60e3276a86c512094fd14c57d829fa3b13c22403d9fa4eafccc6b17103dbbe5a",
+    "06-sw-inner-cross-before.jpg": "d2353b6fbf52383416fd70288c460a20a3027cef6bba1cad570f311f98e4beca",
+    "05-sw-outer-cross-after.jpg": "ac9134f710350b7dcb8b98488388b52132f5fbbf0a6161d729e83be1354f4020",
+    "03-nw-outer-cross-before.jpg": "6f2fcce5c6e0c9224c6213312a1f402e8244d472f007d7e7b1dd7027c1fea078",
+    "06-sw-inner-cross-after.jpg": "6a0ad4fd7f702df5c79c12dbc440ee2e312f5bb49d80d1f6aa735376e76eb196",
+    "01-rail-side-before.jpg": "ccfc637bc57ea30d1b6f7153f007f9658b81c8b8ee0a59d95ec929a17476ceda",
+    "01-rail-side-after.jpg": "84b9d2a5b6480ce031bd4af1066d8a05788df076e69b12042645f583c0de7a61",
+    "04-ne-outer-cross-before.jpg": "c1bb2496bab7a4b083b984b074882c573bcf84762aae93bee2e17fbd5ba64a61"
+  },
+  "visualReview": "Actual railway-side sidewalk gap reproduced exactly in 02-before, new continuous paved surface and existing-style rail visible after. 04 NE outer crossing reproduces screenshot 4 with diagonal curb crossing zebra; after central overlapping strip removed, outer small edge remnants remain. Other CAD stripe intersections improved but additional curb/paving geometry and exact physical contact must be audited. No full release yet.",
+  "limits": "Only first two defect categories; additional source gaps verified for next patch. No full regression nor Windows/GPU/FPS verified."
+}

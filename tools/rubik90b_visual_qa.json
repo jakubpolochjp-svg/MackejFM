@@ -1,0 +1,23 @@
+{
+  "candidate": "f9483efb44e04863a415c2ff078e20b69be0b065",
+  "tree": "bf3e3141754cae97900372c350ca78581856215e",
+  "zipSHA256": "8136922692303e1602278e43232d21777824f0721fc731991388c9d0b9bfa085",
+  "files": 4775,
+  "exactArchiveCRCAndWindowsNames": true,
+  "localRuntimeBitIdenticalToExactCandidate": true,
+  "ciRun": 52946433359,
+  "ciJob": 163925055693,
+  "imageSHA256": {
+    "01-ne-road-paving-after.jpg": "ba8e7588250103e17c6c65ef2ae15832d9a4f7d725eebf72adf7c11a4651041c",
+    "01-ne-road-paving-before.jpg": "7b0e04453de5540a7368a54e710291b86ea6b601b6c7f6d0772b18c956d72089",
+    "02-nw-inner-ramp-day-after.jpg": "7a5242f4da772b4415aa7c2de0768066f83b22abe3b0fc4c95e4cb7546cbcc41",
+    "02-nw-inner-ramp-day-before.jpg": "afa4e8512db220503c20b6f8c8b7a2c34f011f86d6f7862428f4f9c7f8617d46",
+    "03-nw-inner-ramp-night-after.jpg": "8ae960bbf572a9537d8f4058624a2cc1b378b9de1abdf5d6c15a1329cc568709",
+    "03-nw-inner-ramp-night-before.jpg": "d45e6304f1518c933df6cd3c374e521761f073a44bdb2d8157cef34f9684b48a",
+    "04-sw-inner-ramp-day-after.jpg": "587cf2caf4a12a14b6d0c85593a050c59443d57f1f10de161915652995ef67ba",
+    "04-sw-inner-ramp-day-before.jpg": "2e340d4ed754681dcda5459cf6c7244902d9784b175945dcb63061e58baf3b45",
+    "05-ne-inner-ramp-day-after.jpg": "3a861242683ffa30cee60dbb999b7f0478801b5802f21590f1d11096387293f5",
+    "05-ne-inner-ramp-day-before.jpg": "73bbb3ec01769bb782668f8837e073d007845d2668b4bacfd3bd98eaaec088d7"
+  },
+  "visualReview": "Actual day/night NW and SW/NE upper ramp seams removed and no new lane/rail changes, small asphalt seam from material change remains. NE outer approach largely corrected but a small triangular paver wedge remained west of exact zebra; stage90c isolates and clips this residual only inside verified asphalt. No playable release yet."
+}

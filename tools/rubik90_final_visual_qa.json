@@ -1,0 +1,33 @@
+{
+  "candidate": "14ae38139fd05658ccd02b9417f592edca2dbd66",
+  "archiveSHA256": "a3d46aa55960be04a93444169725e3bf9bee0b961092ae0cc2e6e500f20b5841",
+  "run": 52953493090,
+  "job": 163948602755,
+  "renderer": "Godot 4.7.2 GL Compatibility X11 Mesa llvmpipe actual 1280x720",
+  "captures": {
+    "01-east-user-view.jpg": {
+      "sha256": "eb07421cb3ba8de6be4a2fffe090fb273284289043e16a9f2e20e7ebd86db1bb",
+      "bytes": 214547
+    },
+    "02-east-opposite.jpg": {
+      "sha256": "bf70f97a55eece54659ded7207766836f2c6aac36848ff0a4f3dc1cb7fbc77de",
+      "bytes": 208261
+    },
+    "03-ne-road-paving.jpg": {
+      "sha256": "1607c68ad9ef6a278f7f6203f14ed7a61b1492d9f92c87e1d7b006714b085720",
+      "bytes": 216249
+    },
+    "04-rail-walk.jpg": {
+      "sha256": "ef93803528ea320cb036ed55135de65f901b735246cd137c446bcdae8332a083",
+      "bytes": 213702
+    },
+    "05-east-night.jpg": {
+      "sha256": "97281c7f7b4f52114ebaa0c8d4fd872290beb1d4a8f32e864a4e1e126988ac62",
+      "bytes": 157742
+    }
+  },
+  "mastTransforms": 20,
+  "mastHeadAnchors": 40,
+  "mastError": 0,
+  "conclusion": "Five actual final candidate camera views, exact end user road stripe continuous, major black S10 overlap gone, NE originally marked paving removed from road, railway sidewalk and railing continuous to terrain. Fine visual asphalt seam and some existing outer grass/curb remain, all 166701 upper rays supported. Actual night lighting preserved. Optional local diagnostic skin excluded from runtime. Windows target FPS not verified."
+}
