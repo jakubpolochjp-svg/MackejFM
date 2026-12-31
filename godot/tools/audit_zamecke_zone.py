@@ -13,7 +13,10 @@ houses=json.load(open(world/'houses.fm'));neighborhood=json.load(open(world/'nei
 active={r[0]:r for r in houses+neighborhood}
 measured={}
 if (world/'zamecke_measured_shells.fm').exists():
- measured={v['id']:v for v in json.load(open(world/'zamecke_measured_shells.fm'))['blocks'].values()}
+ measured={}
+ for v in json.load(open(world/'zamecke_measured_shells.fm'))['blocks'].values():
+  measured[v['id']]=v
+  for extra in v.get('completeBlockRows',[]):measured[extra['id']]=extra
  for k,row in measured.items():
   assert k not in active and (world/(row['mesh']+'.fm')).exists()
   assert hashlib.sha256((world/(row['mesh']+'.fm')).read_bytes()).hexdigest()==row['meshSHA256']
