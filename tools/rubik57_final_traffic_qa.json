@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "89dfe64dc862877c8c5d5ed140e305e22e83a2b3",
+  "tests": [
+    {
+      "run": "stage57-turn-fullbike-30",
+      "passed": 14,
+      "meters": 5062.04833526298,
+      "yieldSamples": 19487,
+      "vehicleContacts": 0,
+      "driverRedWaits": 8508,
+      "npcSignalViolations": 0,
+      "localPedestrianOverlaps": 0,
+      "northTurnYields": 2559
+    },
+    {
+      "run": "stage57-turn-fullbike-60",
+      "passed": 14,
+      "meters": 5061.2963187024,
+      "yieldSamples": 39795,
+      "vehicleContacts": 0,
+      "driverRedWaits": 16655,
+      "npcSignalViolations": 0,
+      "localPedestrianOverlaps": 0,
+      "northTurnYields": 20480
+    },
+    {
+      "run": "stage57-turn-fullcar-30",
+      "passed": 14,
+      "meters": 5062.84511208687,
+      "yieldSamples": 52992,
+      "vehicleContacts": 0,
+      "driverRedWaits": 18513,
+      "npcSignalViolations": 0,
+      "localPedestrianOverlaps": 0,
+      "northTurnYields": 23983
+    },
+    {
+      "run": "stage57-turn-fullcar-60",
+      "passed": 14,
+      "meters": 5062.03039186175,
+      "yieldSamples": 78991,
+      "vehicleContacts": 0,
+      "driverRedWaits": 34047,
+      "npcSignalViolations": 0,
+      "localPedestrianOverlaps": 0,
+      "northTurnYields": 23521
+    }
+  ],
+  "totalMeters": 20248.220157914002,
+  "totalRuns": 56,
+  "yieldSamples": 191265,
+  "driverRedWaits": 77723,
+  "northTurnYields": 70543,
+  "limits": "Source-only tests; actual player controller with conservative test driver. Windows/GPU FPS and remaining visual wall corrections unverified. Stable stage56 unchanged."
+}

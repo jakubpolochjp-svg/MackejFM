@@ -1,0 +1,15 @@
+{
+  "legacyRoute": 177,
+  "northboundRouteWithinLocal": 7,
+  "legacyConflictIndex": [
+    320.9,
+    332.0
+  ],
+  "northboundConflictIndex": [
+    319.5,
+    329.5
+  ],
+  "gameYieldIndex": 318.0,
+  "gameClearIndex": 333.0,
+  "notes": "Conservative horizontal vehicle footprint 1.02 x 2.49 m half extents (game only), sampled every .1m. Actual 177 spawn positions use stride32 from5; index325 previously in conflict. Exclude spawn within turn and yield until outgoing same-level corridor clears. Not real-world traffic control."
+}

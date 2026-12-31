@@ -24,7 +24,7 @@ func run():
 	g.life.rubik_signal_enabled=respect_signals
 	g.life.set_population_enabled(true)
 	var fixture=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik51_extended_qa.json"))
-	var failures=[];var checked=0;var traveled=0.;var peak_agents=0;var peak_walkers=0;var yield_ticks=0;var npc_contacts=0;var core_peak=0;var core_moving=0;var min_npc=INF;var driver_signal_waits=0
+	var failures=[];var checked=0;var traveled=0.;var peak_agents=0;var peak_walkers=0;var yield_ticks=0;var npc_contacts=0;var core_peak=0;var core_moving=0;var min_npc=INF;var driver_signal_waits=0;var local_walk_overlap=0
 	for r in fixture.routes:
 		if only!="" and not r.id.contains(only):continue
 		g.life.set_population_enabled(false);g.reset();await physics_frame
@@ -87,7 +87,7 @@ func run():
 				print("LIVE STUCK ",r.id," pos ",pos," progress ",progress," speed ",g.speed," deviation ",best)
 				for a in g.life.vehicles:
 					var d=car.to_local(a.root.position)
-					if d.length()<25.:print("LIVE NEAR ",a.order," ",d," speed ",a.speed," alignment ",a.forward.dot(-car.basis.z)," world ",a.root.position)
+					if d.length()<25.:print("LIVE NEAR ",a.order," ",d," speed ",a.speed," alignment ",a.forward.dot(-car.basis.z)," world ",a.root.position," route ",a.route_index," at ",a.at)
 				break
 			var core_distance=Vector2(pos.x-538.,pos.z-295.).length()
 			var near=route[mini(progress+(5 if r.level=="upper" else 3),route.size()-1)]-pos
@@ -115,6 +115,11 @@ func run():
 				# Use the actual swept future turning path, including initially
 				# oncoming NPCs about to turn left. A straight heading-only
 				# test missed the route177 turn north of Rubikova.
+				if a.route_index==g.life.NORTH_TURN_ROUTE and a.at>g.life.NORTH_TURN_COMMIT and a.at<g.life.NORTH_TURN_CLEAR and d.length()<25. and absf(d.y)<2.1:
+					for q in range(progress+2,mini(route.size()-2,progress+35),2):
+						var pp=Transform3D(Basis.looking_at((route[q+1]-route[q]).normalized()),route[q]+Vector3.UP*.15)
+						if g.life.overlaps(pp,a.root.transform):
+							speed_target=minf(speed_target,maxf(0.,(pos.distance_to(route[q])-5.5)*.8));break
 				if a.speed>.45 and d.length()<25. and absf(d.y)<2.1:
 					for q in range(progress+2,mini(route.size()-2,progress+40),3):
 						var travel=pos.distance_to(route[q])
@@ -136,6 +141,10 @@ func run():
 			if category=="car":
 				steer_command=-atan(2.*2.686*sin(turn)/maxf(1.,Vector2(near.x,near.z).length()))/.53
 			g.motion(dt,clampf((speed_target-g.speed)*.9,-1.,1.),clampf(steer_command,-1.,1.),false,false)
+			for a in g.life.walkers:
+				if a.walk_local and g.life.car_person_overlap(car.transform,a.root.position):
+					local_walk_overlap+=1
+					if local_walk_overlap<4:print("PLAYER WALK OVERLAP ",r.id," ",car.position," ",a.root.position)
 			distance+=Vector2(car.position.x-pos.x,car.position.z-pos.z).length()
 			max_error=maxf(max_error,absf(pos.y-route[progress].y));peak=maxf(peak,best)
 			if not car.is_on_floor():airborne+=1
@@ -150,7 +159,7 @@ func run():
 		print("EXT ",category," ",r.id," ",progress,"/",route.size()," m ",distance," lateral ",peak," height ",max_error," side ",contacts," airborne ",airborne," PASS ",ok," end ",car.position)
 		if not ok:failures.append(category+" "+r.id)
 		else:checked+=1;traveled+=distance
-	print("LIVE MATRIX ",category," passed ",checked," m ",traveled," failed ",failures," peak NPC ",peak_agents," walkers ",peak_walkers," yield ",yield_ticks," contacts ",npc_contacts," core peak ",core_peak," core moving samples ",core_moving," minimum NPC m ",min_npc," driver red waits ",driver_signal_waits," signal violations ",g.life.rubik_signal_violations)
-	var pass_all=failures.is_empty() and peak_agents>0 and npc_contacts==0 and (not respect_signals or g.life.rubik_signal_violations==0)
+	print("LIVE MATRIX ",category," passed ",checked," m ",traveled," failed ",failures," peak NPC ",peak_agents," walkers ",peak_walkers," yield ",yield_ticks," contacts ",npc_contacts," core peak ",core_peak," core moving samples ",core_moving," minimum NPC m ",min_npc," driver red waits ",driver_signal_waits," signal violations ",g.life.rubik_signal_violations," pedestrian overlap ",local_walk_overlap," north turn yields ",g.life.north_turn_yields)
+	var pass_all=failures.is_empty() and peak_agents>0 and npc_contacts==0 and local_walk_overlap==0 and (not respect_signals or g.life.rubik_signal_violations==0)
 	g.queue_free();await process_frame
 	quit(0 if pass_all else 1)

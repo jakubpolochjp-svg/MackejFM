@@ -54,6 +54,25 @@ var rubik_signal_phase_changes=0
 var rubik_signal_violations=0
 var rubik_signal_entries=[0,0,0,0]
 var rubik_signal_clearance_ticks=0
+# Local pedestrian network is separate from the legacy roadside routes.
+# All vehicle approaches are red during the game's on-demand pedestrian phase.
+var rubik_walk_enabled=true
+var rubik_walk_rows={}
+var rubik_walk_entries={}
+var rubik_walk_exits={}
+var rubik_walk_wait_ticks=0
+var rubik_walk_phase_count=0
+var rubik_walk_violations=0
+# Measured overlap of legacy loop 177's left turn with the verified
+# northbound exit (Rubikova extended S/W/E→N). Never spawn in this turn.
+const NORTH_TURN_ROUTE=177
+const NORTH_TURN_STOP=318.
+const NORTH_TURN_COMMIT=318.18
+const NORTH_TURN_CLEAR=333.
+var north_turn_yields=0
+const RUBIK_WALK_GROUP=4
+const RUBIK_WALK_ADMISSION=18.
+const RUBIK_WALK_CLEARANCE=3.
 const RUBIK_CENTER=Vector2(538.,295.)
 const CROSS_STEP=2.
 const CROSS_SAMPLES=10
@@ -78,6 +97,10 @@ class Agent:
 	var forward=Vector3.FORWARD
 	var open_route=false
 	var finished=false
+	var step_m=1.
+	var walk_local=false
+	var walk_crossing=""
+	var walk_waiting=false
 	func sample(d):
 		var s=clampf(d,0.,route.size()-1.) if open_route else fposmod(d,route.size())
 		var end_index=mini(int(s)+1,route.size()-1) if open_route else (int(s)+1)%route.size()
@@ -201,6 +224,15 @@ func initialize():
 				if idx>=rubik_route_end:continue
 				if r.controlled and (r.stopAt<0. or r.exitAt>lanes[idx].size()-2):continue
 				rubik_signal_rows[idx]=r
+	if rubik_walk_enabled and FileAccess.file_exists("res://world/rubik57_walk_lanes.fm"):
+		var walk_plan=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik57_walk_candidate.json"))
+		if typeof(walk_plan)==TYPE_DICTIONARY:
+			var begin=paths.size()
+			read_paths("rubik57_walk_lanes",paths,people_at,10)
+			for i in walk_plan.routes.size():
+				var r=walk_plan.routes[i];var idx=begin+i
+				if idx>=paths.size() or paths[idx].size()!=int(r.points) or float(r.metersPerStep)<=0.:continue
+				rubik_walk_rows[idx]=r
 	base_lane_count=lanes.size()
 	base_path_count=paths.size()
 	civilians.initialize(loader)
@@ -257,10 +289,16 @@ func spawn_person(path,offset,route_index=-1):
 	a.route=path
 	a.route_index=route_index
 	a.at=offset
+	a.order=counter
 	a.variant=counter%24
 	counter+=1
 	a.cruise=rng.randf_range(1.08,1.62)
 	a.direction=1 if counter%2 else -1
+	a.walk_local=rubik_walk_rows.has(route_index)
+	if a.walk_local:
+		var r=rubik_walk_rows[route_index]
+		a.step_m=float(r.metersPerStep)
+		a.direction=1 if offset<float(r.crossings[0].stopForward) else -1
 	a.phase=rng.randf()
 	a.root=civilians.create(a.variant)
 	a.root.position=path[offset]
@@ -281,6 +319,7 @@ func populate(people,jump,actor,parked):
 	var limit=-1
 	var at=Vector2(focus.x,focus.z)
 	var rubik_active=not people and rubik_open_enabled and at.distance_to(RUBIK_CENTER)<90.
+	var walk_active=people and rubik_walk_enabled and rubik_signal_enabled and at.distance_to(RUBIK_CENTER)<95. and focus.y>-21.
 	for zone in population_zones.values():
 		var bounds=zone.rect if people else zone.traffic_rect
 		if bounds.has_point(at):
@@ -291,6 +330,8 @@ func populate(people,jump,actor,parked):
 	var radius=(55. if economy else 84.) if people else (112. if economy else 168.)
 	for i in range(list.size()-1,-1,-1):
 		var a=list[i]
+		# Do not despawn a committed crossing user on a moving focus.
+		if people and a.walk_local and a.walk_crossing!="":continue
 		if list.size()>max_count or a.root.position.distance_squared_to(focus)>(radius+30.)*(radius+30.):
 			list.remove_at(i)
 			if people:a.root.queue_free()
@@ -308,7 +349,13 @@ func populate(people,jump,actor,parked):
 		for z in range(lo.y,hi.y+1):
 			for ref in index.get(Vector2i(x,z),[]):
 				var candidate_route=routes[ref.x]
+				if not people and ref.x==NORTH_TURN_ROUTE and ref.y>=NORTH_TURN_STOP-2. and ref.y<=NORTH_TURN_CLEAR+2.:continue
 				var p=candidate_route[ref.y]
+				if people and rubik_walk_rows.has(ref.x):
+					if not walk_active:continue
+					var r=rubik_walk_rows[ref.x]
+					# Only spawn outside the first/last crossing approach.
+					if ref.y>=float(r.crossings[0].stopForward)-2. and ref.y<=float(r.crossings[-1].stopReverse)+2.:continue
 				if not people and is_rubik_route(ref.x):
 					# Only populate a directed segment near Rubikova, with its
 					# far endpoint currently beyond the normal removal radius.
@@ -321,7 +368,12 @@ func populate(people,jump,actor,parked):
 				if d>radius*radius or d<(36. if jump else radius*radius*.55):continue
 				options.append(Vector3(ref.x,ref.y,d))
 	if options.is_empty():return
-	if rubik_active:
+	if walk_active:
+		options.sort_custom(func(a,b):
+			var x=rubik_walk_rows.has(int(a.x));var y=rubik_walk_rows.has(int(b.x))
+			if x!=y:return x
+			return a.z<b.z)
+	elif rubik_active:
 		options.sort_custom(func(a,b):
 			var x=is_rubik_route(int(a.x));var y=is_rubik_route(int(b.x))
 			if x!=y:return x
@@ -333,6 +385,12 @@ func populate(people,jump,actor,parked):
 	var budget=max_count if jump else 2
 	for candidate in options:
 		var route_index=int(candidate.x)
+		if people and rubik_walk_rows.has(route_index):
+			var same=false;var local_count=0
+			for a in walkers:
+				if a.walk_local:local_count+=1
+				if a.route_index==route_index:same=true
+			if same or local_count>=(3 if economy else 4):continue
 		if not people and (car_zones.has(route_index) or is_rubik_route(route_index)):
 			var same=0
 			for a in vehicles:
@@ -577,6 +635,19 @@ func predict_bus_crossings():
 func rubik_green(group:int)->bool:
 	return not rubik_signal_enabled or (rubik_signal_state==0 and rubik_signal_group==group)
 
+func rubik_walk_green()->bool:
+	return rubik_signal_enabled and rubik_signal_group==RUBIK_WALK_GROUP and rubik_signal_state==0
+
+func rubik_walk_demand()->bool:
+	for a in walkers:
+		if a.walk_local and (a.walk_waiting or a.walk_crossing!=""):return true
+	return false
+
+func rubik_walk_clear()->bool:
+	for a in walkers:
+		if a.walk_local and a.walk_crossing!="":return false
+	return true
+
 func rubik_clear()->bool:
 	for a in vehicles:
 		if not a.open_route or not rubik_signal_rows.has(a.route_index):continue
@@ -584,19 +655,63 @@ func rubik_clear()->bool:
 		if r.controlled and a.at>float(r.commitAt) and a.at<float(r.exitAt):return false
 	return true
 
-func update_rubik_signal(dt:float):
+func rubik_player_crossing_clear(pose)->bool:
+	if pose==null or Vector2(pose.origin.x,pose.origin.z).distance_to(RUBIK_CENTER)>60. or pose.origin.y<-20.:return true
+	# A stationary or moving player actually occupying a zebra prevents
+	# admitting a new pedestrian phase. Do not treat a nearby refuge as road.
+	for idx in rubik_walk_rows:
+		var r=rubik_walk_rows[idx]
+		for c in r.crossings:
+			for i in range(ceili(c.enter),floori(c.exit)+1):
+				if car_person_overlap(pose,paths[idx][i]):return false
+	return true
+
+func update_rubik_signal(dt:float,player_pose=null):
 	if rubik_signal_rows.is_empty() or not rubik_signal_enabled:return
 	rubik_signal_elapsed+=dt
-	if rubik_signal_state==0 and rubik_signal_elapsed>=18.:
+	if rubik_signal_group==RUBIK_WALK_GROUP:
+		# No admission during clearance; walkers already committed retain
+		# their protected exit. Lower tunnel routes are never signal gated.
+		if rubik_signal_state==0 and rubik_signal_elapsed>=RUBIK_WALK_ADMISSION:
+			rubik_signal_state=2;rubik_signal_elapsed=0.
+		elif rubik_signal_state==2 and rubik_signal_elapsed>=RUBIK_WALK_CLEARANCE:
+			if rubik_walk_clear() and rubik_clear():
+				rubik_signal_group=0;rubik_signal_state=0;rubik_signal_elapsed=0.;rubik_signal_phase_changes+=1
+			else:rubik_signal_clearance_ticks+=1
+	elif rubik_signal_state==0 and rubik_signal_elapsed>=18.:
 		rubik_signal_state=1;rubik_signal_elapsed=0.
 	elif rubik_signal_state==1 and rubik_signal_elapsed>=3.:
 		rubik_signal_state=2;rubik_signal_elapsed=0.
 	elif rubik_signal_state==2 and rubik_signal_elapsed>=3.:
-		if rubik_clear():
-			rubik_signal_group=(rubik_signal_group+1)%4;rubik_signal_phase_changes+=1
+		if rubik_clear() and rubik_walk_clear():
+			if rubik_signal_group==3 and rubik_walk_enabled and rubik_walk_demand():
+				if not rubik_player_crossing_clear(player_pose):
+					rubik_signal_clearance_ticks+=1
+					return
+				rubik_signal_group=RUBIK_WALK_GROUP;rubik_walk_phase_count+=1
+			else:rubik_signal_group=(rubik_signal_group+1)%4
+			rubik_signal_phase_changes+=1
 			rubik_signal_state=0;rubik_signal_elapsed=0.
 		else:rubik_signal_clearance_ticks+=1
 	if is_instance_valid(rubik_signal_visual):rubik_signal_visual.set_game_state(rubik_signal_group,rubik_signal_state)
+
+# The documented legacy turn crosses the northbound approach. Check
+# real same-level outgoing poses in the approach corridor before a new
+# turn commits; once committed permit the turn to clear normally.
+func north_outbound_approaching(pose:Transform3D)->bool:
+	var p=pose.origin
+	if absf(p.y+13.5)>3.5:return false
+	var d=Vector2(p.x-507.,p.z-212.)
+	var forward=Vector2(-pose.basis.z.x,-pose.basis.z.z).normalized()
+	var exit_dir=Vector2(-.43,-.902)
+	return forward.dot(exit_dir)>.55 and d.dot(exit_dir)>-38. and d.dot(exit_dir)<7. and absf(d.dot(Vector2(exit_dir.y,-exit_dir.x)))<5.5
+
+func north_turn_should_yield(a,player_pose)->bool:
+	if a.route_index!=NORTH_TURN_ROUTE or a.at<NORTH_TURN_STOP-25. or a.at>NORTH_TURN_COMMIT:return false
+	if player_pose!=null and north_outbound_approaching(player_pose):return true
+	for b in vehicles:
+		if b!=a and north_outbound_approaching(b.root.transform):return true
+	return false
 
 func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	# Exact overlapping legacy samples permit a continuous route-index
@@ -611,6 +726,10 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var dir=a.forward
 	var limit=minf(a.cruise,crossing_limits.get(a,INF))
 	var signal_stop=INF;var signal_row=null
+	if north_turn_should_yield(a,parked_pose):
+		signal_stop=NORTH_TURN_STOP
+		limit=minf(limit,maxf(0.,(signal_stop-a.at)*.85))
+		north_turn_yields+=1
 	if a.open_route and rubik_signal_enabled and rubik_signal_rows.has(a.route_index):
 		signal_row=rubik_signal_rows[a.route_index]
 		if signal_row.controlled and not rubik_green(int(signal_row.group)) and a.at<=float(signal_row.commitAt):
@@ -679,6 +798,8 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var stop=(precise_player_overlap(target,parked_pose) if creep else overlaps(target,parked_pose)) if parked_pose!=null else target.origin.distance_squared_to(parked)<27.
 	if not player_in_car and target.origin.distance_squared_to(actor)<8.:stop=true
 	if external_bus!=null and bus_overlap(target,external_bus.pose):stop=true
+	for b in walkers:
+		if b.walk_local and target.origin.distance_squared_to(b.root.position)<18. and car_person_overlap(target,b.root.position):stop=true
 	for b in vehicles:
 		if b!=a and target.origin.distance_squared_to(b.root.position)<36. and overlaps(target,b.root.transform):
 			stop=true
@@ -699,21 +820,88 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 		a.near=near
 		a.view.mesh=fleet[a.variant][int(near)]
 
-func move_person(a,dt,actor,parked):
+# Conservative physical footprint of a vehicle and a local pedestrian
+# capsule, on the same road level. A crossing phase alone is not permission
+# to walk through a parked or non-compliant vehicle.
+func car_person_overlap(pose:Transform3D,p:Vector3)->bool:
+	var local=pose.affine_inverse()*p
+	return absf(local.y)<1.65 and absf(local.x)<1.20 and absf(local.z)<2.48
+
+func walk_blocked(a,p:Vector3,actor:Vector3,parked:Vector3,parked_pose)->bool:
+	if p.distance_squared_to(actor)<.65: return true
+	if parked_pose!=null:
+		if car_person_overlap(parked_pose,p):return true
+	elif p.distance_squared_to(parked)<2.5:return true
+	if external_bus!=null and bus_contains(external_bus.pose,p):return true
+	for car in vehicles:
+		if p.distance_squared_to(car.root.position)<18. and car_person_overlap(car.root.transform,p):return true
+	return false
+
+# Advance a metric distance along the actual shifted polyline, even
+# through bends where the individual interval is not exactly 0.5 m.
+func walk_distance_index(a,distance:float)->float:
+	var at:float=a.at
+	while distance>.000001:
+		var vertex=mini(floori(at)+1,a.route.size()-1) if a.direction>0 else maxi(ceili(at)-1,0)
+		if absf(at-vertex)<.000001:return float(vertex)
+		var gap=a.sample(at).distance_to(a.route[vertex])
+		if gap>distance:return lerpf(at,float(vertex),distance/gap)
+		at=float(vertex);distance-=gap
+	return at
+
+func advance_rubik_walk(a,dt,actor,parked,parked_pose)->bool:
+	var old:float=a.at
+	var next=walk_distance_index(a,a.cruise*dt)
+	var row=rubik_walk_rows[a.route_index]
+	var entering="";var exiting=false
+	a.walk_waiting=false
+	for c in row.crossings:
+		var start=float(c.stopForward) if a.direction>0 else float(c.stopReverse)
+		var end=float(c.stopReverse) if a.direction>0 else float(c.stopForward)
+		if a.walk_crossing==String(c.id):
+			if (next-end)*a.direction>=0.:exiting=true
+			break
+		if (old-start)*a.direction<=.00001 and (next-start)*a.direction>0.:
+			if not rubik_walk_green():
+				next=start;a.walk_waiting=true;rubik_walk_wait_ticks+=1
+			else:entering=String(c.id)
+			break
+	if a.wait>0.:
+		a.wait-=dt
+		return false
+	# On a crossing yield to an actual vehicle footprint; do not make a
+	# committed walker wait merely because the player walks alongside it.
+	if walk_blocked(a,a.sample(next),actor if a.walk_crossing=="" else Vector3.INF,parked,parked_pose):return false
+	if entering!="":
+		if not rubik_walk_green():rubik_walk_violations+=1
+		a.walk_crossing=entering
+		rubik_walk_entries[entering]=int(rubik_walk_entries.get(entering,0))+1
+	if exiting:
+		rubik_walk_exits[a.walk_crossing]=int(rubik_walk_exits.get(a.walk_crossing,0))+1
+		a.walk_crossing=""
+	a.at=next
+	if a.at<=0. or a.at>=a.route.size()-1.:
+		a.direction*=-1;a.wait=rng.randf_range(.8,2.4)
+	return absf(a.at-old)>.0001
+
+func move_person(a,dt,actor,parked,parked_pose=null):
 	var p=a.root.position
 	var blocked=p.distance_squared_to(actor)<1.9 or p.distance_squared_to(parked)<6.6
 	if external_bus!=null and bus_contains(external_bus.pose,a.sample(clampf(a.at+a.direction*a.cruise*dt,0.,a.route.size()-1.))):blocked=true
-	if a.wait>0:a.wait-=dt
+	var local_moving=false
+	if a.walk_local:
+		local_moving=advance_rubik_walk(a,dt,actor,parked,parked_pose)
+	elif a.wait>0:a.wait-=dt
 	elif not blocked:
 		a.at+=a.direction*a.cruise*dt
 		if a.at<=0 or a.at>=a.route.size()-1:
 			a.at=clampf(a.at,0,a.route.size()-1.)
 			a.direction*= -1
 			a.wait=rng.randf_range(.8,2.4)
-	var dir=a.sample(clampf(a.at+a.direction*.85,0,a.route.size()-1.))-a.sample(a.at)
+	var dir=a.sample(clampf(a.at+a.direction*.85/a.step_m,0,a.route.size()-1.))-a.sample(a.at)
 	if dir.length_squared()>.01:a.root.rotation.y=lerp_angle(a.root.rotation.y,atan2(dir.x,dir.z),minf(1,dt*6.))
 	a.root.position=a.sample(a.at)
-	var moving=not blocked and a.wait<=0
+	var moving=local_moving if a.walk_local else (not blocked and a.wait<=0)
 	a.phase+=dt*(a.cruise/1.53 if moving else .4)
 	if elapsed>=a.next_pose:
 		civilians.pose(a.root,a.variant,a.phase,moving)
@@ -743,7 +931,7 @@ func set_population_enabled(value:bool):
 func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.,height_at:Callable=Callable(),bus_data=null):
 	focus=point
 	external_bus=bus_data
-	update_rubik_signal(dt)
+	update_rubik_signal(dt,parked_pose)
 	if not population_enabled:return
 	elapsed+=dt
 	var jump=anchor.distance_squared_to(focus)>65*65
@@ -764,7 +952,7 @@ func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.
 		if parked_pose!=null:predict_player_crossings(parked_pose,player_speed,height_at)
 		predict_bus_crossings()
 	for a in vehicles:move_car(a,dt,actor,parked,train,parked_pose,player_speed)
-	for a in walkers:move_person(a,dt,actor,parked)
+	for a in walkers:move_person(a,dt,actor,parked,parked_pose)
 
 func _exit_tree():
 	for a in pool:a.root.free()

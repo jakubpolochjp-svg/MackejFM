@@ -1,0 +1,162 @@
+{
+  "source": "Four stage51 physically driven walking journeys and actual Godot ray heights. Candidate only, not runtime. Each 0.5m sample and all ten real public crossings marked for a separate simulated pedestrian phase.",
+  "sha256": "3127f0d6de21c540b5ffab6d6e422f225b490c8107cdc2d4a43f565ffab60c13",
+  "crossingsCovered": [
+    "NE_inner",
+    "NE_outer",
+    "NW_inner",
+    "NW_outer",
+    "N_main",
+    "SE_inner",
+    "SE_outer",
+    "SW_inner",
+    "SW_outer",
+    "S_main"
+  ],
+  "routes": [
+    {
+      "id": "journey_west_north_south",
+      "points": 220,
+      "lengthM": 109.32280137012279,
+      "metersPerStep": 0.4991908738361771,
+      "crossings": [
+        {
+          "id": "NW_outer",
+          "enter": 53.21360777477729,
+          "exit": 65.04178940412504,
+          "stopForward": 52.111824811933104,
+          "stopReverse": 66.14357236696922,
+          "lengthM": 5.904520323447123
+        },
+        {
+          "id": "NW_inner",
+          "enter": 79.07398205528546,
+          "exit": 91.76137820753044,
+          "stopForward": 77.97219909244127,
+          "stopReverse": 92.86316117037462,
+          "lengthM": 6.333432371944923
+        },
+        {
+          "id": "SW_inner",
+          "enter": 122.65654647625543,
+          "exit": 139.26266956774467,
+          "stopForward": 121.55476351341125,
+          "stopReverse": 140.36445253058884,
+          "lengthM": 8.289625097071628
+        },
+        {
+          "id": "SW_outer",
+          "enter": 153.42535623139284,
+          "exit": 166.002812621461,
+          "stopForward": 152.32357326854867,
+          "stopReverse": 167.10459558430517,
+          "lengthM": 6.278551445994523
+        }
+      ]
+    },
+    {
+      "id": "journey_east_north_south",
+      "points": 193,
+      "lengthM": 96.00383355229765,
+      "metersPerStep": 0.5000199664182169,
+      "crossings": [
+        {
+          "id": "NE_outer",
+          "enter": 37.84026700707867,
+          "exit": 47.65386163146914,
+          "stopForward": 36.740310931444725,
+          "stopReverse": 48.75381770710309,
+          "lengthM": 4.906993254529713
+        },
+        {
+          "id": "NE_inner",
+          "enter": 56.790871396093245,
+          "exit": 75.2906383631749,
+          "stopForward": 55.6909153204593,
+          "stopReverse": 76.39059443880885,
+          "lengthM": 9.250252857625014
+        },
+        {
+          "id": "SE_inner",
+          "enter": 97.89942308293796,
+          "exit": 113.9243658654334,
+          "stopForward": 96.79946700730402,
+          "stopReverse": 115.02432194106734,
+          "lengthM": 8.012791351957219
+        },
+        {
+          "id": "SE_outer",
+          "enter": 122.99456774705689,
+          "exit": 132.79401166077471,
+          "stopForward": 121.89461167142295,
+          "stopReverse": 133.89396773640865,
+          "lengthM": 4.899917616654385
+        }
+      ]
+    },
+    {
+      "id": "journey_north_west_east",
+      "points": 171,
+      "lengthM": 85.04685705035061,
+      "metersPerStep": 0.5002756297079448,
+      "crossings": [
+        {
+          "id": "NW_outer",
+          "enter": 53.09822383427766,
+          "exit": 64.90075822295879,
+          "stopForward": 51.99882988554367,
+          "stopReverse": 66.00015217169278,
+          "lengthM": 5.904520323447123
+        },
+        {
+          "id": "N_main",
+          "enter": 82.07291954168684,
+          "exit": 110.30309687607074,
+          "stopForward": 80.97352559295285,
+          "stopReverse": 111.40249082480473,
+          "lengthM": 14.122869742725854
+        },
+        {
+          "id": "NE_outer",
+          "enter": 122.37053324728369,
+          "exit": 132.1791126845718,
+          "stopForward": 121.2711392985497,
+          "stopReverse": 133.2785066333058,
+          "lengthM": 4.906993254529709
+        }
+      ]
+    },
+    {
+      "id": "journey_south_west_east",
+      "points": 183,
+      "lengthM": 90.7516570370466,
+      "metersPerStep": 0.4986354782255308,
+      "crossings": [
+        {
+          "id": "SW_outer",
+          "enter": 53.05630208306763,
+          "exit": 65.6477676328871,
+          "stopForward": 51.95329192029851,
+          "stopReverse": 66.75077779565622,
+          "lengthM": 6.278551445994527
+        },
+        {
+          "id": "S_main",
+          "enter": 78.11108592062803,
+          "exit": 103.99296413487683,
+          "stopForward": 77.0080757578589,
+          "stopReverse": 105.09597429764595,
+          "lengthM": 12.9056227207369
+        },
+        {
+          "id": "SE_outer",
+          "enter": 112.80288502769662,
+          "exit": 122.62953762388068,
+          "stopForward": 111.6998748649275,
+          "stopReverse": 123.7325477866498,
+          "lengthM": 4.899917616654392
+        }
+      ]
+    }
+  ]
+}
