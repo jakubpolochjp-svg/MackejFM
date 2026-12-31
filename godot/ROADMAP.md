@@ -6,6 +6,9 @@ Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a ná
 ## Pracovní etapa 57 – živá pěší síť
 Všech 10 skutečných přechodů, čtyři souvislé pěší trasy, dvě oddělené stopy na sdílených úsecích s fyzickým podložením a ověřeným odstupem. Samostatná simulovaná pěší fáze a skutečná kontrola obsazení před rozjezdem aut. Dva bezpečně přesunuté stožáry dle projektových symbolů s ověřeným podkladem. Po kompletní jízdní matici, grafickém běhu a čistém ZIP importu vydat hratelnou větev. Nově ověřena samostatná PDPS opěrných zdí Rubikovy z 11/2018: přesné geometrické výkresy pro registraci a nápravu výšek/povrchů proti současné scéně. Dále dokončit plynulé východní/západní napojení. Bez tvrzení o aktuálním reálném programu řízení, as-built přesnosti a FPS na Windows.
 
+## Příprava 58 – ověřené půdorysy všech čtyř zdí a skutečné grafické vady
+PDPS 11/2018, dva výkresy po 21 kontrolních křížích, 0,005 m RMS registrace vůči vlastní projektové mřížce. Čtyři plochy zdí 721,25 m² proti legendě 722 m². V reálném renderu nalezeny viditelné tmavé fragmenty starého podhledu vystupující nad vozovku: přesná identifikace povrchu 13, oříznout jen nepotřebnou část ve vizuálu i případné odpovídající kolizi a zachovat skutečný podhled. Samostatně dokončit východ/západ provoz; před další zónou vizuální a fyzické kontroly.
+
 ## Etapa 56 – funkční řízení NPC na Rubikově
 Deset stop čar z veřejného CAD, samostatný spodní průtah, čtyři oddělené simulované směrové fáze, skutečná kontrola uvolnění. Dlouhodobá regrese protisměrů. Dále přesnější fyzická poloha semaforů mimo chodníky, skutečné lokální pěší trasy se samostatnou bezpečnou herní fází, východní/západní napojení městského provozu. Žádné tvrzení o aktuálním reálném programu řízení.
 

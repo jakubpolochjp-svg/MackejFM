@@ -63,6 +63,13 @@ var rubik_walk_exits={}
 var rubik_walk_wait_ticks=0
 var rubik_walk_phase_count=0
 var rubik_walk_violations=0
+# Measured overlap of legacy loop 177's left turn with the verified
+# northbound exit (Rubikova extended S/W/E→N). Never spawn in this turn.
+const NORTH_TURN_ROUTE=177
+const NORTH_TURN_STOP=318.
+const NORTH_TURN_COMMIT=318.18
+const NORTH_TURN_CLEAR=333.
+var north_turn_yields=0
 const RUBIK_WALK_GROUP=4
 const RUBIK_WALK_ADMISSION=18.
 const RUBIK_WALK_CLEARANCE=3.
@@ -342,6 +349,7 @@ func populate(people,jump,actor,parked):
 		for z in range(lo.y,hi.y+1):
 			for ref in index.get(Vector2i(x,z),[]):
 				var candidate_route=routes[ref.x]
+				if not people and ref.x==NORTH_TURN_ROUTE and ref.y>=NORTH_TURN_STOP-2. and ref.y<=NORTH_TURN_CLEAR+2.:continue
 				var p=candidate_route[ref.y]
 				if people and rubik_walk_rows.has(ref.x):
 					if not walk_active:continue
@@ -687,6 +695,24 @@ func update_rubik_signal(dt:float,player_pose=null):
 		else:rubik_signal_clearance_ticks+=1
 	if is_instance_valid(rubik_signal_visual):rubik_signal_visual.set_game_state(rubik_signal_group,rubik_signal_state)
 
+# The documented legacy turn crosses the northbound approach. Check
+# real same-level outgoing poses in the approach corridor before a new
+# turn commits; once committed permit the turn to clear normally.
+func north_outbound_approaching(pose:Transform3D)->bool:
+	var p=pose.origin
+	if absf(p.y+13.5)>3.5:return false
+	var d=Vector2(p.x-507.,p.z-212.)
+	var forward=Vector2(-pose.basis.z.x,-pose.basis.z.z).normalized()
+	var exit_dir=Vector2(-.43,-.902)
+	return forward.dot(exit_dir)>.55 and d.dot(exit_dir)>-38. and d.dot(exit_dir)<7. and absf(d.dot(Vector2(exit_dir.y,-exit_dir.x)))<5.5
+
+func north_turn_should_yield(a,player_pose)->bool:
+	if a.route_index!=NORTH_TURN_ROUTE or a.at<NORTH_TURN_STOP-25. or a.at>NORTH_TURN_COMMIT:return false
+	if player_pose!=null and north_outbound_approaching(player_pose):return true
+	for b in vehicles:
+		if b!=a and north_outbound_approaching(b.root.transform):return true
+	return false
+
 func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	# Exact overlapping legacy samples permit a continuous route-index
 	# handoff; transform and velocity stay unchanged on the switching tick.
@@ -700,6 +726,10 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var dir=a.forward
 	var limit=minf(a.cruise,crossing_limits.get(a,INF))
 	var signal_stop=INF;var signal_row=null
+	if north_turn_should_yield(a,parked_pose):
+		signal_stop=NORTH_TURN_STOP
+		limit=minf(limit,maxf(0.,(signal_stop-a.at)*.85))
+		north_turn_yields+=1
 	if a.open_route and rubik_signal_enabled and rubik_signal_rows.has(a.route_index):
 		signal_row=rubik_signal_rows[a.route_index]
 		if signal_row.controlled and not rubik_green(int(signal_row.group)) and a.at<=float(signal_row.commitAt):
