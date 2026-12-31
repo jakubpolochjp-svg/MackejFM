@@ -1,0 +1,78 @@
+{
+  "source": "Three isolated erroneous north generic deck and girder components outside M7 slab; 560 actual independent underlying support pairs, 491 actual projection pairs, no missing support; original source packed files unchanged.",
+  "support": {
+    "checked": 560,
+    "maxDropM": 0.146281242370605,
+    "minDropM": 0.0639810562133789,
+    "oldDeckHits": 560
+  },
+  "projection": {
+    "checked": 491,
+    "maxDropM": 0.142975807189941
+  },
+  "assets": {
+    "deck": {
+      "source": "rubik_adjusted_decks.fm",
+      "sourceSHA256": "ecdd9463743641a7496d6e003dbd54b521ff105e8f61355d3dcddc57145546d6",
+      "output": "rubik81_adjusted_decks.fm",
+      "outputSHA256": "c81fc4e6c96e7a699bd6fc07f8935f999ca10cb929a2d86a1fd679dd7d2c6d06",
+      "removedTriangles": 140,
+      "unchangedTriangles": 7710,
+      "unchangedOtherFields": true
+    },
+    "outer": {
+      "source": "rubik54_deck_outer.fm",
+      "sourceSHA256": "b9e22a3b3dfebb7870dd40ac5ce9518f034b7c594b06575c52b3d9dc19e18c81",
+      "output": "rubik81_deck_outer.fm",
+      "outputSHA256": "a7ca785eefc4f9ac52368d5c301d4b874aa05762cd94a62f6a9e976ada42bfee",
+      "removedTriangles": 140,
+      "unchangedTriangles": 7535,
+      "unchangedOtherFields": true
+    },
+    "girders": {
+      "source": "rubik_adjusted_girders.fm",
+      "sourceSHA256": "53e09d378c8026c6ebd5540af98915be0c6cccb847a15090162035baaae9a529",
+      "output": "rubik81_adjusted_girders.fm",
+      "outputSHA256": "9e1b20a308b3623e3cce3d86aa141c1728d3d5556600bca261f3d1ec041efa29",
+      "removedTriangles": 316,
+      "unchangedTriangles": 22784,
+      "unchangedOtherFields": true
+    },
+    "paint": {
+      "source": "rubik50_cad_paint.fm",
+      "sourceSHA256": "04a266da7dd02ec5709ffb0bccfc4d1e723f6f64210fd7dcc4318c903efa9c3c",
+      "output": "rubik81_cad_paint.fm",
+      "outputSHA256": "56cb72f7bab1b96de6ab110844a5e79ec8ed5bc2e992db9b893cf7e94baa38a2",
+      "changedVertices": 1077,
+      "affectedTriangles": 359,
+      "unchangedTriangles": 18442,
+      "maxDownwardM": 0.14131152343753683,
+      "maxUpwardM": 1.2207036093059287e-07,
+      "exactXZ": true,
+      "indicesColorsUVUnchanged": true
+    },
+    "traffic": {
+      "source": "rubik59_traffic.fm",
+      "sourceSHA256": "dd58517573021349514ce01e0668608f0ea5cb10543017fef41e94aa732b1573",
+      "output": "rubik81_traffic.fm",
+      "outputSHA256": "2d44160a3eeea5a09d1362c381afccf8e67a358d0c0a3d02fad58aa910d54977",
+      "routes": 14,
+      "points": 15844,
+      "changedPoints": 111,
+      "changedRouteIndices": [
+        4,
+        5,
+        6,
+        7,
+        10,
+        12
+      ],
+      "maxDownwardM": 0.14114873504640713,
+      "maxUpwardM": 0.0005672683715864935,
+      "exactXZ": true,
+      "pointCountsUnchanged": true,
+      "handoffsExact": 14,
+      "originalStopIndicesUnchanged": true
+    }
+  }
+}

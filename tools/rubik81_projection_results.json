@@ -1,0 +1,5901 @@
+{
+	"checked": 491,
+	"failures": [],
+	"maxUnderlyingDropM": 0.142975807189941,
+	"minUnderlyingDropM": 0.0,
+	"rows": [
+		{
+			"deltaM": 0.123734474182129,
+			"oldDeckHit": true,
+			"oldY": -14.8273992538452,
+			"query": 0,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9511337280273,
+			"xz": [
+				516.429443359375,
+				239.920974731445
+			]
+		},
+		{
+			"deltaM": 0.122384071350098,
+			"oldDeckHit": true,
+			"oldY": -14.8324365615845,
+			"query": 1,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9548206329346,
+			"xz": [
+				516.582275390625,
+				239.974945068359
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -14.9498338699341,
+			"query": 2,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9498338699341,
+			"xz": [
+				516.537536621094,
+				239.861465454102
+			]
+		},
+		{
+			"deltaM": 0.12358570098877,
+			"oldDeckHit": true,
+			"oldY": -14.831823348999,
+			"query": 3,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9554090499878,
+			"xz": [
+				516.468688964844,
+				240.020645141602
+			]
+		},
+		{
+			"deltaM": 0.135547637939453,
+			"oldDeckHit": true,
+			"oldY": -14.8376684188843,
+			"query": 4,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9732160568237,
+			"xz": [
+				514.741516113281,
+				241.131576538086
+			]
+		},
+		{
+			"deltaM": 0.134762763977051,
+			"oldDeckHit": true,
+			"oldY": -14.8393058776855,
+			"query": 5,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9740686416626,
+			"xz": [
+				514.864562988281,
+				241.108734130859
+			]
+		},
+		{
+			"deltaM": 0.12076473236084,
+			"oldDeckHit": true,
+			"oldY": -14.8392715454102,
+			"query": 6,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.960036277771,
+			"xz": [
+				514.715393066406,
+				240.725967407227
+			]
+		},
+		{
+			"deltaM": 0.132702827453613,
+			"oldDeckHit": true,
+			"oldY": -14.8273992538452,
+			"query": 7,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9601020812988,
+			"xz": [
+				514.600891113281,
+				240.772033691406
+			]
+		},
+		{
+			"deltaM": 0.136387825012207,
+			"oldDeckHit": true,
+			"oldY": -14.847695350647,
+			"query": 8,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9840831756592,
+			"xz": [
+				516.758850097656,
+				240.756988525391
+			]
+		},
+		{
+			"deltaM": 0.137304306030273,
+			"oldDeckHit": true,
+			"oldY": -14.8472080230713,
+			"query": 9,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9845123291016,
+			"xz": [
+				516.881591796875,
+				240.734191894531
+			]
+		},
+		{
+			"deltaM": 0.126830101013184,
+			"oldDeckHit": true,
+			"oldY": -14.8273992538452,
+			"query": 10,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9542293548584,
+			"xz": [
+				513.340270996094,
+				241.279159545898
+			]
+		},
+		{
+			"deltaM": 0.0947704315185547,
+			"oldDeckHit": true,
+			"oldY": -14.858323097229,
+			"query": 11,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9530935287476,
+			"xz": [
+				513.219848632812,
+				241.327590942383
+			]
+		},
+		{
+			"deltaM": 0.125407218933105,
+			"oldDeckHit": true,
+			"oldY": -14.8310222625732,
+			"query": 12,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9564294815063,
+			"xz": [
+				513.251647949219,
+				241.408218383789
+			]
+		},
+		{
+			"deltaM": 0.126455307006836,
+			"oldDeckHit": true,
+			"oldY": -14.8321142196655,
+			"query": 13,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9585695266724,
+			"xz": [
+				513.381652832031,
+				241.384078979492
+			]
+		},
+		{
+			"deltaM": 0.130393028259277,
+			"oldDeckHit": true,
+			"oldY": -14.8725414276123,
+			"query": 14,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0029344558716,
+			"xz": [
+				515.048889160156,
+				241.91764831543
+			]
+		},
+		{
+			"deltaM": 0.129803657531738,
+			"oldDeckHit": true,
+			"oldY": -14.8731508255005,
+			"query": 15,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0029544830322,
+			"xz": [
+				515.161987304688,
+				241.872131347656
+			]
+		},
+		{
+			"deltaM": 0.13526725769043,
+			"oldDeckHit": true,
+			"oldY": -14.8646965026855,
+			"query": 16,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.999963760376,
+			"xz": [
+				516.919555664062,
+				241.164794921875
+			]
+		},
+		{
+			"deltaM": 0.135465621948242,
+			"oldDeckHit": true,
+			"oldY": -14.8644037246704,
+			"query": 17,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9998693466187,
+			"xz": [
+				516.942504882812,
+				241.155548095703
+			]
+		},
+		{
+			"deltaM": 0.13530445098877,
+			"oldDeckHit": true,
+			"oldY": -14.8641338348389,
+			"query": 18,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9994382858276,
+			"xz": [
+				516.914245605469,
+				241.151321411133
+			]
+		},
+		{
+			"deltaM": 0.119607925415039,
+			"oldDeckHit": true,
+			"oldY": -14.8787994384766,
+			"query": 19,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9984073638916,
+			"xz": [
+				513.6708984375,
+				242.472229003906
+			]
+		},
+		{
+			"deltaM": 0.120264053344727,
+			"oldDeckHit": true,
+			"oldY": -14.8787994384766,
+			"query": 20,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9990634918213,
+			"xz": [
+				513.791870117188,
+				242.423538208008
+			]
+		},
+		{
+			"deltaM": 0.128025054931641,
+			"oldDeckHit": true,
+			"oldY": -14.8844261169434,
+			"query": 21,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.012451171875,
+			"xz": [
+				515.261779785156,
+				242.128143310547
+			]
+		},
+		{
+			"deltaM": 0.128870010375977,
+			"oldDeckHit": true,
+			"oldY": -14.8809289932251,
+			"query": 22,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0097990036011,
+			"xz": [
+				515.123046875,
+				242.107376098633
+			]
+		},
+		{
+			"deltaM": 0.127128601074219,
+			"oldDeckHit": true,
+			"oldY": -14.8882570266724,
+			"query": 23,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0153856277466,
+			"xz": [
+				515.188537597656,
+				242.274810791016
+			]
+		},
+		{
+			"deltaM": 0.126735687255859,
+			"oldDeckHit": true,
+			"oldY": -14.8898515701294,
+			"query": 24,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0165872573853,
+			"xz": [
+				515.310119628906,
+				242.252197265625
+			]
+		},
+		{
+			"deltaM": 0.11894416809082,
+			"oldDeckHit": true,
+			"oldY": -14.8823766708374,
+			"query": 25,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0013208389282,
+			"xz": [
+				513.702026367188,
+				242.551177978516
+			]
+		},
+		{
+			"deltaM": 0.119396209716797,
+			"oldDeckHit": true,
+			"oldY": -14.8834829330444,
+			"query": 26,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0028791427612,
+			"xz": [
+				513.832702636719,
+				242.526885986328
+			]
+		},
+		{
+			"deltaM": 0.129358291625977,
+			"oldDeckHit": true,
+			"oldY": -14.8787994384766,
+			"query": 27,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0081577301025,
+			"xz": [
+				515.211669921875,
+				241.999496459961
+			]
+		},
+		{
+			"deltaM": 0.129376411437988,
+			"oldDeckHit": true,
+			"oldY": -14.8787994384766,
+			"query": 28,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0081758499146,
+			"xz": [
+				515.104064941406,
+				242.058700561523
+			]
+		},
+		{
+			"deltaM": 0.12935733795166,
+			"oldDeckHit": true,
+			"oldY": -14.9162244796753,
+			"query": 29,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.045581817627,
+			"xz": [
+				517.426940917969,
+				242.452484130859
+			]
+		},
+		{
+			"deltaM": 0.130021095275879,
+			"oldDeckHit": true,
+			"oldY": -14.9174900054932,
+			"query": 30,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.047511100769,
+			"xz": [
+				517.567321777344,
+				242.473495483398
+			]
+		},
+		{
+			"deltaM": 0.135271072387695,
+			"oldDeckHit": true,
+			"oldY": -14.8778009414673,
+			"query": 31,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.013072013855,
+			"xz": [
+				517.170715332031,
+				241.467575073242
+			]
+		},
+		{
+			"deltaM": 0.134383201599121,
+			"oldDeckHit": true,
+			"oldY": -14.8778009414673,
+			"query": 32,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0121841430664,
+			"xz": [
+				517.043212890625,
+				241.478622436523
+			]
+		},
+		{
+			"deltaM": 0.126885414123535,
+			"oldDeckHit": true,
+			"oldY": -14.925500869751,
+			"query": 33,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0523862838745,
+			"xz": [
+				517.519592285156,
+				242.687606811523
+			]
+		},
+		{
+			"deltaM": 0.127886772155762,
+			"oldDeckHit": true,
+			"oldY": -14.925500869751,
+			"query": 34,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0533876419067,
+			"xz": [
+				517.647338867188,
+				242.676544189453
+			]
+		},
+		{
+			"deltaM": 0.120180130004883,
+			"oldDeckHit": true,
+			"oldY": -14.9143199920654,
+			"query": 35,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0345001220703,
+			"xz": [
+				515.421081542969,
+				242.86946105957
+			]
+		},
+		{
+			"deltaM": 0.119381904602051,
+			"oldDeckHit": true,
+			"oldY": -14.9164133071899,
+			"query": 36,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.035795211792,
+			"xz": [
+				515.54638671875,
+				242.858596801758
+			]
+		},
+		{
+			"deltaM": 0.115153312683105,
+			"oldDeckHit": true,
+			"oldY": -14.9028463363647,
+			"query": 37,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0179996490479,
+			"xz": [
+				513.880065917969,
+				243.003005981445
+			]
+		},
+		{
+			"deltaM": 0.115434646606445,
+			"oldDeckHit": true,
+			"oldY": -14.9045238494873,
+			"query": 38,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0199584960938,
+			"xz": [
+				514.015930175781,
+				242.991226196289
+			]
+		},
+		{
+			"deltaM": 0.10938549041748,
+			"oldDeckHit": true,
+			"oldY": -14.9306011199951,
+			"query": 39,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0399866104126,
+			"xz": [
+				514.121459960938,
+				243.615615844727
+			]
+		},
+		{
+			"deltaM": 0.109437942504883,
+			"oldDeckHit": true,
+			"oldY": -14.9306011199951,
+			"query": 40,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0400390625,
+			"xz": [
+				514.243041992188,
+				243.566680908203
+			]
+		},
+		{
+			"deltaM": 0.113479614257812,
+			"oldDeckHit": true,
+			"oldY": -14.9129581451416,
+			"query": 41,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0264377593994,
+			"xz": [
+				514.089416503906,
+				243.177322387695
+			]
+		},
+		{
+			"deltaM": 0.114016532897949,
+			"oldDeckHit": true,
+			"oldY": -14.9097318649292,
+			"query": 42,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0237483978271,
+			"xz": [
+				513.93994140625,
+				243.154968261719
+			]
+		},
+		{
+			"deltaM": 0.108667373657227,
+			"oldDeckHit": true,
+			"oldY": -14.9340200424194,
+			"query": 43,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0426874160767,
+			"xz": [
+				514.151916503906,
+				243.692932128906
+			]
+		},
+		{
+			"deltaM": 0.108490943908691,
+			"oldDeckHit": true,
+			"oldY": -14.9351062774658,
+			"query": 44,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0435972213745,
+			"xz": [
+				514.283264160156,
+				243.668533325195
+			]
+		},
+		{
+			"deltaM": 0.108755111694336,
+			"oldDeckHit": true,
+			"oldY": -14.9482288360596,
+			"query": 45,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0569839477539,
+			"xz": [
+				516.029541015625,
+				243.467529296875
+			]
+		},
+		{
+			"deltaM": 0.10666561126709,
+			"oldDeckHit": true,
+			"oldY": -14.9531736373901,
+			"query": 46,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0598392486572,
+			"xz": [
+				516.237365722656,
+				243.498611450195
+			]
+		},
+		{
+			"deltaM": 0.11527156829834,
+			"oldDeckHit": true,
+			"oldY": -14.9295997619629,
+			"query": 47,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0448713302612,
+			"xz": [
+				515.78369140625,
+				243.093627929688
+			]
+		},
+		{
+			"deltaM": 0.115538597106934,
+			"oldDeckHit": true,
+			"oldY": -14.9295997619629,
+			"query": 48,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0451383590698,
+			"xz": [
+				515.681518554688,
+				243.149795532227
+			]
+		},
+		{
+			"deltaM": 0.114152908325195,
+			"oldDeckHit": true,
+			"oldY": -14.9690732955933,
+			"query": 49,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0832262039185,
+			"xz": [
+				517.939514160156,
+				243.753219604492
+			]
+		},
+		{
+			"deltaM": 0.114370346069336,
+			"oldDeckHit": true,
+			"oldY": -14.970386505127,
+			"query": 50,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0847568511963,
+			"xz": [
+				518.080139160156,
+				243.77424621582
+			]
+		},
+		{
+			"deltaM": 0.10935115814209,
+			"oldDeckHit": true,
+			"oldY": -14.9530639648438,
+			"query": 51,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0624151229858,
+			"xz": [
+				516.575134277344,
+				243.466552734375
+			]
+		},
+		{
+			"deltaM": 0.108035087585449,
+			"oldDeckHit": true,
+			"oldY": -14.9560823440552,
+			"query": 52,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0641174316406,
+			"xz": [
+				516.548767089844,
+				243.545196533203
+			]
+		},
+		{
+			"deltaM": 0.108402252197266,
+			"oldDeckHit": true,
+			"oldY": -14.956862449646,
+			"query": 53,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0652647018433,
+			"xz": [
+				516.632263183594,
+				243.557693481445
+			]
+		},
+		{
+			"deltaM": 0.105052947998047,
+			"oldDeckHit": true,
+			"oldY": -14.9629192352295,
+			"query": 54,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0679721832275,
+			"xz": [
+				516.489013671875,
+				243.723281860352
+			]
+		},
+		{
+			"deltaM": 0.103894233703613,
+			"oldDeckHit": true,
+			"oldY": -14.9749002456665,
+			"query": 55,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0787944793701,
+			"xz": [
+				516.903503417969,
+				243.990371704102
+			]
+		},
+		{
+			"deltaM": 0.103021621704102,
+			"oldDeckHit": true,
+			"oldY": -14.9673328399658,
+			"query": 56,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0703544616699,
+			"xz": [
+				516.436889648438,
+				243.839431762695
+			]
+		},
+		{
+			"deltaM": 0.103219032287598,
+			"oldDeckHit": true,
+			"oldY": -14.9671239852905,
+			"query": 57,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0703430175781,
+			"xz": [
+				516.452270507812,
+				243.832809448242
+			]
+		},
+		{
+			"deltaM": 0.100180625915527,
+			"oldDeckHit": true,
+			"oldY": -14.9748992919922,
+			"query": 58,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0750799179077,
+			"xz": [
+				516.38427734375,
+				244.035354614258
+			]
+		},
+		{
+			"deltaM": 0.112449645996094,
+			"oldDeckHit": true,
+			"oldY": -14.9749002456665,
+			"query": 59,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0873498916626,
+			"xz": [
+				517.995666503906,
+				243.895721435547
+			]
+		},
+		{
+			"deltaM": 0.112874984741211,
+			"oldDeckHit": true,
+			"oldY": -14.9749002456665,
+			"query": 60,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0877752304077,
+			"xz": [
+				518.123596191406,
+				243.884628295898
+			]
+		},
+		{
+			"deltaM": 0.104016304016113,
+			"oldDeckHit": true,
+			"oldY": -14.9569339752197,
+			"query": 61,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0609502792358,
+			"xz": [
+				514.356079101562,
+				244.211120605469
+			]
+		},
+		{
+			"deltaM": 0.10332202911377,
+			"oldDeckHit": true,
+			"oldY": -14.9585809707642,
+			"query": 62,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0619029998779,
+			"xz": [
+				514.492736816406,
+				244.199279785156
+			]
+		},
+		{
+			"deltaM": 0.101119041442871,
+			"oldDeckHit": true,
+			"oldY": -14.9812002182007,
+			"query": 63,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0823192596436,
+			"xz": [
+				514.572326660156,
+				244.759887695312
+			]
+		},
+		{
+			"deltaM": 0.100620269775391,
+			"oldDeckHit": true,
+			"oldY": -14.9812002182007,
+			"query": 64,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0818204879761,
+			"xz": [
+				514.694580078125,
+				244.710693359375
+			]
+		},
+		{
+			"deltaM": 0.099247932434082,
+			"oldDeckHit": true,
+			"oldY": -14.9810123443604,
+			"query": 65,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0802602767944,
+			"xz": [
+				516.329345703125,
+				244.199066162109
+			]
+		},
+		{
+			"deltaM": 0.102465629577637,
+			"oldDeckHit": true,
+			"oldY": -15.0112190246582,
+			"query": 66,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1136846542358,
+			"xz": [
+				517.434875488281,
+				244.838165283203
+			]
+		},
+		{
+			"deltaM": 0.10783863067627,
+			"oldDeckHit": true,
+			"oldY": -15.0236072540283,
+			"query": 67,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1314458847046,
+			"xz": [
+				518.452453613281,
+				245.054885864258
+			]
+		},
+		{
+			"deltaM": 0.108631134033203,
+			"oldDeckHit": true,
+			"oldY": -15.0249614715576,
+			"query": 68,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1335926055908,
+			"xz": [
+				518.593322753906,
+				245.075988769531
+			]
+		},
+		{
+			"deltaM": 0.107685089111328,
+			"oldDeckHit": true,
+			"oldY": -15.0257005691528,
+			"query": 69,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1333856582642,
+			"xz": [
+				518.472045898438,
+				245.104705810547
+			]
+		},
+		{
+			"deltaM": 0.108577728271484,
+			"oldDeckHit": true,
+			"oldY": -15.0257005691528,
+			"query": 70,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1342782974243,
+			"xz": [
+				518.600219726562,
+				245.093597412109
+			]
+		},
+		{
+			"deltaM": 0.0790996551513672,
+			"oldDeckHit": true,
+			"oldY": -15.0796251296997,
+			"query": 71,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1587247848511,
+			"xz": [
+				518.728454589844,
+				245.755432128906
+			]
+		},
+		{
+			"deltaM": 0.0788173675537109,
+			"oldDeckHit": true,
+			"oldY": -15.0644111633301,
+			"query": 72,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1432285308838,
+			"xz": [
+				518.690856933594,
+				245.32341003418
+			]
+		},
+		{
+			"deltaM": 0.0914440155029297,
+			"oldDeckHit": true,
+			"oldY": -15.0803699493408,
+			"query": 73,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1718139648438,
+			"xz": [
+				515.477966308594,
+				247.058120727539
+			]
+		},
+		{
+			"deltaM": 0.0908899307250977,
+			"oldDeckHit": true,
+			"oldY": -15.0832424163818,
+			"query": 74,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1741323471069,
+			"xz": [
+				515.630065917969,
+				247.080902099609
+			]
+		},
+		{
+			"deltaM": 0.0909500122070312,
+			"oldDeckHit": true,
+			"oldY": -15.0798997879028,
+			"query": 75,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1708498001099,
+			"xz": [
+				515.596801757812,
+				246.996627807617
+			]
+		},
+		{
+			"deltaM": 0.0914535522460938,
+			"oldDeckHit": true,
+			"oldY": -15.0798988342285,
+			"query": 76,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1713523864746,
+			"xz": [
+				515.473266601562,
+				247.046279907227
+			]
+		},
+		{
+			"deltaM": 0.0909404754638672,
+			"oldDeckHit": true,
+			"oldY": -15.1112108230591,
+			"query": 77,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2021512985229,
+			"xz": [
+				515.784912109375,
+				247.837203979492
+			]
+		},
+		{
+			"deltaM": 0.0904092788696289,
+			"oldDeckHit": true,
+			"oldY": -15.1127090454102,
+			"query": 78,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2031183242798,
+			"xz": [
+				515.923767089844,
+				247.825164794922
+			]
+		},
+		{
+			"deltaM": 0.0926065444946289,
+			"oldDeckHit": true,
+			"oldY": -15.1256637573242,
+			"query": 79,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2182703018188,
+			"xz": [
+				515.938171386719,
+				248.22607421875
+			]
+		},
+		{
+			"deltaM": 0.0931625366210938,
+			"oldDeckHit": true,
+			"oldY": -15.1243743896484,
+			"query": 80,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2175369262695,
+			"xz": [
+				516.061096191406,
+				248.173156738281
+			]
+		},
+		{
+			"deltaM": 0.0944032669067383,
+			"oldDeckHit": true,
+			"oldY": -15.1298761367798,
+			"query": 81,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2242794036865,
+			"xz": [
+				515.991760253906,
+				248.359558105469
+			]
+		},
+		{
+			"deltaM": 0.0957622528076172,
+			"oldDeckHit": true,
+			"oldY": -15.1309757232666,
+			"query": 82,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2267379760742,
+			"xz": [
+				516.144287109375,
+				248.382385253906
+			]
+		},
+		{
+			"deltaM": 0.102959632873535,
+			"oldDeckHit": true,
+			"oldY": -15.15149974823,
+			"query": 83,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2544593811035,
+			"xz": [
+				516.266662597656,
+				249.044815063477
+			]
+		},
+		{
+			"deltaM": 0.103849411010742,
+			"oldDeckHit": true,
+			"oldY": -15.1515007019043,
+			"query": 84,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.255350112915,
+			"xz": [
+				516.403015136719,
+				249.033004760742
+			]
+		},
+		{
+			"deltaM": 0.120509147644043,
+			"oldDeckHit": true,
+			"oldY": -15.1873579025269,
+			"query": 85,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3078670501709,
+			"xz": [
+				518.286865234375,
+				249.874954223633
+			]
+		},
+		{
+			"deltaM": 0.120086669921875,
+			"oldDeckHit": true,
+			"oldY": -15.1885137557983,
+			"query": 86,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3086004257202,
+			"xz": [
+				518.200805664062,
+				249.914794921875
+			]
+		},
+		{
+			"deltaM": 0.120901107788086,
+			"oldDeckHit": true,
+			"oldY": -15.1894235610962,
+			"query": 87,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3103246688843,
+			"xz": [
+				518.308654785156,
+				249.930953979492
+			]
+		},
+		{
+			"deltaM": 0.107342720031738,
+			"oldDeckHit": true,
+			"oldY": -15.1742877960205,
+			"query": 88,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2816305160522,
+			"xz": [
+				516.514404296875,
+				249.662170410156
+			]
+		},
+		{
+			"deltaM": 0.108457565307617,
+			"oldDeckHit": true,
+			"oldY": -15.1755332946777,
+			"query": 89,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2839908599854,
+			"xz": [
+				516.661926269531,
+				249.684280395508
+			]
+		},
+		{
+			"deltaM": 0.120719909667969,
+			"oldDeckHit": true,
+			"oldY": -15.1961002349854,
+			"query": 90,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3168201446533,
+			"xz": [
+				518.251159667969,
+				250.123107910156
+			]
+		},
+		{
+			"deltaM": 0.11995792388916,
+			"oldDeckHit": true,
+			"oldY": -15.1888666152954,
+			"query": 91,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3088245391846,
+			"xz": [
+				518.174438476562,
+				249.926986694336
+			]
+		},
+		{
+			"deltaM": 0.121612548828125,
+			"oldDeckHit": true,
+			"oldY": -15.1961002349854,
+			"query": 92,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3177127838135,
+			"xz": [
+				518.379211425781,
+				250.112014770508
+			]
+		},
+		{
+			"deltaM": 0.111526489257812,
+			"oldDeckHit": true,
+			"oldY": -15.196099281311,
+			"query": 93,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3076257705688,
+			"xz": [
+				516.75146484375,
+				250.253067016602
+			]
+		},
+		{
+			"deltaM": 0.112088203430176,
+			"oldDeckHit": true,
+			"oldY": -15.1961002349854,
+			"query": 94,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3081884384155,
+			"xz": [
+				516.883544921875,
+				250.241638183594
+			]
+		},
+		{
+			"deltaM": 0.121907234191895,
+			"oldDeckHit": true,
+			"oldY": -15.2371988296509,
+			"query": 95,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3591060638428,
+			"xz": [
+				518.676147460938,
+				251.209854125977
+			]
+		},
+		{
+			"deltaM": 0.122822761535645,
+			"oldDeckHit": true,
+			"oldY": -15.2384004592896,
+			"query": 96,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3612232208252,
+			"xz": [
+				518.815124511719,
+				251.23063659668
+			]
+		},
+		{
+			"deltaM": 0.113506317138672,
+			"oldDeckHit": true,
+			"oldY": -15.2230358123779,
+			"query": 97,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3365421295166,
+			"xz": [
+				517.036987304688,
+				250.964706420898
+			]
+		},
+		{
+			"deltaM": 0.114089965820312,
+			"oldDeckHit": true,
+			"oldY": -15.2242660522461,
+			"query": 98,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3383560180664,
+			"xz": [
+				517.179504394531,
+				250.98600769043
+			]
+		},
+		{
+			"deltaM": 0.122039794921875,
+			"oldDeckHit": true,
+			"oldY": -15.2417974472046,
+			"query": 99,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3638372421265,
+			"xz": [
+				518.723693847656,
+				251.331451416016
+			]
+		},
+		{
+			"deltaM": 0.122920989990234,
+			"oldDeckHit": true,
+			"oldY": -15.2417974472046,
+			"query": 100,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3647184371948,
+			"xz": [
+				518.850158691406,
+				251.320495605469
+			]
+		},
+		{
+			"deltaM": 0.102431297302246,
+			"oldDeckHit": true,
+			"oldY": -15.2207384109497,
+			"query": 101,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.323169708252,
+			"xz": [
+				515.264892578125,
+				251.055511474609
+			]
+		},
+		{
+			"deltaM": 0.101597785949707,
+			"oldDeckHit": true,
+			"oldY": -15.2222843170166,
+			"query": 102,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3238821029663,
+			"xz": [
+				515.141967773438,
+				251.108428955078
+			]
+		},
+		{
+			"deltaM": 0.106537818908691,
+			"oldDeckHit": true,
+			"oldY": -15.2417984008789,
+			"query": 103,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3483362197876,
+			"xz": [
+				515.34375,
+				251.624465942383
+			]
+		},
+		{
+			"deltaM": 0.10752010345459,
+			"oldDeckHit": true,
+			"oldY": -15.2417984008789,
+			"query": 104,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3493185043335,
+			"xz": [
+				515.48193359375,
+				251.612487792969
+			]
+		},
+		{
+			"deltaM": 0.114737510681152,
+			"oldDeckHit": true,
+			"oldY": -15.2417974472046,
+			"query": 105,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3565349578857,
+			"xz": [
+				517.235900878906,
+				251.460433959961
+			]
+		},
+		{
+			"deltaM": 0.115281105041504,
+			"oldDeckHit": true,
+			"oldY": -15.2417974472046,
+			"query": 106,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3570785522461,
+			"xz": [
+				517.363708496094,
+				251.449356079102
+			]
+		},
+		{
+			"deltaM": 0.11083984375,
+			"oldDeckHit": true,
+			"oldY": -15.2900066375732,
+			"query": 107,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4008464813232,
+			"xz": [
+				519.0830078125,
+				252.250411987305
+			]
+		},
+		{
+			"deltaM": 0.102709770202637,
+			"oldDeckHit": true,
+			"oldY": -15.3021335601807,
+			"query": 108,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4048433303833,
+			"xz": [
+				519.295288085938,
+				252.297256469727
+			]
+		},
+		{
+			"deltaM": 0.088287353515625,
+			"oldDeckHit": true,
+			"oldY": -15.3230724334717,
+			"query": 109,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4113597869873,
+			"xz": [
+				519.309020996094,
+				252.456741333008
+			]
+		},
+		{
+			"deltaM": 0.111920356750488,
+			"oldDeckHit": true,
+			"oldY": -15.2884006500244,
+			"query": 110,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4003210067749,
+			"xz": [
+				519.196350097656,
+				252.208938598633
+			]
+		},
+		{
+			"deltaM": 0.105432510375977,
+			"oldDeckHit": true,
+			"oldY": -15.2490701675415,
+			"query": 111,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3545026779175,
+			"xz": [
+				515.39794921875,
+				251.763092041016
+			]
+		},
+		{
+			"deltaM": 0.105338096618652,
+			"oldDeckHit": true,
+			"oldY": -15.2492418289185,
+			"query": 112,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3545799255371,
+			"xz": [
+				515.388977050781,
+				251.76725769043
+			]
+		},
+		{
+			"deltaM": 0.10340404510498,
+			"oldDeckHit": true,
+			"oldY": -15.2579565048218,
+			"query": 113,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3613605499268,
+			"xz": [
+				515.375305175781,
+				251.940185546875
+			]
+		},
+		{
+			"deltaM": 0.104397773742676,
+			"oldDeckHit": true,
+			"oldY": -15.2609395980835,
+			"query": 114,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3653373718262,
+			"xz": [
+				515.624145507812,
+				251.977401733398
+			]
+		},
+		{
+			"deltaM": 0.10588264465332,
+			"oldDeckHit": true,
+			"oldY": -15.2763862609863,
+			"query": 115,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3822689056396,
+			"xz": [
+				517.500244140625,
+				252.119186401367
+			]
+		},
+		{
+			"deltaM": 0.106396675109863,
+			"oldDeckHit": true,
+			"oldY": -15.2747793197632,
+			"query": 116,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.381175994873,
+			"xz": [
+				517.613525390625,
+				252.077697753906
+			]
+		},
+		{
+			"deltaM": 0.104330062866211,
+			"oldDeckHit": true,
+			"oldY": -15.2841567993164,
+			"query": 117,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3884868621826,
+			"xz": [
+				517.560424804688,
+				252.267105102539
+			]
+		},
+		{
+			"deltaM": 0.104189872741699,
+			"oldDeckHit": true,
+			"oldY": -15.2858276367188,
+			"query": 118,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3900175094604,
+			"xz": [
+				517.699829101562,
+				252.287963867188
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.3900012969971,
+			"query": 119,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3900012969971,
+			"xz": [
+				514.133666992188,
+				252.966598510742
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.3904809951782,
+			"query": 120,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3904809951782,
+			"xz": [
+				514.134704589844,
+				252.978332519531
+			]
+		},
+		{
+			"deltaM": 0.0853023529052734,
+			"oldDeckHit": true,
+			"oldY": -15.3052015304565,
+			"query": 121,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3905038833618,
+			"xz": [
+				514.138305664062,
+				252.978012084961
+			]
+		},
+		{
+			"deltaM": 0.0939836502075195,
+			"oldDeckHit": true,
+			"oldY": -15.3003377914429,
+			"query": 122,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3943214416504,
+			"xz": [
+				515.308837890625,
+				252.780838012695
+			]
+		},
+		{
+			"deltaM": 0.0940513610839844,
+			"oldDeckHit": true,
+			"oldY": -15.2923440933228,
+			"query": 123,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3863954544067,
+			"xz": [
+				515.059875488281,
+				252.644927978516
+			]
+		},
+		{
+			"deltaM": 0.0916366577148438,
+			"oldDeckHit": true,
+			"oldY": -15.3052015304565,
+			"query": 124,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3968381881714,
+			"xz": [
+				515.107482910156,
+				252.894088745117
+			]
+		},
+		{
+			"deltaM": 0.0939435958862305,
+			"oldDeckHit": true,
+			"oldY": -15.3052005767822,
+			"query": 125,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3991441726685,
+			"xz": [
+				515.460327148438,
+				252.863525390625
+			]
+		},
+		{
+			"deltaM": 0.093958854675293,
+			"oldDeckHit": true,
+			"oldY": -15.3033409118652,
+			"query": 126,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3972997665405,
+			"xz": [
+				515.40234375,
+				252.831909179688
+			]
+		},
+		{
+			"deltaM": 0.103612899780273,
+			"oldDeckHit": true,
+			"oldY": -15.2602348327637,
+			"query": 127,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3638477325439,
+			"xz": [
+				515.481201171875,
+				251.97590637207
+			]
+		},
+		{
+			"deltaM": 0.0962696075439453,
+			"oldDeckHit": true,
+			"oldY": -15.3052005767822,
+			"query": 128,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4014701843262,
+			"xz": [
+				515.816223144531,
+				252.832702636719
+			]
+		},
+		{
+			"deltaM": 0.0971622467041016,
+			"oldDeckHit": true,
+			"oldY": -15.3052005767822,
+			"query": 129,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4023628234863,
+			"xz": [
+				515.952819824219,
+				252.820877075195
+			]
+		},
+		{
+			"deltaM": 0.094080924987793,
+			"oldDeckHit": true,
+			"oldY": -15.3031587600708,
+			"query": 130,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3972396850586,
+			"xz": [
+				515.415161132812,
+				252.827209472656
+			]
+		},
+		{
+			"deltaM": 0.100118637084961,
+			"oldDeckHit": true,
+			"oldY": -15.3051996231079,
+			"query": 131,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4053182601929,
+			"xz": [
+				517.723327636719,
+				252.667541503906
+			]
+		},
+		{
+			"deltaM": 0.100315093994141,
+			"oldDeckHit": true,
+			"oldY": -15.3051986694336,
+			"query": 132,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4055137634277,
+			"xz": [
+				517.851135253906,
+				252.656463623047
+			]
+		},
+		{
+			"deltaM": 0.120061874389648,
+			"oldDeckHit": true,
+			"oldY": -14.8340635299683,
+			"query": 133,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9541254043579,
+			"xz": [
+				514.538391113281,
+				240.612167358398
+			]
+		},
+		{
+			"deltaM": 0.121477127075195,
+			"oldDeckHit": true,
+			"oldY": -14.8323621749878,
+			"query": 134,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.953839302063,
+			"xz": [
+				514.650756835938,
+				240.560150146484
+			]
+		},
+		{
+			"deltaM": 0.136102676391602,
+			"oldDeckHit": true,
+			"oldY": -14.8654689788818,
+			"query": 135,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0015716552734,
+			"xz": [
+				517.054321289062,
+				241.172241210938
+			]
+		},
+		{
+			"deltaM": 0.0978031158447266,
+			"oldDeckHit": true,
+			"oldY": -14.8273992538452,
+			"query": 136,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9252023696899,
+			"xz": [
+				513.059814453125,
+				240.575592041016
+			]
+		},
+		{
+			"deltaM": 0.0978612899780273,
+			"oldDeckHit": true,
+			"oldY": -14.8274278640747,
+			"query": 137,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9252891540527,
+			"xz": [
+				513.062744140625,
+				240.576034545898
+			]
+		},
+		{
+			"deltaM": 0.0978622436523438,
+			"oldDeckHit": true,
+			"oldY": -14.8273992538452,
+			"query": 138,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9252614974976,
+			"xz": [
+				513.0625,
+				240.57536315918
+			]
+		},
+		{
+			"deltaM": 0.0948915481567383,
+			"oldDeckHit": true,
+			"oldY": -14.8454608917236,
+			"query": 139,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9403524398804,
+			"xz": [
+				513.098510742188,
+				241.019561767578
+			]
+		},
+		{
+			"deltaM": 0.0794620513916016,
+			"oldDeckHit": true,
+			"oldY": -15.5760679244995,
+			"query": 140,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6555299758911,
+			"xz": [
+				516.250122070312,
+				258.78955078125
+			]
+		},
+		{
+			"deltaM": 0.0794591903686523,
+			"oldDeckHit": true,
+			"oldY": -15.5762891769409,
+			"query": 141,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6557483673096,
+			"xz": [
+				516.251770019531,
+				258.794403076172
+			]
+		},
+		{
+			"deltaM": 0.079254150390625,
+			"oldDeckHit": true,
+			"oldY": -15.5786390304565,
+			"query": 142,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6578931808472,
+			"xz": [
+				516.345764160156,
+				258.842071533203
+			]
+		},
+		{
+			"deltaM": 0.0788850784301758,
+			"oldDeckHit": true,
+			"oldY": -15.5756378173828,
+			"query": 143,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.654522895813,
+			"xz": [
+				516.513671875,
+				258.767181396484
+			]
+		},
+		{
+			"deltaM": 0.0791788101196289,
+			"oldDeckHit": true,
+			"oldY": -15.5607242584229,
+			"query": 144,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6399030685425,
+			"xz": [
+				516.377563476562,
+				258.442291259766
+			]
+		},
+		{
+			"deltaM": 0.0798606872558594,
+			"oldDeckHit": true,
+			"oldY": -15.5558757781982,
+			"query": 145,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6357364654541,
+			"xz": [
+				516.065795898438,
+				258.349700927734
+			]
+		},
+		{
+			"deltaM": 0.0793981552124023,
+			"oldDeckHit": true,
+			"oldY": -15.5798473358154,
+			"query": 146,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6592454910278,
+			"xz": [
+				516.278381347656,
+				258.872131347656
+			]
+		},
+		{
+			"deltaM": 0.100700378417969,
+			"oldDeckHit": true,
+			"oldY": -14.9845666885376,
+			"query": 147,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0852670669556,
+			"xz": [
+				514.602172851562,
+				244.835571289062
+			]
+		},
+		{
+			"deltaM": 0.100064277648926,
+			"oldDeckHit": true,
+			"oldY": -14.9856643676758,
+			"query": 148,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0857286453247,
+			"xz": [
+				514.734191894531,
+				244.811050415039
+			]
+		},
+		{
+			"deltaM": 0.0947093963623047,
+			"oldDeckHit": true,
+			"oldY": -15.0320987701416,
+			"query": 149,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1268081665039,
+			"xz": [
+				515.022521972656,
+				245.902359008789
+			]
+		},
+		{
+			"deltaM": 0.0942087173461914,
+			"oldDeckHit": true,
+			"oldY": -15.0320987701416,
+			"query": 150,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1263074874878,
+			"xz": [
+				515.145385742188,
+				245.852951049805
+			]
+		},
+		{
+			"deltaM": 0.0944986343383789,
+			"oldDeckHit": true,
+			"oldY": -15.0351896286011,
+			"query": 151,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1296882629395,
+			"xz": [
+				515.051696777344,
+				245.976318359375
+			]
+		},
+		{
+			"deltaM": 0.0939273834228516,
+			"oldDeckHit": true,
+			"oldY": -15.036226272583,
+			"query": 152,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1301536560059,
+			"xz": [
+				515.184387207031,
+				245.951705932617
+			]
+		},
+		{
+			"deltaM": 0.0780906677246094,
+			"oldDeckHit": true,
+			"oldY": -15.0795698165894,
+			"query": 153,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.157660484314,
+			"xz": [
+				518.836975097656,
+				245.69401550293
+			]
+		},
+		{
+			"deltaM": 0.0790605545043945,
+			"oldDeckHit": true,
+			"oldY": -15.079047203064,
+			"query": 154,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1581077575684,
+			"xz": [
+				518.726989746094,
+				245.738235473633
+			]
+		},
+		{
+			"deltaM": 0.0790395736694336,
+			"oldDeckHit": true,
+			"oldY": -15.107403755188,
+			"query": 155,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1864433288574,
+			"xz": [
+				519.008972167969,
+				246.467254638672
+			]
+		},
+		{
+			"deltaM": 0.0780277252197266,
+			"oldDeckHit": true,
+			"oldY": -15.1088485717773,
+			"query": 156,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1868762969971,
+			"xz": [
+				519.132690429688,
+				246.444259643555
+			]
+		},
+		{
+			"deltaM": 0.0790205001831055,
+			"oldDeckHit": true,
+			"oldY": -15.1236190795898,
+			"query": 157,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2026395797729,
+			"xz": [
+				519.1728515625,
+				246.883163452148
+			]
+		},
+		{
+			"deltaM": 0.0780210494995117,
+			"oldDeckHit": true,
+			"oldY": -15.1241493225098,
+			"query": 158,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2021703720093,
+			"xz": [
+				519.287536621094,
+				246.837005615234
+			]
+		},
+		{
+			"deltaM": 0.0852985382080078,
+			"oldDeckHit": true,
+			"oldY": -15.305230140686,
+			"query": 159,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.390528678894,
+			"xz": [
+				514.138549804688,
+				252.978576660156
+			]
+		},
+		{
+			"deltaM": 0.0944242477416992,
+			"oldDeckHit": true,
+			"oldY": -15.3184499740601,
+			"query": 160,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4128742218018,
+			"xz": [
+				515.917785644531,
+				253.092422485352
+			]
+		},
+		{
+			"deltaM": 0.0948543548583984,
+			"oldDeckHit": true,
+			"oldY": -15.319522857666,
+			"query": 161,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4143772125244,
+			"xz": [
+				516.062194824219,
+				253.101669311523
+			]
+		},
+		{
+			"deltaM": 0.093470573425293,
+			"oldDeckHit": true,
+			"oldY": -15.3170680999756,
+			"query": 162,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4105386734009,
+			"xz": [
+				515.731811523438,
+				253.080520629883
+			]
+		},
+		{
+			"deltaM": 0.0941247940063477,
+			"oldDeckHit": true,
+			"oldY": -15.3142509460449,
+			"query": 163,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4083757400513,
+			"xz": [
+				515.750244140625,
+				253.021835327148
+			]
+		},
+		{
+			"deltaM": 0.0904130935668945,
+			"oldDeckHit": true,
+			"oldY": -15.3126401901245,
+			"query": 164,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4030532836914,
+			"xz": [
+				515.135864257812,
+				253.042388916016
+			]
+		},
+		{
+			"deltaM": 0.0974388122558594,
+			"oldDeckHit": true,
+			"oldY": -15.331202507019,
+			"query": 165,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4286413192749,
+			"xz": [
+				517.949096679688,
+				253.222396850586
+			]
+		},
+		{
+			"deltaM": 0.0965232849121094,
+			"oldDeckHit": true,
+			"oldY": -15.3335962295532,
+			"query": 166,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4301195144653,
+			"xz": [
+				518.087097167969,
+				253.231216430664
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.401837348938,
+			"query": 167,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.401837348938,
+			"xz": [
+				514.159057617188,
+				253.256164550781
+			]
+		},
+		{
+			"deltaM": 0.0822696685791016,
+			"oldDeckHit": true,
+			"oldY": -15.3190937042236,
+			"query": 168,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4013633728027,
+			"xz": [
+				514.23828125,
+				253.224502563477
+			]
+		},
+		{
+			"deltaM": 0.0899620056152344,
+			"oldDeckHit": true,
+			"oldY": -15.3375644683838,
+			"query": 169,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.427526473999,
+			"xz": [
+				516.050537109375,
+				253.431854248047
+			]
+		},
+		{
+			"deltaM": 0.0907211303710938,
+			"oldDeckHit": true,
+			"oldY": -15.335729598999,
+			"query": 170,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4264507293701,
+			"xz": [
+				516.174377441406,
+				253.38948059082
+			]
+		},
+		{
+			"deltaM": 0.0882730484008789,
+			"oldDeckHit": true,
+			"oldY": -15.3442001342773,
+			"query": 171,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4324731826782,
+			"xz": [
+				516.09765625,
+				253.549621582031
+			]
+		},
+		{
+			"deltaM": 0.08856201171875,
+			"oldDeckHit": true,
+			"oldY": -15.3442001342773,
+			"query": 172,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4327621459961,
+			"xz": [
+				516.233154296875,
+				253.539901733398
+			]
+		},
+		{
+			"deltaM": 0.0850124359130859,
+			"oldDeckHit": true,
+			"oldY": -15.3442001342773,
+			"query": 173,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4292125701904,
+			"xz": [
+				515.572265625,
+				253.587265014648
+			]
+		},
+		{
+			"deltaM": 0.0826740264892578,
+			"oldDeckHit": true,
+			"oldY": -15.3442001342773,
+			"query": 174,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4268741607666,
+			"xz": [
+				515.244445800781,
+				253.610748291016
+			]
+		},
+		{
+			"deltaM": 0.0973310470581055,
+			"oldDeckHit": true,
+			"oldY": -15.3393869400024,
+			"query": 175,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4367179870605,
+			"xz": [
+				518.026000976562,
+				253.411437988281
+			]
+		},
+		{
+			"deltaM": 0.0966529846191406,
+			"oldDeckHit": true,
+			"oldY": -15.3410005569458,
+			"query": 176,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4376535415649,
+			"xz": [
+				518.1572265625,
+				253.40202331543
+			]
+		},
+		{
+			"deltaM": 0.0872211456298828,
+			"oldDeckHit": true,
+			"oldY": -15.3539009094238,
+			"query": 177,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4411220550537,
+			"xz": [
+				516.179992675781,
+				253.755554199219
+			]
+		},
+		{
+			"deltaM": 0.0874319076538086,
+			"oldDeckHit": true,
+			"oldY": -15.3545837402344,
+			"query": 178,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4420156478882,
+			"xz": [
+				516.319396972656,
+				253.760467529297
+			]
+		},
+		{
+			"deltaM": 0.0838632583618164,
+			"oldDeckHit": true,
+			"oldY": -15.3507051467896,
+			"query": 179,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4345684051514,
+			"xz": [
+				515.526489257812,
+				253.73258972168
+			]
+		},
+		{
+			"deltaM": 0.0821647644042969,
+			"oldDeckHit": true,
+			"oldY": -15.3494319915771,
+			"query": 180,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4315967559814,
+			"xz": [
+				515.265991210938,
+				253.723434448242
+			]
+		},
+		{
+			"deltaM": 0.0976533889770508,
+			"oldDeckHit": true,
+			"oldY": -15.3573503494263,
+			"query": 181,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4550037384033,
+			"xz": [
+				518.19482421875,
+				253.826385498047
+			]
+		},
+		{
+			"deltaM": 0.0969781875610352,
+			"oldDeckHit": true,
+			"oldY": -15.3596067428589,
+			"query": 182,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4565849304199,
+			"xz": [
+				518.333435058594,
+				253.831268310547
+			]
+		},
+		{
+			"deltaM": 0.0827131271362305,
+			"oldDeckHit": true,
+			"oldY": -15.3696994781494,
+			"query": 183,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4524126052856,
+			"xz": [
+				516.286499023438,
+				254.021774291992
+			]
+		},
+		{
+			"deltaM": 0.0830841064453125,
+			"oldDeckHit": true,
+			"oldY": -15.3696994781494,
+			"query": 184,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4527835845947,
+			"xz": [
+				516.419006347656,
+				254.01530456543
+			]
+		},
+		{
+			"deltaM": 0.0772428512573242,
+			"oldDeckHit": true,
+			"oldY": -15.3696985244751,
+			"query": 185,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4469413757324,
+			"xz": [
+				515.422180175781,
+				254.063995361328
+			]
+		},
+		{
+			"deltaM": 0.0765266418457031,
+			"oldDeckHit": true,
+			"oldY": -15.3696985244751,
+			"query": 186,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4462251663208,
+			"xz": [
+				515.331848144531,
+				254.068405151367
+			]
+		},
+		{
+			"deltaM": 0.0976219177246094,
+			"oldDeckHit": true,
+			"oldY": -15.361795425415,
+			"query": 187,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4594173431396,
+			"xz": [
+				518.235534667969,
+				253.926559448242
+			]
+		},
+		{
+			"deltaM": 0.0968084335327148,
+			"oldDeckHit": true,
+			"oldY": -15.3636894226074,
+			"query": 188,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4604978561401,
+			"xz": [
+				518.369812011719,
+				253.919998168945
+			]
+		},
+		{
+			"deltaM": 0.0838994979858398,
+			"oldDeckHit": true,
+			"oldY": -15.3791332244873,
+			"query": 189,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4630327224731,
+			"xz": [
+				516.466186523438,
+				254.237823486328
+			]
+		},
+		{
+			"deltaM": 0.0849943161010742,
+			"oldDeckHit": true,
+			"oldY": -15.3954639434814,
+			"query": 190,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4804582595825,
+			"xz": [
+				516.805786132812,
+				254.610443115234
+			]
+		},
+		{
+			"deltaM": 0.0843391418457031,
+			"oldDeckHit": true,
+			"oldY": -15.3755474090576,
+			"query": 191,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4598865509033,
+			"xz": [
+				516.715881347656,
+				254.140167236328
+			]
+		},
+		{
+			"deltaM": 0.0839519500732422,
+			"oldDeckHit": true,
+			"oldY": -15.378547668457,
+			"query": 192,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4624996185303,
+			"xz": [
+				516.499877929688,
+				254.222229003906
+			]
+		},
+		{
+			"deltaM": 0.0837574005126953,
+			"oldDeckHit": true,
+			"oldY": -15.3802909851074,
+			"query": 193,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4640483856201,
+			"xz": [
+				516.385498046875,
+				254.26936340332
+			]
+		},
+		{
+			"deltaM": 0.0833625793457031,
+			"oldDeckHit": true,
+			"oldY": -15.3835163116455,
+			"query": 194,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4668788909912,
+			"xz": [
+				516.160888671875,
+				254.357208251953
+			]
+		},
+		{
+			"deltaM": 0.0840902328491211,
+			"oldDeckHit": true,
+			"oldY": -15.3899707794189,
+			"query": 195,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4740610122681,
+			"xz": [
+				516.253845214844,
+				254.506484985352
+			]
+		},
+		{
+			"deltaM": 0.0768899917602539,
+			"oldDeckHit": true,
+			"oldY": -15.3771409988403,
+			"query": 196,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4540309906006,
+			"xz": [
+				515.365478515625,
+				254.244140625
+			]
+		},
+		{
+			"deltaM": 0.0951957702636719,
+			"oldDeckHit": true,
+			"oldY": -15.4097137451172,
+			"query": 197,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5049095153809,
+			"xz": [
+				518.655517578125,
+				254.958847045898
+			]
+		},
+		{
+			"deltaM": 0.0942659378051758,
+			"oldDeckHit": true,
+			"oldY": -15.4133186340332,
+			"query": 198,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5075845718384,
+			"xz": [
+				518.80810546875,
+				254.987594604492
+			]
+		},
+		{
+			"deltaM": 0.0859403610229492,
+			"oldDeckHit": true,
+			"oldY": -15.4219999313354,
+			"query": 199,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5079402923584,
+			"xz": [
+				516.715393066406,
+				255.247833251953
+			]
+		},
+		{
+			"deltaM": 0.0855941772460938,
+			"oldDeckHit": true,
+			"oldY": -15.4219999313354,
+			"query": 200,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5075941085815,
+			"xz": [
+				516.925598144531,
+				255.237518310547
+			]
+		},
+		{
+			"deltaM": 0.0945367813110352,
+			"oldDeckHit": true,
+			"oldY": -15.4187459945679,
+			"query": 201,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5132827758789,
+			"xz": [
+				518.732849121094,
+				255.148864746094
+			]
+		},
+		{
+			"deltaM": 0.0936212539672852,
+			"oldDeckHit": true,
+			"oldY": -15.4207763671875,
+			"query": 202,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5143976211548,
+			"xz": [
+				518.871520996094,
+				255.142059326172
+			]
+		},
+		{
+			"deltaM": 0.0724525451660156,
+			"oldDeckHit": true,
+			"oldY": -15.3944253921509,
+			"query": 203,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4668779373169,
+			"xz": [
+				514.829223632812,
+				254.682647705078
+			]
+		},
+		{
+			"deltaM": 0.0721254348754883,
+			"oldDeckHit": true,
+			"oldY": -15.3913497924805,
+			"query": 204,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.463475227356,
+			"xz": [
+				514.801879882812,
+				254.610626220703
+			]
+		},
+		{
+			"deltaM": 0.0697126388549805,
+			"oldDeckHit": true,
+			"oldY": -15.3948211669922,
+			"query": 205,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4645338058472,
+			"xz": [
+				514.565612792969,
+				254.705017089844
+			]
+		},
+		{
+			"deltaM": 0.0723495483398438,
+			"oldDeckHit": true,
+			"oldY": -15.4219989776611,
+			"query": 206,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.494348526001,
+			"xz": [
+				514.824951171875,
+				255.340560913086
+			]
+		},
+		{
+			"deltaM": 0.0755710601806641,
+			"oldDeckHit": true,
+			"oldY": -15.4219999313354,
+			"query": 207,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4975709915161,
+			"xz": [
+				515.092346191406,
+				255.327453613281
+			]
+		},
+		{
+			"deltaM": 0.0854120254516602,
+			"oldDeckHit": true,
+			"oldY": -15.443564414978,
+			"query": 208,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5289764404297,
+			"xz": [
+				517.021484375,
+				255.739364624023
+			]
+		},
+		{
+			"deltaM": 0.0918416976928711,
+			"oldDeckHit": true,
+			"oldY": -15.4594135284424,
+			"query": 209,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5512552261353,
+			"xz": [
+				519.083374023438,
+				256.010528564453
+			]
+		},
+		{
+			"deltaM": 0.0929498672485352,
+			"oldDeckHit": true,
+			"oldY": -15.4574165344238,
+			"query": 210,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5503664016724,
+			"xz": [
+				519.206298828125,
+				255.957580566406
+			]
+		},
+		{
+			"deltaM": 0.0920534133911133,
+			"oldDeckHit": true,
+			"oldY": -15.471658706665,
+			"query": 211,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5637121200562,
+			"xz": [
+				519.201721191406,
+				256.292358398438
+			]
+		},
+		{
+			"deltaM": 0.0932149887084961,
+			"oldDeckHit": true,
+			"oldY": -15.4732370376587,
+			"query": 212,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5664520263672,
+			"xz": [
+				519.358215332031,
+				256.321746826172
+			]
+		},
+		{
+			"deltaM": 0.0730781555175781,
+			"oldDeckHit": true,
+			"oldY": -15.4280920028687,
+			"query": 213,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5011701583862,
+			"xz": [
+				514.882202148438,
+				255.480865478516
+			]
+		},
+		{
+			"deltaM": 0.0764436721801758,
+			"oldDeckHit": true,
+			"oldY": -15.4310712814331,
+			"query": 214,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5075149536133,
+			"xz": [
+				515.177551269531,
+				255.536361694336
+			]
+		},
+		{
+			"deltaM": 0.0921163558959961,
+			"oldDeckHit": true,
+			"oldY": -15.4749975204468,
+			"query": 215,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5671138763428,
+			"xz": [
+				519.234069824219,
+				256.369323730469
+			]
+		},
+		{
+			"deltaM": 0.0932474136352539,
+			"oldDeckHit": true,
+			"oldY": -15.4749984741211,
+			"query": 216,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5682458877563,
+			"xz": [
+				519.375122070312,
+				256.362365722656
+			]
+		},
+		{
+			"deltaM": 0.0759105682373047,
+			"oldDeckHit": true,
+			"oldY": -15.4514293670654,
+			"query": 217,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5273399353027,
+			"xz": [
+				515.101867675781,
+				256.019104003906
+			]
+		},
+		{
+			"deltaM": 0.076263427734375,
+			"oldDeckHit": true,
+			"oldY": -15.4545488357544,
+			"query": 218,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5308122634888,
+			"xz": [
+				515.129211425781,
+				256.091156005859
+			]
+		},
+		{
+			"deltaM": 0.0793018341064453,
+			"oldDeckHit": true,
+			"oldY": -15.4510326385498,
+			"query": 219,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5303344726562,
+			"xz": [
+				515.365417480469,
+				255.996734619141
+			]
+		},
+		{
+			"deltaM": 0.0930929183959961,
+			"oldDeckHit": true,
+			"oldY": -15.4835863113403,
+			"query": 220,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5766792297363,
+			"xz": [
+				519.454772949219,
+				256.553283691406
+			]
+		},
+		{
+			"deltaM": 0.0918312072753906,
+			"oldDeckHit": true,
+			"oldY": -15.4912176132202,
+			"query": 221,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5830488204956,
+			"xz": [
+				519.385437011719,
+				256.729858398438
+			]
+		},
+		{
+			"deltaM": 0.0820827484130859,
+			"oldDeckHit": true,
+			"oldY": -15.5161771774292,
+			"query": 222,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5982599258423,
+			"xz": [
+				515.967834472656,
+				257.464538574219
+			]
+		},
+		{
+			"deltaM": 0.0796823501586914,
+			"oldDeckHit": true,
+			"oldY": -15.5300006866455,
+			"query": 223,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6096830368042,
+			"xz": [
+				515.829040527344,
+				257.784820556641
+			]
+		},
+		{
+			"deltaM": 0.0808639526367188,
+			"oldDeckHit": true,
+			"oldY": -15.5300006866455,
+			"query": 224,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6108646392822,
+			"xz": [
+				516.096496582031,
+				257.771606445312
+			]
+		},
+		{
+			"deltaM": 0.0822000503540039,
+			"oldDeckHit": true,
+			"oldY": -15.5124740600586,
+			"query": 225,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5946741104126,
+			"xz": [
+				515.939575195312,
+				257.381958007812
+			]
+		},
+		{
+			"deltaM": 0.0799293518066406,
+			"oldDeckHit": true,
+			"oldY": -15.5165891647339,
+			"query": 226,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5965185165405,
+			"xz": [
+				515.704223632812,
+				257.486907958984
+			]
+		},
+		{
+			"deltaM": 0.0795888900756836,
+			"oldDeckHit": true,
+			"oldY": -15.5323705673218,
+			"query": 227,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6119594573975,
+			"xz": [
+				515.850646972656,
+				257.836334228516
+			]
+		},
+		{
+			"deltaM": 0.0804958343505859,
+			"oldDeckHit": true,
+			"oldY": -15.5328130722046,
+			"query": 228,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6133089065552,
+			"xz": [
+				516.122131347656,
+				257.832733154297
+			]
+		},
+		{
+			"deltaM": 0.0794582366943359,
+			"oldDeckHit": true,
+			"oldY": -15.5358867645264,
+			"query": 229,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6153450012207,
+			"xz": [
+				515.882751464844,
+				257.912933349609
+			]
+		},
+		{
+			"deltaM": 0.0799589157104492,
+			"oldDeckHit": true,
+			"oldY": -15.5369892120361,
+			"query": 230,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6169481277466,
+			"xz": [
+				516.160217285156,
+				257.923706054688
+			]
+		},
+		{
+			"deltaM": 0.0794315338134766,
+			"oldDeckHit": true,
+			"oldY": -15.5372676849365,
+			"query": 231,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.61669921875,
+			"xz": [
+				515.895629882812,
+				257.943572998047
+			]
+		},
+		{
+			"deltaM": 0.0797748565673828,
+			"oldDeckHit": true,
+			"oldY": -15.538628578186,
+			"query": 232,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6184034347534,
+			"xz": [
+				516.175476074219,
+				257.960083007812
+			]
+		},
+		{
+			"deltaM": 0.079559326171875,
+			"oldDeckHit": true,
+			"oldY": -15.5445013046265,
+			"query": 233,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6240606307983,
+			"xz": [
+				515.961547851562,
+				258.100921630859
+			]
+		},
+		{
+			"deltaM": 0.0793924331665039,
+			"oldDeckHit": true,
+			"oldY": -15.5472183227539,
+			"query": 234,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6266107559204,
+			"xz": [
+				516.253784179688,
+				258.146911621094
+			]
+		},
+		{
+			"deltaM": 0.0797910690307617,
+			"oldDeckHit": true,
+			"oldY": -15.5468683242798,
+			"query": 235,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6266593933105,
+			"xz": [
+				515.983215332031,
+				258.152648925781
+			]
+		},
+		{
+			"deltaM": 0.0793466567993164,
+			"oldDeckHit": true,
+			"oldY": -15.5500268936157,
+			"query": 236,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.629373550415,
+			"xz": [
+				516.279479980469,
+				258.208312988281
+			]
+		},
+		{
+			"deltaM": 0.0799551010131836,
+			"oldDeckHit": true,
+			"oldY": -15.5501098632812,
+			"query": 237,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6300649642944,
+			"xz": [
+				516.013000488281,
+				258.223663330078
+			]
+		},
+		{
+			"deltaM": 0.0792932510375977,
+			"oldDeckHit": true,
+			"oldY": -15.5538749694824,
+			"query": 238,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.63316822052,
+			"xz": [
+				516.314819335938,
+				258.292633056641
+			]
+		},
+		{
+			"deltaM": 0.0902090072631836,
+			"oldDeckHit": true,
+			"oldY": -15.2410774230957,
+			"query": 239,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3312864303589,
+			"xz": [
+				520.376098632812,
+				249.891128540039
+			]
+		},
+		{
+			"deltaM": 0.0848140716552734,
+			"oldDeckHit": true,
+			"oldY": -15.2129945755005,
+			"query": 240,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2978086471558,
+			"xz": [
+				520.200744628906,
+				249.119934082031
+			]
+		},
+		{
+			"deltaM": 0.0854883193969727,
+			"oldDeckHit": true,
+			"oldY": -15.2124462127686,
+			"query": 241,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2979345321655,
+			"xz": [
+				520.085998535156,
+				249.166122436523
+			]
+		},
+		{
+			"deltaM": 0.089686393737793,
+			"oldDeckHit": true,
+			"oldY": -15.2425394058228,
+			"query": 242,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3322257995605,
+			"xz": [
+				520.500122070312,
+				249.868103027344
+			]
+		},
+		{
+			"deltaM": 0.0920953750610352,
+			"oldDeckHit": true,
+			"oldY": -15.2789678573608,
+			"query": 243,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3710632324219,
+			"xz": [
+				520.857604980469,
+				250.761474609375
+			]
+		},
+		{
+			"deltaM": 0.0929193496704102,
+			"oldDeckHit": true,
+			"oldY": -15.2877864837646,
+			"query": 244,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3807058334351,
+			"xz": [
+				520.834106445312,
+				251.031692504883
+			]
+		},
+		{
+			"deltaM": 0.0927314758300781,
+			"oldDeckHit": true,
+			"oldY": -15.2893438339233,
+			"query": 245,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3820753097534,
+			"xz": [
+				520.958740234375,
+				251.008514404297
+			]
+		},
+		{
+			"deltaM": 0.0909576416015625,
+			"oldDeckHit": true,
+			"oldY": -15.2580699920654,
+			"query": 246,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.349027633667,
+			"xz": [
+				520.657653808594,
+				250.261779785156
+			]
+		},
+		{
+			"deltaM": 0.091400146484375,
+			"oldDeckHit": true,
+			"oldY": -15.2575216293335,
+			"query": 247,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3489217758179,
+			"xz": [
+				520.542907714844,
+				250.307952880859
+			]
+		},
+		{
+			"deltaM": 0.0924167633056641,
+			"oldDeckHit": true,
+			"oldY": -15.2786312103271,
+			"query": 248,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3710479736328,
+			"xz": [
+				520.745239257812,
+				250.813507080078
+			]
+		},
+		{
+			"deltaM": 0.0941066741943359,
+			"oldDeckHit": true,
+			"oldY": -15.305230140686,
+			"query": 249,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3993368148804,
+			"xz": [
+				521.003540039062,
+				251.447326660156
+			]
+		},
+		{
+			"deltaM": 0.0937976837158203,
+			"oldDeckHit": true,
+			"oldY": -15.3058176040649,
+			"query": 250,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3996152877808,
+			"xz": [
+				521.119384765625,
+				251.400695800781
+			]
+		},
+		{
+			"deltaM": 0.101426124572754,
+			"oldDeckHit": true,
+			"oldY": -15.3138570785522,
+			"query": 251,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.415283203125,
+			"xz": [
+				519.523681640625,
+				252.501174926758
+			]
+		},
+		{
+			"deltaM": 0.102903366088867,
+			"oldDeckHit": true,
+			"oldY": -15.3120250701904,
+			"query": 252,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4149284362793,
+			"xz": [
+				519.3857421875,
+				252.526779174805
+			]
+		},
+		{
+			"deltaM": 0.0954074859619141,
+			"oldDeckHit": true,
+			"oldY": -15.3374300003052,
+			"query": 253,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4328374862671,
+			"xz": [
+				521.298706054688,
+				252.171585083008
+			]
+		},
+		{
+			"deltaM": 0.0953168869018555,
+			"oldDeckHit": true,
+			"oldY": -15.3391132354736,
+			"query": 254,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4344301223755,
+			"xz": [
+				521.425415039062,
+				252.148056030273
+			]
+		},
+		{
+			"deltaM": 0.0780649185180664,
+			"oldDeckHit": true,
+			"oldY": -15.1261129379272,
+			"query": 255,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2041778564453,
+			"xz": [
+				519.307861328125,
+				246.888549804688
+			]
+		},
+		{
+			"deltaM": 0.0790691375732422,
+			"oldDeckHit": true,
+			"oldY": -15.1258058547974,
+			"query": 256,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2048749923706,
+			"xz": [
+				519.195495605469,
+				246.940582275391
+			]
+		},
+		{
+			"deltaM": 0.0796041488647461,
+			"oldDeckHit": true,
+			"oldY": -15.151349067688,
+			"query": 257,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2309532165527,
+			"xz": [
+				519.463012695312,
+				247.609222412109
+			]
+		},
+		{
+			"deltaM": 0.0786218643188477,
+			"oldDeckHit": true,
+			"oldY": -15.1527643203735,
+			"query": 258,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2313861846924,
+			"xz": [
+				519.587036132812,
+				247.586181640625
+			]
+		},
+		{
+			"deltaM": 0.0800485610961914,
+			"oldDeckHit": true,
+			"oldY": -15.1672515869141,
+			"query": 259,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2473001480103,
+			"xz": [
+				519.629455566406,
+				248.025131225586
+			]
+		},
+		{
+			"deltaM": 0.0789051055908203,
+			"oldDeckHit": true,
+			"oldY": -15.1678009033203,
+			"query": 260,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2467060089111,
+			"xz": [
+				519.744201660156,
+				247.978958129883
+			]
+		},
+		{
+			"deltaM": 0.0832376480102539,
+			"oldDeckHit": true,
+			"oldY": -15.1959600448608,
+			"query": 261,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2791976928711,
+			"xz": [
+				519.919555664062,
+				248.750045776367
+			]
+		},
+		{
+			"deltaM": 0.0823078155517578,
+			"oldDeckHit": true,
+			"oldY": -15.1974248886108,
+			"query": 262,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2797327041626,
+			"xz": [
+				520.043518066406,
+				248.726989746094
+			]
+		},
+		{
+			"deltaM": 0.0989274978637695,
+			"oldDeckHit": true,
+			"oldY": -15.4047784805298,
+			"query": 263,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5037059783936,
+			"xz": [
+				520.978637695312,
+				254.108795166016
+			]
+		},
+		{
+			"deltaM": 0.0986490249633789,
+			"oldDeckHit": true,
+			"oldY": -15.4089202880859,
+			"query": 264,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5075693130493,
+			"xz": [
+				521.071838378906,
+				254.163528442383
+			]
+		},
+		{
+			"deltaM": 0.0988340377807617,
+			"oldDeckHit": true,
+			"oldY": -15.40505027771,
+			"query": 265,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5038843154907,
+			"xz": [
+				521.025939941406,
+				254.089752197266
+			]
+		},
+		{
+			"deltaM": 0.0936679840087891,
+			"oldDeckHit": true,
+			"oldY": -15.4455442428589,
+			"query": 266,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5392122268677,
+			"xz": [
+				522.227722167969,
+				254.451324462891
+			]
+		},
+		{
+			"deltaM": 0.0928859710693359,
+			"oldDeckHit": true,
+			"oldY": -15.4474382400513,
+			"query": 267,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5403242111206,
+			"xz": [
+				522.358581542969,
+				254.427017211914
+			]
+		},
+		{
+			"deltaM": 0.0968990325927734,
+			"oldDeckHit": true,
+			"oldY": -15.4109535217285,
+			"query": 268,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5078525543213,
+			"xz": [
+				522.051452636719,
+				253.677017211914
+			]
+		},
+		{
+			"deltaM": 0.0973777770996094,
+			"oldDeckHit": true,
+			"oldY": -15.4102659225464,
+			"query": 269,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.507643699646,
+			"xz": [
+				521.931823730469,
+				253.725173950195
+			]
+		},
+		{
+			"deltaM": 0.0915765762329102,
+			"oldDeckHit": true,
+			"oldY": -15.4568824768066,
+			"query": 270,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5484590530396,
+			"xz": [
+				522.438049316406,
+				254.621154785156
+			]
+		},
+		{
+			"deltaM": 0.0920772552490234,
+			"oldDeckHit": true,
+			"oldY": -15.4558601379395,
+			"query": 271,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5479373931885,
+			"xz": [
+				522.314208984375,
+				254.663543701172
+			]
+		},
+		{
+			"deltaM": 0.0912189483642578,
+			"oldDeckHit": true,
+			"oldY": -15.465594291687,
+			"query": 272,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5568132400513,
+			"xz": [
+				522.397705078125,
+				254.862747192383
+			]
+		},
+		{
+			"deltaM": 0.0907993316650391,
+			"oldDeckHit": true,
+			"oldY": -15.4663076400757,
+			"query": 273,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5571069717407,
+			"xz": [
+				522.51904296875,
+				254.81396484375
+			]
+		},
+		{
+			"deltaM": 0.0892152786254883,
+			"oldDeckHit": true,
+			"oldY": -15.4993934631348,
+			"query": 274,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5886087417603,
+			"xz": [
+				522.701721191406,
+				255.588653564453
+			]
+		},
+		{
+			"deltaM": 0.0891294479370117,
+			"oldDeckHit": true,
+			"oldY": -15.5012044906616,
+			"query": 275,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5903339385986,
+			"xz": [
+				522.833923339844,
+				255.56413269043
+			]
+		},
+		{
+			"deltaM": 0.0891933441162109,
+			"oldDeckHit": true,
+			"oldY": -15.5011529922485,
+			"query": 276,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5903463363647,
+			"xz": [
+				522.717590332031,
+				255.626525878906
+			]
+		},
+		{
+			"deltaM": 0.0891017913818359,
+			"oldDeckHit": true,
+			"oldY": -15.5030298233032,
+			"query": 277,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5921316146851,
+			"xz": [
+				522.850402832031,
+				255.603286743164
+			]
+		},
+		{
+			"deltaM": 0.0990705490112305,
+			"oldDeckHit": true,
+			"oldY": -15.3647594451904,
+			"query": 278,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4638299942017,
+			"xz": [
+				520.547790527344,
+				253.321853637695
+			]
+		},
+		{
+			"deltaM": 0.100194931030273,
+			"oldDeckHit": true,
+			"oldY": -15.3580007553101,
+			"query": 279,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4581956863403,
+			"xz": [
+				519.98388671875,
+				253.458923339844
+			]
+		},
+		{
+			"deltaM": 0.10029411315918,
+			"oldDeckHit": true,
+			"oldY": -15.35866355896,
+			"query": 280,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4589576721191,
+			"xz": [
+				519.976867675781,
+				253.479736328125
+			]
+		},
+		{
+			"deltaM": 0.0990667343139648,
+			"oldDeckHit": true,
+			"oldY": -15.3580007553101,
+			"query": 281,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.457067489624,
+			"xz": [
+				520.467529296875,
+				253.192932128906
+			]
+		},
+		{
+			"deltaM": 0.0968074798583984,
+			"oldDeckHit": true,
+			"oldY": -15.3580007553101,
+			"query": 282,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4548082351685,
+			"xz": [
+				521.598571777344,
+				252.570922851562
+			]
+		},
+		{
+			"deltaM": 0.0970306396484375,
+			"oldDeckHit": true,
+			"oldY": -15.3579998016357,
+			"query": 283,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4550304412842,
+			"xz": [
+				521.486511230469,
+				252.632522583008
+			]
+		},
+		{
+			"deltaM": 0.0971622467041016,
+			"oldDeckHit": true,
+			"oldY": -15.37646484375,
+			"query": 284,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4736270904541,
+			"xz": [
+				521.643920898438,
+				253.01872253418
+			]
+		},
+		{
+			"deltaM": 0.0969467163085938,
+			"oldDeckHit": true,
+			"oldY": -15.3777885437012,
+			"query": 285,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4747352600098,
+			"xz": [
+				521.767883300781,
+				252.984451293945
+			]
+		},
+		{
+			"deltaM": 0.0989494323730469,
+			"oldDeckHit": true,
+			"oldY": -15.3486785888672,
+			"query": 286,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4476280212402,
+			"xz": [
+				520.072937011719,
+				253.154235839844
+			]
+		},
+		{
+			"deltaM": 0.0989246368408203,
+			"oldDeckHit": true,
+			"oldY": -15.3487462997437,
+			"query": 287,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4476709365845,
+			"xz": [
+				520.088317871094,
+				253.14762878418
+			]
+		},
+		{
+			"deltaM": 0.097620964050293,
+			"oldDeckHit": true,
+			"oldY": -15.3378582000732,
+			"query": 288,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4354791641235,
+			"xz": [
+				520.211242675781,
+				252.781372070312
+			]
+		},
+		{
+			"deltaM": 0.0985355377197266,
+			"oldDeckHit": true,
+			"oldY": -15.3454895019531,
+			"query": 289,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4440250396729,
+			"xz": [
+				520.125061035156,
+				253.038101196289
+			]
+		},
+		{
+			"deltaM": 0.100457191467285,
+			"oldDeckHit": true,
+			"oldY": -15.359751701355,
+			"query": 290,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4602088928223,
+			"xz": [
+				519.965393066406,
+				253.513885498047
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5464515686035,
+			"query": 291,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5464515686035,
+			"xz": [
+				522.933227539062,
+				255.800704956055
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5446767807007,
+			"query": 292,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5446767807007,
+			"xz": [
+				522.808898925781,
+				255.844451904297
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.545111656189,
+			"query": 293,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.545111656189,
+			"xz": [
+				522.813598632812,
+				255.855743408203
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5462970733643,
+			"query": 294,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5462970733643,
+			"xz": [
+				522.931579589844,
+				255.796661376953
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5692682266235,
+			"query": 295,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5692682266235,
+			"xz": [
+				523.0,
+				256.300689697266
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5566997528076,
+			"query": 296,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5566997528076,
+			"xz": [
+				523.0,
+				256.0
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5528955459595,
+			"query": 297,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5528955459595,
+			"xz": [
+				522.8740234375,
+				256.0
+			]
+		},
+		{
+			"deltaM": 0.0891780853271484,
+			"oldDeckHit": true,
+			"oldY": -15.5028858184814,
+			"query": 298,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5920639038086,
+			"xz": [
+				522.733276367188,
+				255.663955688477
+			]
+		},
+		{
+			"deltaM": 0.089085578918457,
+			"oldDeckHit": true,
+			"oldY": -15.5048217773438,
+			"query": 299,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5939073562622,
+			"xz": [
+				522.866638183594,
+				255.641983032227
+			]
+		},
+		{
+			"deltaM": 0.0891628265380859,
+			"oldDeckHit": true,
+			"oldY": -15.5045185089111,
+			"query": 300,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5936813354492,
+			"xz": [
+				522.748046875,
+				255.69921875
+			]
+		},
+		{
+			"deltaM": 0.0890703201293945,
+			"oldDeckHit": true,
+			"oldY": -15.5065088272095,
+			"query": 301,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5955791473389,
+			"xz": [
+				522.881896972656,
+				255.678421020508
+			]
+		},
+		{
+			"deltaM": 0.0891170501708984,
+			"oldDeckHit": true,
+			"oldY": -15.5090627670288,
+			"query": 302,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5981798171997,
+			"xz": [
+				522.789123535156,
+				255.797256469727
+			]
+		},
+		{
+			"deltaM": 0.0890264511108398,
+			"oldDeckHit": true,
+			"oldY": -15.5112037658691,
+			"query": 303,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.60023021698,
+			"xz": [
+				522.924438476562,
+				255.779769897461
+			]
+		},
+		{
+			"deltaM": 0.0858516693115234,
+			"oldDeckHit": true,
+			"oldY": -15.5170421600342,
+			"query": 304,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6028938293457,
+			"xz": [
+				519.573974609375,
+				257.178833007812
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5521488189697,
+			"query": 305,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5521488189697,
+			"xz": [
+				519.719543457031,
+				257.188110351562
+			]
+		},
+		{
+			"deltaM": 0.0928735733032227,
+			"oldDeckHit": true,
+			"oldY": -15.4943885803223,
+			"query": 306,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5872621536255,
+			"xz": [
+				519.5546875,
+				256.792877197266
+			]
+		},
+		{
+			"deltaM": 0.0855627059936523,
+			"oldDeckHit": true,
+			"oldY": -15.5202531814575,
+			"query": 307,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6058158874512,
+			"xz": [
+				519.601745605469,
+				257.244964599609
+			]
+		},
+		{
+			"deltaM": 0.0915517807006836,
+			"oldDeckHit": true,
+			"oldY": -15.5045471191406,
+			"query": 308,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5960988998413,
+			"xz": [
+				519.509399414062,
+				257.025115966797
+			]
+		},
+		{
+			"deltaM": 0.0929412841796875,
+			"oldDeckHit": true,
+			"oldY": -15.4906883239746,
+			"query": 309,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5836296081543,
+			"xz": [
+				519.520385742188,
+				256.710632324219
+			]
+		},
+		{
+			"deltaM": 0.0918331146240234,
+			"oldDeckHit": true,
+			"oldY": -15.4912796020508,
+			"query": 310,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5831127166748,
+			"xz": [
+				519.386047363281,
+				256.731292724609
+			]
+		},
+		{
+			"deltaM": 0.0930938720703125,
+			"oldDeckHit": true,
+			"oldY": -15.4836206436157,
+			"query": 311,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.576714515686,
+			"xz": [
+				519.455078125,
+				256.554077148438
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5573444366455,
+			"query": 312,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5573444366455,
+			"xz": [
+				519.754638671875,
+				257.272247314453
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5597095489502,
+			"query": 313,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5597095489502,
+			"xz": [
+				519.651794433594,
+				257.364227294922
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5648288726807,
+			"query": 314,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5648288726807,
+			"xz": [
+				519.708801269531,
+				257.5
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5659265518188,
+			"query": 315,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5659265518188,
+			"xz": [
+				519.849609375,
+				257.5
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5410499572754,
+			"query": 316,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5410499572754,
+			"xz": [
+				525.660034179688,
+				253.153732299805
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5011005401611,
+			"query": 317,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5011005401611,
+			"xz": [
+				525.204711914062,
+				252.325759887695
+			]
+		},
+		{
+			"deltaM": 0.0732784271240234,
+			"oldDeckHit": true,
+			"oldY": -15.4585771560669,
+			"query": 318,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5318555831909,
+			"xz": [
+				525.475158691406,
+				252.993209838867
+			]
+		},
+		{
+			"deltaM": 0.0730352401733398,
+			"oldDeckHit": true,
+			"oldY": -15.4622354507446,
+			"query": 319,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.535270690918,
+			"xz": [
+				525.513061523438,
+				253.064361572266
+			]
+		},
+		{
+			"deltaM": 0.072728157043457,
+			"oldDeckHit": true,
+			"oldY": -15.4679327011108,
+			"query": 320,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5406608581543,
+			"xz": [
+				525.561584472656,
+				253.180938720703
+			]
+		},
+		{
+			"deltaM": 0.072779655456543,
+			"oldDeckHit": true,
+			"oldY": -15.5196485519409,
+			"query": 321,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5924282073975,
+			"xz": [
+				526.026306152344,
+				254.297546386719
+			]
+		},
+		{
+			"deltaM": 0.0726718902587891,
+			"oldDeckHit": true,
+			"oldY": -15.4690036773682,
+			"query": 322,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.541675567627,
+			"xz": [
+				525.570739746094,
+				253.202865600586
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5944662094116,
+			"query": 323,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5944662094116,
+			"xz": [
+				526.254760742188,
+				254.234283447266
+			]
+		},
+		{
+			"deltaM": 0.0728864669799805,
+			"oldDeckHit": true,
+			"oldY": -15.5219984054565,
+			"query": 324,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5948848724365,
+			"xz": [
+				526.047424316406,
+				254.348403930664
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5550355911255,
+			"query": 325,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5550355911255,
+			"xz": [
+				523.0,
+				255.959716796875
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5565919876099,
+			"query": 326,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5565919876099,
+			"xz": [
+				523.012512207031,
+				255.989547729492
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.556848526001,
+			"query": 327,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.556848526001,
+			"xz": [
+				523.016906738281,
+				256.0
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5582504272461,
+			"query": 328,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5582504272461,
+			"xz": [
+				523.029174804688,
+				256.029144287109
+			]
+		},
+		{
+			"deltaM": 0.073124885559082,
+			"oldDeckHit": true,
+			"oldY": -15.5242185592651,
+			"query": 329,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5973434448242,
+			"xz": [
+				526.068603515625,
+				254.399276733398
+			]
+		},
+		{
+			"deltaM": 0.0730133056640625,
+			"oldDeckHit": true,
+			"oldY": -15.5232009887695,
+			"query": 330,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5962142944336,
+			"xz": [
+				526.058898925781,
+				254.375915527344
+			]
+		},
+		{
+			"deltaM": 0.072967529296875,
+			"oldDeckHit": true,
+			"oldY": -15.5227794647217,
+			"query": 331,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5957469940186,
+			"xz": [
+				526.054870605469,
+				254.366241455078
+			]
+		},
+		{
+			"deltaM": 0.0729007720947266,
+			"oldDeckHit": true,
+			"oldY": -15.5221157073975,
+			"query": 332,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5950164794922,
+			"xz": [
+				526.048583984375,
+				254.351135253906
+			]
+		},
+		{
+			"deltaM": 0.0736417770385742,
+			"oldDeckHit": true,
+			"oldY": -15.5292692184448,
+			"query": 333,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.6029109954834,
+			"xz": [
+				526.116577148438,
+				254.514495849609
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5753707885742,
+			"query": 334,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5753707885742,
+			"xz": [
+				526.441467285156,
+				254.639419555664
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.6013383865356,
+			"query": 335,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.6013383865356,
+			"xz": [
+				526.328918457031,
+				254.369003295898
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5718641281128,
+			"query": 336,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5718641281128,
+			"xz": [
+				526.194519042969,
+				254.701751708984
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5836563110352,
+			"query": 337,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5836563110352,
+			"xz": [
+				526.5,
+				254.78010559082
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.594199180603,
+			"query": 338,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.594199180603,
+			"xz": [
+				526.5,
+				255.0
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5946207046509,
+			"query": 339,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5946207046509,
+			"xz": [
+				526.591491699219,
+				255.0
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5888299942017,
+			"query": 340,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5888299942017,
+			"xz": [
+				526.318603515625,
+				255.0
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5765171051025,
+			"query": 341,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5765171051025,
+			"xz": [
+				526.45068359375,
+				254.661651611328
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5778465270996,
+			"query": 342,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5778465270996,
+			"xz": [
+				526.242736816406,
+				254.817749023438
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.1053161621094,
+			"query": 343,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1053161621094,
+			"xz": [
+				513.099975585938,
+				245.966201782227
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.1247100830078,
+			"query": 344,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1247100830078,
+			"xz": [
+				513.380676269531,
+				246.399993896484
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.0982036590576,
+			"query": 345,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0982036590576,
+			"xz": [
+				513.246948242188,
+				245.699996948242
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.124550819397,
+			"query": 346,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.124550819397,
+			"xz": [
+				513.3701171875,
+				246.399993896484
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.1256399154663,
+			"query": 347,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1256399154663,
+			"xz": [
+				513.385375976562,
+				246.424560546875
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.352746963501,
+			"query": 348,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.352746963501,
+			"xz": [
+				513.799987792969,
+				252.143661499023
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.375,
+			"query": 349,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.375,
+			"xz": [
+				513.799987792969,
+				252.699996948242
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.3782558441162,
+			"query": 350,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3782558441162,
+			"xz": [
+				514.025573730469,
+				252.699996948242
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.3792867660522,
+			"query": 351,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3792867660522,
+			"xz": [
+				513.799987792969,
+				252.807159423828
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.3994951248169,
+			"query": 352,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3994951248169,
+			"xz": [
+				513.974670410156,
+				253.246871948242
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4027767181396,
+			"query": 353,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4027767181396,
+			"xz": [
+				514.002014160156,
+				253.318908691406
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -14.9295558929443,
+			"query": 354,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9295558929443,
+			"xz": [
+				516.355651855469,
+				239.399993896484
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -14.9282417297363,
+			"query": 355,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9282417297363,
+			"xz": [
+				516.224182128906,
+				239.399993896484
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -14.9312992095947,
+			"query": 356,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9312992095947,
+			"xz": [
+				513.011962890625,
+				240.800003051758
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -14.9329833984375,
+			"query": 357,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9329833984375,
+			"xz": [
+				513.079345703125,
+				240.800003051758
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -14.9053716659546,
+			"query": 358,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9053716659546,
+			"xz": [
+				512.874877929688,
+				240.100006103516
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -14.9019041061401,
+			"query": 359,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9019041061401,
+			"xz": [
+				512.736145019531,
+				240.100006103516
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.3982362747192,
+			"query": 360,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3982362747192,
+			"xz": [
+				524.299987792969,
+				250.093414306641
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4215803146362,
+			"query": 361,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4215803146362,
+			"xz": [
+				524.505310058594,
+				250.600006103516
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4255628585815,
+			"query": 362,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4255628585815,
+			"xz": [
+				524.770874023438,
+				250.600006103516
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4538345336914,
+			"query": 363,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4538345336914,
+			"xz": [
+				524.789001464844,
+				251.300003051758
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4569997787476,
+			"query": 364,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4569997787476,
+			"xz": [
+				525.0,
+				251.300003051758
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4514503479004,
+			"query": 365,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4514503479004,
+			"xz": [
+				525.0,
+				251.161270141602
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4778270721436,
+			"query": 366,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4778270721436,
+			"xz": [
+				525.0,
+				251.820678710938
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4578495025635,
+			"query": 367,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4578495025635,
+			"xz": [
+				525.056640625,
+				251.300003051758
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4860897064209,
+			"query": 368,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4860897064209,
+			"xz": [
+				525.072692871094,
+				252.0
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.4901361465454,
+			"query": 369,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4901361465454,
+			"xz": [
+				525.342407226562,
+				252.0
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.519157409668,
+			"query": 370,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.519157409668,
+			"xz": [
+				525.410522460938,
+				252.699996948242
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5224227905273,
+			"query": 371,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5224227905273,
+			"xz": [
+				525.628173828125,
+				252.699996948242
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.530535697937,
+			"query": 372,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.530535697937,
+			"xz": [
+				525.700012207031,
+				252.875885009766
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5445537567139,
+			"query": 373,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5445537567139,
+			"xz": [
+				525.700012207031,
+				253.226348876953
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5349159240723,
+			"query": 374,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5349159240723,
+			"xz": [
+				525.73876953125,
+				252.970855712891
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5529336929321,
+			"query": 375,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5529336929321,
+			"xz": [
+				525.795593261719,
+				253.399993896484
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5548849105835,
+			"query": 376,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5548849105835,
+			"xz": [
+				525.925659179688,
+				253.399993896484
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5383291244507,
+			"query": 377,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5383291244507,
+			"xz": [
+				525.776672363281,
+				253.0419921875
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5876169204712,
+			"query": 378,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5876169204712,
+			"xz": [
+				526.180847167969,
+				254.100006103516
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.588339805603,
+			"query": 379,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.588339805603,
+			"xz": [
+				526.216979980469,
+				254.100006103516
+			]
+		},
+		{
+			"deltaM": 0.116205215454102,
+			"oldDeckHit": true,
+			"oldY": -14.8343830108643,
+			"query": 380,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9505882263184,
+			"xz": [
+				514.078369140625,
+				240.660140991211
+			]
+		},
+		{
+			"deltaM": 0.13493537902832,
+			"oldDeckHit": true,
+			"oldY": -14.8484077453613,
+			"query": 381,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9833431243896,
+			"xz": [
+				514.435119628906,
+				241.594360351562
+			]
+		},
+		{
+			"deltaM": 0.127350807189941,
+			"oldDeckHit": true,
+			"oldY": -14.8896036148071,
+			"query": 382,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0169544219971,
+			"xz": [
+				514.80224609375,
+				242.524597167969
+			]
+		},
+		{
+			"deltaM": 0.116646766662598,
+			"oldDeckHit": true,
+			"oldY": -14.9304857254028,
+			"query": 383,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0471324920654,
+			"xz": [
+				515.174133300781,
+				243.452911376953
+			]
+		},
+		{
+			"deltaM": 0.106873512268066,
+			"oldDeckHit": true,
+			"oldY": -14.9719266891479,
+			"query": 384,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.078800201416,
+			"xz": [
+				515.547119140625,
+				244.380828857422
+			]
+		},
+		{
+			"deltaM": 0.102676391601562,
+			"oldDeckHit": true,
+			"oldY": -15.0123348236084,
+			"query": 385,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.11501121521,
+			"xz": [
+				515.918640136719,
+				245.309295654297
+			]
+		},
+		{
+			"deltaM": 0.10015869140625,
+			"oldDeckHit": true,
+			"oldY": -15.0510931015015,
+			"query": 386,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1512517929077,
+			"xz": [
+				516.282775878906,
+				246.240692138672
+			]
+		},
+		{
+			"deltaM": 0.0993385314941406,
+			"oldDeckHit": true,
+			"oldY": -15.0882167816162,
+			"query": 387,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1875553131104,
+			"xz": [
+				516.626708984375,
+				247.179672241211
+			]
+		},
+		{
+			"deltaM": 0.0991935729980469,
+			"oldDeckHit": true,
+			"oldY": -15.1253900527954,
+			"query": 388,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2245836257935,
+			"xz": [
+				516.935668945312,
+				248.130661010742
+			]
+		},
+		{
+			"deltaM": 0.109637260437012,
+			"oldDeckHit": true,
+			"oldY": -15.1561622619629,
+			"query": 389,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2657995223999,
+			"xz": [
+				517.202331542969,
+				249.09440612793
+			]
+		},
+		{
+			"deltaM": 0.115248680114746,
+			"oldDeckHit": true,
+			"oldY": -15.1916055679321,
+			"query": 390,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3068542480469,
+			"xz": [
+				517.429016113281,
+				250.068359375
+			]
+		},
+		{
+			"deltaM": 0.116035461425781,
+			"oldDeckHit": true,
+			"oldY": -15.2279891967773,
+			"query": 391,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3440246582031,
+			"xz": [
+				517.623413085938,
+				251.04931640625
+			]
+		},
+		{
+			"deltaM": 0.10697078704834,
+			"oldDeckHit": true,
+			"oldY": -15.273383140564,
+			"query": 392,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3803539276123,
+			"xz": [
+				517.795532226562,
+				252.034408569336
+			]
+		},
+		{
+			"deltaM": 0.0969772338867188,
+			"oldDeckHit": true,
+			"oldY": -15.3236656188965,
+			"query": 393,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4206428527832,
+			"xz": [
+				517.954223632812,
+				253.021789550781
+			]
+		},
+		{
+			"deltaM": 0.0984020233154297,
+			"oldDeckHit": true,
+			"oldY": -15.3630752563477,
+			"query": 394,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4614772796631,
+			"xz": [
+				518.108032226562,
+				254.00993347168
+			]
+		},
+		{
+			"deltaM": 0.097559928894043,
+			"oldDeckHit": true,
+			"oldY": -15.4049959182739,
+			"query": 395,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.502555847168,
+			"xz": [
+				518.265563964844,
+				254.997497558594
+			]
+		},
+		{
+			"deltaM": 0.0867910385131836,
+			"oldDeckHit": true,
+			"oldY": -15.4568853378296,
+			"query": 396,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5436763763428,
+			"xz": [
+				518.436096191406,
+				255.982894897461
+			]
+		},
+		{
+			"deltaM": 0.084956169128418,
+			"oldDeckHit": true,
+			"oldY": -15.4998979568481,
+			"query": 397,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5848541259766,
+			"xz": [
+				518.628479003906,
+				256.964233398438
+			]
+		},
+		{
+			"deltaM": 0.116413116455078,
+			"oldDeckHit": true,
+			"oldY": -14.8332748413086,
+			"query": 398,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9496879577637,
+			"xz": [
+				514.068115234375,
+				240.633544921875
+			]
+		},
+		{
+			"deltaM": 0.135113716125488,
+			"oldDeckHit": true,
+			"oldY": -14.8472270965576,
+			"query": 399,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9823408126831,
+			"xz": [
+				514.424743652344,
+				241.567733764648
+			]
+		},
+		{
+			"deltaM": 0.127657890319824,
+			"oldDeckHit": true,
+			"oldY": -14.8884315490723,
+			"query": 400,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0160894393921,
+			"xz": [
+				514.791687011719,
+				242.497924804688
+			]
+		},
+		{
+			"deltaM": 0.116966247558594,
+			"oldDeckHit": true,
+			"oldY": -14.9292984008789,
+			"query": 401,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0462646484375,
+			"xz": [
+				515.163452148438,
+				243.426208496094
+			]
+		},
+		{
+			"deltaM": 0.107022285461426,
+			"oldDeckHit": true,
+			"oldY": -14.9707317352295,
+			"query": 402,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0777540206909,
+			"xz": [
+				515.536560058594,
+				244.353942871094
+			]
+		},
+		{
+			"deltaM": 0.10276985168457,
+			"oldDeckHit": true,
+			"oldY": -15.0111846923828,
+			"query": 403,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1139545440674,
+			"xz": [
+				515.909973144531,
+				245.28157043457
+			]
+		},
+		{
+			"deltaM": 0.100088119506836,
+			"oldDeckHit": true,
+			"oldY": -15.0500621795654,
+			"query": 404,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1501502990723,
+			"xz": [
+				516.284545898438,
+				246.208709716797
+			]
+		},
+		{
+			"deltaM": 0.0989189147949219,
+			"oldDeckHit": true,
+			"oldY": -15.0874061584473,
+			"query": 405,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1863250732422,
+			"xz": [
+				516.664001464844,
+				247.133880615234
+			]
+		},
+		{
+			"deltaM": 0.099339485168457,
+			"oldDeckHit": true,
+			"oldY": -15.1233882904053,
+			"query": 406,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2227277755737,
+			"xz": [
+				517.053588867188,
+				248.054794311523
+			]
+		},
+		{
+			"deltaM": 0.110859870910645,
+			"oldDeckHit": true,
+			"oldY": -15.1524982452393,
+			"query": 407,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2633581161499,
+			"xz": [
+				517.457336425781,
+				248.969604492188
+			]
+		},
+		{
+			"deltaM": 0.117681503295898,
+			"oldDeckHit": true,
+			"oldY": -15.1861896514893,
+			"query": 408,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3038711547852,
+			"xz": [
+				517.875732421875,
+				249.877822875977
+			]
+		},
+		{
+			"deltaM": 0.120061874389648,
+			"oldDeckHit": true,
+			"oldY": -15.2203102111816,
+			"query": 409,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3403720855713,
+			"xz": [
+				518.306579589844,
+				250.780166625977
+			]
+		},
+		{
+			"deltaM": 0.116717338562012,
+			"oldDeckHit": true,
+			"oldY": -15.2594795227051,
+			"query": 410,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3761968612671,
+			"xz": [
+				518.747009277344,
+				251.677917480469
+			]
+		},
+		{
+			"deltaM": 0.108041763305664,
+			"oldDeckHit": true,
+			"oldY": -15.3067998886108,
+			"query": 411,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4148416519165,
+			"xz": [
+				519.193420410156,
+				252.572677612305
+			]
+		},
+		{
+			"deltaM": 0.0890598297119141,
+			"oldDeckHit": true,
+			"oldY": -15.3660078048706,
+			"query": 412,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4550676345825,
+			"xz": [
+				519.642761230469,
+				253.466003417969
+			]
+		},
+		{
+			"deltaM": 0.0873527526855469,
+			"oldDeckHit": true,
+			"oldY": -15.4088611602783,
+			"query": 413,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4962139129639,
+			"xz": [
+				520.091918945312,
+				254.359390258789
+			]
+		},
+		{
+			"deltaM": 0.086359977722168,
+			"oldDeckHit": true,
+			"oldY": -15.4532299041748,
+			"query": 414,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.539589881897,
+			"xz": [
+				520.537902832031,
+				255.254409790039
+			]
+		},
+		{
+			"deltaM": 0.0829486846923828,
+			"oldDeckHit": true,
+			"oldY": -15.4978170394897,
+			"query": 415,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5807657241821,
+			"xz": [
+				520.977233886719,
+				256.152679443359
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -14.9433612823486,
+			"query": 416,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9433612823486,
+			"xz": [
+				514.201354980469,
+				240.378265380859
+			]
+		},
+		{
+			"deltaM": 0.134760856628418,
+			"oldDeckHit": true,
+			"oldY": -14.8403787612915,
+			"query": 417,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9751396179199,
+			"xz": [
+				514.817626953125,
+				241.163970947266
+			]
+		},
+		{
+			"deltaM": 0.128462791442871,
+			"oldDeckHit": true,
+			"oldY": -14.8815584182739,
+			"query": 418,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0100212097168,
+			"xz": [
+				515.403747558594,
+				241.970413208008
+			]
+		},
+		{
+			"deltaM": 0.11732292175293,
+			"oldDeckHit": true,
+			"oldY": -14.9222030639648,
+			"query": 419,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0395259857178,
+			"xz": [
+				515.772216796875,
+				242.894927978516
+			]
+		},
+		{
+			"deltaM": 0.104885101318359,
+			"oldDeckHit": true,
+			"oldY": -14.9615077972412,
+			"query": 420,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0663928985596,
+			"xz": [
+				515.940979003906,
+				243.879333496094
+			]
+		},
+		{
+			"deltaM": 0.101696014404297,
+			"oldDeckHit": true,
+			"oldY": -14.99928855896,
+			"query": 421,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1009845733643,
+			"xz": [
+				516.04052734375,
+				244.87370300293
+			]
+		},
+		{
+			"deltaM": 0.100796699523926,
+			"oldDeckHit": true,
+			"oldY": -15.0359010696411,
+			"query": 422,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.136697769165,
+			"xz": [
+				516.127075195312,
+				245.869323730469
+			]
+		},
+		{
+			"deltaM": 0.0889511108398438,
+			"oldDeckHit": true,
+			"oldY": -15.0834064483643,
+			"query": 423,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1723575592041,
+			"xz": [
+				516.206359863281,
+				246.865539550781
+			]
+		},
+		{
+			"deltaM": 0.0924215316772461,
+			"oldDeckHit": true,
+			"oldY": -15.1154623031616,
+			"query": 424,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2078838348389,
+			"xz": [
+				516.26806640625,
+				247.86296081543
+			]
+		},
+		{
+			"deltaM": 0.101447105407715,
+			"oldDeckHit": true,
+			"oldY": -15.1460008621216,
+			"query": 425,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2474479675293,
+			"xz": [
+				516.297424316406,
+				248.861831665039
+			]
+		},
+		{
+			"deltaM": 0.106614112854004,
+			"oldDeckHit": true,
+			"oldY": -15.1806707382202,
+			"query": 426,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2872848510742,
+			"xz": [
+				516.284301757812,
+				249.861053466797
+			]
+		},
+		{
+			"deltaM": 0.109835624694824,
+			"oldDeckHit": true,
+			"oldY": -15.2166166305542,
+			"query": 427,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.326452255249,
+			"xz": [
+				516.232055664062,
+				250.858993530273
+			]
+		},
+		{
+			"deltaM": 0.108272552490234,
+			"oldDeckHit": true,
+			"oldY": -15.2570152282715,
+			"query": 428,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3652877807617,
+			"xz": [
+				516.147399902344,
+				251.854705810547
+			]
+		},
+		{
+			"deltaM": 0.0972080230712891,
+			"oldDeckHit": true,
+			"oldY": -15.3068780899048,
+			"query": 429,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4040861129761,
+			"xz": [
+				516.035339355469,
+				252.847732543945
+			]
+		},
+		{
+			"deltaM": 0.0846176147460938,
+			"oldDeckHit": true,
+			"oldY": -15.3578948974609,
+			"query": 430,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.442512512207,
+			"xz": [
+				515.899841308594,
+				253.837860107422
+			]
+		},
+		{
+			"deltaM": 0.0816946029663086,
+			"oldDeckHit": true,
+			"oldY": -15.4023103713989,
+			"query": 431,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4840049743652,
+			"xz": [
+				515.748107910156,
+				254.825637817383
+			]
+		},
+		{
+			"deltaM": 0.0817737579345703,
+			"oldDeckHit": true,
+			"oldY": -15.4436941146851,
+			"query": 432,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5254678726196,
+			"xz": [
+				515.592651367188,
+				255.812850952148
+			]
+		},
+		{
+			"deltaM": 0.0793476104736328,
+			"oldDeckHit": true,
+			"oldY": -15.4857892990112,
+			"query": 433,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.5651369094849,
+			"xz": [
+				515.446350097656,
+				256.801452636719
+			]
+		},
+		{
+			"deltaM": 0.0756626129150391,
+			"oldDeckHit": true,
+			"oldY": -15.5292329788208,
+			"query": 434,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6048955917358,
+			"xz": [
+				515.319030761719,
+				257.792633056641
+			]
+		},
+		{
+			"deltaM": 0.0719594955444336,
+			"oldDeckHit": true,
+			"oldY": -15.573712348938,
+			"query": 435,
+			"underCollider": "@StaticBody3D@16352",
+			"underY": -15.6456718444824,
+			"xz": [
+				515.220336914062,
+				258.787048339844
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.6472578048706,
+			"query": 436,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.6472578048706,
+			"xz": [
+				515.163757324219,
+				259.784698486328
+			]
+		},
+		{
+			"deltaM": 0.0804967880249023,
+			"oldDeckHit": true,
+			"oldY": -15.5238380432129,
+			"query": 437,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.6043348312378,
+			"xz": [
+				524.963256835938,
+				254.997161865234
+			]
+		},
+		{
+			"deltaM": 0.0901203155517578,
+			"oldDeckHit": true,
+			"oldY": -15.4724655151367,
+			"query": 438,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5625858306885,
+			"xz": [
+				524.4248046875,
+				254.155349731445
+			]
+		},
+		{
+			"deltaM": 0.0922222137451172,
+			"oldDeckHit": true,
+			"oldY": -15.4287519454956,
+			"query": 439,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5209741592407,
+			"xz": [
+				523.874084472656,
+				253.321563720703
+			]
+		},
+		{
+			"deltaM": 0.0933055877685547,
+			"oldDeckHit": true,
+			"oldY": -15.386118888855,
+			"query": 440,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4794244766235,
+			"xz": [
+				523.317749023438,
+				252.491455078125
+			]
+		},
+		{
+			"deltaM": 0.0927190780639648,
+			"oldDeckHit": true,
+			"oldY": -15.3451442718506,
+			"query": 441,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4378633499146,
+			"xz": [
+				522.762451171875,
+				251.660659790039
+			]
+		},
+		{
+			"deltaM": 0.0902280807495117,
+			"oldDeckHit": true,
+			"oldY": -15.3059864044189,
+			"query": 442,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3962144851685,
+			"xz": [
+				522.21484375,
+				250.824798583984
+			]
+		},
+		{
+			"deltaM": 0.0869789123535156,
+			"oldDeckHit": true,
+			"oldY": -15.2674236297607,
+			"query": 443,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3544025421143,
+			"xz": [
+				521.682434082031,
+				249.979156494141
+			]
+		},
+		{
+			"deltaM": 0.0826072692871094,
+			"oldDeckHit": true,
+			"oldY": -15.2297658920288,
+			"query": 444,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3123731613159,
+			"xz": [
+				521.173400878906,
+				249.11930847168
+			]
+		},
+		{
+			"deltaM": 0.0774812698364258,
+			"oldDeckHit": true,
+			"oldY": -15.1926317214966,
+			"query": 445,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.270112991333,
+			"xz": [
+				520.6943359375,
+				248.242446899414
+			]
+		},
+		{
+			"deltaM": 0.0738496780395508,
+			"oldDeckHit": true,
+			"oldY": -15.1558084487915,
+			"query": 446,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2296581268311,
+			"xz": [
+				520.250732421875,
+				247.347152709961
+			]
+		},
+		{
+			"deltaM": 0.074559211730957,
+			"oldDeckHit": true,
+			"oldY": -15.119101524353,
+			"query": 447,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.193660736084,
+			"xz": [
+				519.841369628906,
+				246.435623168945
+			]
+		},
+		{
+			"deltaM": 0.0752964019775391,
+			"oldDeckHit": true,
+			"oldY": -15.0822429656982,
+			"query": 448,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1575393676758,
+			"xz": [
+				519.455627441406,
+				245.513793945312
+			]
+		},
+		{
+			"deltaM": 0.077850341796875,
+			"oldDeckHit": true,
+			"oldY": -15.0435218811035,
+			"query": 449,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1213722229004,
+			"xz": [
+				519.080200195312,
+				244.58772277832
+			]
+		},
+		{
+			"deltaM": 0.0840091705322266,
+			"oldDeckHit": true,
+			"oldY": -15.0028839111328,
+			"query": 450,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.086893081665,
+			"xz": [
+				518.706970214844,
+				243.660766601562
+			]
+		},
+		{
+			"deltaM": 0.128566741943359,
+			"oldDeckHit": true,
+			"oldY": -14.9301147460938,
+			"query": 451,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0586814880371,
+			"xz": [
+				518.333984375,
+				242.733703613281
+			]
+		},
+		{
+			"deltaM": 0.139495849609375,
+			"oldDeckHit": true,
+			"oldY": -14.8933439254761,
+			"query": 452,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0328397750854,
+			"xz": [
+				517.96142578125,
+				241.806442260742
+			]
+		},
+		{
+			"deltaM": 0.141147613525391,
+			"oldDeckHit": true,
+			"oldY": -14.8555030822754,
+			"query": 453,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9966506958008,
+			"xz": [
+				517.591369628906,
+				240.878204345703
+			]
+		},
+		{
+			"deltaM": 0.123762130737305,
+			"oldDeckHit": true,
+			"oldY": -14.8364038467407,
+			"query": 454,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.960165977478,
+			"xz": [
+				517.229309082031,
+				239.946823120117
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5668449401855,
+			"query": 455,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5668449401855,
+			"xz": [
+				525.124755859375,
+				255.259674072266
+			]
+		},
+		{
+			"deltaM": 0.0894355773925781,
+			"oldDeckHit": true,
+			"oldY": -15.4859733581543,
+			"query": 456,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5754089355469,
+			"xz": [
+				524.591796875,
+				254.413299560547
+			]
+		},
+		{
+			"deltaM": 0.0915803909301758,
+			"oldDeckHit": true,
+			"oldY": -15.4421358108521,
+			"query": 457,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5337162017822,
+			"xz": [
+				524.0439453125,
+				253.576431274414
+			]
+		},
+		{
+			"deltaM": 0.0931453704833984,
+			"oldDeckHit": true,
+			"oldY": -15.3989715576172,
+			"query": 458,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4921169281006,
+			"xz": [
+				523.487976074219,
+				252.744934082031
+			]
+		},
+		{
+			"deltaM": 0.093440055847168,
+			"oldDeckHit": true,
+			"oldY": -15.3570899963379,
+			"query": 459,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4505300521851,
+			"xz": [
+				522.930908203125,
+				251.914169311523
+			]
+		},
+		{
+			"deltaM": 0.091059684753418,
+			"oldDeckHit": true,
+			"oldY": -15.3178129196167,
+			"query": 460,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4088726043701,
+			"xz": [
+				522.380065917969,
+				251.079299926758
+			]
+		},
+		{
+			"deltaM": 0.0875701904296875,
+			"oldDeckHit": true,
+			"oldY": -15.2791080474854,
+			"query": 461,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.366678237915,
+			"xz": [
+				521.842163085938,
+				250.236022949219
+			]
+		},
+		{
+			"deltaM": 0.0839776992797852,
+			"oldDeckHit": true,
+			"oldY": -15.2411012649536,
+			"query": 462,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3250789642334,
+			"xz": [
+				521.324401855469,
+				249.380310058594
+			]
+		},
+		{
+			"deltaM": 0.0791263580322266,
+			"oldDeckHit": true,
+			"oldY": -15.2037267684937,
+			"query": 463,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2828531265259,
+			"xz": [
+				520.834045410156,
+				248.508560180664
+			]
+		},
+		{
+			"deltaM": 0.0736169815063477,
+			"oldDeckHit": true,
+			"oldY": -15.1668014526367,
+			"query": 464,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2404184341431,
+			"xz": [
+				520.378967285156,
+				247.617950439453
+			]
+		},
+		{
+			"deltaM": 0.0743494033813477,
+			"oldDeckHit": true,
+			"oldY": -15.1300849914551,
+			"query": 465,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2044343948364,
+			"xz": [
+				519.9609375,
+				246.709289550781
+			]
+		},
+		{
+			"deltaM": 0.075078010559082,
+			"oldDeckHit": true,
+			"oldY": -15.0932283401489,
+			"query": 466,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.168306350708,
+			"xz": [
+				519.569519042969,
+				245.788879394531
+			]
+		},
+		{
+			"deltaM": 0.077056884765625,
+			"oldDeckHit": true,
+			"oldY": -15.0550575256348,
+			"query": 467,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1321144104004,
+			"xz": [
+				519.191345214844,
+				244.862869262695
+			]
+		},
+		{
+			"deltaM": 0.0811052322387695,
+			"oldDeckHit": true,
+			"oldY": -15.0151243209839,
+			"query": 468,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0962295532227,
+			"xz": [
+				518.817321777344,
+				243.935195922852
+			]
+		},
+		{
+			"deltaM": 0.126093864440918,
+			"oldDeckHit": true,
+			"oldY": -14.9413070678711,
+			"query": 469,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.067400932312,
+			"xz": [
+				518.443969726562,
+				243.007247924805
+			]
+		},
+		{
+			"deltaM": 0.137868881225586,
+			"oldDeckHit": true,
+			"oldY": -14.9041118621826,
+			"query": 470,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0419807434082,
+			"xz": [
+				518.070861816406,
+				242.079208374023
+			]
+		},
+		{
+			"deltaM": 0.140405654907227,
+			"oldDeckHit": true,
+			"oldY": -14.8668556213379,
+			"query": 471,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0072612762451,
+			"xz": [
+				517.699523925781,
+				241.150451660156
+			]
+		},
+		{
+			"deltaM": 0.142975807189941,
+			"oldDeckHit": true,
+			"oldY": -14.8280420303345,
+			"query": 472,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.9710178375244,
+			"xz": [
+				517.334411621094,
+				240.21923828125
+			]
+		},
+		{
+			"deltaM": 0.0,
+			"oldDeckHit": false,
+			"oldY": -15.5588026046753,
+			"query": 473,
+			"underCollider": "RubikLegacyPlate",
+			"underY": -15.5588026046753,
+			"xz": [
+				525.022827148438,
+				255.095687866211
+			]
+		},
+		{
+			"deltaM": 0.0898656845092773,
+			"oldDeckHit": true,
+			"oldY": -15.4775152206421,
+			"query": 474,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5673809051514,
+			"xz": [
+				524.486755371094,
+				254.251983642578
+			]
+		},
+		{
+			"deltaM": 0.0919828414916992,
+			"oldDeckHit": true,
+			"oldY": -15.4337520599365,
+			"query": 475,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.5257349014282,
+			"xz": [
+				523.937377929688,
+				253.416854858398
+			]
+		},
+		{
+			"deltaM": 0.0932455062866211,
+			"oldDeckHit": true,
+			"oldY": -15.3909196853638,
+			"query": 476,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4841651916504,
+			"xz": [
+				523.38134765625,
+				252.586120605469
+			]
+		},
+		{
+			"deltaM": 0.0929889678955078,
+			"oldDeckHit": true,
+			"oldY": -15.3496055603027,
+			"query": 477,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4425945281982,
+			"xz": [
+				522.825439453125,
+				251.755325317383
+			]
+		},
+		{
+			"deltaM": 0.0905923843383789,
+			"oldDeckHit": true,
+			"oldY": -15.3103456497192,
+			"query": 478,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.4009380340576,
+			"xz": [
+				522.27685546875,
+				250.919647216797
+			]
+		},
+		{
+			"deltaM": 0.0871591567993164,
+			"oldDeckHit": true,
+			"oldY": -15.2717809677124,
+			"query": 479,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3589401245117,
+			"xz": [
+				521.743041992188,
+				250.074523925781
+			]
+		},
+		{
+			"deltaM": 0.0831165313720703,
+			"oldDeckHit": true,
+			"oldY": -15.2339916229248,
+			"query": 480,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.3171081542969,
+			"xz": [
+				521.230773925781,
+				249.216171264648
+			]
+		},
+		{
+			"deltaM": 0.0780935287475586,
+			"oldDeckHit": true,
+			"oldY": -15.1967678070068,
+			"query": 481,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2748613357544,
+			"xz": [
+				520.74755859375,
+				248.341201782227
+			]
+		},
+		{
+			"deltaM": 0.0737600326538086,
+			"oldDeckHit": true,
+			"oldY": -15.1599063873291,
+			"query": 482,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.2336664199829,
+			"xz": [
+				520.299255371094,
+				247.447814941406
+			]
+		},
+		{
+			"deltaM": 0.0744762420654297,
+			"oldDeckHit": true,
+			"oldY": -15.1231994628906,
+			"query": 483,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1976757049561,
+			"xz": [
+				519.886291503906,
+				246.537506103516
+			]
+		},
+		{
+			"deltaM": 0.0752124786376953,
+			"oldDeckHit": true,
+			"oldY": -15.0863389968872,
+			"query": 484,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.1615514755249,
+			"xz": [
+				519.498596191406,
+				245.616149902344
+			]
+		},
+		{
+			"deltaM": 0.0775537490844727,
+			"oldDeckHit": true,
+			"oldY": -15.0478229522705,
+			"query": 485,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.125376701355,
+			"xz": [
+				519.121765136719,
+				244.69026184082
+			]
+		},
+		{
+			"deltaM": 0.0829257965087891,
+			"oldDeckHit": true,
+			"oldY": -15.0074472427368,
+			"query": 486,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0903730392456,
+			"xz": [
+				518.748107910156,
+				243.763061523438
+			]
+		},
+		{
+			"deltaM": 0.127658843994141,
+			"oldDeckHit": true,
+			"oldY": -14.934287071228,
+			"query": 487,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0619459152222,
+			"xz": [
+				518.375,
+				242.835678100586
+			]
+		},
+		{
+			"deltaM": 0.139431953430176,
+			"oldDeckHit": true,
+			"oldY": -14.8973588943481,
+			"query": 488,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0367908477783,
+			"xz": [
+				518.002258300781,
+				241.908142089844
+			]
+		},
+		{
+			"deltaM": 0.140873908996582,
+			"oldDeckHit": true,
+			"oldY": -14.8597326278687,
+			"query": 489,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -15.0006065368652,
+			"xz": [
+				517.631958007812,
+				240.979614257812
+			]
+		},
+		{
+			"deltaM": 0.123421669006348,
+			"oldDeckHit": true,
+			"oldY": -14.8409547805786,
+			"query": 490,
+			"underCollider": "@StaticBody3D@16350",
+			"underY": -14.964376449585,
+			"xz": [
+				517.269104003906,
+				240.048156738281
+			]
+		}
+	],
+	"source": "Actual stage80 at-grade underlying physics at every affected pre-existing paint/route XZ, excluding only original deck body for second ray."
+}

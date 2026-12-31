@@ -144,5 +144,23 @@
     "mainCheck": "CHECK true",
     "byteComparison": "All runtime/test files equal modified physically tested work; only four docs differ."
   },
-  "limitations": "Original elevated generic ribbon/edge is still physically/visually present within marked north approach, observed before and after (stage81 next). Actual street curb seam known, no claim of perfect current as-built/Windows/GPU/FPS. Actual real renderer only software."
+  "limitations": "Original elevated generic ribbon/edge is still physically/visually present within marked north approach, observed before and after (stage81 next). Actual street curb seam known, no claim of perfect current as-built/Windows/GPU/FPS. Actual real renderer only software.",
+  "publishedStableRelease": {
+    "branch": "godot-hrat",
+    "commit": "b85bf93afdee014175328bcca44095d51ccf4806",
+    "tree": "f54afb319d06e8d6616e0bfc432d5048d052efb8",
+    "files": 4643,
+    "archiveSHA256": "ddc07a521e8a01783befa7c3e7d7026a77cefa4aec957108d28c1a514d91bc1b",
+    "archiveCRCAndGitTree": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "onlyDocumentationDifferences": [
+      "README.md",
+      "ROADMAP.md",
+      "tools/rubik79_live_visual_qa.json",
+      "tools/rubik80_preliminary_qa.json"
+    ],
+    "actualEditorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true",
+    "branchCAS": "Verified nonforced fast-forward from stage78; remote identical"
+  }
 }

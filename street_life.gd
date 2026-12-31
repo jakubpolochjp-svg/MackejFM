@@ -201,7 +201,15 @@ func initialize():
 	rubik_route_begin=lanes.size()
 	if FileAccess.file_exists("res://world/rubik59_traffic.fm") or FileAccess.file_exists("res://world/rubik55_traffic.fm"):
 		var stage="59" if FileAccess.file_exists("res://world/rubik59_traffic.fm") else "55"
-		read_paths("rubik"+stage+"_traffic",lanes,cars_at,32)
+		# Same route count, X/Z, stop indices and all 14 legacy handoff
+		# samples; only 111 existing north approach y samples follow the
+		# independently measured underlying road after obsolete ribbon removal.
+		var road_source="rubik81_traffic" if stage=="59" and FileAccess.file_exists("res://world/rubik81_traffic.fm") else "rubik"+stage+"_traffic"
+		if road_source=="rubik81_traffic":
+			var repair=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik81_north_ground_repair_qa.json"))
+			assert(FileAccess.get_sha256("res://world/"+repair.assets.traffic.source)==repair.assets.traffic.sourceSHA256)
+			assert(FileAccess.get_sha256("res://world/"+repair.assets.traffic.output)==repair.assets.traffic.outputSHA256)
+		read_paths(road_source,lanes,cars_at,32)
 		var handoff_data=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik"+stage+"_handoff_candidates.json"))
 		if typeof(handoff_data)==TYPE_DICTIONARY:
 			for r in handoff_data.routes:

@@ -11,10 +11,10 @@ func visible(g,p,max_distance):
 	if g.camera.position.distance_to(p)>max_distance or not g.camera.is_position_in_frustum(p):return false
 	var q=PhysicsRayQueryParameters3D.create(g.camera.position,p,1,[g.player.get_rid(),g.car.get_rid()])
 	return g.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
-func stats(g,max_distance):
+func stats(g,max_distance,min_distance=0.):
 	var out={"movingUpper":0,"waitingUpper":0,"movingLower":0,"localWalkers":0,"committedPedestrians":0,"allVisibleCars":0}
 	for a in g.life.vehicles:
-		if not a.open_route or not visible(g,a.root.position+Vector3.UP*.8,max_distance):continue
+		if not a.open_route or g.camera.position.distance_to(a.root.position+Vector3.UP*.8)<min_distance or not visible(g,a.root.position+Vector3.UP*.8,max_distance):continue
 		out.allVisibleCars+=1
 		if a.root.position.y<-20.:
 			if a.speed>.5:out.movingLower+=1
@@ -93,8 +93,11 @@ func run():
 					await capture(g,folder,"03-live-pedestrian-green",tick,c);got.crossing=true;break
 		if not got.has("lower"):
 			set_camera(g,lower_eye,lower_eye+axis*14.+normal*3.-Vector3.UP*.8)
-			var c=stats(g,50.)
-			if c.movingLower>=1:
+			var c=stats(g,50.,8.)
+			var near_car=false
+			for a in g.life.vehicles:
+				if a.root.position.distance_to(g.camera.position)<7.:near_car=true
+			if c.movingLower>=1 and not near_car:
 				await capture(g,folder,"04-live-lower-traffic",tick,c);got.lower=true
 		if got.size()==4:break
 	var ok=got.size()==4 and g.life.rubik_signal_violations==0 and g.life.rubik_walk_violations==0
