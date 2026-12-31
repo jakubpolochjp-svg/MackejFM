@@ -1,4 +1,4 @@
-name: Rubikova exact stage75 graphical A/B QA
+name: Rubikova exact stage76 graphical and visible fixtures QA
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -16,14 +16,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact publicly committed stage75 project
+      - name: Fetch and verify exact publicly committed stage76 project
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/54fd5a5f1d83005df8583c03b993c8a1ca410d41.zip -o candidate.zip
-          echo '29b65002fad5a1fb3896ad55153d330062a18b2c8a7907ae3f02e70fd730f464  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/70866eed153db9f3a4d7cfd4c9f83c29cd292a0a.zip -o candidate.zip
+          echo '1c44b267f556a50f8ea9f44839a27886af662fcef13df380c01f4c161aadc019  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-54fd5a5f1d83005df8583c03b993c8a1ca410d41 project
+          mv MackejFM-70866eed153db9f3a4d7cfd4c9f83c29cd292a0a project
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
@@ -39,6 +39,8 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
+          timeout 150 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/test_rubik76_visible_masts.gd
+          timeout 150 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/test_rubik65_root59.gd
           timeout 420 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --script tools/render_rubik75_actual.gd
           test "$(find captures -name '*.jpg' | wc -l)" -eq 6
       - name: Return exact rendered JPEGs in job logs without artifact storage
