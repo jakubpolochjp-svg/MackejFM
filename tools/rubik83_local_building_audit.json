@@ -1,0 +1,298 @@
+{
+  "scope": "Immediate street-view facade context only; exact positive intersection with 110x145m rectangle, no completeness claim for neighborhoods or 250m zones.",
+  "boundsXZ": [
+    480.0,
+    220.0,
+    590.0,
+    365.0
+  ],
+  "legacyWorldGitBlob": "00f2dcd889390fa52b1d65180e61d7613705cce5",
+  "publicIndexGitBlob": "c07e36ff563cea3514a14a8286ee20aad00634eb",
+  "publicIndexCount": 390,
+  "totalGlobalActive": 938,
+  "count": 18,
+  "active": 0,
+  "assets": 0,
+  "exactPublicMatches": 4,
+  "heldMatches": 4,
+  "records": [
+    {
+      "mapId": "BU.29274623",
+      "legacyLabel": "č.p. 493",
+      "legacyOuterAreaM2": 232.029,
+      "intersectionM2": 232.029,
+      "centerXZ": [
+        534.188,
+        237.45
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": [
+        {
+          "address": "tř. T. G. Masaryka 493, Frýdek-Místek (Frýdek)",
+          "modelId": "BP-20190034",
+          "mapId": "BU.29274623",
+          "sha256": "58855323d3773e72eb9acf831cb6f2bec442cf04a05cf37e00d6785b9f1f8ec4",
+          "path": "incoming-models/2026-12-28/batch-397/BP-20190034-tgm-493-studie-v1.glb.gz",
+          "manifest": "incoming-models/2026-12-28/batch-397/manifest.json",
+          "status": "PARTIAL_SOURCE_ONLY",
+          "releaseGate": "BLOCKED_493_HISTORIC_SHARED_LEGAL_EDGES_NATIVE_ROOF_AND_ORNAMENT_REVIEW"
+        }
+      ]
+    },
+    {
+      "mapId": "BU.29274691",
+      "legacyLabel": "č.p. 600",
+      "legacyOuterAreaM2": 528.474,
+      "intersectionM2": 385.819,
+      "centerXZ": [
+        583.835,
+        348.231
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.29274825",
+      "legacyLabel": "č.p. 1120",
+      "legacyOuterAreaM2": 246.61,
+      "intersectionM2": 1.038,
+      "centerXZ": [
+        524.944,
+        374.805
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": [
+        {
+          "address": "tř. T. G. Masaryka 1120, Frýdek-Místek (Frýdek)",
+          "modelId": "BP-20193238",
+          "mapId": "BU.29274825",
+          "sha256": "0c9aadd1e36038a0eaed0dbb7a4d20bec85d0e9865b363934c279c0195085f7b",
+          "path": "incoming-models/2026-12-28/batch-389/BP-20193238-t-g-masaryka-1120-architectural-mass-v1.glb.gz",
+          "manifest": "incoming-models/2026-12-28/batch-389/manifest.json",
+          "status": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY",
+          "releaseGate": "BLOCKED_1120_SIMPLIFIED_PUBLIC_ARCHITECTURAL_MASS_ADJACENT_LEGACY_REVIEW"
+        }
+      ]
+    },
+    {
+      "mapId": "BU.29274826",
+      "legacyLabel": "č.p. 1121",
+      "legacyOuterAreaM2": 234.185,
+      "intersectionM2": 132.542,
+      "centerXZ": [
+        545.636,
+        363.854
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": [
+        {
+          "address": "tř. T. G. Masaryka 1121, Frýdek-Místek (Frýdek)",
+          "modelId": "BP-20193246",
+          "mapId": "BU.29274826",
+          "sha256": "b7969de4b2316b09248a9659745cd8f72f10e6c358d813e7be1f838ceaa603ed",
+          "path": "incoming-models/2026-12-28/batch-376-377/BP-20193246-t-g-masaryka-1121-studie-v1.glb.gz",
+          "manifest": "incoming-models/2026-12-28/batch-376-377/manifest.json",
+          "status": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+          "releaseGate": "BLOCKED_1118_1121_ATOMIC_SHARED_WALL_NATIVE_ROOF_ORNAMENT_TERRAIN_LEGACY_REVIEW"
+        }
+      ]
+    },
+    {
+      "mapId": "BU.29274998",
+      "legacyLabel": "č.p. 1365",
+      "legacyOuterAreaM2": 328.601,
+      "intersectionM2": 45.901,
+      "centerXZ": [
+        584.953,
+        372.831
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": [
+        {
+          "address": "tř. T. G. Masaryka 1365, Frýdek-Místek (Frýdek)",
+          "modelId": "BP-20195451",
+          "mapId": "BU.29274998",
+          "sha256": "def7e33f392e9090c9841aa4c8d32a637f7e43dd0f2c89fcf4a624bb862ede16",
+          "path": "incoming-models/2026-12-28/batch-378/BP-20195451-t-g-masaryka-1365-studie-v1.glb.gz",
+          "manifest": "incoming-models/2026-12-28/batch-378/manifest.json",
+          "status": "PARTIAL_SOURCE_ONLY",
+          "releaseGate": "BLOCKED_1365_BALCONY_NATIVE_EDGE_TERRAIN_LEGACY_REVIEW"
+        }
+      ]
+    },
+    {
+      "mapId": "BU.29848391",
+      "legacyLabel": "č.p. 495",
+      "legacyOuterAreaM2": 708.331,
+      "intersectionM2": 708.331,
+      "centerXZ": [
+        557.274,
+        244.768
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30222468",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 23.604,
+      "intersectionM2": 23.604,
+      "centerXZ": [
+        570.294,
+        226.504
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30222469",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 23.739,
+      "intersectionM2": 23.739,
+      "centerXZ": [
+        570.663,
+        229.578
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30298673",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 20.965,
+      "intersectionM2": 20.965,
+      "centerXZ": [
+        583.095,
+        230.076
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30745761",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 21.682,
+      "intersectionM2": 12.624,
+      "centerXZ": [
+        589.724,
+        229.304
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30745762",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 21.463,
+      "intersectionM2": 21.463,
+      "centerXZ": [
+        586.398,
+        229.692
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30746423",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 20.453,
+      "intersectionM2": 20.453,
+      "centerXZ": [
+        579.842,
+        230.459
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30747368",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 22.082,
+      "intersectionM2": 22.082,
+      "centerXZ": [
+        576.483,
+        230.915
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30760567",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 25.903,
+      "intersectionM2": 25.903,
+      "centerXZ": [
+        569.909,
+        223.271
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30760568",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 26.52,
+      "intersectionM2": 26.52,
+      "centerXZ": [
+        571.053,
+        232.825
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.30947621",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 24.688,
+      "intersectionM2": 11.964,
+      "centerXZ": [
+        569.535,
+        219.948
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.31256971",
+      "legacyLabel": "bez čp/če",
+      "legacyOuterAreaM2": 89.876,
+      "intersectionM2": 89.876,
+      "centerXZ": [
+        552.236,
+        234.585
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    },
+    {
+      "mapId": "BU.31929359",
+      "legacyLabel": "č.p. 492",
+      "legacyOuterAreaM2": 585.912,
+      "intersectionM2": 146.683,
+      "centerXZ": [
+        534.097,
+        214.312
+      ],
+      "active": false,
+      "assetPresent": false,
+      "sourceMatches": []
+    }
+  ]
+}

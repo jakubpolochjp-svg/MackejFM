@@ -64,6 +64,16 @@ func initialize(loader):
 		for j in 5:loader.read(stream)
 		var texture_bytes=loader.read(stream)
 		assert(loader.inline_key(texture_bytes)=="inline:"+String(road_report.asphaltTextureSHA256))
+		# Conservative CUZK visible interior north of C401, preserving every
+		# previously measured stage80 pixel. Do not copy the shadowed curb.
+		if FileAccess.file_exists("res://world/rubik83_north_transition_mask.fm"):
+			var extension=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik83_north_transition_qa.json"))
+			assert(FileAccess.get_sha256("res://tools/rubik49_user_evidence.json")==extension.registrationSHA256)
+			assert(FileAccess.get_sha256("res://tools/rubik80_north_road_mask_qa.json")==extension.existingReportSHA256)
+			assert(road_report.maskSHA256==extension.existingMaskSHA256)
+			assert(FileAccess.get_sha256("res://world/rubik83_north_transition_mask.fm")==extension.maskSHA256)
+			assert(road_mask.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/rubik83_north_transition_mask.fm"))==OK)
+			road_report=extension
 		mat.set_shader_parameter("rubik_north_asphalt",loader.material(texture_bytes).albedo_texture)
 		mat.set_shader_parameter("rubik_north_road_mask",ImageTexture.create_from_image(road_mask))
 		mat.set_shader_parameter("rubik_north_road_origin",Vector2(road_report.originXZ[0],road_report.originXZ[1]))
