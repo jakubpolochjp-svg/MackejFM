@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="90 • RUBIKOVA DETAIL QA 31.12.2026"
+const BUILD_LABEL="90B • RUBIKOVA DETAIL QA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -1090,6 +1090,25 @@ func bridges():
 		var clip_faces=FileAccess.get_file_as_bytes("res://world/rubik73_lower_shoulder_clipped.fm").to_vector3_array()
 		assert(clip_faces.size()==int(clip_report.triangleCount)*3)
 		var clip_shape=ConcavePolygonShape3D.new();clip_shape.set_faces(clip_faces);clip_shape.backface_collision=true;shape(clip_body,clip_shape,Vector3.ZERO)
+	# User-reported narrow upper ramp drop: only adjacent measured gap
+	# intervals between the existing shoulder and the supported road.
+	# Existing visible and physical surfaces remain unchanged.
+	if FileAccess.file_exists("res://world/rubik90_inner_gap.fm"):
+		var gap_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_inner_gap_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik90_inner_gap.fm")==gap_report.visualSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik90_inner_gap_collision.fm")==gap_report.collisionSHA256)
+		var gap_body=StaticBody3D.new();gap_body.name="RubikUpperInnerGapSupport";gap_body.collision_layer=5;add_child(gap_body)
+		display_mesh("rubik90_inner_gap",gap_body,Vector3.ZERO)
+		var gap_faces=FileAccess.get_file_as_bytes("res://world/rubik90_inner_gap_collision.fm").to_vector3_array()
+		assert(gap_faces.size()==int(gap_report.newCollisionTriangles)*3)
+		var gap_shape=ConcavePolygonShape3D.new();gap_shape.set_faces(gap_faces);gap_shape.backface_collision=true;shape(gap_body,gap_shape,Vector3.ZERO)
+		if FileAccess.file_exists("res://world/rubik90_inner_gap_weld.fm"):
+			var weld_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik90_inner_gap_weld_qa.json"))
+			assert(FileAccess.get_sha256("res://world/rubik90_inner_gap_collision.fm")==weld_report.sourceCollisionSHA256)
+			assert(FileAccess.get_sha256("res://world/rubik90_inner_gap_weld.fm")==weld_report.weldSHA256)
+			var weld_faces=FileAccess.get_file_as_bytes("res://world/rubik90_inner_gap_weld.fm").to_vector3_array()
+			assert(weld_faces.size()==int(weld_report.collisionTriangles)*3)
+			var weld_shape=ConcavePolygonShape3D.new();weld_shape.set_faces(weld_faces);weld_shape.backface_collision=true;shape(gap_body,weld_shape,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)

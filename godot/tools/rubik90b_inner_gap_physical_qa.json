@@ -1,0 +1,25 @@
+{
+  "actualSourceBefore": "2a3f0cff911e5b4bcb1c424036caac15890c2eb16076db0869f55ce10de746a4",
+  "actualAfterWeldSHA256": "dccb4ba1a28230a70b585e2110fbc30964eef3698b66f2909b16579aacdc0a33",
+  "stations": 1857,
+  "raysPerStation": 41,
+  "rawRays": 76137,
+  "qualifiedRows": 1715,
+  "openRows": 1713,
+  "targetedRays": 7515,
+  "noUnsupportedRay": true,
+  "worstBelowExpectedM": 0.03669166564943538,
+  "meanSignedDeltaM": -6.0235414993911944e-05,
+  "actualColliders": {
+    "RubikUpperInnerGapSupport": 7498,
+    "RubikLegacyPlate": 14,
+    "RubikWestEndTransitions": 3
+  },
+  "preWeldOnlySevenMeasuredNumericPinholes": true,
+  "actualRealWalks30Hz": 68,
+  "actualRealWalks60Hz": 68,
+  "actualRealWalksBeforeWeldPass": true,
+  "maxPerFrameDropM": 0.09990692138672,
+  "maxAirTicks60Hz": 5,
+  "limits": "Targeted observed gap rays and tested player traversals at 34 stations in both directions. No claim about unknown outside geometry, device FPS or official as-built survey."
+}

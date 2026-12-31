@@ -1,7 +1,7 @@
 {
-  "source": "User screenshots 2 and 4; exact registered publicly documented CAD C401.02 zebra stripe polygons, hull eroded 0.10m. Visual-only correction only where original existing asphalt covers every removed fragment. Original triangle arrays and textures retained byte-for-byte; only explicitly clipped face indices replaced; no actual island/collision/marking/route changes.",
+  "source": "User screenshots 2 and 4 plus annotated screenshot at 11:04 CET (NE outer approach). Exact registered publicly documented CAD C401.02 zebra stripe polygons, hull eroded 0.10m; adjacent NE road side bounded by exact outer curve45 and stripe163. Visual-only correction only where original existing asphalt covers every removed fragment. Original triangle arrays and textures retained byte-for-byte; only explicitly clipped face indices replaced; no actual island/collision/marking/route changes.",
   "sourceSHA256": "67ffb85d434ce17390efbc6582e5af01b0427eb7f791f538757994c3383f845e",
-  "outputSHA256": "e69acb0183ee5e01133086639fa872c619f85b83f012d777bb6e75c702486178",
+  "outputSHA256": "c3a1350b65447953a590bdca0ba9123b175fbbefeebca25ad40ebaa3d0299dd6",
   "crossingCadPolygonIds": {
     "NW_outer": [
       15,
@@ -31,6 +31,10 @@
       67,
       68,
       69
+    ],
+    "NE_outer_approach_line45": [
+      45,
+      163
     ]
   },
   "parts": [
@@ -46,37 +50,40 @@
         "NW_outer": 5.737426008907915,
         "NE_outer": 0.2614387464893251,
         "SW_inner": 1.415763372520864,
-        "SW_outer": 0.0
+        "SW_outer": 0.0,
+        "NE_outer_approach_line45": 0.0
       }
     },
     {
       "part": 2,
       "sourceTriangles": 1139,
-      "retainedExactTriangles": 986,
-      "splitOriginalTriangles": 153,
-      "newClippedTriangles": 92,
-      "removedAreaM2": 9.698805065421016,
-      "outsideAsphaltM2": 2.5098880425249154e-14,
+      "retainedExactTriangles": 888,
+      "splitOriginalTriangles": 251,
+      "newClippedTriangles": 179,
+      "removedAreaM2": 17.47798182889312,
+      "outsideAsphaltM2": 2.529400793674918e-14,
       "crossingAreasM2": {
         "NW_outer": 0.0,
         "NE_outer": 6.338489273296619,
         "SW_inner": 0.0,
-        "SW_outer": 3.3603157921243745
+        "SW_outer": 3.3603157921243745,
+        "NE_outer_approach_line45": 7.779176763472104
       }
     },
     {
       "part": 3,
       "sourceTriangles": 2031,
-      "retainedExactTriangles": 1765,
-      "splitOriginalTriangles": 266,
-      "newClippedTriangles": 61,
-      "removedAreaM2": 3.3248289217568017,
-      "outsideAsphaltM2": 3.990986613946212e-15,
+      "retainedExactTriangles": 1708,
+      "splitOriginalTriangles": 323,
+      "newClippedTriangles": 76,
+      "removedAreaM2": 4.3889898397684535,
+      "outsideAsphaltM2": 6.765839113887133e-15,
       "crossingAreasM2": {
         "NW_outer": 0.7295737800217461,
         "NE_outer": 1.3089483483703197,
         "SW_inner": 0.5403065091660804,
-        "SW_outer": 0.74600028419866
+        "SW_outer": 0.74600028419866,
+        "NE_outer_approach_line45": 1.0641609180116491
       }
     }
   ]
