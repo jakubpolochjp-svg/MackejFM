@@ -1,0 +1,62 @@
+{
+  "rubik54-exit-car.log": [
+    "EXIT CANDIDATE MATRIX car passed 13 m 9532.06160901941 failed [\"car full_lower_166981685_-1.6 support\"]"
+  ],
+  "rubik54-exit-car-v2trim.log": [
+    "EXIT CANDIDATE MATRIX car passed 1 m 852.145064254873 failed []"
+  ],
+  "rubik54-route-support.log": [
+    "POP SUPPORT 10411 max error 0.09087770080566 failures 0 examples []"
+  ],
+  "rubik54-pop-long.log": [
+    "POPULATION MATRIX 60 peak local 8 route IDs [\"4\", \"3\", \"5\", \"11\", \"12\", \"9\", \"7\", \"2\", \"10\", \"6\", \"8\", \"13\", \"0\"] upper 45906 lower 1985 moving upper 45906 moving lower 1985 spawns { 246: 17, 245: 18, 247: 18, 248: 17, 253: 17, 243: 18, 251: 18, 254: 18, 242: 17, 250: 17, 249: 17, 244: 17, 255: 17, 252: 17 } overlaps sampled 0 failures []"
+  ],
+  "rubik54-each-npc-30.log": [
+    "FINITE NPC MATRIX 30 passed 14 distance 10310.3978485549 failed []"
+  ],
+  "rubik54-each-npc-60.log": [
+    "FINITE NPC MATRIX 60 passed 14 distance 10310.4172170704 failed []"
+  ],
+  "live54-active-car.log": [
+    "LIVE MATRIX car passed 14 m 5061.77425362292 failed [] peak NPC 14 walkers 13 yield 18850 contacts 0 core peak 6 core moving samples 83483 minimum NPC m 2.32398891448975"
+  ],
+  "live54-active-motorcycle.log": [
+    "LIVE MATRIX motorcycle passed 14 m 5061.21581217638 failed [] peak NPC 14 walkers 13 yield 15264 contacts 0 core peak 6 core moving samples 79459 minimum NPC m 2.50447821617126"
+  ],
+  "live54-active30-car.log": [
+    "LIVE MATRIX car passed 14 m 5062.23572740259 failed [] peak NPC 14 walkers 13 yield 10395 contacts 0 core peak 5 core moving samples 38020 minimum NPC m 2.87343215942383"
+  ],
+  "live54-active30-motorcycle.log": [
+    "LIVE MATRIX motorcycle passed 14 m 5061.82231057715 failed [] peak NPC 14 walkers 13 yield 4562 contacts 0 core peak 5 core moving samples 29609 minimum NPC m 2.58725714683533"
+  ],
+  "rubik54-reg-test_bridges.log": [
+    "PASS bridge profiles 57 missing 0"
+  ],
+  "rubik54-reg-test_rubik50_tunnel.log": [
+    "PASS 16 continuous portal wall collision rays; central island signal poles absent"
+  ],
+  "rubik54-reg-test_rubik48_train.log": [
+    "PASS Rubik railway actual train both ways; clearance checks 231 roof 4.02500009536743 road surface above 5.70309066772461 m"
+  ],
+  "rubik54-reg-test_rubik51_walks.log": [
+    "WALK51 MATRIX 60 Hz passed 64 m 1215.49694688618 failed []"
+  ],
+  "traffic54-final.log": [
+    "TRAFFIC CAPTURE 01-traffic-upper-plan actual in level 3 routes [4, 4, 5] simulated steps 1",
+    "TRAFFIC CAPTURE 02-traffic-north-driver actual in level 3 routes [4, 4, 5] simulated steps 1",
+    "TRAFFIC CAPTURE 03-traffic-upper-night actual in level 3 routes [4, 4, 5] simulated steps 1",
+    "TRAFFIC CAPTURE 04-traffic-tunnel-night actual in level 2 routes [3, 3] simulated steps 1"
+  ],
+  "trimmedRouteNote": "Initial unsupported west start removed; original 13 passes + sole retested trimmed path (1) all final 14 car directions. No motorcycle acceptance claimed beyond the physically tested stage51 Rubikova approaches.",
+  "illuminationVisualROI": {
+    "insideEastNightPrior": 0.1183,
+    "insideEastNightSplit": 0.1526,
+    "insideWestNightPrior": 0.1203,
+    "insideWestNightSplit": 0.1508,
+    "measurement": "mean normalized pixel luminance in identical road ROI; not lux or physical GPU FPS"
+  },
+  "limitations": [
+    "Local NPC finite car routes, no near-core endpoint or wrap; if followed far outside original Rubikova region, currently stops at distant endpoint until normal distance pool removes it. No traffic-light-aware phase control or new local walkers; ordinary city walkers unchanged.",
+    "No physical Windows/GPU FPS test; real Linux Godot software renderer."
+  ]
+}

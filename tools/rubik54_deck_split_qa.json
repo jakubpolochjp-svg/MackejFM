@@ -1,0 +1,18 @@
+{
+  "originalTriangles": 7850,
+  "sourceSHA256": "ecdd9463743641a7496d6e003dbd54b521ff105e8f61355d3dcddc57145546d6",
+  "outputs": {
+    "rubik54_deck_tunnel": {
+      "triangles": 175,
+      "vertices": 351,
+      "sha256": "fb456875ee4bc4889014a5e5783b03c4c13abda8b6355f14c9fc533f8d0a58ce"
+    },
+    "rubik54_deck_outer": {
+      "triangles": 7675,
+      "vertices": 14474,
+      "sha256": "b9e22a3b3dfebb7870dd40ac5ce9518f034b7c594b06575c52b3d9dc19e18c81"
+    }
+  },
+  "exactPositionsNormalsUVAndColors": true,
+  "collisionUnchanged": true
+}

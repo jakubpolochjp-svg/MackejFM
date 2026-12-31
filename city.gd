@@ -835,9 +835,12 @@ func add_rubik49_lights():
 			var p=start.lerp(finish,(float(i)+.5)/6.)+side*direction*7.75
 			var holder=MeshInstance3D.new();holder.mesh=case_mesh;node.add_child(holder);holder.position=p;holder.look_at(p-side*direction,Vector3.UP)
 			var lamp=MeshInstance3D.new();lamp.mesh=lens;node.add_child(lamp);lamp.position=p-side*direction*.095;lamp.rotation=holder.rotation
-			if i in [1,4]:
-				var light=OmniLight3D.new();node.add_child(light);light.position=p-side*direction*.45-Vector3.UP*.1
-				light.light_color=Color("ffe1ad");light.light_energy=.45;light.omni_range=7.0;light.shadow_enabled=false
+			# Six shadowless pools illuminate the full width instead of
+			# leaving the lane center outside all light radii. Visual
+			# calibration for legibility, not an as-built lux survey.
+			if i in [0,2,4]:
+				var light=OmniLight3D.new();node.add_child(light);light.position=p-side*direction*.75-Vector3.UP*.18
+				light.light_color=Color("ffe6be");light.light_energy=1.25;light.omni_range=12.8;light.omni_attenuation=1.35;light.shadow_enabled=false
 
 
 func bridges():
@@ -853,6 +856,11 @@ func bridges():
 	var collision=deck.mesh.create_trimesh_shape()
 	collision.backface_collision=true
 	shape(b,collision,Vector3.ZERO)
+	# Preserve original physics; isolate the exact lower tunnel draw
+	# surface so local lamps do not compete with distant bridge lights.
+	deck.hide()
+	var deck_outer=display_mesh("rubik54_deck_outer",self,Vector3.ZERO);deck_outer.material_override=mat
+	var deck_tunnel=display_mesh("rubik54_deck_tunnel",self,Vector3.ZERO);deck_tunnel.material_override=mat
 	display_mesh("rubik_adjusted_girders",self,Vector3.ZERO)
 	# The precise upper plate exported from the existing HTML source, rather
 	# than overlapping interpolated ribbons. Original lower deck remains.

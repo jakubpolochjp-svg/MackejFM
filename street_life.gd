@@ -33,6 +33,13 @@ var crossing_refresh=0.
 var external_bus=null
 var population_enabled=true
 var sparse_traffic=false
+# Rubikova uses surveyed and physically driven finite routes. No endpoint
+# wrap or surface-height shortcut. Existing closed city routes stay unchanged.
+var rubik_route_begin=-1
+var rubik_route_end=-1
+var rubik_open_enabled=true # Scoped validated local routes; city continuation handoff remains separate.
+var rubik_spawn_visits={}
+const RUBIK_CENTER=Vector2(538.,295.)
 const CROSS_STEP=2.
 const CROSS_SAMPLES=10
 var loader=preload("res://assets.gd").new()
@@ -54,9 +61,12 @@ class Agent:
 	var order=0
 	var route_index=-1
 	var forward=Vector3.FORWARD
+	var open_route=false
+	var finished=false
 	func sample(d):
-		var s=fposmod(d,route.size())
-		return route[int(s)].lerp(route[(int(s)+1)%route.size()],s-int(s))
+		var s=clampf(d,0.,route.size()-1.) if open_route else fposmod(d,route.size())
+		var end_index=mini(int(s)+1,route.size()-1) if open_route else (int(s)+1)%route.size()
+		return route[int(s)].lerp(route[end_index],s-int(s))
 
 func cell(p):
 	return Vector2i(floori(p.x/STEP),floori(p.z/STEP))
@@ -150,6 +160,12 @@ func initialize():
 	rng.seed=417390
 	read_paths("traffic",lanes,cars_at,32)
 	read_paths("footpaths",paths,people_at,17)
+	rubik_route_begin=lanes.size()
+	if FileAccess.file_exists("res://world/rubik54_traffic.fm"):
+		read_paths("rubik54_traffic",lanes,cars_at,32)
+	elif FileAccess.file_exists("res://world/rubik53_traffic.fm"):
+		read_paths("rubik53_traffic",lanes,cars_at,32)
+	rubik_route_end=lanes.size()
 	base_lane_count=lanes.size()
 	base_path_count=paths.size()
 	civilians.initialize(loader)
@@ -183,6 +199,9 @@ func spawn_car(path,offset,route_index=-1):
 	counter+=1
 	a.route=path
 	a.route_index=route_index
+	a.open_route=is_rubik_route(route_index)
+	if a.open_route:rubik_spawn_visits[route_index]=int(rubik_spawn_visits.get(route_index,0))+1
+	a.finished=false
 	a.at=offset
 	a.cruise=rng.randf_range(7.6,11.8)
 	a.speed=a.cruise*.6
@@ -214,6 +233,9 @@ func spawn_person(path,offset,route_index=-1):
 	add_child(a.root)
 	walkers.append(a)
 
+func is_rubik_route(index:int)->bool:
+	return rubik_route_begin>=0 and index>=rubik_route_begin and index<rubik_route_end
+
 func populate(people,jump,actor,parked):
 	var list=walkers if people else vehicles
 	var max_count=(6 if economy else 13) if people else (7 if economy else 14)
@@ -223,6 +245,7 @@ func populate(people,jump,actor,parked):
 	# local zone previously had no vehicle loop. Pedestrian budgets remain local.
 	var limit=-1
 	var at=Vector2(focus.x,focus.z)
+	var rubik_active=not people and rubik_open_enabled and at.distance_to(RUBIK_CENTER)<90.
 	for zone in population_zones.values():
 		var bounds=zone.rect if people else zone.traffic_rect
 		if bounds.has_point(at):
@@ -249,20 +272,39 @@ func populate(people,jump,actor,parked):
 	for x in range(lo.x,hi.x+1):
 		for z in range(lo.y,hi.y+1):
 			for ref in index.get(Vector2i(x,z),[]):
-				var p=routes[ref.x][ref.y]
+				var candidate_route=routes[ref.x]
+				var p=candidate_route[ref.y]
+				if not people and is_rubik_route(ref.x):
+					# Only populate a directed segment near Rubikova, with its
+					# far endpoint currently beyond the normal removal radius.
+					if not rubik_active or ref.y>=candidate_route.size()-36:continue
+					if candidate_route[-1].distance_squared_to(focus)<(radius+30.)*(radius+30.):continue
 				var d=p.distance_squared_to(focus)
 				if d>radius*radius or d<(36. if jump else radius*radius*.55):continue
 				options.append(Vector3(ref.x,ref.y,d))
 	if options.is_empty():return
-	if jump:options.sort_custom(func(a,b):return a.z<b.z)
+	if rubik_active:
+		options.sort_custom(func(a,b):
+			var x=is_rubik_route(int(a.x));var y=is_rubik_route(int(b.x))
+			if x!=y:return x
+			if x:
+				var nx=int(rubik_spawn_visits.get(int(a.x),0));var ny=int(rubik_spawn_visits.get(int(b.x),0))
+				if nx!=ny:return nx<ny
+			return a.z<b.z)
+	elif jump:options.sort_custom(func(a,b):return a.z<b.z)
 	var budget=max_count if jump else 2
 	for candidate in options:
 		var route_index=int(candidate.x)
-		if not people and car_zones.has(route_index):
+		if not people and (car_zones.has(route_index) or is_rubik_route(route_index)):
 			var same=0
 			for a in vehicles:
 				if a.route_index==route_index:same+=1
 			if same>=2:continue
+		if not people and is_rubik_route(route_index):
+			var local_count=0
+			for a in vehicles:
+				if a.open_route:local_count+=1
+			if local_count>=(4 if economy else 8):continue
 		var route=routes[route_index]
 		var offset=int(candidate.y)
 		var spot=route[offset]
@@ -310,9 +352,12 @@ func vehicle_ahead(pose:Transform3D)->bool:
 # Use the actual oriented vehicle footprint, not a 5.2m circular
 # exclusion zone which blocks both lanes even at safe lateral separation.
 func route_pose(a,offset):
-	var head=a.sample(a.at+offset+1.34)
-	var rear=a.sample(a.at+offset-1.34)
-	return Transform3D(Basis.looking_at((head-rear).normalized()),(head+rear)*.5)
+	var at=minf(a.at+offset,a.route.size()-2.) if a.open_route else a.at+offset
+	var head=a.sample(at+1.34)
+	var rear=a.sample(at-1.34)
+	var direction=(head-rear).normalized()
+	if direction.length_squared()<.8:direction=a.forward
+	return Transform3D(Basis.looking_at(direction),(head+rear)*.5)
 
 func car_obstacle_limit(a,pose):
 	if a.root.position.distance_squared_to(pose.origin)>27.*27.:return INF
@@ -488,6 +533,13 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var pos=a.root.position
 	var dir=a.forward
 	var limit=minf(a.cruise,crossing_limits.get(a,INF))
+	if a.open_route:
+		# Endpoints never wrap. If followed all the way to an endpoint,
+		# the car stops and remains until the normal distance pool removes it.
+		var remainder=maxf(0.,a.route.size()-2.-a.at)
+		limit=minf(limit,remainder*.85)
+		if remainder<.12:
+			a.speed=0.;a.finished=true;return
 	var bend=(a.sample(a.at+8.)-a.sample(a.at+3.)).normalized()
 	limit*=lerpf(.34,1.,smoothstep(.42,.996,dir.dot(bend)))
 	var player_in_car=parked_pose!=null and actor.distance_squared_to(parked)<.04
@@ -526,7 +578,7 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 		a.brake=slowing
 		a.view.material_override.set_shader_parameter("brakes",1. if slowing else 0.)
 	a.speed=move_toward(a.speed,limit,dt*(7.6 if slowing else 2.45))
-	var next=fposmod(a.at+dt*a.speed,a.route.size())
+	var next=minf(a.at+dt*a.speed,a.route.size()-2.) if a.open_route else fposmod(a.at+dt*a.speed,a.route.size())
 	var head=a.sample(next+1.34)
 	var rear=a.sample(next-1.34)
 	var heading=(head-rear).normalized()
