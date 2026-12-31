@@ -935,6 +935,15 @@ func bridges():
 	traced_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var traced_paint=display_mesh("rubik81_cad_paint" if north_repair else "rubik50_cad_paint",self,Vector3.ZERO);traced_paint.name="rubik50_cad_paint"
 	traced_paint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Exact visible 2024 OSTR69 northern dashes beyond the C401.02 drawing;
+	# a separate visual-only mesh, no route or physical terrain modification.
+	if FileAccess.file_exists("res://world/rubik84_north_paint.fm"):
+		var north_paint_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik84_north_paint_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik81_cad_paint.fm")==north_paint_report.sourceCADSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik83_north_transition_mask.fm")==north_paint_report.existingMaterialSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik84_north_paint.fm")==north_paint_report.outputSHA256)
+		var north_paint=display_mesh("rubik84_north_paint",self,Vector3.ZERO)
+		north_paint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var islands=display_mesh("rubik49_islands",plate,Vector3.ZERO)
 	var island_mat=ShaderMaterial.new();island_mat.shader=preload("res://rubik49_island.gdshader")
 	islands.set_surface_override_material(0,island_mat)
