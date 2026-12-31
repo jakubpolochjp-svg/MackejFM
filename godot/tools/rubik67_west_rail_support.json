@@ -1,0 +1,1979 @@
+{
+  "source": "Actual main scene physics support on the four registered rail axes.",
+  "rails": [
+    {
+      "wall": "R2",
+      "kind": "upper",
+      "rows": [
+        {
+          "s": -166.07,
+          "y": -24.1969203948975,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -165.818661290323,
+          "y": -24.1170616149902,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -165.567322580645,
+          "y": -24.0199451446533,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -165.315983870968,
+          "y": -23.9411144256592,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -165.06464516129,
+          "y": -23.9185333251953,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.813306451613,
+          "y": -23.9132919311523,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.561967741935,
+          "y": -23.9078464508057,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.310629032258,
+          "y": -23.9022598266602,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.059290322581,
+          "y": -23.8965034484863,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.807951612903,
+          "y": -23.890625,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.556612903226,
+          "y": -23.8847217559814,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.305274193548,
+          "y": -23.8788719177246,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.053935483871,
+          "y": -23.8730239868164,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.802596774194,
+          "y": -23.8672256469727,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.551258064516,
+          "y": -23.8614807128906,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.299919354839,
+          "y": -23.855712890625,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.048580645161,
+          "y": -23.8498992919922,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.797241935484,
+          "y": -23.8440647125244,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.545903225806,
+          "y": -23.8382167816162,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.294564516129,
+          "y": -23.8322315216064,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.043225806452,
+          "y": -23.8260612487793,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.791887096774,
+          "y": -23.8198204040527,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.540548387097,
+          "y": -23.813570022583,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.289209677419,
+          "y": -23.8073024749756,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.037870967742,
+          "y": -23.8009510040283,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.786532258065,
+          "y": -23.7945117950439,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.535193548387,
+          "y": -23.7880516052246,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.28385483871,
+          "y": -23.7815475463867,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.032516129032,
+          "y": -23.7747745513916,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.781177419355,
+          "y": -23.7678203582764,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.529838709677,
+          "y": -23.760986328125,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.2785,
+          "y": -23.754222869873,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.027161290323,
+          "y": -23.7475280761719,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.775822580645,
+          "y": -23.7408103942871,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.524483870968,
+          "y": -23.7340488433838,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.27314516129,
+          "y": -23.7272663116455,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.021806451613,
+          "y": -23.7204723358154,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.770467741935,
+          "y": -23.7136688232422,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.519129032258,
+          "y": -23.7067604064941,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.267790322581,
+          "y": -23.6996994018555,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.016451612903,
+          "y": -23.6925811767578,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.765112903226,
+          "y": -23.6854515075684,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.513774193548,
+          "y": -23.6782932281494,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.262435483871,
+          "y": -23.6708965301514,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.011096774194,
+          "y": -23.6631908416748,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.759758064516,
+          "y": -23.6553840637207,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.508419354839,
+          "y": -23.6475830078125,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.257080645161,
+          "y": -23.6397361755371,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.005741935484,
+          "y": -23.6314697265625,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.754403225806,
+          "y": -23.6229133605957,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.503064516129,
+          "y": -23.6143627166748,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.251725806452,
+          "y": -23.6058197021484,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.000387096774,
+          "y": -23.5972499847412,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.749048387097,
+          "y": -23.5877685546875,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.497709677419,
+          "y": -23.576602935791,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.246370967742,
+          "y": -23.5641918182373,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.995032258064,
+          "y": -23.5509567260742,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.743693548387,
+          "y": -23.5373783111572,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.49235483871,
+          "y": -23.5230140686035,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.241016129032,
+          "y": -23.4872035980225,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.989677419355,
+          "y": -23.4287490844727,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.738338709677,
+          "y": -23.3749465942383,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.487,
+          "y": -23.3377094268799,
+          "onNewWall": true,
+          "terrainSupported": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "kind": "upper",
+      "rows": [
+        {
+          "s": -164.85,
+          "y": -24.2343406677246,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.600747572816,
+          "y": -24.1328010559082,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.351495145631,
+          "y": -24.0648326873779,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.102242718447,
+          "y": -24.0061378479004,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.852990291262,
+          "y": -23.9889240264893,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.603737864078,
+          "y": -23.9867172241211,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.354485436893,
+          "y": -23.984504699707,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.105233009709,
+          "y": -23.9822959899902,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.855980582524,
+          "y": -23.9800891876221,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.60672815534,
+          "y": -23.977876663208,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.357475728155,
+          "y": -23.9756603240967,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.108223300971,
+          "y": -23.9734268188477,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.858970873786,
+          "y": -23.9711952209473,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.609718446602,
+          "y": -23.968957901001,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.360466019417,
+          "y": -23.966724395752,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.111213592233,
+          "y": -23.9644966125488,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.861961165049,
+          "y": -23.9622631072998,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.612708737864,
+          "y": -23.9600353240967,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.36345631068,
+          "y": -23.9577960968018,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.114203883495,
+          "y": -23.9554138183594,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.864951456311,
+          "y": -23.9521408081055,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.615699029126,
+          "y": -23.9477272033691,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.366446601942,
+          "y": -23.9427833557129,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.117194174757,
+          "y": -23.9377498626709,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.867941747573,
+          "y": -23.9327220916748,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.618689320388,
+          "y": -23.9276866912842,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.369436893204,
+          "y": -23.9226589202881,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.120184466019,
+          "y": -23.917501449585,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.870932038835,
+          "y": -23.9120635986328,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.62167961165,
+          "y": -23.9063987731934,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.372427184466,
+          "y": -23.900671005249,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.123174757282,
+          "y": -23.8949508666992,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.873922330097,
+          "y": -23.8892250061035,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.624669902913,
+          "y": -23.8835029602051,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.375417475728,
+          "y": -23.8777694702148,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.126165048544,
+          "y": -23.8719863891602,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.876912621359,
+          "y": -23.8661479949951,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.627660194175,
+          "y": -23.8602848052979,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.37840776699,
+          "y": -23.8544254302979,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.129155339806,
+          "y": -23.8483772277832,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.879902912621,
+          "y": -23.8418655395508,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.630650485437,
+          "y": -23.8347911834717,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.381398058252,
+          "y": -23.8258533477783,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.132145631068,
+          "y": -23.8144245147705,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.882893203883,
+          "y": -23.8025283813477,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.633640776699,
+          "y": -23.7918720245361,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.384388349515,
+          "y": -23.7824172973633,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.13513592233,
+          "y": -23.773265838623,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.885883495146,
+          "y": -23.7641010284424,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.636631067961,
+          "y": -23.7553119659424,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.387378640777,
+          "y": -23.7472457885742,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.138126213592,
+          "y": -23.7395286560059,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.888873786408,
+          "y": -23.7318553924561,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.639621359223,
+          "y": -23.7241020202637,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.390368932039,
+          "y": -23.716365814209,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.141116504854,
+          "y": -23.7086124420166,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.89186407767,
+          "y": -23.7008056640625,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.642611650485,
+          "y": -23.6928768157959,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.393359223301,
+          "y": -23.6848068237305,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.144106796116,
+          "y": -23.6765480041504,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -149.894854368932,
+          "y": -23.6679172515869,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -149.645601941748,
+          "y": -23.6589946746826,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -149.396349514563,
+          "y": -23.6500015258789,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -149.147097087379,
+          "y": -23.6409702301025,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -148.897844660194,
+          "y": -23.6318054199219,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -148.64859223301,
+          "y": -23.6225032806396,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -148.399339805825,
+          "y": -23.6131706237793,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -148.150087378641,
+          "y": -23.6038303375244,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -147.900834951456,
+          "y": -23.5944957733154,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -147.651582524272,
+          "y": -23.5851593017578,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -147.402330097087,
+          "y": -23.5758056640625,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -147.153077669903,
+          "y": -23.566291809082,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -146.903825242718,
+          "y": -23.5565986633301,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -146.654572815534,
+          "y": -23.5469226837158,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -146.40532038835,
+          "y": -23.5372505187988,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -146.156067961165,
+          "y": -23.5275974273682,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -145.906815533981,
+          "y": -23.5179328918457,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -145.657563106796,
+          "y": -23.5082683563232,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -145.408310679612,
+          "y": -23.4985046386719,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -145.159058252427,
+          "y": -23.4884414672852,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -144.909805825243,
+          "y": -23.4779453277588,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -144.660553398058,
+          "y": -23.4671440124512,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -144.411300970874,
+          "y": -23.4562702178955,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -144.162048543689,
+          "y": -23.4453926086426,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -143.912796116505,
+          "y": -23.4345188140869,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -143.66354368932,
+          "y": -23.4235363006592,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -143.414291262136,
+          "y": -23.4123249053955,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -143.165038834951,
+          "y": -23.4009838104248,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -142.915786407767,
+          "y": -23.3895645141602,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -142.666533980583,
+          "y": -23.3780288696289,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -142.417281553398,
+          "y": -23.3664951324463,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -142.168029126214,
+          "y": -23.3550071716309,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -141.918776699029,
+          "y": -23.3434734344482,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -141.669524271845,
+          "y": -23.3317928314209,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -141.42027184466,
+          "y": -23.3186168670654,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -141.171019417476,
+          "y": -23.303186416626,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -140.921766990291,
+          "y": -23.2861042022705,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -140.672514563107,
+          "y": -23.267915725708,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -140.423262135922,
+          "y": -23.2491779327393,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -140.174009708738,
+          "y": -23.2409420013428,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -139.924757281553,
+          "y": -23.2840957641602,
+          "onNewWall": true,
+          "terrainSupported": true
+        },
+        {
+          "s": -139.675504854369,
+          "y": -24.1882419586182,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -139.426252427184,
+          "y": -24.2010536193848,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -139.177,
+          "y": -24.2087574005127,
+          "onNewWall": false,
+          "terrainSupported": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "kind": "lower",
+      "rows": [
+        {
+          "s": -166.07,
+          "y": -24.2231254577637,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -165.820293103448,
+          "y": -24.2206611633301,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -165.570586206897,
+          "y": -24.2181968688965,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -165.320879310345,
+          "y": -24.2157344818115,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -165.071172413793,
+          "y": -24.2132701873779,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.821465517241,
+          "y": -24.2108058929443,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.57175862069,
+          "y": -24.2083435058594,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.322051724138,
+          "y": -24.2058792114258,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.072344827586,
+          "y": -24.2034149169922,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.822637931034,
+          "y": -24.2009525299072,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.572931034483,
+          "y": -24.1984882354736,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.323224137931,
+          "y": -24.19602394104,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.073517241379,
+          "y": -24.1935615539551,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.823810344828,
+          "y": -24.1942539215088,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.574103448276,
+          "y": -24.1950912475586,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.324396551724,
+          "y": -24.1959266662598,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.074689655172,
+          "y": -24.1967639923096,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.824982758621,
+          "y": -24.1976013183594,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.575275862069,
+          "y": -24.1984367370605,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.325568965517,
+          "y": -24.1992740631104,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.075862068966,
+          "y": -24.2001113891602,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.826155172414,
+          "y": -24.2009468078613,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.576448275862,
+          "y": -24.2023334503174,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.32674137931,
+          "y": -24.2033462524414,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.077034482759,
+          "y": -24.2043571472168,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.827327586207,
+          "y": -24.2053318023682,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.577620689655,
+          "y": -24.2064361572266,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.327913793103,
+          "y": -24.2079162597656,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.078206896552,
+          "y": -24.2093963623047,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.8285,
+          "y": -24.2108745574951,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.578793103448,
+          "y": -24.2124843597412,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.329086206897,
+          "y": -24.2138652801514,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.079379310345,
+          "y": -24.2147045135498,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.829672413793,
+          "y": -24.2155151367188,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.579965517241,
+          "y": -24.2163505554199,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.33025862069,
+          "y": -24.2174034118652,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.080551724138,
+          "y": -24.2193412780762,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.830844827586,
+          "y": -24.2212772369385,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.581137931034,
+          "y": -24.2229995727539,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.331431034483,
+          "y": -24.2243194580078,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.081724137931,
+          "y": -24.2256412506104,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.832017241379,
+          "y": -24.2269611358643,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.582310344828,
+          "y": -24.2280426025391,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.332603448276,
+          "y": -24.2288799285889,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.082896551724,
+          "y": -24.2298316955566,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.833189655172,
+          "y": -24.2317695617676,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.583482758621,
+          "y": -24.2338447570801,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.333775862069,
+          "y": -24.2363986968994,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.084068965517,
+          "y": -24.2389507293701,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.834362068966,
+          "y": -24.2408847808838,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.584655172414,
+          "y": -24.242338180542,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.334948275862,
+          "y": -24.2437896728516,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.08524137931,
+          "y": -24.2451210021973,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.835534482759,
+          "y": -24.2458744049072,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.585827586207,
+          "y": -24.2482833862305,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.336120689655,
+          "y": -24.2507801055908,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.086413793103,
+          "y": -24.2530555725098,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.836706896552,
+          "y": -24.2553310394287,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.587,
+          "y": -24.2569198608398,
+          "onNewWall": false,
+          "terrainSupported": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "kind": "lower",
+      "rows": [
+        {
+          "s": -164.85,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.601183673469,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.352367346939,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -164.103551020408,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.854734693878,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.605918367347,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.357102040816,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -163.108285714286,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.859469387755,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.610653061224,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.361836734694,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -162.113020408163,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.864204081633,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.615387755102,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.366571428571,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -161.117755102041,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.86893877551,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.62012244898,
+          "y": -24.2600002288818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.371306122449,
+          "y": -24.2598171234131,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -160.122489795918,
+          "y": -24.2587223052979,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.873673469388,
+          "y": -24.257625579834,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.624857142857,
+          "y": -24.2565288543701,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.376040816327,
+          "y": -24.2556838989258,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -159.127224489796,
+          "y": -24.2552261352539,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.878408163265,
+          "y": -24.2549705505371,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.629591836735,
+          "y": -24.254487991333,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.380775510204,
+          "y": -24.2540054321289,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -158.131959183673,
+          "y": -24.2535247802734,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.883142857143,
+          "y": -24.2530422210693,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.634326530612,
+          "y": -24.2525596618652,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.385510204082,
+          "y": -24.2520771026611,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -157.136693877551,
+          "y": -24.2515926361084,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.88787755102,
+          "y": -24.2511119842529,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.63906122449,
+          "y": -24.2506294250488,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.390244897959,
+          "y": -24.2501468658447,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -156.141428571429,
+          "y": -24.2496643066406,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.892612244898,
+          "y": -24.2491817474365,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.643795918367,
+          "y": -24.2476921081543,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.394979591837,
+          "y": -24.2462730407715,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -155.146163265306,
+          "y": -24.2450008392334,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.897346938776,
+          "y": -24.2437171936035,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.648530612245,
+          "y": -24.2426338195801,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.399714285714,
+          "y": -24.2418994903564,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -154.150897959184,
+          "y": -24.2411651611328,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.902081632653,
+          "y": -24.2404308319092,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.653265306122,
+          "y": -24.2395935058594,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.404448979592,
+          "y": -24.239351272583,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -153.155632653061,
+          "y": -24.2398338317871,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.906816326531,
+          "y": -24.2403373718262,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.658,
+          "y": -24.2408409118652,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.409183673469,
+          "y": -24.2417545318604,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -152.160367346939,
+          "y": -24.2439041137695,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.911551020408,
+          "y": -24.2460517883301,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.662734693878,
+          "y": -24.2481994628906,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.413918367347,
+          "y": -24.2500991821289,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -151.165102040816,
+          "y": -24.2491226196289,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.916285714286,
+          "y": -24.2465267181396,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.667469387755,
+          "y": -24.2439308166504,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.418653061224,
+          "y": -24.2413368225098,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -150.169836734694,
+          "y": -24.2390518188477,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -149.921020408163,
+          "y": -24.2386589050293,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -149.672204081633,
+          "y": -24.2382640838623,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -149.423387755102,
+          "y": -24.2378711700439,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -149.174571428571,
+          "y": -24.2385444641113,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -148.925755102041,
+          "y": -24.2355003356934,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -148.67693877551,
+          "y": -24.2298011779785,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -148.42812244898,
+          "y": -24.2219734191895,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -148.179306122449,
+          "y": -24.2141017913818,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -147.930489795918,
+          "y": -24.2064018249512,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -147.681673469388,
+          "y": -24.203462600708,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -147.432857142857,
+          "y": -24.2005252838135,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -147.184040816327,
+          "y": -24.1969242095947,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -146.935224489796,
+          "y": -24.1930656433105,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -146.686408163265,
+          "y": -24.1863574981689,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -146.437591836735,
+          "y": -24.1764678955078,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -146.188775510204,
+          "y": -24.1665802001953,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -145.939959183673,
+          "y": -24.1550636291504,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -145.691142857143,
+          "y": -24.1425247192383,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -145.442326530612,
+          "y": -24.1354751586914,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -145.193510204082,
+          "y": -24.130895614624,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -144.944693877551,
+          "y": -24.127758026123,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -144.69587755102,
+          "y": -24.1246204376221,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -144.44706122449,
+          "y": -24.1251220703125,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -144.198244897959,
+          "y": -24.1323986053467,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -143.949428571429,
+          "y": -24.1396751403809,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -143.700612244898,
+          "y": -24.146951675415,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -143.451795918367,
+          "y": -24.1541080474854,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -143.202979591837,
+          "y": -24.1596775054932,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -142.954163265306,
+          "y": -24.1626567840576,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -142.705346938776,
+          "y": -24.1656379699707,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -142.456530612245,
+          "y": -24.1686172485352,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -142.207714285714,
+          "y": -24.1722183227539,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -141.958897959184,
+          "y": -24.1779384613037,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -141.710081632653,
+          "y": -24.1836585998535,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -141.461265306122,
+          "y": -24.1893787384033,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -141.212448979592,
+          "y": -24.1975173950195,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -140.963632653061,
+          "y": -24.2095985412598,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -140.714816326531,
+          "y": -24.222297668457,
+          "onNewWall": false,
+          "terrainSupported": true
+        },
+        {
+          "s": -140.466,
+          "y": -24.2325878143311,
+          "onNewWall": false,
+          "terrainSupported": true
+        }
+      ]
+    }
+  ]
+}

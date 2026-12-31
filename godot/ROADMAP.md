@@ -3,6 +3,12 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 68 – chybějící zádržné systémy a propad R2
+42,144 m modrých a 39,319 m šedých chybějících svodidel, přesné původní navázání, 1300 skutečných fyzikálních paprsků PASS. První pěší test odhalil skutečný propad před železnou zábranou; doplněna měřená podpora chybějícího západního asfaltu a přesná fyzická podpora existující vizuální části. 16/16 nových pokusů, max pokles 4,8 mm oproti 334 mm; 345 skutečných podpůrných paprsků bez miss. Dále celý původní povrch10 podél zbývajících náběhů a skutečné grafické ověření, žádná nová zóna.
+
+## Pracovní etapa 66 – 12 viditelných podjezdových svítidel
+Všech 12 starých ilustrativních čoček zcela skrytých za skutečnou stěnou; přesné světelné kotvy na povrchu, 24 shodných kolizních boxů nad průjezdným profilem, potvrzeno 12/12 fyzických zásahů a 12/12 původních stěn. Všech 20 SO401 světel, 56/56 živých jízd po nových svítidlech. Skutečný grafický běh stále nedostupný.
+
 ## Pracovní etapa 65 – 20 fyzicky podložených SO401 bodů
 Poslední přesný bod 59 na původní nerovné ilustrační římse: 1517 skutečných průřezových paprsků, doložená šířka 1,6m a příčný sklon, lokální drobná korekce jen v ploše patky. 288 přesně párovaných nových viditelných a kolizních ploch, původní solid stěny a zábradlí bitově beze změny. 20/20 stožárů, 40 hlav; fyzické testy patky prošly. Celá živá regrese a skutečný grafický běh před stabilním vydáním, pokračovat Rubikova.
 
