@@ -1,0 +1,56 @@
+name: Rubikova exact stage73 graphical QA
+# One explicitly scoped run on the public development branch. Normal source
+# pushes cannot trigger this job. No releases, no paid runners, no artifacts
+# or cache, no credentials, no writes from the job.
+on:
+  push:
+    branches:
+      - godot-development
+    paths:
+      - '.github/workflows/rubik73-visual-qa.yml'
+permissions:
+  contents: read
+jobs:
+  graphics:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Fetch and verify exact publicly committed stage73 project
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/6e989811965728f95dcc222893c5c992a1ab1994.zip -o candidate.zip
+          echo '786c67c47d73a0241afa04a21caaac34efb281ae442992d3283ed62883116024  candidate.zip' | sha256sum --check
+          unzip -q candidate.zip
+          mv MackejFM-6e989811965728f95dcc222893c5c992a1ab1994 project
+          curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
+          echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          curl --fail --location "https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/${GITHUB_SHA}/godot/tools/render_rubik74_actual.gd" -o project/tools/render_rubik74_actual.gd
+          ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
+      - name: Real Godot Compatibility software renderer, six actual views
+        shell: bash
+        run: |
+          set -euxo pipefail
+          if ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          fi
+          mkdir -p captures
+          export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
+          timeout 420 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --script tools/render_rubik74_actual.gd
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 6
+      - name: Return exact rendered JPEGs in job logs without artifact storage
+        shell: bash
+        run: |
+          python - <<'PY'
+          import base64, hashlib, pathlib
+          for p in sorted(pathlib.Path("captures").glob("*.jpg")):
+              b=p.read_bytes()
+              e=base64.b64encode(b).decode("ascii")
+              print("FM_IMAGE_INFO",p.name,len(b),hashlib.sha256(b).hexdigest(),len(e),flush=True)
+              for i in range(0,len(e),12000):
+                  print("FM_IMAGE_DATA",p.name,i,e[i:i+12000],flush=True)
+          PY
