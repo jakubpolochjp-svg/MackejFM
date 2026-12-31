@@ -1,4 +1,4 @@
-name: Zamecke stage91 integrated castle source-shadow actual A/B
+name: Zamecke stage92 public exterior detail close-view audit
 on:
   push:
     branches:
@@ -13,22 +13,22 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact integrated castle candidate and capture script
+      - name: Fetch and verify exact released stage91 and exterior-only capture script
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/b829b129e0eff2e81eb121ae5399806d6b6754d3.zip -o candidate.zip
-          echo 'a1b3070933f375ff47e9a75eda34bbe3af0e80fa5cb0aa0c8e73e75c7c290cb7  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/fb4a99ee5aa8da174d17b924688e6058c20baf80.zip -o candidate.zip
+          echo '077d3f795b9f667efc86d175c44a2336a99ddff6f0eb19dd0a50232cc9c45594  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-b829b129e0eff2e81eb121ae5399806d6b6754d3 project
-          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/414e36fb36d9a53111bf22eb8233730b6247db79/godot/tools/render_castle91_runtime_ab.gd -o project/tools/render_castle91_runtime_ab.gd
-          echo 'c3b74d48f3ed7cba36eabb1e487e283361a4c45ea322fc174481e5daaef22ac1  project/tools/render_castle91_runtime_ab.gd' | sha256sum --check
+          mv MackejFM-fb4a99ee5aa8da174d17b924688e6058c20baf80 project
+          curl --fail --location --retry 2 https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/c8947b358b52edd58a3f86912492c1e2575e568f/godot/tools/render_castle92_exterior_details.gd -o project/tools/render_castle92_exterior_details.gd
+          echo 'd582386cb9fe84cc3aa0c0063f99f22b09a1a023b3af2e379eb5182633df7d86  project/tools/render_castle92_exterior_details.gd' | sha256sum --check
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Actual integrated same-camera shadow-only before and after
+      - name: Real Godot exterior details without runtime edits
         shell: bash
         run: |
           set -euxo pipefail
@@ -38,9 +38,9 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_castle91_runtime_ab.gd 2>&1 | tee actual-castle.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_castle92_exterior_details.gd 2>&1 | tee actual-castle.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-castle.log
-          test "$(find captures -name '*.jpg' | wc -l)" -eq 6
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 5
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
         run: |
