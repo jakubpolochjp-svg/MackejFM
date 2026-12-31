@@ -1,0 +1,88 @@
+{
+  "source": "7 actual residuals; each is <0.05mm from existing repaired projected geometric collision, so 30mm square numerical collision-only collar at measured bracket grade. No visual or original geometry change.",
+  "rawProbeSHA256": "b7abaac799b88cfd3edc877c6a67bfa29bf04aaa6b38dde44b5a8b77a62a40fc",
+  "sourceGapSHA256": "a7d6d650b5466d98a849e7395fbc8dc1cbcdef43a0dc959fc84b882c2cefeb5b",
+  "sourceWeldSHA256": "ce4367232bbe68856b40284afacdc9019287de916a939dd50af56433932c4580",
+  "collarSHA256": "696dfceb1966000f7966160785c986509f874a2c70028b3451f8bb4164b326cf",
+  "collisionTriangles": 14,
+  "areaM2": 0.0063,
+  "points": [
+    {
+      "s": 24.125,
+      "n": -9.35,
+      "xz": [
+        557.086730957031,
+        277.531860351562
+      ],
+      "gradeY": -17.0070858001709,
+      "existingMeshDistanceM": 0.0,
+      "actualPreviousY": -23.4529800415039
+    },
+    {
+      "s": 24.525,
+      "n": -8.55,
+      "xz": [
+        557.749755859375,
+        278.132141113281
+      ],
+      "gradeY": -17.01561164855955,
+      "existingMeshDistanceM": 2.1186165031061148e-13,
+      "actualPreviousY": -23.5815811157227
+    },
+    {
+      "s": 25.575,
+      "n": -8.9,
+      "xz": [
+        558.601196289062,
+        277.424926757812
+      ],
+      "gradeY": -17.025146484375,
+      "existingMeshDistanceM": 6.414749203108155e-13,
+      "actualPreviousY": -23.5815677642822
+    },
+    {
+      "s": 27.975,
+      "n": -8.9,
+      "xz": [
+        560.837524414062,
+        276.553894042969
+      ],
+      "gradeY": -17.032950401306152,
+      "existingMeshDistanceM": 0.0,
+      "actualPreviousY": -23.5817909240723
+    },
+    {
+      "s": 27.975,
+      "n": -10.95,
+      "xz": [
+        560.093505859375,
+        274.643676757812
+      ],
+      "gradeY": -17.03782844543455,
+      "existingMeshDistanceM": 5.115907697472721e-13,
+      "actualPreviousY": -22.6034469604492
+    },
+    {
+      "s": 36.875,
+      "n": -10.95,
+      "xz": [
+        568.386657714844,
+        271.413604736328
+      ],
+      "gradeY": -16.9862184524536,
+      "existingMeshDistanceM": 2.5421149729252077e-13,
+      "actualPreviousY": -21.3138103485107
+    },
+    {
+      "s": 37.875,
+      "n": -8.25,
+      "xz": [
+        570.298400878906,
+        273.566589355469
+      ],
+      "gradeY": -16.9969415664673,
+      "existingMeshDistanceM": 0.0,
+      "actualPreviousY": -23.5371398925781
+    }
+  ]
+}
