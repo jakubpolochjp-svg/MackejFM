@@ -29,6 +29,30 @@
     "stage73-final-lower-shoulder-audit.log": "LOWER SHOULDER AUDIT 792 horizontal faces 3168 rays 0 potential unsupported",
     "stage73-final-original-coping-audit.log": "COPING AUDIT 2799 horizontal faces 11196 rays 3 potential unsupported",
     "stage73-lower-car-30.log": "LIVE MATRIX car passed 4 m 1839.51959379204 failed [] peak NPC 14 walkers 13 yield 0 contacts 0 core peak 7 core moving samples 5912 minimum NPC m 4.0897855758667 driver red waits 0 signal violations 0 pedestrian overlap 0 north turn yields 340",
-    "stage73-lower-motorcycle-30.log": "LIVE MATRIX motorcycle passed 4 m 1839.73587333772 failed [] peak NPC 14 walkers 13 yield 158 contacts 0 core peak 7 core moving samples 6386 minimum NPC m 4.11476421356201 driver red waits 0 signal violations 0 pedestrian overlap 0 north turn yields 156"
+    "stage73-lower-motorcycle-30.log": "LIVE MATRIX motorcycle passed 4 m 1839.73587333772 failed [] peak NPC 14 walkers 13 yield 158 contacts 0 core peak 7 core moving samples 6386 minimum NPC m 4.11476421356201 driver red waits 0 signal violations 0 pedestrian overlap 0 north turn yields 156",
+    "stage73-lower-car-60.log": "LIVE MATRIX car passed 4 m 1839.34082394378 failed [] peak NPC 14 walkers 13 yield 612 contacts 0 core peak 7 core moving samples 12443 minimum NPC m 4.11075925827026 driver red waits 0 signal violations 0 pedestrian overlap 0 north turn yields 1153",
+    "stage73-lower-motorcycle-60.log": "LIVE MATRIX motorcycle passed 4 m 1839.29757033783 failed [] peak NPC 14 walkers 13 yield 327 contacts 0 core peak 6 core moving samples 11923 minimum NPC m 3.63209462165833 driver red waits 0 signal violations 0 pedestrian overlap 0 north turn yields 1113",
+    "stage73-clean-check-actual.log": [
+      "STREAM (2.0, 0.0, 13.0) houses 101 detail 9",
+      "START (2.0, 1.724468, 13.0) (5.0, 1.720999, 12.0) true",
+      "DRIVE true 19.8220882415771 (-14.42982, 1.489016, 8.082911)",
+      "Street population 14 / 13",
+      "DRIFT (86.24259, -34.056, 600.3122) to (96.19565, -34.00568, 591.667) slip -0.41525224181578 gate count 1 floor true wall false",
+      "CHECK true"
+    ]
+  },
+  "actualLowerVehiclePasses": 16,
+  "actualLowerVehicleMeters": 7357.89386141137,
+  "cleanStandaloneCandidate": {
+    "commit": "6e989811965728f95dcc222893c5c992a1ab1994",
+    "exactTree": "df24af151c9bfa4217a7b3bb2b417c1d800d02c0",
+    "archiveFiles": 4591,
+    "crc": "PASS",
+    "treeHash": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "archiveSHA256": "786c67c47d73a0241afa04a21caaac34efb281ae442992d3283ed62883116024",
+    "editorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true",
+    "upperVehicleMatrix": "running"
   }
 }
