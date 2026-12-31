@@ -1,0 +1,218 @@
+{
+  "exactCandidate": "a24075a59d0f6ce38f8e5cf4ab3779dc00814341",
+  "exactCandidateTree": "4d604811c981058ef8b87e46d7782d4c48552d0a",
+  "exactCandidateZipSHA256": "af186dd83d0b86b433b45fb023182f9d93567924ac5de49164485f13396f94de",
+  "exactCandidateFiles": 4741,
+  "checks": {
+    "archiveCRCAndGitTree": true,
+    "windowsNamesNoEXEOrCache": true,
+    "cleanImportMainCHECK": true,
+    "localRuntimeBitIdenticalToExactCandidate": true,
+    "cleanGroups": 66,
+    "allCleanGroupsPass": true
+  },
+  "actualVisual": {
+    "ciRun": 52930524531,
+    "ciJob": 163871930950,
+    "renderer": "X11 Mesa llvmpipe Compatibility",
+    "size": [
+      1280,
+      720
+    ],
+    "imageSHA256": {
+      "01-all-row-after.jpg": "b928f59c53d9ad0e086d1045b15884bb818beb1fddb0b90f92d05833f866fbd6",
+      "01-all-row-before.jpg": "3ca70c826aa91407f042db35e77c114fbf34639f2e8ca6cafc5653bd8f22720e",
+      "02-west-roofs-after.jpg": "99376885450e687ba1dd3f763f33a600ced7bad31346eb2920c677a9ac4e2889",
+      "02-west-roofs-before.jpg": "a9e377a929af806b8af074bd58fb0c5e2ff788c9f4cebbd54678e6693b0be74a",
+      "03-east-roofs-after.jpg": "9f97a5bdd0c45b079c7bb1fba3991d97338e2a4404fbd5c5beb0270574a14842",
+      "03-east-roofs-before.jpg": "990e8351f4dd4f712e473f247760465f35b9545b92b8c8ffa20f2a55b7026131",
+      "04-roof-oblique-after.jpg": "0344cf1351f8ba375c002c38eed998f5360ff4eb485524e9b35758ecad5849eb",
+      "04-roof-oblique-before.jpg": "56656f004440f1d2643f045c2ec7150c96b95ecb9b9b0f1b414fc658d52c3af5",
+      "05-street-after.jpg": "29de2052bdf4a6ad98b9367981bf29c465755aacfb80bcdfef8e08287bcd171a",
+      "05-street-before.jpg": "22241625ceac49c18a9b9bce3b2faddc966557e0ee03ba81a0eef9f0850a6a44"
+    },
+    "all11ActualModelsEachView": true,
+    "streetGroundROI": [
+      0,
+      520,
+      1280,
+      720
+    ],
+    "streetGroundPixels": 256000,
+    "brightLumaThresholdCountsBeforeAfter": {
+      "115": [
+        16556,
+        0
+      ],
+      "125": [
+        13455,
+        0
+      ],
+      "135": [
+        10244,
+        0
+      ],
+      "145": [
+        7490,
+        0
+      ]
+    },
+    "groundLumaStd": [
+      17.089687085631482,
+      8.012691683275257
+    ],
+    "streetAboveGroundMeanAbsRGB": 0.07927083333333333,
+    "streetAboveGroundPixelsOver12": 711,
+    "roofRoiPx": {
+      "east": [
+        520,
+        180,
+        700,
+        245
+      ],
+      "west": [
+        650,
+        170,
+        830,
+        225
+      ]
+    },
+    "eastLumaStd": [
+      4.453,
+      1.376
+    ],
+    "eastGradientXStd": [
+      3.487,
+      1.381
+    ],
+    "westLumaStd": [
+      10.47,
+      8.879
+    ],
+    "westGradientXStd": [
+      4.638,
+      3.51
+    ],
+    "manualInspection": "All ten same-camera actual JPEGs reviewed. Eleven main existing roof surfaces have clean coherent shadows and original roof material, with genuine building/chimney casting retained. Ground previously leaked triangular sun patches; these disappear in the inspected actual street camera. Remaining held roofs and generic surroundings not claimed complete."
+  },
+  "exactLocalRepair": {
+    "owners": 11,
+    "addresses": [
+      1248,
+      1249,
+      1250,
+      1251,
+      1253,
+      1254,
+      1257,
+      1258,
+      1259,
+      1260,
+      1262
+    ],
+    "sourceTrianglesReversed": 13025,
+    "sourceNormalsCorrected": 38848,
+    "unchangedOriginalCollisionFaces": 16429,
+    "projectedAreaM2": 2684.7954711914062,
+    "singleGridHitsAt25cm": 42965,
+    "gridMultiHits": 0,
+    "sharedVertexConflicts": 0,
+    "sourceGeometryTextureMaterialUVColorUnchanged": true,
+    "actualTests30And60": true,
+    "exact1257OrientationAndPreviousDoorTests30And60": true
+  },
+  "zone": {
+    "owners": 163,
+    "detailedOwners": 135,
+    "facadePending": 28,
+    "measuredPartial": 4,
+    "genericPending": 24
+  },
+  "holds": "Three steeper/mixed roof surfaces 1255/1256/1263 and castle 1264 held for distinct actual geometry QA. 2024 orthophoto and 2021 documentation corroborate 1257 main existing roof; this batch repairs source orientation only, not a fully accurate current building or whole square. Windows/physical GPU/FPS not verified.",
+  "exactCleanGroups": [
+    "test_building_overlap_index",
+    "test_city_audio",
+    "test_daisy_textures",
+    "test_facade_normal_contract",
+    "test_hasicska_3036_stepped-30",
+    "test_hasicska_3036_stepped-60",
+    "test_model_materials",
+    "test_rubik48_train",
+    "test_rubik50_support",
+    "test_rubik50_tunnel",
+    "test_rubik51_bridge_edges-30",
+    "test_rubik51_bridge_edges-60",
+    "test_rubik51_walks-30",
+    "test_rubik51_walks-60",
+    "test_rubik54_route_support",
+    "test_rubik55_handoffs-30",
+    "test_rubik55_handoffs-60",
+    "test_rubik57_clearance",
+    "test_rubik57_live-30",
+    "test_rubik57_live-60",
+    "test_rubik59_npc_handoffs",
+    "test_rubik60_lighting",
+    "test_rubik63_active_exit_drives-30",
+    "test_rubik63_active_exit_drives-60",
+    "test_rubik65_root59",
+    "test_rubik66_tunnel_lights",
+    "test_rubik67_west_rails-30",
+    "test_rubik67_west_rails-60",
+    "test_rubik70_original_edges-30",
+    "test_rubik70_original_edges-60",
+    "test_rubik71_three_held_undersides",
+    "test_rubik72_lower_edges-30",
+    "test_rubik72_lower_edges-60",
+    "test_rubik72_lower_shoulder",
+    "test_rubik73_clipped_support",
+    "test_rubik75_outer_ramp_player-30",
+    "test_rubik75_outer_ramp_player-60",
+    "test_rubik77_signal_masts-30",
+    "test_rubik77_signal_masts-60",
+    "test_rubik78_crossing_audio-30",
+    "test_rubik78_crossing_audio-60",
+    "test_rubik81_north_ground-30",
+    "test_rubik81_north_ground-60",
+    "test_rubik82_fleet_runtime",
+    "test_rubik83_north_crossing-30",
+    "test_rubik83_north_crossing-60",
+    "test_rubik83_north_transition",
+    "test_rubik84_north_paint",
+    "test_source_material_reuse",
+    "test_stepnice_1265_measured-30",
+    "test_stepnice_1265_measured-60",
+    "test_traffic_audio_mix",
+    "test_zamecke_1257_door-30",
+    "test_zamecke_1257_door-60",
+    "test_zamecke_1257_roof_orientation-30",
+    "test_zamecke_1257_roof_orientation-60",
+    "test_zamecke_measured_shells-30",
+    "test_zamecke_measured_shells-60",
+    "test_zamecke_pustky",
+    "test_zamecke_retail",
+    "test_zamecke_source_archive",
+    "test_zamecke_square_roof_orientation-30",
+    "test_zamecke_square_roof_orientation-60",
+    "test_zamecke_wall",
+    "test_zamecke_zone-30",
+    "test_zamecke_zone-60"
+  ],
+  "roadLiveMatrix": {
+    "routesPassed": 56,
+    "routesDistanceM": 20247.30453072498,
+    "individualMatrixDistanceM": {
+      "live-car-30": 5062.73408222611,
+      "live-car-60": 5061.7216873646,
+      "live-motorcycle-30": 5061.52903113074,
+      "live-motorcycle-60": 5061.31973000353
+    },
+    "contacts": 0,
+    "signalViolations": 0,
+    "pedestrianOverlap": 0
+  },
+  "generalFreeDrives": {
+    "30HzDistanceM": 16759,
+    "60HzDistanceM": 16759,
+    "failures": 0
+  }
+}

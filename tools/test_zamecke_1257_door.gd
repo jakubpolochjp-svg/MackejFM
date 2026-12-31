@@ -34,10 +34,11 @@ func run():
 			if not sc[j].is_equal_approx(oc[j]):changed+=1
 		else:assert(sc[j].is_equal_approx(oc[j]),"protected original color "+str(j))
 	assert(changed>900)
-	# Textured roof is completely unchanged.
+	# Exact roof geometry/texture remain unchanged; stage87 separately
+	# checks the deliberate visual-only source winding/normals repair.
 	var roof=old.mesh.surface_get_arrays(1);var original_roof=source_mesh.surface_get_arrays(1)
-	for key in [Mesh.ARRAY_VERTEX,Mesh.ARRAY_NORMAL,Mesh.ARRAY_COLOR,Mesh.ARRAY_INDEX,Mesh.ARRAY_TEX_UV]:assert(roof[key]==original_roof[key])
-	print("PASS 1257 exact facade source plane normalization, ",changed," changed vertices, 1039 selected, all protected source colors and roof preserved")
+	for key in [Mesh.ARRAY_VERTEX,Mesh.ARRAY_COLOR,Mesh.ARRAY_TEX_UV,Mesh.ARRAY_TEX_UV2]:assert(roof[key]==original_roof[key])
+	print("PASS 1257 exact facade source plane normalization, ",changed," changed vertices, 1039 selected, all protected source colors and roof geometry/material preserved")
 	var p:PackedVector3Array=a[Mesh.ARRAY_VERTEX];var c:PackedColorArray=a[Mesh.ARRAY_COLOR];var uv2:PackedVector2Array=a[Mesh.ARRAY_TEX_UV2];var idx:PackedInt32Array=a[Mesh.ARRAY_INDEX]
 	assert(p.size()==308 and idx.size()==516)
 	var tags=0;var min_u=INF;var max_u=-INF;var min_d=INF;var max_d=-INF
