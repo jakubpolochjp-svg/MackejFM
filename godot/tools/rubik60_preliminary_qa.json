@@ -1,0 +1,28 @@
+{
+  "source": "Actually run stage60 preliminary physical tests; full traffic and live pedestrian matrices running, graphical test blocked by local display socket.",
+  "fixtureCount": 17,
+  "heads": 34,
+  "held": [
+    12,
+    17,
+    59
+  ],
+  "supportRays": 136,
+  "shaftHits": 17,
+  "maxCapHeightDeltaM": 0.01085472106934,
+  "ordinaryLightsRetained": 4409,
+  "newlyRemovedOldGeneric": 5,
+  "poolPeak": 6,
+  "economyLimit": 3,
+  "dayOff": true,
+  "floorRays": 11207,
+  "floorMisses": 0,
+  "floorMaxDeltaM": 0.26337432861328,
+  "portalWallRays": 16,
+  "trainClearanceChecks": 231,
+  "walkTests": 128,
+  "walkMeters": 2432.66053061001,
+  "barrierTests": 48,
+  "barrierRays": 192,
+  "publicSource": "P19V00000006 SO401 D401-1/2/3 public 11/2018 design; no as-built evidence."
+}

@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 60 – přesné stožáry a skutečné patky
+SO401 D401-1/2/3: 20 projektových bodů dvouramenných 12m lamp, 17 bezpečně podepřených stávajícím vizuálním povrchem, 34 hlav, 3 pozice pozastaveny. Fyzický test všech nových stožárů a 136 paprsků patky, 5 starých generovaných lamp odstraněno, stejný omezený fond nočních světel. Vydání až po fyzické regresi a skutečné grafické kontrole; další Rubikova: tři nepodložené body, původní viditelná římsa, přesné pracovní spáry a nátěry podle doložených podkladů (nikoliv domy/nové zóny).
+
 ## Etapa 59 – všech 14 předání Rubikovy do města
 Osm nových východních/západních předání do původních městských tras, šest N/S zachováno. Reálné podložené jízdní dráhy, skutečné předání i souběžné slučování NPC, hráčův fyzický průjezd dlouhých úseků, živá pěší síť ověřena. Pokračovat ověřením konečné jízdní matice a čistého samostatného ZIPu; další Rubikova: konstrukční a světelné detaily proti veřejným výkresům, doložené současné fotografie, nikoliv domy ani nové zóny. Přesná zakázka ŘSD nalezena, skutečná PDPS estakády ještě nezískána.
 

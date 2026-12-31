@@ -1,0 +1,442 @@
+{
+  "source": "Public P19V00000006 item 9, SO401 D401-1 / D401-2 11/2018, design not verified as-built. Only visible exterior lamp roots. Physical support not yet proven.",
+  "originalStructuresSHA256": "20888954cc1c42be4a2c4921cc70ea881dc48c9a9d5b9be82a04b2ad53a97f28",
+  "supportSHA256": "ce966ca19fb8703a526533fed3a47609368fbb9d56b5768079778e3d35c77eb3",
+  "fixtureCount": 17,
+  "headCount": 34,
+  "supportTriangles": 58,
+  "records": [
+    {
+      "id": 13,
+      "bank": 1,
+      "position": [
+        424.86958028486487,
+        -21.757332439032947,
+        337.3083319231949
+      ],
+      "heading": [
+        0.47103393431652435,
+        0.8821150904061762
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 168,
+      "supportTriangles": 4,
+      "supportNineHeightRangeM": 0.018621226082629505,
+      "closestCarSampleM": 5.726920683905969,
+      "closestWalkSampleM": 9.403058330003942
+    },
+    {
+      "id": 14,
+      "bank": 1,
+      "position": [
+        453.4440274797603,
+        -19.523366767840653,
+        322.7860268280311
+      ],
+      "heading": [
+        0.4433797239823378,
+        0.8963338777271257
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 115,
+      "supportTriangles": 6,
+      "supportNineHeightRangeM": 0.018162568672178026,
+      "closestCarSampleM": 4.9776332750883485,
+      "closestWalkSampleM": 9.380150488562341
+    },
+    {
+      "id": 15,
+      "bank": 1,
+      "position": [
+        481.3121817785434,
+        -17.825169071332024,
+        309.38848453934884
+      ],
+      "heading": [
+        0.4159484242400224,
+        0.9093882055383401
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 60,
+      "supportTriangles": 2,
+      "supportNineHeightRangeM": 0.012819742324932548,
+      "closestCarSampleM": 3.002086265519636,
+      "closestWalkSampleM": 8.845691362790765
+    },
+    {
+      "id": 16,
+      "bank": 1,
+      "position": [
+        511.8230751807356,
+        -16.896327893358922,
+        296.08381895688444
+      ],
+      "heading": [
+        0.3997127929876096,
+        0.9166404328426957
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 4,
+      "supportTriangles": 2,
+      "supportNineHeightRangeM": 0.004306918071410593,
+      "closestCarSampleM": 3.609136661799466,
+      "closestWalkSampleM": 9.243711716453996
+    },
+    {
+      "id": 18,
+      "bank": 2,
+      "position": [
+        433.8381282317344,
+        -22.31275212134599,
+        352.8448300573842
+      ],
+      "heading": [
+        0.4638600526936173,
+        0.8859084893571539
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 258,
+      "supportTriangles": 2,
+      "supportNineHeightRangeM": 0.015539504317771957,
+      "closestCarSampleM": 3.870711260228621,
+      "closestWalkSampleM": 27.341873748666433
+    },
+    {
+      "id": 19,
+      "bank": 2,
+      "position": [
+        462.6279189304469,
+        -20.35877531024821,
+        338.2470453139833
+      ],
+      "heading": [
+        0.44208381897337007,
+        0.8969737437639524
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 314,
+      "supportTriangles": 4,
+      "supportNineHeightRangeM": 0.018991034524091788,
+      "closestCarSampleM": 5.00725812392107,
+      "closestWalkSampleM": 27.25001979871824
+    },
+    {
+      "id": 20,
+      "bank": 2,
+      "position": [
+        488.86165907069784,
+        -18.704538180511033,
+        325.7258504709657
+      ],
+      "heading": [
+        0.41371293367965073,
+        0.910407386012535
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 364,
+      "supportTriangles": 2,
+      "supportNineHeightRangeM": 0.012299211950445255,
+      "closestCarSampleM": 2.4494778640440122,
+      "closestWalkSampleM": 26.811236818973068
+    },
+    {
+      "id": 21,
+      "bank": 2,
+      "position": [
+        518.3255991932393,
+        -17.695862656451446,
+        312.9365622767183
+      ],
+      "heading": [
+        0.3981730253245449,
+        0.9173103302066862
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 421,
+      "supportTriangles": 6,
+      "supportNineHeightRangeM": 0.0050537139074116055,
+      "closestCarSampleM": 2.758440356186761,
+      "closestWalkSampleM": 11.005472460590537
+    },
+    {
+      "id": 50,
+      "bank": 3,
+      "position": [
+        556.854390782295,
+        -16.997735461389418,
+        278.21999303594515
+      ],
+      "heading": [
+        0.3396029613392315,
+        0.9405688856482679
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 902,
+      "supportTriangles": 2,
+      "supportNineHeightRangeM": 0.0053963257524785035,
+      "closestCarSampleM": 2.722923968815568,
+      "closestWalkSampleM": 14.262014906357052
+    },
+    {
+      "id": 51,
+      "bank": 3,
+      "position": [
+        582.5076625455692,
+        -17.16094199454607,
+        268.9575911090055
+      ],
+      "heading": [
+        0.32908301704026066,
+        0.9443009943316165
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 856,
+      "supportTriangles": 4,
+      "supportNineHeightRangeM": 0.003077907336340502,
+      "closestCarSampleM": 2.682549040719555,
+      "closestWalkSampleM": 23.047852253544757
+    },
+    {
+      "id": 52,
+      "bank": 3,
+      "position": [
+        612.8832049620848,
+        -17.742164634485356,
+        258.69430014548703
+      ],
+      "heading": [
+        0.3091815235977865,
+        0.951003041775236
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 800,
+      "supportTriangles": 4,
+      "supportNineHeightRangeM": 0.00788441469422807,
+      "closestCarSampleM": 4.551654188615564,
+      "closestWalkSampleM": 22.97376960249238
+    },
+    {
+      "id": 53,
+      "bank": 3,
+      "position": [
+        643.4506949287311,
+        -19.09606038750632,
+        249.14434259434034
+      ],
+      "heading": [
+        0.2772734907400363,
+        0.9607910341655125
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 746,
+      "supportTriangles": 2,
+      "supportNineHeightRangeM": 0.021704256273089584,
+      "closestCarSampleM": 4.822567777514694,
+      "closestWalkSampleM": 21.898899809166867
+    },
+    {
+      "id": 54,
+      "bank": 3,
+      "position": [
+        675.1946134105277,
+        -21.133207427015307,
+        240.71192820502236
+      ],
+      "heading": [
+        0.2567350126963299,
+        0.9664818328638234
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 690,
+      "supportTriangles": 3,
+      "supportNineHeightRangeM": 0.020245097369485876,
+      "closestCarSampleM": 3.562397358707722,
+      "closestWalkSampleM": 24.083769374826723
+    },
+    {
+      "id": 56,
+      "bank": 4,
+      "position": [
+        563.0398543743324,
+        -17.428056287048996,
+        294.58780269124037
+      ],
+      "heading": [
+        0.33503280840761746,
+        0.9422064621358234
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 8,
+      "sourceTriangle": 1297,
+      "supportTriangles": 8,
+      "supportNineHeightRangeM": 0.0018143898284002091,
+      "closestCarSampleM": 3.822505279394154,
+      "closestWalkSampleM": 10.956513834944618
+    },
+    {
+      "id": 57,
+      "bank": 4,
+      "position": [
+        588.2001660565508,
+        -17.90061676197113,
+        285.6412180284731
+      ],
+      "heading": [
+        0.32502753559223707,
+        0.9457045527578033
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 478,
+      "supportTriangles": 2,
+      "supportNineHeightRangeM": 0.0034153951031683505,
+      "closestCarSampleM": 6.008478222390168,
+      "closestWalkSampleM": 13.460066974075005
+    },
+    {
+      "id": 58,
+      "bank": 4,
+      "position": [
+        618.2826237115094,
+        -18.92928816743876,
+        275.60151239096365
+      ],
+      "heading": [
+        0.2993813831017872,
+        0.9541335270558627
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 532,
+      "supportTriangles": 3,
+      "supportNineHeightRangeM": 0.009975950178706228,
+      "closestCarSampleM": 7.390120578596127,
+      "closestWalkSampleM": 16.78260873947895
+    },
+    {
+      "id": 60,
+      "bank": 4,
+      "position": [
+        679.9395238474449,
+        -21.6792580668541,
+        258.7274655327809
+      ],
+      "heading": [
+        0.24398492279799242,
+        0.9697790250604813
+      ],
+      "heads": 2,
+      "mastHeightM": 12.0,
+      "armM": 2.5,
+      "supportSurface": 10,
+      "sourceTriangle": 640,
+      "supportTriangles": 2,
+      "supportNineHeightRangeM": 0.015984440941032574,
+      "closestCarSampleM": 3.925609087946149,
+      "closestWalkSampleM": 18.58913824458393
+    }
+  ],
+  "held": [
+    {
+      "id": 12,
+      "reason": "No current rendered coping at exact design root; do not lower to terrain or invent elevation."
+    },
+    {
+      "id": 17,
+      "reason": "No current rendered coping at exact design root; do not lower to terrain or invent elevation."
+    },
+    {
+      "id": 59,
+      "reason": "Support footprint incomplete or uneven",
+      "hits": 7
+    }
+  ],
+  "removedOldGeneric": [
+    {
+      "index": 595,
+      "xz": [
+        454.4670104980469,
+        341.34814453125
+      ],
+      "reason": "Illustrative terrain-rooted pole overlaps actual visual coping; replaced by supported design fixture(s)."
+    },
+    {
+      "index": 596,
+      "xz": [
+        506.8277587890625,
+        316.9802551269531
+      ],
+      "reason": "Illustrative terrain-rooted pole overlaps actual visual coping; replaced by supported design fixture(s)."
+    },
+    {
+      "index": 792,
+      "xz": [
+        567.7350463867188,
+        292.67559814453125
+      ],
+      "reason": "Illustrative terrain-rooted pole overlaps actual visual coping; replaced by supported design fixture(s)."
+    },
+    {
+      "index": 793,
+      "xz": [
+        622.2503662109375,
+        273.85113525390625
+      ],
+      "reason": "Illustrative terrain-rooted pole overlaps actual visual coping; replaced by supported design fixture(s)."
+    },
+    {
+      "index": 795,
+      "xz": [
+        677.9578247070312,
+        258.40509033203125
+      ],
+      "reason": "Illustrative terrain-rooted pole overlaps actual visual coping; replaced by supported design fixture(s)."
+    }
+  ],
+  "note": "Collision only from exact already visible original coping; never extend to unsupported surroundings. Exact layout is 2018 design; present as-built unverified."
+}

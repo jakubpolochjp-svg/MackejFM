@@ -1,0 +1,44 @@
+extends SceneTree
+# Actual main scene, exact cap support, shaft contact, bounded night pool.
+func _init():call_deferred("run")
+func run():
+	var g=load("res://main.tscn").instantiate();root.add_child(g);await physics_frame
+	g.busy=true;g.life.set_population_enabled(false);g.reset();await physics_frame
+	var data=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik60_lighting_support.json"))
+	var l=g.streetlights
+	var failures=[];var support=0;var hits=0;var max_delta=0.;var visible_peak=0;var high_peak=0
+	if l.rubik_design_count!=data.fixtureCount or l.high_heads.size()!=data.headCount or l.count!=4414-data.removedOldGeneric.size():failures.append("runtime counts")
+	var body=l.get_node("RubikSO401SupportedMasts")
+	var model=l.get_node("RubikSO401VisibleMasts")
+	if model.multimesh.instance_count!=data.fixtureCount:failures.append("visible count")
+	for r in data.records:
+		var p=Vector3(r.position[0],r.position[1],r.position[2])
+		g.prioritize(p);await physics_frame;await physics_frame
+		for i in 8:
+			var a=i*TAU/8.;var q=p+Vector3(cos(a),0,sin(a))*.14
+			var ray=PhysicsRayQueryParameters3D.create(q+Vector3.UP*.15,q-Vector3.UP*.2,5,[g.player.get_rid(),g.car.get_rid()]);ray.hit_back_faces=true
+			var hit=g.get_world_3d().direct_space_state.intersect_ray(ray)
+			if hit.is_empty() or hit.collider!=body:failures.append([r.id,"cap",i])
+			else:
+				support+=1;max_delta=maxf(max_delta,absf(hit.position.y-p.y))
+		var h=Vector3(r.heading[0],0,r.heading[1]).normalized()
+		var q=p+Vector3.UP*2.
+		var shaft=PhysicsRayQueryParameters3D.create(q+h*.5,q-h*.5,5,[g.player.get_rid(),g.car.get_rid()]);shaft.hit_back_faces=true
+		var hit=g.get_world_3d().direct_space_state.intersect_ray(shaft)
+		if hit.is_empty() or hit.collider!=body:failures.append([r.id,"shaft"])
+		else:hits+=1
+		l.update_lights(p-h*4,1.,false)
+		var count=0;var high=0
+		for a in l.units:
+			if a.visible:
+				count+=1
+				if a.spot_range>25:high+=1
+		visible_peak=maxi(visible_peak,count);high_peak=maxi(high_peak,high)
+		if high<1 or count>6:failures.append([r.id,"night",count,high])
+		l.update_lights(p-h*4,1.,true)
+		if l.selected.size()>3:failures.append([r.id,"economy"])
+		l.update_lights(p,0.,false)
+		for a in l.units:
+			if a.visible:failures.append([r.id,"day"])
+	print("RUBIK SO401 ",l.rubik_design_count," masts ",l.high_heads.size()," heads ",l.count," ordinary ",support," support ",hits," shaft max delta ",max_delta," light peak ",visible_peak," high ",high_peak," failures ",failures)
+	quit(0 if failures.is_empty() else 1)

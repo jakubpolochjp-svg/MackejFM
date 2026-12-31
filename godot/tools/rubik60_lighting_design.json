@@ -1,0 +1,427 @@
+{
+  "source": "Public P19V00000006 item 9, SO401 D401-1 / D401-2 11/2018, design not verified as-built. Only visible exterior lamp roots. Physical support not yet proven.",
+  "designMastCount": 20,
+  "designHeadCount": 40,
+  "records": [
+    {
+      "id": 12,
+      "bank": 1,
+      "epsg5514": [
+        -467003.118,
+        -1118954.67
+      ],
+      "xz": [
+        396.42608938396086,
+        353.2326023372583
+      ],
+      "heading": [
+        0.4885079795231565,
+        0.8725594271694067
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 593,
+      "nearestIllustrativeLampDistanceM": 16.89077680826997
+    },
+    {
+      "id": 13,
+      "bank": 1,
+      "epsg5514": [
+        -466973.424,
+        -1118941.208
+      ],
+      "xz": [
+        424.86958028486487,
+        337.3083319231949
+      ],
+      "heading": [
+        0.47103393431652435,
+        0.8821150904061762
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 594,
+      "nearestIllustrativeLampDistanceM": 9.063671269796618
+    },
+    {
+      "id": 14,
+      "bank": 1,
+      "epsg5514": [
+        -466943.718,
+        -1118929.154
+      ],
+      "xz": [
+        453.4440274797603,
+        322.7860268280311
+      ],
+      "heading": [
+        0.4433797239823378,
+        0.8963338777271257
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 595,
+      "nearestIllustrativeLampDistanceM": 18.590285309372092
+    },
+    {
+      "id": 15,
+      "bank": 1,
+      "epsg5514": [
+        -466914.811,
+        -1118918.161
+      ],
+      "xz": [
+        481.3121817785434,
+        309.38848453934884
+      ],
+      "heading": [
+        0.4159484242400224,
+        0.9093882055383401
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 596,
+      "nearestIllustrativeLampDistanceM": 26.62103774901619
+    },
+    {
+      "id": 16,
+      "bank": 1,
+      "epsg5514": [
+        -466883.278,
+        -1118907.484
+      ],
+      "xz": [
+        511.8230751807356,
+        296.08381895688444
+      ],
+      "heading": [
+        0.3997127929876096,
+        0.9166404328426957
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 596,
+      "nearestIllustrativeLampDistanceM": 21.485209574557857
+    },
+    {
+      "id": 17,
+      "bank": 2,
+      "epsg5514": [
+        -466995.329,
+        -1118970.307
+      ],
+      "xz": [
+        405.5071347103334,
+        368.1553826835338
+      ],
+      "heading": [
+        0.47543297310938765,
+        0.8797519469034258
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 593,
+      "nearestIllustrativeLampDistanceM": 1.9850984678092582
+    },
+    {
+      "id": 18,
+      "bank": 2,
+      "epsg5514": [
+        -466965.799,
+        -1118957.447
+      ],
+      "xz": [
+        433.8381282317344,
+        352.8448300573842
+      ],
+      "heading": [
+        0.4638600526936173,
+        0.8859084893571539
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 594,
+      "nearestIllustrativeLampDistanceM": 11.445759318667905
+    },
+    {
+      "id": 19,
+      "bank": 2,
+      "epsg5514": [
+        -466935.872,
+        -1118945.336
+      ],
+      "xz": [
+        462.6279189304469,
+        338.2470453139833
+      ],
+      "heading": [
+        0.44208381897337007,
+        0.8969737437639524
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 595,
+      "nearestIllustrativeLampDistanceM": 8.730248724827403
+    },
+    {
+      "id": 20,
+      "bank": 2,
+      "epsg5514": [
+        -466908.668,
+        -1118935.078
+      ],
+      "xz": [
+        488.86165907069784,
+        325.7258504709657
+      ],
+      "heading": [
+        0.41371293367965073,
+        0.910407386012535
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 596,
+      "nearestIllustrativeLampDistanceM": 19.981646003556303
+    },
+    {
+      "id": 21,
+      "bank": 2,
+      "epsg5514": [
+        -466878.222,
+        -1118924.826
+      ],
+      "xz": [
+        518.3255991932393,
+        312.9365622767183
+      ],
+      "heading": [
+        0.3981730253245449,
+        0.9173103302066862
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 596,
+      "nearestIllustrativeLampDistanceM": 12.188182219960508
+    },
+    {
+      "id": 50,
+      "bank": 3,
+      "epsg5514": [
+        -466836.888,
+        -1118893.492
+      ],
+      "xz": [
+        556.854390782295,
+        278.21999303594515
+      ],
+      "heading": [
+        0.3396029613392315,
+        0.9405688856482679
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 792,
+      "nearestIllustrativeLampDistanceM": 18.092904284206508
+    },
+    {
+      "id": 51,
+      "bank": 3,
+      "epsg5514": [
+        -466810.538,
+        -1118886.432
+      ],
+      "xz": [
+        582.5076625455692,
+        268.9575911090055
+      ],
+      "heading": [
+        0.32908301704026066,
+        0.9443009943316165
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 563,
+      "nearestIllustrativeLampDistanceM": 19.805063241124486
+    },
+    {
+      "id": 52,
+      "bank": 3,
+      "epsg5514": [
+        -466779.397,
+        -1118878.774
+      ],
+      "xz": [
+        612.8832049620848,
+        258.69430014548703
+      ],
+      "heading": [
+        0.3091815235977865,
+        0.951003041775236
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 793,
+      "nearestIllustrativeLampDistanceM": 17.817782139363366
+    },
+    {
+      "id": 53,
+      "bank": 3,
+      "epsg5514": [
+        -466748.125,
+        -1118871.843
+      ],
+      "xz": [
+        643.4506949287311,
+        249.14434259434034
+      ],
+      "heading": [
+        0.2772734907400363,
+        0.9607910341655125
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 794,
+      "nearestIllustrativeLampDistanceM": 8.664326155654527
+    },
+    {
+      "id": 54,
+      "bank": 3,
+      "epsg5514": [
+        -466715.775,
+        -1118866.125
+      ],
+      "xz": [
+        675.1946134105277,
+        240.71192820502236
+      ],
+      "heading": [
+        0.2567350126963299,
+        0.9664818328638234
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 795,
+      "nearestIllustrativeLampDistanceM": 17.907633085412108
+    },
+    {
+      "id": 56,
+      "bank": 4,
+      "epsg5514": [
+        -466832.107,
+        -1118910.324
+      ],
+      "xz": [
+        563.0398543743324,
+        294.58780269124037
+      ],
+      "heading": [
+        0.33503280840761746,
+        0.9422064621358234
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 792,
+      "nearestIllustrativeLampDistanceM": 5.069650309600385
+    },
+    {
+      "id": 57,
+      "bank": 4,
+      "epsg5514": [
+        -466806.275,
+        -1118903.537
+      ],
+      "xz": [
+        588.2001660565508,
+        285.6412180284731
+      ],
+      "heading": [
+        0.32502753559223707,
+        0.9457045527578033
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 792,
+      "nearestIllustrativeLampDistanceM": 21.640324089942357
+    },
+    {
+      "id": 58,
+      "bank": 4,
+      "epsg5514": [
+        -466775.445,
+        -1118896.077
+      ],
+      "xz": [
+        618.2826237115094,
+        275.60151239096365
+      ],
+      "heading": [
+        0.2993813831017872,
+        0.9541335270558627
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 793,
+      "nearestIllustrativeLampDistanceM": 4.336680834889919
+    },
+    {
+      "id": 59,
+      "bank": 4,
+      "epsg5514": [
+        -466743.205,
+        -1118889.477
+      ],
+      "xz": [
+        649.8424145785215,
+        266.2995419457174
+      ],
+      "heading": [
+        0.2639695098724231,
+        0.9645310248290164
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 794,
+      "nearestIllustrativeLampDistanceM": 9.784093110095649
+    },
+    {
+      "id": 60,
+      "bank": 4,
+      "epsg5514": [
+        -466712.569,
+        -1118884.477
+      ],
+      "xz": [
+        679.9395238474449,
+        258.7274655327809
+      ],
+      "heading": [
+        0.24398492279799242,
+        0.9697790250604813
+      ],
+      "heads": 2,
+      "heightM": 12.0,
+      "armM": 2.5,
+      "nearestIllustrativeLampIndex": 795,
+      "nearestIllustrativeLampDistanceM": 2.0077493003795417
+    }
+  ]
+}
