@@ -1,0 +1,109 @@
+{
+  "source": "Public exterior only",
+  "sourceMapSHA256": "823c5cd6828dc7c3f6ae5fddc41c9f6797da9376638cbf2a9775826b267c9d16",
+  "sourceRawSHA256": {
+    "castle-wfs.xml": "3af1042378b10dad8e98fd61a2f5411ff10e854256ba999a579ef652dc64f08b",
+    "castle-dmp.tif": "db4cd9d48f64d3b9c99d029dbcc8e0e70d3a9c85f9dbbe8456c556d061c0557b",
+    "castle-ortho.jpg": "4b77a22d69ee67c5dd029862eee15d4d958e53be6340a903e355980ec6c8b6dc"
+  },
+  "owner": "BU.29274925",
+  "wfs": "BU.1826236",
+  "ruian": "20194552",
+  "legalAreaM2": 2927.371849999563,
+  "gameAreaM2": 2927.354449999996,
+  "legalMapIoU": 0.9993999002878113,
+  "legalOuterVertices": 113,
+  "legalHoleVertices": [
+    9
+  ],
+  "originalMapRings": 2,
+  "nativeInteriorSamples": 11143,
+  "partAudit": [
+    {
+      "part": 0,
+      "triangles": 100398,
+      "nativeRoofHits": {
+        "hits": 744,
+        "medianSignedM": -4.130207909721435,
+        "medianAbsM": 4.695195092338622,
+        "p90AbsM": 16.637428556686494,
+        "within20cm": 84,
+        "within35cm": 103,
+        "within50cm": 111
+      }
+    },
+    {
+      "part": 1,
+      "triangles": 10286,
+      "nativeRoofHits": {
+        "hits": 4521,
+        "medianSignedM": 0.2628414599371922,
+        "medianAbsM": 0.4344398691653737,
+        "p90AbsM": 2.2797353283810367,
+        "within20cm": 1155,
+        "within35cm": 1891,
+        "within50cm": 2460
+      }
+    },
+    {
+      "part": 2,
+      "triangles": 5267,
+      "nativeRoofHits": {
+        "hits": 2277,
+        "medianSignedM": 0.051791293029623375,
+        "medianAbsM": 0.2753061135487087,
+        "p90AbsM": 0.6221078353645794,
+        "within20cm": 747,
+        "within35cm": 1490,
+        "within50cm": 1912
+      }
+    },
+    {
+      "part": 3,
+      "triangles": 9186,
+      "nativeRoofHits": {
+        "hits": 4060,
+        "medianSignedM": 0.06486193454847466,
+        "medianAbsM": 0.11417078890718813,
+        "p90AbsM": 0.6422463856688864,
+        "within20cm": 2995,
+        "within35cm": 3450,
+        "within50cm": 3574
+      }
+    }
+  ],
+  "topAllParts": {
+    "hits": 11135,
+    "medianSignedM": 0.10461168150152389,
+    "medianAbsM": 0.2375303887159248,
+    "p90AbsM": 1.591619351404656,
+    "within20cm": 4963,
+    "within35cm": 6914,
+    "within50cm": 8035
+  },
+  "sourceOriginalModelSha256": "b9611e856cca00435c6d13412c93aad21013aad8fc74042a4010577083825d9e",
+  "datumApproxBpvToGameOffsetM": -319.9939797101751,
+  "hold": "Mixed-source roof geometry; no blind flip. Not a current as-built survey.",
+  "projectedGridCrossAxisSkewM": [
+    4.656334634458858,
+    6.138513952151584
+  ],
+  "conservativeTriangleBoundingMarginM": 7.0,
+  "nativeSourceBBoxEPSG5514": [
+    -467550,
+    -1118620,
+    -467405,
+    -1118510
+  ],
+  "nativeResolutionM": {
+    "DMP": 0.5,
+    "ortho": 0.125
+  },
+  "evidencePublic": [
+    "https://smlouvy.gov.cz/smlouva/33743101",
+    "https://www.msk.cz/kraj/zastupitelstvo/usneseni.html?d=2024-11-25&s=1&t=r",
+    "https://www.msk.cz/cs/kraj/finance/zaverecny-ucet-moravskoslezskeho-kraje-za-rok-2025-graficka-a-tabulkova-cast-26507/",
+    "https://www.archmap.cz/cs/objekt/84445"
+  ],
+  "evidenceLimits": "2025 contract/2026 study status not current survey or as-built proof. Actual roof images and separate source surfaces require verification. Original geometry untouched."
+}
