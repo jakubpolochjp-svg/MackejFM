@@ -1,4 +1,4 @@
-name: Rubikova exact stage83 graphical and visible fixtures QA
+name: Rubikova exact stage84 graphical and visible fixtures QA
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -16,20 +16,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact publicly committed stage83 project
+      - name: Fetch and verify exact publicly committed stage84 project
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/d4b9bd56c64a827cf9aa93cf0f2689312171b833.zip -o candidate.zip
-          echo 'd9781ecf36120e68d2ad9a756479bc0b79acb60bac9625f10750cb401b0226bf  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/5cc64f5568a9f119b3f1cc09331bf5f6d98db317.zip -o candidate.zip
+          echo 'b884caaa3d02005aafc097380779fac9e0f290314994c7c76af15d0e6268934b  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-d4b9bd56c64a827cf9aa93cf0f2689312171b833 project
+          mv MackejFM-5cc64f5568a9f119b3f1cc09331bf5f6d98db317 project
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, exact north transition same-camera material A/B
+      - name: Real Godot Compatibility software renderer, exact visible northern source-paint same-camera A/B
         shell: bash
         run: |
           set -euxo pipefail
@@ -39,7 +39,7 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik83_north_transition.gd 2>&1 | tee actual-transition.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik84_north_paint.gd 2>&1 | tee actual-transition.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-transition.log
           test "$(find captures -name '*.jpg' | wc -l)" -eq 4
       - name: Return exact rendered JPEGs in job logs without artifact storage
