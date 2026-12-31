@@ -1,4 +1,4 @@
-name: Rubikova exact stage84 final day and night main scene QA
+name: Zamecke zone exact stage85 measured Stepnice 1265 roof and actual same-camera QA
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -16,20 +16,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact publicly committed stage84 project
+      - name: Fetch and verify exact publicly committed stage85 project
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/5cc64f5568a9f119b3f1cc09331bf5f6d98db317.zip -o candidate.zip
-          echo 'b884caaa3d02005aafc097380779fac9e0f290314994c7c76af15d0e6268934b  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/61dac7874c69b413a84be1d2874161e54fd52378.zip -o candidate.zip
+          echo '4d7b35fd4f889a88ed41108e53949cff895dc6382235d4d386c8b08afab09830  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-5cc64f5568a9f119b3f1cc09331bf5f6d98db317 project
+          mv MackejFM-61dac7874c69b413a84be1d2874161e54fd52378 project
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, actual portal, west approach, day and night six views
+      - name: Real Godot Compatibility software renderer, measured roof shell exact previous mass A/B and actual six views
         shell: bash
         run: |
           set -euxo pipefail
@@ -39,7 +39,7 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik75_actual.gd 2>&1 | tee actual-transition.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_stepnice_1265.gd 2>&1 | tee actual-transition.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-transition.log
           test "$(find captures -name '*.jpg' | wc -l)" -eq 6
       - name: Return exact rendered JPEGs in job logs without artifact storage
