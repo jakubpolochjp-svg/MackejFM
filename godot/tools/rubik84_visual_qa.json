@@ -59,7 +59,7 @@
       "02-paint-driver-before.jpg": "4c106af6dd4890ffc931dc9ba0f7cd37be15337cf16b827f33d67d8b3bbef5c8"
     }
   },
-  "fullRegression": "43/43 exact clean groups pass, live matrices pending final car60 group",
+  "fullRegression": "43/43 exact clean groups pass and 56/56 actual live matrix pass; local runtime bit-identical to clean exact candidate (only prior two QA documents differ).",
   "finalDayNightActual": {
     "ciRun": 52919193663,
     "ciJob": 163834941364,
@@ -138,5 +138,46 @@
     "test_rubik83_north_transition",
     "test_rubik84_north_paint",
     "test_traffic_audio_mix"
-  ]
+  ],
+  "actualLiveMatrix": {
+    "passed": 56,
+    "meters": 20248.5235901232,
+    "contacts": 0,
+    "signalViolations": 0,
+    "pedestrianOverlap": 0,
+    "groups": [
+      {
+        "run": "live84-car-30",
+        "meters": 5063.01860386861,
+        "passed": 14,
+        "contacts": 0,
+        "signalViolations": 0,
+        "pedestrianOverlap": 0
+      },
+      {
+        "run": "live84-car-60",
+        "meters": 5062.4998055565,
+        "passed": 14,
+        "contacts": 0,
+        "signalViolations": 0,
+        "pedestrianOverlap": 0
+      },
+      {
+        "run": "live84-motorcycle-30",
+        "meters": 5061.55863407485,
+        "passed": 14,
+        "contacts": 0,
+        "signalViolations": 0,
+        "pedestrianOverlap": 0
+      },
+      {
+        "run": "live84-motorcycle-60",
+        "meters": 5061.44654662324,
+        "passed": 14,
+        "contacts": 0,
+        "signalViolations": 0,
+        "pedestrianOverlap": 0
+      }
+    ]
+  }
 }
