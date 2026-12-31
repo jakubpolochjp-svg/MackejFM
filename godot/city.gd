@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="64 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="65 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -933,6 +933,16 @@ func bridges():
 		var end_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik63_west_end_wall_qa.json"))
 		assert(FileAccess.get_sha256("res://world/rubik63_west_end_wall_collision.fm")==end_report.collisionSHA256)
 		var end_shape=ConcavePolygonShape3D.new();end_shape.set_faces(end_data.to_vector3_array());end_shape.backface_collision=true;shape(west_end,end_shape,Vector3.ZERO)
+	# Local 160mm-radius coping correction under exact SO401 root59.
+	# Original solid wall/rail shapes remain byte-identical.
+	if FileAccess.file_exists("res://world/rubik65_root59_coping.fm"):
+		var base59=StaticBody3D.new();base59.name="RubikSO401Coping59";base59.collision_layer=5;add_child(base59)
+		var mesh59=display_mesh("rubik65_root59_coping",base59,Vector3.ZERO);mesh59.material_override=wall_detail
+		var bytes59=FileAccess.get_file_as_bytes("res://world/rubik65_root59_coping_collision.fm")
+		var report59=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik65_root59_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik65_root59_coping_collision.fm")==report59.newPatchCollisionSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik50_structure_collision.fm")==report59.collisionUnchangedSHA256)
+		var shape59=ConcavePolygonShape3D.new();shape59.set_faces(bytes59.to_vector3_array());shape59.backface_collision=true;shape(base59,shape59,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)

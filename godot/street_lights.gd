@@ -12,6 +12,7 @@ var count=0
 var high_heads={}
 var high_lamp=StandardMaterial3D.new()
 var rubik_design_count=0
+var rubik_design_placements=[]
 
 func fixture():
 	var mesh=ArrayMesh.new()
@@ -114,6 +115,7 @@ func install_rubik_design(data):
 		var p=Vector3(r.position[0],r.position[1],r.position[2])
 		var heading=Vector3(r.heading[0],0,r.heading[1]).normalized()
 		mm.set_instance_transform(i,Transform3D(Basis(heading,Vector3.UP,heading.cross(Vector3.UP)),p))
+		rubik_design_placements.append({"id":int(r.id),"position":p,"heading":heading})
 		# The exact tapered shaft from the visible fixture, not a wider
 		# invisible cylinder. Arm/head geometry is outside accessible height.
 		var shaft_mesh=CylinderMesh.new()
@@ -149,6 +151,9 @@ func initialize(city):
 			# the original 58 small cap patches remain exactly unchanged.
 			design.records.append_array(west.records)
 			design.removedOldGeneric.append_array(west.removedOldGeneric)
+		if FileAccess.file_exists("res://tools/rubik65_lighting_coping_extension.json") and city.has_node("RubikSO401Coping59"):
+			var cap59=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik65_lighting_coping_extension.json"))
+			design.records.append_array(cap59.records)
 		for row in design.removedOldGeneric:renew[int(row.index)]=true
 	for i in range(0,placements.size(),4):
 		if renew.has(int(i/4)):continue

@@ -1,0 +1,47 @@
+{
+  "source": "Public SO401 exact root59 and C201-9.1.1 monolithic 1600mm coping with 4% slope. Local visible surface8/10 discrepancy corrected only under model flange, upper ramp height from actual game rays. Reference design, not as-built.",
+  "id": 59,
+  "xz": [
+    649.8424145785215,
+    266.2995419457174
+  ],
+  "position": [
+    649.8424145785215,
+    -20.01955564668714,
+    266.2995419457174
+  ],
+  "heading": [
+    0.2639695098724231,
+    0.9645310248290164
+  ],
+  "radiusM": 0.16,
+  "flangeRadiusM": 0.14,
+  "nearestOriginalRailDistanceM": 0.18254708120021124,
+  "minRailMarginM": 0.022547081200211233,
+  "oldRootHeightM": -20.1429926873748,
+  "designAdaptedRootHeightM": -20.01955564668714,
+  "planWidthM": 1.604489063466925,
+  "maxJoinDeltaM": 0.12632084183172054,
+  "originalVisualSHA256": "20888954cc1c42be4a2c4921cc70ea881dc48c9a9d5b9be82a04b2ad53a97f28",
+  "modifiedVisualSHA256": "68b89a532e4d93152aaa15ce765926dc5159cfd358ddabfc69c2a7f147be96e5",
+  "collisionUnchangedSHA256": "fe1117b740d26ec642078a1a521f84a1444e4adcad6efffd321dfdf785078ef4",
+  "newPatchCollisionSHA256": "e25979ad99c2eacd019a6fb3bab09fc321c8439fbd93aad0b4658ca3419c1d2c",
+  "patchTriangles": 288,
+  "clipped": [
+    {
+      "surface": 8,
+      "oldFaces": 2730,
+      "clippedOriginalFaces": 3,
+      "newFacesFromOutside": 62,
+      "remainingFaces": 2789
+    },
+    {
+      "surface": 10,
+      "oldFaces": 910,
+      "clippedOriginalFaces": 3,
+      "newFacesFromOutside": 54,
+      "remainingFaces": 961
+    }
+  ],
+  "noOldCollisionFacesRemoved": true
+}

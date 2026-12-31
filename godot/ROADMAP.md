@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 65 – 20 fyzicky podložených SO401 bodů
+Poslední přesný bod 59 na původní nerovné ilustrační římse: 1517 skutečných průřezových paprsků, doložená šířka 1,6m a příčný sklon, lokální drobná korekce jen v ploše patky. 288 přesně párovaných nových viditelných a kolizních ploch, původní solid stěny a zábradlí bitově beze změny. 20/20 stožárů, 40 hlav; fyzické testy patky prošly. Celá živá regrese a skutečný grafický běh před stabilním vydáním, pokračovat Rubikova.
+
 ## Pracovní etapa 64 – 2025 konkrétní obraz povrchu, fyzické regrese
 Září 2025 potvrzuje svisle zvětralý neutrální beton a část velkého modrého nápisu; pouze změřená relativní barevná variace, vlastní procedurální materiál, žádné kopírování obrazových dat. GLES3 materiálový proužek a skutečný Godot main/kolizní test PASS, grafická scéna stále neověřena. Celá živá matice etapy63 56 jízd, 128 pěších průchodů a 8 dlouhých aktuálních E/W jízd ověřena. Poslední stožár59 stále nepodložen na schodovité římsové geometrii, nápis/znak bez ověření celého umístění a oprávnění k použití. Dále Rubikova, nejdřív skutečná grafika a přesnost římsy; žádná jiná oblast.
 

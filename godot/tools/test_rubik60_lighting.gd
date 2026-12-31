@@ -11,6 +11,9 @@ func run():
 		var e63=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik63_lighting_end_extensions.json"))
 		data.records.append_array(e63.records);data.fixtureCount+=e63.fixtureCount;data.headCount+=e63.headCount
 		data.removedOldGeneric.append_array(e63.removedOldGeneric)
+	if FileAccess.file_exists("res://tools/rubik65_lighting_coping_extension.json"):
+		var e65=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik65_lighting_coping_extension.json"))
+		data.records.append_array(e65.records);data.fixtureCount+=e65.fixtureCount;data.headCount+=e65.headCount
 	if l.rubik_design_count!=data.fixtureCount or l.high_heads.size()!=data.headCount or l.count!=4414-data.removedOldGeneric.size():failures.append("runtime counts")
 	var body=l.get_node("RubikSO401SupportedMasts")
 	var model=l.get_node("RubikSO401VisibleMasts")
