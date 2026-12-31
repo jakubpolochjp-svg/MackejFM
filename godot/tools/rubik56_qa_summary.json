@@ -1,0 +1,45 @@
+{
+  "stage56-stop-go-30.log": [
+    "STOP GO MATRIX 30 controlled 10 lower 4 support 10 violations 0 failures []"
+  ],
+  "stage56-stop-go-60.log": [
+    "STOP GO MATRIX 60 controlled 10 lower 4 support 10 violations 0 failures []"
+  ],
+  "stage56-final-signals-30.log": [
+    "SIGNAL MATRIX 30 seconds 600 changes 24 entries [18, 18, 12, 12] waits 39474 clearance ticks 0 violations 0 peak local 8 peak core 8 upper 62589 lower 6711 moving upper 18771 moving lower 6711 overlaps 0 route IDs [10, 4, 8, 13, 3, 9, 0, 12, 1, 5, 7, 6, 2, 11] failures []",
+    "LATE LIVENESS [9, 9, 7, 5] all phases continue true"
+  ],
+  "stage56-final-signals-60.log": [
+    "SIGNAL MATRIX 60 seconds 600 changes 24 entries [18, 18, 11, 13] waits 77710 clearance ticks 0 violations 0 peak local 8 peak core 8 upper 125313 lower 14337 moving upper 36356 moving lower 14337 overlaps 0 route IDs [10, 4, 8, 13, 3, 9, 0, 12, 1, 5, 7, 6, 11, 2] failures []",
+    "LATE LIVENESS [8, 9, 5, 6] all phases continue true"
+  ],
+  "stage56-clearance.log": [
+    "PASS all-red clearance held 300 ticks, lower bypass, next green and 12 visual lens states"
+  ],
+  "stage56-lifereg.log": [
+    "PASS civilian skins, walking cycles and vehicle movement"
+  ],
+  "stage56-final-live-30-car.log": [
+    "LIVE MATRIX car passed 14 m 5062.69485547433 failed [] peak NPC 14 walkers 13 yield 31324 contacts 0 core peak 8 core moving samples 62122 minimum NPC m 2.22747015953064 driver red waits 8861 signal violations 0"
+  ],
+  "stage56-final-live-30-motorcycle.log": [
+    "LIVE MATRIX motorcycle passed 14 m 5061.87050839415 failed [] peak NPC 14 walkers 13 yield 10971 contacts 0 core peak 8 core moving samples 37387 minimum NPC m 2.63825917243958 driver red waits 4210 signal violations 0"
+  ],
+  "stage56-final-live-60-car.log": [
+    "LIVE MATRIX car passed 14 m 5062.29369418159 failed [] peak NPC 14 walkers 13 yield 68827 contacts 0 core peak 8 core moving samples 124465 minimum NPC m 2.21572470664978 driver red waits 18411 signal violations 0"
+  ],
+  "stage56-final-live-60-motorcycle.log": [
+    "LIVE MATRIX motorcycle passed 14 m 5061.16969102746 failed [] peak NPC 14 walkers 13 yield 38007 contacts 0 core peak 8 core moving samples 96728 minimum NPC m 2.69947814941406 driver red waits 14033 signal violations 0"
+  ],
+  "signal56-render.log": [
+    "SIGNAL CAPTURE 01-north-green-plan group 0 state 0 red waiting 1 active crossings 1 sim steps 247",
+    "SIGNAL CAPTURE 02-south-green-north-red group 1 state 0 red waiting 2 active crossings 2 sim steps 1217",
+    "SIGNAL CAPTURE 03-west-green-day group 2 state 0 red waiting 3 active crossings 1 sim steps 1442",
+    "SIGNAL CAPTURE 04-east-green-night group 3 state 0 red waiting 4 active crossings 2 sim steps 1442"
+  ],
+  "earlierRegression": "Before positive-heading following fix, 30 Hz 600 s population stopped producing core entries after 360 s; final test requires all four groups active in latter half and no active approach stall >180 s.",
+  "limitations": [
+    "Fictional protected four-way game phases, not current adaptive real-world program. Existing six exterior signal models approximate; exact safe post placement and local pedestrian NPC network still in progress.",
+    "Actual Linux Godot software renderer. No target Windows/GPU FPS measurement."
+  ]
+}

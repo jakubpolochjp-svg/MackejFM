@@ -20,9 +20,11 @@ func run():
 	Engine.physics_ticks_per_second=hz;var dt=1./hz
 	var g=load("res://main.tscn").instantiate();root.add_child(g);await physics_frame;g.busy=true
 	g.life.rubik_open_enabled="--rubik-live" in OS.get_cmdline_user_args()
+	var respect_signals="--respect-signals" in OS.get_cmdline_user_args()
+	g.life.rubik_signal_enabled=respect_signals
 	g.life.set_population_enabled(true)
 	var fixture=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik51_extended_qa.json"))
-	var failures=[];var checked=0;var traveled=0.;var peak_agents=0;var peak_walkers=0;var yield_ticks=0;var npc_contacts=0;var core_peak=0;var core_moving=0;var min_npc=INF
+	var failures=[];var checked=0;var traveled=0.;var peak_agents=0;var peak_walkers=0;var yield_ticks=0;var npc_contacts=0;var core_peak=0;var core_moving=0;var min_npc=INF;var driver_signal_waits=0
 	for r in fixture.routes:
 		if only!="" and not r.id.contains(only):continue
 		g.life.set_population_enabled(false);g.reset();await physics_frame
@@ -43,6 +45,16 @@ func run():
 		if route.size()!=points.size():
 			failures.append(category+" "+r.id+" support")
 			continue
+		var driver_signal=null;var driver_stop=-1
+		if respect_signals and r.level=="upper":
+			for sr in g.life.rubik_signal_rows.values():
+				if sr.id==r.id and sr.controlled:driver_signal=sr;break
+			if driver_signal!=null:
+				var p=Vector3(driver_signal.stopXYZ[0],driver_signal.stopXYZ[1],driver_signal.stopXYZ[2])
+				var best=INF
+				for i in route.size():
+					var d=Vector2(route[i].x-p.x,route[i].z-p.z).length()
+					if d<best:best=d;driver_stop=i
 		g.reset();g.prioritize(route[0]);await physics_frame;await physics_frame
 		var car=g.car
 		car.position=route[0]+Vector3.UP*.15
@@ -54,7 +66,7 @@ func run():
 		g.life.set_population_enabled(true)
 		await physics_frame
 		var progress=0;var stuck=0;var contacts=0;var distance=0.;var max_error=0.;var peak=0.;var airborne=0
-		var max_steps=int(hz*(r.routeLengthM/1.5+100.))
+		var max_steps=int(hz*(r.routeLengthM/1.5+(260. if respect_signals else 100.)))
 		for step in max_steps:
 			await physics_frame;g.stream(car.position);g.train.tick(dt);g.local_life(dt)
 			peak_agents=maxi(peak_agents,g.life.vehicles.size());peak_walkers=maxi(peak_walkers,g.life.walkers.size())
@@ -71,7 +83,7 @@ func run():
 				if gap<best:best=gap;progress=i
 			if progress>=route.size()-2:break
 			stuck=stuck+1 if prev_i==progress else 0
-			if stuck>hz*35 or best>3.:
+			if stuck>hz*(180 if respect_signals else 35) or best>3.:
 				print("LIVE STUCK ",r.id," pos ",pos," progress ",progress," speed ",g.speed," deviation ",best)
 				for a in g.life.vehicles:
 					var d=car.to_local(a.root.position)
@@ -87,6 +99,14 @@ func run():
 			# Stop behind slower same-lane traffic; for moving cross traffic,
 			# yield only where the actual route intersects its footprint.
 			var unimpeded=speed_target
+			# This is a conservative test driver, not a forced player control.
+			# Approach the exact simulated stop bar and wait for own green.
+			if driver_signal!=null and driver_stop>=0 and progress<=driver_stop and not g.life.rubik_green(int(driver_signal.group)):
+				var to_stop=Vector2(pos.x-route[driver_stop].x,pos.z-route[driver_stop].z).length()
+				var ahead_stop=(route[driver_stop]-pos).dot(-car.basis.z)
+				if ahead_stop>-.10:
+					speed_target=minf(speed_target,maxf(0.,(to_stop-.35)*.85))
+					if to_stop<2. and g.speed<.5:driver_signal_waits+=1
 			for a in g.life.vehicles:
 				var d=car.to_local(a.root.position)
 				var along=-d.z
@@ -130,6 +150,7 @@ func run():
 		print("EXT ",category," ",r.id," ",progress,"/",route.size()," m ",distance," lateral ",peak," height ",max_error," side ",contacts," airborne ",airborne," PASS ",ok," end ",car.position)
 		if not ok:failures.append(category+" "+r.id)
 		else:checked+=1;traveled+=distance
-	print("LIVE MATRIX ",category," passed ",checked," m ",traveled," failed ",failures," peak NPC ",peak_agents," walkers ",peak_walkers," yield ",yield_ticks," contacts ",npc_contacts," core peak ",core_peak," core moving samples ",core_moving," minimum NPC m ",min_npc)
+	print("LIVE MATRIX ",category," passed ",checked," m ",traveled," failed ",failures," peak NPC ",peak_agents," walkers ",peak_walkers," yield ",yield_ticks," contacts ",npc_contacts," core peak ",core_peak," core moving samples ",core_moving," minimum NPC m ",min_npc," driver red waits ",driver_signal_waits," signal violations ",g.life.rubik_signal_violations)
+	var pass_all=failures.is_empty() and peak_agents>0 and npc_contacts==0 and (not respect_signals or g.life.rubik_signal_violations==0)
 	g.queue_free();await process_frame
-	quit(0 if failures.is_empty() and peak_agents>0 and npc_contacts==0 else 1)
+	quit(0 if pass_all else 1)

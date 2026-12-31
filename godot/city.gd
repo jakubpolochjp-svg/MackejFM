@@ -917,7 +917,7 @@ func bridges():
 	var rail=display_mesh("rubik51_guardrail",structure,Vector3.ZERO)
 	# Tunnel-mounted luminaires and warm point fill, no shadow-casting light cost.
 	add_rubik49_lights()
-	var signals=preload("res://rubik49_signals.gd").new();signals.name="RubikSignals";add_child(signals)
+	var signals=preload("res://rubik49_signals.gd").new();signals.name="RubikSignals";add_child(signals);life.rubik_signal_visual=signals
 	var rail_shape=rail.mesh.create_trimesh_shape();rail_shape.backface_collision=true;shape(structure,rail_shape,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
