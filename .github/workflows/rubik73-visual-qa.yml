@@ -1,4 +1,4 @@
-name: Rubikova exact stage84 graphical and visible fixtures QA
+name: Rubikova exact stage84 final day and night main scene QA
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -29,7 +29,7 @@ jobs:
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, exact visible northern source-paint same-camera A/B
+      - name: Real Godot Compatibility software renderer, actual portal, west approach, day and night six views
         shell: bash
         run: |
           set -euxo pipefail
@@ -39,9 +39,9 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik84_north_paint.gd 2>&1 | tee actual-transition.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik75_actual.gd 2>&1 | tee actual-transition.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-transition.log
-          test "$(find captures -name '*.jpg' | wc -l)" -eq 4
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 6
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
         run: |
