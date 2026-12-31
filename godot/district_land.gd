@@ -49,6 +49,27 @@ func initialize(loader):
 		mat.set_shader_parameter("rubik_upper_height_base",paving_report.heightBaseM)
 		mat.set_shader_parameter("rubik_upper_height_range",paving_report.heightRangeM)
 		mat.set_shader_parameter("rubik_upper_paving_enabled",true)
+	# C401.02 exact north outer edge line bounds, no physical terrain or
+	# general city road raster change; share the original asphalt texture.
+	if FileAccess.file_exists("res://world/rubik80_north_road_mask.fm"):
+		var road_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik80_north_road_mask_qa.json"))
+		assert(FileAccess.get_sha256("res://tools/rubik50_cad_evidence.json")==road_report.cadEvidenceSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik52_surface.fm")==road_report.sourceSurfaceSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik80_north_road_mask.fm")==road_report.maskSHA256)
+		var road_mask=Image.new();assert(road_mask.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/rubik80_north_road_mask.fm"))==OK)
+		var file=FileAccess.open("res://world/rubik52_surface.fm",FileAccess.READ)
+		var bytes_count=file.get_32();var surfaces=file.get_32();assert(surfaces==5)
+		var stream=StreamPeerBuffer.new()
+		stream.data_array=file.get_buffer(file.get_length()-8).decompress(bytes_count,FileAccess.COMPRESSION_DEFLATE)
+		for j in 5:loader.read(stream)
+		var texture_bytes=loader.read(stream)
+		assert(loader.inline_key(texture_bytes)=="inline:"+String(road_report.asphaltTextureSHA256))
+		mat.set_shader_parameter("rubik_north_asphalt",loader.material(texture_bytes).albedo_texture)
+		mat.set_shader_parameter("rubik_north_road_mask",ImageTexture.create_from_image(road_mask))
+		mat.set_shader_parameter("rubik_north_road_origin",Vector2(road_report.originXZ[0],road_report.originXZ[1]))
+		mat.set_shader_parameter("rubik_north_road_size",Vector2(road_report.sizeM[0],road_report.sizeM[1]))
+		mat.set_shader_parameter("rubik_north_road_enabled",true)
+
 
 
 	high=loader.mesh("region2")

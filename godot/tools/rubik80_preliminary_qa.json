@@ -1,0 +1,34 @@
+{
+  "source": "Stage78 actual aerial north road green pixels inside exact known C401.02 edge markings; actual floor present but streets raster G=0. Local material mask, no geometry, collision or lane mark change.",
+  "support": {
+    "rays": 135,
+    "sections": 27,
+    "samplesEach": 5,
+    "maxGroundDeltaM": 0.13741302490234,
+    "maxLongitudinalJumpPerM": 0.08114814758301,
+    "priorPixelSupportsIdentical": 15,
+    "maxPriorDeltaM": 0.00001239776611,
+    "failures": []
+  },
+  "mask": {
+    "pdfSHA256": "6ffb3a193a68f59718884374fdde0287181f1e3cde267db60c28aa274a2e6222",
+    "sourcePolygons": [
+      13,
+      45
+    ],
+    "crossSections": 216,
+    "zRange": [
+      233,
+      260
+    ],
+    "minWidthM": 13.720909440213404,
+    "maxWidthM": 15.906368308558967,
+    "pixelSizeM": 0.125,
+    "weightedAreaM2": 372.71302805039437,
+    "nonzeroPixels": 25257,
+    "maskSHA256": "1f741004de863db1a190bf1a97e9fb531c68f9eea6f800180193ecedf3d507a5",
+    "asphaltTextureSHA256": "133215671e9968303daf6dfffa1b56ffcdb1928f94b6c4d809437261ed8ae5ba"
+  },
+  "localMainCheck": "CHECK true",
+  "pending": "Exact standalone and real same-camera A/B, full physical matrix. Stable stage78 unchanged."
+}
