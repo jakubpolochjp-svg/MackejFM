@@ -1,0 +1,101 @@
+{
+  "source": "Actually run stage60 full physical regressions; graphical test blocked by local display socket, no current as-built verification.",
+  "fixtureCount": 17,
+  "heads": 34,
+  "held": [
+    12,
+    17,
+    59
+  ],
+  "supportRays": 136,
+  "shaftHits": 17,
+  "maxCapHeightDeltaM": 0.01085472106934,
+  "ordinaryLightsRetained": 4409,
+  "newlyRemovedOldGeneric": 5,
+  "poolPeak": 6,
+  "economyLimit": 3,
+  "dayOff": true,
+  "floorRays": 11207,
+  "floorMisses": 0,
+  "floorMaxDeltaM": 0.26337432861328,
+  "portalWallRays": 16,
+  "trainClearanceChecks": 231,
+  "walkTests": 128,
+  "walkMeters": 2432.66053061001,
+  "barrierTests": 48,
+  "barrierRays": 192,
+  "publicSource": "P19V00000006 SO401 D401-1/2/3 public 11/2018 design; no as-built evidence.",
+  "livePlayer": [
+    {
+      "vehicle": "car",
+      "physicsHz": 30,
+      "passed": 14,
+      "meters": 5062.56598483118,
+      "yieldSamples": 39992,
+      "contacts": 0,
+      "redWaits": 15953,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 20133
+    },
+    {
+      "vehicle": "car",
+      "physicsHz": 60,
+      "passed": 14,
+      "meters": 5062.11729706341,
+      "yieldSamples": 105312,
+      "contacts": 0,
+      "redWaits": 34210,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 20703
+    },
+    {
+      "vehicle": "motorcycle",
+      "physicsHz": 30,
+      "passed": 14,
+      "meters": 5062.02171833369,
+      "yieldSamples": 25837,
+      "contacts": 0,
+      "redWaits": 11916,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 4761
+    },
+    {
+      "vehicle": "motorcycle",
+      "physicsHz": 60,
+      "passed": 14,
+      "meters": 5061.16759470482,
+      "yieldSamples": 28598,
+      "contacts": 0,
+      "redWaits": 13641,
+      "signalViolations": 0,
+      "pedestrianOverlaps": 0,
+      "northTurnYields": 8147
+    }
+  ],
+  "totals": {
+    "passed": 56,
+    "meters": 20247.8725949331,
+    "yieldSamples": 199739,
+    "contacts": 0,
+    "redWaits": 75720,
+    "signalViolations": 0,
+    "pedestrianOverlaps": 0,
+    "northTurnYields": 53744
+  },
+  "livePopulation": {
+    "secondsEach": 1200,
+    "hz": [
+      30,
+      60
+    ],
+    "crossingsEach": 70,
+    "uniqueCrosswalks": 10,
+    "lateCrossingsEach": 34,
+    "violations": 0,
+    "overlaps": 0
+  },
+  "clearance": "player zebra 180, pedestrian 600, PASS"
+}

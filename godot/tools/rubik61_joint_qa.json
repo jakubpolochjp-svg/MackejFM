@@ -1,0 +1,24 @@
+{
+  "source": "Design-derived PDPS C201-4.1..4.4 working joints; independent game material assignment, collision rays, and independent Mesa GLES3 fragment test; not a current field survey or actual Godot graphics.",
+  "jointCount": 49,
+  "jointCountsByWall": {
+    "R1": 13,
+    "R2": 12,
+    "R3": 12,
+    "R4": 12
+  },
+  "widthM": 0.02,
+  "floorRaysPassed": 49,
+  "wallRaysPassedAt05M": 49,
+  "wallRaysPassedAt14M": 49,
+  "maxDistanceToPlanDeltaM": 0.58540476455376,
+  "visualMeshMathNearestWallMaterialAt14M": 48,
+  "visualMeshMathNearestAt05M": "all 49 lower guardrail surface11, not concrete",
+  "shaderMaterialAssignment": "only concrete surfaces 4/5, central wall and soffit explicitly false",
+  "glesCompileAndLink": "PASS Mesa llvmpipe surfaceless",
+  "glesStripWidthPixelsAt256PerM": 6,
+  "glesExpectedPixelsAt256PerM": 5.12,
+  "stripNoStripeWhenWallOff": true,
+  "geometryChanged": false,
+  "godotGraphics": "not checked: local display socket unavailable; not a stable release"
+}

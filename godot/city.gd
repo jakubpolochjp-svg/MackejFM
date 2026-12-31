@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="60 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="61 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -875,7 +875,11 @@ func bridges():
 	# Grey mineral texture interpreted from the provided street-level reference.
 	# Only retaining walls and the underside are changed, not original curbs/rails.
 	var concrete_detail=ShaderMaterial.new();concrete_detail.shader=preload("res://rubik49_concrete.gdshader")
-	for index in [0,1,4,5]:walls.set_surface_override_material(index,concrete_detail)
+	concrete_detail.set_shader_parameter("wall_joint_design",false)
+	for index in [0,1]:walls.set_surface_override_material(index,concrete_detail)
+	var wall_detail=concrete_detail.duplicate()
+	wall_detail.set_shader_parameter("wall_joint_design",true)
+	for index in [4,5]:walls.set_surface_override_material(index,wall_detail)
 	var dark_soffit=concrete_detail.duplicate();dark_soffit.set_shader_parameter("soffit",true)
 	walls.set_surface_override_material(13,dark_soffit)
 	var joins=display_mesh("rubik50_portal_joins",structure,Vector3.ZERO);joins.material_override=concrete_detail

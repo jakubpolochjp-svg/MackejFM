@@ -1,0 +1,1377 @@
+{
+  "source": "49 derived PDPS stations evaluated against exact existing game mesh and actual collision independently. Visual triangle ray calculation is not a GPU render.",
+  "rows": [
+    {
+      "wall": "R1",
+      "stationM": 27.885792604828342,
+      "centerXZ": [
+        563.9844532641941,
+        284.87944577800164
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 8.004949552572077,
+      "expectedLowerY": -23.48356056213379,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 7.515954774891253,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 7.966036549591389,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 36.08556696252687,
+      "centerXZ": [
+        571.6251417177712,
+        281.9035123996235
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 7.805793913813318,
+      "expectedLowerY": -23.45584487915039,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 7.359016676478006,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 7.809071472680913,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 44.08637444662991,
+      "centerXZ": [
+        579.0804294728158,
+        278.99978980833464
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 7.611470770812876,
+      "expectedLowerY": -23.421844482421875,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 7.207081134950338,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 7.657172237542383,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 52.08719915581075,
+      "centerXZ": [
+        586.5357332784793,
+        276.09606096557087
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 7.38911138164101,
+      "expectedLowerY": -23.388545989990234,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 6.923259032139341,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 7.373736246229736,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 60.1853713921429,
+      "centerXZ": [
+        594.0817471566694,
+        273.1570019121556
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 7.1106981037739345,
+      "expectedLowerY": -23.354610443115234,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 6.553935013773879,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 7.004402431190411,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 68.28778099761232,
+      "centerXZ": [
+        601.6317094871008,
+        270.2164049959039
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 6.769234072109913,
+      "expectedLowerY": -23.3212947845459,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 6.1838371644573185,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 6.634303938617965,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 76.28859709425426,
+      "centerXZ": [
+        609.087005267455,
+        267.31267927887757
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 6.358738023618101,
+      "expectedLowerY": -23.2874813079834,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 5.8008886590059925,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 6.251608564191208,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 84.68732971300938,
+      "centerXZ": [
+        616.9130863942548,
+        264.2645382391475
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 5.8823430686418465,
+      "expectedLowerY": -23.254451751708984,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 5.328352256180348,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 5.779065989458673,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 92.78551056188043,
+      "centerXZ": [
+        624.4591082977545,
+        261.3254760599948
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 5.353105549812578,
+      "expectedLowerY": -23.220420837402344,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 4.872764058980913,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 5.323478258648532,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 100.98528491957896,
+      "centerXZ": [
+        632.0997967513315,
+        258.3495426816166
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 4.767828915116308,
+      "expectedLowerY": -23.183265686035156,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 4.4112933969286505,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 4.862005351055263,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 109.08770313758727,
+      "centerXZ": [
+        639.6497671070724,
+        255.4089426396274
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 4.120332404596094,
+      "expectedLowerY": -23.149526596069336,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 3.716594868395415,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 4.168837575045623,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 117.08851062169032,
+      "centerXZ": [
+        647.105054862117,
+        252.50522004833857
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 3.4099248833335523,
+      "expectedLowerY": -23.116485595703125,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 2.9135555197820495,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 3.365829381143195,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R1",
+      "stationM": 125.08932671833226,
+      "centerXZ": [
+        654.560350642471,
+        249.60149433131227
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 2.6356518239554783,
+      "expectedLowerY": -23.083446502685547,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 2.1110133975385037,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 2.563250712331433,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -119.49373673443056,
+      "centerXZ": [
+        426.6537147593175,
+        338.36770551756194
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 1.0268328738773724,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 0.505547806604228,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 0.9580545486608788,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -111.29600013654557,
+      "centerXZ": [
+        434.29250439382963,
+        335.39251170068655
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 1.9278903669131582,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 1.3710042768694564,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 1.823511018926107,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -103.29717235577748,
+      "centerXZ": [
+        441.7459474278181,
+        332.4895076005387
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 2.7417168999117902,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 2.214675446531783,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 2.6671318192294318,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -95.09943575789251,
+      "centerXZ": [
+        449.3847370623302,
+        329.5143137836632
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 3.534836001735811,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 3.0431627297911006,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 3.4947898739150114,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -87.29952540463985,
+      "centerXZ": [
+        456.6528254724801,
+        326.68350252520355
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 4.205312075183396,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 3.7049689927154374,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 4.156579280410993,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -79.10178880675487,
+      "centerXZ": [
+        464.2916151069922,
+        323.70830870832816
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 4.854972103104485,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 4.401506001130214,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 4.853130186398384,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -71.20452928739151,
+      "centerXZ": [
+        471.6504151168789,
+        320.84216664439157
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 5.4334679312509655,
+      "expectedLowerY": -24.136024475097656,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 5.0527661267368735,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 5.503427850774035,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -63.00679268950651,
+      "centerXZ": [
+        479.289204751391,
+        317.8669728275162
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 5.971431719062277,
+      "expectedLowerY": -24.00496482849121,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 5.49646072472158,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 5.947135087265347,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -55.00796490873843,
+      "centerXZ": [
+        486.7426477853795,
+        314.9639687273683
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 6.425782879827896,
+      "expectedLowerY": -23.888416290283203,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 5.9301158235973865,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 6.3807795005861765,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -47.009145738368886,
+      "centerXZ": [
+        494.196082796053,
+        312.06096775218106
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 6.817818675767112,
+      "expectedLowerY": -23.771873474121094,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 6.36346628124536,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 6.814115228057883,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -38.91297740188864,
+      "centerXZ": [
+        501.7402294064633,
+        309.12263597151696
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 7.15722361275071,
+      "expectedLowerY": -23.655153274536133,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 6.754041821560314,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 7.204581726988291,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R2",
+      "stationM": -30.914141010721977,
+      "centerXZ": [
+        509.19368046376684,
+        306.21962874640843
+      ],
+      "directionXZ": [
+        -0.36292869151748697,
+        -0.9318169159622531
+      ],
+      "cadFaceDistanceM": 7.417109588389791,
+      "expectedLowerY": -23.57595443725586,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 7.138743595125054,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 7.589255825805319,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -30.78992419612061,
+      "centerXZ": [
+        509.3094277928593,
+        306.17454690042064
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 8.645865659572348,
+      "expectedLowerY": -23.57595443725586,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 8.442899627968469,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 8.893191506073492,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -38.76564024908747,
+      "centerXZ": [
+        501.8775206577931,
+        309.06916309143895
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 8.927806010519914,
+      "expectedLowerY": -23.655153274536133,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 8.730870846676405,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 9.181170030358208,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -46.74556543143535,
+      "centerXZ": [
+        494.4416913847682,
+        311.96530689627593
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 9.28541259418308,
+      "expectedLowerY": -23.771873474121094,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 9.031572541189764,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 9.482266339691126,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -54.82683614120639,
+      "centerXZ": [
+        486.91142663493326,
+        314.8982319007717
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 9.731775648109085,
+      "expectedLowerY": -23.888416290283203,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 9.475223647929045,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 9.9259094029765,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -62.90387195141652,
+      "centerXZ": [
+        479.38510803614656,
+        317.8296199387112
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 10.208830319035833,
+      "expectedLowerY": -24.00496482849121,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 9.918231122120918,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 10.368923576409884,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -70.9809163516866,
+      "centerXZ": [
+        471.8587814329967,
+        320.76101109422984
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 10.774305193754175,
+      "expectedLowerY": -24.12152671813965,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 10.368503238687834,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 10.820100951999091,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -79.06217847139769,
+      "centerXZ": [
+        464.328524687525,
+        323.6939329811464
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 11.39056382118172,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 11.05170802557139,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 11.503291200639003,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -87.13922287166778,
+      "centerXZ": [
+        456.8021980843751,
+        326.6253241366651
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 12.073443843369516,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 11.734081551698676,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 12.185684786162696,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -95.3175956192411,
+      "centerXZ": [
+        449.18145201314155,
+        329.5934902566841
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 12.852729690826916,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 12.425147512247154,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 12.876742456627104,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -103.29752939164894,
+      "centerXZ": [
+        441.7456147357535,
+        332.4896371791003
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 13.644308881205834,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 13.266789449852784,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 13.719270610634114,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -111.27745457399683,
+      "centerXZ": [
+        434.30978546272854,
+        335.38578098393725
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 14.51710819722334,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 14.111132053293545,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 14.563640628394369,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R3",
+      "stationM": -119.25738834640467,
+      "centerXZ": [
+        426.87394818534045,
+        338.2819279063534
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 15.449903675335527,
+      "expectedLowerY": -24.14499855041504,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 14.955457389201475,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 5,
+          "nearestVisualDistanceM": 15.40797025545486,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 116.84197917036897,
+      "centerXZ": [
+        646.8753326854591,
+        252.59469338538452
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 13.397291247958279,
+      "expectedLowerY": -23.116485595703125,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 13.205728108090643,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 13.658530604469973,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 108.65618962828772,
+      "centerXZ": [
+        639.2476755196408,
+        255.5655512729296
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 12.522751971900414,
+      "expectedLowerY": -23.153656005859375,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 12.295589038024197,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 6,
+          "nearestVisualDistanceM": 12.728261952283862,
+          "shaderWallVisible": false
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 100.67735538011495,
+      "centerXZ": [
+        631.8128627975344,
+        258.4612991464538
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 11.758944819528221,
+      "expectedLowerY": -23.187395095825195,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 11.41220336651959,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 11.863140799327157,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 92.59293380078519,
+      "centerXZ": [
+        624.2796620141447,
+        261.39536769191574
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 11.079973692991135,
+      "expectedLowerY": -23.220420837402344,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 10.83040071913137,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 11.281569212875114,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 84.41136362710941,
+      "centerXZ": [
+        616.6559365271814,
+        264.3646942496064
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 10.46969827239973,
+      "expectedLowerY": -23.254451751708984,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 10.241514036035673,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 10.692686589691235,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 76.33116141618513,
+      "centerXZ": [
+        609.1266674226465,
+        267.2972314652138
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 9.938887386909691,
+      "expectedLowerY": -23.2874813079834,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 9.65900381553532,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 10.110184020515534,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 68.24673983685537,
+      "centerXZ": [
+        601.5934666392568,
+        270.23130001067574
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 9.490217084664478,
+      "expectedLowerY": -23.3212947845459,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 9.222124671637047,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 9.672590789522275,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 60.26791418210094,
+      "centerXZ": [
+        594.1586619246431,
+        273.12704476540193
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 9.131855513748805,
+      "expectedLowerY": -23.354610443115234,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 8.857682530780588,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 9.308155254247096,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 52.18348400935284,
+      "centerXZ": [
+        586.6254531337607,
+        276.06111642966187
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 8.854153150439881,
+      "expectedLowerY": -23.388545989990234,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 8.488766176815734,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 8.939238900282245,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 44.200438986192935,
+      "centerXZ": [
+        579.186716740292,
+        278.95839251424246
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 8.641806152500148,
+      "expectedLowerY": -23.421844482421875,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 8.222244858014102,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 8.672253715795563,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 35.92171162475279,
+      "centerXZ": [
+        571.4724585422625,
+        281.96298020295995
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 8.448652179390821,
+      "expectedLowerY": -23.45584487915039,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 8.171087724313386,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 8.621104504340316,
+          "shaderWallVisible": true
+        }
+      ]
+    },
+    {
+      "wall": "R4",
+      "stationM": 27.83729863884136,
+      "centerXZ": [
+        563.9392657663653,
+        284.8970456296238
+      ],
+      "directionXZ": [
+        0.36292869151748697,
+        0.9318169159622531
+      ],
+      "cadFaceDistanceM": 8.261353693245724,
+      "expectedLowerY": -23.48356056213379,
+      "visualTests": [
+        {
+          "heightM": 0.5,
+          "nearestVisualSurface": 11,
+          "nearestVisualDistanceM": 8.121105693661583,
+          "shaderWallVisible": false
+        },
+        {
+          "heightM": 1.4,
+          "nearestVisualSurface": 4,
+          "nearestVisualDistanceM": 8.571110931381126,
+          "shaderWallVisible": true
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 61 – 49 odvozených spár stěn z PDPS
+Čtyři skutečné vektorové pohledy, 20mm projektová šířka spár, jemně hlazený beton, materiál pouze na doložených plochách 4/5. Nezávislý GLES3 compile/render materiálového proužku PASS; skutečný Godot vizuální běh zatím blokován. 49+98 skutečných fyzikálních paprsků bez miss. Fyzické regrese etapy60 56 jízd a 128 pěších průchodů PASS; tři stožáry podrženy. Nadále Rubikova, nejdřív grafické ověření, skutečné náběhy a případná přesná výmalba doložená aktuálními snímky.
+
 ## Pracovní etapa 60 – přesné stožáry a skutečné patky
 SO401 D401-1/2/3: 20 projektových bodů dvouramenných 12m lamp, 17 bezpečně podepřených stávajícím vizuálním povrchem, 34 hlav, 3 pozice pozastaveny. Fyzický test všech nových stožárů a 136 paprsků patky, 5 starých generovaných lamp odstraněno, stejný omezený fond nočních světel. Vydání až po fyzické regresi a skutečné grafické kontrole; další Rubikova: tři nepodložené body, původní viditelná římsa, přesné pracovní spáry a nátěry podle doložených podkladů (nikoliv domy/nové zóny).
 
