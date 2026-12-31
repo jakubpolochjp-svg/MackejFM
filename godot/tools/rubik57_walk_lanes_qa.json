@@ -1,0 +1,16 @@
+{
+  "source": "Shifted four existing physically verified routes by 0.43m to opposite strips where they share a walkway; actual floor ray heights at each index, same crossing windows as original candidate. Not a real-world signal plan.",
+  "sha256": "82e4c7c1951c67990bf6125b7d0861ad1d2c40e6bbd0c81e8ebb9d24032a9b48",
+  "points": 767,
+  "lengthsM": [
+    109.29634146092738,
+    95.8087967089889,
+    83.54780896930144,
+    89.24072947479797
+  ],
+  "sampledMinimumInterRouteDistanceM": 0.633629011479384,
+  "physicalRayPoints": 767,
+  "capsuleQueries": 2289,
+  "maxFloorChangeM": 0.10638999938965,
+  "failures": 0
+}

@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="51 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="57 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -2190,6 +2190,8 @@ func motion(dt,throttle,steer,brake,run):
 	if stats and not district.visible and west_buildings_ready:hud.text+="    •    %d západních bloků"%west_buildings.resident.size()
 	if stats and not district.visible and south_buildings_ready:hud.text+="    •    %d bloků zástavby"%south_buildings.resident.size()
 	if stats and not district.visible:hud.text+="\nProvoz    %d aut    •    %d chodců"%[life.vehicles.size(),life.walkers.size()]
+	if not district.visible and body.position.y>-21. and Vector2(body.position.x,body.position.z).distance_to(life.RUBIK_CENTER)<62. and life.rubik_signal_group==life.RUBIK_WALK_GROUP:
+		hud.text+="\nRubikova • "+("pěší zelená, auta stojí" if life.rubik_walk_green() else "pěší přechody se uvolňují")
 	if driving:
 		hint.text="%s  %d km/h  •  W S plyn/brzda  •  A D řízení  •  Mezerník brzda  •  E vystoupit  •  B vyměnit (stání)"%["Motorka" if moto_active else "Auto",int(abs(speed)*3.6)]
 	else:
