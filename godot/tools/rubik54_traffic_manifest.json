@@ -1,0 +1,132 @@
+{
+  "source": "Public legacy road alignments, stage51 physical QA, stage53 actual Godot ray heights; finite directions, not closed loops. Stage54 exit continuations are for NPC cars, not a motorcycle acceptance claim outside previous Rubikova corridor.",
+  "sha256": "9da836f80cc8071027301a056a2f6e99e4c4081d01d4b4f34a7b394ad691896a",
+  "routes": [
+    {
+      "id": "full_lower_166981679_-1.6",
+      "level": "lower",
+      "points": 865,
+      "lengthM": 863.6643444331177,
+      "maxGradePerM": 0.15308761596679688,
+      "startDistanceM": 494.81681477315254,
+      "endDistanceM": 362.62360026573805
+    },
+    {
+      "id": "full_lower_166981679_+1.6",
+      "level": "lower",
+      "points": 867,
+      "lengthM": 865.9723800829933,
+      "maxGradePerM": 0.11512184143066406,
+      "startDistanceM": 495.50435974683603,
+      "endDistanceM": 363.1137498378162
+    },
+    {
+      "id": "full_lower_166981685_-1.6",
+      "level": "lower",
+      "points": 854,
+      "lengthM": 852.8650513864129,
+      "maxGradePerM": 0.13214874267578125,
+      "startDistanceM": 355.24872251014614,
+      "endDistanceM": 493.11098352408834
+    },
+    {
+      "id": "full_lower_166981685_+1.6",
+      "level": "lower",
+      "points": 858,
+      "lengthM": 857.1854380229144,
+      "maxGradePerM": 0.099151611328125,
+      "startDistanceM": 361.3756577544557,
+      "endDistanceM": 492.52045667417815
+    },
+    {
+      "id": "extended_N_to_S",
+      "level": "upper",
+      "points": 601,
+      "lengthM": 600.030464242135,
+      "maxGradePerM": 0.07632064819335938,
+      "startDistanceM": 357.9373698756424,
+      "endDistanceM": 236.3983239806211
+    },
+    {
+      "id": "extended_N_to_E",
+      "level": "upper",
+      "points": 863,
+      "lengthM": 861.9626276886534,
+      "maxGradePerM": 0.10103225708007812,
+      "startDistanceM": 357.9373698756424,
+      "endDistanceM": 492.52045667417815
+    },
+    {
+      "id": "extended_N_to_W",
+      "level": "upper",
+      "points": 699,
+      "lengthM": 697.5633647166092,
+      "maxGradePerM": 0.07425212860107422,
+      "startDistanceM": 357.9373698756424,
+      "endDistanceM": 363.1137498378162
+    },
+    {
+      "id": "extended_S_to_N",
+      "level": "upper",
+      "points": 603,
+      "lengthM": 601.5704995292396,
+      "maxGradePerM": 0.08917236328125,
+      "startDistanceM": 236.450588801319,
+      "endDistanceM": 358.24039748853863
+    },
+    {
+      "id": "extended_S_to_W",
+      "level": "upper",
+      "points": 608,
+      "lengthM": 606.5587250279831,
+      "maxGradePerM": 0.0891265869140625,
+      "startDistanceM": 236.450588801319,
+      "endDistanceM": 363.1137498378162
+    },
+    {
+      "id": "extended_S_to_E",
+      "level": "upper",
+      "points": 708,
+      "lengthM": 707.1115463803004,
+      "maxGradePerM": 0.10129547119140625,
+      "startDistanceM": 236.450588801319,
+      "endDistanceM": 492.52045667417815
+    },
+    {
+      "id": "extended_W_to_N",
+      "level": "upper",
+      "points": 729,
+      "lengthM": 728.1745506684271,
+      "maxGradePerM": 0.09349250793457031,
+      "startDistanceM": 361.3756577544557,
+      "endDistanceM": 358.24039748853863
+    },
+    {
+      "id": "extended_W_to_S",
+      "level": "upper",
+      "points": 569,
+      "lengthM": 568.3557543979763,
+      "maxGradePerM": 0.0754852294921875,
+      "startDistanceM": 361.3756577544557,
+      "endDistanceM": 236.3983239806211
+    },
+    {
+      "id": "extended_E_to_N",
+      "level": "upper",
+      "points": 842,
+      "lengthM": 840.6961845753971,
+      "maxGradePerM": 0.11210250854492188,
+      "startDistanceM": 495.50435974683603,
+      "endDistanceM": 358.24039748853863
+    },
+    {
+      "id": "extended_E_to_S",
+      "level": "upper",
+      "points": 745,
+      "lengthM": 744.112557160121,
+      "maxGradePerM": 0.11367607116699219,
+      "startDistanceM": 495.50435974683603,
+      "endDistanceM": 236.3983239806211
+    }
+  ]
+}

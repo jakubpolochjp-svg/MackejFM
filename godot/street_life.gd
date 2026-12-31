@@ -37,7 +37,7 @@ var sparse_traffic=false
 # wrap or surface-height shortcut. Existing closed city routes stay unchanged.
 var rubik_route_begin=-1
 var rubik_route_end=-1
-var rubik_open_enabled=false # WIP: enable only after endpoint and player-through-traffic QA
+var rubik_open_enabled=true # Scoped validated local routes; city continuation handoff remains separate.
 var rubik_spawn_visits={}
 const RUBIK_CENTER=Vector2(538.,295.)
 const CROSS_STEP=2.
@@ -161,7 +161,9 @@ func initialize():
 	read_paths("traffic",lanes,cars_at,32)
 	read_paths("footpaths",paths,people_at,17)
 	rubik_route_begin=lanes.size()
-	if FileAccess.file_exists("res://world/rubik53_traffic.fm"):
+	if FileAccess.file_exists("res://world/rubik54_traffic.fm"):
+		read_paths("rubik54_traffic",lanes,cars_at,32)
+	elif FileAccess.file_exists("res://world/rubik53_traffic.fm"):
 		read_paths("rubik53_traffic",lanes,cars_at,32)
 	rubik_route_end=lanes.size()
 	base_lane_count=lanes.size()
