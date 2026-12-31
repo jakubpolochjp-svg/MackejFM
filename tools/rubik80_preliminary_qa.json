@@ -1,0 +1,148 @@
+{
+  "source": "Stage78 actual aerial north road green pixels inside exact known C401.02 edge markings; actual floor present but streets raster G=0. Local material mask, no geometry, collision or lane mark change.",
+  "support": {
+    "rays": 135,
+    "sections": 27,
+    "samplesEach": 5,
+    "maxGroundDeltaM": 0.13741302490234,
+    "maxLongitudinalJumpPerM": 0.08114814758301,
+    "priorPixelSupportsIdentical": 15,
+    "maxPriorDeltaM": 0.00001239776611,
+    "failures": []
+  },
+  "mask": {
+    "pdfSHA256": "6ffb3a193a68f59718884374fdde0287181f1e3cde267db60c28aa274a2e6222",
+    "sourcePolygons": [
+      13,
+      45
+    ],
+    "crossSections": 216,
+    "zRange": [
+      233,
+      260
+    ],
+    "minWidthM": 13.720909440213404,
+    "maxWidthM": 15.906368308558967,
+    "pixelSizeM": 0.125,
+    "weightedAreaM2": 372.71302805039437,
+    "nonzeroPixels": 25257,
+    "maskSHA256": "1f741004de863db1a190bf1a97e9fb531c68f9eea6f800180193ecedf3d507a5",
+    "asphaltTextureSHA256": "133215671e9968303daf6dfffa1b56ffcdb1928f94b6c4d809437261ed8ae5ba"
+  },
+  "localMainCheck": "CHECK true",
+  "actualVehicleMatrix": {
+    "stage80-live-car-30.log": "LIVE MATRIX car passed 14 m 5062.47655091388 failed [] peak NPC 14 walkers 13 yield 43375 contacts 0 core peak 8 core moving samples 64975 minimum NPC m 2.60471057891846 driver red waits 13033 signal violations 0 pedestrian overlap 0 north turn yields 21973",
+    "stage80-live-car-60.log": "LIVE MATRIX car passed 14 m 5062.26010958303 failed [] peak NPC 14 walkers 13 yield 82564 contacts 0 core peak 8 core moving samples 124269 minimum NPC m 2.60959839820862 driver red waits 30682 signal violations 0 pedestrian overlap 0 north turn yields 28947",
+    "stage80-live-motorcycle-30.log": "LIVE MATRIX motorcycle passed 14 m 5062.31648870053 failed [] peak NPC 14 walkers 13 yield 25712 contacts 0 core peak 8 core moving samples 49803 minimum NPC m 2.63813614845276 driver red waits 10484 signal violations 0 pedestrian overlap 0 north turn yields 8654",
+    "stage80-live-motorcycle-60.log": "LIVE MATRIX motorcycle passed 14 m 5061.13655462149 failed [] peak NPC 14 walkers 13 yield 31603 contacts 0 core peak 8 core moving samples 85589 minimum NPC m 2.65782785415649 driver red waits 15292 signal violations 0 pedestrian overlap 0 north turn yields 12254"
+  },
+  "actualVehiclePasses": 56,
+  "actualVehicleMeters": 20248.189703818927,
+  "actualSerialTests": {
+    "stage80-clean-test_city_audio.log": "PASS original sound PCM, loops, routed events, positions, pitch, mute and pause",
+    "stage80-clean-test_rubik48_train.log": "PASS Rubik railway actual train both ways; clearance checks 231 roof 4.02500009536743 road surface above 5.70309066772461 m",
+    "stage80-clean-test_rubik50_support.log": "SUPPORT probes 11207 missing 0 deviations over .45m 0 maxhit 0.26337432861328 light poles removed 12",
+    "stage80-clean-test_rubik50_tunnel.log": "PASS 16 continuous portal wall collision rays; central island signal poles absent",
+    "stage80-clean-test_rubik51_bridge_edges-30.log": "EDGE 1.0 (563.3273, -19.09516, 340.5511) contacts 55 outward -0.35533541440964 drop -0.00127983093262 PASS true",
+    "stage80-clean-test_rubik51_bridge_edges-60.log": "EDGE 1.0 (563.3273, -19.09516, 340.5511) contacts 110 outward -0.3551253080368 drop -0.00198364257812 PASS true",
+    "stage80-clean-test_rubik51_walks-30.log": "WALK51 MATRIX 30 Hz passed 64 m 1217.10189533234 failed []",
+    "stage80-clean-test_rubik51_walks-60.log": "WALK51 MATRIX 60 Hz passed 64 m 1215.61927694827 failed []",
+    "stage80-clean-test_rubik57_clearance.log": "PASS player zebra holds 180 steps; 4 red car groups, 2 pedestrian lens states; committed pedestrian holds 600 steps, then vehicle green",
+    "stage80-clean-test_rubik57_live-30.log": "LIVE WALK MATRIX 30 seconds 1200 local routes 4 peak 4 phase ticks 6732 ped phases 10 ped waits 100523 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 13425 late exits 34 vehicle entries [30, 29, 18, 20] late [15, 14, 10, 10] upper moving 31576 lower moving 10456 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []",
+    "stage80-clean-test_rubik57_live-60.log": "LIVE WALK MATRIX 60 seconds 1200 local routes 4 peak 4 phase ticks 13456 ped phases 10 ped waits 200611 pedestrian entries { \"SW_outer\": 10, \"NW_outer\": 10, \"SE_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NE_inner\": 5, \"NW_inner\": 5 } exits { \"SE_outer\": 10, \"SW_outer\": 10, \"NW_outer\": 10, \"SE_inner\": 5, \"S_main\": 5, \"SW_inner\": 5, \"N_main\": 5, \"NE_outer\": 10, \"NW_inner\": 5, \"NE_inner\": 5 } crossing samples 26882 late exits 34 vehicle entries [30, 29, 18, 19] late [13, 14, 9, 8] upper moving 61359 lower moving 21579 car overlaps 0 ped overlaps 0 person overlaps 0 violations 0/0 failures []",
+    "stage80-clean-test_rubik60_lighting.log": "RUBIK SO401 20 masts 40 heads 4408 ordinary 160 support of which exact restored 18; 20 shaft max delta 0.0108528137207 light peak 6 high 6 failures []",
+    "stage80-clean-test_rubik63_active_exit_drives-30.log": "ACTIVE EW DRIVE MATRIX 30 checked 4 meters 2769.9355713455 failures []",
+    "stage80-clean-test_rubik63_active_exit_drives-60.log": "ACTIVE EW DRIVE MATRIX 60 checked 4 meters 2769.7848274922 failures []",
+    "stage80-clean-test_rubik65_root59.log": "ROOT59 intended (649.8424, -20.01956, 266.2995) actual renderer transform unobservable in headless ring 16 max 0.00714874267578 shaft directional hits 4 original collider overlap 0 failures []",
+    "stage80-clean-test_rubik66_tunnel_lights.log": "TUNNEL FIXTURES 12 actual lens contacts 12 base wall hits; max front delta 0.00002484941483 road clearance 2.85256019592282 solid parts 24 pools 6 failures []",
+    "stage80-clean-test_rubik67_west_rails-30.log": "WEST RAIL MATRIX 30 new rays 650 original joint rays 0 actual barrier tests 8 failures []",
+    "stage80-clean-test_rubik67_west_rails-60.log": "WEST RAIL MATRIX 60 new rays 650 original joint rays 0 actual barrier tests 8 failures []",
+    "stage80-clean-test_rubik70_original_edges-30.log": "ORIGINAL BARRIER MATRIX 30 passed 28 of 28 failures []",
+    "stage80-clean-test_rubik70_original_edges-60.log": "ORIGINAL BARRIER MATRIX 60 passed 28 of 28 failures []",
+    "stage80-clean-test_rubik71_three_held_undersides.log": "THREE HELD UNDERSIDES 165 actual upper support rays max delta 0.00000305175781 failures []",
+    "stage80-clean-test_rubik72_lower_edges-30.log": "LOWER BARRIER MATRIX 30 passed 34 of 34 failures []",
+    "stage80-clean-test_rubik72_lower_edges-60.log": "LOWER BARRIER MATRIX 60 passed 34 of 34 failures []",
+    "stage80-clean-test_rubik72_lower_shoulder.log": "LOWER SHOULDER SUPPORT 137.0 triangles 548 rays 530 new 18 original near, max delta 0.01584434509277 exact visual vertex error 0.0 failures []",
+    "stage80-clean-test_rubik73_clipped_support.log": "CLIPPED LOWER SUPPORT 64.0 triangles 256 rays 248 new 8 original near, max delta 0.0089168548584 exact visual plane max error 0.00001525878906 failures []",
+    "stage80-clean-test_rubik75_outer_ramp_player-30.log": "OUTER WALK MATRIX 30 passed 88 blocked or curb 1 max sink 0.00128936767578 max drop/frame 0.12935066223145 max air 2 failures []",
+    "stage80-clean-test_rubik75_outer_ramp_player-60.log": "OUTER WALK MATRIX 60 passed 88 blocked or curb 1 max sink 0.00127220153809 max drop/frame 0.12169075012207 max air 6 failures []",
+    "stage80-clean-test_rubik77_signal_masts-30.log": "SIGNAL MAST MATRIX 30 masts 6 shaft rays 144 foot rays 48 max foot delta 0.01960754394531 actual player approaches 12 refuge omissions 2 failures []",
+    "stage80-clean-test_rubik77_signal_masts-60.log": "SIGNAL MAST MATRIX 60 masts 6 shaft rays 144 foot rays 48 max foot delta 0.01960754394531 actual player approaches 12 refuge omissions 2 failures []",
+    "stage80-clean-test_rubik78_crossing_audio-30.log": "RUBIK CROSSING AUDIO 30 two actual source transforms [(549.233, -15.37168, 306.986), (542.603, -14.10412, 269.002)] wait ticks 3 walk ticks 8 red/clearance immediate, upper-only, distance cutoff, mute, pause, independent source and controller disabled PASS",
+    "stage80-clean-test_rubik78_crossing_audio-60.log": "RUBIK CROSSING AUDIO 60 two actual source transforms [(549.233, -15.37168, 306.986), (542.603, -14.10412, 269.002)] wait ticks 3 walk ticks 8 red/clearance immediate, upper-only, distance cutoff, mute, pause, independent source and controller disabled PASS",
+    "stage80-clean-test_rubik80_north_road.log": "NORTH ROAD MATERIAL SUPPORT 135 physical rays (27 slices x5), max ground delta 0.13741302490234 max longitudinal jump /1m 0.08114814758301 prior pixel supports identical 15 max prior delta 0.00001239776611 failures []",
+    "stage80-clean-test_traffic_audio_mix.log": "PASS two stable traffic voices, hysteresis, fades, pitch, cab volume, reset, pause and mute"
+  },
+  "visualAB": {
+    "beforeSHA256": "95cce1a1b1b5724ed88feb59a1072e0fc73bc2b41396fab307ba8fa732d80ae9",
+    "afterSHA256": "bd5f20ce16b8c0c3422cfc03acb57dabed230b5f6d7a002e0a3facfb5f022397",
+    "materialCorePixels": 5245,
+    "greenInside": [
+      1822,
+      2
+    ],
+    "outsideVergePixels": 1416,
+    "greenOutsideVerge": [
+      968,
+      976
+    ],
+    "absoluteDifferenceOutsideVerge": 0.6527777777777778
+  },
+  "actualGraphicalQA": {
+    "run": 52910285104,
+    "job": 163805828652,
+    "renderer": "X11 Mesa llvmpipe LLVM20.1.2 GL Compatibility 1280x720",
+    "fourActualViews": [
+      {
+        "name": "01-plan-after.jpg",
+        "size": 214198,
+        "sha256": "bd5f20ce16b8c0c3422cfc03acb57dabed230b5f6d7a002e0a3facfb5f022397"
+      },
+      {
+        "name": "01-plan-before.jpg",
+        "size": 214249,
+        "sha256": "95cce1a1b1b5724ed88feb59a1072e0fc73bc2b41396fab307ba8fa732d80ae9"
+      },
+      {
+        "name": "02-north-driver-after.jpg",
+        "size": 195846,
+        "sha256": "b81654b86c28e38809307e48bbc7e72032c39f91d797c22b215d1313d5ae0278"
+      },
+      {
+        "name": "02-north-driver-before.jpg",
+        "size": 261974,
+        "sha256": "ac1c0efb55dcd103c78ed171b8a70840c24b78dc731f41119b2678e5e50847db"
+      }
+    ],
+    "streetEye": [
+      510.5,
+      -13.185,
+      240
+    ],
+    "physicalFloorY": -14.835,
+    "streetGreenROI": {
+      "xyxy": [
+        550,
+        460,
+        1050,
+        690
+      ],
+      "dominantGreen": [
+        103300,
+        0
+      ]
+    },
+    "shaderErrors": 0
+  },
+  "cleanStandalone": {
+    "commit": "8ba5212b85d69bbe17b429ef7a7ec1c26c61bb2e",
+    "tree": "23ee926d5f88140e06837a0d465a6deb92af14d7",
+    "files": 4642,
+    "archiveSHA256": "eb524793b397ec46b78058af81161cf9eee98af1a41ad3a39ba031d1f3398f34",
+    "crcWindowsExeCacheTree": "PASS",
+    "editorImport": "PASS",
+    "mainCheck": "CHECK true",
+    "byteComparison": "All runtime/test files equal modified physically tested work; only four docs differ."
+  },
+  "limitations": "Original elevated generic ribbon/edge is still physically/visually present within marked north approach, observed before and after (stage81 next). Actual street curb seam known, no claim of perfect current as-built/Windows/GPU/FPS. Actual real renderer only software."
+}

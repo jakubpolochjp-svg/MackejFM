@@ -15,6 +15,12 @@ uniform vec2 rubik_upper_paving_origin;
 uniform vec2 rubik_upper_paving_size;
 uniform float rubik_upper_height_base=-20.;
 uniform float rubik_upper_height_range=6.;
+uniform bool rubik_north_road_enabled=false;
+uniform sampler2D rubik_north_road_mask : filter_linear, repeat_disable;
+uniform sampler2D rubik_north_asphalt : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 rubik_north_road_origin;
+uniform vec2 rubik_north_road_size;
+
 
 varying vec2 world_uv;
 varying float world_height;
@@ -48,6 +54,20 @@ void fragment(){
 	ALBEDO=base*mix(vec3(1.),vec3(.69,.91,.56),grass)*(1.+(fleck-.5)*.32*close);
 	ROUGHNESS=.94;
 	surface(world_uv*extent,VIEW,NORMAL,ALBEDO,ROUGHNESS);
+	// Public C401.02 exact outer marking edges define the north approach
+	// surface. The generic terrain road raster omitted the outer lanes.
+	// Retexture only the documented common edge range and existing floor.
+	if (rubik_north_road_enabled && world_height>-17.5 && world_height<-13.0){
+		vec2 world_xz=world_uv*extent-vec2(1070.,north);
+		vec2 road_uv=(world_xz-rubik_north_road_origin)/rubik_north_road_size;
+		if (all(greaterThanEqual(road_uv,vec2(0.))) && all(lessThanEqual(road_uv,vec2(1.)))){
+			float coverage=texture(rubik_north_road_mask,road_uv).r;
+			if (coverage>.001){
+				ALBEDO=mix(ALBEDO,texture(rubik_north_asphalt,(world_xz+vec2(1110.,1070.))/3.).rgb,coverage);
+				ROUGHNESS=mix(ROUGHNESS,.78,coverage);
+			}
+		}
+	}
 	// Original upper red tiles are already present, but a small piece of
 	// green terrain protruded 5–8 mm above them in the actual render.
 	// Reveal the exact original geometry only inside fully covered texels

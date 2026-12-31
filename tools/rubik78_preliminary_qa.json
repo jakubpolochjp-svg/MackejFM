@@ -220,5 +220,22 @@
     "byteComparison": "All runtime/test files equal modified physically tested work; only five docs and initially absent nonruntime .gitignore differ."
   },
   "actualAudio60Rerun": "PASS verbose rerun no ObjectDB leak warning; first successful test had transient exit cleanup warning, not reproduced. Actual physical speaker/Windows playback not checked.",
-  "limitations": "Software graphical QA, no actual Windows/GPU/FPS or physical speaker listening claim; no full as-built proof or completion of surrounding buildings."
+  "limitations": "Software graphical QA, no actual Windows/GPU/FPS or physical speaker listening claim; no full as-built proof or completion of surrounding buildings.",
+  "publishedStableRelease": {
+    "branch": "godot-hrat",
+    "commit": "78b43103d70abf4e3de281cabded891bdf669453",
+    "tree": "43f652fa0fcc209f07e16d5bd871219e725b6bf7",
+    "files": 4629,
+    "archiveSHA256": "92e6adb08237d2e179eee01e366309a7bad92952fdb53c44203f5cdd5cb120a9",
+    "archiveCRCAndGitTree": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "onlyDocumentationDifferences": [
+      "README.md",
+      "ROADMAP.md",
+      "tools/rubik78_preliminary_qa.json"
+    ],
+    "actualEditorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true",
+    "branchCAS": "Verified nonforced fast-forward from stage77; remote identical"
+  }
 }
