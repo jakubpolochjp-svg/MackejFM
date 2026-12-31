@@ -1,4 +1,4 @@
-name: Rubikova exact stage82-diagnostic graphical and visible fixtures QA
+name: Rubikova exact stage82 graphical and visible fixtures QA
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -16,20 +16,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch and verify exact publicly committed stage82-diagnostic project
+      - name: Fetch and verify exact publicly committed stage82 project
         shell: bash
         run: |
           set -euxo pipefail
-          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/b81c669e00ba1c75f4dc7ebf3bf7b85775104c4c.zip -o candidate.zip
-          echo 'f3510c38940cf0ab352800d71417b4fcbb6c71a41d972226b3c2804e741a3ce7  candidate.zip' | sha256sum --check
+          curl --fail --location --retry 2 https://github.com/jakubpolochjp-svg/MackejFM/archive/fd7db6823a4871cd94df4ab2af5770fef0e924ea.zip -o candidate.zip
+          echo 'ed62c43f546ed5084e740324589c7c8bea30c25b7222507ad39ed3e0f8bd1b8f  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
-          mv MackejFM-b81c669e00ba1c75f4dc7ebf3bf7b85775104c4c project
+          mv MackejFM-fd7db6823a4871cd94df4ab2af5770fef0e924ea project
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, opposite-winding and original fleet material A/B diagnostics
+      - name: Real Godot Compatibility software renderer, fleet A/B and actual populated game views
         shell: bash
         run: |
           set -euxo pipefail
@@ -39,9 +39,13 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/test_rubik82_traffic_normals_render.gd 2>&1 | tee actual-fleet.log
-          ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-fleet.log
-          test "$(find captures -name '*.jpg' | wc -l)" -eq 4
+          timeout 150 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/test_rubik82_traffic_normals_render.gd 2>&1 | tee actual-normal.log
+          timeout 150 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/test_rubik82_fleet_liner_render.gd 2>&1 | tee actual-liner.log
+          timeout 420 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_rubik79_live_scene.gd 2>&1 | tee actual-live.log
+          ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-normal.log actual-liner.log actual-live.log
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 12
+          cat captures/live-view-evidence.json
+          rm captures/fleet_octestate_near-old.jpg captures/fleet_octestate_near-fixed.jpg captures/fleet_prach_near-old.jpg captures/fleet_prach_near-fixed.jpg captures/fleet_octestate-original-liner.jpg captures/fleet_octestate-inset.jpg
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
         run: |
