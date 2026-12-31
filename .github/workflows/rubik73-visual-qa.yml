@@ -1,4 +1,4 @@
-name: Zamecke stage91 closed local castle shadow proxy diagnosis
+name: Zamecke stage91b optimized closed shadow proxy diagnosis
 on:
   push:
     branches:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - name: Fetch exact released stage90 and pinned source-only proxy candidates
+      - name: Fetch exact released stage90 and pinned optimized source-only proxies
         shell: bash
         run: |
           set -euxo pipefail
@@ -21,19 +21,19 @@ jobs:
           echo '2c7ca65cae4de620e7a6a292f4fe47bcfe7cb7040cba0bb3ef499d2e8de0a110  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
           mv MackejFM-3b067352c86ae94834471b1916abbd595c46c4ee project
-          base=https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/4db80a8c02a7aa22ed53f5396dee217b185e560a/godot
-          curl --fail --location --retry 2 "$base/tools/render_castle_closed_shadow_proxy.gd" -o project/tools/render_castle_closed_shadow_proxy.gd
-          echo '69d52e9fcbd23ef6e95dd8ffd3163cbb62374c918139f706f97bc1f7f52d86bc  project/tools/render_castle_closed_shadow_proxy.gd' | sha256sum --check
-          curl --fail --location --retry 2 "$base/world/castle_shadow_proxy_015.fm" -o project/world/castle_shadow_proxy_015.fm
-          echo 'c99b8fec334350f8f1866133f0a517c88ace91850388f6aee8ff8b92d24a0836  project/world/castle_shadow_proxy_015.fm' | sha256sum --check
-          curl --fail --location --retry 2 "$base/world/castle_shadow_proxy_025.fm" -o project/world/castle_shadow_proxy_025.fm
-          echo '32e53869a943a49e0798c9f2e74b27846270f03b59c7295b4d0230bb82f1f975  project/world/castle_shadow_proxy_025.fm' | sha256sum --check
+          base=https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/475fdb040317c92c522001d6aa1d219913940cdc/godot
+          curl --fail --location --retry 2 "$base/tools/render_castle_optimized_shadow_proxy.gd" -o project/tools/render_castle_optimized_shadow_proxy.gd
+          echo '4b6eabc35670614e3054ca7e0080ab3a80828c13c9124c03f65a4f046f2e7969  project/tools/render_castle_optimized_shadow_proxy.gd' | sha256sum --check
+          curl --fail --location --retry 2 "$base/world/castle_shadow_proxy_015opt.fm" -o project/world/castle_shadow_proxy_015opt.fm
+          echo '24c4ae563fd7349044ce1000836b20cd3977174a7a272981face1695834446d2  project/world/castle_shadow_proxy_015opt.fm' | sha256sum --check
+          curl --fail --location --retry 2 "$base/world/castle_shadow_proxy_020.fm" -o project/world/castle_shadow_proxy_020.fm
+          echo 'acebedfbdc20124cd7aa44a81b3c97c79f71695f115565828cefa3ec1cb842d0  project/world/castle_shadow_proxy_020.fm' | sha256sum --check
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, three identical-camera states per exterior view
+      - name: Actual exterior graphics and continuous ground-shadow comparison
         shell: bash
         run: |
           set -euxo pipefail
@@ -43,7 +43,7 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_castle_closed_shadow_proxy.gd 2>&1 | tee actual-castle.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_castle_optimized_shadow_proxy.gd 2>&1 | tee actual-castle.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-castle.log
           test "$(find captures -name '*.jpg' | wc -l)" -eq 9
       - name: Return exact rendered JPEGs in job logs without artifact storage
