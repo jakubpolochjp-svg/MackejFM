@@ -1,4 +1,4 @@
-name: Zamecke zone exact stage86 1257 documented door and plaster A/B
+name: Zamecke zone roof shadow precision diagnostic on exact stage86 runtime
 # One explicitly scoped run on the public development branch. Normal source
 # pushes cannot trigger this job. No releases, no paid runners, no artifacts
 # or cache, no credentials, no writes from the job.
@@ -24,12 +24,14 @@ jobs:
           echo 'e10a6e79960c05eee96339509ea4967b7beff1815c3a6fce9f16137442b17602  candidate.zip' | sha256sum --check
           unzip -q candidate.zip
           mv MackejFM-6e2dbf346cbb9a5673519c76ae38412ce305e42a project
+          curl --fail --location --retry 2 "https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/${GITHUB_SHA}/godot/tools/render_zamecke_1257_shadow_precision.gd" -o project/tools/render_zamecke_1257_shadow_precision.gd
+          echo 'e4b193f36333cb53ff17d603871f23f9cc096bd28204e9d02df8d8dd42791fc8  project/tools/render_zamecke_1257_shadow_precision.gd' | sha256sum --check
           curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
           echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           ./Godot_v4.7.2-stable_linux.x86_64 --headless --path project --editor --import --quit
-      - name: Real Godot Compatibility software renderer, six same-camera documented door and plaster views
+      - name: Real Godot Compatibility software renderer, ten exact same-camera depth and bias diagnostics
         shell: bash
         run: |
           set -euxo pipefail
@@ -39,9 +41,13 @@ jobs:
           fi
           mkdir -p captures
           export FM_VISUAL_QA="${PWD}/captures" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_zamecke_1257_door.gd 2>&1 | tee actual-transition.log
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_zamecke_1257_shadow_precision.gd 2>&1 | tee actual-transition.log
+          grep 'SHADOW_QA PASS 16' actual-transition.log
+          sed -i '/^\[rendering\]$/a lights_and_shadows/directional_shadow/16_bits=false' project/project.godot
+          timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path project --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_zamecke_1257_shadow_precision.gd 2>&1 | tee -a actual-transition.log
+          grep 'SHADOW_QA PASS high' actual-transition.log
           ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' actual-transition.log
-          test "$(find captures -name '*.jpg' | wc -l)" -eq 6
+          test "$(find captures -name '*.jpg' | wc -l)" -eq 10
       - name: Return exact rendered JPEGs in job logs without artifact storage
         shell: bash
         run: |
