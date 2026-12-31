@@ -1,5 +1,5 @@
 {
-  "source": "Actual graphical stage73 evidence exposed lower green terrain within exact existing paved shoulder. Physical exterior access audit and actual player walks passed (no exterior geometry changes needed); two camera views corrected to actual floor. New material mask and generic road-mark coverage candidates for graphical A/B, not yet rendered.",
+  "source": "Actually run stage75 physical exterior support and graphical A/B, clean import actual CHECK true. Complete live stage75 matrix pending.",
   "outerSections": 220,
   "outerFloorRays": 3520,
   "outerMisses": 0,
@@ -11,5 +11,206 @@
     "stage75-outer-player-30.log": "OUTER WALK MATRIX 30 passed 88 blocked or curb 1 max sink 0.00128936767578 max drop/frame 0.12935066223145 max air 2 failures []",
     "stage75-outer-player-60.log": "OUTER WALK MATRIX 60 passed 88 blocked or curb 1 max sink 0.00127220153809 max drop/frame 0.12169075012207 max air 6 failures []",
     "stage75-candidate-support.log": "SUPPORT probes 11207 missing 0 deviations over .45m 0 maxhit 0.26337432861328 light poles removed 12"
+  },
+  "actualGraphicalQA": {
+    "run": 52903337390,
+    "job": 163783130533,
+    "commit": "54fd5a5f1d83005df8583c03b993c8a1ca410d41",
+    "renderer": "X11 Mesa llvmpipe LLVM20.1.2 GL Compatibility",
+    "views": 6,
+    "result": "PASS all six actual 1280x720 images, exact JPEG hashes recovered. Green shoulder spots visually gone, distant generic stripes smoother, west camera actual supported road floor.",
+    "jpegHashes": [
+      [
+        "01-plan.jpg",
+        "18b828c47207620853f6f9fc7ddc644f8aa29a0b43e29efeebca556fada538f6"
+      ],
+      [
+        "02-west-upper-day.jpg",
+        "e868a9edc7cc59d06ae7198a27cd53c5056f6efd1994bb27e2fce1b20f913172"
+      ],
+      [
+        "03-lower-shoulder-day.jpg",
+        "42125ae7d617447f0d0b2fe812e208fbcc967c7ee23aab7a212135a8887907ac"
+      ],
+      [
+        "04-tunnel-night.jpg",
+        "13a57e7565f7523c6eb43f82a97e4173f1891d12e56303ea9bb3353157862e08"
+      ],
+      [
+        "05-west-approach-day.jpg",
+        "3485f3e01634e481dceb84fa7672bc15d2b58190e10c6f2b1ea25e4c9588097d"
+      ],
+      [
+        "06-west-approach-night.jpg",
+        "19c7eecb1626b48f3c7292739dbdcc3d7d9f6965828e58be4efc17eeccc0c4cc"
+      ]
+    ]
+  },
+  "cleanStandaloneCandidate": {
+    "commit": "54fd5a5f1d83005df8583c03b993c8a1ca410d41",
+    "exactTree": "2f3f2716b101a9d8c9f01002c16d3baa80f531af",
+    "archiveFiles": 4604,
+    "crc": "PASS",
+    "treeHash": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "archiveSHA256": "29b65002fad5a1fb3896ad55153d330062a18b2c8a7907ae3f02e70fd730f464",
+    "editorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true"
+  },
+  "pixelAB": {
+    "actualSamePoseGreenPixelCount": {
+      "left": [
+        473,
+        0
+      ],
+      "right": [
+        155,
+        0
+      ]
+    },
+    "pixelComparisons": [
+      {
+        "xy": [
+          105,
+          366
+        ],
+        "before": [
+          69,
+          86,
+          68
+        ],
+        "after": [
+          77,
+          82,
+          85
+        ]
+      },
+      {
+        "xy": [
+          148,
+          367
+        ],
+        "before": [
+          124,
+          149,
+          107
+        ],
+        "after": [
+          116,
+          120,
+          119
+        ]
+      },
+      {
+        "xy": [
+          158,
+          366
+        ],
+        "before": [
+          118,
+          154,
+          106
+        ],
+        "after": [
+          115,
+          119,
+          118
+        ]
+      },
+      {
+        "xy": [
+          176,
+          365
+        ],
+        "before": [
+          139,
+          146,
+          130
+        ],
+        "after": [
+          120,
+          122,
+          121
+        ]
+      },
+      {
+        "xy": [
+          637,
+          408
+        ],
+        "before": [
+          88,
+          102,
+          103
+        ],
+        "after": [
+          88,
+          98,
+          107
+        ]
+      },
+      {
+        "xy": [
+          632,
+          411
+        ],
+        "before": [
+          63,
+          73,
+          82
+        ],
+        "after": [
+          65,
+          74,
+          83
+        ]
+      },
+      {
+        "xy": [
+          643,
+          409
+        ],
+        "before": [
+          84,
+          93,
+          108
+        ],
+        "after": [
+          84,
+          94,
+          106
+        ]
+      },
+      {
+        "xy": [
+          613,
+          404
+        ],
+        "before": [
+          49,
+          56,
+          66
+        ],
+        "after": [
+          48,
+          57,
+          66
+        ]
+      }
+    ],
+    "lowerRoadProjectionPixels": 35476,
+    "thresholdBrightFragmentCounts": [
+      {
+        "brightPixels": 1268,
+        "components": 874,
+        "isolatedOneToThreePixelComponents": 841
+      },
+      {
+        "brightPixels": 156,
+        "components": 131,
+        "isolatedOneToThreePixelComponents": 130
+      }
+    ],
+    "note": "Thresholded isolated bright pixels are not a line count. Actual visual inspection confirms cleaner continuous/dashed markings."
   }
 }
