@@ -1,0 +1,34 @@
+{
+  "source": "Actual stage73 full surface support re-audit and lower rails/player physical checks, no actual graphic rendering. Full live vehicle/walk regressions pending.",
+  "originalCopingHorizontalFaces": 2799,
+  "originalCopingRays": 11196,
+  "rawSuspectCount": 3,
+  "rawSuspectIds": [
+    4,
+    1282,
+    2788
+  ],
+  "coveredUndersideRays": 165,
+  "coveredUndersideFailures": 0,
+  "lowerShoulderHorizontalFaces": 792,
+  "lowerShoulderFinalRays": 3168,
+  "lowerShoulderSuspects": 0,
+  "installedClippedTriangles": 64,
+  "safeClippedAreaM2": 15.125764185680339,
+  "remainingAreaM2": 2.5713663677440195,
+  "remainingPhysicalRays": 200,
+  "remainingMisses": 0,
+  "remainingMaxDeltaM": 0.07696533203125,
+  "actualClippedSupportRays": 256,
+  "actualLowerBarrierAttempts": 68,
+  "actualLogs": {
+    "stage73-clip-support.log": "CLIPPED LOWER SUPPORT 64.0 triangles 256 rays 248 new 8 original near, max delta 0.0089168548584 exact visual plane max error 0.00001525878906 failures []",
+    "stage73-lower-edge30.log": "LOWER BARRIER MATRIX 30 passed 34 of 34 failures []",
+    "stage73-lower-edge60.log": "LOWER BARRIER MATRIX 60 passed 34 of 34 failures []",
+    "stage73-residual.log": "LOWER RESIDUAL 50 triangles 200 physical rays 0 misses 0 above 0 below .1m max abs delta 0.07696533203125",
+    "stage73-final-lower-shoulder-audit.log": "LOWER SHOULDER AUDIT 792 horizontal faces 3168 rays 0 potential unsupported",
+    "stage73-final-original-coping-audit.log": "COPING AUDIT 2799 horizontal faces 11196 rays 3 potential unsupported",
+    "stage73-lower-car-30.log": "LIVE MATRIX car passed 4 m 1839.51959379204 failed [] peak NPC 14 walkers 13 yield 0 contacts 0 core peak 7 core moving samples 5912 minimum NPC m 4.0897855758667 driver red waits 0 signal violations 0 pedestrian overlap 0 north turn yields 340",
+    "stage73-lower-motorcycle-30.log": "LIVE MATRIX motorcycle passed 4 m 1839.73587333772 failed [] peak NPC 14 walkers 13 yield 158 contacts 0 core peak 7 core moving samples 6386 minimum NPC m 4.11476421356201 driver red waits 0 signal violations 0 pedestrian overlap 0 north turn yields 156"
+  }
+}

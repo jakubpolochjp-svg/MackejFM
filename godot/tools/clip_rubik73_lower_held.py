@@ -29,7 +29,7 @@ def corridor(t,ss,r,hh):
  m=(ss[:,:,0].max(1)>=x[:,0].min()-4)&(ss[:,:,0].min(1)<=x[:,0].max()+4)&(ss[:,:,2].max(1)>=x[:,1].min()-4)&(ss[:,:,2].min(1)<=x[:,1].max()+4)&(ss[:,:,1].max(1)>=t[:,1].min()-hh)&(ss[:,:,1].min(1)<=t[:,1].max()+1.)
  lines=[LineString(z[:,[0,2]]) for z in ss[m] if np.linalg.norm(z[0,[0,2]]-z[1,[0,2]])>.0001]
  return union_all(lines).buffer(r,quad_segs=12) if lines else Polygon()
-out=[];faces=[]
+out=[];faces=[];residual=[]
 for h in a['held']:
  i=h['triangle'];t=ss[0][i];xz=t[:,[0,2]];p=Polygon(xz)
  c=corridor(t,cars,1.65,2.1);w=corridor(t,walk,.60,1.9);safe=p.difference(c.union(w))
@@ -44,10 +44,17 @@ for h in a['held']:
   if np.cross(q[1]-q[0],q[2]-q[0])[1]<0:q=q[::-1]
   assert tri.intersection(c.union(w)).area<1e-8
   kept.append(q)
+ for tri in constrained_delaunay_triangles(p.intersection(c.union(w))).geoms:
+  if tri.area<1e-7:continue
+  z=np.asarray(tri.exterior.coords[:3]);uv=(z-xz[0])@np.linalg.inv(mat).T
+  y=t[0,1]+uv[:,0]*(t[1,1]-t[0,1])+uv[:,1]*(t[2,1]-t[0,1])
+  q=np.column_stack([z[:,0],y,z[:,1]])
+  residual.append({'triangle':i,'areaM2':tri.area,'vertices':q.tolist()})
  out.append({'triangle':i,'originalAreaM2':p.area,'retainedAreaM2':safe.area,'remainingAreaM2':p.area-safe.area,'triangleCount':len(kept),'first':len(faces)})
  faces.extend(kept)
 b=np.asarray(faces,dtype='<f4').tobytes()
 (P/'world/rubik73_lower_shoulder_clipped.fm').write_bytes(b)
 doc={'source':'Exact original stage50 visual planes clipped outside continuous same-level car 1.65m and walk .60m corridors. Held in-corridor portions remain unmodified; no runtime installation or actual test yet.','shouldersSHA256':a['shouldersSHA256'],'collisionSHA256':hashlib.sha256(b).hexdigest(),'triangleCount':len(faces),'retainedAreaM2':sum(x['retainedAreaM2'] for x in out),'remainingAreaM2':sum(x['remainingAreaM2'] for x in out),'rows':out}
 (P/'tools/rubik73_lower_shoulder_clipped_qa.json').write_text(json.dumps(doc,indent=2)+'\n')
-print({k:v for k,v in doc.items() if k!='rows'})
+(P/'tools/rubik73_lower_shoulder_residual_queries.json').write_text(json.dumps({'source':'Exact original held visible portions inside swept route corridor, not installed. Actual physical floor diagnostic only.','rows':residual},separators=(',',':'))+'\n')
+print({k:v for k,v in doc.items() if k!='rows'},len(residual))

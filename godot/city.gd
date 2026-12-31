@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="72 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="73 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -1013,6 +1013,16 @@ func bridges():
 		var lower_faces=FileAccess.get_file_as_bytes("res://world/rubik72_lower_shoulder_collision.fm").to_vector3_array()
 		assert(lower_faces.size()==int(lower_report.triangleCount)*3)
 		var lower_shape=ConcavePolygonShape3D.new();lower_shape.set_faces(lower_faces);lower_shape.backface_collision=true;shape(lower_body,lower_shape,Vector3.ZERO)
+	# Exact visible shoulder portions safely clipped outside continuous
+	# same-level vehicle and pedestrian swept corridors, without new visuals.
+	if FileAccess.file_exists("res://world/rubik73_lower_shoulder_clipped.fm"):
+		var clip_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik73_lower_shoulder_clipped_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik50_shoulders.fm")==clip_report.shouldersSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik73_lower_shoulder_clipped.fm")==clip_report.collisionSHA256)
+		var clip_body=StaticBody3D.new();clip_body.name="RubikLowerClippedSupport";clip_body.collision_layer=5;add_child(clip_body)
+		var clip_faces=FileAccess.get_file_as_bytes("res://world/rubik73_lower_shoulder_clipped.fm").to_vector3_array()
+		assert(clip_faces.size()==int(clip_report.triangleCount)*3)
+		var clip_shape=ConcavePolygonShape3D.new();clip_shape.set_faces(clip_faces);clip_shape.backface_collision=true;shape(clip_body,clip_shape,Vector3.ZERO)
 	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)

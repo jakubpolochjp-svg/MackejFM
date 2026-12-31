@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 73 – fyzický celoplošný re-audit
+64 oříznutých přesných původních ploch mimo trasy, 15,126 m², 256 skutečných paprsků. 2,571 m² ve swept koridoru nepřidáno, protože 200 skutečných paprsků prokazuje již funkční podlahu. Nový úplný audit 792 spodních ploch/3168 paprsků bez nedostatku; opakovaný audit 2799 původních horních ploch/11196 paprsků má pouze tři překryté prokazatelně podpírané spodní plochy. 68 skutečných dolních bariér PASS. Nadále skutečná grafika a plná regrese, nepřeskakovat jinam.
+ 
 ## Pracovní etapa 72 – spodní pásy stěn
 Skutečné spodní svodidlo 68/68 fyzických pokusů, 792 původních viditelných ploch/3168 paprsků. 137 přesných původních ploch/souhlasných kolizí 34,90 m² a 548 podpůrných kontrol bez výpadku. 30 blízkých trase stále drženo; cílený ořez po přesném prostorovém posouzení. Stožáry původní i nová krycí fyzika skutečně zkontrolovány, 160/160. Práce stále Rubikova.
  
