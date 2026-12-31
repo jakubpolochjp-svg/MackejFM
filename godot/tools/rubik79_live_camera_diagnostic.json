@@ -1,0 +1,101 @@
+{
+	"success": true,
+	"views": [
+		{
+			"eye": [
+				498.058563232422,
+				-22.1147384643555,
+				318.370697021484
+			],
+			"localPedestrianTotal": 13,
+			"localVehicleTotal": 14,
+			"name": "04-live-lower-traffic",
+			"pedestrianViolations": 0,
+			"signalGroup": 0,
+			"signalState": 0,
+			"signalViolations": 0,
+			"simSeconds": 3.0,
+			"supportedEye": true,
+			"visibleCounts": {
+				"allVisibleCars": 1,
+				"committedPedestrians": 0,
+				"localWalkers": 0,
+				"movingLower": 1,
+				"movingUpper": 0,
+				"waitingUpper": 0
+			}
+		},
+		{
+			"eye": [
+				538.0,
+				40.0,
+				295.0
+			],
+			"localPedestrianTotal": 13,
+			"localVehicleTotal": 14,
+			"name": "01-live-overview",
+			"pedestrianViolations": 0,
+			"signalGroup": 0,
+			"signalState": 0,
+			"signalViolations": 0,
+			"simSeconds": 5.0,
+			"supportedEye": false,
+			"visibleCounts": {
+				"allVisibleCars": 7,
+				"committedPedestrians": 0,
+				"localWalkers": 4,
+				"movingLower": 1,
+				"movingUpper": 4,
+				"waitingUpper": 0
+			}
+		},
+		{
+			"eye": [
+				525.5,
+				-14.4843006134033,
+				271.0
+			],
+			"localPedestrianTotal": 13,
+			"localVehicleTotal": 14,
+			"name": "02-live-upper-traffic",
+			"pedestrianViolations": 0,
+			"signalGroup": 0,
+			"signalState": 0,
+			"signalViolations": 0,
+			"simSeconds": 5.5,
+			"supportedEye": true,
+			"visibleCounts": {
+				"allVisibleCars": 5,
+				"committedPedestrians": 0,
+				"localWalkers": 3,
+				"movingLower": 0,
+				"movingUpper": 3,
+				"waitingUpper": 2
+			}
+		},
+		{
+			"eye": [
+				536.831115722656,
+				-16.4464130401611,
+				325.371826171875
+			],
+			"localPedestrianTotal": 13,
+			"localVehicleTotal": 14,
+			"name": "03-live-pedestrian-green",
+			"pedestrianViolations": 0,
+			"signalGroup": 4,
+			"signalState": 0,
+			"signalViolations": 0,
+			"simSeconds": 96.5,
+			"supportedEye": true,
+			"visibleCounts": {
+				"allVisibleCars": 3,
+				"committedPedestrians": 3,
+				"localWalkers": 3,
+				"movingLower": 0,
+				"movingUpper": 0,
+				"waitingUpper": 3
+			}
+		}
+	]
+}
