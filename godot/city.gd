@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="50 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="51 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -901,7 +901,12 @@ func bridges():
 	var tactile_mat=island_mat.duplicate();tactile_mat.set_shader_parameter("tactile",true);tactile.material_override=tactile_mat
 	tactile.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var fascia=display_mesh("rubik48_fascia",self,Vector3.ZERO);fascia.material_override=concrete_detail
-	var rail=display_mesh("rubik49_guardrail",structure,Vector3.ZERO)
+	# Actual CAD zebra connections have short continuous curb ramps;
+	# the east railway bridge rail begins beyond the approached crossing.
+	var curbs=display_mesh("rubik51_curb_ramps",plate,Vector3.ZERO)
+	curbs.material_override=island_mat
+	var curb_shape=curbs.mesh.create_trimesh_shape();curb_shape.backface_collision=true;shape(plate,curb_shape,Vector3.ZERO)
+	var rail=display_mesh("rubik51_guardrail",structure,Vector3.ZERO)
 	# Tunnel-mounted luminaires and warm point fill, no shadow-casting light cost.
 	add_rubik49_lights()
 	var signals=preload("res://rubik49_signals.gd").new();signals.name="RubikSignals";add_child(signals)

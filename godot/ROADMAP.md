@@ -3,6 +3,9 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
+## Pracovní etapa 51 – návaznosti všech směrů a pěších tras Rubikovy
+Celá fyzická matice 14 jízdních směrů/pruhů a přístupů, CAD směry zeber, souvislé pěší trasy, opravené zábradlí u jižního mostu. Po opakovaných regresích čistý ZIP import a skutečné grafické snímky; před vydáním ověřit, že nedošlo k regresím.
+
 ## Pracovní etapa 50 – dokumentace a fyzická kontrola Rubikovy
 Prioritou jsou všechny směry na horní i dolní úrovni, skutečné odbočení, průjezdy automobilem a motocyklem, pěší přechody, souvislá kolizní podlaha, bezpečné zábradlí, portály bez děr a geometrie podle veřejné dokumentace M7. Stabilní větev až po úplné kontrole. Vyhledávat rovněž stavební dokumentaci estakády I/48 a dalších městských staveb.
 
