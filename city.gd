@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="49 • RUBIKOVA 31.12.2026"
+const BUILD_LABEL="51 • RUBIKOVA 31.12.2026"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -859,15 +859,21 @@ func bridges():
 	var plate=StaticBody3D.new();plate.name="RubikLegacyPlate";plate.collision_layer=5;add_child(plate)
 	var surface=display_mesh("rubik48_plate",plate,Vector3.ZERO)
 	mat.set_shader_parameter("rubik_asphalt",surface.mesh.surface_get_material(0).albedo_texture)
+	var markmask=Image.new();assert(markmask.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/rubik50_mark_mask.fm"))==OK)
+	mat.set_shader_parameter("rubik_mark_mask",ImageTexture.create_from_image(markmask))
 	var exact_shape=surface.mesh.create_trimesh_shape();exact_shape.backface_collision=true;shape(plate,exact_shape,Vector3.ZERO)
 	var structure=StaticBody3D.new();structure.name="RubikLegacyStructures";add_child(structure)
-	var walls=display_mesh("rubik49_structures",structure,Vector3.ZERO)
+	var walls=display_mesh("rubik50_structures",structure,Vector3.ZERO)
 	# Grey mineral texture interpreted from the provided street-level reference.
 	# Only retaining walls and the underside are changed, not original curbs/rails.
 	var concrete_detail=ShaderMaterial.new();concrete_detail.shader=preload("res://rubik49_concrete.gdshader")
 	for index in [0,1,4,5]:walls.set_surface_override_material(index,concrete_detail)
 	var dark_soffit=concrete_detail.duplicate();dark_soffit.set_shader_parameter("soffit",true)
-	walls.set_surface_override_material(14,dark_soffit)
+	walls.set_surface_override_material(13,dark_soffit)
+	var joins=display_mesh("rubik50_portal_joins",structure,Vector3.ZERO);joins.material_override=concrete_detail
+	var joins_shape=joins.mesh.create_trimesh_shape();joins_shape.backface_collision=true;shape(structure,joins_shape,Vector3.ZERO)
+	var shoulder=display_mesh("rubik50_shoulders",structure,Vector3.ZERO);shoulder.material_override=concrete_detail
+	shoulder.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	display_mesh("rubik48_lower_details",self,Vector3.ZERO)
 	# Exact original top plus orthophoto-traced paving and road paint.
 	# Gap infill is a physical continuation of the upper road; paint is visual only.
@@ -875,9 +881,17 @@ func bridges():
 	var infill_shape=infill.mesh.create_trimesh_shape();infill_shape.backface_collision=true;shape(plate,infill_shape,Vector3.ZERO)
 	var extra=display_mesh("rubik49_extra_top",plate,Vector3.ZERO)
 	var extra_shape=extra.mesh.create_trimesh_shape();extra_shape.backface_collision=true;shape(plate,extra_shape,Vector3.ZERO)
-	var traced_surface=display_mesh("rubik49_surface",self,Vector3.ZERO)
+	# Exact municipal design slab perimeter and verified pavement support.
+	var repair=display_mesh("rubik50_top_repair",plate,Vector3.ZERO)
+	var repair_shape=repair.mesh.create_trimesh_shape();repair_shape.backface_collision=true;shape(plate,repair_shape,Vector3.ZERO)
+	var continuous=ConcavePolygonShape3D.new();continuous.backface_collision=true
+	continuous.set_faces(FileAccess.get_file_as_bytes("res://world/rubik50_safety_floor.fm").to_vector3_array())
+	shape(plate,continuous,Vector3.ZERO)
+	var side_closure=display_mesh("rubik50_side_closure",structure,Vector3.ZERO);side_closure.material_override=concrete_detail
+	var side_shape=side_closure.mesh.create_trimesh_shape();side_shape.backface_collision=true;shape(structure,side_shape,Vector3.ZERO)
+	var traced_surface=display_mesh("rubik52_surface",self,Vector3.ZERO)
 	traced_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var traced_paint=display_mesh("rubik49_paint",self,Vector3.ZERO)
+	var traced_paint=display_mesh("rubik50_cad_paint",self,Vector3.ZERO)
 	traced_paint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var islands=display_mesh("rubik49_islands",plate,Vector3.ZERO)
 	var island_mat=ShaderMaterial.new();island_mat.shader=preload("res://rubik49_island.gdshader")
@@ -887,12 +901,17 @@ func bridges():
 	var tactile_mat=island_mat.duplicate();tactile_mat.set_shader_parameter("tactile",true);tactile.material_override=tactile_mat
 	tactile.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var fascia=display_mesh("rubik48_fascia",self,Vector3.ZERO);fascia.material_override=concrete_detail
-	var rail=display_mesh("rubik49_guardrail",structure,Vector3.ZERO)
+	# Actual CAD zebra connections have short continuous curb ramps;
+	# the east railway bridge rail begins beyond the approached crossing.
+	var curbs=display_mesh("rubik51_curb_ramps",plate,Vector3.ZERO)
+	curbs.material_override=island_mat
+	var curb_shape=curbs.mesh.create_trimesh_shape();curb_shape.backface_collision=true;shape(plate,curb_shape,Vector3.ZERO)
+	var rail=display_mesh("rubik51_guardrail",structure,Vector3.ZERO)
 	# Tunnel-mounted luminaires and warm point fill, no shadow-casting light cost.
 	add_rubik49_lights()
 	var signals=preload("res://rubik49_signals.gd").new();signals.name="RubikSignals";add_child(signals)
 	var rail_shape=rail.mesh.create_trimesh_shape();rail_shape.backface_collision=true;shape(structure,rail_shape,Vector3.ZERO)
-	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik49_structure_collision.fm").to_vector3_array()
+	var wall_faces=FileAccess.get_file_as_bytes("res://world/rubik50_structure_collision.fm").to_vector3_array()
 	assert(wall_faces.size()>0 and wall_faces.size()%3==0)
 	var wall_collision=ConcavePolygonShape3D.new();wall_collision.backface_collision=true;wall_collision.set_faces(wall_faces);shape(structure,wall_collision,Vector3.ZERO)
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/rubik_piers.fm"))

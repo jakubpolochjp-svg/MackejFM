@@ -1,0 +1,141 @@
+{
+  "engine": "4.7.2 stable Linux headless, isolated traffic-free actual player/car/motorcycle motion",
+  "scope": "Ten upper movements, four lower tunnel lane stretches, ten pedestrian crossings both directions; each 30/60Hz. Extended full ramp segments, connected pedestrian approaches, graphical target GPU and Windows still to verify.",
+  "tests": {
+    "car": [
+      "MOVE car N_to_S 171/173 m 87.9574872795492 lateral 0.28689348697662 height 0.14999961853027 side 0 PASS true end (552.222, -18.90616, 342.0681)",
+      "MOVE car N_to_E 162/164 m 83.4885951075703 lateral 0.28809335827827 height 0.14999961853027 side 0 PASS true end (580.7806, -17.79996, 293.1308)",
+      "MOVE car N_to_W 118/120 m 60.3190510666464 lateral 0.28678601980209 height 0.14999961853027 side 0 PASS true end (480.0431, -17.85494, 302.5577)",
+      "MOVE car S_to_N 170/172 m 87.7019006283954 lateral 0.28543394804001 height 0.14999961853027 side 0 PASS true end (527.1992, -15.75747, 259.5572)",
+      "MOVE car S_to_W 198/200 m 102.035122433444 lateral 0.28626397252083 height 0.14999961853027 side 0 PASS true end (482.1099, -17.82812, 305.781)",
+      "MOVE car S_to_E 170/172 m 87.2354483607924 lateral 0.28872141242027 height 0.14999961853027 side 0 PASS true end (599.9598, -18.13692, 289.2462)",
+      "MOVE car W_to_N 183/185 m 94.7771791116102 lateral 0.28602007031441 height 0.14999961853027 side 0 PASS true end (527.1996, -15.7576, 259.5592)",
+      "MOVE car W_to_S 112/114 m 56.4463899580296 lateral 0.49960029125214 height 0.14999961853027 side 0 PASS true end (552.2237, -18.90632, 342.071)",
+      "MOVE car E_to_N 142/144 m 71.5941202901304 lateral 0.28657895326614 height 0.14999961853027 side 0 PASS true end (527.1649, -15.75834, 259.579)",
+      "MOVE car E_to_S 202/204 m 104.358453035122 lateral 0.28812053799629 height 0.14999961853027 side 0 PASS true end (552.2167, -18.90487, 342.0506)",
+      "MOVE car lower_166981679_-1.6 32/34 m 39.4269249327481 lateral 0.62471467256546 height 0.14999961853027 side 0 PASS true end (517.7688, -23.55472, 297.529)",
+      "MOVE car lower_166981679_+1.6 32/34 m 39.4270720761269 lateral 0.62523806095123 height 0.14999961853027 side 0 PASS true end (518.9359, -23.55472, 300.5086)",
+      "MOVE car lower_166981685_-1.6 32/34 m 39.1914031850174 lateral 0.62187087535858 height 0.14999961853027 side 0 PASS true end (556.4989, -23.49766, 293.6671)",
+      "MOVE car lower_166981685_+1.6 32/34 m 39.2284498061053 lateral 0.62137597799301 height 0.14999961853027 side 0 PASS true end (555.3705, -23.49759, 290.6717)",
+      "MOVEMENT MATRIX car passed 14 m 993.187597271288 failed []"
+    ],
+    "motorcycle": [
+      "MOVE motorcycle N_to_S 171/173 m 87.9325971137732 lateral 0.27925145626068 height 0.14999961853027 side 0 PASS true end (552.2025, -18.85844, 342.0478)",
+      "MOVE motorcycle N_to_E 162/164 m 83.4351973102894 lateral 0.27910086512566 height 0.14999961853027 side 0 PASS true end (580.7719, -17.79285, 293.1333)",
+      "MOVE motorcycle N_to_W 118/120 m 60.2918430846184 lateral 0.27914717793465 height 0.14999961853027 side 0 PASS true end (480.0359, -17.81578, 302.5582)",
+      "MOVE motorcycle S_to_N 170/172 m 87.7114445294719 lateral 0.2897452712059 height 0.14999961853027 side 0 PASS true end (527.1965, -15.73818, 259.5375)",
+      "MOVE motorcycle S_to_W 198/200 m 101.98804655904 lateral 0.28543093800545 height 0.14999961853027 side 0 PASS true end (482.1089, -17.79061, 305.7822)",
+      "MOVE motorcycle S_to_E 170/172 m 87.1855267824139 lateral 0.27808052301407 height 0.14999961853027 side 0 PASS true end (599.9742, -18.11061, 289.2422)",
+      "MOVE motorcycle W_to_N 183/185 m 94.7291440374684 lateral 0.29059892892838 height 0.14999961853027 side 0 PASS true end (527.2067, -15.73992, 259.5722)",
+      "MOVE motorcycle W_to_S 112/114 m 56.2656663123053 lateral 0.29111438989639 height 0.14999961853027 side 0 PASS true end (552.2021, -18.85836, 342.0466)",
+      "MOVE motorcycle E_to_N 142/144 m 71.5555268749595 lateral 0.2832944393158 height 0.14999961853027 side 0 PASS true end (527.1804, -15.73932, 259.5682)",
+      "MOVE motorcycle E_to_S 202/204 m 104.333983182441 lateral 0.28470855951309 height 0.14999961853027 side 0 PASS true end (552.2095, -18.85988, 342.0685)",
+      "MOVE motorcycle lower_166981679_-1.6 32/34 m 39.401205454953 lateral 0.62571829557419 height 0.14999961853027 side 0 PASS true end (517.7928, -23.55354, 297.5197)",
+      "MOVE motorcycle lower_166981679_+1.6 32/34 m 39.4013971094973 lateral 0.62461256980896 height 0.14999961853027 side 0 PASS true end (518.9599, -23.55354, 300.4994)",
+      "MOVE motorcycle lower_166981685_-1.6 32/34 m 39.2031884421594 lateral 0.62076717615128 height 0.14999961853027 side 0 PASS true end (556.5096, -23.49649, 293.6622)",
+      "MOVE motorcycle lower_166981685_+1.6 32/34 m 39.2016377858818 lateral 0.62091547250748 height 0.14999961853027 side 0 PASS true end (555.3456, -23.49663, 290.6818)",
+      "MOVEMENT MATRIX motorcycle passed 14 m 992.636404579272 failed []"
+    ],
+    "walk": [
+      "WALK NW_outer reverse false 26/28 m 6.23707250505686 side 0 yerr 0.1200008392334 PASS true end (515.4829, -16.49864, 280.501)",
+      "WALK NW_outer reverse true 26/28 m 6.23324089497328 side 0 yerr 0.1200008392334 PASS true end (510.106, -16.5116, 278.0498)",
+      "WALK N_main reverse false 53/55 m 12.9778302051127 side 0 yerr 0.1200008392334 PASS true end (536.8224, -16.5915, 278.5178)",
+      "WALK N_main reverse true 53/55 m 12.9901319295168 side 0 yerr 0.1200008392334 PASS true end (524.6842, -16.58628, 281.9859)",
+      "WALK NE_outer reverse false 23/25 m 5.59230476245284 side 0 yerr 0.1200008392334 PASS true end (543.7401, -16.58128, 272.6005)",
+      "WALK NE_outer reverse true 23/25 m 5.59370866417885 side 0 yerr 0.1200008392334 PASS true end (538.6995, -16.44122, 271.1854)",
+      "WALK NW_inner reverse false 19/21 m 4.59799227118492 side 0 yerr 0.1200008392334 PASS true end (524.6052, -16.86688, 289.3174)",
+      "WALK NW_inner reverse true 19/21 m 4.60684856027365 side 0 yerr 0.1200008392334 PASS true end (520.4177, -17.0836, 288.6395)",
+      "WALK NE_inner reverse false 22/24 m 5.3488500751555 side 0 yerr 0.1200008392334 PASS true end (543.0103, -16.83974, 280.1751)",
+      "WALK NE_inner reverse true 22/24 m 5.30834318697453 side 0 yerr 0.1200008392334 PASS true end (540.7868, -16.89482, 284.6295)",
+      "WALK SW_inner reverse false 18/20 m 4.28483058139682 side 0 yerr 0.1200008392334 PASS true end (530.6689, -17.43443, 304.7936)",
+      "WALK SW_inner reverse true 18/20 m 4.28467381000519 side 0 yerr 0.1200008392334 PASS true end (528.3464, -17.51229, 308.0026)",
+      "WALK SE_inner reverse false 16/18 m 3.83689950406551 side 0 yerr 0.1200008392334 PASS true end (549.4894, -17.49911, 299.4015)",
+      "WALK SE_inner reverse true 16/18 m 3.83621514961123 side 0 yerr 0.1200008392334 PASS true end (546.1817, -17.40586, 298.2374)",
+      "WALK SW_outer reverse false 20/22 m 4.89956491068006 side 0 yerr 0.1200008392334 PASS true end (533.2458, -17.89992, 319.0821)",
+      "WALK SW_outer reverse true 20/22 m 4.89911475032568 side 0 yerr 0.1200008392334 PASS true end (528.7982, -17.78121, 318.0947)",
+      "WALK S_main reverse false 53/55 m 12.9980335980654 side 0 yerr 0.1200008392334 PASS true end (547.501, -17.77682, 307.8805)",
+      "WALK S_main reverse true 53/55 m 12.995174869895 side 0 yerr 0.1200008392334 PASS true end (535.4376, -17.65406, 311.7343)",
+      "WALK SE_outer reverse false 23/25 m 5.5107382312417 side 0 yerr 0.1200008392334 PASS true end (555.457, -17.84428, 306.8829)",
+      "WALK SE_outer reverse true 23/25 m 5.5111842751503 side 0 yerr 0.1200008392334 PASS true end (552.5582, -17.96008, 311.1627)",
+      "MOVEMENT MATRIX walk passed 20 m 132.542752735317 failed []"
+    ],
+    "support": [
+      "SUPPORT probes 11207 missing 0 deviations over .45m 0 maxhit 0.07888412475586 light poles removed 6"
+    ],
+    "30-car": [
+      "MOVE car N_to_S 171/173 m 87.932079507038 lateral 0.28208819031715 height 0.14999961853027 side 0 PASS true end (552.216, -18.90426, 342.0399)",
+      "MOVE car N_to_E 162/164 m 83.5030514979735 lateral 0.28133770823479 height 0.14999961853027 side 0 PASS true end (580.8009, -17.80021, 293.1245)",
+      "MOVE car N_to_W 118/120 m 60.3297512955032 lateral 0.28244933485985 height 0.14999961853027 side 0 PASS true end (480.0286, -17.85578, 302.5617)",
+      "MOVE car S_to_N 170/172 m 87.7437315415591 lateral 0.27441558241844 height 0.14999961853027 side 0 PASS true end (527.1868, -15.75504, 259.5182)",
+      "MOVE car S_to_W 198/200 m 102.038322915789 lateral 0.28624561429024 height 0.14999961853027 side 0 PASS true end (482.1032, -17.82855, 305.7849)",
+      "MOVE car S_to_E 170/172 m 87.2524992534891 lateral 0.28082996606827 height 0.14999961853027 side 0 PASS true end (599.9852, -18.13795, 289.2379)",
+      "MOVE car W_to_N 183/185 m 94.8438799949363 lateral 0.28781232237816 height 0.14999961853027 side 0 PASS true end (527.1792, -15.75338, 259.4929)",
+      "MOVE car W_to_S 112/114 m 56.4246583958156 lateral 0.46731355786324 height 0.14999961853027 side 0 PASS true end (552.2253, -18.90624, 342.0696)",
+      "MOVE car E_to_N 142/144 m 71.653274693992 lateral 0.27228221297264 height 0.14999961853027 side 0 PASS true end (527.1487, -15.7541, 259.5097)",
+      "MOVE car E_to_S 202/204 m 104.430353860836 lateral 0.27394330501556 height 0.14999961853027 side 0 PASS true end (552.241, -18.90969, 342.1197)",
+      "MOVE car lower_166981679_-1.6 32/34 m 39.3941997708753 lateral 0.62476450204849 height 0.14999961853027 side 0 PASS true end (517.7993, -23.55466, 297.517)",
+      "MOVE car lower_166981679_+1.6 32/34 m 39.3962049921975 lateral 0.62391924858093 height 0.14999961853027 side 0 PASS true end (518.9647, -23.55471, 300.4973)",
+      "MOVE car lower_166981685_-1.6 32/34 m 39.220088167116 lateral 0.62023460865021 height 0.14999961853027 side 0 PASS true end (556.5256, -23.49763, 293.6566)",
+      "MOVE car lower_166981685_+1.6 32/34 m 39.2187845660374 lateral 0.62098342180252 height 0.14999961853027 side 0 PASS true end (555.3617, -23.4976, 290.6757)",
+      "MOVEMENT MATRIX car passed 14 m 993.380880453158 failed []"
+    ],
+    "30-motorcycle": [
+      "MOVE motorcycle N_to_S 171/173 m 88.0093952426687 lateral 0.28674077987671 height 0.14999961853027 side 0 PASS true end (552.2349, -18.86353, 342.1179)",
+      "MOVE motorcycle N_to_E 162/164 m 83.4105019820854 lateral 0.2890168428421 height 0.14999961853027 side 0 PASS true end (580.7549, -17.79269, 293.1385)",
+      "MOVE motorcycle N_to_W 118/120 m 60.2951421514153 lateral 0.28908097743988 height 0.14999961853027 side 0 PASS true end (480.0302, -17.81594, 302.559)",
+      "MOVE motorcycle S_to_N 170/172 m 87.7476456267759 lateral 0.26435068249702 height 0.14999961853027 side 0 PASS true end (527.1862, -15.73659, 259.5038)",
+      "MOVE motorcycle S_to_W 198/200 m 101.982833364047 lateral 0.26757997274399 height 0.14999961853027 side 0 PASS true end (482.1092, -17.79061, 305.783)",
+      "MOVE motorcycle S_to_E 170/172 m 87.1998231196776 lateral 0.26703742146492 height 0.14999961853027 side 0 PASS true end (600.0032, -18.11175, 289.2327)",
+      "MOVE motorcycle W_to_N 183/185 m 94.7967754406855 lateral 0.26795288920403 height 0.14999961853027 side 0 PASS true end (527.1864, -15.73661, 259.504)",
+      "MOVE motorcycle W_to_S 112/114 m 56.331953657791 lateral 0.27656552195549 height 0.14999961853027 side 0 PASS true end (552.2325, -18.86299, 342.1108)",
+      "MOVE motorcycle E_to_N 142/144 m 71.5708761438727 lateral 0.28078186511993 height 0.14999961853027 side 0 PASS true end (527.1758, -15.73829, 259.5449)",
+      "MOVE motorcycle E_to_S 202/204 m 104.35058436729 lateral 0.28088825941086 height 0.14999961853027 side 0 PASS true end (552.2231, -18.86109, 342.0836)",
+      "MOVE motorcycle lower_166981679_-1.6 32/34 m 39.4327913848683 lateral 0.62489825487137 height 0.14999961853027 side 0 PASS true end (517.7634, -23.55356, 297.5312)",
+      "MOVE motorcycle lower_166981679_+1.6 32/34 m 39.4332092544064 lateral 0.62432104349136 height 0.14999961853027 side 0 PASS true end (518.9303, -23.55356, 300.5111)",
+      "MOVE motorcycle lower_166981685_-1.6 32/34 m 39.1903931051493 lateral 0.62124162912369 height 0.14999961853027 side 0 PASS true end (556.4979, -23.49612, 293.6674)",
+      "MOVE motorcycle lower_166981685_+1.6 32/34 m 39.1890771556646 lateral 0.6205632686615 height 0.14999961853027 side 0 PASS true end (555.334, -23.49612, 290.6864)",
+      "MOVEMENT MATRIX motorcycle passed 14 m 992.941001996398 failed []"
+    ],
+    "30-walk": [
+      "WALK NW_outer reverse false 26/28 m 6.271130181849 side 0 yerr 0.1200008392334 PASS true end (515.514, -16.49886, 280.5148)",
+      "WALK NW_outer reverse true 26/28 m 6.26239471882582 side 0 yerr 0.1200008392334 PASS true end (510.0795, -16.49804, 278.0377)",
+      "WALK N_main reverse false 53/55 m 12.9774573221803 side 0 yerr 0.1200008392334 PASS true end (536.8222, -16.59151, 278.5182)",
+      "WALK N_main reverse true 53/55 m 12.9831065833569 side 0 yerr 0.1200008392334 PASS true end (524.6908, -16.58598, 281.9834)",
+      "WALK NE_outer reverse false 23/25 m 5.6320526599884 side 0 yerr 0.1200008392334 PASS true end (543.7783, -16.58172, 272.6113)",
+      "WALK NE_outer reverse true 23/25 m 5.63195990025997 side 0 yerr 0.1200008392334 PASS true end (538.6627, -16.44005, 271.175)",
+      "WALK NW_inner reverse false 19/21 m 4.64103488624096 side 0 yerr 0.1200008392334 PASS true end (524.6476, -16.86661, 289.3245)",
+      "WALK NW_inner reverse true 19/21 m 4.64717575162649 side 0 yerr 0.1200008392334 PASS true end (520.3779, -17.08967, 288.6328)",
+      "WALK NE_inner reverse false 22/24 m 5.39001171290874 side 0 yerr 0.1200008392334 PASS true end (543.0286, -16.83948, 280.1383)",
+      "WALK NE_inner reverse true 22/24 m 5.30872488766909 side 0 yerr 0.1200008392334 PASS true end (540.7865, -16.89484, 284.6298)",
+      "WALK SW_inner reverse false 18/20 m 4.24563433229923 side 0 yerr 0.1200008392334 PASS true end (530.6462, -17.43546, 304.8255)",
+      "WALK SW_inner reverse true 18/20 m 4.24604685604572 side 0 yerr 0.1200008392334 PASS true end (528.3685, -17.51285, 307.971)",
+      "WALK SE_inner reverse false 16/18 m 3.8366042599082 side 0 yerr 0.1200008392334 PASS true end (549.4891, -17.49911, 299.4016)",
+      "WALK SE_inner reverse true 16/18 m 3.8366042971611 side 0 yerr 0.1200008392334 PASS true end (546.1814, -17.4058, 298.2371)",
+      "WALK SW_outer reverse false 20/22 m 4.89745304733515 side 0 yerr 0.1200008392334 PASS true end (533.2438, -17.89985, 319.0814)",
+      "WALK SW_outer reverse true 20/22 m 4.89851892739534 side 0 yerr 0.1200008392334 PASS true end (528.7987, -17.78121, 318.095)",
+      "WALK S_main reverse false 53/55 m 13.0309168696404 side 0 yerr 0.1200008392334 PASS true end (547.5323, -17.77686, 307.8704)",
+      "WALK S_main reverse true 53/55 m 13.0288640409708 side 0 yerr 0.1200008392334 PASS true end (535.4053, -17.65359, 311.7441)",
+      "WALK SE_outer reverse false 23/25 m 5.55062639713287 side 0 yerr 0.1200008392334 PASS true end (555.4789, -17.84317, 306.8496)",
+      "WALK SE_outer reverse true 23/25 m 5.55145461857319 side 0 yerr 0.1200008392334 PASS true end (552.5359, -17.96143, 311.1962)",
+      "MOVEMENT MATRIX walk passed 20 m 132.867772251368 failed []"
+    ],
+    "test_rubik50_tunnel": [
+      "PASS 16 continuous portal wall collision rays; central island signal poles absent"
+    ],
+    "test_rubik49_islands": [
+      "ISLAND west 21/23 6.69613534212112 side 0",
+      "ISLAND east 20/22 6.24246522039175 side 0",
+      "PASS two raised island walks 12.9386005625129m; 45 floor and edge barrier rays at 60 Hz"
+    ],
+    "test_rubik48": [
+      "RUBIK 0 progress 31/34 distance 38.187247519847 contacts 0 elevation difference 0.11666679382324 airborne 2 car (519.5063, -23.55291, 298.5657)",
+      "RUBIK 1 progress 31/34 distance 37.9519273876213 contacts 0 elevation difference 0.05985260009766 airborne 0 car (554.7631, -23.49965, 292.6275)",
+      "RUBIK 2 progress 117/120 distance 164.647356261266 contacts 0 elevation difference 0.12269020080566 airborne 0 car (574.9902, -21.82175, 393.8746)",
+      "RUBIK 3 progress 117/120 distance 166.094501720858 contacts 0 elevation difference 0.13781929016113 airborne 0 car (516.7943, -14.9393, 243.1968)",
+      "PASS Rubik upper connection and lower tunnel in both directions; 4 routes, 406.881032889592 m actual movement, rate 60"
+    ],
+    "test_rubik48_train": [
+      "PASS Rubik railway actual train both ways; clearance checks 231 roof 4.02500009536743 road surface above 5.70309066772461 m"
+    ]
+  }
+}

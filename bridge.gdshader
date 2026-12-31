@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+uniform sampler2D rubik_mark_mask : filter_linear, repeat_disable;
 uniform sampler2D rubik_asphalt : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec2 world_xz;
 varying float world_y;
@@ -18,7 +19,10 @@ void fragment(){
 	float edge_distance=min(min(pp.x,1114.-pp.x),min(pp.y+110.,750.-pp.y));
 	float ext_corridor=1.-smoothstep(68.,88.,abs(pp.x-mix(472.,585.,step(634.,pp.y))));
 	float in_original=step(0.,pp.y)*step(pp.y,634.);
-	float traced=smoothstep(-6.,15.,edge_distance)*step(-21.1,world_y)*max(in_original,ext_corridor);
+	vec2 maskuv=(world_xz-vec2(470.,220.))/160.;
+	float mask_inside=step(0.,maskuv.x)*step(maskuv.x,1.)*step(0.,maskuv.y)*step(maskuv.y,1.);
+	float cad_mask=texture(rubik_mark_mask,clamp(maskuv,vec2(0.),vec2(1.))).r*mask_inside;
+	float traced=max(smoothstep(-6.,15.,edge_distance)*max(in_original,ext_corridor),cad_mask)*step(-22.0,world_y);
 	ALBEDO=mix(asphalt,mix(vec3(.89,.86,.75),vec3(.9,.9,.88),local_weight),max(margin,dash)*(1.-traced));
 	ROUGHNESS=.78;
 }
