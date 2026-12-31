@@ -1,0 +1,81 @@
+{
+  "source": "Original stage77 actual close-up reveals small green terrain artifact within red upper paving. Same actual camera physical probes and existing source triangle heights. Original game SFX for two existing pedestrian signal heads.",
+  "mask": {
+    "sourceSHA256": "67ffb85d434ce17390efbc6582e5af01b0427eb7f791f538757994c3383f845e",
+    "maskSHA256": "c3832d46560f8002ccca29e36ed803894f7b07294a9f7043f121c4d05f4b0b86",
+    "triangles": 1405,
+    "cellSizeM": 0.0625,
+    "centerCoverageM2": 179.42578125,
+    "conservativeCoverageM2": 175.48046875,
+    "coveragePixels": 44923,
+    "heightQuantizationM": 0.00009155413138017853,
+    "greenCutoutRelativeHeightM": [
+      -0.004,
+      0.04
+    ],
+    "geometryUnchanged": true,
+    "collisionUnchanged": true
+  },
+  "baselineActualGraphical": {
+    "run": 52906808637,
+    "job": 163794465782,
+    "file": "07-mast-northMain.jpg",
+    "sha256": "6415ba2099e27b761f8c76f4ad9ae70f075a4b5a9901eadd82f650a3f4dcd584",
+    "interiorROI": {
+      "xyxy": [
+        730,
+        480,
+        850,
+        520
+      ],
+      "green5_12": 90,
+      "green15": 61
+    },
+    "outerVerge": {
+      "xyxy": [
+        570,
+        525,
+        650,
+        575
+      ],
+      "green5_12": 1676,
+      "green15": 1574
+    }
+  },
+  "audio": {
+    "sourcePositions": [
+      [
+        549.233,
+        -15.37168,
+        306.986
+      ],
+      [
+        542.603,
+        -14.10412,
+        269.002
+      ]
+    ],
+    "maxDistanceM": 18,
+    "verticalGateM": 3,
+    "gameWaitIntervalS": 1.2,
+    "gameWalkIntervalS": 0.38,
+    "notRealSignalCadence": true,
+    "waitRMS": 0.12578714475928,
+    "waitPeak": 9415,
+    "walkRMS": 0.12105004548543,
+    "walkPeak": 9489,
+    "bankClips": 22,
+    "emitters": 17,
+    "actualGameTests": [
+      30,
+      60
+    ],
+    "waitPulses3s": 3,
+    "walkPulses3s": 8,
+    "pcmTest": "PASS",
+    "trafficMixTest": "PASS",
+    "audioRouting": "PASS, actual speaker listening not verified"
+  },
+  "localActualCheck": "CHECK true",
+  "pending": "Exact standalone ZIP, real graphical A/B and complete physical matrix. Stable stage77 unchanged."
+}

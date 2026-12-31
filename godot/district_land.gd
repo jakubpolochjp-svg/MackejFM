@@ -36,6 +36,20 @@ func initialize(loader):
 		mat.set_shader_parameter("rubik_shoulder_origin",Vector2(shoulder_report.originXZ[0],shoulder_report.originXZ[1]))
 		mat.set_shader_parameter("rubik_shoulder_size",Vector2(shoulder_report.sizeM[0],shoulder_report.sizeM[1]))
 		mat.set_shader_parameter("rubik_shoulder_enabled",true)
+	# Conservative original upper-paving material mask; exact source and
+	# generated mask hashes ensure no cutout with a stale surface.
+	if FileAccess.file_exists("res://world/rubik78_upper_paving_mask.fm"):
+		var paving_report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik78_upper_paving_mask_qa.json"))
+		assert(FileAccess.get_sha256("res://world/rubik52_surface.fm")==paving_report.surfaceSHA256)
+		assert(FileAccess.get_sha256("res://world/rubik78_upper_paving_mask.fm")==paving_report.maskSHA256)
+		var paving_mask=Image.new();assert(paving_mask.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/rubik78_upper_paving_mask.fm"))==OK)
+		mat.set_shader_parameter("rubik_upper_paving_mask",ImageTexture.create_from_image(paving_mask))
+		mat.set_shader_parameter("rubik_upper_paving_origin",Vector2(paving_report.originXZ[0],paving_report.originXZ[1]))
+		mat.set_shader_parameter("rubik_upper_paving_size",Vector2(paving_report.sizeM[0],paving_report.sizeM[1]))
+		mat.set_shader_parameter("rubik_upper_height_base",paving_report.heightBaseM)
+		mat.set_shader_parameter("rubik_upper_height_range",paving_report.heightRangeM)
+		mat.set_shader_parameter("rubik_upper_paving_enabled",true)
+
 
 	high=loader.mesh("region2")
 	low=loader.mesh("region6")

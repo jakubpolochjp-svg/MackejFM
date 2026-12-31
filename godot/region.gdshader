@@ -9,6 +9,13 @@ uniform bool rubik_shoulder_enabled=false;
 uniform sampler2D rubik_shoulder_mask : filter_linear, repeat_disable;
 uniform vec2 rubik_shoulder_origin;
 uniform vec2 rubik_shoulder_size;
+uniform bool rubik_upper_paving_enabled=false;
+uniform sampler2D rubik_upper_paving_mask : filter_nearest, repeat_disable;
+uniform vec2 rubik_upper_paving_origin;
+uniform vec2 rubik_upper_paving_size;
+uniform float rubik_upper_height_base=-20.;
+uniform float rubik_upper_height_range=6.;
+
 varying vec2 world_uv;
 varying float world_height;
 float shoulder_hash(vec3 p){
@@ -41,6 +48,20 @@ void fragment(){
 	ALBEDO=base*mix(vec3(1.),vec3(.69,.91,.56),grass)*(1.+(fleck-.5)*.32*close);
 	ROUGHNESS=.94;
 	surface(world_uv*extent,VIEW,NORMAL,ALBEDO,ROUGHNESS);
+	// Original upper red tiles are already present, but a small piece of
+	// green terrain protruded 5–8 mm above them in the actual render.
+	// Reveal the exact original geometry only inside fully covered texels
+	// (all four corners + center) and near the measured source height.
+	if (rubik_upper_paving_enabled && grass>.03 && world_height>-19.0 && world_height<-15.0){
+		vec2 world_xz=world_uv*extent-vec2(1070.,north);
+		vec2 muv=(world_xz-rubik_upper_paving_origin)/rubik_upper_paving_size;
+		if (all(greaterThanEqual(muv,vec2(0.))) && all(lessThan(muv,vec2(1.)))){
+			vec3 mask_value=texture(rubik_upper_paving_mask,muv).rgb;
+			float encoded=floor(mask_value.g*255.+.5)*256.+floor(mask_value.b*255.+.5);
+			float py=rubik_upper_height_base+encoded/65535.*rubik_upper_height_range;
+			if (mask_value.r>.99 && world_height>=py-.004 && world_height<=py+.040){discard;}
+		}
+	}
 	// Green terrain only inside the exact already-visible paved strip plan,
 	// and only at lower-road elevations. No geometry/collision change.
 	if (rubik_shoulder_enabled && grass>.03 && world_height>-24.6 && world_height<-22.0){

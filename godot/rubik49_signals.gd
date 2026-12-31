@@ -3,6 +3,7 @@ extends Node3D
 # Current real-world adaptive program is not reproduced; two checked mast colliders outside routes.
 var lens_materials=[]
 var ped_lens_materials=[]
+var pedestrian_audio_positions=PackedVector3Array()
 var phase=-1
 var approach=-1
 func _ready():
@@ -69,6 +70,7 @@ func pedestrian_head(stand:Node3D,metal:Material,black:Material,toward:Vector3):
 	var pivot=Node3D.new();pivot.name="PesSignal";stand.add_child(pivot)
 	pivot.position=Vector3(0,2.38,0)
 	pivot.look_at(Vector3(toward.x,pivot.global_position.y,toward.z),Vector3.UP)
+	pedestrian_audio_positions.append(pivot.global_position)
 	var case=BoxMesh.new();case.size=Vector3(.27,.57,.17);case.material=black
 	part(pivot,case,Vector3(0,0,-.045))
 	for j in 2:
