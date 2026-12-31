@@ -1,0 +1,471 @@
+{
+  "candidate": "14ae38139fd05658ccd02b9417f592edca2dbd66",
+  "archiveSHA256": "a3d46aa55960be04a93444169725e3bf9bee0b961092ae0cc2e6e500f20b5841",
+  "runtime": "Exact clean ZIP; Godot 4.7.2, deterministic fixed-fps 60 while actual physics ticks selected independently 30/60. Real renderer mast test separate.",
+  "zipFiles": 4820,
+  "zipCRC": true,
+  "exactGitTree": true,
+  "windowsNames": true,
+  "noCacheOrEXE": true,
+  "mainCheck": true,
+  "currentHeadlessGroupsPassed": 68,
+  "currentGroupRows": [
+    {
+      "test": "test_rubik90_east_floor-60",
+      "result": "PASS",
+      "logSHA256": "6cd86acb24368ca7bcbbf3d54d67b018069d6ed3c8b8d2d1656021f1a66531e4",
+      "lastLine": "RUBIK90 EAST FLOOR 166701 actual rays; upper 166701 bounded low holes []"
+    },
+    {
+      "test": "test_rubik90_east_paint-60",
+      "result": "PASS",
+      "logSHA256": "fe08b29b432dca2fc67ed77eccc648eb82405ae2bf0756ab13cf4aefaf79e401",
+      "lastLine": "RUBIK90 EAST CAD 717 vertices, 233 changed, 4 numerical points, height 0.03194999694824..0.03204536437988 delta xz 0.0 failures []"
+    },
+    {
+      "test": "test_rubik90_east_gap-30",
+      "result": "PASS",
+      "logSHA256": "a53d1a1bd55c8c3d0bb39dffa8cc16caba098159d1341061a10cece26c87df31",
+      "lastLine": "RUBIK90 EAST GAP MATRIX 30 stations 14 walks 22 original barrier stops 5 unchanged curb descents 1 drop/frame 0.33749580383301 air 3 failures []"
+    },
+    {
+      "test": "test_rubik90_east_gap-60",
+      "result": "PASS",
+      "logSHA256": "41324395ee8070ceb670e6016e3a8df3820f4313db9391e5635308d59706fe8c",
+      "lastLine": "RUBIK90 EAST GAP MATRIX 60 stations 14 walks 22 original barrier stops 5 unchanged curb descents 1 drop/frame 0.33747100830078 air 6 failures []"
+    },
+    {
+      "test": "test_rubik70_original_support-60",
+      "result": "PASS",
+      "logSHA256": "f60f10f476f20cd5613c3051a1e3942ea8f4e53ed16f558eb8e63f1c3b0b5eff",
+      "lastLine": "ORIGINAL SUPPORT MATRIX 10612 failures 0 examples []"
+    },
+    {
+      "test": "test_rubik71_held_support-60",
+      "result": "PASS",
+      "logSHA256": "5765f89b271df5402dac3299c45c033cd0c1267dd6cf173540dcde2548fc21d1",
+      "lastLine": "HELD ASPHALT SUPPORT MATRIX 428 failures 0 examples []"
+    },
+    {
+      "test": "test_rubik71_three_held_undersides-60",
+      "result": "PASS",
+      "logSHA256": "aa06ac200aa09b1727208a4721a872fc4a57a685a2a5d99a4db7593cfb3284ea",
+      "lastLine": "THREE HELD UNDERSIDES 165 actual upper support rays max delta 0.00000305175781 failures []"
+    },
+    {
+      "test": "test_rubik61_joints-60",
+      "result": "PASS",
+      "logSHA256": "a20dda8b529bcecbe146699a29fd9feb948cb2345eda895305bb80261f90e6a5",
+      "lastLine": "RUBIK JOINTS 49 floors [49, 49] wall rays max design delta 0.58540476455376 unmatched [] failures []"
+    },
+    {
+      "test": "test_rubik90_inner_gap-30",
+      "result": "PASS",
+      "logSHA256": "bfa7c37f6d6c02a7ed309e4e7848ff0c57073bea29c8f14bc3a9e28dfdff54b3",
+      "lastLine": "RUBIK90 GAP MATRIX 30 stations 34 walks 68 drop/frame 0.09990692138672 air 2 failures []"
+    },
+    {
+      "test": "test_rubik90_inner_gap-60",
+      "result": "PASS",
+      "logSHA256": "e8e046dbbf5586fbb071973f48aa2a400e101d0d65c7ba9653cb767f6b67bf76",
+      "lastLine": "RUBIK90 GAP MATRIX 60 stations 34 walks 68 drop/frame 0.0996265411377 air 5 failures []"
+    },
+    {
+      "test": "test_rubik90_south_walk-30",
+      "result": "PASS",
+      "logSHA256": "2f4dde7c4822f7273a5b78b62bb3180fb80fbe5e289253f8b5ea2079881b8ea1",
+      "lastLine": "SOUTH WALK90 MATRIX 30 rays 140 max step 0.10405158996582 walks 6 barriers 3 failures []"
+    },
+    {
+      "test": "test_rubik90_south_walk-60",
+      "result": "PASS",
+      "logSHA256": "832ac3ff96bf8e241b4798c90fa51bd1e9d51bd4d5f9415b51fdd760f699e0cb",
+      "lastLine": "SOUTH WALK90 MATRIX 60 rays 140 max step 0.10405158996582 walks 6 barriers 3 failures []"
+    },
+    {
+      "test": "test_rubik83_north_crossing-60",
+      "result": "PASS",
+      "logSHA256": "3b5b2baa0e758dc630aa6040358638982618710e3299e83ea7dd34b5d4f0f970",
+      "lastLine": "NORTH TRANSITION CROSSING MATRIX 60 actual transverse walks 6 cars 6 walk drop 0.00208282470703 car drop 0.00165557861328 failures []"
+    },
+    {
+      "test": "test_rubik83_north_transition-30",
+      "result": "PASS",
+      "logSHA256": "71f3c6e904fba70bb57cab6d82190665641a218c5688cc0ddb721153d130b5e9",
+      "lastLine": "NORTH TRANSITION SUPPORT 95 rays; max ground delta 0.01733779907227 height range -14.6738157272339 to -13.5063724517822 max longitudinal step 0.06829452514648; old coverage comparisons 55680 exact south pixels 49920 failures []"
+    },
+    {
+      "test": "test_rubik83_north_transition-60",
+      "result": "PASS",
+      "logSHA256": "f84b84503bfc5da187dfd6907856ab4f8aa1922cf22b9e75bb2073783f6417ca",
+      "lastLine": "NORTH TRANSITION SUPPORT 95 rays; max ground delta 0.01733779907227 height range -14.6738157272339 to -13.5063724517822 max longitudinal step 0.06829452514648; old coverage comparisons 55680 exact south pixels 49920 failures []"
+    },
+    {
+      "test": "test_rubik84_north_paint-60",
+      "result": "PASS",
+      "logSHA256": "8346f4575ec413c883098a7e0269ece820144dde61cecd5755ad9c5871642e3e",
+      "lastLine": "NORTH PAINT ACTUAL 5.0 dashes 100 vertices 90 triangles; support 190 ray checks offset bounds 0.02749633789062 to 0.02844905853271 position error 0.0 failures []"
+    },
+    {
+      "test": "test_rubik81_north_ground-30",
+      "result": "PASS",
+      "logSHA256": "e567b27c030f98e3197af6e962bf60e91e38166aa137453687afc18a867be452",
+      "lastLine": "NORTH GROUND MATRIX 30 section samples 1161 old adjacent max 0.124454498291 new adjacent max 0.04792022705078 actual underlying 560 max delta 0.00000095367437 paint 1077 max error 0.00000012207036 local NPC samples 111 max error 0.00000016784673 exact handoffs 14 actual transverse walks 6 cars 6 walk drop 0.00327491760254 car drop 0.00264644622803 failures []"
+    },
+    {
+      "test": "test_rubik81_north_ground-60",
+      "result": "PASS",
+      "logSHA256": "59492de841622463fced7e67b7c149023375c699ca866859c594404abde9f87f",
+      "lastLine": "NORTH GROUND MATRIX 60 section samples 1161 old adjacent max 0.124454498291 new adjacent max 0.04792022705078 actual underlying 560 max delta 0.00000095367437 paint 1077 max error 0.00000012207036 local NPC samples 111 max error 0.00000016784673 exact handoffs 14 actual transverse walks 6 cars 6 walk drop 0.00164031982422 car drop 0.00135040283203 failures []"
+    },
+    {
+      "test": "test_rubik75_outer_ramp_player-30",
+      "result": "PASS",
+      "logSHA256": "b6beeb8b81a3d62a37663139f63accffaed0a7c62798c696083b28cb42dc28c2",
+      "lastLine": "OUTER WALK MATRIX 30 passed 88 blocked or curb 1 max sink 0.00128936767578 max drop/frame 0.12935066223145 max air 2 failures []"
+    },
+    {
+      "test": "test_rubik75_outer_ramp_player-60",
+      "result": "PASS",
+      "logSHA256": "518635c78a16d1f50343cc30060f36fdf9c841070b0469fd9e7ef83287fef722",
+      "lastLine": "OUTER WALK MATRIX 60 passed 88 blocked or curb 1 max sink 0.00127220153809 max drop/frame 0.12169075012207 max air 6 failures []"
+    },
+    {
+      "test": "test_rubik70_original_edges-60",
+      "result": "PASS",
+      "logSHA256": "f8e3fb66fd48cc237ec5fffcb97e30b76ce5a69de9e9746df1f4d279d4cf2a5f",
+      "lastLine": "ORIGINAL BARRIER MATRIX 60 passed 28 of 28 failures []"
+    },
+    {
+      "test": "test_rubik51_bridge_edges-30",
+      "result": "PASS",
+      "logSHA256": "90118b6b5c81ff744cd27a367927e133a8b194d65f5ee1325227f68a8aed2e60",
+      "lastLine": "BRIDGE EDGE 30 Hz passed 24 rays 96 failed []"
+    },
+    {
+      "test": "test_rubik51_bridge_edges-60",
+      "result": "PASS",
+      "logSHA256": "aa622c480a71dc4cb2dce726b439ebbacdd0b924dceaf0f4c22239914f51387a",
+      "lastLine": "BRIDGE EDGE 60 Hz passed 24 rays 96 failed []"
+    },
+    {
+      "test": "test_rubik51_walks-30",
+      "result": "PASS",
+      "logSHA256": "76e76654662015c957d710af286b1acda884e60b30ee2043d3ea750d70de48a6",
+      "lastLine": "WALK51 MATRIX 30 Hz passed 64 m 1217.10050072521 failed []"
+    },
+    {
+      "test": "test_rubik51_walks-60",
+      "result": "PASS",
+      "logSHA256": "ee93ac9bea6082aa80f009f5cab08ca6f994e26534cc300eff8dbf475e272b41",
+      "lastLine": "WALK51 MATRIX 60 Hz passed 64 m 1215.5283863917 failed []"
+    },
+    {
+      "test": "test_rubik53_candidates-60",
+      "result": "PASS",
+      "logSHA256": "d7c50fedb4babacf16d7676264e1f7015eee9a4b61b7d24ea05b65bb8a39e027",
+      "lastLine": "CANDIDATE MATRIX car passed 14 m 7334.05821120017 failed []"
+    },
+    {
+      "test": "test_rubik53_population-60",
+      "result": "PASS",
+      "logSHA256": "5b46a25a433e5a3254bf267da1583669c5671cfae1e589fbbef1da64d6875350",
+      "lastLine": "POPULATION MATRIX 60 peak local 8 route IDs [\"4\", \"3\", \"5\", \"11\", \"12\", \"9\", \"13\", \"10\", \"6\", \"8\", \"7\", \"0\"] upper 13240 lower 1194 moving upper 13240 moving lower 1194 spawns { 246: 6, 245: 6, 247: 6, 248: 5, 253: 5, 243: 6, 251: 6, 254: 6, 242: 6, 249: 5, 250: 6, 255: 5, 252: 5, 244: 6 } overlaps sampled 0 failures []"
+    },
+    {
+      "test": "test_rubik53_route_support-60",
+      "result": "PASS",
+      "logSHA256": "6e8add2f980249516969fdf1543c6af2001571c4a00c7845ed1273947c607979",
+      "lastLine": "POP SUPPORT 15844 max error 0.09087770080566 failures 0 examples []"
+    },
+    {
+      "test": "test_rubik55_handoff_support-60",
+      "result": "PASS",
+      "logSHA256": "ff96cf3489d46549b95b9f94ddc8bcee0a6bd12fa40056b8c7eefc0fd3e62ac8",
+      "lastLine": "HANDOFF SUPPORT 96 max 0.00526602172852 failures []"
+    },
+    {
+      "test": "test_rubik55_handoffs-60",
+      "result": "PASS",
+      "logSHA256": "049d0ccd13332c771acdf667353273388d97e923f480f712ef7df8f9d942031d",
+      "lastLine": "HANDOFF MATRIX 60 passed 6 count 6 max step 0.18712717294693 failures []"
+    },
+    {
+      "test": "test_rubik56_clearance-60",
+      "result": "PASS",
+      "logSHA256": "9e9efd227d5d057c5021d804a46101fb6dde14fa11fd13c668306c032c310ca1",
+      "lastLine": "PASS all-red clearance held 300 ticks, lower bypass, next green and 12 visual lens states"
+    },
+    {
+      "test": "test_rubik56_signals-60",
+      "result": "PASS",
+      "logSHA256": "b7d04a7a1c0e86ce0db25b78103e91313d8d9d2fe9a4f60035deb9a1c7d7c53a",
+      "lastLine": "LATE LIVENESS [10, 6, 4, 6] all phases continue true"
+    },
+    {
+      "test": "test_rubik56_stop_go-60",
+      "result": "PASS",
+      "logSHA256": "707cf32eecc989ea4e776b31c3f049a6bdd3531a7108b1157313aeecee190849",
+      "lastLine": "STOP GO MATRIX 60 controlled 10 lower 4 support 10 violations 0 failures []"
+    },
+    {
+      "test": "test_rubik57_clearance-60",
+      "result": "PASS",
+      "logSHA256": "6004b3a82cb2079b664be982c6e787595bb6b3f36d018ae39814d6ed222bf9d6",
+      "lastLine": "PASS player zebra holds 180 steps; 4 red car groups, 2 pedestrian lens states; committed pedestrian holds 600 steps, then vehicle green"
+    },
+    {
+      "test": "test_rubik57_north_turn-60",
+      "result": "PASS",
+      "logSHA256": "40762ce1b396bd6011e7fa8d5b037ccf53c8400f31c0d566ee1977e969e31c1d",
+      "lastLine": "NORTH TURN 60 held true at 317.999999999785 cleared true exit 335.102884849726 yield ticks 1800"
+    },
+    {
+      "test": "test_rubik57_walk_candidate_support-60",
+      "result": "PASS",
+      "logSHA256": "f42d084626fc44235f4dd4b8c90e029a135ac8e43e287066464cfe80f83adaca",
+      "lastLine": "WALK CANDIDATE SUPPORT 767 crossings 10 max delta 0.02327728271484 failures 0 examples []"
+    },
+    {
+      "test": "test_rubik57_walk_runtime-30",
+      "result": "PASS",
+      "logSHA256": "7e4dbac033246bc4af2cf46a5a284c47f9a5a55c2d3e33eccf13c5b5ff5cd5ef",
+      "lastLine": "WALK RUNTIME 30 routes 8 stop-go 28 meters 751.556188456088 floor samples 1526 max delta 0.04149627685547 entries { \"NW_outer\": 4, \"NW_inner\": 2, \"SW_inner\": 2, \"SW_outer\": 4, \"NE_outer\": 4, \"NE_inner\": 2, \"SE_inner\": 2, \"SE_outer\": 4, \"N_main\": 2, \"S_main\": 2 } exits { \"NW_outer\": 4, \"NW_inner\": 2, \"SW_inner\": 2, \"SW_outer\": 4, \"NE_outer\": 4, \"NE_inner\": 2, \"SE_inner\": 2, \"SE_outer\": 4, \"N_main\": 2, \"S_main\": 2 } violations 0 failures []"
+    },
+    {
+      "test": "test_rubik57_walk_runtime-60",
+      "result": "PASS",
+      "logSHA256": "dd87e13f96c63a5431ee26028454fc7a0f3fd6c93f8c963c0be4d6632fa0c3d0",
+      "lastLine": "WALK RUNTIME 60 routes 8 stop-go 28 meters 751.671179200872 floor samples 1526 max delta 0.04151153564453 entries { \"NW_outer\": 4, \"NW_inner\": 2, \"SW_inner\": 2, \"SW_outer\": 4, \"NE_outer\": 4, \"NE_inner\": 2, \"SE_inner\": 2, \"SE_outer\": 4, \"N_main\": 2, \"S_main\": 2 } exits { \"NW_outer\": 4, \"NW_inner\": 2, \"SW_inner\": 2, \"SW_outer\": 4, \"NE_outer\": 4, \"NE_inner\": 2, \"SE_inner\": 2, \"SE_outer\": 4, \"N_main\": 2, \"S_main\": 2 } violations 0 failures []"
+    },
+    {
+      "test": "test_rubik48_train-60",
+      "result": "PASS",
+      "logSHA256": "663bfca4f7c9603a18131662f2f04eae97721ce52b351cac6aeefd2482d2df6f",
+      "lastLine": "PASS Rubik railway actual train both ways; clearance checks 231 roof 4.02500009536743 road surface above 5.70309066772461 m"
+    },
+    {
+      "test": "test_rubik49_islands-60",
+      "result": "PASS",
+      "logSHA256": "4106abc7f8d988812d73be10385df1296766536046b6e23b054ed0ede0a06429",
+      "lastLine": "PASS two raised island walks 12.9386005625129m; 45 floor and edge barrier rays at 60 Hz"
+    },
+    {
+      "test": "test_rubik50_tunnel-60",
+      "result": "PASS",
+      "logSHA256": "e46301c2d60fc70532fb6721860effcef8826eed903c489a36822a198ee936f9",
+      "lastLine": "PASS 16 continuous portal wall collision rays; central island signal poles absent"
+    },
+    {
+      "test": "test_rubik54_each_npc_route-60",
+      "result": "PASS",
+      "logSHA256": "78a0cf4755c3656973841697bdc9630f42462dab640182010b5e135b4b98cb2c",
+      "lastLine": "FINITE NPC MATRIX 60 passed 14 distance 15744.1438200566 failed []"
+    },
+    {
+      "test": "test_rubik54_exit_candidates-60",
+      "result": "PASS",
+      "detail": "Time budget expired after 13/14 successful routes, last route rerun alone on same exact runtime PASS. All 14 route IDs covered without failures.",
+      "runs": [
+        {
+          "logSHA256": "9d7c8f2a4de2924f796cd57366a790f0ccfb6bcab53b45c67c52974c586d08c6",
+          "lastLine": "EXT car extended_E_to_N 1528/1530 m 839.776894963114 lateral 0.33129796385765 height 0.14999961853027 side 0 airborne 0 PASS true end (314.9777, -6.439722, 15.61899)"
+        },
+        {
+          "logSHA256": "c802232b6cb6ab49411c0c7f084d98a206eb40b3ed47633d3088cd0d629a6096",
+          "lastLine": "EXIT CANDIDATE MATRIX car passed 1 m 743.294684381923 failed []"
+        }
+      ]
+    },
+    {
+      "test": "test_rubik54_route_support-60",
+      "result": "PASS",
+      "logSHA256": "a37f44b64b54590bfc8dfdf428e361016c33e1c15f8cd750178dc2639632296e",
+      "lastLine": "POP SUPPORT 15844 max error 0.09087770080566 failures 0 examples []"
+    },
+    {
+      "test": "test_rubik59_follow_handoff-60",
+      "result": "PASS",
+      "logSHA256": "8ee1a2410299238dc01c2bdd13ebc7385565e555319a558594f45834f66310d9",
+      "lastLine": "EW FOLLOW MATRIX 60 checked 2 meters 1391.18405077251 failures []"
+    },
+    {
+      "test": "test_rubik59_merge_pairs-60",
+      "result": "PASS",
+      "logSHA256": "8b4d5c354eb447cb32f762e34a94d3edb7ae0eb84e9488778e76777d25a04b0b",
+      "lastLine": "EW MERGE MATRIX 60 pairs 2 overlaps 0 failures []"
+    },
+    {
+      "test": "test_rubik59_npc_handoffs-60",
+      "result": "PASS",
+      "logSHA256": "46a2ae7127f2384fd571592b2170c35d36231807a447b18a9978628624e4c071",
+      "lastLine": "EW NPC MATRIX 60 transferred 8 meters 5657.31761045195 support 5369 max floor delta 0.0088254699707 max step 0.19274507462978 failures []"
+    },
+    {
+      "test": "test_rubik60_lighting-60",
+      "result": "PASS",
+      "logSHA256": "36557cada50834f7415719bce1f9b8b024199b4bab7f6609948f2f08cbf0b162",
+      "lastLine": "RUBIK SO401 20 masts 40 heads 4408 ordinary 160 support of which exact restored 39; 20 shaft max delta 0.0108528137207 light peak 6 high 6 failures []"
+    },
+    {
+      "test": "test_rubik63_active_exit_drives-30",
+      "result": "PASS",
+      "logSHA256": "cb38896ea3830057b169fd45a72fde4f2083609d28961b839a0eb306faadcbc0",
+      "lastLine": "ACTIVE EW DRIVE MATRIX 30 checked 4 meters 2769.94430509489 failures []"
+    },
+    {
+      "test": "test_rubik63_active_exit_drives-60",
+      "result": "PASS",
+      "logSHA256": "71ec1f50cf951fdfa49bff9430973976fd983b7898ec5fa1bbd0228a43492cd4",
+      "lastLine": "ACTIVE EW DRIVE MATRIX 60 checked 4 meters 2769.68490251293 failures []"
+    },
+    {
+      "test": "test_rubik63_west_end_walls-60",
+      "result": "PASS",
+      "detail": "Old horizontal ray occluded by intentionally added stage67 rails, exact baseline and final identical. Corrected fixture excludes rail only for wall-depth ray, separately tests rail itself. 165 roof +157 side, 4 existing-wall occlusions, 2 roots plus all ring rays PASS.",
+      "runs": [
+        {
+          "logSHA256": "7dddab1ecb4af34d54d3a3476d8ac4df9b7a7d01672e13304d6805995ffb709f",
+          "lastLine": "WEST END QA roof 165 terrain taper 2 max 0.03455543518066 side hits 134 side occluded/miss [[\"R2\", -164.111324993233, \"RubikWestEndRails\", 0.32306995565355], [\"R2\", -162.112320773673, \"RubikWestEndRails\", 0.34870687588823], [\"R2\", -160.113316554114, \"RubikWestEndRails\", 0.39716110757408], [\"R2\", -158.114312334554, \"RubikWestEndRails\", 0.46485734909789], [\"R2\", -156.115308114995, \"RubikWestEndRails\", 0.53256685224323], [\"R2\", -154.116303895435, \"RubikWestEndRails\", 0.61935890888614], [\"R2\", -152.117299675876, \"RubikWestEndRails\", 0.71837024194297], [\"R3\", -160.926978967036, \"RubikWestEndRails\", 0.33926064905033], [\"R3\", -158.927354744258, \"RubikWestEndRails\", 0.36024868506292], [\"R3\", -156.927730521481, \"RubikWestEndRails\", 0.39599003315786], [\"R3\", -154.928106298703, \"RubikWestEndRails\", 0.4300682251574], [\"R3\", -152.928482075926, \"RubikWestEndRails\", 0.4929144523378], [\"R3\", -150.928857853148, \"RubikWestEndRails\", 0.5420199459894], [\"R3\", -148.92923363037, \"RubikWestEndRails\", 0.56640499004355], [\"R3\", -146.929609407593, \"RubikWestEndRails\", 0.55900587586544], [\"R3\", -144.929985184815, \"RubikWestEndRails\", 0.54754116585913], [\"R3\", -142.930360962038, \"RubikWestEndRails\", 0.68077444658769], [\"R3\", -141.930548850649, \"RubikWestEndRails\", 0.75992677352187], [\"R3\", -141.680595822802, \"RubikWestEndRails\", 0.78051216481851], [\"R3\", -141.430642794954, \"RubikWestEndRails\", 0.80320946788878], [\"R3\", -141.180689767107, \"RubikWestEndRails\", 0.82590343309892], [\"R3\", -140.93073673926, \"RubikWestEndRails\", 0.84859978249494], [\"R3\", -140.680783711413, \"RubikWestEndRails\", 0.87129517821662], [\"R3\", -140.430830683566, \"RubikLegacyStructures\", 0.887835083063], [\"R3\", -140.180877655718, \"RubikLegacyStructures\", 0.90162888271522], [\"R3\", -139.930924627871, \"RubikLegacyStructures\", 0.87713070298978], [\"R3\", -139.18106554433, \"RubikLegacyStructures\", 0.64561669214401]] roots [{ \"id\": 12.0, \"y\": -23.5744590759277, \"ringSupport\": 8, \"maxRingDeviation\": 0.00736427307129 }, { \"id\": 17.0, \"y\": -23.6409931182861, \"ringSupport\": 8, \"maxRingDeviation\": 0.00672912597656 }] failures [[\"R2\", -164.111324993233, \"side gap\"], [\"R2\", -162.112320773673, \"side gap\"], [\"R2\", -160.113316554114, \"side gap\"], [\"R2\", -158.114312334554, \"side gap\"], [\"R2\", -156.115308114995, \"side gap\"], [\"R2\", -154.116303895435, \"side gap\"], [\"R2\", -152.117299675876, \"side gap\"], [\"R3\", -160.926978967036, \"side gap\"], [\"R3\", -158.927354744258, \"side gap\"], [\"R3\", -156.927730521481, \"side gap\"], [\"R3\", -154.928106298703, \"side gap\"], [\"R3\", -152.928482075926, \"side gap\"], [\"R3\", -150.928857853148, \"side gap\"], [\"R3\", -148.92923363037, \"side gap\"], [\"R3\", -146.929609407593, \"side gap\"], [\"R3\", -144.929985184815, \"side gap\"], [\"R3\", -142.930360962038, \"side gap\"], [\"R3\", -141.930548850649, \"side gap\"], [\"R3\", -141.680595822802, \"side gap\"], [\"R3\", -141.430642794954, \"side gap\"], [\"R3\", -141.180689767107, \"side gap\"], [\"R3\", -140.93073673926, \"side gap\"], [\"R3\", -140.680783711413, \"side gap\"]]"
+        },
+        {
+          "logSHA256": "c95950f668d943484dcfe8347a66e28b05005f7136d691c4c8540d946645eda8",
+          "lastLine": "WEST END QA roof 165 terrain taper 2 max 0.03455543518066 side hits 134 side occluded/miss [[\"R2\", -164.111324993233, \"RubikWestEndRails\", 0.32306995565355], [\"R2\", -162.112320773673, \"RubikWestEndRails\", 0.34870687588823], [\"R2\", -160.113316554114, \"RubikWestEndRails\", 0.39716110757408], [\"R2\", -158.114312334554, \"RubikWestEndRails\", 0.46485734909789], [\"R2\", -156.115308114995, \"RubikWestEndRails\", 0.53256685224323], [\"R2\", -154.116303895435, \"RubikWestEndRails\", 0.61935890888614], [\"R2\", -152.117299675876, \"RubikWestEndRails\", 0.71837024194297], [\"R3\", -160.926978967036, \"RubikWestEndRails\", 0.33926064905033], [\"R3\", -158.927354744258, \"RubikWestEndRails\", 0.36024868506292], [\"R3\", -156.927730521481, \"RubikWestEndRails\", 0.39599003315786], [\"R3\", -154.928106298703, \"RubikWestEndRails\", 0.4300682251574], [\"R3\", -152.928482075926, \"RubikWestEndRails\", 0.4929144523378], [\"R3\", -150.928857853148, \"RubikWestEndRails\", 0.5420199459894], [\"R3\", -148.92923363037, \"RubikWestEndRails\", 0.56640499004355], [\"R3\", -146.929609407593, \"RubikWestEndRails\", 0.55900587586544], [\"R3\", -144.929985184815, \"RubikWestEndRails\", 0.54754116585913], [\"R3\", -142.930360962038, \"RubikWestEndRails\", 0.68077444658769], [\"R3\", -141.930548850649, \"RubikWestEndRails\", 0.75992677352187], [\"R3\", -141.680595822802, \"RubikWestEndRails\", 0.78051216481851], [\"R3\", -141.430642794954, \"RubikWestEndRails\", 0.80320946788878], [\"R3\", -141.180689767107, \"RubikWestEndRails\", 0.82590343309892], [\"R3\", -140.93073673926, \"RubikWestEndRails\", 0.84859978249494], [\"R3\", -140.680783711413, \"RubikWestEndRails\", 0.87129517821662], [\"R3\", -140.430830683566, \"RubikLegacyStructures\", 0.887835083063], [\"R3\", -140.180877655718, \"RubikLegacyStructures\", 0.90162888271522], [\"R3\", -139.930924627871, \"RubikLegacyStructures\", 0.87713070298978], [\"R3\", -139.18106554433, \"RubikLegacyStructures\", 0.64561669214401]] roots [{ \"id\": 12.0, \"y\": -23.5744590759277, \"ringSupport\": 8, \"maxRingDeviation\": 0.00736427307129 }, { \"id\": 17.0, \"y\": -23.6409931182861, \"ringSupport\": 8, \"maxRingDeviation\": 0.00672912597656 }] failures [[\"R2\", -164.111324993233, \"side gap\"], [\"R2\", -162.112320773673, \"side gap\"], [\"R2\", -160.113316554114, \"side gap\"], [\"R2\", -158.114312334554, \"side gap\"], [\"R2\", -156.115308114995, \"side gap\"], [\"R2\", -154.116303895435, \"side gap\"], [\"R2\", -152.117299675876, \"side gap\"], [\"R3\", -160.926978967036, \"side gap\"], [\"R3\", -158.927354744258, \"side gap\"], [\"R3\", -156.927730521481, \"side gap\"], [\"R3\", -154.928106298703, \"side gap\"], [\"R3\", -152.928482075926, \"side gap\"], [\"R3\", -150.928857853148, \"side gap\"], [\"R3\", -148.92923363037, \"side gap\"], [\"R3\", -146.929609407593, \"side gap\"], [\"R3\", -144.929985184815, \"side gap\"], [\"R3\", -142.930360962038, \"side gap\"], [\"R3\", -141.930548850649, \"side gap\"], [\"R3\", -141.680595822802, \"side gap\"], [\"R3\", -141.430642794954, \"side gap\"], [\"R3\", -141.180689767107, \"side gap\"], [\"R3\", -140.93073673926, \"side gap\"], [\"R3\", -140.680783711413, \"side gap\"]]"
+        },
+        {
+          "logSHA256": "b53510218c91b8b6bf464fe2a96431eab00ea699a93b084a7fd00af53cf96eb2",
+          "lastLine": "WEST END QA roof 165 terrain taper 2 max 0.03455543518066 side hits 157 side occluded/miss [[\"R3\", -140.430830683566, \"RubikLegacyStructures\", 0.887835083063], [\"R3\", -140.180877655718, \"RubikLegacyStructures\", 0.90162888271522], [\"R3\", -139.930924627871, \"RubikLegacyStructures\", 0.87713070298978], [\"R3\", -139.18106554433, \"RubikLegacyStructures\", 0.64561669214401]] roots [{ \"id\": 12.0, \"y\": -23.5744590759277, \"ringSupport\": 8, \"maxRingDeviation\": 0.00736427307129 }, { \"id\": 17.0, \"y\": -23.6409931182861, \"ringSupport\": 8, \"maxRingDeviation\": 0.00672912597656 }] failures []"
+        }
+      ]
+    },
+    {
+      "test": "test_rubik65_root59-60",
+      "result": "PASS",
+      "logSHA256": "1869bca1f12becde4c1c28ca07e30c85bc93cbb9d80d44ed6918fb794603d1e6",
+      "lastLine": "ROOT59 intended (649.8424, -20.01956, 266.2995) actual renderer transform unobservable in headless ring 16 max 0.00714874267578 shaft directional hits 4 original collider overlap 0 failures []"
+    },
+    {
+      "test": "test_rubik66_tunnel_lights-60",
+      "result": "PASS",
+      "logSHA256": "9d25bdef78d1dcf506c7da6fb9f2c24c6309ab36cbcd1231a0f98e18601abe73",
+      "lastLine": "TUNNEL FIXTURES 12 actual lens contacts 12 base wall hits; max front delta 0.00002484941483 road clearance 2.85256019592282 solid parts 24 pools 6 failures []"
+    },
+    {
+      "test": "test_rubik67_west_rails-60",
+      "result": "PASS",
+      "logSHA256": "f054ee247c5d6fce8e19a64215c4ba1ab6a0b57394d50cd598f64d2cdde7898d",
+      "lastLine": "WEST RAIL MATRIX 60 new rays 650 original joint rays 0 actual barrier tests 8 failures []"
+    },
+    {
+      "test": "test_rubik68_shoulder_support-60",
+      "result": "PASS",
+      "logSHA256": "194a9b95dc5238db171640053da8e5d2240e4f0ec450a6bfa9c7eafb0e3ee063",
+      "lastLine": "WEST SHOULDERS 345 support probes 317 new 28 existing same level max delta 0.0315238357542 failures []"
+    },
+    {
+      "test": "test_rubik72_lower_edges-60",
+      "result": "PASS",
+      "logSHA256": "3ebf5d5bf53be2474783d72976cf417b53f2c0448893236778afdfa171b9b578",
+      "lastLine": "LOWER BARRIER MATRIX 60 passed 34 of 34 failures []"
+    },
+    {
+      "test": "test_rubik72_lower_shoulder-60",
+      "result": "PASS",
+      "logSHA256": "f1d8ca16ce4cc1ad5191128e17de2dcbdb6f6e912edd3a9cdac918277a10c991",
+      "lastLine": "LOWER SHOULDER SUPPORT 137.0 triangles 548 rays 530 new 18 original near, max delta 0.01584434509277 exact visual vertex error 0.0 failures []"
+    },
+    {
+      "test": "test_rubik73_clipped_support-60",
+      "result": "PASS",
+      "logSHA256": "e1a1ffa4c5fb85d925fa4f5ca0dbcadbe425e4c43031cbcaa4bde9d6941ade54",
+      "lastLine": "CLIPPED LOWER SUPPORT 64.0 triangles 256 rays 248 new 8 original near, max delta 0.0089168548584 exact visual plane max error 0.00001525878906 failures []"
+    },
+    {
+      "test": "test_rubik77_signal_masts-60",
+      "result": "PASS",
+      "logSHA256": "686ec3ed6037099e4193dce78cf4906a915d1a85657a3e93c1d246e7301de56d",
+      "lastLine": "SIGNAL MAST MATRIX 60 masts 6 shaft rays 144 foot rays 48 max foot delta 0.01960754394531 actual player approaches 12 refuge omissions 2 failures []"
+    },
+    {
+      "test": "test_rubik78_crossing_audio-60",
+      "result": "PASS",
+      "logSHA256": "e93fc2dc8e2580f1bb7af9d5766965989252cd5ae230eaa5b5e5536fe9ed7a5e",
+      "lastLine": "RUBIK CROSSING AUDIO 60 two actual source transforms [(549.233, -15.37168, 306.986), (542.603, -14.10412, 269.002)] wait ticks 3 walk ticks 8 red/clearance immediate, upper-only, distance cutoff, mute, pause, independent source and controller disabled PASS"
+    },
+    {
+      "test": "test_rubik82_fleet_runtime-60",
+      "result": "PASS",
+      "logSHA256": "d4eaeb20775741d37e398c0586a0628fcbbcf0b653bb8df035ea20fd601be215",
+      "lastLine": "ACTUAL FLEET RUNTIME PASS unchanged vehicle collision box, complete four near/far types and exact local handoffs"
+    },
+    {
+      "test": "test_rubik_legacy-60",
+      "result": "PASS",
+      "logSHA256": "27739a8854b658da930a99aeeee67dce488756dd1488ddd70401d04301e276c3",
+      "lastLine": "PASS real captured Rubik plate and walls; 3 routes, 160.879501775489 m actual movement, rate 60"
+    },
+    {
+      "test": "test_zamecke_1257_door-60",
+      "result": "PASS",
+      "logSHA256": "ab4c63751116439efad3cf043acb7306e39169ad2c0aca102c8d52e7643cf727",
+      "lastLine": "PASS 1257 exact door visual copy 172 triangles 308 vertices 4 original glass tags; original collision unchanged 3 rays; 60 Hz; u -1.18063354492188..-0.13063348829746 depth -0.6460394859314..-0.54990929365158"
+    },
+    {
+      "test": "test_zamecke_1257_roof_orientation-60",
+      "result": "PASS",
+      "logSHA256": "d707fcad5d5c847b624962b48512cca80acf0ce626d22d917e81372bdbd5462f",
+      "lastLine": "PASS 1257 roof orientation 1106 exact triangles, 3314 normals, untouched positions UV and material, same solid exterior collision; 60 Hz"
+    },
+    {
+      "test": "test_zamecke_square_roof_orientation-60",
+      "result": "PASS",
+      "logSHA256": "76ef67f41b10f20dc41b505443ec87b696c978a5707e9f86caac81b19e374ae9",
+      "lastLine": "PASS 14 square roofs; 16385 triangles 48905 normals, 21388 original collision faces unchanged, 60 Hz"
+    },
+    {
+      "test": "test_traffic_audio_mix-60",
+      "result": "PASS",
+      "logSHA256": "713b0423b9e9def9a5573669610c23b614fdb048ffdcc5783507012e27a116b2",
+      "lastLine": "PASS two stable traffic voices, hysteresis, fades, pitch, cab volume, reset, pause and mute"
+    },
+    {
+      "test": "test_facade_normal_contract-60",
+      "result": "PASS",
+      "logSHA256": "2eee49cb1e903e3d836cc16b8d4cf6a0e037638eb05379a1fd4eceb9ef97bf0a",
+      "lastLine": "PASS facade and fallback shaders use engine-correct two-sided normals; exact glass, replacement masks and finishes preserved"
+    },
+    {
+      "test": "test_no_arcade-60",
+      "result": "PASS",
+      "logSHA256": "5d56e3eb82bf9f96659e73645cd8e7f76f5c5daa68d5d2bd78adec2705c32c87",
+      "lastLine": "PASS rejected isolated arcade removed; Q no longer opens UI/pauses city, normal input remains"
+    }
+  ],
+  "excludedHistoricalFixtures": {
+    "test_rubik59_exit_drives-30": "Historical staged route capture requires missing external RUBIK_EW_CAPTURE. Superseded by test_rubik63_active_exit_drives at this Hz (PASS).",
+    "test_rubik59_exit_drives-60": "Same historical external capture; current active route replacement PASS.",
+    "test_rubik80_north_road-60": "Historical 15 prior pixel heights expect pre-stage81 raised ribbon; exact stage90c baseline shows identical two changed points and all 135 support rays. Current stage81 and stage83 physical test PASS both rates."
+  },
+  "oldNorthBaselineIdentical": true,
+  "oldNorthBaseline": {
+    "logSHA256": "4149d4188915736d4465f3a291d3ca35df433494abfec1160c902e3574aaca1f",
+    "lastLine": "NORTH ROAD MATERIAL SUPPORT 135 physical rays (27 slices x5), max ground delta 0.05998229980469 max longitudinal jump /1m 0.06445503234863 prior pixel supports identical 13 max prior delta 0.11906814575195 failures [[[550.0, 160.0], \"prior changed\", 0.10676002502441], [[560.0, 180.0], \"prior changed\", 0.11906814575195]]"
+  },
+  "oldNorthFinal": {
+    "logSHA256": "392341bbde0cb691bbd418d78a08976486008838dc6e5193003b63267e49296f",
+    "lastLine": "NORTH ROAD MATERIAL SUPPORT 135 physical rays (27 slices x5), max ground delta 0.05998229980469 max longitudinal jump /1m 0.06445503234863 prior pixel supports identical 13 max prior delta 0.11906814575195 failures [[[550.0, 160.0], \"prior changed\", 0.10676002502441], [[560.0, 180.0], \"prior changed\", 0.11906814575195]]"
+  },
+  "currentRendererGroupsPassed": 1,
+  "totalCurrentGroupsPassed": 69,
+  "rendererMasts": {
+    "candidate": "14ae38139fd05658ccd02b9417f592edca2dbd66",
+    "run": 52953493090,
+    "job": 163948602755,
+    "renderer": "X11 Mesa llvmpipe Compatibility",
+    "mastTransforms": 20,
+    "headAnchors": 40,
+    "maxPositionError": 0,
+    "maxBasisError": 0,
+    "failures": []
+  }
+}
