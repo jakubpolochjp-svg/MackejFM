@@ -246,7 +246,14 @@ func initialize():
 	base_path_count=paths.size()
 	civilians.initialize(loader)
 	for key in TYPES:
-		fleet.append([loader.mesh("fleet_"+key),loader.mesh("fleet_"+key+"_near")])
+		var prefix="fleet_"+key
+		if key=="octestate" and FileAccess.file_exists("res://tools/rubik82_octestate_liner_repair.json"):
+			var report=JSON.parse_string(FileAccess.get_file_as_string("res://tools/rubik82_octestate_liner_repair.json"))
+			for model in report.models.values():
+				assert(FileAccess.get_sha256("res://world/"+model.source)==model.sourceSHA256)
+				assert(FileAccess.get_sha256("res://world/"+model.output)==model.outputSHA256)
+			prefix="rubik82_fleet_"+key
+		fleet.append([loader.mesh(prefix),loader.mesh(prefix+"_near")])
 
 func make_car():
 	var agent=Agent.new()

@@ -1,0 +1,221 @@
+{
+  "source": "Actual stage79 lower camera event revealed black triangles on existing Octestate near mesh. Stage82 original diagnostic actual renderer demonstrated redundant normal inversion; independent actual camera rays demonstrated separate liner intrusion, not simply lighting. Only shared traffic shader normal correction and two original interior liner cap insets, exterior geometry/collision/routes unchanged.",
+  "diagnosticActual": {
+    "run": 52912878842,
+    "job": 163814290639,
+    "renderer": "X11 Mesa llvmpipe Compatibility",
+    "oldOppositeWindingRGBDistance": 1.25782239437103,
+    "correctedRGBDistance": 0,
+    "allEightOriginalMeshes": [
+      {
+        "mesh": "octestate",
+        "dark": [
+          4555,
+          4449
+        ],
+        "nonBackground": 26993
+      },
+      {
+        "mesh": "octestate_near",
+        "dark": [
+          2780,
+          2755
+        ],
+        "nonBackground": 27026
+      },
+      {
+        "mesh": "brok",
+        "dark": [
+          7245,
+          7184
+        ],
+        "nonBackground": 22939
+      },
+      {
+        "mesh": "brok_near",
+        "dark": [
+          6931,
+          6830
+        ],
+        "nonBackground": 23032
+      },
+      {
+        "mesh": "prach",
+        "dark": [
+          4195,
+          4065
+        ],
+        "nonBackground": 30962
+      },
+      {
+        "mesh": "prach_near",
+        "dark": [
+          3918,
+          3836
+        ],
+        "nonBackground": 31117
+      },
+      {
+        "mesh": "mlada",
+        "dark": [
+          1786,
+          1782
+        ],
+        "nonBackground": 26380
+      },
+      {
+        "mesh": "mlada_near",
+        "dark": [
+          1550,
+          1549
+        ],
+        "nonBackground": 26499
+      }
+    ],
+    "images": [
+      {
+        "name": "fleet_octestate_near-fixed.jpg",
+        "size": 52877,
+        "sha256": "5cd14a3af3d87a2c49f437343dbb88d7240c7a1f9797c2a64f87cb7dd88df34a"
+      },
+      {
+        "name": "fleet_octestate_near-old.jpg",
+        "size": 52926,
+        "sha256": "074d433890f586636f3f5b3f8b79e89ff44064f0f38ab6f2ac8a2dc3a4cb1651"
+      },
+      {
+        "name": "fleet_prach_near-fixed.jpg",
+        "size": 55687,
+        "sha256": "4f2d59eb905211aac5c5b8fbe86e8850284875a95bae3e940a7e651549ae417c"
+      },
+      {
+        "name": "fleet_prach_near-old.jpg",
+        "size": 55776,
+        "sha256": "82ae6a12df17fc863ef85ceb2e8dcf76fd1ae56731e6d085fbbc57453e93d8f5"
+      }
+    ]
+  },
+  "liner": {
+    "nearInsetM": [
+      0.002,
+      0.072,
+      0.006
+    ],
+    "farInsetM": [
+      0.002,
+      0.116,
+      0.04
+    ],
+    "roofStationsZ": [
+      0.16,
+      1.5,
+      2.12
+    ],
+    "actualCameraRaysOldLinerNewPaint": 5,
+    "originalAntennaUnchanged": true,
+    "exteriorVerticesFar": 5459,
+    "exteriorVerticesNear": 52793,
+    "trianglesFar": 5556,
+    "trianglesNear": 62690,
+    "changedInteriorVerticesPerLOD": 6,
+    "physicalCollisionUnchanged": true
+  },
+  "actualRuntimeHeadless": "PASS all four near/far original models, exact exterior vertices and indices, original collision dimensions and 14 handoffs",
+  "pending": "Exact standalone new runtime, actual repaired liner renderer A/B and actual live camera, full physical regression. Stable stage81 unchanged.",
+  "stage82VisualActual": {
+    "run": 52914363922,
+    "job": 163819162371,
+    "renderer": "X11 Mesa llvmpipe Compatibility",
+    "linerFar": {
+      "before": [
+        107946,
+        17809,
+        691
+      ],
+      "after": [
+        107710,
+        14313,
+        52
+      ]
+    },
+    "linerNear": {
+      "before": [
+        108091,
+        11066,
+        337
+      ],
+      "after": [
+        107949,
+        9741,
+        0
+      ]
+    },
+    "metrics": [
+      "silhouette",
+      "dark",
+      "targetDark"
+    ],
+    "actualLiveViews": 4,
+    "lowerCameraSimSeconds": 4,
+    "lowerActualMovingCars": 1,
+    "upperMovingCars": 3,
+    "upperWaitingCars": 2,
+    "committedPedestrians": 3,
+    "signalViolations": 0,
+    "pedestrianViolations": 0,
+    "exactCandidate": "fd7db6823a4871cd94df4ab2af5770fef0e924ea",
+    "archiveSHA256": "ed62c43f546ed5084e740324589c7c8bea30c25b7222507ad39ed3e0f8bd1b8f",
+    "actualLiveMatrix": {
+      "passed": 56,
+      "meters": 20248.34108022438,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    },
+    "fullCleanGroups": 39,
+    "allCleanGroupsPass": true,
+    "archiveFiles": 4680,
+    "crcTreeWindowsNameNoCacheExePass": true,
+    "allExactCleanGroups": [
+      "test_city_audio",
+      "test_rubik48_train",
+      "test_rubik50_support",
+      "test_rubik50_tunnel",
+      "test_rubik51_bridge_edges-30",
+      "test_rubik51_bridge_edges-60",
+      "test_rubik51_walks-30",
+      "test_rubik51_walks-60",
+      "test_rubik54_route_support",
+      "test_rubik55_handoffs-30",
+      "test_rubik55_handoffs-60",
+      "test_rubik57_clearance",
+      "test_rubik57_live-30",
+      "test_rubik57_live-60",
+      "test_rubik59_npc_handoffs",
+      "test_rubik60_lighting",
+      "test_rubik63_active_exit_drives-30",
+      "test_rubik63_active_exit_drives-60",
+      "test_rubik65_root59",
+      "test_rubik66_tunnel_lights",
+      "test_rubik67_west_rails-30",
+      "test_rubik67_west_rails-60",
+      "test_rubik70_original_edges-30",
+      "test_rubik70_original_edges-60",
+      "test_rubik71_three_held_undersides",
+      "test_rubik72_lower_edges-30",
+      "test_rubik72_lower_edges-60",
+      "test_rubik72_lower_shoulder",
+      "test_rubik73_clipped_support",
+      "test_rubik75_outer_ramp_player-30",
+      "test_rubik75_outer_ramp_player-60",
+      "test_rubik77_signal_masts-30",
+      "test_rubik77_signal_masts-60",
+      "test_rubik78_crossing_audio-30",
+      "test_rubik78_crossing_audio-60",
+      "test_rubik81_north_ground-30",
+      "test_rubik81_north_ground-60",
+      "test_rubik82_fleet_runtime",
+      "test_traffic_audio_mix"
+    ]
+  }
+}

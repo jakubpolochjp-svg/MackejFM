@@ -179,5 +179,22 @@
     "NSActualTransfersBothRates": 6,
     "EWActualTransfers": 8
   },
-  "limitations": "Software graphical rendering; target Windows/GPU/FPS and real as-built terrain not verified. Surrounding buildings and logo not complete. Existing CAD source range respected; no extrapolated road beyond source lines."
+  "limitations": "Software graphical rendering; target Windows/GPU/FPS and real as-built terrain not verified. Surrounding buildings and logo not complete. Existing CAD source range respected; no extrapolated road beyond source lines.",
+  "publishedStableRelease": {
+    "branch": "godot-hrat",
+    "commit": "b9c2f1d8d135f0ba17449bc5229237047e64f5f6",
+    "tree": "08b4725d1e230e109311c4f30a71d8e92770bcef",
+    "files": 4667,
+    "archiveSHA256": "4f4fc15d748f99183392b793b5b83299bf7809afee783b641b36efd8c20cd313",
+    "archiveCRCAndGitTree": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "onlyDocumentationDifferences": [
+      "README.md",
+      "ROADMAP.md",
+      "tools/rubik81_preliminary_qa.json"
+    ],
+    "actualEditorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true",
+    "branchCAS": "Verified nonforced fast-forward from stage80; remote identical"
+  }
 }

@@ -1,0 +1,56 @@
+{
+  "source": "Exact original game fleet paint/glass triangle raster vs its independently generated interior liner; 1cm local rear cabin roof projected samples across both near/far original meshes. Do not copy or reconstruct any exterior geometry. All outside and non-liner faces remain exact.",
+  "regionXZ": [
+    -0.578,
+    0.9,
+    0.578,
+    1.9
+  ],
+  "sampleSpacingM": 0.01,
+  "minimumExteriorClearanceM": 0.008,
+  "stationZ": [
+    0.16,
+    1.5,
+    2.12
+  ],
+  "solutions": {
+    "fleet_octestate": {
+      "insetM": [
+        0.002,
+        0.116,
+        0.04
+      ],
+      "maximumRequiredM": 0.10961467364490951,
+      "minimumConstraintMarginM": 0.002131595011806958
+    },
+    "fleet_octestate_near": {
+      "insetM": [
+        0.002,
+        0.07200000000000001,
+        0.006
+      ],
+      "maximumRequiredM": 0.06940320957545332,
+      "minimumConstraintMarginM": 0.002348367466785961
+    }
+  },
+  "models": {
+    "fleet_octestate": {
+      "sourceSHA256": "497fe2605872a6a7b338f3ee5d872e419fdca24d92a266d9ddb519f27cb87ace",
+      "validPairs": 11025,
+      "actualIntrusionPairs": 1469,
+      "maxMeasuredIntrusionM": 0.1016146736449095,
+      "constraints": 3559,
+      "linerVertices": 32,
+      "linerFaces": 60
+    },
+    "fleet_octestate_near": {
+      "sourceSHA256": "5e42cba31efcee0b23d07ac4e0b694699fb30d3a153353dfd8024391ae247d51",
+      "validPairs": 11673,
+      "actualIntrusionPairs": 912,
+      "maxMeasuredIntrusionM": 0.06140320957545331,
+      "constraints": 1686,
+      "linerVertices": 32,
+      "linerFaces": 60
+    }
+  }
+}
