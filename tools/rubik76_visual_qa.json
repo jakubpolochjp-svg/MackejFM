@@ -1,0 +1,232 @@
+{
+  "source": "Exact stage76 standalone public candidate: complete actual graphical A/B and actual full physical regression passed; clean ZIP/editor/main CHECK true. No target Windows/GPU/FPS claim.",
+  "graphicalRun": {
+    "run": 52904068423,
+    "job": 163785535884,
+    "renderer": "X11 Mesa llvmpipe LLVM20.1.2 GL Compatibility",
+    "views": 6,
+    "result": "PASS six actual 1280x720 views. Original ROADKIT243 asphalt visibly replaces coarse checker-cell fallback on west approach. No new visual holes in these views. Upper close-up exact JPEG unchanged from stage75."
+  },
+  "visibleMastTransforms": {
+    "passed": 20,
+    "headsPassed": 40,
+    "maxPositionErrorM": 0,
+    "maxBasisError": 0,
+    "root59Actual": [
+      649.8424,
+      -20.01956,
+      266.2995
+    ],
+    "root59RingRays": 16,
+    "root59ShaftHits": 4,
+    "root59OriginalColliderOverlaps": 0
+  },
+  "actualWestAsphaltAB": {
+    "source": "Exact same camera, stage75 vs stage76 actual JPEG. Asphalt-only screen ROI x540..730,y590..710; away from markings.",
+    "before": {
+      "mean": 78.392,
+      "std": 3.225,
+      "adjacentDifference": 2.691
+    },
+    "after": {
+      "mean": 96.967,
+      "std": 1.438,
+      "adjacentDifference": 1.034
+    }
+  },
+  "cleanStandaloneCandidate": {
+    "commit": "70866eed153db9f3a4d7cfd4c9f83c29cd292a0a",
+    "exactTree": "b5318e3725c010eb99c465aa32411ebd052bbbf1",
+    "archiveFiles": 4607,
+    "archiveSHA256": "1c44b267f556a50f8ea9f44839a27886af662fcef13df380c01f4c161aadc019",
+    "crc": "PASS",
+    "treeHash": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "editorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true"
+  },
+  "jpgHashes": [
+    [
+      "01-plan.jpg",
+      "3c1d789172e63a8dc7b210bb907748758dd56cbb4c98c5345d46ed8f99d5c4f6"
+    ],
+    [
+      "02-west-upper-day.jpg",
+      "e868a9edc7cc59d06ae7198a27cd53c5056f6efd1994bb27e2fce1b20f913172"
+    ],
+    [
+      "03-lower-shoulder-day.jpg",
+      "23929a206d7aec1e2d6f6231892b579f4a32e52c2a811f0627dbc46d8deea494"
+    ],
+    [
+      "04-tunnel-night.jpg",
+      "126bbd53973e64e3a5cac428a65ebe3655a8cb401497701ec5f2f6ab039d9d4e"
+    ],
+    [
+      "05-west-approach-day.jpg",
+      "096a1b9f0eed30e5721b783aa6e15739edc11f923d763368d7b28903c0db9586"
+    ],
+    [
+      "06-west-approach-night.jpg",
+      "dc6be65e9a31f6c7a7d4aee6ea3ce7805355aa4c325134eba3fe55eff55d542c"
+    ]
+  ],
+  "actualVehiclePasses": 56,
+  "actualVehicleMeters": 20248.96357642929,
+  "actualVehicleMatrix": [
+    {
+      "vehicle": "car",
+      "hz": 30,
+      "passed": 14,
+      "m": 5063.0049869578,
+      "minNPC": 2.60415983200073,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    },
+    {
+      "vehicle": "car",
+      "hz": 60,
+      "passed": 14,
+      "m": 5062.84924643414,
+      "minNPC": 2.60995268821716,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    },
+    {
+      "vehicle": "motorcycle",
+      "hz": 30,
+      "passed": 14,
+      "m": 5061.86302530784,
+      "minNPC": 2.63810634613037,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    },
+    {
+      "vehicle": "motorcycle",
+      "hz": 60,
+      "passed": 14,
+      "m": 5061.24631772951,
+      "minNPC": 2.65782785415649,
+      "contacts": 0,
+      "signalViolations": 0,
+      "pedestrianOverlap": 0
+    }
+  ],
+  "actualPhysicalSerial": {
+    "tests": 25,
+    "exitCode": 0,
+    "failed": [],
+    "walks": {
+      "30": 64,
+      "60": 64
+    },
+    "livePedestrianExits": {
+      "30": 70,
+      "60": 70,
+      "all10Crossings": true,
+      "overlaps": 0,
+      "violations": 0
+    },
+    "activeEastWest": {
+      "30": {
+        "passes": 4,
+        "m": 2769.85483817011
+      },
+      "60": {
+        "passes": 4,
+        "m": 2769.73300862918
+      }
+    },
+    "westRail": {
+      "30": 8,
+      "60": 8
+    },
+    "railBridgeEdges": {
+      "30": 24,
+      "60": 24
+    },
+    "originalUpperBarrier": {
+      "30": 28,
+      "60": 28
+    },
+    "lowerBarrier": {
+      "30": 34,
+      "60": 34
+    },
+    "outerPlayerWalks": {
+      "30": {
+        "passed": 88,
+        "maxSinkM": 0.00128936767578,
+        "maxDropPerFrameM": 0.12935066223145,
+        "maxAir": 2
+      },
+      "60": {
+        "passed": 88,
+        "maxSinkM": 0.00127220153809,
+        "maxDropPerFrameM": 0.12169075012207,
+        "maxAir": 6
+      }
+    },
+    "support": {
+      "probes": 11207,
+      "missing": 0,
+      "deviationOver45cm": 0,
+      "maxHitM": 0.26337432861328
+    },
+    "lighting": {
+      "masts": 20,
+      "heads": 40,
+      "supports": 160,
+      "exactRestored": 18,
+      "shafts": 20,
+      "maxDeltaM": 0.0108528137207
+    },
+    "root59": {
+      "ringRays": 16,
+      "maxDeltaM": 0.00714874267578,
+      "shaftHits": 4,
+      "overlap": 0
+    },
+    "tunnelFixtures": {
+      "fixtures": 12,
+      "lensHits": 12,
+      "baseWallHits": 12,
+      "maxFrontDeltaM": 0.00002484941483,
+      "roadClearanceM": 2.85256019592282
+    },
+    "train": {
+      "clearanceChecks": 231,
+      "roofM": 4.02500009536743,
+      "roadSurfaceAboveM": 5.70309066772461,
+      "bothWays": true
+    },
+    "portal": {
+      "wallRays": 16
+    },
+    "coveredUndersides": {
+      "rays": 165,
+      "maxDeltaM": 0.00000305175781
+    },
+    "lowerShoulder": {
+      "triangles": 137,
+      "rays": 548,
+      "new": 530,
+      "originalNear": 18,
+      "maxDeltaM": 0.01584434509277
+    },
+    "clippedLower": {
+      "triangles": 64,
+      "rays": 256,
+      "new": 248,
+      "originalNear": 8,
+      "maxDeltaM": 0.0089168548584
+    }
+  },
+  "limitations": [
+    "Actual graphical renderer is Mesa software, not target Windows/GPU performance; no 30 FPS claim.",
+    "Public 2018 documentation is project evidence, not proof of all current exterior details."
+  ]
+}

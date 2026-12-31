@@ -256,5 +256,22 @@
     "run": 52904068423,
     "job": 163785535884,
     "result": "Same unchanged mast placement and mesh as stage75: 20/20 actual visual transforms, 40/40 head anchors max position/basis error zero; root59 exact position and physical support PASS. Stage76 asphalt only, separately tested."
+  },
+  "publishedStableRelease": {
+    "branch": "godot-hrat",
+    "commit": "7ddf1da98b11b2439630fb13f199f4bd8111ed5c",
+    "tree": "f12ece20ad80ce0965c91ec03e893aeb3ca9d473",
+    "exactFiles": 4604,
+    "archiveSHA256": "d8e7e3dc65f5f0d20007003c735650b4d2aaf407c969d3ad6b0e0653d934e31d",
+    "archiveCRCAndGitTree": "PASS",
+    "windowsNamesExeCache": "PASS",
+    "onlyDocumentationChangesComparedWithPhysicallyAndVisuallyVerifiedCandidate": [
+      "README.md",
+      "ROADMAP.md",
+      "tools/rubik75_preliminary_qa.json"
+    ],
+    "actualEditorImport": "PASS",
+    "actualMainCheck": "PASS CHECK true",
+    "branchCAS": "Verified fast forward from stage59; branch identical to release commit"
   }
 }

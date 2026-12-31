@@ -1,0 +1,156 @@
+{
+  "actualSamePoseGreenPixelCount": {
+    "left": [
+      473,
+      0
+    ],
+    "right": [
+      155,
+      0
+    ]
+  },
+  "pixelComparisons": [
+    {
+      "xy": [
+        105,
+        366
+      ],
+      "before": [
+        69,
+        86,
+        68
+      ],
+      "after": [
+        77,
+        82,
+        85
+      ]
+    },
+    {
+      "xy": [
+        148,
+        367
+      ],
+      "before": [
+        124,
+        149,
+        107
+      ],
+      "after": [
+        116,
+        120,
+        119
+      ]
+    },
+    {
+      "xy": [
+        158,
+        366
+      ],
+      "before": [
+        118,
+        154,
+        106
+      ],
+      "after": [
+        115,
+        119,
+        118
+      ]
+    },
+    {
+      "xy": [
+        176,
+        365
+      ],
+      "before": [
+        139,
+        146,
+        130
+      ],
+      "after": [
+        120,
+        122,
+        121
+      ]
+    },
+    {
+      "xy": [
+        637,
+        408
+      ],
+      "before": [
+        88,
+        102,
+        103
+      ],
+      "after": [
+        88,
+        98,
+        107
+      ]
+    },
+    {
+      "xy": [
+        632,
+        411
+      ],
+      "before": [
+        63,
+        73,
+        82
+      ],
+      "after": [
+        65,
+        74,
+        83
+      ]
+    },
+    {
+      "xy": [
+        643,
+        409
+      ],
+      "before": [
+        84,
+        93,
+        108
+      ],
+      "after": [
+        84,
+        94,
+        106
+      ]
+    },
+    {
+      "xy": [
+        613,
+        404
+      ],
+      "before": [
+        49,
+        56,
+        66
+      ],
+      "after": [
+        48,
+        57,
+        66
+      ]
+    }
+  ],
+  "lowerRoadProjectionPixels": 35476,
+  "thresholdBrightFragmentCounts": [
+    {
+      "brightPixels": 1268,
+      "components": 874,
+      "isolatedOneToThreePixelComponents": 841
+    },
+    {
+      "brightPixels": 156,
+      "components": 131,
+      "isolatedOneToThreePixelComponents": 130
+    }
+  ],
+  "note": "Thresholded isolated bright pixels are not a line count. Actual visual inspection confirms cleaner continuous/dashed markings."
+}

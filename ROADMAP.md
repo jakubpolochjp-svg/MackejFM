@@ -3,8 +3,13 @@
 Cílem je souvislý hratelný Frýdek-Místek a Dobrá, skutečné výšky a návaznosti,
 živá doprava, věrohodnější exteriéry a stabilní výkon.
 
-## Kontrolované vydání 75 – skutečné rendery a materiálové mezery
-Etapa73 úplný fyzický PASS 56 jízd a ostatní regrese, skutečné grafické záběry ukázaly zbývající zelené výstupky u spodní zdi a zubaté generické značení. Vnější rampy 220 řezů/3520 paprsků a 176 skutečných pěších pokusů bez propadu; žádný nový smyšlený násep. Materiálová maska přesných původních 234,083 m² spodních pásů a lokální vyhlazení pruhů; skutečné grafické A/B potvrdilo odstranění zelených výstupků a plynulejší značky. Úplná fyzická regrese 56/56 a skutečné grafické A/B PASS. Nadále nejde o zaměřené současné provedení celé zóny; cílový Windows výkon není změřen. 
+**Hratelná větev: kontrolovaná etapa76.** Přesný čistý ZIP a kompletní grafické/fyzické kontroly; předchozí kontrolovaná etapa75: 7ddf1da98b11b2439630fb13f199f4bd8111ed5c.
+
+## Kontrolovaná etapa 76 – původní asfalt přes celý Rubikův nájezd
+Etapa75 skutečné A/B bez zelených výstupků (473/155→0/0 ve dvou stejných výřezech), hladší značení; nově 180–230m přechod původní asfaltové textury ROADKIT243 namísto šachovnicového fallbacku u všech čtyř ramp. Skutečný renderer test 20 instancí/40 hlav, 6 skutečných záběrů a kontrolovaná QA. Úplná skutečná fyzická regrese: 56/56 živých jízd autem a motorkou při 30/60 Hz (20 248,96 m), bez kontaktů, porušení signálu a pěších překryvů; 128 pěších průchodů, 140 průchodů živých NPC všech 10 přechodů, 8 E/W jízd, 176 vnějších pěších zkoušek, 48 bariér mostu, 56 horních, 68 spodních a 16 západních bariér; všech 25 sériových kontrol PASS. Windows, cílové GPU/FPS a přesné nedoložené detaily skutečného exteriéru zůstávají neověřeny.
+ 
+## Pracovní etapa 75 – skutečné rendery a materiálové mezery
+Etapa73 úplný fyzický PASS 56 jízd a ostatní regrese, skutečné grafické záběry ukázaly zbývající zelené výstupky u spodní zdi a zubaté generické značení. Vnější rampy 220 řezů/3520 paprsků a 176 skutečných pěších pokusů bez propadu; žádný nový smyšlený násep. Materiálová maska přesných původních 234,083 m² spodních pásů a lokální vyhlazení pruhů; grafické A/B před vydáním.
  
 ## Pracovní etapa 73 – fyzický celoplošný re-audit
 64 oříznutých přesných původních ploch mimo trasy, 15,126 m², 256 skutečných paprsků. 2,571 m² ve swept koridoru nepřidáno, protože 200 skutečných paprsků prokazuje již funkční podlahu. Nový úplný audit 792 spodních ploch/3168 paprsků bez nedostatku; opakovaný audit 2799 původních horních ploch/11196 paprsků má pouze tři překryté prokazatelně podpírané spodní plochy. 68 skutečných dolních bariér PASS. Nadále skutečná grafika a plná regrese, nepřeskakovat jinam.

@@ -22,7 +22,10 @@ void fragment(){
 	dash=mix(dash,aa_dash,local_aa);
 	float grain=fract(52.982*fract(dot(floor(UV*vec2(180.,25.)),vec2(.06711,.00583))));
 	vec3 asphalt=vec3(.29,.30,.31)*(.92+.16*grain);
-	float local_weight=1.-smoothstep(68.,115.,distance(world_xz,vec2(538.,295.)));
+	// Use the original ROADKIT243 asphalt map throughout all four
+	// ramps, not the checker-cell generic fallback halfway along a ramp.
+	// The rest of the city retains the old fallback.
+	float local_weight=1.-smoothstep(180.,230.,distance(world_xz,vec2(538.,295.)));
 	asphalt=mix(asphalt,texture(rubik_asphalt,(world_xz+vec2(1110.,1070.))/3.).rgb,local_weight);
 	// Exact traced upper-road markings replace the generic per-ribbon line
 	// only inside the calibrated aerial reference, never on the lower tunnel.
