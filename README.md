@@ -1,5 +1,9 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 105 – Dalších 15 budov původní hry
+
+Na Anenské, Malém Koloredově, Hlavní třídě, Pod Školou, Těšínské, Novodvorské, Pěšinách a Slezské přibyly samostatně generované exteriéry včetně Českého domu a Neumannovy tkalcovny. Zahrnují také dvě úpravy modelů pod licencí CC BY 4.0, viz CREDITS-105.txt. Dvě věže na Anenské jsou přizpůsobené herním půdorysům. Kolize používají původní objemy bez detailů balkónů a vstupů. Čtyři duplicitní mapové objemy se nyní skrývají s příslušným modelem.
+
 ## 104 – Kompletní katalog DOT, kino Vlast a Policie ČR
 
 - Přibylo 44 exteriérů DOT na dřívějších adresách HTML. Včetně Slezské, Lipové, Dobrovského, Jana Čapka, M. Chasáka a Nových Dvorů odpovídá všech 390 dvojic ID katalogu 2797c238. Objekt Jana Čapka 3086 přepíná tři části společně a zachovává všechny tři kolizní půdorysy. U Parády zůstává původní samostatný poutač. Odstranili jsme duplicitní výlohy a nápis nad střechou.
