@@ -21,6 +21,7 @@ func initialize(loader,region,material):
 	var relief=Image.create_from_data(W,D,false,Image.FORMAT_RF,bytes)
 	var mat=ShaderMaterial.new()
 	mat.shader=preload("res://region.gdshader")
+	preload("res://street_detail.gd").bind_ground(mat)
 	var status=water.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/roads.fm"))
 	assert(status==OK)
 	mat.set_shader_parameter("streets",ImageTexture.create_from_image(water))

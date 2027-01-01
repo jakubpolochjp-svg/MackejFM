@@ -17,6 +17,7 @@ func initialize(loader):
 	var relief=Image.create_from_data(WIDTH+1,DEPTH+1,false,Image.FORMAT_RF,bytes)
 	var mat=ShaderMaterial.new()
 	mat.shader=preload("res://region.gdshader")
+	preload("res://street_detail.gd").bind_ground(mat)
 	atlas=loader.material(FileAccess.get_file_as_bytes("res://world/district.fm")).albedo_texture
 	var status=network.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/streets.fm"))
 	assert(status==OK)

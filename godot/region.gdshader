@@ -47,13 +47,12 @@ void vertex() {
 }
 void fragment(){
 	vec3 base=texture(atlas,world_uv).rgb;
-	vec2 grain=floor(world_uv*extent*22.);
-	float fleck=fract(52.982*fract(dot(grain,vec2(.06711,.00583))));
-	float close=1.-smoothstep(3.,16.,length(VERTEX));
+	vec2 location_xz=world_uv*extent-vec2(1070.,north);
+	vec3 detail=ground_sample(location_xz);
 	float grass=smoothstep(.02,.07,base.g-base.b)*smoothstep(-.02,.015,base.g-base.r);
-	ALBEDO=base*mix(vec3(1.),vec3(.69,.91,.56),grass)*(1.+(fleck-.5)*.32*close);
+	ALBEDO=mix(base*(1.+detail.r*.37+detail.b*.24),lawn_color(base,detail),grass);
 	ROUGHNESS=.94;
-	surface(world_uv*extent,VIEW,NORMAL,ALBEDO,ROUGHNESS);
+	surface(world_uv*extent,detail,location_xz,VIEW,NORMAL,ALBEDO,ROUGHNESS);
 	// Public C401.02 exact outer marking edges define the north approach
 	// surface. The generic terrain road raster omitted the outer lanes.
 	// Retexture only the documented common edge range and existing floor.
