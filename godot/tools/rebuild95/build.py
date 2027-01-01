@@ -1,4 +1,5 @@
-"""Convert seven reviewed DOT exteriors in an isolated copy of Godot 94.
+"""Convert reviewed DOT exteriors in an isolated copy of Godot 94.
+Use --96 on Godot 95 to convert the next twelve individual buildings.
 Run in godot/ with numpy, shapely 2 and Pillow. Provide ../fm-data/world.js
 and outer.js from HTML 6b850305, ../podklady-pro-modelovani from 2797c238.
 Do not expand the hand-selected list without reviewing individual source images,
@@ -47,6 +48,9 @@ def load94(id):
    if 'baseColorTexture' in pbr:tex=buf(d['images'][d['textures'][pbr['baseColorTexture']['index']]['source']]['bufferView'])
    yield m['name'],pos,ix,acc(attrs['TEXCOORD_0']) if 'TEXCOORD_0' in attrs else np.zeros((len(pos),2)),tex,pbr
 ids=['BU.29274826', 'BU.29274823', 'BU.29274817', 'BU.29274998', 'BU.29274810', 'BU.29274860', 'BU.29274991']
+next_batch = "--96" in sys.argv
+if next_batch:
+ ids=['BU.29275583', 'BU.29274812', 'BU.29274684', 'BU.29274808', 'BU.29274809', 'BU.29275001', 'BU.29275004', 'BU.29275423', 'BU.29275787', 'BU.29275758', 'BU.29275425', 'BU.29274347']
 from shapely import union_all
 from collections import defaultdict
 sha=lambda b:hashlib.sha256(b).hexdigest()
@@ -55,10 +59,12 @@ rows=original('neighborhood.fm');lod=original('new_lod.fm');props=original('lega
 qa=original('rebuilt93.json')
 out=[]
 assert all(r[6].startswith('REBUILT_') for r in rows if r[0] in ids)
-pair=ids[:2]
-joint=read(Path('../podklady-pro-modelovani',idx[pair[0]]['manifest']).with_name('row-geometry-qa.json'))
-assert {idx[k]['modelId']:idx[k]['sha256'] for k in pair}==joint['modelSHA256']
-assert abs(polys[pair[0]].boundary.intersection(polys[pair[1]].boundary).length-joint['pairs'][0]['sharedLegalEdgeM'])<.05
+pair=[]
+if not next_batch:
+ pair=ids[:2]
+ joint=read(Path('../podklady-pro-modelovani',idx[pair[0]]['manifest']).with_name('row-geometry-qa.json'))
+ assert {idx[k]['modelId']:idx[k]['sha256'] for k in pair}==joint['modelSHA256']
+ assert abs(polys[pair[0]].boundary.intersection(polys[pair[1]].boundary).length-joint['pairs'][0]['sharedLegalEdgeM'])<.05
 for id in ids:
  meta=idx[id];src=next(m for m in read(Path('../podklady-pro-modelovani')/meta['manifest'])['models'] if m['modelId']==meta['modelId'])
  assert meta['modelId']==src['modelId'] and src['mapPreflight']['id']==id and src['yaw']==0
@@ -89,19 +95,19 @@ for id in ids:
   return v
  parts=defaultdict(list);features={};proj=[];low=[];threshold=[];glazing=[]
  datum=grade(pivot)
- if id==pair[0]:pairZero=datum-src['kotvaBpv']
+ if pair and id==pair[0]:pairZero=datum-src['kotvaBpv']
  if id in pair:datum=pairZero+src['kotvaBpv']
  for name,p,ix,uv,img,m in source:
   assert np.isfinite(p).all() and ix.max()<len(p)
   p=fit(p);features[name]=len(ix)
   if name=='opaque' or 'glass' in name.lower():
    for v in p:
-    if v[1]<2:
+    if next_batch or v[1]<2:
      q=v[1]+datum-grade(v[[0,2]]+pivot)
      (threshold if name=='opaque' else glazing).append(q)
   if name in ['neutral','baseSmooth']:
    low.extend(p[p[:,1]<-1][:,[0,2]])
-  if name in ('roof','roofMetal','lowSurface','roofDark','bay_roof','roofSkylight','solarBlue','glassRoof'):
+  if name in ('roof','roofMetal','lowSurface','roofDark','bay_roof','roofSkylight','solarBlue','glassRoof','redSheet','mansardSlate'):
    for tri in p[ix]:
     shape=Polygon(tri[:,[0,2]]+pivot+[1110,1070])
     if shape.area>1e-6:proj.append(shape)
@@ -109,7 +115,7 @@ for id in ids:
   if img:
    im=Image.open(io.BytesIO(img))
    assert im.convert('RGBA').getchannel('A').getextrema()==(255,255)
-   if name in ['stucco','roof','roof2','parter','beigeCenter','baseSmooth','brick','creamPanel','solarBlue','timber','salmon'] or name.startswith('sign-'):
+   if name in ['stucco','roof','roof2','parter','beigeCenter','baseSmooth','brick','creamPanel','solarBlue','timber','salmon','mansardSlate','redSheet','terraTile','stoneBase','cementPanel','woodField','darkGreen','blackTile'] or name.startswith('sign-'):
     key=sha(img)[:24];maps['images'][key]=dict(sha256=sha(img),bytes=len(img))
     (w/'legacy_maps'/(key+'.fm')).write_bytes(img)
    else:rgb*= (np.array(im.convert('RGB').resize((1,1)))[0,0]/255.)**2.2
@@ -120,7 +126,7 @@ for id in ids:
  rise=max(0.,.07-min(glazing,default=10.),.03-min(threshold,default=10.))
  print(id,round(overlap,4),round(coverage.area,3),round(poly.area,3),round(poly.difference(coverage).area,3),other,round(rise,4))
  assert overlap>.99 and sum(other.values())<.015 and rise<1.2
- if id==pair[0]:sharedRise=rise
+ if pair and id==pair[0]:sharedRise=rise
  if id in pair:
   assert sharedRise>=rise
   rise=sharedRise
@@ -131,7 +137,7 @@ for id in ids:
   for p,ix,uv,rgb,name in items:
    # Close the bottom of street-level visual panels on inclined pavements.
    # The multi-level panels on 1121 are part of the upper facade too.
-   if name in ('opaque','bay_opaque','glassEntry') and id!=pair[0]:
+   if name in ('opaque','bay_opaque','glassEntry') and id not in pair[:1] and (not next_batch or p[:,1].min()<.5):
     v=p[ix[0]]
     n=np.cross(v[1]-v[0],v[2]-v[0]);n/=np.linalg.norm(n)
     if n@v[0]<0:n=-n
@@ -155,12 +161,13 @@ for id in ids:
  for k in ('simple','windows','fronts'):q.pop(k,None)
  q['dot']=True
  out.append(dict(id=id,modelId=meta['modelId'],source=meta['path'],sha256=meta['sha256'],slot=row[7],old=old,faces=count,surfaces=len(surfaces),offset=shift.tolist(),residual=residual,roofIoU=overlap,adjacentOverlapM2=other,lift=rise,features=features,glassClearance=min(glazing,default=0)+rise,foundationCover=min(grade(v[[0,2]]+pivot)-datum-v[1] for v in sourceBase)))
-groups=original('daisy_import_groups.fm')
-assert not any(set(pair)&set(g) for g in groups)
-groups.append(pair)
-(w/'daisy_import_groups.fm').write_text(json.dumps(groups,separators=(',',':')))
+if not next_batch:
+ groups=original('daisy_import_groups.fm')
+ assert not any(set(pair)&set(g) for g in groups)
+ groups.append(pair)
+ (w/'daisy_import_groups.fm').write_text(json.dumps(groups,separators=(',',':')))
 for f,obj in [('neighborhood.fm',rows),('new_lod.fm',lod),('legacy_import_pbr.fm',props),('legacy_map_index.fm',maps)]:
  (w/f).write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
 Path('tools/rebuilt93.json').write_text(json.dumps(qa,indent=1))
-Path('tools/dot95.json').write_text(json.dumps(out,indent=1))
+Path('tools/dot96.json' if next_batch else 'tools/dot95.json').write_text(json.dumps(out,indent=1))
 print('total',sum(r[5] for r in rows))
