@@ -1,5 +1,12 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 104 – Kompletní katalog DOT, kino Vlast a Policie ČR
+
+- Přibylo 44 exteriérů DOT na dřívějších adresách HTML. Včetně Slezské, Lipové, Dobrovského, Jana Čapka, M. Chasáka a Nových Dvorů odpovídá všech 390 dvojic ID katalogu 2797c238. Objekt Jana Čapka 3086 přepíná tři části společně a zachovává všechny tři kolizní půdorysy. U Parády zůstává původní samostatný poutač. Odstranili jsme duplicitní výlohy a nápis nad střechou.
+- Oba registry HTML 6b850305 mají ve hře obsazených 886 adres (734 + 152). Na některých je novější model. Mimo registry přibyly původní exteriéry kina Vlast a Policie ČR na Hlavní třídě. Samostatně generované objekty v HTML vyžadují zvláštní převod.
+- Modely DOT jsou studie podle dostupných podkladů. Část bočních a zadních fasád je schematická. Výšky a kolize vycházejí z herního terénu a mapových objemů, jednotlivé výklenky nemají samostatné kolize. Ve společných stěnách zůstávají drobné přesahy střešních ploch do 0,10 m².
+- Kontroly v tools/test_dot104.gd, tools/test_civic104.gd a tools/test_html92.gd ověřují zobrazení, usazení a kolize při cestě městem. Audit tools/audit_models104.py přijímá cesty k fm-data a podkladům DOT.
+
 ## 103 – Lidl na Horymírově a 14 domů v Nových Dvorech
 
 - Lidl 3450, Kamenec 1957, 3532, 3572, 3598, 3675, 3685, 3758, 3776, 3807, 3867, 3878, 3906 a Podhůří 1986 a 3774 mají nové exteriéry DOT. Nahrazují starší verze ve stejných pozicích a využívají dosavadní kolize půdorysů. Celkem 346 z 390 identifikátorů katalogu DOT odpovídá modelům ve hře. Na 44 místech zůstává provedení z HTML.

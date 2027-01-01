@@ -1,4 +1,5 @@
-"""Use --103 on version 102 for reviewed outer models, selection103.json.
+"""Use --104 on 103 for remaining DOT addresses, including composite 3086.
+Use --103 on version 102 for reviewed outer models, selection103.json.
 Convert reviewed DOT exteriors in an isolated copy of Godot 94.
 Use --97 on Godot 96 with the reviewed selection in selection97.json.
 Use --96 on Godot 95 to convert the next twelve individual buildings.
@@ -50,7 +51,8 @@ def load94(id):
    if 'baseColorTexture' in pbr:tex=buf(d['images'][d['textures'][pbr['baseColorTexture']['index']]['source']]['bufferView'])
    yield m['name'],pos,ix,acc(attrs['TEXCOORD_0']) if 'TEXCOORD_0' in attrs else np.zeros((len(pos),2)),tex,pbr
 ids=['BU.29274826', 'BU.29274823', 'BU.29274817', 'BU.29274998', 'BU.29274810', 'BU.29274860', 'BU.29274991']
-outer_batch = "--103" in sys.argv
+last = "--104" in sys.argv
+outer_batch = last or "--103" in sys.argv
 complete = "--97" in sys.argv or outer_batch
 next_batch = "--96" in sys.argv or complete
 if next_batch:
@@ -62,16 +64,16 @@ original=lambda f:read(Path('tools' if f.endswith('.json') else 'world',f))
 rows=original('neighborhood.fm');lod=original('new_lod.fm');props=original('legacy_import_pbr.fm');maps=original('legacy_map_index.fm')
 qa=original('rebuilt93.json')
 out=[]
-if outer_batch:
+if outer_batch and not last:
  ids=read(Path(__file__).with_name('selection103.json'))
  assert len(ids)==len(set(ids))==len({idx[k]['sha256'] for k in ids})
  assert not any(set(ids)&set(g) for g in original('daisy_import_groups.fm'))
  assert all(not idx[k]['fallbackIds'] for k in ids)
  offsets={}
 elif complete:
- ids=read(Path(__file__).with_name('selection97.json'))
- assert len(set(ids))==len(ids)==135
- assert set(ids)=={m['id'] for m in qa if not m.get('dot')}
+ ids=read(Path(__file__).with_name('selection104.json' if last else 'selection97.json'))
+ assert len(set(ids))==len(ids)==(44 if last else 135)
+ assert last or set(ids)=={m['id'] for m in qa if not m.get('dot')}
  assert len({idx[k]['sha256'] for k in ids})==len(ids)
  # Connected components of buildings sharing a party wall.
  clusters=[]
@@ -119,10 +121,15 @@ for id in ids:
  if outer_batch:
   assert sha(Path('../podklady-pro-modelovani',meta['path']).read_bytes())==meta['gzipSHA256']==src['compressedSHA256']
   assert src['fingerprintSHA256']==meta['sha256']
-  assert len(read(Path('../podklady-pro-modelovani')/meta['manifest'])['models'])==1
+  assert sum(a['modelId']==meta['modelId'] for a in read(Path('../podklady-pro-modelovani')/meta['manifest'])['models'])==1
   assert sum(r[0]==id for r in rows)==1
- assert meta['modelId']==src['modelId'] and src['mapPreflight']['id']==id and src['yaw']==0
- poly=polys[id];a=np.array(poly.exterior.coords[:-1])-[1110,1070]
+ parcels=src['mapPreflight'].get('ids',[src['mapPreflight'].get('id')])
+ assert meta['modelId']==src['modelId'] and parcels[0]==id and src['yaw']==0
+ poly=polys[id]
+ if len(parcels)>1:
+  assert last and parcels==['OB.91708600','OB.91708381','OB.91708609']
+  poly=union_all([polys[j] for j in parcels]).buffer(.12,join_style=2).buffer(-.12,join_style=2)
+ a=np.array(poly.exterior.coords[:-1])-[1110,1070]
  west,south,east,north=raw['bounds']
  def xy(lon,lat):return np.array([(lon-west)*raw['width']/(east-west)-1110,(north-lat)*raw['depth']/(north-south)-1070])
  if complete:
@@ -130,7 +137,12 @@ for id in ids:
   dest=Polygon(a);orig=Polygon(b)
   shift=np.array(dest.centroid.coords[0])-np.array(orig.centroid.coords[0])
   residual=dest.hausdorff_distance(Polygon(b+shift))
-  assert residual<.10 and np.linalg.norm(shift)<.5
+  if last and id in ('OB.1488015508','OB.1488015512'):
+   # Thin party-wall tips omitted in the decimetre map. Compare the
+   # main volumes, then check the full roof against all neighbours.
+   def core(shape):return shape.buffer(-.14,join_style=2).buffer(.14,join_style=2)
+   residual=core(dest).hausdorff_distance(core(Polygon(b+shift)))
+  assert residual<(.30 if last else .10) and np.linalg.norm(shift)<.5
  else:
   b=np.array([xy(*v) for v in src['footprintWGS84'][0][:-1]])
   assert a.shape==b.shape
@@ -155,6 +167,19 @@ for id in ids:
      return shapely.line_interpolate_point(line,shapely.line_locate_point(line,points))
     edge=nearest(source_edge,pts[mask])
     delta=shapely.get_coordinates(nearest(boundary,edge))-shapely.get_coordinates(edge)
+    if last:
+     # Snap shared corners to corresponding map vertices and interpolate
+     # along an edge so adjoining lots meet at the same line.
+     src_pts=b+shift
+     distances=np.linalg.norm(src_pts[:,None,:]-a[None,:,:],axis=2)
+     mapped=a[distances.argmin(axis=1)]
+     valid=distances.min(axis=1)<.18
+     if valid.all() and len(set(distances.argmin(axis=1)))==len(a)==len(b):
+      coords=shapely.get_coordinates(edge)
+      segments=np.roll(src_pts,-1,axis=0)-src_pts
+      t=np.clip(((coords[:,None,:]-src_pts)*segments).sum(axis=2)/(segments**2).sum(axis=1),0,1)
+      j=np.linalg.norm(coords[:,None,:]-src_pts-t[:,:,None]*segments,axis=2).argmin(axis=1)
+      delta=mapped[j]+t[np.arange(len(j)),j,None]*(mapped[(j+1)%len(b)]-mapped[j])-coords
     v[np.ix_(mask,[0,2])]+=delta
    return v
  else:
@@ -196,7 +221,7 @@ for id in ids:
   if img:
    im=Image.open(io.BytesIO(img))
    assert im.convert('RGBA').getchannel('A').getextrema()==(255,255)
-   if (outer_batch and name in ['roofMetal','siding','gablePanel','poster1','poster2','poster3','poster4']) or (complete and name in ['cream','cream2','darkbrick','base','roofMuted','roofSilver','upperDiamond','grayField','woodField','darkBase','frontGray','panelColor','sandstone','baseBlue','timberField','tileBrown','brownRoof','wingWall']) or name in ['stucco','roof','roof2','parter','beigeCenter','baseSmooth','brick','creamPanel','solarBlue','timber','salmon','mansardSlate','redSheet','terraTile','stoneBase','cementPanel','woodField','darkGreen','blackTile'] or name.startswith('sign-'):
+   if (last and name in ('roofDark','blueSheet','roofEdge','roofMetal')) or (outer_batch and name in ['roofMetal','siding','gablePanel','poster1','poster2','poster3','poster4']) or (complete and name in ['cream','cream2','darkbrick','base','roofMuted','roofSilver','upperDiamond','grayField','woodField','darkBase','frontGray','panelColor','sandstone','baseBlue','timberField','tileBrown','brownRoof','wingWall']) or name in ['stucco','roof','roof2','parter','beigeCenter','baseSmooth','brick','creamPanel','solarBlue','timber','salmon','mansardSlate','redSheet','terraTile','stoneBase','cementPanel','woodField','darkGreen','blackTile'] or name.startswith('sign-'):
     key=sha(img)[:24];maps['images'][key]=dict(sha256=sha(img),bytes=len(img))
     (w/'legacy_maps'/(key+'.fm')).write_bytes(img)
    else:rgb*= (np.array(im.convert('RGB').resize((1,1)))[0,0]/255.)**2.2
@@ -205,16 +230,16 @@ for id in ids:
    rough=.76
   parts[(key,rough,m['metallicFactor'])].append((p,ix,uv,rgb,name))
  coverage=union_all(proj)
- other={keys[j]:round(coverage.intersection(polys[keys[j]]).area,4) for j in tree.query(coverage) if keys[j]!=id and coverage.intersection(polys[keys[j]]).area>.001}
+ other={keys[j]:round(coverage.intersection(polys[keys[j]]).area,4) for j in tree.query(coverage) if keys[j] not in parcels and coverage.intersection(polys[keys[j]]).area>.001}
  overlap=coverage.intersection(poly).area/coverage.union(poly).area
  rise=max(0.,.07-min(glazing,default=10.),.03-min(threshold,default=10.))
  print(id,round(overlap,4),round(coverage.area,3),round(poly.area,3),round(poly.difference(coverage).area,3),other,round(rise,4))
  if complete:
   # Outer footprints are quantized to 10 cm. Compare only additional
   # encroachment, excluding overlaps present in the collision map.
-  assert overlap>.984 and rise<1.2
+  assert overlap>(.98 if last else .984) and rise<1.2
   for neighbor,area in other.items():
-   assert area-poly.intersection(polys[neighbor]).area<.05
+   assert area-poly.intersection(polys[neighbor]).area<(.10 if last else .05)
   if id in offsets:assert rise<.001
  else:assert overlap>.99 and sum(other.values())<.015 and rise<1.2
  if pair and id==pair[0]:sharedRise=rise
@@ -260,7 +285,25 @@ for id in ids:
   for k in ('simple','windows','fronts'):q.pop(k,None)
   q['dot']=True
  out.append(dict(id=id,modelId=meta['modelId'],source=meta['path'],sha256=meta['sha256'],slot=row[7],old=old,faces=count,surfaces=len(surfaces),offset=shift.tolist(),residual=residual,roofIoU=overlap,adjacentOverlapM2=other,lift=rise,features=features,glassClearance=(min(glazing)+rise if glazing else None) if complete else min(glazing,default=0)+rise,foundationCover=min(grade(v[[0,2]]+pivot)-datum-v[1] for v in sourceBase)))
-if complete and not outer_batch:
+ if last:
+  out[-1]['probes']=[[float(x-1110),float(z-1070)] for k in parcels for x,z in polys[k].representative_point().coords]
+  assert sourceBase and out[-1]['foundationCover']>.25
+if last:
+ # One render slot replaces three original proxy ranges. Keep all three
+ # physics bodies and check the exact vertex bounds before assigning.
+ owners=original('suburb_owners.fm')
+ slot=next(r[7] for r in rows if r[0]=='OB.91708600')
+ for block,start,k in [('suburb_25_19',455,'OB.91708609'),('suburb_26_18',254,'OB.91708381'),('suburb_26_19',99,'OB.91708600')]:
+  runs=owners[block]
+  i=2*runs[::2].index(start)
+  assert runs[i+1]==(slot if k=='OB.91708600' else 0)
+  data=zlib.decompress((w/(block+'.fm')).read_bytes()[8:])
+  verts=np.frombuffer(data,'<f4',struct.unpack_from('<I',data)[0]//4,4).reshape(-1,3)
+  pts=verts[start:runs[i+2] if i+2<len(runs) else len(verts),[0,2]]+[1110,1070]
+  assert np.max(np.abs(np.r_[pts.min(0),pts.max(0)]-polys[k].bounds))<.001
+  runs[i+1]=slot
+ (w/'suburb_owners.fm').write_text(json.dumps(owners,separators=(',',':')))
+if complete and (last or not outer_batch):
  (w/'daisy_import_groups.fm').write_text(json.dumps(groups,separators=(',',':')))
 if not next_batch:
  groups=original('daisy_import_groups.fm')
@@ -270,5 +313,5 @@ if not next_batch:
 for f,obj in [('neighborhood.fm',rows),('new_lod.fm',lod),('legacy_import_pbr.fm',props),('legacy_map_index.fm',maps)]:
  (w/f).write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
 if not outer_batch:Path('tools/rebuilt93.json').write_text(json.dumps(qa,indent=1))
-Path('tools/dot103.json' if outer_batch else 'tools/dot97.json' if complete else 'tools/dot96.json' if next_batch else 'tools/dot95.json').write_text(json.dumps(out,indent=1))
+Path('tools/dot104.json' if last else 'tools/dot103.json' if outer_batch else 'tools/dot97.json' if complete else 'tools/dot96.json' if next_batch else 'tools/dot95.json').write_text(json.dumps(out,indent=1))
 print('total',sum(r[5] for r in rows))

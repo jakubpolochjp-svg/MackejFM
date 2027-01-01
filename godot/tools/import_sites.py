@@ -39,7 +39,7 @@ if __name__=='__main__':
         assert all(m['tag']==key for m in stores[start:end])
         selection=list(range(start,end))
         if name=='parada':
-            # Keep the existing detailed owner. Add glazing, frames,
-            # information pylon and fascia only, no second main shell.
-            selection.extend([32,42,43,44,45,46,47,52,53])
+            # DOT 104 supplies the shop glazing and tenant signs. The
+            # old fascia floated above this roof. Keep only the freestanding pylon.
+            selection=[42,43,44,45]
         write_site(name,[(i,stores[i]) for i in selection],[42] if name=='parada' else [])

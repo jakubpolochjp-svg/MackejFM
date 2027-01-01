@@ -1,0 +1,1906 @@
+[
+ {
+  "id": "OB.91708600",
+  "modelId": "BP-20209631",
+  "source": "incoming-models/2026-12-27/batch-186-composite-3086/BP-20209631-jana-capka-3086-studie-v1.glb.gz",
+  "sha256": "40862036f7ca569c7f285753aa78e5ccd03ef6874d775a7acee98dd1861f1db6",
+  "slot": 878,
+  "old": 1843,
+  "faces": 4849,
+  "surfaces": 6,
+  "offset": [
+   -0.21960802457033424,
+   0.13285019153556732
+  ],
+  "residual": 0.0981138010947878,
+  "roofIoU": 0.9972600796791027,
+  "adjacentOverlapM2": {},
+  "lift": 0.22857447569544548,
+  "features": {
+   "roof2": 22,
+   "roof": 46,
+   "canopyTrim": 22,
+   "salmon": 274,
+   "base": 173,
+   "rear": 72,
+   "gray": 1054,
+   "reveal": 1056,
+   "frame": 1596,
+   "glass": 408,
+   "glasslight": 120,
+   "door": 6
+  },
+  "glassClearance": 0.07,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1387.04,
+    762.5
+   ],
+   [
+    1388.708552631579,
+    741.25
+   ],
+   [
+    1383.583333333333,
+    783.3000000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.200034929",
+  "modelId": "BP-51914255",
+  "source": "incoming-models/2026-12-27/batch-188/BP-51914255-parada-shopping-3680-studie-v1.glb.gz",
+  "sha256": "235b2c0f1709f81e07069418ee624aec1f16dc16666a9a75baf0fc2855e31b00",
+  "slot": 807,
+  "old": 78,
+  "faces": 2373,
+  "surfaces": 11,
+  "offset": [
+   -0.20326800074917628,
+   0.24293562829882376
+  ],
+  "residual": 0.2912200898572682,
+  "roofIoU": 0.9990319646147056,
+  "adjacentOverlapM2": {},
+  "lift": 0.04994737184661674,
+  "features": {
+   "roofDark": 60,
+   "neutral": 156,
+   "roofSilver": 78,
+   "base": 52,
+   "frameGray": 1072,
+   "fabricShade": 43,
+   "frameDark": 118,
+   "shopGlass3": 60,
+   "displayFrost": 34,
+   "shopGlass": 56,
+   "shopGlass2": 56,
+   "fabric": 66,
+   "fabricEdge": 132,
+   "orangeCladding": 194,
+   "orangeStripe": 50,
+   "signBack": 48,
+   "yellowField": 32,
+   "frameBlue": 30,
+   "frameYellow": 12,
+   "frameRose": 12,
+   "sign-0": 2,
+   "sign-1": 2,
+   "sign-2": 2,
+   "sign-3": 2,
+   "sign-4": 2,
+   "sign-5": 2
+  },
+  "glassClearance": 0.07,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1684.9787109375002,
+    599.25
+   ]
+  ]
+ },
+ {
+  "id": "OB.687734688",
+  "modelId": "BP-80099025",
+  "source": "incoming-models/2026-12-28/batch-202/BP-80099025-slezska-3742-studie-v1.glb.gz",
+  "sha256": "7cd77cda3e8f55057cd16094d161f3dd0e67f332664bf58eda05f76e42776776",
+  "slot": 860,
+  "old": 10,
+  "faces": 526,
+  "surfaces": 7,
+  "offset": [
+   0.17175285383336814,
+   -0.3023146254290623
+  ],
+  "residual": 0.050852509826717816,
+  "roofIoU": 0.9996330831601662,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 4,
+   "cornice": 12,
+   "reveal": 88,
+   "glass": 28,
+   "glass2": 26,
+   "frameWhite": 184,
+   "sill": 18,
+   "redBand": 10,
+   "base": 16,
+   "stucco": 131,
+   "neutral": 5,
+   "sign-0": 2,
+   "sign-1": 2
+  },
+  "glassClearance": 0.29468357548542734,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2452.7238636363636,
+    1023.5500000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.295291041",
+  "modelId": "BP-20206488",
+  "source": "incoming-models/2026-12-28/batch-203/BP-20206488-slezska-2766-studie-v1.glb.gz",
+  "sha256": "63e6217178075aa1edcdbcc8556c40cc2241d540537d015346656c176c53cadd",
+  "slot": 815,
+  "old": 10,
+  "faces": 1295,
+  "surfaces": 7,
+  "offset": [
+   0.1838095063299079,
+   -0.34215429897585636
+  ],
+  "residual": 0.05895515662994573,
+  "roofIoU": 0.9802028358799385,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofDark": 5,
+   "base": 50,
+   "neutral": 2,
+   "mansardSlate": 66,
+   "reveal": 264,
+   "glass": 104,
+   "frameWhite": 502,
+   "sill": 32,
+   "stucco": 222,
+   "glass2": 42,
+   "opaqueField": 2,
+   "cornice": 2,
+   "sign-0": 2
+  },
+  "glassClearance": 0.2059789348826211,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2417.9512828425322,
+    1027.65
+   ]
+  ]
+ },
+ {
+  "id": "OB.114879834",
+  "modelId": "BP-20199171",
+  "source": "incoming-models/2026-12-28/batch-204/BP-20199171-slezska-1992-studie-v1.glb.gz",
+  "sha256": "b97a18b326e8a92aca39fd1dc200a9d79305102311fdd06b3fb4f2136582b3f0",
+  "slot": 792,
+  "old": 34,
+  "faces": 1046,
+  "surfaces": 13,
+  "offset": [
+   0.16726279990098192,
+   -0.34617240380771364
+  ],
+  "residual": 0.06477733463038485,
+  "roofIoU": 0.9996180021862631,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofDark": 20,
+   "brick": 8,
+   "cornice": 28,
+   "grayField": 87,
+   "reveal": 240,
+   "glass": 98,
+   "glass2": 20,
+   "frameWhite": 300,
+   "sill": 20,
+   "base": 24,
+   "stucco": 168,
+   "neutral": 21,
+   "sign-0": 2,
+   "sign-1": 2,
+   "sign-2": 2,
+   "sign-3": 2,
+   "sign-4": 2,
+   "sign-5": 2
+  },
+  "glassClearance": 0.8052823229330546,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2287.4445945945945,
+    1060.3000000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.114879343",
+  "modelId": "BP-20207051",
+  "source": "incoming-models/2026-12-28/batch-205/BP-20207051-slezska-2823-studie-v1.glb.gz",
+  "sha256": "1e3e1e20be860ab480470e72211dc7b7b297dcdd4fca324c079a9b491dc8ab94",
+  "slot": 787,
+  "old": 10,
+  "faces": 540,
+  "surfaces": 9,
+  "offset": [
+   0.17912653112625776,
+   -0.379778044488603
+  ],
+  "residual": 0.05705173163185673,
+  "roofIoU": 0.9996225733684349,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 2,
+   "roofDark": 2,
+   "neutral": 8,
+   "solarBlue": 160,
+   "reveal": 48,
+   "glass": 24,
+   "glass2": 24,
+   "frameWhite": 156,
+   "sill": 12,
+   "base": 10,
+   "stucco": 90,
+   "sign-0": 2,
+   "sign-1": 2
+  },
+  "glassClearance": 0.8439256913901172,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2426.225390625,
+    1102.0
+   ]
+  ]
+ },
+ {
+  "id": "OB.114880354",
+  "modelId": "BP-20194722",
+  "source": "incoming-models/2026-12-28/batch-209/BP-20194722-slezska-1292-studie-v1.glb.gz",
+  "sha256": "3dad82085bf52f776efc446d4d7f92cb6f88ef8f433be8be58507b4b934e069f",
+  "slot": 794,
+  "old": 55,
+  "faces": 403,
+  "surfaces": 7,
+  "offset": [
+   0.1963776353609319,
+   -0.3194626063816486
+  ],
+  "residual": 0.10059148832141347,
+  "roofIoU": 0.9986283856503791,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofDark": 19,
+   "roofMetal": 9,
+   "neutral": 48,
+   "cornice": 62,
+   "base": 56,
+   "stucco": 65,
+   "reveal": 32,
+   "glass": 10,
+   "glass2": 8,
+   "frameWhite": 62,
+   "sill": 8,
+   "opaqueField": 2,
+   "greenField": 20,
+   "sign-0": 2
+  },
+  "glassClearance": 0.9991505003536538,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2385.677067183463,
+    1079.4499999999998
+   ]
+  ]
+ },
+ {
+  "id": "OB.114879473",
+  "modelId": "BP-20199121",
+  "source": "incoming-models/2026-12-28/batch-212/BP-20199121-slezska-1987-studie-v1.glb.gz",
+  "sha256": "c41706491b4788488122cc3f849831ef7b997af64fa5416f956ec5423f290ca8",
+  "slot": 788,
+  "old": 112,
+  "faces": 560,
+  "surfaces": 7,
+  "offset": [
+   0.12490304436960287,
+   -0.34886919991549803
+  ],
+  "residual": 0.0945190525761913,
+  "roofIoU": 0.9958371894544902,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofDark": 7,
+   "lowSurface": 2,
+   "roof": 48,
+   "frameWhite": 94,
+   "glassRoof": 2,
+   "brick": 8,
+   "neutral": 47,
+   "stucco": 113,
+   "reveal": 56,
+   "glass": 18,
+   "cornice": 77,
+   "base": 70,
+   "sill": 12,
+   "glass2": 6
+  },
+  "glassClearance": 2.006211016819277,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1944.222932330827,
+    1046.6
+   ]
+  ]
+ },
+ {
+  "id": "OB.114880502",
+  "modelId": "BP-20199147",
+  "source": "incoming-models/2026-12-28/batch-213/BP-20199147-slezska-1989-studie-v1.glb.gz",
+  "sha256": "7195b14106f771a4a7330c2bbba822f32bfe16533bed7e8ec9e76dbb792e58e2",
+  "slot": 795,
+  "old": 34,
+  "faces": 498,
+  "surfaces": 7,
+  "offset": [
+   0.14984413104048144,
+   -0.3306896264405168
+  ],
+  "residual": 0.06909708172061729,
+  "roofIoU": 0.9964844973913634,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofDark": 11,
+   "roof": 29,
+   "frameWhite": 86,
+   "glassRoof": 2,
+   "brick": 16,
+   "neutral": 32,
+   "cornice": 48,
+   "base": 40,
+   "reveal": 72,
+   "glass": 18,
+   "sill": 10,
+   "sandBand": 34,
+   "stucco": 98,
+   "glass2": 2
+  },
+  "glassClearance": 2.066891512418545,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1994.5550603389252,
+    1046.1499999999996
+   ]
+  ]
+ },
+ {
+  "id": "OB.114879618",
+  "modelId": "BP-20199139",
+  "source": "incoming-models/2026-12-28/batch-214/BP-20199139-slezska-1988-studie-v1.glb.gz",
+  "sha256": "743f80af04de81b586583ee1058bb8ffc9cadac5b79f152ca3993016d844afee",
+  "slot": 790,
+  "old": 79,
+  "faces": 277,
+  "surfaces": 7,
+  "offset": [
+   0.1692828883515176,
+   -0.3048711791077494
+  ],
+  "residual": 0.0614391145744649,
+  "roofIoU": 0.9969862327232784,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofDark": 7,
+   "roof": 25,
+   "frameWhite": 48,
+   "glassRoof": 4,
+   "brick": 8,
+   "neutral": 25,
+   "cornice": 38,
+   "base": 46,
+   "reveal": 32,
+   "glass": 8,
+   "sill": 4,
+   "stucco": 32
+  },
+  "glassClearance": 0.9627993857489052,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1987.2930093457944,
+    1068.75
+   ]
+  ]
+ },
+ {
+  "id": "OB.91708444",
+  "modelId": "BP-20210132",
+  "source": "incoming-models/2026-12-28/batch-216/BP-20210132-m-chasaka-3142-studie-v1.glb.gz",
+  "sha256": "fa8c628fc9c4bcf8f67bab1229f7231db985601be65129f2d15f687cb235b79f",
+  "slot": 873,
+  "old": 2865,
+  "faces": 10384,
+  "surfaces": 7,
+  "offset": [
+   -0.3036079632277051,
+   0.1684019446157663
+  ],
+  "residual": 0.19698661511460974,
+  "roofIoU": 0.994536421152156,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roof2": 3,
+   "roofMetal": 30,
+   "roofDark": 25,
+   "base": 60,
+   "orange": 1388,
+   "salmon": 194,
+   "oliveYellow": 432,
+   "reveal": 2488,
+   "frameWhite": 3636,
+   "glass": 420,
+   "sill": 472,
+   "glass2": 396,
+   "glass3": 380,
+   "railOrange": 150,
+   "metal": 286,
+   "neutral": 24
+  },
+  "glassClearance": 0.26862034856296546,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1114.1622980985485,
+    745.7
+   ]
+  ]
+ },
+ {
+  "id": "OB.295291077",
+  "modelId": "BP-46621695",
+  "source": "incoming-models/2026-12-28/batch-217/BP-46621695-slezska-so46621695-studie-v1.glb.gz",
+  "sha256": "437e6652aa34a6d1e5b74013a2956e977fbf0fafccd2bef4f010edfcfa440bbe",
+  "slot": 817,
+  "old": 19,
+  "faces": 207,
+  "surfaces": 5,
+  "offset": [
+   0.18045241105096466,
+   -0.32950029266271486
+  ],
+  "residual": 0.06663399899668354,
+  "roofIoU": 0.9996389637055374,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofDark": 5,
+   "cornice": 14,
+   "base": 14,
+   "neutral": 12,
+   "reveal": 40,
+   "glass": 10,
+   "frameWhite": 40,
+   "sill": 10,
+   "stucco": 62
+  },
+  "glassClearance": 2.6607469211311745,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1731.571218487395,
+    985.9499999999998
+   ]
+  ]
+ },
+ {
+  "id": "OB.627876369",
+  "modelId": "BP-80906672",
+  "source": "incoming-models/2026-12-28/batch-223/BP-80906672-na-podvolani-so80906672-studie-v1.glb.gz",
+  "sha256": "9657f4ef54623b0f8c8e3203ad66921a89cee6ff76efbef33b2649117fb6974f",
+  "slot": 855,
+  "old": 19,
+  "faces": 75,
+  "surfaces": 3,
+  "offset": [
+   0.15838215793792187,
+   -0.37265555161138764
+  ],
+  "residual": 0.05793743933770346,
+  "roofIoU": 0.9960359127712979,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 9,
+   "cornice": 20,
+   "base": 22,
+   "claddingWhite": 10,
+   "neutral": 14
+  },
+  "glassClearance": null,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2361.1482613015405,
+    1097.4
+   ]
+  ]
+ },
+ {
+  "id": "OB.91708570",
+  "modelId": "BP-20192690",
+  "source": "incoming-models/2026-12-28/batch-228/BP-20192690-dr-petra-775-studie-v1.glb.gz",
+  "sha256": "2f72158a28e7ba70548e59c10b814f48df585c73a74195c11c8e1cbdab7775b2",
+  "slot": 877,
+  "old": 113,
+  "faces": 368,
+  "surfaces": 6,
+  "offset": [
+   0.18717705754647795,
+   -0.33231127189242216
+  ],
+  "residual": 0.0711382139301418,
+  "roofIoU": 0.9986685284820042,
+  "adjacentOverlapM2": {
+   "OB.91708443": 0.0012
+  },
+  "lift": 0.0,
+  "features": {
+   "roof2": 9,
+   "roofDark": 43,
+   "chimney": 8,
+   "neutral": 106,
+   "reveal": 42,
+   "glass": 16,
+   "glass2": 5,
+   "brownFrame": 64,
+   "sill": 6,
+   "cornice": 12,
+   "stoneBase": 5,
+   "stucco": 52
+  },
+  "glassClearance": 2.84357231387375,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1291.166140350877,
+    1107.3999999999996
+   ]
+  ]
+ },
+ {
+  "id": "OB.91708616",
+  "modelId": "BP-20207824",
+  "source": "incoming-models/2026-12-28/batch-242-244/BP-20207824-lipova-2901-studie-v1.glb.gz",
+  "sha256": "a61ebe72b0e6e2d7434a061c496d0b7d9ff43d937f047c56678d3ebf619226e2",
+  "slot": 879,
+  "old": 73,
+  "faces": 797,
+  "surfaces": 7,
+  "offset": [
+   -0.37966740412184663,
+   0.18715607865283346
+  ],
+  "residual": 0.10838354448385587,
+  "roofIoU": 0.9944139690831746,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 2,
+   "roofDark": 13,
+   "neutral": 28,
+   "base": 12,
+   "greenGray": 46,
+   "cream": 60,
+   "salmon": 26,
+   "reveal": 160,
+   "frameWhite": 252,
+   "glass2": 26,
+   "glass3": 32,
+   "glass": 26,
+   "railFrosted": 24,
+   "metal": 56,
+   "sill": 32,
+   "opaque": 2
+  },
+  "glassClearance": 5.702054385319464,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1421.0925490196078,
+    1075.3000000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.91708542",
+  "modelId": "BP-20207832",
+  "source": "incoming-models/2026-12-28/batch-242-244/BP-20207832-lipova-2902-studie-v1.glb.gz",
+  "sha256": "36476c549f8994442679ce29899eb1de596dd3086147376e66a2531b7b0eb558",
+  "slot": 876,
+  "old": 70,
+  "faces": 1556,
+  "surfaces": 7,
+  "offset": [
+   -0.32663271305091257,
+   0.17100634036228257
+  ],
+  "residual": 0.13345783951868856,
+  "roofIoU": 0.9949475541667134,
+  "adjacentOverlapM2": {
+   "OB.91708616": 0.0398
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 2,
+   "roofDark": 14,
+   "neutral": 36,
+   "base": 14,
+   "greenGray": 120,
+   "cream": 112,
+   "reveal": 344,
+   "frameWhite": 528,
+   "glass": 58,
+   "glass2": 58,
+   "sill": 76,
+   "glass3": 58,
+   "salmon": 32,
+   "railFrosted": 30,
+   "metal": 70,
+   "opaque": 4
+  },
+  "glassClearance": 2.5596553746591937,
+  "foundationCover": 0.4808428499102355,
+  "probes": [
+   [
+    1420.8182178217821,
+    1097.0500000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.91708490",
+  "modelId": "BP-20207841",
+  "source": "incoming-models/2026-12-28/batch-242-244/BP-20207841-lipova-2903-studie-v1.glb.gz",
+  "sha256": "07856eeddf7d5cc1989d9d74b53bb8ff413092c92537304a96521c4a772b2203",
+  "slot": 874,
+  "old": 61,
+  "faces": 525,
+  "surfaces": 7,
+  "offset": [
+   -0.3517764790126421,
+   0.17287317796149182
+  ],
+  "residual": 0.16229163515881503,
+  "roofIoU": 0.995428637580818,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 2,
+   "roofDark": 13,
+   "base": 44,
+   "greenGray": 24,
+   "cream": 24,
+   "reveal": 112,
+   "frameWhite": 152,
+   "glass": 26,
+   "glass2": 12,
+   "sill": 24,
+   "neutral": 28,
+   "glass3": 10,
+   "salmon": 14,
+   "railFrosted": 12,
+   "metal": 28
+  },
+  "glassClearance": 0.5088751845576311,
+  "foundationCover": 0.5449256434459571,
+  "probes": [
+   [
+    1421.1532338308461,
+    1115.3000000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.91730039",
+  "modelId": "BP-20209801",
+  "source": "incoming-models/2026-12-28/batch-248/BP-20209801-dr-m-tyrse-3106-studie-v1.glb.gz",
+  "sha256": "06440b6ff8125e91e3c47a858d0edfb3d2170877bc7d094606539cf0db0a08e7",
+  "slot": 880,
+  "old": 194,
+  "faces": 3651,
+  "surfaces": 6,
+  "offset": [
+   -0.21389418100875446,
+   0.13581716703367874
+  ],
+  "residual": 0.07668931534509181,
+  "roofIoU": 0.9972984381942761,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 2,
+   "roofDark": 39,
+   "neutral": 114,
+   "base": 34,
+   "mauve": 182,
+   "reveal": 584,
+   "frameWhite": 1072,
+   "glass": 122,
+   "glass2": 122,
+   "glass3": 122,
+   "railBrown": 42,
+   "railSlat": 756,
+   "metal": 42,
+   "cream": 290,
+   "sill": 104,
+   "opaque": 24
+  },
+  "glassClearance": 2.09468815658769,
+  "foundationCover": 0.6687780108027574,
+  "probes": [
+   [
+    1177.8536372224848,
+    589.1999999999998
+   ]
+  ]
+ },
+ {
+  "id": "OB.91708520",
+  "modelId": "BP-20192720",
+  "source": "incoming-models/2026-12-28/batch-256/BP-20192720-na-vesele-778-studie-v1.glb.gz",
+  "sha256": "34ee745d059d76893bbe6d7b5cbe99a18c6cde906205aa19fd98b160a1c340bf",
+  "slot": 875,
+  "old": 99,
+  "faces": 422,
+  "surfaces": 5,
+  "offset": [
+   0.1573844683363177,
+   -0.3024679402719812
+  ],
+  "residual": 0.05563428563621886,
+  "roofIoU": 0.9988254744104554,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 28,
+   "neutral": 78,
+   "reveal": 70,
+   "glass": 17,
+   "frameWhite": 82,
+   "sill": 18,
+   "glass2": 4,
+   "stoneBase": 20,
+   "stucco": 105
+  },
+  "glassClearance": 0.14854353543435295,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1004.3809454191032,
+    1090.3000000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.114879524",
+  "modelId": "BP-20199325",
+  "source": "incoming-models/2026-12-28/batch-260/BP-20199325-nove-dvory-podhuri-2007-studie-v1.glb.gz",
+  "sha256": "44a43baea1d98cb654a1fc111ad2c2a099b5ed3b9505d7285e916336dc2666e4",
+  "slot": 789,
+  "old": 22,
+  "faces": 449,
+  "surfaces": 6,
+  "offset": [
+   0.14476215471381693,
+   -0.32520989992531213
+  ],
+  "residual": 0.07718861715700544,
+  "roofIoU": 0.9958758261087025,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roof": 21,
+   "chimney": 8,
+   "roofDark": 2,
+   "reveal": 56,
+   "glass": 18,
+   "glass2": 12,
+   "frameWhite": 110,
+   "sill": 14,
+   "ochreTrim": 24,
+   "opaque": 2,
+   "cornice": 8,
+   "stoneBase": 13,
+   "stucco": 85,
+   "neutral": 42,
+   "paleTrim": 34
+  },
+  "glassClearance": 1.328467321436456,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1698.75,
+    1127.0500000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944589",
+  "modelId": "BP-100163301",
+  "source": "incoming-models/2026-12-28/batch-269/BP-100163301-nove-dvory-podhuri-3835-studie-v1.glb.gz",
+  "sha256": "3f092b81ecdaebbbec2c94dd82fae09c8d3c602625531527b9511c39cbe70f8d",
+  "slot": 861,
+  "old": 114,
+  "faces": 1059,
+  "surfaces": 8,
+  "offset": [
+   0.15586434060924148,
+   -0.3184344596381834
+  ],
+  "residual": 0.06188431593399955,
+  "roofIoU": 0.9978338044899685,
+  "adjacentOverlapM2": {
+   "OB.838944590": 0.009
+  },
+  "lift": 0.0,
+  "features": {
+   "roof2": 29,
+   "roof": 16,
+   "roofDark": 40,
+   "neutral": 60,
+   "reveal": 200,
+   "glass": 50,
+   "glass2": 18,
+   "brownFrame": 254,
+   "sill": 50,
+   "grayField": 12,
+   "pale": 104,
+   "cornice": 4,
+   "stoneBase": 6,
+   "stucco": 216
+  },
+  "glassClearance": 1.706656879444484,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2001.0506313559322,
+    1141.5500000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944590",
+  "modelId": "BP-100164161",
+  "source": "incoming-models/2026-12-28/batch-270/BP-100164161-nove-dvory-podhuri-3836-studie-v1.glb.gz",
+  "sha256": "1b202b0ea1381df37b6a7d0b18e37a037bcae8c12f13a34c72c48f1e0d3133ee",
+  "slot": 862,
+  "old": 148,
+  "faces": 1310,
+  "surfaces": 10,
+  "offset": [
+   0.17713704126185803,
+   -0.33871830212069653
+  ],
+  "residual": 0.08052478510975768,
+  "roofIoU": 0.998248637259575,
+  "adjacentOverlapM2": {
+   "OB.838944591": 0.011
+  },
+  "lift": 0.0,
+  "features": {
+   "roof2": 37,
+   "roof": 19,
+   "roofDark": 40,
+   "neutral": 118,
+   "reveal": 204,
+   "glass": 52,
+   "brownFrame": 264,
+   "sill": 48,
+   "grayField": 24,
+   "glass2": 20,
+   "pale": 118,
+   "stoneBase": 8,
+   "cornice": 6,
+   "stucco": 176,
+   "slab": 28,
+   "darkbrick": 28,
+   "panelColor": 24,
+   "woodRail": 96
+  },
+  "glassClearance": 2.326000938739469,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2021.72975,
+    1156.8000000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944591",
+  "modelId": "BP-100164391",
+  "source": "incoming-models/2026-12-28/batch-271/BP-100164391-nove-dvory-podhuri-3837-studie-v1.glb.gz",
+  "sha256": "e22ad09a0ca7db703e95ef561e87fa139ea39a41755d8b6b4afbb25aee8e3aeb",
+  "slot": 863,
+  "old": 131,
+  "faces": 1434,
+  "surfaces": 10,
+  "offset": [
+   0.14655000546849806,
+   -0.32864569307707825
+  ],
+  "residual": 0.07795216504876198,
+  "roofIoU": 0.9983168395416399,
+  "adjacentOverlapM2": {
+   "OB.838944590": 0.0101
+  },
+  "lift": 0.0,
+  "features": {
+   "roof2": 40,
+   "roof": 16,
+   "roofDark": 40,
+   "neutral": 104,
+   "reveal": 218,
+   "glass": 56,
+   "brownFrame": 284,
+   "sill": 50,
+   "grayField": 24,
+   "glass2": 22,
+   "pale": 122,
+   "stoneBase": 8,
+   "cornice": 6,
+   "stucco": 180,
+   "slab": 42,
+   "darkbrick": 42,
+   "panelColor": 36,
+   "woodRail": 144
+  },
+  "glassClearance": 2.285343685429691,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2045.337016369048,
+    1171.8000000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.654058814",
+  "modelId": "BP-95317325",
+  "source": "incoming-models/2026-12-28/batch-273/BP-95317325-nove-dvory-kamenec-3806-studie-v1.glb.gz",
+  "sha256": "e3c5eca0a1e6e69eea13ebfbde6350a4b5407ec1b0f57c135bd9f7ffe192b923",
+  "slot": 858,
+  "old": 22,
+  "faces": 128,
+  "surfaces": 5,
+  "offset": [
+   0.15296874627301804,
+   -0.3332952495380823
+  ],
+  "residual": 0.05376029332837377,
+  "roofIoU": 0.9996641092953042,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 6,
+   "roofDark": 50,
+   "neutral": 30,
+   "reveal": 8,
+   "glass": 2,
+   "frameWhite": 8,
+   "sill": 2,
+   "darkTrim": 2,
+   "cornice": 4,
+   "stucco": 16
+  },
+  "glassClearance": 1.9550337522241747,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2141.846186440678,
+    805.5999999999999
+   ]
+  ]
+ },
+ {
+  "id": "OB.627876371",
+  "modelId": "BP-93168101",
+  "source": "incoming-models/2026-12-28/batch-274/BP-93168101-nove-dvory-podhuri-3779-studie-v1.glb.gz",
+  "sha256": "88be79e0aefd38623c610c01193b527cee9da2ef5379b61e99a9f03bb52a1d25",
+  "slot": 856,
+  "old": 22,
+  "faces": 74,
+  "surfaces": 4,
+  "offset": [
+   0.1632331021542086,
+   -0.30670249343279465
+  ],
+  "residual": 0.04281816592665987,
+  "roofIoU": 0.9995260578662313,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 5,
+   "roof2": 3,
+   "roofDark": 20,
+   "neutral": 38,
+   "paleTrim": 4,
+   "sidingBrown": 4
+  },
+  "glassClearance": null,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2098.8222807017546,
+    1154.5500000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.1488015509",
+  "modelId": "BP-152825789",
+  "source": "incoming-models/2026-12-28/batch-276-281/BP-152825789-nove-dvory-kamenec-3944-studie-v1.glb.gz",
+  "sha256": "5ccb58e0c673fe4dfe62fc0ac42c3b7be852d47fd34db5c5f087eab32d0e4dd5",
+  "slot": 801,
+  "old": 80,
+  "faces": 278,
+  "surfaces": 8,
+  "offset": [
+   0.22011279073763035,
+   -0.3368581680150555
+  ],
+  "residual": 0.08928239810264196,
+  "roofIoU": 0.9992949895370801,
+  "adjacentOverlapM2": {
+   "OB.1488015508": 0.0022
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 8,
+   "roof": 3,
+   "roof2": 5,
+   "neutral": 50,
+   "reveal": 40,
+   "glass": 8,
+   "glass2": 6,
+   "brownFrame": 50,
+   "sill": 8,
+   "roofEdge": 12,
+   "baseSmooth": 9,
+   "stucco": 34,
+   "opaque": 2,
+   "grayBand": 14,
+   "cornice": 2,
+   "whiteBand": 27
+  },
+  "glassClearance": 0.7521492863173549,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1770.6850007584953,
+    734.25
+   ]
+  ]
+ },
+ {
+  "id": "OB.1488015508",
+  "modelId": "BP-152072756",
+  "source": "incoming-models/2026-12-28/batch-276-281/BP-152072756-nove-dvory-kamenec-3945-studie-v1.glb.gz",
+  "sha256": "4576b5156c45f28aef63b6b650cec744165ce80601ac5f8e37b4b8b5ac8fea30",
+  "slot": 800,
+  "old": 76,
+  "faces": 274,
+  "surfaces": 8,
+  "offset": [
+   0.21575047967007777,
+   -0.31799905137654605
+  ],
+  "residual": 0.07757930510292715,
+  "roofIoU": 0.9986172306737999,
+  "adjacentOverlapM2": {
+   "OB.1488015507": 0.016
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 7,
+   "roof": 3,
+   "roof2": 5,
+   "lowSurface": 2,
+   "neutral": 60,
+   "reveal": 40,
+   "glass": 8,
+   "glass2": 6,
+   "brownFrame": 50,
+   "sill": 8,
+   "roofEdge": 6,
+   "baseSmooth": 7,
+   "stucco": 28,
+   "opaque": 2,
+   "grayBand": 14,
+   "cornice": 2,
+   "whiteBand": 26
+  },
+  "glassClearance": 0.7503303101710088,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1778.864081492241,
+    735.0500000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.1488015510",
+  "modelId": "BP-152075640",
+  "source": "incoming-models/2026-12-28/batch-288-292/BP-152075640-nove-dvory-kamenec-3956-studie-v1.glb.gz",
+  "sha256": "ef10255cd751d24b62c911d5282ec528f104822a1a2874bcf70db32863d10743",
+  "slot": 802,
+  "old": 80,
+  "faces": 287,
+  "surfaces": 8,
+  "offset": [
+   0.18245396274573977,
+   -0.3083453133323246
+  ],
+  "residual": 0.0658174191929472,
+  "roofIoU": 0.998340208183885,
+  "adjacentOverlapM2": {
+   "OB.1488015511": 0.0185
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 6,
+   "roof": 3,
+   "roof2": 5,
+   "lowSurface": 6,
+   "neutral": 53,
+   "reveal": 40,
+   "glass": 8,
+   "glass2": 6,
+   "brownFrame": 50,
+   "sill": 8,
+   "roofEdge": 12,
+   "baseSmooth": 11,
+   "stucco": 34,
+   "opaque": 2,
+   "grayBand": 14,
+   "cornice": 2,
+   "whiteBand": 27
+  },
+  "glassClearance": 0.8775461439300258,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1895.496788648245,
+    726.7
+   ]
+  ]
+ },
+ {
+  "id": "OB.1488015511",
+  "modelId": "BP-152519203",
+  "source": "incoming-models/2026-12-28/batch-288-292/BP-152519203-nove-dvory-kamenec-3957-studie-v1.glb.gz",
+  "sha256": "35bf126ff9fdea547e0c0f749f81c5b5ddb9b12f3b6f78b2236cc245a079df68",
+  "slot": 803,
+  "old": 96,
+  "faces": 283,
+  "surfaces": 8,
+  "offset": [
+   0.21917494484318922,
+   -0.3252380291260124
+  ],
+  "residual": 0.10459394522112629,
+  "roofIoU": 0.9981511919250183,
+  "adjacentOverlapM2": {
+   "OB.1488015510": 0.0173
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 3,
+   "roof": 6,
+   "roof2": 5,
+   "lowSurface": 8,
+   "neutral": 63,
+   "reveal": 40,
+   "glass": 8,
+   "glass2": 6,
+   "brownFrame": 50,
+   "sill": 8,
+   "roofEdge": 6,
+   "baseSmooth": 10,
+   "stucco": 28,
+   "opaque": 2,
+   "grayBand": 14,
+   "cornice": 2,
+   "whiteBand": 24
+  },
+  "glassClearance": 0.772044531669156,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1903.8580419580421,
+    729.0
+   ]
+  ]
+ },
+ {
+  "id": "OB.1488015512",
+  "modelId": "BP-152523545",
+  "source": "incoming-models/2026-12-28/batch-288-292/BP-152523545-nove-dvory-kamenec-3958-studie-v1.glb.gz",
+  "sha256": "64de9340152cabcca624c16dddf5a0ae49a9208154e022c55c5130082488084f",
+  "slot": 804,
+  "old": 76,
+  "faces": 268,
+  "surfaces": 8,
+  "offset": [
+   0.2643260296092649,
+   -0.2801696069356012
+  ],
+  "residual": 0.1252996110177422,
+  "roofIoU": 0.9920656763077094,
+  "adjacentOverlapM2": {
+   "OB.1488015513": 0.0182
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 3,
+   "roof": 4,
+   "roof2": 3,
+   "lowSurface": 7,
+   "reveal": 40,
+   "glass": 8,
+   "glass2": 6,
+   "brownFrame": 50,
+   "sill": 8,
+   "roofEdge": 8,
+   "baseSmooth": 7,
+   "stucco": 31,
+   "opaque": 2,
+   "grayBand": 14,
+   "cornice": 2,
+   "whiteBand": 24,
+   "neutral": 51
+  },
+  "glassClearance": 1.025242569826716,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1912.1136923755857,
+    731.3499999999999
+   ]
+  ]
+ },
+ {
+  "id": "OB.1488015513",
+  "modelId": "BP-152826521",
+  "source": "incoming-models/2026-12-28/batch-288-292/BP-152826521-nove-dvory-kamenec-3959-studie-v1.glb.gz",
+  "sha256": "d367f6896f4a9ba79269513db2bd497b21a411ad25e7b004b2d44538aef5eda0",
+  "slot": 805,
+  "old": 91,
+  "faces": 269,
+  "surfaces": 8,
+  "offset": [
+   0.18125974888425844,
+   -0.32543833862689553
+  ],
+  "residual": 0.1396981210904491,
+  "roofIoU": 0.9959819899415646,
+  "adjacentOverlapM2": {
+   "OB.1488015512": 0.014,
+   "OB.1488015514": 0.0183
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 4,
+   "roof": 4,
+   "roof2": 3,
+   "lowSurface": 7,
+   "neutral": 51,
+   "reveal": 40,
+   "glass": 8,
+   "glass2": 6,
+   "brownFrame": 50,
+   "sill": 8,
+   "roofEdge": 8,
+   "baseSmooth": 7,
+   "stucco": 28,
+   "opaque": 2,
+   "grayBand": 14,
+   "cornice": 2,
+   "whiteBand": 27
+  },
+  "glassClearance": 0.9159911021700218,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1920.2622377622379,
+    733.6500000000001
+   ]
+  ]
+ },
+ {
+  "id": "OB.1488015514",
+  "modelId": "BP-152076808",
+  "source": "incoming-models/2026-12-28/batch-288-292/BP-152076808-nove-dvory-kamenec-3960-studie-v1.glb.gz",
+  "sha256": "5a44597010c4d7f1f007b512befa637d480bb8971694b9c3ca1192ad72a5645e",
+  "slot": 806,
+  "old": 71,
+  "faces": 266,
+  "surfaces": 8,
+  "offset": [
+   0.19313633401384322,
+   -0.3510615257276868
+  ],
+  "residual": 0.15499095017940315,
+  "roofIoU": 0.9970984362369308,
+  "adjacentOverlapM2": {
+   "OB.1488015513": 0.0149
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 4,
+   "roof": 6,
+   "roof2": 3,
+   "lowSurface": 4,
+   "neutral": 53,
+   "reveal": 40,
+   "glass": 8,
+   "glass2": 6,
+   "brownFrame": 50,
+   "sill": 8,
+   "roofEdge": 6,
+   "baseSmooth": 8,
+   "stucco": 28,
+   "opaque": 2,
+   "grayBand": 14,
+   "cornice": 2,
+   "whiteBand": 24
+  },
+  "glassClearance": 0.7994021846511554,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1928.5638318670576,
+    735.9000000000001
+   ]
+  ]
+ },
+ {
+  "id": "OB.1488015499",
+  "modelId": "BP-151517851",
+  "source": "incoming-models/2026-12-28/batch-294/BP-151517851-nove-dvory-podhuri-3962-studie-v1.glb.gz",
+  "sha256": "16f7079db5bce82d66417190d3bba9ddf1d6c581ee76ace0878ad4fca006887a",
+  "slot": 799,
+  "old": 106,
+  "faces": 383,
+  "surfaces": 7,
+  "offset": [
+   0.1637377361057588,
+   -0.32643889049313657
+  ],
+  "residual": 0.0687187495586269,
+  "roofIoU": 0.9956693783078735,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 9,
+   "roof2": 9,
+   "reveal": 64,
+   "glass": 12,
+   "glass2": 10,
+   "brownFrame": 78,
+   "sill": 12,
+   "roofEdge": 20,
+   "baseSmooth": 18,
+   "stucco": 89,
+   "opaque": 4,
+   "whiteBand": 17,
+   "neutral": 41
+  },
+  "glassClearance": 0.9855975290924519,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2026.0682319314005,
+    1188.5500000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.114880177",
+  "modelId": "BP-46622632",
+  "source": "incoming-models/2026-12-28/batch-296/BP-46622632-nove-dvory-kamenec-general-hall-studie-v1.glb.gz",
+  "sha256": "de1ccbd9dfc626fb2ad25cf8ae1e6edf75929c1f9ab3c204cd159c59c1a718f8",
+  "slot": 793,
+  "old": 38,
+  "faces": 130,
+  "surfaces": 5,
+  "offset": [
+   0.16619362854271458,
+   -0.3158802554397653
+  ],
+  "residual": 0.04483840303575717,
+  "roofIoU": 0.9996790591956455,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roof": 4,
+   "neutral": 16,
+   "cornice": 10,
+   "reveal": 32,
+   "whiteBand": 8,
+   "roofEdge": 2,
+   "baseSmooth": 2,
+   "blueSheet": 56
+  },
+  "glassClearance": null,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2174.255990210475,
+    796.55
+   ]
+  ]
+ },
+ {
+  "id": "OB.1488015498",
+  "modelId": "BP-151517975",
+  "source": "incoming-models/2026-12-28/batch-297/BP-151517975-nove-dvory-podhuri-3963-studie-v1.glb.gz",
+  "sha256": "da183af8c923539f7e1e7c468530aca54cdac772e7a51d826c8965b1ffad2fa8",
+  "slot": 798,
+  "old": 108,
+  "faces": 364,
+  "surfaces": 7,
+  "offset": [
+   0.17235636627265194,
+   -0.3328520815734919
+  ],
+  "residual": 0.072651789737568,
+  "roofIoU": 0.9974497406979858,
+  "adjacentOverlapM2": {},
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 10,
+   "roof2": 10,
+   "roofEdge": 22,
+   "baseSmooth": 20,
+   "stucco": 86,
+   "neutral": 46,
+   "reveal": 56,
+   "opaque": 4,
+   "whiteBand": 10,
+   "glass": 10,
+   "glass2": 10,
+   "brownFrame": 70,
+   "sill": 10
+  },
+  "glassClearance": 0.9762322192102495,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2043.2875867701105,
+    1198.1499999999996
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944592",
+  "modelId": "BP-100167501",
+  "source": "incoming-models/2026-12-28/batch-299-308/BP-100167501-nove-dvory-podhuri-3838-studie-v1.glb.gz",
+  "sha256": "d4b4fe9e79d86a9989ccdc213e5ac543fecae9800abf850debddff2adae5ce77",
+  "slot": 864,
+  "old": 96,
+  "faces": 179,
+  "surfaces": 6,
+  "offset": [
+   0.1796342523500698,
+   -0.3383167047998086
+  ],
+  "residual": 0.06572933072473762,
+  "roofIoU": 0.9995959094702772,
+  "adjacentOverlapM2": {
+   "OB.838944593": 0.0162
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 7,
+   "roof2": 5,
+   "neutral": 31,
+   "roofEdge": 14,
+   "baseSmooth": 11,
+   "tan": 51,
+   "reveal": 24,
+   "opaque": 2,
+   "glass": 4,
+   "glass2": 2,
+   "brownFrame": 22,
+   "sill": 4,
+   "whiteBand": 2
+  },
+  "glassClearance": 4.069781582831634,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2041.1904891304348,
+    1228.9499999999998
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944593",
+  "modelId": "BP-100168205",
+  "source": "incoming-models/2026-12-28/batch-299-308/BP-100168205-nove-dvory-podhuri-3839-studie-v1.glb.gz",
+  "sha256": "e471bf08ac1535df2b059081e9e1ad9002982a01e6892c3044fd22d383c62982",
+  "slot": 865,
+  "old": 94,
+  "faces": 178,
+  "surfaces": 6,
+  "offset": [
+   0.18473345682150466,
+   -0.34084508066393937
+  ],
+  "residual": 0.06595748866283559,
+  "roofIoU": 0.9951578008040319,
+  "adjacentOverlapM2": {
+   "OB.838944594": 0.0857,
+   "OB.838944592": 0.0953
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 8,
+   "roof2": 6,
+   "neutral": 58,
+   "reveal": 24,
+   "opaque": 2,
+   "roofEdge": 4,
+   "baseSmooth": 2,
+   "tan": 40,
+   "glass": 4,
+   "glass2": 2,
+   "brownFrame": 22,
+   "sill": 4,
+   "grayBand": 2
+  },
+  "glassClearance": 4.1660056943740145,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2034.3788461538456,
+    1225.6999999999998
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944594",
+  "modelId": "BP-100169767",
+  "source": "incoming-models/2026-12-28/batch-299-308/BP-100169767-nove-dvory-podhuri-3840-studie-v1.glb.gz",
+  "sha256": "c027fa10f62ff232e15279051885cafa0bd1c06286732999280099afaec3e432",
+  "slot": 866,
+  "old": 90,
+  "faces": 170,
+  "surfaces": 6,
+  "offset": [
+   0.16698866352476216,
+   -0.3115661495476161
+  ],
+  "residual": 0.05527016810436602,
+  "roofIoU": 0.9996003796165323,
+  "adjacentOverlapM2": {
+   "OB.838944595": 0.0154,
+   "OB.838944593": 0.0176
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 7,
+   "roof2": 5,
+   "neutral": 46,
+   "roofEdge": 6,
+   "baseSmooth": 4,
+   "whiteBand": 42,
+   "reveal": 24,
+   "opaque": 2,
+   "glass": 4,
+   "glass2": 2,
+   "brownFrame": 22,
+   "sill": 4,
+   "beigeBand": 2
+  },
+  "glassClearance": 4.1408374358293685,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2027.6730769230771,
+    1222.5500000000002
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944595",
+  "modelId": "BP-100169856",
+  "source": "incoming-models/2026-12-28/batch-299-308/BP-100169856-nove-dvory-podhuri-3841-studie-v1.glb.gz",
+  "sha256": "55c253a90b978ee8360e6a8eca0d42933ee1f0ff3cd77938ef9aa5b565dbbc66",
+  "slot": 867,
+  "old": 94,
+  "faces": 170,
+  "surfaces": 6,
+  "offset": [
+   0.16488143641004172,
+   -0.3108092947352361
+  ],
+  "residual": 0.054782967083403925,
+  "roofIoU": 0.9996005350230074,
+  "adjacentOverlapM2": {
+   "OB.838944596": 0.0155,
+   "OB.838944594": 0.0176
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 7,
+   "roof2": 5,
+   "neutral": 46,
+   "roofEdge": 6,
+   "baseSmooth": 4,
+   "whiteBand": 42,
+   "reveal": 24,
+   "opaque": 2,
+   "glass": 4,
+   "glass2": 2,
+   "brownFrame": 22,
+   "sill": 4,
+   "grayBand": 2
+  },
+  "glassClearance": 4.1853313665076115,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2020.9343406593407,
+    1219.4
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944596",
+  "modelId": "BP-100170790",
+  "source": "incoming-models/2026-12-28/batch-299-308/BP-100170790-nove-dvory-podhuri-3842-studie-v1.glb.gz",
+  "sha256": "4aaab3ed5863325f634739291d27080c03dc5064d2d11d1fd7a32ce4374bf15f",
+  "slot": 868,
+  "old": 94,
+  "faces": 170,
+  "surfaces": 6,
+  "offset": [
+   0.17208872566743594,
+   -0.32569967435983926
+  ],
+  "residual": 0.04543613692579901,
+  "roofIoU": 0.999601957205976,
+  "adjacentOverlapM2": {
+   "OB.838944597": 0.0151,
+   "OB.838944595": 0.0174
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 7,
+   "roof2": 5,
+   "neutral": 46,
+   "roofEdge": 6,
+   "baseSmooth": 4,
+   "tan": 42,
+   "reveal": 24,
+   "opaque": 2,
+   "glass": 4,
+   "glass2": 2,
+   "brownFrame": 22,
+   "sill": 4,
+   "whiteBand": 2
+  },
+  "glassClearance": 4.192582104745281,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2014.2166666666662,
+    1216.1999999999998
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944597",
+  "modelId": "BP-100170838",
+  "source": "incoming-models/2026-12-28/batch-299-308/BP-100170838-nove-dvory-podhuri-3843-studie-v1.glb.gz",
+  "sha256": "281cb9681eb21d2d77310e52d2a43c173b7a6a45e97961660844010943a1d73e",
+  "slot": 869,
+  "old": 90,
+  "faces": 170,
+  "surfaces": 6,
+  "offset": [
+   0.16334593118494922,
+   -0.3111482537669872
+  ],
+  "residual": 0.059509736841492994,
+  "roofIoU": 0.9996079500508479,
+  "adjacentOverlapM2": {
+   "OB.838944598": 0.0147,
+   "OB.838944596": 0.0173
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 7,
+   "roof2": 5,
+   "neutral": 46,
+   "roofEdge": 6,
+   "baseSmooth": 4,
+   "tan": 42,
+   "reveal": 24,
+   "opaque": 2,
+   "glass": 4,
+   "glass2": 2,
+   "brownFrame": 22,
+   "sill": 4,
+   "grayBand": 2
+  },
+  "glassClearance": 4.200336360981257,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2007.4883333333332,
+    1213.1
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944598",
+  "modelId": "BP-100170854",
+  "source": "incoming-models/2026-12-28/batch-299-308/BP-100170854-nove-dvory-podhuri-3844-studie-v1.glb.gz",
+  "sha256": "936bc93a51f7dcbe6a5d9a62a784ca1c4b7bc7e0ef9c18f9619551a93938fb7d",
+  "slot": 870,
+  "old": 94,
+  "faces": 170,
+  "surfaces": 6,
+  "offset": [
+   0.15253281107106886,
+   -0.3459557830453832
+  ],
+  "residual": 0.06354560755162034,
+  "roofIoU": 0.9996066131067781,
+  "adjacentOverlapM2": {
+   "OB.838944599": 0.0149,
+   "OB.838944597": 0.017
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 7,
+   "roof2": 5,
+   "neutral": 46,
+   "roofEdge": 6,
+   "baseSmooth": 4,
+   "whiteBand": 42,
+   "reveal": 24,
+   "opaque": 2,
+   "glass": 4,
+   "glass2": 2,
+   "brownFrame": 22,
+   "sill": 4,
+   "beigeBand": 2
+  },
+  "glassClearance": 4.178143160245629,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    2000.792307692308,
+    1209.9
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944599",
+  "modelId": "BP-100170986",
+  "source": "incoming-models/2026-12-28/batch-299-308/BP-100170986-nove-dvory-podhuri-3845-studie-v1.glb.gz",
+  "sha256": "4054049b6982d8b09eb75f87ce6c1093b3faf83873781b0f128142e03313adcc",
+  "slot": 871,
+  "old": 94,
+  "faces": 170,
+  "surfaces": 6,
+  "offset": [
+   0.1488236120505917,
+   -0.3546239319898632
+  ],
+  "residual": 0.07537546579604296,
+  "roofIoU": 0.9995907250520825,
+  "adjacentOverlapM2": {
+   "OB.838944600": 0.0155,
+   "OB.838944598": 0.0172
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 7,
+   "roof2": 5,
+   "neutral": 46,
+   "roofEdge": 6,
+   "baseSmooth": 4,
+   "whiteBand": 42,
+   "reveal": 24,
+   "opaque": 2,
+   "glass": 4,
+   "glass2": 2,
+   "brownFrame": 22,
+   "sill": 4,
+   "grayBand": 2
+  },
+  "glassClearance": 4.185156232934347,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1994.1038461538456,
+    1206.6999999999998
+   ]
+  ]
+ },
+ {
+  "id": "OB.838944600",
+  "modelId": "BP-100171125",
+  "source": "incoming-models/2026-12-28/batch-299-308/BP-100171125-nove-dvory-podhuri-3846-studie-v1.glb.gz",
+  "sha256": "ca7aad3362c4e7bef2a91c779372de7fb5980f18bfe0b1d0c7a4ab7d65fbee05",
+  "slot": 872,
+  "old": 90,
+  "faces": 170,
+  "surfaces": 6,
+  "offset": [
+   0.15538911948715395,
+   -0.31650532353705785
+  ],
+  "residual": 0.05163333313893382,
+  "roofIoU": 0.9996018548299054,
+  "adjacentOverlapM2": {
+   "OB.838944601": 0.0151,
+   "OB.838944599": 0.0176
+  },
+  "lift": 0.0,
+  "features": {
+   "roofMetal": 7,
+   "roof2": 5,
+   "neutral": 46,
+   "roofEdge": 6,
+   "baseSmooth": 4,
+   "tan": 42,
+   "reveal": 24,
+   "opaque": 2,
+   "glass": 4,
+   "glass2": 2,
+   "brownFrame": 22,
+   "sill": 4,
+   "whiteBand": 2
+  },
+  "glassClearance": 4.092278574848894,
+  "foundationCover": 0.26,
+  "probes": [
+   [
+    1987.3673076923078,
+    1203.6
+   ]
+  ]
+ }
+]
