@@ -1471,6 +1471,13 @@ func _ready():
 	district_blocks()
 	bridges()
 	magistrat_exterior()
+	for site in ["polarka","fryda","autobus","nadrazi","vypravna","mcd","skola","penny"]:
+		var facade=display_mesh("site_"+site,self,Vector3.ZERO)
+		facade.visibility_range_end=335. if site in ["polarka","fryda"] else 175.
+		facade.visibility_range_end_margin=15.
+	obstacle(Vector3(147.7,0,487.7),.22)
+	obstacle(Vector3(473.26,0,842.42),.15)
+	obstacle(Vector3(470.11,0,837.55),.15)
 	csob_exteriors()
 	var rail_mat=ShaderMaterial.new()
 	rail_mat.shader=preload("res://rails.gdshader")
