@@ -1,5 +1,11 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 100 – Zámecké náměstí a návrat orientačních bodů z HTML
+
+U Řeznické pokračuje dlažba místo asfaltového zakončení. Chodník a obruba jsou v povrchu bez výškového schodu. Podklady tvoří world.js, půdorysy domů a vizuální kontrola na ortofotu ČÚZK (18.3469–18.3490 E, 49.6851–49.6861 N). Rozměry jsou odhad, snímek není distribuován.
+
+Z původního buildLandmarks() jsou převzaté obklady a vstupy Polárky a Frýdy, McDonald’s a nádražní portál. Severní výpravna, autobusové nádraží, škola řemesel a Penny mají původní označení. Doplňky prosklení a portálů u kolejí jsou stylizované. Zůstává základní tvar budov a původní kolize, nově také sloup reklamy a podpěry vstupu. Jde o exteriéry. Porovnání z totožných kamer jsou ve screenshots/100.
+
 ## 99 – Rychlejší výběr domů a terénu
 
 Na 1 267 polohách při pěti střídavých měřeních v Godotu bez grafiky klesl medián doby výběru domů za jízdy z 67,5 na 49,6 ms za 3 801 dotazů, při studeném startu z 340,4 na 188,7 ms. Pořadí požadavků zůstalo stejné. Test terénu porovnal 11 047 dotazů. Nejde o měření FPS ve Windows.
