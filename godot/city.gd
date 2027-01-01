@@ -837,7 +837,7 @@ func district_blocks():
 			var d=JSON.parse_string(FileAccess.get_file_as_string("res://world/html_soud_meta.fm")).objects[0]
 			assert(d.owner=="BU.29276320" and d.fallback==rec[0])
 			var court=display_mesh(d.id,b,Vector3(d.anchor[0],d.anchor[1],d.anchor[2]))
-			court.visibility_range_end=200.;court.visibility_range_end_margin=15.
+			court.visibility_range_end=335.;court.visibility_range_end_margin=15.
 			assert(court.mesh.get_surface_count()==d.materials.size())
 			for i in d.materials.size():
 				var prop=d.materials[i]
@@ -1482,10 +1482,23 @@ func _ready():
 	district_blocks()
 	bridges()
 	magistrat_exterior()
-	for site in ["polarka","fryda","autobus","nadrazi","vypravna","mcd","skola","penny"]:
+	for site in ["polarka","fryda","autobus","nadrazi","vypravna","mcd","skola","penny","kb","albert","billa"]:
 		var facade=display_mesh("site_"+site,self,Vector3.ZERO)
 		facade.visibility_range_end=335. if site in ["polarka","fryda"] else 175.
 		facade.visibility_range_end_margin=15.
+	for site in ["eurobit","shell","mol","capka","parada"]:
+		var id="site_"+site
+		var exterior=display_mesh(id,self,Vector3.ZERO)
+		exterior.visibility_range_end=335.
+		exterior.visibility_range_end_margin=22.
+		if site!="capka":
+			var station=StaticBody3D.new()
+			station.name=id+"_body"
+			add_child(station)
+			var geometry=ConcavePolygonShape3D.new()
+			geometry.backface_collision=true
+			geometry.set_faces(FileAccess.get_file_as_bytes("res://world/"+id+"_collision.fm").to_vector3_array())
+			shape(station,geometry,Vector3.ZERO)
 	obstacle(Vector3(147.7,0,487.7),.22)
 	obstacle(Vector3(473.26,0,842.42),.15)
 	obstacle(Vector3(470.11,0,837.55),.15)
