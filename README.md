@@ -1,5 +1,13 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 98 – Povrchy ulic a kontrola hratelnosti
+
+Pro Windows rozbal celý ZIP z větve godot-hrat do nové složky, v Godotu 4.7.2 importuj project.godot a spusť hru klávesou F5. Klávesou M otevřeš mapu. Na mapě vybereš klávesou U náměstí Svobody v Místku, číslicí 9 vlak a číslicí 0 drift u Frýdy.
+
+Asfalt, chodníky, trávníky a dlažba používají sdílenou bezešvou texturu s předpočítanými menšími rozlišeními. Na hranicích dlaždic se vzor řídí souřadnicemi města. Textura má 512 × 512 bodů a její načtení se mezi výřezy neopakuje. Mapa silnic, fyzika a kolize zůstaly zachované. Nejde o nové zaměření povrchů. Některé cesty stále vycházejí ze zjednodušeného rastru.
+
+Hratelný terén zahrnuje hlavní oblast a 12 rozšíření o celkové ploše 33,62 km² včetně obou center a části Dobré. Hranice se nekryjí se správním územím. Modely mají různou úroveň detailu, zejména na bočních fasádách. Ve zdrojové větvi jsou ve screenshots/98 stejné pohledy z Godotu vlevo ve verzi 97 a vpravo ve verzi 98. Snímky jsou z pevných kamer bez provozu. Testy simulace ani softwarové vykreslení nevypovídají o FPS konkrétního počítače s Windows.
+
 ## 97 – Dokončení převodu 157 rekonstrukcí z verze 93
 Zbývajících 135 rekonstrukcí ve Frýdku nahradily exteriéry DOT z revize 2797c238. Patří sem Sadová, Nádražní, Těšínská, Národních mučedníků, Bavlnářská, Nové Dvory a další ulice. Osmnáct nových skupin domů se společnými zdmi se přepíná společně. Kolize a mapová ID zůstávají zachované. Střechy respektují půdorysy herní mapy. U BU.29274770 se sousední půdorysy na hranici mapových vrstev už v původní mapě překrývají zhruba o 5,7 m².
 

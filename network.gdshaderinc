@@ -1,8 +1,9 @@
+#include "res://street_detail.gdshaderinc"
 uniform vec2 extent = vec2(2048.,2016.);
 uniform sampler2D streets : filter_linear, repeat_disable;
 
 // R is the bank mask. G and B store distances from mapped road and path edges.
-void surface(in vec2 metres, in vec3 view_dir, in vec3 normal, inout vec3 color, inout float rough){
+void surface(in vec2 metres, in vec3 detail, in vec2 world_pos, in vec3 view_dir, in vec3 normal, inout vec3 color, inout float rough){
 	vec3 layer=texture(streets,metres/extent).rgb;
 	vec2 footprint=fwidth(metres);
 	float px=max(footprint.x,footprint.y);
@@ -16,17 +17,17 @@ void surface(in vec2 metres, in vec3 view_dir, in vec3 normal, inout vec3 color,
 		float asphalt=smoothstep(.5-blur,.5+blur,layer.g);
 		float path=smoothstep(.5-blur,.5+blur,layer.b);
 		float close=1.-smoothstep(.035,.22,px);
-		vec2 grain=floor(metres*30.);
-		float fleck=fract(52.982*fract(dot(grain,vec2(.06711,.00583))));
-		vec2 seam=abs(fract(metres*vec2(1.4,1.7))-.5);
-		float shade=smoothstep(.445,.5,max(seam.x,seam.y))*close;
-		vec3 stone=vec3(.54,.526,.49)*(1.-shade*.20);
+		vec2 slab=world_pos*vec2(1.4,1.7);
+		slab.x+=.5*mod(floor(slab.y),2.);
+		vec2 seam=abs(fract(slab)-.5);
+		float shade=smoothstep(.479-min(.15,px),.5,max(seam.x,seam.y))*close;
+		vec3 stone=vec3(.47,.456,.416)*(1.-shade*.29+.49*detail.r+.29*detail.b);
 		float gutter=1.-smoothstep(.045,.09,abs(layer.g-.55));
 		float verge=1.-smoothstep(.04,.087,abs(layer.g-.47));
-		vec3 road=vec3(.278,.288,.30)*(.94+.31*(fleck-.5)*close-.19*gutter);
+		vec3 road=vec3(.237,.246,.258)*(.96+.60*detail.r+.28*detail.b-.22*gutter);
 		color=mix(color,stone,path*.91);
 		color=mix(color,stone*.87,verge);
 		color=mix(color,road,asphalt);
-		rough=mix(rough,.81,asphalt);
+		rough=mix(rough,.81+.13*detail.r+.09*detail.b,asphalt);
 	}
 }

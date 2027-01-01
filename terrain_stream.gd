@@ -26,6 +26,7 @@ func distance_to_tile(i):
 
 func initialize(point):
 	far_material.shader=preload("res://paving.gdshader")
+	preload("res://street_detail.gd").bind_ground(far_material)
 	far_material.set_shader_parameter("streets",streets)
 	for i in GRID.x*GRID.y:
 		var mesh=loader.mesh("far"+str(i))
@@ -50,6 +51,7 @@ func install(i,parts):
 	var mesh=loader.upload(parts)
 	var mat=ShaderMaterial.new()
 	mat.shader=far_material.shader
+	preload("res://street_detail.gd").bind_ground(mat)
 	mat.set_shader_parameter("streets",streets)
 	mat.set_shader_parameter("atlas",mesh.surface_get_material(0).albedo_texture)
 	instances[i].mesh=mesh

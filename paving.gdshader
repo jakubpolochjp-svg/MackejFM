@@ -19,12 +19,11 @@ void fragment() {
 	float fade = 1.0 - smoothstep(0.14,0.65,max(footprint.x,footprint.y));
 	float paving = 1.0 - smoothstep(0.012,0.052,base.g-base.b);
 	float grass = smoothstep(0.018,0.07,base.g-base.b)*smoothstep(-0.02,0.015,base.g-base.r);
-	vec2 grain = floor(tile*vec2(12.,8.));
-	float fleck = fract(52.982 * fract(dot(grain,vec2(0.06711,0.00583))));
-	float close = 1.0-smoothstep(0.025,0.145,max(footprint.x,footprint.y));
-	vec3 lawn = base * vec3(0.69,0.91,0.56)*(1.0+(fleck-.5)*.51*close);
+	vec2 location_xz=world_meters-vec2(174.,368.);
+	vec3 detail=ground_sample(location_xz);
+	vec3 lawn=lawn_color(base,detail);
 	vec3 paving_color = base * mix(1.0, (0.73 + 0.27*edge.x*edge.y)*(0.91+0.16*stone),fade*paving);
-	ALBEDO = mix(paving_color,lawn,grass);
+	ALBEDO = mix(paving_color*(1.+detail.r*.43+detail.b*.22),lawn,grass);
 	ROUGHNESS = 0.93;
-	surface(world_meters+vec2(896.,672.),VIEW,NORMAL,ALBEDO,ROUGHNESS);
+	surface(world_meters+vec2(896.,672.),detail,location_xz,VIEW,NORMAL,ALBEDO,ROUGHNESS);
 }

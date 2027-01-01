@@ -52,6 +52,7 @@ func initialize(game):
 	var mesh=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	surface=MeshInstance3D.new();surface.mesh=mesh
 	var material=ShaderMaterial.new();material.shader=preload("res://mistek_square.gdshader");surface.material_override=material
+	preload("res://street_detail.gd").bind_ground(material)
 	surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	surface.visibility_range_end=210.;surface.visibility_range_end_margin=15.
 	add_child(surface);valid=true

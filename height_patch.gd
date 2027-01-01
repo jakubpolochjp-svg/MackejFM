@@ -90,6 +90,8 @@ func attach_surface(path:String) -> bool:
 	overview=ImageTexture.create_from_image(images["overview.png"])
 	surface_material=ShaderMaterial.new()
 	surface_material.shader=preload("res://patch_surface.gdshader")
+	preload("res://street_detail.gd").bind_ground(surface_material)
+	surface_material.set_shader_parameter("detail_origin",rect.position-SOURCE_ORIGIN)
 	surface_material.set_shader_parameter("extent",rect.size)
 	surface_material.set_shader_parameter("streets",ImageTexture.create_from_image(road_image))
 	surface_material.set_shader_parameter("atlas",ImageTexture.create_from_image(atlas))
