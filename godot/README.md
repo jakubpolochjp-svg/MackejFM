@@ -1,5 +1,12 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 97 – Dokončení převodu 157 rekonstrukcí z verze 93
+Zbývajících 135 rekonstrukcí ve Frýdku nahradily exteriéry DOT z revize 2797c238. Patří sem Sadová, Nádražní, Těšínská, Národních mučedníků, Bavlnářská, Nové Dvory a další ulice. Osmnáct nových skupin domů se společnými zdmi se přepíná společně. Kolize a mapová ID zůstávají zachované. Střechy respektují půdorysy herní mapy. U BU.29274770 se sousední půdorysy na hranici mapových vrstev už v původní mapě překrývají zhruba o 5,7 m².
+
+Jde o architektonické studie podle dostupných podkladů, nikoli o nezávislé ověření aktuálních panoramat. Boční a zadní stěny jsou někde zjednodušené. Sedm zdrojů nemá materiál zasklení. Dveře jsou pouze vizuální. Výkon ve Windows nebyl měřen. V plném detailu ubylo proti 96 celkem 243 trojúhelníků, ale vzdálené modely mají více detailů a přibyly textury.
+
+Test tools/test_rebuilt93.gd kontroluje 157 unikátních předloh, shodu modelů, materiály, načtení, kolize a uvolnění. Ve zdrojové větvi jsou ve screenshots/97 srovnání z Godotu, vlevo 96 a vpravo 97. Podadresář modely obsahuje galerii s adresami. Převod lze zopakovat na kopii verze 96 skriptem tools/rebuild95/build.py --97 s vybranými zdroji podle selection97.json.
+
 ## 96 – Dvanáct exteriérů DOT v pěti ulicích Frýdku
 Rekonstrukce z verze 93 nahradily modely na třídě T. G. Masaryka 2299 a 1107, v ulici Národních mučedníků 591, na Těšínské 1103 a 1104, v Mánesově 1369, 1372 a 2120 a v Cihelní 2549, 2516, 2122 a 152. Z původních 157 rekonstrukcí už má 22 upravený exteriér DOT. Podkladem jsou studie a obrazové montáže z revize 2797c238. Boční a zadní stěny jsou místy zjednodušené. Aktuální panoramata nebyla nezávisle ověřena. Vstupy nejsou průchozí.
 
