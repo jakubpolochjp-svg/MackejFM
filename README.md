@@ -1,5 +1,11 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 103 – Lidl na Horymírově a 14 domů v Nových Dvorech
+
+- Lidl 3450, Kamenec 1957, 3532, 3572, 3598, 3675, 3685, 3758, 3776, 3807, 3867, 3878, 3906 a Podhůří 1986 a 3774 mají nové exteriéry DOT. Nahrazují starší verze ve stejných pozicích a využívají dosavadní kolize půdorysů. Celkem 346 z 390 identifikátorů katalogu DOT odpovídá modelům ve hře. Na 44 místech zůstává provedení z HTML.
+- Jde o rekonstrukce z veřejných pohledů. Část fasád zůstává neutrální, detaily střech včetně fotovoltaiky nejsou kompletní. U č. 1957 je výška odhadnutá podle fotografie kvůli rozporu v měření. Sousední budova zůstává samostatná. Podoba obchodu kombinuje podklady z různých let.
+- Zdroj DOT 2797c238, výběr a otisky v tools/dot103.json. Do hry se převádí geometrie a materiály modelů bez referenčních fotografií. Test tools/test_dot103.gd ověřuje načtení, základ vůči terénu, kolize a uvolnění budov po odjezdu.
+
 ## 102 – Slezská, Nádražní a obchody
 
 - Jana Čapka 3080–3084 používá pět původních modelů z HTML místo pěti jednoduchých bloků. Zůstávají kolize dle půdorysů. Na Shellu je odstraněná plná náhražka zastřešení včetně kolize. Prodejna DOT zůstává. Z původní verze přibyly také čerpací stanice Eurobit a MOL.
