@@ -906,6 +906,17 @@ func add_rubik49_lights():
 
 
 func bridges():
+	var connection=StaticBody3D.new()
+	connection.name="FrydaBridge"
+	connection.collision_layer=5
+	add_child(connection)
+	var span=display_mesh("fryda_bridge",connection,Vector3.ZERO)
+	span.visibility_range_end=520.
+	span.visibility_range_end_margin=30.
+	var deck_shape=ConcavePolygonShape3D.new()
+	deck_shape.backface_collision=true
+	deck_shape.set_faces(FileAccess.get_file_as_bytes("res://world/fryda_bridge_collision.fm").to_vector3_array())
+	shape(connection,deck_shape,Vector3.ZERO)
 	for cell in JSON.parse_string(FileAccess.get_file_as_string("res://world/rubik_bridge_cells.fm")):
 		bridge_cells[Vector2i(cell[0],cell[1])]=true
 	var b=StaticBody3D.new()

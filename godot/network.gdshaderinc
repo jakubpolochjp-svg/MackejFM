@@ -4,7 +4,10 @@ uniform sampler2D streets : filter_linear, repeat_disable;
 
 // R is the bank mask. G and B store distances from mapped road and path edges.
 void surface(in vec2 metres, in vec3 detail, in vec2 world_pos, in vec3 view_dir, in vec3 normal, inout vec3 color, inout float rough){
-	vec3 layer=texture(streets,metres/extent).rgb;
+	vec4 fields=texture(streets,metres/extent);
+	vec3 layer=fields.rgb;
+	float stripe_distance=(fields.a*255.-120.)/82.;
+	float stripe_px=fwidth(stripe_distance);
 	vec2 footprint=fwidth(metres);
 	float px=max(footprint.x,footprint.y);
 	float blur=clamp(.24*px*float(textureSize(streets,0).x)/extent.x,.012,.27);
@@ -25,6 +28,17 @@ void surface(in vec2 metres, in vec3 detail, in vec2 world_pos, in vec3 view_dir
 		float gutter=1.-smoothstep(.045,.09,abs(layer.g-.55));
 		float verge=1.-smoothstep(.04,.087,abs(layer.g-.47));
 		vec3 road=vec3(.237,.246,.258)*(.96+.60*detail.r+.28*detail.b-.22*gutter);
+		// Urban RGBA fields carry signed lane distance in A and the dash
+		// pattern in the opaque road interior. RGB maps sample A=1.
+		if(fields.a<.998 && layer.g>.61){
+			float fade=1.-smoothstep(.19,.62,px);
+			float edge_line=1.-smoothstep(.025,.062+.19*px,abs(layer.g-.79));
+			float center=1.-smoothstep(.038,.085+.35*px,abs(stripe_distance));
+			center*=smoothstep(.92,.995,layer.g)*smoothstep(.33,.66,layer.b);
+			center*=1.-smoothstep(1.7*px+.035,2.4*px+.075,stripe_px);
+			float paint=max(edge_line,center)*fade*(1.-smoothstep(.90,1.,fields.a));
+			road=mix(road,vec3(.85,.842,.785)*(1.+detail.r*.26),paint);
+		}
 		color=mix(color,stone,path*.91);
 		color=mix(color,stone*.87,verge);
 		color=mix(color,road,asphalt);
