@@ -1,5 +1,9 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 99 – Rychlejší výběr domů a terénu
+
+Na 1 267 polohách při pěti střídavých měřeních v Godotu bez grafiky klesl medián doby výběru domů za jízdy z 67,5 na 49,6 ms za 3 801 dotazů, při studeném startu z 340,4 na 188,7 ms. Pořadí požadavků zůstalo stejné. Test terénu porovnal 11 047 dotazů. Nejde o měření FPS ve Windows.
+
 ## 98 – Povrchy ulic a kontrola hratelnosti
 
 Pro Windows rozbal celý ZIP z větve godot-hrat do nové složky, v Godotu 4.7.2 importuj project.godot a spusť hru klávesou F5. Klávesou M otevřeš mapu. Na mapě vybereš klávesou U náměstí Svobody v Místku, číslicí 9 vlak a číslicí 0 drift u Frýdy.

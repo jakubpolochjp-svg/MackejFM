@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="98 • 01.01.2027"
+const BUILD_LABEL="99 • 01.01.2027"
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -135,8 +135,15 @@ var mistek_square=preload("res://mistek_square.gd").new()
 var east=preload("res://outskirts.gd").new()
 var city_sound=preload("res://city_audio.gd").new()
 
+# register_patch rejects overlaps with BASE_WORLD. Keep the inclusive
+# seam and a centimetre of rounding tolerance on the full lookup path.
+var core_interior=BASE_WORLD.grow(-.01)
+var core_prefetch=BASE_WORLD.grow(-129.)
+var patch_entries:Array=[]
+
 func patch_at(point:Vector2):
-	for entry in terrain_patches.values():
+	if core_interior.has_point(point):return null
+	for entry in patch_entries:
 		var p=entry.node
 		if p.contains(point):return p
 	return null
@@ -261,6 +268,7 @@ func register_patch(key:String,patch,path:String,seam:String):
 			return false
 		other.connections[opposite_edge(join.edge)]=key
 	terrain_patches[key]={"node":patch,"rect":rect,"seam":seam,"asset_id":path.get_file(),"height_sha":patch.digest(hbytes),"surface_sha":patch.digest(sbytes),"connections":connections}
+	patch_entries=terrain_patches.values()
 	district.set_extension(key,rect,patch.overview)
 	return true
 
@@ -271,6 +279,7 @@ func disable_patch(key:String):
 	p.clear_detail_cache()
 	p.hide()
 	terrain_patches.erase(key)
+	patch_entries=terrain_patches.values()
 	for entry in terrain_patches.values():
 		for edge in entry.connections.keys():
 			if entry.connections[edge]==key:
@@ -533,10 +542,9 @@ var mask_dirty=false
 # Reviewed adjacent model groups switch from fallback to detailed exteriors
 # together. The original verified collision proxies stay active.
 var atomic_model_groups=JSON.parse_string(FileAccess.get_file_as_string("res://world/daisy_import_groups.fm"))
+var group_by_house:Dictionary={}
 func pair_members(id):
-	for pair in atomic_model_groups:
-		if id in pair:return pair
-	return []
+	return group_by_house.get(id,[])
 func model_visible(id):
 	if not resident.has(id):return false
 	for member in pair_members(id):
@@ -619,20 +627,10 @@ func attach_house(row,result):
 	if pair_members(row[0]).is_empty():replace_block(row,true)
 	else:refresh_pair_visibility(row[0])
 
-const CELL=96.
-var sectors={}
+var house_index=preload("res://house_index.gd").new()
 var by_id={}
 var region=preload("res://district_land.gd").new()
 var terrain=preload("res://terrain_stream.gd").new()
-
-func sector(point):
-	return Vector2i(floori(point.x/CELL),floori(point.z/CELL))
-
-func index_house(row):
-	var cell=sector(location(row))
-	if not sectors.has(cell):sectors[cell]=[]
-	sectors[cell].append(row)
-	by_id[row[0]]=row
 
 func prioritize(point):
 	focus=Vector3(point.x,0,point.z)
@@ -657,7 +655,6 @@ func prioritize(point):
 	nearby_trees(focus)
 	region.track(focus)
 	east.prioritize(focus)
-	queue.clear()
 	for key in resident.keys():
 		var row=by_id[key]
 		if location(row).distance_squared_to(focus)>218*218 and not pinned(row):
@@ -665,14 +662,7 @@ func prioritize(point):
 			resident[key].queue_free()
 			resident.erase(key)
 			refresh_pair_visibility(key)
-	var lo=sector(focus-Vector3(188,0,188))
-	var hi=sector(focus+Vector3(188,0,188))
-	for x in range(lo.x,hi.x+1):
-		for z in range(lo.y,hi.y+1):
-			for row in sectors.get(Vector2i(x,z),[]):
-				if resident.has(row[0]) or (not pending.is_empty() and row[0]==pending[0]):continue
-				if location(row).distance_squared_to(focus)<188*188:queue.append(row)
-	queue.sort_custom(func(a,b):return location(a).distance_squared_to(focus)<location(b).distance_squared_to(focus))
+	house_index.select_nearby(focus,resident,pending,queue)
 
 var stream_previous=Vector2.INF
 var terrain_prefetch_enabled=true
@@ -686,8 +676,9 @@ func stream(point):
 		var ahead=p+delta.normalized()*48.
 		# Never stack cold construction on a real prioritize tick.
 		# One opportunistic immutable mesh globally, no extra collider.
-		for entry in terrain_patches.values():
-			if entry.rect.grow(128.).has_point(ahead) and entry.node.prefetch_detail(ahead):break
+		if not core_prefetch.has_point(ahead):
+			for entry in patch_entries:
+				if entry.rect.grow(128.).has_point(ahead) and entry.node.prefetch_detail(ahead):break
 	terrain.poll()
 	east.poll()
 	if worker!=-1:
@@ -1467,8 +1458,13 @@ func _ready():
 		district.rail_world.append(train.route[i])
 	houses=JSON.parse_string(FileAccess.get_file_as_string("res://world/houses.fm"))
 	houses.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://world/neighborhood.fm")))
+	for group in atomic_model_groups:
+		for id in group:
+			assert(not group_by_house.has(id))
+			group_by_house[id]=group
+	house_index.build(houses)
 	for row in houses:
-		index_house(row)
+		by_id[row[0]]=row
 		if pinned(row) or row[1].begins_with("Zámecké nám.") or location(row).distance_to(START)<88:
 			attach_house(row,decode_house(row))
 	prioritize(START)
