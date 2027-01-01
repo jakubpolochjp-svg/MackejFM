@@ -1,5 +1,11 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 101 – Estakáda u Frýdy a značení v obou centrech
+
+Mezi profily Hlavní třídy z world.js je doplněno 327 m mostovky s betonovým dělicím svodidlem a bočními chodníky se zábradlím mimo kolizní pásma ramp. Kontrola proti ortofotu ČÚZK (18.3470–18.3518 E, 49.6795–49.6823 N), rozměry jsou odhad. Chodníky jsou u ramp přerušené. Test ověřuje 183 řezů a 732 bodů ve čtyřech pruzích.
+
+Nové vodorovné značení na vybraných úsecích městských tahů využívá stávající vzorek povrchu. Počty pruhů dle mapy, u širších tahů bez údajů předpoklad dvou pruhů. Křižovatky a odbočovací pruhy nejsou ručně zaměřené. Dlažba, úzké ulice a samostatné mostní povrchy mají vlastní pravidla.
+
 ## 100 – Zámecké náměstí a návrat orientačních bodů z HTML
 
 U Řeznické pokračuje dlažba místo asfaltového zakončení. Chodník a obruba jsou v povrchu bez výškového schodu. Podklady tvoří world.js, půdorysy domů a vizuální kontrola na ortofotu ČÚZK (18.3469–18.3490 E, 49.6851–49.6861 N). Rozměry jsou odhad, snímek není distribuován.
