@@ -1,5 +1,12 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 102 – Slezská, Nádražní a obchody
+
+- Jana Čapka 3080–3084 používá pět původních modelů z HTML místo pěti jednoduchých bloků. Zůstávají kolize dle půdorysů. Na Shellu je odstraněná plná náhražka zastřešení včetně kolize. Prodejna DOT zůstává. Z původní verze přibyly také čerpací stanice Eurobit a MOL.
+- Na Slezské jsou upravené vstupy a označení Alberta v OC Galeria, na Dobrovského výlohy a označení retail parku Paráda, dále Billa a Komerční banka. U banky jde o stylizovaný vstup na č.p. 1087 podle bodu SHOP_SIGNS a půdorysu BU.29274793. Rozložení výloh a polohy dveří nejsou geodeticky ověřené. Parkoviště a příjezdové cesty zůstávají zjednodušené.
+- U okresního soudu se již importovaný model z HTML vykresluje do 335 m místo 200 m. Kontrola zahrnuje načtení stanice po návratu, volný prostor mezi stojany a zachování kolize budovy soudu.
+- Pro opakovaný import z původní verze spusť tools/capture_sites.py s parametry --legacy-dir a --chromium, podruhé s přepínačem --stores. Pak tools/import_sites.py s cestami k souborům sites-capture.json a stores-capture.json, následně tools/retail_walls.py. Nástroje pro převod patří pouze do vývojové větve.
+
 ## 101 – Estakáda u Frýdy a značení v obou centrech
 
 Mezi profily Hlavní třídy z world.js je doplněno 327 m mostovky s betonovým dělicím svodidlem a bočními chodníky se zábradlím mimo kolizní pásma ramp. Kontrola proti ortofotu ČÚZK (18.3470–18.3518 E, 49.6795–49.6823 N), rozměry jsou odhad. Chodníky jsou u ramp přerušené. Test ověřuje 183 řezů a 732 bodů ve čtyřech pruzích.

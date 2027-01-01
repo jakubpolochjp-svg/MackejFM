@@ -116,7 +116,41 @@ func poll():
 			var exact=ConcavePolygonShape3D.new();exact.set_faces(faces);exact.backface_collision=true;cs.shape=exact
 			cs.position=Vector3(row.pivot[0],row.pivot[1],row.pivot[2]);body.add_child(cs)
 	else:collision.shape=m.mesh.create_trimesh_shape()
+	if SITE_RANGES.has(id):
+		m.mesh=without_site_proxy(id,m.mesh)
+		# Keep cadastral apartment walls. Shell needs an open forecourt.
+		if id=="suburb_27_18":
+			assert(not owner_collision_records.has(id))
+			collision.shape=m.mesh.create_trimesh_shape()
 	collision.shape.backface_collision=true
 	body.add_child(collision)
 	add_child(body)
 	live[cell]=body
+
+# Only the specified cadastral groups change. Preserve surrounding owners,
+# including the existing DOT store next to the drive-through canopy.
+const SITE_RANGES={
+	"suburb_25_19":[675,[[576,675]]],
+	"suburb_25_20":[510,[[78,234],[312,510]]],
+	"suburb_27_18":[113,[[56,113]]]
+}
+func without_site_proxy(id,mesh):
+	var arrays=mesh.surface_get_arrays(0)
+	var ranges=SITE_RANGES[id]
+	assert(mesh.get_surface_count()==1 and arrays[Mesh.ARRAY_VERTEX].size()==ranges[0])
+	var indices:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+	var kept=PackedInt32Array()
+	for i in range(0,indices.size(),3):
+		var remove=false
+		for span in ranges[1]:
+			var matches=0
+			for j in 3:
+				if indices[i+j]>=span[0] and indices[i+j]<span[1]:matches+=1
+			assert(matches==0 or matches==3)
+			if matches==3:remove=true
+		if not remove:kept.append_array(indices.slice(i,i+3))
+	assert(not kept.is_empty() and kept.size()<indices.size())
+	arrays[Mesh.ARRAY_INDEX]=kept
+	var result=ArrayMesh.new()
+	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return result
