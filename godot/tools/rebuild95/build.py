@@ -1,4 +1,5 @@
-"""Convert reviewed DOT exteriors in an isolated copy of Godot 94.
+"""Use --103 on version 102 for reviewed outer models, selection103.json.
+Convert reviewed DOT exteriors in an isolated copy of Godot 94.
 Use --97 on Godot 96 with the reviewed selection in selection97.json.
 Use --96 on Godot 95 to convert the next twelve individual buildings.
 Run in godot/ with numpy, shapely 2 and Pillow. Provide ../fm-data/world.js
@@ -49,7 +50,8 @@ def load94(id):
    if 'baseColorTexture' in pbr:tex=buf(d['images'][d['textures'][pbr['baseColorTexture']['index']]['source']]['bufferView'])
    yield m['name'],pos,ix,acc(attrs['TEXCOORD_0']) if 'TEXCOORD_0' in attrs else np.zeros((len(pos),2)),tex,pbr
 ids=['BU.29274826', 'BU.29274823', 'BU.29274817', 'BU.29274998', 'BU.29274810', 'BU.29274860', 'BU.29274991']
-complete = "--97" in sys.argv
+outer_batch = "--103" in sys.argv
+complete = "--97" in sys.argv or outer_batch
 next_batch = "--96" in sys.argv or complete
 if next_batch:
  ids=['BU.29275583', 'BU.29274812', 'BU.29274684', 'BU.29274808', 'BU.29274809', 'BU.29275001', 'BU.29275004', 'BU.29275423', 'BU.29275787', 'BU.29275758', 'BU.29275425', 'BU.29274347']
@@ -60,7 +62,13 @@ original=lambda f:read(Path('tools' if f.endswith('.json') else 'world',f))
 rows=original('neighborhood.fm');lod=original('new_lod.fm');props=original('legacy_import_pbr.fm');maps=original('legacy_map_index.fm')
 qa=original('rebuilt93.json')
 out=[]
-if complete:
+if outer_batch:
+ ids=read(Path(__file__).with_name('selection103.json'))
+ assert len(ids)==len(set(ids))==len({idx[k]['sha256'] for k in ids})
+ assert not any(set(ids)&set(g) for g in original('daisy_import_groups.fm'))
+ assert all(not idx[k]['fallbackIds'] for k in ids)
+ offsets={}
+elif complete:
  ids=read(Path(__file__).with_name('selection97.json'))
  assert len(set(ids))==len(ids)==135
  assert set(ids)=={m['id'] for m in qa if not m.get('dot')}
@@ -99,7 +107,7 @@ if complete:
       required.append(grade(center+pt[[0,2]])+.10-pt[1]-bpv)
   for k in cluster:offsets[k]=max(required)
 
-assert all(r[6].startswith('REBUILT_') for r in rows if r[0] in ids)
+assert all(r[6].startswith('LEGACY_HTML_' if outer_batch else 'REBUILT_') for r in rows if r[0] in ids)
 pair=[]
 if not next_batch:
  pair=ids[:2]
@@ -108,6 +116,11 @@ if not next_batch:
  assert abs(polys[pair[0]].boundary.intersection(polys[pair[1]].boundary).length-joint['pairs'][0]['sharedLegalEdgeM'])<.05
 for id in ids:
  meta=idx[id];src=next(m for m in read(Path('../podklady-pro-modelovani')/meta['manifest'])['models'] if m['modelId']==meta['modelId'])
+ if outer_batch:
+  assert sha(Path('../podklady-pro-modelovani',meta['path']).read_bytes())==meta['gzipSHA256']==src['compressedSHA256']
+  assert src['fingerprintSHA256']==meta['sha256']
+  assert len(read(Path('../podklady-pro-modelovani')/meta['manifest'])['models'])==1
+  assert sum(r[0]==id for r in rows)==1
  assert meta['modelId']==src['modelId'] and src['mapPreflight']['id']==id and src['yaw']==0
  poly=polys[id];a=np.array(poly.exterior.coords[:-1])-[1110,1070]
  west,south,east,north=raw['bounds']
@@ -183,7 +196,7 @@ for id in ids:
   if img:
    im=Image.open(io.BytesIO(img))
    assert im.convert('RGBA').getchannel('A').getextrema()==(255,255)
-   if (complete and name in ['cream','cream2','darkbrick','base','roofMuted','roofSilver','upperDiamond','grayField','woodField','darkBase','frontGray','panelColor','sandstone','baseBlue','timberField','tileBrown','brownRoof','wingWall']) or name in ['stucco','roof','roof2','parter','beigeCenter','baseSmooth','brick','creamPanel','solarBlue','timber','salmon','mansardSlate','redSheet','terraTile','stoneBase','cementPanel','woodField','darkGreen','blackTile'] or name.startswith('sign-'):
+   if (outer_batch and name in ['roofMetal','siding','gablePanel','poster1','poster2','poster3','poster4']) or (complete and name in ['cream','cream2','darkbrick','base','roofMuted','roofSilver','upperDiamond','grayField','woodField','darkBase','frontGray','panelColor','sandstone','baseBlue','timberField','tileBrown','brownRoof','wingWall']) or name in ['stucco','roof','roof2','parter','beigeCenter','baseSmooth','brick','creamPanel','solarBlue','timber','salmon','mansardSlate','redSheet','terraTile','stoneBase','cementPanel','woodField','darkGreen','blackTile'] or name.startswith('sign-'):
     key=sha(img)[:24];maps['images'][key]=dict(sha256=sha(img),bytes=len(img))
     (w/'legacy_maps'/(key+'.fm')).write_bytes(img)
    else:rgb*= (np.array(im.convert('RGB').resize((1,1)))[0,0]/255.)**2.2
@@ -242,11 +255,12 @@ for id in ids:
  count=sum(features.values());row=next(r for r in rows if r[0]==id);old=row[5]
  row[2:7]=[pivot[0],datum,pivot[1],count,meta['modelId']]
  lod[id]=runs;props['models'][id]=materials
- q=next(m for m in qa if m['id']==id);q['triangles']=count
- for k in ('simple','windows','fronts'):q.pop(k,None)
- q['dot']=True
+ if not outer_batch:
+  q=next(m for m in qa if m['id']==id);q['triangles']=count
+  for k in ('simple','windows','fronts'):q.pop(k,None)
+  q['dot']=True
  out.append(dict(id=id,modelId=meta['modelId'],source=meta['path'],sha256=meta['sha256'],slot=row[7],old=old,faces=count,surfaces=len(surfaces),offset=shift.tolist(),residual=residual,roofIoU=overlap,adjacentOverlapM2=other,lift=rise,features=features,glassClearance=(min(glazing)+rise if glazing else None) if complete else min(glazing,default=0)+rise,foundationCover=min(grade(v[[0,2]]+pivot)-datum-v[1] for v in sourceBase)))
-if complete:
+if complete and not outer_batch:
  (w/'daisy_import_groups.fm').write_text(json.dumps(groups,separators=(',',':')))
 if not next_batch:
  groups=original('daisy_import_groups.fm')
@@ -255,6 +269,6 @@ if not next_batch:
  (w/'daisy_import_groups.fm').write_text(json.dumps(groups,separators=(',',':')))
 for f,obj in [('neighborhood.fm',rows),('new_lod.fm',lod),('legacy_import_pbr.fm',props),('legacy_map_index.fm',maps)]:
  (w/f).write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
-Path('tools/rebuilt93.json').write_text(json.dumps(qa,indent=1))
-Path('tools/dot97.json' if complete else 'tools/dot96.json' if next_batch else 'tools/dot95.json').write_text(json.dumps(out,indent=1))
+if not outer_batch:Path('tools/rebuilt93.json').write_text(json.dumps(qa,indent=1))
+Path('tools/dot103.json' if outer_batch else 'tools/dot97.json' if complete else 'tools/dot96.json' if next_batch else 'tools/dot95.json').write_text(json.dumps(out,indent=1))
 print('total',sum(r[5] for r in rows))
