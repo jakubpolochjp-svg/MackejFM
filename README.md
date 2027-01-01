@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 96 – Dvanáct exteriérů DOT v pěti ulicích Frýdku
+Rekonstrukce z verze 93 nahradily modely na třídě T. G. Masaryka 2299 a 1107, v ulici Národních mučedníků 591, na Těšínské 1103 a 1104, v Mánesově 1369, 1372 a 2120 a v Cihelní 2549, 2516, 2122 a 152. Z původních 157 rekonstrukcí už má 22 upravený exteriér DOT. Podkladem jsou studie a obrazové montáže z revize 2797c238. Boční a zadní stěny jsou místy zjednodušené. Aktuální panoramata nebyla nezávisle ověřena. Vstupy nejsou průchozí.
+
+Při převodu se započítává i plechová krytina a mansardová střecha. Kontrolní hodnoty jsou v tools/dot96.json. Test tools/test_dot96.gd kontroluje 36 bodů kolizí, materiálové plochy a přepínání detailních modelů. Ve zdrojové větvi jsou ve screenshots/96 srovnání ze stejných kamer v Godotu, vlevo 95 a vpravo 96. Výkon ve Windows nebyl měřen.
+
 ## 95 – Sedm původních modelů DOT ve Frýdku
 Na třídě T. G. Masaryka 1118, 1121 a 1365, v Krátké 1112, 1177 a 1358 a na Těšínské 1105 nahradily rekonstrukce z verze 93 upravené exteriéry DOT. Domy 1118 a 1121 se společnou stěnou se načítají a uvolňují společně. Oba se zvedly o 69 cm se zachováním vzájemného výškového rozdílu. Z původních 157 rekonstrukcí už má 10 domů původní exteriér.
 
