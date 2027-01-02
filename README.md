@@ -1,5 +1,11 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 108 – Rychlejší simulace aut a chodců
+
+Pozice pro výpočet rozestupů a kolizí se načtou jednou na začátku kroku. Po každém pohybu auta se poloha ihned aktualizuje pro další řidiče. Chodci sdílejí předem připravené rotace kostí. Počet lidí, aut a četnost aktualizací zůstaly stejné.
+
+Pět běhů na každou verzi v Godotu 4.7.2 bez vykreslování, 4 500 kroků na běh při simulovaných 60 Hz. Medián průměrného času StreetLife.tick klesl proti verzi 98 z 303 na 174 µs (−42 %), medián 95. percentilu z 544 na 369 µs a 99. percentilu ze 726 na 556 µs. Jde o čas CPU jedné části hry. Celkové FPS a výkon na Windows je nutné měřit samostatně. Pro opakování spusť v kořeni obou projektů stejný skript verze 108 příkazem `godot --headless --script tools/benchmark_population.gd`. Každý desátý krok se porovnávají transformace, rychlosti, stav brzd, postup po trase a rotace kostí. Všech deset kontrolních součtů se shodovalo.
+
 ## 107 – Estakáda, Polárka, Slezská a Nádražní
 
 - Čtyři větve estakády u Frýdy mají na volných okrajích svodidla se zábradlím a kolizemi. V místech připojení zůstává průjezd.

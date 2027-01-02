@@ -82,28 +82,28 @@ class Agent:
 	var root:Node3D
 	var view:MeshInstance3D
 	var route:PackedVector3Array
-	var at=0.
-	var variant=0
-	var speed=0.
-	var cruise=0.
-	var direction=1
-	var wait=0.
-	var phase=0.
-	var next_pose=0.
-	var near=false
-	var brake=false
-	var order=0
-	var route_index=-1
-	var forward=Vector3.FORWARD
-	var open_route=false
-	var finished=false
-	var step_m=1.
-	var walk_local=false
-	var walk_crossing=""
-	var walk_waiting=false
-	func sample(d):
-		var s=clampf(d,0.,route.size()-1.) if open_route else fposmod(d,route.size())
-		var end_index=mini(int(s)+1,route.size()-1) if open_route else (int(s)+1)%route.size()
+	var at:=0.
+	var variant:=0
+	var speed:=0.
+	var cruise:=0.
+	var direction:=1
+	var wait:=0.
+	var phase:=0.
+	var next_pose:=0.
+	var near:=false
+	var brake:=false
+	var order:=0
+	var route_index:=-1
+	var forward:=Vector3.FORWARD
+	var open_route:=false
+	var finished:=false
+	var step_m:=1.
+	var walk_local:=false
+	var walk_crossing:=""
+	var walk_waiting:=false
+	func sample(d:float)->Vector3:
+		var s:=clampf(d,0.,route.size()-1.) if open_route else fposmod(d,route.size())
+		var end_index:=mini(int(s)+1,route.size()-1) if open_route else (int(s)+1)%route.size()
 		return route[int(s)].lerp(route[end_index],s-int(s))
 
 func cell(p):
@@ -438,8 +438,8 @@ func populate(people,jump,actor,parked):
 		if list.size()>=max_count or budget<=0:break
 
 # Conservative oriented footprints include the bumpers even on tight bends.
-func overlaps(candidate,other):
-	var d=other.origin-candidate.origin
+func overlaps(candidate:Transform3D,other:Transform3D)->bool:
+	var d:=other.origin-candidate.origin
 	if absf(d.y)>1.85 or d.length_squared()>36.:return false
 	for axis in [candidate.basis.x,candidate.basis.z,other.basis.x,other.basis.z]:
 		var radius=1.02*(absf(axis.dot(candidate.basis.x))+absf(axis.dot(other.basis.x)))
@@ -729,7 +729,24 @@ func north_turn_should_yield(a,player_pose)->bool:
 		if b!=a and north_outbound_approaching(b.root.transform):return true
 	return false
 
-func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
+# Read node positions once per physics step. Cars advance in order, so
+# publish each committed position immediately to the next driver.
+var car_positions:=PackedVector3Array()
+var pedestrian_positions:=PackedVector3Array()
+var crossing_positions:=PackedVector3Array()
+func snapshot_positions():
+	car_positions.resize(vehicles.size())
+	for i in vehicles.size():
+		var car:Agent=vehicles[i]
+		car_positions[i]=car.root.position
+	pedestrian_positions.resize(walkers.size())
+	crossing_positions.clear()
+	for i in walkers.size():
+		var walker:Agent=walkers[i]
+		pedestrian_positions[i]=walker.root.position
+		if walker.walk_local:crossing_positions.append(pedestrian_positions[i])
+
+func move_car(a:Agent,dt:float,actor:Vector3,parked:Vector3,train:Vector3,parked_pose=null,player_speed=0.,slot:int=-1):
 	# Exact overlapping legacy samples permit a continuous route-index
 	# handoff; transform and velocity stay unchanged on the switching tick.
 	if a.open_route and rubik_handoffs.has(a.route_index):
@@ -738,8 +755,9 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 			a.route_index=int(h.legacyRoute);a.route=lanes[a.route_index]
 			a.at=float(h.legacyAt)+a.at-float(h.openAt)
 			a.open_route=false;a.finished=false;rubik_handoff_count+=1
-	var pos=a.root.position
-	var dir=a.forward
+	if slot<0:snapshot_positions() # isolated updates outside tick()
+	var pos:=a.root.position
+	var dir:=a.forward
 	var limit=minf(a.cruise,crossing_limits.get(a,INF))
 	var signal_stop=INF;var signal_row=null
 	if north_turn_should_yield(a,parked_pose):
@@ -779,11 +797,12 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 		var along=delta.dot(dir)
 		if along>0 and along<23 and absf(delta.dot(a.root.basis.x))<2.32:
 			limit=minf(limit,maxf(0,(along-5.7)*1.12))
-	for b in vehicles:
-		if b==a:continue
-		var delta=b.root.position-pos
+	for i in car_positions.size():
+		var delta:=car_positions[i]-pos
 		if delta.length_squared()>484:continue
-		var along=dir.dot(delta)
+		var b:Agent=vehicles[i]
+		if b==a:continue
+		var along:=dir.dot(delta)
 		if along<0:continue
 		var cross=absf(delta.dot(a.root.basis.x))
 		# Following is only for traffic moving in the same direction.
@@ -791,8 +810,8 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 		# not mutual "follow the stopped oncoming car" limits.
 		if b.forward.dot(dir)>=.84 and cross<2.14:
 			limit=minf(limit,maxf(0,(along-5.25)*1.24))
-	for b in walkers:
-		var delta=b.root.position-pos
+	for walker_pos:Vector3 in pedestrian_positions:
+		var delta:=walker_pos-pos
 		if delta.length_squared()<144 and delta.dot(dir)>0 and absf(delta.dot(a.root.basis.x))<1.38:
 			limit=minf(limit,maxf(0,(delta.dot(dir)-3.4)*1.1))
 	var slowing=limit<a.speed-.3 or limit<.6
@@ -810,14 +829,16 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 	var head=a.sample(next+1.34)
 	var rear=a.sample(next-1.34)
 	var heading=(head-rear).normalized()
-	var target=Transform3D(Basis.looking_at(heading),(head+rear)*.5)
+	var target:=Transform3D(Basis.looking_at(heading),(head+rear)*.5)
 	var stop=(precise_player_overlap(target,parked_pose) if creep else overlaps(target,parked_pose)) if parked_pose!=null else target.origin.distance_squared_to(parked)<27.
 	if not player_in_car and target.origin.distance_squared_to(actor)<8.:stop=true
 	if external_bus!=null and bus_overlap(target,external_bus.pose):stop=true
-	for b in walkers:
-		if b.walk_local and target.origin.distance_squared_to(b.root.position)<18. and car_person_overlap(target,b.root.position):stop=true
-	for b in vehicles:
-		if b!=a and target.origin.distance_squared_to(b.root.position)<36. and overlaps(target,b.root.transform):
+	for crossing_pos:Vector3 in crossing_positions:
+		if target.origin.distance_squared_to(crossing_pos)<18. and car_person_overlap(target,crossing_pos):stop=true
+	for i in car_positions.size():
+		if target.origin.distance_squared_to(car_positions[i])>=36.:continue
+		var b:Agent=vehicles[i]
+		if b!=a and overlaps(target,b.root.transform):
 			stop=true
 			break
 	if stop:
@@ -831,6 +852,7 @@ func move_car(a,dt,actor,parked,train,parked_pose=null,player_speed=0.):
 		a.forward=heading
 		a.at=next
 		a.root.transform=target
+		if slot>=0:car_positions[slot]=target.origin
 	var near=pos.distance_squared_to(focus)<(32.*32. if a.near else 24.*24.)
 	if near!=a.near:
 		a.near=near
@@ -900,7 +922,7 @@ func advance_rubik_walk(a,dt,actor,parked,parked_pose)->bool:
 		a.direction*=-1;a.wait=rng.randf_range(.8,2.4)
 	return absf(a.at-old)>.0001
 
-func move_person(a,dt,actor,parked,parked_pose=null):
+func move_person(a:Agent,dt:float,actor:Vector3,parked:Vector3,parked_pose=null):
 	var p=a.root.position
 	var blocked=p.distance_squared_to(actor)<1.9 or p.distance_squared_to(parked)<6.6
 	if external_bus!=null and bus_contains(external_bus.pose,a.sample(clampf(a.at+a.direction*a.cruise*dt,0.,a.route.size()-1.))):blocked=true
@@ -914,9 +936,10 @@ func move_person(a,dt,actor,parked,parked_pose=null):
 			a.at=clampf(a.at,0,a.route.size()-1.)
 			a.direction*= -1
 			a.wait=rng.randf_range(.8,2.4)
-	var dir=a.sample(clampf(a.at+a.direction*.85/a.step_m,0,a.route.size()-1.))-a.sample(a.at)
+	var destination:=a.sample(a.at)
+	var dir:=a.sample(clampf(a.at+a.direction*.85/a.step_m,0,a.route.size()-1.))-destination
 	if dir.length_squared()>.01:a.root.rotation.y=lerp_angle(a.root.rotation.y,atan2(dir.x,dir.z),minf(1,dt*6.))
-	a.root.position=a.sample(a.at)
+	a.root.position=destination
 	var moving=local_moving if a.walk_local else (not blocked and a.wait<=0)
 	a.phase+=dt*(a.cruise/1.53 if moving else .4)
 	if elapsed>=a.next_pose:
@@ -967,7 +990,8 @@ func tick(dt,point,actor,parked,train,night,low,parked_pose=null,player_speed=0.
 		predict_crossings()
 		if parked_pose!=null:predict_player_crossings(parked_pose,player_speed,height_at)
 		predict_bus_crossings()
-	for a in vehicles:move_car(a,dt,actor,parked,train,parked_pose,player_speed)
+	snapshot_positions()
+	for i in vehicles.size():move_car(vehicles[i],dt,actor,parked,train,parked_pose,player_speed,i)
 	for a in walkers:move_person(a,dt,actor,parked,parked_pose)
 
 func _exit_tree():
