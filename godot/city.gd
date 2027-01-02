@@ -1569,6 +1569,7 @@ func _ready():
 	if not motorcycle.initialize(assets,car):push_warning("Original motorcycle source unavailable")
 	add_child(drift)
 	drift.initialize(self)
+	garage.connect_lods(self)
 	for body in [car,player]:
 		body.floor_snap_length=.45
 		body.floor_constant_speed=true
@@ -1692,6 +1693,7 @@ func race():
 	drift.begin()
 	drift.coupe.show()
 	chassis.hide()
+	garage.car_far.hide()
 	suspension(1.,0.,0.)
 	pitch=.15
 
@@ -1721,6 +1723,7 @@ func reset():
 	drift.active=false
 	drift.coupe.hide()
 	chassis.show()
+	garage.car_far.show()
 	drift.refresh()
 	train.riding=false
 	ground_tiles.follow(START)
@@ -1761,6 +1764,7 @@ func set_motorcycle(on:bool):
 	motorcycle.set_active(on)
 	for c in car_shapes:c.set_deferred("disabled",on)
 	chassis.visible=not on
+	garage.car_far.visible=not on and not drift.active
 	for wheel in wheels:wheel.visible=not on
 	steering=0.
 	road_slip=0.

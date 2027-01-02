@@ -61,6 +61,10 @@ func initialize(g):
 func paint(g):
 	g.chassis.mesh=olive_mesh if electric else petrol_mesh
 	parked_shell.mesh=petrol_mesh if electric else olive_mesh
+	var blue=Color(.023,.137,.2).linear_to_srgb()
+	var olive=Color("818648")
+	car_far.material_override.set_shader_parameter("paint",olive if electric else blue)
+	spare_far.material_override.set_shader_parameter("paint",blue if electric else olive)
 
 func reset(g):
 	electric=false
@@ -94,3 +98,28 @@ func enter_nearest(g):
 	g.suspension(1.,0.,0.)
 	g.city_sound.reset_motion()
 	g.trail.clear()
+
+# One draw including wheels beyond 46 metres. Godot selects the whole
+# close assembly together, with hysteresis shared by all five children.
+var car_far:MeshInstance3D
+var spare_far:MeshInstance3D
+func add_far(body:Node3D,shell:MeshInstance3D,wheels:Array,model:Mesh)->MeshInstance3D:
+	var far=MeshInstance3D.new()
+	far.name="DistantEstate"
+	far.mesh=model
+	var mat=ShaderMaterial.new()
+	mat.shader=preload("res://traffic.gdshader")
+	far.material_override=mat
+	far.visibility_range_begin=46.
+	far.visibility_range_begin_margin=5.
+	body.add_child(far)
+	for part in [shell]+wheels:
+		part.visibility_parent=part.get_path_to(far)
+	return far
+
+func connect_lods(g):
+	# The drift display has already cloned its own independent wheels.
+	var model=g.life.fleet[g.life.TYPES.find("octestate")][0]
+	car_far=add_far(g.car,g.chassis,g.wheels,model)
+	spare_far=add_far(parked,parked_shell,spare_wheels,model)
+	paint(g)
