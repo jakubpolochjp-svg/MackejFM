@@ -1749,3 +1749,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - 134: Čtrnáct dalších ověřovaných DOT adaptací z existujících studií, zachovány úpravy 131–133; kontrola a výsledky v tools/district134–137-import-qa.json.
 
 - 135: Pět samostatných DOT adaptací, č. 1862 zůstává HOLD kvůli skutečné fyzické chůzi.
+
+- 136: Dvorská 3539 a Kpt. Nálepky 3627; 1940 a 1878 HOLD kvůli sousednímu překryvu.
