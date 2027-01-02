@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August 2025 public street view + official orthophoto and public identity",
+  "batch": 209,
+  "models": [
+    {
+      "modelId": "BP-20194722",
+      "file": "modely/BP-20194722-slezska-1292-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1292, Frýdek-Místek (Frýdek)",
+      "so": "20194722",
+      "am": "20430744",
+      "bu": "BU.2427638",
+      "fingerprintSHA256": "3dad82085bf52f776efc446d4d7f92cb6f88ef8f433be8be58507b4b934e069f",
+      "bytes": 1135988,
+      "pivotWGS84": [
+        18.38045031477971,
+        49.67595990199563
+      ],
+      "kotvaBpv": 311.7444152832031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.38049422445654,
+            49.67591518541172
+          ],
+          [
+            18.38048977510142,
+            49.675874608393734
+          ],
+          [
+            18.38051467969687,
+            49.67585206296729
+          ],
+          [
+            18.38059187720498,
+            49.67584970927518
+          ],
+          [
+            18.38065027777309,
+            49.67601947711866
+          ],
+          [
+            18.38065136679534,
+            49.676028198960466
+          ],
+          [
+            18.380651744125807,
+            49.67603597947243
+          ],
+          [
+            18.380646186799886,
+            49.67603594543306
+          ],
+          [
+            18.38064593393224,
+            49.67602934474207
+          ],
+          [
+            18.38056905699347,
+            49.67603243790783
+          ],
+          [
+            18.380568675811652,
+            49.67602682271539
+          ],
+          [
+            18.38054094365136,
+            49.67602836986209
+          ],
+          [
+            18.38031952381234,
+            49.67604059032957
+          ],
+          [
+            18.38031098559985,
+            49.676041024425274
+          ],
+          [
+            18.380288066003587,
+            49.67604085034794
+          ],
+          [
+            18.38028139448397,
+            49.67603976265634
+          ],
+          [
+            18.380275426860536,
+            49.676037540567286
+          ],
+          [
+            18.380270588974504,
+            49.67603411720241
+          ],
+          [
+            18.380267419453336,
+            49.67603069509551
+          ],
+          [
+            18.380265723845323,
+            49.67602663196989
+          ],
+          [
+            18.380264998422742,
+            49.67600123741276
+          ],
+          [
+            18.380256959580922,
+            49.67592843170187
+          ],
+          [
+            18.380251612012092,
+            49.67587553405614
+          ],
+          [
+            18.380342928479987,
+            49.675885414051386
+          ],
+          [
+            18.380346926562193,
+            49.67592091342627
+          ],
+          [
+            18.380347278530383,
+            49.67592354941208
+          ],
+          [
+            18.38049422445654,
+            49.67591518541172
+          ]
+        ]
+      ],
+      "areaM2": 431.2019999979075,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie výhradně veřejného obchodního exteriéru Slezská 1292, VEBO-CZ, Frýdek-Místek. SO20194722 / BU.2427638 / AM20430744, OB.114880354 IoU .94640. Aktuální identita potvrzená https://www.vebo.cz/informace/kontakty.html. Veřejné současné snímky srpen 2025 _aNIoyG_dQJLGMcPtHhS8w [49.6762005,18.3804203] h180 a DoZI1yn66SEY8Cj16LZnxA [49.6762074,18.3802747] h150 ukazují nízké žlutozelené obchodní průčelí, tmavý sokl, několik bílých členěných skupin oken a zelené veřejné obchodní označení. Model záměrně pouze architektonický: barevná pole, neprůhledné okenní plochy, vlastní typografie veřejného názvu a tři nativní střešní plochy; ostatní strany neutrální a neověřené. Žádné interiéry, provozní vybavení, skladové prvky, přístupy ani zabezpečení. Obchodní čelo a nápis jsou zjednodušené, nelze je pokládat za potvrzenou úplnou shodu. Native DMP 1725 paprsků P90 všech .250038m/max5.508034m, 5 nízkých, 1716 vyšších P90 .247578m/max1.928772m, nula miss. 9 kontrol zasklení max1.07e-6m, 425 trojúhelníků, šest offline renderů vizuálně zkontrolováno, zero koplanárních překryvů, projekční střešní mezera 3.985e-6m². Žádný WFS soused do 5m. Před importem nezávisle zkontrolovat výškové přechody, nejisté skryté strany a skutečnou hru. Pouze pracovní zdroj pro Codex; skutečná hra a FPS neověřeny, není potvrzená shoda 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20194722-slezska-1292-studie-v1.glb.gz",
+      "compressedSHA256": "22efd0d446ce0ddfa12456d41a252282070860a6f94ef1d5a5d3c109cb6f1d50",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880354",
+        "iou": 0.9464
+      },
+      "addressAliases": [
+        "1292"
+      ],
+      "releaseGate": "BLOCKED_1292_PUBLIC_ARCHITECTURE_ONLY_ROOF_WEBGL_REVIEW"
+    }
+  ]
+}

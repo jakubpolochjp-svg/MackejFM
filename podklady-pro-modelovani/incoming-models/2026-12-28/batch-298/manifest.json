@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 298,
+  "models": [
+    {
+      "modelId": "BP-151198977",
+      "file": "modely/BP-151198977-nove-dvory-podhuri-3961-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3961, Frýdek-Místek (Frýdek) (WFS označení; ADR mimo stopu)",
+      "so": "151198977",
+      "am": null,
+      "bu": "BU.4423693",
+      "fingerprintSHA256": "f4711dd179b7d8337ebe521fd94d6bb8e62959353d0dd77cce442be9a66ef37f",
+      "bytes": 1041640,
+      "pivotWGS84": [
+        18.375224059058453,
+        49.67506537981867
+      ],
+      "kotvaBpv": 304.9273681640625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37527899868504,
+            49.67505386476021
+          ],
+          [
+            18.37526705143666,
+            49.675019643115306
+          ],
+          [
+            18.375318220113897,
+            49.67501216497782
+          ],
+          [
+            18.375346861625914,
+            49.67509539597347
+          ],
+          [
+            18.375295980651675,
+            49.675102799686336
+          ],
+          [
+            18.375289400514518,
+            49.675083941189435
+          ],
+          [
+            18.37527453115567,
+            49.675086012533434
+          ],
+          [
+            18.37527701552614,
+            49.67509255528575
+          ],
+          [
+            18.375125753082354,
+            49.675114842035285
+          ],
+          [
+            18.375101057912726,
+            49.675044008750966
+          ],
+          [
+            18.375140314814853,
+            49.675038313173786
+          ],
+          [
+            18.37520794152964,
+            49.6750283095602
+          ],
+          [
+            18.375252158745617,
+            49.67502189363713
+          ],
+          [
+            18.3752642557142,
+            49.67505603326988
+          ],
+          [
+            18.37527899868504,
+            49.67505386476021
+          ]
+        ]
+      ],
+      "areaM2": 129.8120500002844,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "WORKING_SOURCE_QA_ONLY – pracovní zdroj Nové Dvory-Podhůří 3961, Frýdek-Místek (Frýdek) (WFS označení; ADR mimo stopu), SO151198977, BU.4423693, ADR None, map OB.1488015500, IoU 0.89910. Nové Dvory-Podhůří 3961 WFS exact name č.p. 3961, ADR87066831 point 8.862m outside polygon, second-nearest SO100170854 8.971m with different WFS number. Do not assign ADR automatically. 09/2025 FNTyAKAgt3fDm5ZdctErHw [49.6749494,18.3751245] h45/pitch6 and 32H3vEsDyBpiSI9P49gEpg [49.6748298,18.3755136] h5/pitch6 show separate western white two-storey facade with 3 upper, 2 lower glazing groups, generic dark field and low right wing; other sides neutral. No private surroundings, access or interior. Address alias blocked pending independent ADR review. Nativních DMP 517 paprsků: P90 všech 0.205621 m, max 7.042572 m, nízkých 7; vyšší návraty P90 0.202147 m max 3.013626 m; 12 kontrol otvorů či neprůhledných architektonických polí, 338 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. Tři sousedící samostatné právní objekty mají mezery; 3961–3962 2,762555m, 3962–3963 2,803163m; žádný projekční překryv. Nezaměňovat nebo neslučovat. ADR87066831 není v manifestu přiřazena; bod 8,862m mimo WFS. WFS č.p. 3961 je uveden pouze jako právní název, další revize povinná.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-151198977-nove-dvory-podhuri-3961-studie-v1.glb.gz",
+      "compressedSHA256": "7839ececae4bcf7b32ad8b1e480651475f1b8f6a096ec1e915479aef3d1dd451",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1488015500",
+        "iou": 0.8991039372643485
+      },
+      "addressAliases": [],
+      "releaseGate": "BLOCKED_3961_ADDRESS_POINT_OUTSIDE_LEGAL_REVIEW",
+      "sourceValidationStatus": "WORKING_SOURCE_QA_ONLY"
+    }
+  ]
+}

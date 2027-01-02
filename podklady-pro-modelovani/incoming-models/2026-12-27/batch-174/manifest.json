@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 174,
+  "models": [
+    {
+      "modelId": "BP-148040209",
+      "file": "modely/BP-148040209-mikolase-alse-3936-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 3936, Frýdek-Místek (Frýdek)",
+      "so": "148040209",
+      "am": "86251571",
+      "bu": "BU.4311150",
+      "fingerprintSHA256": "59c0b7178ce2a8ca1dbde8573061b0fcf71afed699709a48719ce58049562ddc",
+      "bytes": 1186420,
+      "pivotWGS84": [
+        18.374407721130137,
+        49.683439274332926
+      ],
+      "kotvaBpv": 309.27374267578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374306472084168,
+            49.6834051463806
+          ],
+          [
+            18.37449916922539,
+            49.683392712551374
+          ],
+          [
+            18.374500636528307,
+            49.68340172592875
+          ],
+          [
+            18.374497839933767,
+            49.68340184314912
+          ],
+          [
+            18.37450864686139,
+            49.683473628354584
+          ],
+          [
+            18.37450598834093,
+            49.6834737531526
+          ],
+          [
+            18.374318631286034,
+            49.68348575822614
+          ],
+          [
+            18.374306472084168,
+            49.6834051463806
+          ]
+        ]
+      ],
+      "areaM2": 124.40035000003792,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 3936, západní samostatná polovina dvojice. Street View 09/2025 kbeCkjm50cMHLXaDaR3DeQ [49.683293,18.3743807] h338.95–15.68, číselná tabulka a pořadí podle právního obrysu, oUKldV_nn2d-0RB3CUtiNQ [49.6832838,18.3745224] h49.86 jako navazující pohled. Bílá omítka, teplý béžový spodní pás, tři nezávislé tmavé a světlé předokenní plochy bez funkčních detailů, neprůhledné tmavé fasádní pole, mělký parapet a střešní plocha dle nativních dat; jednoduchý vnější komín doložený pohledem a ortofotem. Přesná právní hranice se samostatnou 3935, společná hrana 8.4167m, ověřen hlavní styk a střešní projekce. Zadní a zakryté plochy neutrální, bez zahrady, přístupu či interiéru. Nativní WFS a DMP .5m: 499 střešních paprsků bez miss, P90 0.151/max 3.910m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 177 trojúhelníků, šest renderů, bez koplanárního překryvu. 3 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-148040209-mikolase-alse-3936-studie-v1.glb.gz",
+      "compressedSHA256": "069ee90ecd2200cb719aeb3a89d7e42039a66b8183778db5d69ab2012610da3d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1314708520",
+        "iou": 0.90248
+      },
+      "addressAliases": [
+        "3936"
+      ]
+    },
+    {
+      "modelId": "BP-148040373",
+      "file": "modely/BP-148040373-mikolase-alse-3935-studie-v1.glb",
+      "version": 1,
+      "address": "Mikoláše Alše 3935, Frýdek-Místek (Frýdek)",
+      "so": "148040373",
+      "am": "86251864",
+      "bu": "BU.4311151",
+      "fingerprintSHA256": "0528e42b88ac7d93a5b3fdd7432a3661207249e18a446bc4fabe67254c04e1da",
+      "bytes": 1186836,
+      "pivotWGS84": [
+        18.374599044727223,
+        49.68343601495846
+      ],
+      "kotvaBpv": 309.2937927246094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37450864686139,
+            49.683473628354584
+          ],
+          [
+            18.374497839933767,
+            49.68340184314912
+          ],
+          [
+            18.374500636528307,
+            49.68340172592875
+          ],
+          [
+            18.374688142974268,
+            49.68338963855178
+          ],
+          [
+            18.374700602308614,
+            49.68347008633135
+          ],
+          [
+            18.374507375962267,
+            49.6834823110024
+          ],
+          [
+            18.37450598834093,
+            49.6834737531526
+          ],
+          [
+            18.37450864686139,
+            49.683473628354584
+          ]
+        ]
+      ],
+      "areaM2": 124.21899999845591,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Mikoláše Alše 3935, východní samostatná polovina. Street View 09/2025 kbeCkjm50cMHLXaDaR3DeQ [49.683293,18.3743807] h49.86, oUKldV_nn2d-0RB3CUtiNQ [49.6832838,18.3745224] h49.86 a v33qWcz4X5Bvv1p1C5qxLQ [49.6832751,18.374664] po otočení k severu (číslo nepřímo z právní polohy a pořadí). Bílá jednopodlažní hmota, teplý béžový spodní pás a odlišné obrácené pořadí tří neprůhledných stíněných okenních polí, světlejší pravé pole, tmavé neprůhledné fasádní pole. Nativní plochá mírně skloněná střecha s parapetem, prostý komín doložený zdrojem. Přesný právní styk s 3936, bez dvojího pokrytí. Zakryté a zadní plochy neutrální. Nativní WFS a DMP .5m: 497 střešních paprsků bez miss, P90 0.195/max 4.185m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 180 trojúhelníků, šest renderů, bez koplanárního překryvu. 3 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-148040373-mikolase-alse-3935-studie-v1.glb.gz",
+      "compressedSHA256": "2dda968cfc6b895220caa6655e0ef0428245e75557d0248868050c2c897313a4",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1314708521",
+        "iou": 0.9051
+      },
+      "addressAliases": [
+        "3935"
+      ]
+    },
+    {
+      "modelId": "BP-20198647",
+      "file": "modely/BP-20198647-na-vysluni-1939-studie-v1.glb",
+      "version": 1,
+      "address": "Na Výsluní 1939, Frýdek-Místek (Frýdek)",
+      "so": "20198647",
+      "am": "20434669",
+      "bu": "BU.2448516",
+      "fingerprintSHA256": "dafdc29c448bf557c13464cb7f87e6d2115a8f76ee0d64b35b64fc774e2f5488",
+      "bytes": 1169344,
+      "pivotWGS84": [
+        18.371521968377373,
+        49.68403800501325
+      ],
+      "kotvaBpv": 311.040771484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371367076382505,
+            49.68412670722582
+          ],
+          [
+            18.371365643566,
+            49.68412383139225
+          ],
+          [
+            18.371416856314404,
+            49.684110762500325
+          ],
+          [
+            18.371370189301423,
+            49.684030330802564
+          ],
+          [
+            18.371366771356985,
+            49.68402454881054
+          ],
+          [
+            18.37162572228693,
+            49.683959452911004
+          ],
+          [
+            18.3716787317136,
+            49.684050970202776
+          ],
+          [
+            18.371604297308775,
+            49.68406935115327
+          ],
+          [
+            18.37144365012894,
+            49.684108985260984
+          ],
+          [
+            18.371367076382505,
+            49.68412670722582
+          ]
+        ]
+      ],
+      "areaM2": 218.15515000224798,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru. Na Výsluní 1939. Veřejný Street View 09/2025 dXWPKM6vDOwvQvoOGau00g [49.6838966,18.3717511] h303.09 a 0.14, číslo a polohová návaznost na Spojovací, TwDty9jjaSlxOrk0ACderg [49.6840548,18.3718988] a eBbRzZCE4maq3qZ8yoKqjg [49.684139,18.3719657] částečně zakrytý další pohled. Dlouhý sedlový červenohnědý skládaný plášť, šedozelená hrubá omítka, kamenný sokl, červené ozdobné okenní obruby, na východním štítu dvě spodní skupiny, dvě střední jednotlivá okna a dvě úzká horní pole; na jižní stěně tři doložená běžná okna, neprůhledné sklo, jednoduchý komín. Zadní a severní strany bez domýšlených otvorů. Nativní právní úzký úsek na západě pouze neutrální nízký objem dle malého počtu výškových vzorků, další okolní přístřešky ani zahrada nejsou modelovány. Nativní WFS a DMP .5m: 876 střešních paprsků bez miss, P90 0.171/max 5.923m (smíšené okrajové/terénní vzorky; geometrie je aproximace). 428 trojúhelníků, šest renderů, bez koplanárního překryvu. 13 okenních kontrol po reimportu. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198647-na-vysluni-1939-studie-v1.glb.gz",
+      "compressedSHA256": "c93531f88ad4eabc72d5ed1495e7a554db8d0a16964cc45c28ab7aba5cd83e96",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.115219862",
+        "iou": 0.91967
+      },
+      "addressAliases": [
+        "1939"
+      ]
+    }
+  ]
+}

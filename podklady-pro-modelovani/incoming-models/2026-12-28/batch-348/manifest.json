@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 348,
+  "models": [
+    {
+      "modelId": "BP-51098032",
+      "file": "modely/BP-51098032-nove-dvory-kamenec-3598-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3598, Frýdek-Místek (Frýdek)",
+      "so": "51098032",
+      "am": "40777472",
+      "bu": "BU.1779483",
+      "fingerprintSHA256": "9ec698a9628bf5dad5f9f0b7d3cbde9793bff864a1467fb1cf2df9052d1ea0cd",
+      "bytes": 1006556,
+      "pivotWGS84": [
+        18.379701987515602,
+        49.6797881045763
+      ],
+      "kotvaBpv": 310.0275573730469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.379754762102746,
+            49.67974732768662
+          ],
+          [
+            18.379839326152165,
+            49.67974718271351
+          ],
+          [
+            18.379840105827288,
+            49.6797871073175
+          ],
+          [
+            18.379858848136944,
+            49.67979481213188
+          ],
+          [
+            18.379858367767266,
+            49.67981238072295
+          ],
+          [
+            18.379836593725337,
+            49.679820480444604
+          ],
+          [
+            18.379822969648593,
+            49.6798204551894
+          ],
+          [
+            18.37982377266949,
+            49.67985379425201
+          ],
+          [
+            18.37971902510917,
+            49.6798540956378
+          ],
+          [
+            18.379718305647202,
+            49.67984467221868
+          ],
+          [
+            18.37961467432341,
+            49.679844944491364
+          ],
+          [
+            18.379614050473855,
+            49.67979528353302
+          ],
+          [
+            18.379553247759823,
+            49.67979555840389
+          ],
+          [
+            18.379552931490352,
+            49.6797157773346
+          ],
+          [
+            18.379618992372567,
+            49.679715700589696
+          ],
+          [
+            18.379619095291535,
+            49.679735196011414
+          ],
+          [
+            18.3797230141898,
+            49.67973484928748
+          ],
+          [
+            18.3797232260651,
+            49.679751373076996
+          ],
+          [
+            18.37975457151221,
+            49.679750926452655
+          ],
+          [
+            18.379754762102746,
+            49.67974732768662
+          ]
+        ]
+      ],
+      "areaM2": 234.3321499992808,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3598, Frýdek-Místek (Frýdek), SO51098032, BU.1779483, ADR 40777472, map OB.295291014, IoU 0.92058. Veřejné panorama 09/2025 2m3zvi1Jof6mIJb7s4U-Ww [49.6795013,18.3794302], h27. Nízký členitý okrový dům, hnědá víceplochá valbová krytina, světlý kamenný segment a široké neprůhledné vizuální pole, sedm kontrol viditelných prosklených ploch na jižní/západní části, tři střešní prosklené plochy doložené veřejným snímkem a ortofotem. Přesná právní WFS stopa, nativně fitované dvě soustavy valbových střešních rovin na celém členitém půdorysu. Neviděné zóny neutrální, přesný tvar přesahů mimo WFS neověřen. Pouze veřejný nefunkční architektonický exteriér; žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 938 paprsků: P90 všech 0.416841 m, max 3.690475 m, nízkých 3; vyšší návraty P90 0.413966 m max 1.234543 m; 8 kontrol otvorů či neprůhledných architektonických polí, 439 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-51098032-nove-dvory-kamenec-3598-studie-v1.glb.gz",
+      "compressedSHA256": "5bd6618e66b0e4bc024f49e7b30b1a99bddf371525276c3723fd8e1a2dc907d6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291014",
+        "iou": 0.9205768549690547
+      },
+      "addressAliases": [
+        "3598"
+      ],
+      "releaseGate": "BLOCKED_3598_COMPLEX_HIP_AND_PARTIAL_PUBLIC_FACADE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + historical September 2025 street photos BEFORE documented February 2026 reconstruction, not current",
+  "batch": 197,
+  "models": [
+    {
+      "modelId": "BP-20192851",
+      "file": "modely/BP-20192851-slezska-pekarstvi-1082-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1082, Frýdek-Místek (Frýdek)",
+      "so": "20192851",
+      "am": "20428855",
+      "bu": "BU.2435383",
+      "fingerprintSHA256": "4dace86d3e62eca3b42016465b893bf26432e999a3a8ab0bf5a1e5c3cfb42ca0",
+      "bytes": 1237692,
+      "pivotWGS84": [
+        18.35723896483989,
+        49.678839032483445
+      ],
+      "kotvaBpv": 298.4327392578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357285044777488,
+            49.67889626927913
+          ],
+          [
+            18.357197434600526,
+            49.67895163321692
+          ],
+          [
+            18.35706631791758,
+            49.678864290722956
+          ],
+          [
+            18.357152430371947,
+            49.6788097467862
+          ],
+          [
+            18.35714050386441,
+            49.678802052274214
+          ],
+          [
+            18.35718478746384,
+            49.678773900390716
+          ],
+          [
+            18.357197081322976,
+            49.67878197604595
+          ],
+          [
+            18.357259718923423,
+            49.67874319416694
+          ],
+          [
+            18.357282418772648,
+            49.678729103801636
+          ],
+          [
+            18.357415197107766,
+            49.67881437191139
+          ],
+          [
+            18.357329061519554,
+            49.67886909521749
+          ],
+          [
+            18.357285044777488,
+            49.67889626927913
+          ]
+        ]
+      ],
+      "areaM2": 300.86419999995366,
+      "status": "historicka_studie_neimplementovat",
+      "autoImport": false,
+      "omezeni": "**HISTORICKÁ PRACOVNÍ STUDIE NEIMPLEMENTOVAT JAKO SOUČASNOST.** Slezská 1082, samostatný veřejný obchodní objekt, bývalá pekárna/cukrárna a pizza/zmrzlina v jednom právním půdorysu. Veřejný Street View září 2025 9hnMrlQGdDFXZI4uuzCHug [49.678982,18.3573385], headings ~198–247, potvrzuje dobovou šedou strukturovanou horní fasádu se šesti dřevem tónovanými okny s nadsvětlíky a šesti malými horními horizontálními okny, lososovou obchodní spodní fasádu, dvě trojúhelníkové tmavé stříšky, tmavý cihlový sokl, oddělené výlohy a nápisy PEKAŘSTVÍ, CUKRÁŘSTVÍ, PIZZA, ZMRZLINA (vlastní typografie, žádná obrazová kopie značek). **Zásadní změna v roce 2026: 28.02.2026 článek https://www.msstavby.cz/slezska-c-p-1082-28-02-2026/ a publikovaná fotografie https://www.msstavby.cz/wp-content/uploads/2026/02/IMG_9368.jpg prokazují reálnou rekonstrukci celé dotčené fasády pod lešením; aktuální dokončený stav neověřen.** Historická fasáda může být překonaná, proto neimportovat, nepřepisovat současný vzhled a nepovažovat za provozní informace. Novější veřejné firmy.cz popisy existují, ale nejsou as-built důkaz. 1201 nativních DMP paprsků bez miss, P90 0,1694m/max 9,6455m, 2 nízké návraty, 1167 vysokých P90 0,1618m/max 5,1848m. 24 horních, 6 podstřešních, 20 obchodních neprůhledných skel a 4 původní textové plochy, šest vizuálně zkontrolovaných renderů, 958 trojúhelníků, nulový koplanární překryv. Přesná nativní 13,482288m společná stěna s dříve modelovanou 1080 (ověřeno s původním GLB SHA cb28651b2a187aa5001c8d279676f556e28da757d787cfc12d22c2947be7eedb): 108 kontrol zdi, 36 střešních, max styk 1,691e-6m, výškový rozdíl střech 4,319–5,879m, překryv projekcí 8,644e-6m². Další stěna 13,561597m se SO42428416, právní překryv nulový; samostatný objekt dosud držet v revizi. Žádné interiéry, provozní nebo bezpečnostní detaily. Neověřeno 1:1 ani v reálné hře; historický zdroj výhradně pro modelářské srovnání, ne herní release před současným as-built.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192851-slezska-pekarstvi-1082-studie-v1.glb.gz",
+      "compressedSHA256": "ba437f41cc04264c6a8be851de925225ea2df8bc1ea8624b87df22a8cd050a5d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274790",
+        "iou": 0.9405
+      },
+      "addressAliases": [
+        "1082"
+      ],
+      "releaseGate": "BLOCKED_2026_RECONSTRUCTION_NO_AS_BUILT"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial independent exterior studies; shared legal roof review",
+  "batch": 404,
+  "models": [
+    {
+      "modelId": "BP-20195524",
+      "file": "modely/BP-20195524-manesova-1372-studie-v1.glb",
+      "version": 1,
+      "address": "Mánesova 1372, Frýdek-Místek (Frýdek)",
+      "so": "20195524",
+      "am": "20431546",
+      "bu": "BU.1820173",
+      "fingerprintSHA256": "5bed45f629b595fb6912e8caa59ba78ca581e355d9a948a88d805323e8894973",
+      "bytes": 1048136,
+      "pivotWGS84": [
+        18.35790717873042,
+        49.68413276442292
+      ],
+      "kotvaBpv": 305.7886962890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358006602770658,
+            49.68410711854521
+          ],
+          [
+            18.357898133826822,
+            49.6841975189982
+          ],
+          [
+            18.357845362074816,
+            49.684170342920815
+          ],
+          [
+            18.357831803728043,
+            49.6841815076321
+          ],
+          [
+            18.357802354538038,
+            49.684166352429074
+          ],
+          [
+            18.3579225283398,
+            49.684065136523216
+          ],
+          [
+            18.358006602770658,
+            49.68410711854521
+          ]
+        ]
+      ],
+      "areaM2": 101.0104999988292,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Mánesova 1372, Frýdek-Místek (Frýdek), SO20195524, BU.1820173, ADR 20431546, map BU.29275004, IoU 0.88940. Mánesova 1372 SO20195524 samostatná právní východní část většího domu se sousední 1373 SO20195532. Veřejný září 2025 gIAZDHtMVErpimHQDCbX9Q [49.6840864,18.3582308] h255, YacKOd1mUQaUqXIh8z_YNA [49.6842468,18.3580595] h~241: světle béžová hrubá omítka, hnědá atika, červenohnědé zdivo soklu, na východní frontě čtyři široké trojdílné skupiny ve dvou řadách, dvě menší soklové skupiny; jižní strana nad nízkým právním objemem orientačně dvě horní a jedna dolní doložená trojdílná skupina, dřevěné zábradlí skutečně viditelné na terase v omezeném rozsahu. Zábradlí pouze architektonicky na explicitně doložené hraně uvnitř stopy, žádné provozní/access detaily. Nativní hlavní plochá střecha společná s 1373: přesná WFS hranice 14.210510195 m, plošný překryv 0. Fit společné hlavní roviny z 631 vyšších návratů obou objektů v absolutní Bpv, P90 .199193m, u souseda .223962m; 1372 má skutečnou nízkou jižní terasu cca 1.6m, nízké nativní návraty nezamlčet. 1373 od severu z veřejného pohledu LqHCJzeAPpFeItFEiG6jOg [49.6842463,18.3575514] h140 téměř úplně zakryta vegetací; neověřené vlastní průčelí 1373 nevytvářet. Nesmí se importovat 1372 jako jedná náhrada celého dvojdomu, explicitní samostatná mapová identita a koordinovaná revize SO20195532 před výběrem. PARTIAL_SOURCE_ONLY, vlastní PBR povrchy. Neověřené strany neutrální. Nativních DMP 405 paprsků: P90 všech 0.205716 m, max 6.334137 m, nízkých 56; vyšší návraty P90 0.202832 m max 6.334137 m; 23 kontrol otvorů či neprůhledných architektonických polí, 685 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20195524-manesova-1372-studie-v1.glb.gz",
+      "compressedSHA256": "217d0ccdf4576cfdea0e17f27dd51941124facfe4eaf32c44d926ad8449d2442",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275004",
+        "iou": 0.8893978658269216
+      },
+      "addressAliases": [
+        "1372"
+      ],
+      "releaseGate": "BLOCKED_1372_SHARED_1373_PARTIAL_FACADE_TERRACE_AND_NATIVE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": [
+        "SO20195532"
+      ]
+    }
+  ]
+}

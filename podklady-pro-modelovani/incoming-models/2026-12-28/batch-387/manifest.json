@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View; partially obscured exterior",
+  "batch": 387,
+  "models": [
+    {
+      "modelId": "BP-78946433",
+      "file": "modely/BP-78946433-kamenec-3670-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3670, Frýdek-Místek (Frýdek)",
+      "so": "78946433",
+      "am": "73295817",
+      "bu": "BU.611223",
+      "fingerprintSHA256": "1bd4cc171f3b14f65cd80de149b5c570653621fa0ac61b54f6dcc5f3e025cfb6",
+      "bytes": 948020,
+      "pivotWGS84": [
+        18.376389287616476,
+        49.681228156087045
+      ],
+      "kotvaBpv": 308.85626220703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.376394392712818,
+            49.68115251012103
+          ],
+          [
+            18.3764996917379,
+            49.681203492856156
+          ],
+          [
+            18.376412648006877,
+            49.68127920310035
+          ],
+          [
+            18.376397598594114,
+            49.68127197104183
+          ],
+          [
+            18.376361545687384,
+            49.68130319792451
+          ],
+          [
+            18.376285596632236,
+            49.68126708929307
+          ],
+          [
+            18.376321995753788,
+            49.681235340042754
+          ],
+          [
+            18.37630751033094,
+            49.681228048683664
+          ],
+          [
+            18.376394392712818,
+            49.68115251012103
+          ]
+        ]
+      ],
+      "areaM2": 129.36529999925082,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3670, Frýdek-Místek (Frýdek), SO78946433, BU.611223, ADR 73295817, map OB.114880298, IoU 0.90303. Nové Dvory-Kamenec 3670 SO78946433. Veřejný pohled 09/2025 GgI7fWJy__Aol4z1SjhYIg [49.6815038,18.3766933] h212.97 (střed), h181.64 (vpravo), h250.32 (vlevo). Žlutobéžové východní průčelí s tmavým vodorovným dřevěným pásem a jednou doloženou pravou světlou dvojdílnou okenní skupinou, levá zakrytá stromem. Tmavá tašková střecha, dva páry východních a dva západní střešní světlíky dle ortofota, červený komín. Samostatný přesný natočený právní půdorys, nižší severní přístavba s nativním sedlem. Přesné geometrické střešní dělení s omezeným posunem v rámci právní stopy, nativní nízké návraty v QA. Nevymodelované skryté fasády záměrně neutrální. Bez zahrady/interiéru/přístupových údajů; nezávislá revize native okrajů, současného vzhledu a mapové návaznosti. Nativních DMP 518 paprsků: P90 všech 0.782104 m, max 5.745422 m, nízkých 19; vyšší návraty P90 0.435608 m max 2.938728 m; 8 kontrol otvorů či neprůhledných architektonických polí, 244 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-78946433-kamenec-3670-studie-v1.glb.gz",
+      "compressedSHA256": "4183fd62fec548c1e163898074e89b3c1f7e7c13a45e32c2b181af39320b7dcc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880298",
+        "iou": 0.9030259798666246
+      },
+      "addressAliases": [
+        "3670"
+      ],
+      "releaseGate": "BLOCKED_3670_NATIVE_EDGE_AND_DISTANT_FACADE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

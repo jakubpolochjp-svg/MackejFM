@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025/April 2019 (explicitly historical in mixed studies) public Street View + official orthophoto",
+  "batch": "batch-249-250",
+  "models": [
+    {
+      "modelId": "BP-20191049",
+      "file": "modely/BP-20191049-sadova-604-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 604, Frýdek-Místek (Frýdek)",
+      "so": "20191049",
+      "am": "20427042",
+      "bu": "BU.2414745",
+      "fingerprintSHA256": "d5a9a4573a678b3afe85b519e8b91c88b594d805fba77c5d0b493ed9772f7e23",
+      "bytes": 1414672,
+      "pivotWGS84": [
+        18.35689117884465,
+        49.682270486453184
+      ],
+      "kotvaBpv": 299.27777099609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356940960140253,
+            49.682429978865535
+          ],
+          [
+            18.35683661403055,
+            49.68240799471999
+          ],
+          [
+            18.35681239088356,
+            49.68240287191112
+          ],
+          [
+            18.356706549512207,
+            49.682380624890875
+          ],
+          [
+            18.356728397811484,
+            49.68233689134214
+          ],
+          [
+            18.356805559368333,
+            49.68218277921806
+          ],
+          [
+            18.356822309437185,
+            49.68214932232517
+          ],
+          [
+            18.356841498486006,
+            49.68211103685036
+          ],
+          [
+            18.357005539211293,
+            49.68214550978878
+          ],
+          [
+            18.357075781602617,
+            49.68216029337666
+          ],
+          [
+            18.357056569296965,
+            49.68219875806535
+          ],
+          [
+            18.357041148886154,
+            49.6822294909391
+          ],
+          [
+            18.357039646168456,
+            49.68223247615764
+          ],
+          [
+            18.356940960140253,
+            49.682429978865535
+          ]
+        ]
+      ],
+      "areaM2": 560.5766000014455,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Sadová 604, Frýdek-Místek (Frýdek), SO20191049, BU.2414745, ADR 20427042, map BU.29274695, IoU 0.95485. Google Street View (pouze veřejné datované pohledy): 09/2025 XUYcUlWoQA8CmWLZuL2I_w [49.6823726,18.3573113] h250/pitch18 východní osmipodlažní čelo, šest trojitých bílých os a dvě lodžiové řady (16 prostorových lodžií, bílé neprůhledné panely), smetanově šedá omítka, horizontální spodní drobná okna/opaque plochy. HeibqHGznmow6LDjBLLFhw [49.6818532,18.3566391] h0 potvrzuje jižní čelo nad 605 s pěti viditelnými malými vertikálními okny; neověřená další okna a zadní strana neutrální. Dva nativní zvýšené střešní objemy a hlavní plochá rovina. Právně samostatná stavba, společná revize 605 a dosud nezpracované SO20191065 (606), neoddělovat. Právní styk 604/605 12,443745 m: 108/108 stěnových a 36/36 střešních kontrol, max vzdálenost .000001248 m, různé roof výšky 19,488434 m, projekční překryv .000009437 m². Další společná hrana 605/606 měří 12,521010 m, bez právního překryvu. 606 zůstává samostatný doposud nevymodelovaný zdroj SO20191065; kompletní skupinová revize a zachování dosavadních detailů povinné. 2241 nativních DMP paprsků: P90 všech 0.412224 m, max 25.777771 m, nízkých 38; vyšší návraty P90 0.310221 m max 19.007786 m. 218 kontrol otvorů, 3211 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191049-sadova-604-studie-v1.glb.gz",
+      "compressedSHA256": "7855a3642e90093ef03e760b5c2deedd10c8de4e55a031a7cbc7c462c06b2eae",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274695",
+        "iou": 0.9548516092645286
+      },
+      "addressAliases": [
+        "604"
+      ],
+      "releaseGate": "BLOCKED_604_605_606_JOIN_AND_REAR_REVIEW",
+      "pairedWith": [
+        "BP-20191057"
+      ],
+      "jointReviewAdditionalSO": [
+        "20191065"
+      ]
+    },
+    {
+      "modelId": "BP-20191057",
+      "file": "modely/BP-20191057-sadova-605-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 605, Frýdek-Místek (Frýdek)",
+      "so": "20191057",
+      "am": "20427051",
+      "bu": "BU.2414742",
+      "fingerprintSHA256": "200877cdbacd49463d51dff1c4d49f46a6d6a583a6c0514a174ac3efcbf2724a",
+      "bytes": 995132,
+      "pivotWGS84": [
+        18.35665168650873,
+        49.682021392578164
+      ],
+      "kotvaBpv": 299.4093322753906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356567043745464,
+            49.68195525992938
+          ],
+          [
+            18.35656935582427,
+            49.681955657871
+          ],
+          [
+            18.356655688691575,
+            49.681973944009236
+          ],
+          [
+            18.356657850989972,
+            49.681974423938875
+          ],
+          [
+            18.35676028652378,
+            49.68199612269558
+          ],
+          [
+            18.35676259860604,
+            49.68199652063338
+          ],
+          [
+            18.356855556593594,
+            49.68201625400487
+          ],
+          [
+            18.356857718895775,
+            49.6820167339308
+          ],
+          [
+            18.357047454261487,
+            49.68205677154727
+          ],
+          [
+            18.357049616567302,
+            49.682057251469686
+          ],
+          [
+            18.357006325700098,
+            49.682143748414695
+          ],
+          [
+            18.357005539211293,
+            49.68214550978878
+          ],
+          [
+            18.356841498486006,
+            49.68211103685036
+          ],
+          [
+            18.356842446472573,
+            49.68210910389905
+          ],
+          [
+            18.356688171477167,
+            49.68207652164724
+          ],
+          [
+            18.356655563730307,
+            49.68206958387364
+          ],
+          [
+            18.356419004512887,
+            49.682019659793674
+          ],
+          [
+            18.356418229716162,
+            49.682021331575676
+          ],
+          [
+            18.35625327015697,
+            49.681986446264965
+          ],
+          [
+            18.356254044958764,
+            49.68198477448402
+          ],
+          [
+            18.35629734872038,
+            49.681898188220416
+          ],
+          [
+            18.356299511011994,
+            49.68189866815672
+          ],
+          [
+            18.356431724617313,
+            49.68192660796882
+          ],
+          [
+            18.35643388691149,
+            49.68192708790259
+          ],
+          [
+            18.356567043745464,
+            49.68195525992938
+          ]
+        ]
+      ],
+      "areaM2": 582.8222999995434,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Sadová 605, Frýdek-Místek (Frýdek), SO20191057, BU.2414742, ADR 20427051, map BU.29274696, IoU 0.94195. Google Street View (pouze veřejné datované pohledy): 09/2025 bgl52iTZQrSymjwlN52GHg [49.6819632,18.3571943] h275, HeibqHGznmow6LDjBLLFhw [49.6818532,18.3566391] h0 a a2c1HBYeoD4IoYYZPKTSsQ [49.6817847,18.3563203] h20 dokládají dvouřadý dlouhý nízký blok, světlou krémovou omítku, široké neprůhledné bílé třídílné lodžiové výplně a oddělené bílé dvojice. Horní osa rozložená dle několika veřejných úhlů, spodní řady zachyceny jen kde viditelné (část zcela zakryta); NEVYTVÁŘET domy/vchody/ploty uvnitř dvorů, zbývající otvory neověřené. Záměrně částečná studie. Nativní 42 vysokých okrajových návratů od sousedních věží, nejsou důkazem vyšší střechy 605. Právní styk 604 a právní SO20191065 (606, map BU.29274697, společná hrana 12,521010 m, zatím nemodelovaný zdroj). Povinná trojstranná revize před importem, NEPŘEPISOVAT přesnější vzhled. Právní styk 604/605 12,443745 m: 108/108 stěnových a 36/36 střešních kontrol, max vzdálenost .000001248 m, různé roof výšky 19,488434 m, projekční překryv .000009437 m². Další společná hrana 605/606 měří 12,521010 m, bez právního překryvu. 606 zůstává samostatný doposud nevymodelovaný zdroj SO20191065; kompletní skupinová revize a zachování dosavadních detailů povinné. 2332 nativních DMP paprsků: P90 všech 0.249672 m, max 20.520668 m, nízkých 12; vyšší návraty P90 0.240669 m max 20.520668 m. 52 kontrol otvorů, 1014 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191057-sadova-605-studie-v1.glb.gz",
+      "compressedSHA256": "8f4191ca77aa82167183f53525319da911d91a202c9272ee089ccd010b9af696",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274696",
+        "iou": 0.9419515569355298
+      },
+      "addressAliases": [
+        "605"
+      ],
+      "releaseGate": "BLOCKED_605_PARTIAL_LOWER_604_606_JOIN_REVIEW",
+      "pairedWith": [
+        "BP-20191049"
+      ],
+      "jointReviewAdditionalSO": [
+        "20191065"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August 2025 public street view + official orthophoto",
+  "batch": 206,
+  "models": [
+    {
+      "modelId": "BP-20199180",
+      "file": "modely/BP-20199180-slezska-1993-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1993, Frýdek-Místek (Frýdek)",
+      "so": "20199180",
+      "am": "20435215",
+      "bu": "BU.1792362",
+      "fingerprintSHA256": "2cb1195f1bfff373802859f6c8265fb4de59fa10584995fef1a0c4e0675b75f6",
+      "bytes": 1034788,
+      "pivotWGS84": [
+        18.379687195944197,
+        49.676099847254044
+      ],
+      "kotvaBpv": 311.54351806640625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37957001327724,
+            49.67611687706292
+          ],
+          [
+            18.379564304724752,
+            49.676066756699825
+          ],
+          [
+            18.379600287377905,
+            49.67606485018862
+          ],
+          [
+            18.37959925117819,
+            49.67603970925598
+          ],
+          [
+            18.37967966131702,
+            49.67603617887768
+          ],
+          [
+            18.379682183146468,
+            49.67606058920751
+          ],
+          [
+            18.37972791153247,
+            49.676058585522114
+          ],
+          [
+            18.37979691730422,
+            49.67605614400446
+          ],
+          [
+            18.379806670446783,
+            49.67614781175277
+          ],
+          [
+            18.379603759476282,
+            49.67615563211963
+          ],
+          [
+            18.379602311156738,
+            49.676116573075774
+          ],
+          [
+            18.37957001327724,
+            49.67611687706292
+          ]
+        ]
+      ],
+      "areaM2": 177.51059999921705,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 1993, Frýdek-Místek. SO20199180 / BU.1792362 / AM20435215, mapová OB.114879816 IoU .92051. Dva současné zdroje, srpen 2025 0pmO70RpSmUuFrdjNip7xQ [49.6762296,18.3797132] h180 a k--92wNqBQwCamHsWUFnlQ [49.676239,18.3794274] h140: severní okrové průčelí, čtyři hnědě rámovaná štíhlá čtyřtabulková okna, tmavý sokl, sedlová hnědá střecha s jedním doloženým světlíkem a jednoduchým komínem; západní nižší přístavek a malý štítový prosklený otvor. Západní geometrie je odhad z fotografie a právního obrysu, východ neověřen. Jižní právní přídavek 15.72m² má převážně nízká nativní DMP data a je pouze neutrální nízká plochá studie 0.42 m, nikoli domyšlený objem. Samostatná sousední SO20199198/BU.2439594 (map OB.266050451), přesný společný právní styk 4.987955m, žádné slučování; před integrací ověř skutečný styk a výšku. Nativní 0.5m DMP 708 paprsků P90 všech .355744m/max5.236496m, 76 nízkých, 631 vyšších P90 .269379m/max5.236496m, nula miss. 19 kontrol zasklení max4.78e-7m, 441 tris, šest renderů, nula koplanárních překryvů, projekční střešní mezera 3.557e-6m². Projekční překryv s právním sousedem 5.32e-8m², nikoli QA skutečného sousedního meshe. Ověřit nízkou jižní projekci a další fasády. Pouze veřejný architektonický exteriér, vlastní procedurální omítky, střecha, rámy a neprůhledné PBR sklo. Žádné interiéry, soukromé zahrady, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199180-slezska-1993-studie-v1.glb.gz",
+      "compressedSHA256": "518cda09d33c3f232ba9d4cc21bdd7fd5a05d60b4edb22655c4642ca3f4b83fd",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879816",
+        "iou": 0.92051
+      },
+      "addressAliases": [
+        "1993"
+      ],
+      "releaseGate": "BLOCKED_1993_LOW_SOUTH_LEGAL_PROJECTION_AND_SEAM_REVIEW"
+    }
+  ]
+}

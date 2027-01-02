@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 121,
+  "models": [
+    {
+      "modelId": "BP-20193025",
+      "file": "modely/BP-20193025-tgm-vazka-1099-studie-v1.glb",
+      "version": 1,
+      "address": "T. G. Masaryka 1099, Frýdek-Místek (Frýdek)",
+      "so": "20193025",
+      "am": "20429029",
+      "bu": "BU.2432353",
+      "fingerprintSHA256": "59eb0a401c3647510bf283a674f631e408c2964a7925445e87a4a5fa7886e4a0",
+      "bytes": 1313012,
+      "pivotWGS84": [
+        18.356217359989376,
+        49.680377962342234
+      ],
+      "kotvaBpv": 296.90625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35630111778396,
+            49.68033854045458
+          ],
+          [
+            18.356307960099066,
+            49.68034045100297
+          ],
+          [
+            18.356305940259887,
+            49.680343137053555
+          ],
+          [
+            18.356308366905782,
+            49.680343721776346
+          ],
+          [
+            18.35623649080859,
+            49.68045634669667
+          ],
+          [
+            18.356235121849643,
+            49.68045618111793
+          ],
+          [
+            18.3562320954672,
+            49.680461248056396
+          ],
+          [
+            18.35618681998081,
+            49.680449101220695
+          ],
+          [
+            18.35617522913144,
+            49.68045053862528
+          ],
+          [
+            18.356141696378955,
+            49.680340052602645
+          ],
+          [
+            18.356154920580906,
+            49.68033888556758
+          ],
+          [
+            18.356177553713852,
+            49.68030403812895
+          ],
+          [
+            18.35630111778396,
+            49.68033854045458
+          ]
+        ]
+      ],
+      "areaM2": 127.72744999983401,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "T. G. Masaryka 1099, Frýdek-Místek, samostatný právní objekt SO20193025. T. G. Masaryka 1099, Frýdek-Místek, veřejný historický nárožní obchodní dům. Panoramata 09/2025 GH17RS6-M3WLgnUhYsN3lA h275 a 1G7PQ23Rnq6C-HM6aLSkxQ h225. Tři výrazné uliční osy se dvěma vysokými okenními řadami s bílými rámy, čtyři světlé pilastry, hnědá fasáda a červená cihlová komerční spodní část, vlastní zjednodušené veřejné označení SEKÁČ VÁŽKA, tři individuální prostorové vikýře s obloukovými čely a bílými okny. Veřejně viditelná růžová boční stěna s dvojicí pracovních okenních os a zjednodušenou prostorovou výzdobou balkonů. Nativní DMP .5m sedlová/valbová střešní obálka na přesném WFS půdorysu, tři pozorované vikýře doplněny geometricky. Neviditelné zadní a přilehlé stěny neutrální, pouze veřejný exteriér bez funkčních vstupů, provozních nebo bezpečnostních detailů; aktuální stav po 09/2025 nepotvrzen. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 38 paprsků otvorů po Blender reimportu, 512 nativních DMP paprsků bez miss, P90 0.650m/max 8.077m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér. Doplněna 28.12.2026 koordinovaná styková QA č.p. 1100 s 1099 (12.524540 m, 108/108 stěn, 36/36 střech, max rozdíl .525575 m) a 2323 (9.868733 m, dva segmenty, 216/216 stěn,72/72 střech; max rozdíl 3.261302 m). Samostatné střešní masy, nevyrovnávat jejich skutečný výškový schod; nezávislé ověření nativní výšky a aktuální herní geometrie všech čtyř, žádný automatický import.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193025-tgm-vazka-1099-studie-v1.glb.gz",
+      "compressedSHA256": "038582a473f8057689a7e17124f0929d4447b8c37cab05ac7e9c353f892f4517",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.31922506",
+        "iou": 0.92138
+      },
+      "releaseGate": "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW",
+      "jointReviewGroup": "ND-TES-1099-1100-2323-2324",
+      "pairedWith": [
+        "BP-20193033",
+        "BP-20202067",
+        "BP-20202075"
+      ]
+    }
+  ],
+  "coordinatedReviewGroup": [
+    "BP-20193025",
+    "BP-20193033",
+    "BP-20202067",
+    "BP-20202075"
+  ]
+}

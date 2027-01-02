@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August 2025 public street view + official orthophoto and public identity",
+  "batch": 204,
+  "models": [
+    {
+      "modelId": "BP-20199171",
+      "file": "modely/BP-20199171-slezska-1992-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1992, Frýdek-Místek (Frýdek)",
+      "so": "20199171",
+      "am": "20435207",
+      "bu": "BU.2431058",
+      "fingerprintSHA256": "b97a18b326e8a92aca39fd1dc200a9d79305102311fdd06b3fb4f2136582b3f0",
+      "bytes": 1047556,
+      "pivotWGS84": [
+        18.379085087468184,
+        49.67613557620039
+      ],
+      "kotvaBpv": 311.1187744140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3791828267054,
+            49.676173059722714
+          ],
+          [
+            18.378997474244844,
+            49.67618057884381
+          ],
+          [
+            18.37898862043003,
+            49.67611404439187
+          ],
+          [
+            18.37904180600356,
+            49.67611136721562
+          ],
+          [
+            18.37903964031932,
+            49.67608742754157
+          ],
+          [
+            18.379060491027538,
+            49.67608640562077
+          ],
+          [
+            18.379058916257264,
+            49.67607287488194
+          ],
+          [
+            18.379098692586023,
+            49.67607280074931
+          ],
+          [
+            18.379099849263913,
+            49.67608847409114
+          ],
+          [
+            18.379119480785043,
+            49.676087204829386
+          ],
+          [
+            18.37912106319761,
+            49.67610921766555
+          ],
+          [
+            18.379176951580355,
+            49.67610713982312
+          ],
+          [
+            18.3791828267054,
+            49.676173059722714
+          ]
+        ]
+      ],
+      "areaM2": 119.3929499994933,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru obchodní budovy Slezská 1992, NOVOBILSKÝ s.r.o., Frýdek-Místek. Právní SO20199171 / BU.2431058 / AM20435207, mapová OB.114879834 IoU .90084. Aktuální identita https://novobilsky.cz/index.php/kontakt/. Veřejný Street View srpen 2025 169fPqviRpUdOsh-1Vk5Vw [49.6762542,18.3789987] h168–180 potvrzuje bílé severní průčelí, pět horních a pět nízkých hnědě rámovaných oken, šedý vodorovný pás, tmavý sokl, nápis NOVOBILSKÝ s.r.o. / okna·dveře·vrata a pět menších značkových polí. Veřejná fotografie Google CIHM0ogKEICAgICdmLPYWQ zveřejněna v únoru 2024 (pořízena v lednu 2024) potvrzuje východní šedý svislý štítový pás s kruhovým oknem; historická fotografie CIHM0ogKEICAgID44p-_NQ z dubna 2017 pouze pro doplnění, současná okna ověřena nověji. Rozvrh nápisů přibližný, vlastní typografie, nikoli převzatá fotografie. Viditelná nízká západní přístavba mimo právní obrys není součástí tohoto modelu; SO121546071 sousední 2.390m od právní stavby, bez projekčního překryvu. Zadní a západní štít drženy neutrální. Vlastní neprůhledné PBR sklo, omítky, tmavá střecha, dobově doložený zděný komín určený z nativních vysokých návratů. Nativní 0,5m DMP 479 paprsků P90 všech .425339m/max 8.083549m, 7 nízkých, 472 vyšších P90 .402587m/max 4.959419m a nula miss. Před importem nezávisle zkontrolovat nízké návraty, vyšší lokální odchylky a neověřené vedlejší fasády. 21 kontrol zasklení max 4.77e-7m, 1046 trojúhelníků, šest offline renderů vizuálně zkontrolováno, nulové koplanární překryvy a projektovaná střešní mezera 2.43e-6m². Jen veřejný architektonický exteriér, žádné interiéry, provozní vybavení, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199171-slezska-1992-studie-v1.glb.gz",
+      "compressedSHA256": "e6ceb52a3a081456465fabbedc0ba5b70cc1bdb52b9bc88993c2c31aba874655",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879834",
+        "iou": 0.90084
+      },
+      "addressAliases": [
+        "1992"
+      ],
+      "releaseGate": "BLOCKED_1992_LOW_DMP_REAR_AND_WEBGL_REVIEW"
+    }
+  ]
+}

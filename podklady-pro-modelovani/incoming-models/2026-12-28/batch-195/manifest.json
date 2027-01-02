@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + public September 2025 street photo + historical April 2019 rear photo and public owner photo",
+  "batch": 195,
+  "models": [
+    {
+      "modelId": "BP-20192827",
+      "file": "modely/BP-20192827-slezska-krivy-pes-1079-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1079, Frýdek-Místek (Frýdek)",
+      "so": "20192827",
+      "am": "20428821",
+      "bu": "BU.2436006",
+      "fingerprintSHA256": "4987f042aec90e2baecde1e62a950cead1e6753f89200a39bc8a4fd58e1288ca",
+      "bytes": 1499940,
+      "pivotWGS84": [
+        18.358072735925177,
+        49.67829019168282
+      ],
+      "kotvaBpv": 298.8494873046875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35819889525677,
+            49.67818029988209
+          ],
+          [
+            18.358142816210965,
+            49.67821466073732
+          ],
+          [
+            18.358258026139175,
+            49.67829390816864
+          ],
+          [
+            18.358259607789098,
+            49.678296702179566
+          ],
+          [
+            18.35825920046871,
+            49.678298755120316
+          ],
+          [
+            18.358011355579308,
+            49.678450243418474
+          ],
+          [
+            18.35800752254815,
+            49.678450844597364
+          ],
+          [
+            18.358002772342413,
+            49.67844995158345
+          ],
+          [
+            18.357884141627135,
+            49.67836708682206
+          ],
+          [
+            18.357885194870168,
+            49.67836434756273
+          ],
+          [
+            18.357931422217234,
+            49.67833621216492
+          ],
+          [
+            18.357969952771118,
+            49.678312706260314
+          ],
+          [
+            18.358018873428012,
+            49.67828417763954
+          ],
+          [
+            18.357962795357253,
+            49.678246171788516
+          ],
+          [
+            18.357932889105825,
+            49.67822602842692
+          ],
+          [
+            18.357948100103005,
+            49.6782160375052
+          ],
+          [
+            18.357955980851795,
+            49.67822170465779
+          ],
+          [
+            18.35812689057784,
+            49.67811732560406
+          ],
+          [
+            18.358209023362207,
+            49.67817408971993
+          ],
+          [
+            18.35819889525677,
+            49.67818029988209
+          ]
+        ]
+      ],
+      "areaM2": 486.45069999999225,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Podmíněná pracovní studie veřejného historického exteriéru Hostinec U Křivého psa, Slezská 1079. Aktuální identita a historický barokní zájezdní hostinec potvrzeny oficiálním https://krivypes.cz/cz/kontakt a https://krivypes.cz/cz/. Uliční průčelí veřejný Street View září 2025 cB9DohB67xUVyJvdT5Ahsg [49.6784213,18.3582015], heading ~194–233; oblique IV3c9RrBd0cpWnPZXLY7UA [49.6786605,18.357832]. Krémová omítka, pět pozorovaných horních skupin hnědých vícetabulových oken, čtyři dolní zasklené skupiny, centrální obloukový historický dřevěný portál, světlý velkoformátový kamenný sokl, vodorovné římsy a vlastní tmavá typografie HOSTINEC U KŘIVÉHO PSA přímo na tónované ploše, žádný převzatý snímek. Červená valbová krytina s 6+6 prostorovými vikýři (přesná pozice interpretovaná z nativního ortofota, veřejné fotografie) a dvěma neutrálními světlými komínovými siluetami. Samostatná nižší připojená jižní část ve stejném právním půdorysu. Její historické zadní veřejné zobrazení duben 2019 MLlYdyzKdljMbb_NpUg7DQ [49.678132,18.3578557] heading ~10–64, plus veřejná fotografie majitele na https://krivypes.cz/cz/ (nedatovaná): tři zadní pozorované okenní skupiny, dřevěný balkón jako mělké zapuštěné fasádní reliéfní zábradlí uvnitř právního půdorysu, pět horních oken nižšího křídla. Zadní barvy a rozmístění je nutné potvrdit novějším zdrojem před herní implementací; žádné vnitřky, schodiště, přístupové či provozní detaily ani nedoložené boční otvory. 1944 DMP paprsků bez miss, P90 všech 0,872m/max 10,555m, 64 nízkých návratů, vysoké 1875 P90 0,718m/max 3,686m; 126 kontrol neprůhledného prosklení plus textová plocha, 2367 trojúhelníků, šest offline renderů, nulový koplanární překryv. Před integrací ověř aktuální zadní fasádu a nízké výškové návraty, zachovej přesnější existující vzhled. Není kompletní 1:1 ani ověřeno v reálné hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192827-slezska-krivy-pes-1079-studie-v1.glb.gz",
+      "compressedSHA256": "ad51698eeec2760c9d0c2ce17d77b1f4a1b25bbda658e74166cb8349c6937108",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274787",
+        "iou": 0.94683
+      },
+      "addressAliases": [
+        "1079"
+      ],
+      "releaseGate": "BLOCKED_KRIVY_PES_REAR_2019_AND_DMP_OUTLIER_REVIEW"
+    }
+  ]
+}

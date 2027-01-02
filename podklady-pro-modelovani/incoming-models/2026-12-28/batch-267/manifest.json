@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-267",
+  "models": [
+    {
+      "modelId": "BP-100162240",
+      "file": "modely/BP-100162240-nove-dvory-podhuri-3833-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3833, Frýdek-Místek (Frýdek)",
+      "so": "100162240",
+      "am": "80328709",
+      "bu": "BU.348516",
+      "fingerprintSHA256": "70508679512fa5c332e3fd4cccb5a8dfb58870593b24dfca6dff58ff02430b17",
+      "bytes": 1802444,
+      "pivotWGS84": [
+        18.375571401716552,
+        49.67560809037988
+      ],
+      "kotvaBpv": 305.7969055175781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375737082361905,
+            49.67565612173658
+          ],
+          [
+            18.375583258362116,
+            49.67566924548629
+          ],
+          [
+            18.375556548967268,
+            49.67567147919533
+          ],
+          [
+            18.37546838809925,
+            49.67567900269557
+          ],
+          [
+            18.375385992595984,
+            49.675686030453456
+          ],
+          [
+            18.37537944857437,
+            49.67565409045275
+          ],
+          [
+            18.37544240696882,
+            49.67564897363328
+          ],
+          [
+            18.37542314230318,
+            49.6755535347276
+          ],
+          [
+            18.37549077316567,
+            49.67554777200213
+          ],
+          [
+            18.375582593302845,
+            49.675539907926336
+          ],
+          [
+            18.375710409543974,
+            49.675528966211985
+          ],
+          [
+            18.375717426304128,
+            49.675560480971974
+          ],
+          [
+            18.375737082361905,
+            49.67565612173658
+          ]
+        ]
+      ],
+      "areaM2": 315.412600001726,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Podhůří 3833, Frýdek-Místek (Frýdek), SO100162240, BU.348516, ADR 80328709, map OB.838944587, IoU 0.93745. Google Street View pouze veřejná datovaná architektura: 09/2025 P2Q7EIYrZ46PX5TVZud28g [49.6754484,18.3755416] h7/pitch10 přímo dokládá jižní čtyři osy ve dvou řadách lodžií; levý kraj s teple oranžovým panelem, další pole okrově světlá, pravé dva světlejší; střední trojřadá okenní osa, dřevodekorové rámy a geometrické kovové lemy. Pohled h326 a qNnnMxVtzyCRBhrPD65N9Q h0 potvrzují totožný plášť. Orto dvě tmavé podélné plochy a malá tmavá plocha střechy. Hlavní střecha 9,49 m, západní právní nižší spoj 3,52 m pouze nativní aproximace; další fasády neutrální. 1261 nativních DMP paprsků: P90 všech 0.166908 m, max 9.196899 m, nízkých 9; vyšší návraty P90 0.143089 m max 6.203072 m. 50 kontrol otvorů či konstrukcí, 1528 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení. Všech šest právních objektů je samostatných, ale 3832–3834 a 3835–3837 jsou dvě koordinační trojice se společnými právními hranami. Neimportovat samostatně ani slučovat; společná nezávislá střešní, spojová a terénní revize. Dlouhé téměř kolineární stěny jsou v modelu zarovnané mírně dovnitř právní geometrie; právní střešní projekce zachována. Lodžie jsou prostorové, skutečně vyložené balkony pouze bezpečně zapuštěná aproximace; hloubku a legacy ověřit. Sousední pár [100162126, 100162240] hrana 3.583699 m, 108/108 stěnových a 36/36 střešních kontrol; rozdílné nativní výšky neupravovány na společnou plochu. Sousední pár [100162240, 100162339] hrana 3.541539 m, 108/108 stěnových a 36/36 střešních kontrol; rozdílné nativní výšky neupravovány na společnou plochu. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100162240-nove-dvory-podhuri-3833-studie-v1.glb.gz",
+      "compressedSHA256": "c55f3ad8c9dcd26744036bf695d937f5e497e272dcd446a765c4599248d28692",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944587",
+        "iou": 0.9374451390541056
+      },
+      "addressAliases": [
+        "3833"
+      ],
+      "releaseGate": "BLOCKED_3832_3834_GROUP_LINK_ROOF_REAR_BALCONY_REVIEW",
+      "pairedWith": [
+        "BP-100162126",
+        "BP-100162339"
+      ],
+      "jointReviewGroup": "ND-3832-3834"
+    }
+  ]
+}

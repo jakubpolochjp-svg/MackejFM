@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 136,
+  "models": [
+    {
+      "modelId": "BP-20210001",
+      "file": "modely/BP-20210001-j-bozana-panel-3129-studie-v1.glb",
+      "version": 1,
+      "address": "J. Božana 3129/3130, Frýdek-Místek (Frýdek)",
+      "so": "20210001",
+      "am": "20446110",
+      "bu": "BU.1925233",
+      "fingerprintSHA256": "020159a057e0f5e7d8bd128adc25d77918b71601f6afe97cd0dd67aff05b81fd",
+      "bytes": 2179300,
+      "pivotWGS84": [
+        18.3608964275508,
+        49.67900567687229
+      ],
+      "kotvaBpv": 300.32135009765625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361006578119493,
+            49.67906879824063
+          ],
+          [
+            18.36101822875058,
+            49.67909777199931
+          ],
+          [
+            18.36104864113275,
+            49.67917686407058
+          ],
+          [
+            18.361035852596967,
+            49.67917895791944
+          ],
+          [
+            18.361011391737385,
+            49.679183116771526
+          ],
+          [
+            18.36089723789156,
+            49.67920219365703
+          ],
+          [
+            18.360866671240892,
+            49.679125348860445
+          ],
+          [
+            18.360834544295553,
+            49.67913071022
+          ],
+          [
+            18.360821178610422,
+            49.67909676955598
+          ],
+          [
+            18.36085330553515,
+            49.67909140820008
+          ],
+          [
+            18.360823871542657,
+            49.679017603348875
+          ],
+          [
+            18.360794278536535,
+            49.67894288741243
+          ],
+          [
+            18.360762151701973,
+            49.678948248752256
+          ],
+          [
+            18.36074885396492,
+            49.678914853203786
+          ],
+          [
+            18.36078099248169,
+            49.678909402278805
+          ],
+          [
+            18.360750426196002,
+            49.67883255744197
+          ],
+          [
+            18.36077417318368,
+            49.67882853985323
+          ],
+          [
+            18.36090207873787,
+            49.67880850506808
+          ],
+          [
+            18.36093178884733,
+            49.678882325092935
+          ],
+          [
+            18.360933265347857,
+            49.67888592536609
+          ],
+          [
+            18.360938277484767,
+            49.67889865311156
+          ],
+          [
+            18.36094489248775,
+            49.678915078312066
+          ],
+          [
+            18.361006578119493,
+            49.67906879824063
+          ]
+        ]
+      ],
+      "areaM2": 498.16229999790096,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "J. Božana 3129/3130, Frýdek-Místek, jediný právní obytný SO20210001; dvě adresní místa AM20446110 a AM20446128, nikoli dva modely. Veřejná panoramata září 2025 0HWY0KEEhRLejI6vuKVWnA h92, qXyukfG5sT7SLWxKVEWB2w h116 a uTpO_7bbK4MSRzDEkgDERQ h76. Západní uliční osmipodlažní fasáda ve dvou odlišně členěných modulech, přibližné reálné okrové, lososové a světle béžové stupňovité plochy, dvě řady sedmi pozorovaných fasádních os, hnědý sokl s bílými nízkými skupinami, dělená okna, prostorově zapuštěné otevřené a zasklené lodžie dle veřejného pohledu. Dva nízké právní výstupky mají zdrojově viditelný architektonický přístřeškový obrys, ne 25metrovou stěnu. Rovinná hlavní střecha a dvě zvýšené hmoty podle DMP .5m a šest malých přibližných nízkých střešních siluet dle ČÚZK ortofota. Východní zadní průčelí a neověřený severní štít ponechány neutrální (dostupný starý snímek 2012 nepoužit jako důkaz současného stavu). Žádné interiéry, osobní předměty, funkce vstupů ani provozní detaily. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m; 318 paprsků otvorů či neprůhledně zasklených lodžií po Blender reimportu, 1991 nativních DMP paprsků bez miss, VŠECHNY vzorky P90 0.287m/max 25.156m. Předem definovaná zvýšená část mimo přesné právní nízké přístřešky (1892 vzorků) P90 0.256m/max 2.171m; velmi velké maximální odchylky jsou smíšené výškové návraty u nízkých přístřešků a nízké okrajové body. Šest samostatných renderů a čtyři společné, nulový svislý koplanární překryv. Přesná právní hrana se sousedem 9.496320m, 108 kontrol zdi, 36 střechy, rozdíl střešních výšek .206–.232m; přesná měřická shoda fasád 1:1 nepotvrzena. Herní WebGL QA čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210001-j-bozana-panel-3129-studie-v1.glb.gz",
+      "compressedSHA256": "602b1d4fb9fab42255c683736ec46b536a3dce1d8953fca4971497ea590eb6b0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276275",
+        "iou": 0.963
+      },
+      "addressAliases": [
+        "3129",
+        "3130"
+      ]
+    },
+    {
+      "modelId": "BP-20210043",
+      "file": "modely/BP-20210043-j-bozana-panel-3131-studie-v1.glb",
+      "version": 1,
+      "address": "J. Božana 3131/3132/3133, Frýdek-Místek (Frýdek)",
+      "so": "20210043",
+      "am": "20446136",
+      "bu": "BU.2429559",
+      "fingerprintSHA256": "6b2544cde3541d280b59a24c12f02a311be7e73c668ee570b2b4ac6161384d28",
+      "bytes": 2547412,
+      "pivotWGS84": [
+        18.36074401113547,
+        49.67851895909105
+      ],
+      "kotvaBpv": 300.3089294433594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36067069575567,
+            49.67857001697579
+          ],
+          [
+            18.360650643829505,
+            49.67857342568466
+          ],
+          [
+            18.36063699059677,
+            49.67853955939247
+          ],
+          [
+            18.360657042510148,
+            49.67853615068594
+          ],
+          [
+            18.36062707097128,
+            49.67846114314353
+          ],
+          [
+            18.3606023057279,
+            49.67839950566323
+          ],
+          [
+            18.3605782711059,
+            49.67840359761824
+          ],
+          [
+            18.360538788210444,
+            49.678305598981495
+          ],
+          [
+            18.360658488360837,
+            49.678285564359705
+          ],
+          [
+            18.36064992911868,
+            49.67826379870408
+          ],
+          [
+            18.360696133196097,
+            49.67825605357302
+          ],
+          [
+            18.360697930225136,
+            49.678260393342065
+          ],
+          [
+            18.360702626684688,
+            49.678259568871496
+          ],
+          [
+            18.360709526979928,
+            49.67827700234828
+          ],
+          [
+            18.36082624578297,
+            49.6782574352073
+          ],
+          [
+            18.36086511845181,
+            49.67835585131756
+          ],
+          [
+            18.36080127974086,
+            49.67836659680895
+          ],
+          [
+            18.36075309590134,
+            49.678374594024405
+          ],
+          [
+            18.360777987679967,
+            49.67843632865557
+          ],
+          [
+            18.36080984076324,
+            49.67851396614514
+          ],
+          [
+            18.360821708758994,
+            49.67854340306192
+          ],
+          [
+            18.360852230529623,
+            49.678619523585134
+          ],
+          [
+            18.360883337388714,
+            49.678696488365055
+          ],
+          [
+            18.360888705170456,
+            49.67870968683856
+          ],
+          [
+            18.360895423087392,
+            49.67872638840319
+          ],
+          [
+            18.360926239890656,
+            49.67880451022922
+          ],
+          [
+            18.36090207873787,
+            49.67880850506808
+          ],
+          [
+            18.36077417318368,
+            49.67882853985323
+          ],
+          [
+            18.36074388071801,
+            49.67875279285881
+          ],
+          [
+            18.360723828722733,
+            49.67875620158014
+          ],
+          [
+            18.360710187091065,
+            49.67872224571042
+          ],
+          [
+            18.360730239073508,
+            49.678718836991436
+          ],
+          [
+            18.36067069575567,
+            49.67857001697579
+          ]
+        ]
+      ],
+      "areaM2": 819.7779499996315,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "J. Božana 3131/3132/3133, Frýdek-Místek, jediný právní obytný SO20210043; tři adresní místa AM20446136, AM20446144, AM20446152, nikoli tři modely. Veřejná panoramata září 2025 uTpO_7bbK4MSRzDEkgDERQ h76, dStTU4hRNw-jhzP49dSW9w h92, aY9GYLwCuD0WO8_zfLZttQ h102, qzbaY2cVACmPB4seRKK7kQ h345. Dva dlouhé osmipodlažní západní moduly a rozšířený jižní třetí modul, šedé a lososové zdrojově odvozené stupňovité pásy (vizuální aproximace), bílé dělené široké a úzké okenní skupiny, hnědý sokl, prostorové zapuštěné nebo zasklené lodžie; pokračující západní krátký pás a šedý zalomený roh se třemi okenními osami. Jižní veřejná fasáda 3133 je šedá/lososová s vlastní lodžiovou osou a nízkým přístřeškovým obrysem, nikoli okrová fasáda sousedního jiného SO20210060 (3134–3136). Rovinná hlavní střecha, tři zvýšené hmoty z nativní DMP .5m a sedmnáct malých přibližných nízkých střešních siluet z ortofota. Západní a jižní střešní výstupky odpovídají viditelným nízkým přístřeškům. Východní zadní neověřená strana neutrální; žádné interiéry ani funkční přístupové/provozní detaily. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m; 589 paprsků otvorů či neprůhledně zasklených lodžií po Blender reimportu, 3282 nativních DMP paprsků bez miss, VŠECHNY vzorky P90 0.250m/max 24.857m. Předem definovaná zvýšená část mimo přesné právní nízké přístřešky (3189 vzorků) P90 0.215m/max 2.279m; velmi velké maximální odchylky jsou smíšené výškové návraty u nízkých přístřešků a nízké okrajové body. Šest samostatných renderů a čtyři společné, nulový svislý koplanární překryv. Přesná právní hrana se sousedem 9.496320m, 108 kontrol zdi, 36 střechy, rozdíl střešních výšek .206–.232m; přesná měřická shoda fasád 1:1 nepotvrzena. Herní WebGL QA čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210043-j-bozana-panel-3131-studie-v1.glb.gz",
+      "compressedSHA256": "d5e097e23e9d46016fe6e42048364eea80cdc0df7444344f249f71286a56559d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276276",
+        "iou": 0.96655
+      },
+      "addressAliases": [
+        "3131",
+        "3132",
+        "3133"
+      ]
+    }
+  ],
+  "atomicReviewPair": [
+    "BP-20210001",
+    "BP-20210043"
+  ],
+  "pairQA": {
+    "sharedLegalEdgeM": 9.496320340014222,
+    "wallChecks": 108,
+    "wallProjectionAreas": {
+      "3129": 242.22878286210252,
+      "3131": 240.2672261295195
+    },
+    "differentWallHeightsAreaM2": 2.197459041466761,
+    "maxWallPlaneDistanceM": 2.828874734820042e-06,
+    "roofChecks": 36,
+    "minRoofSeamHeightDifferenceM": 0.2058467617756179,
+    "maxRoofSeamHeightDifferenceM": 0.23210669192800992,
+    "roofProjectionOverlapM2": 2.7284153886290972e-06,
+    "gamePlanarPivotSeamEstimateMaxM": 0.0034367253864773027,
+    "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+  }
+}

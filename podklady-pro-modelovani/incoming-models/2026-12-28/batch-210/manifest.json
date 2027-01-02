@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August 2025 public street view + official orthophoto and public identity",
+  "batch": 210,
+  "models": [
+    {
+      "modelId": "BP-20199252",
+      "file": "modely/BP-20199252-slezska-2000-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2000, Frýdek-Místek (Frýdek)",
+      "so": "20199252",
+      "am": "20435282",
+      "bu": "BU.2453021",
+      "fingerprintSHA256": "2b7f20ce44e8ac066cf62b84b73e6094cb81b1db017d9c65f6f1364b91349495",
+      "bytes": 1190332,
+      "pivotWGS84": [
+        18.38235870754549,
+        49.67585669152025
+      ],
+      "kotvaBpv": 313.2762145996094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.382291914266617,
+            49.675928029920875
+          ],
+          [
+            18.382273069525507,
+            49.675867715531076
+          ],
+          [
+            18.382268264024813,
+            49.67585229339836
+          ],
+          [
+            18.3822560665251,
+            49.6758135475308
+          ],
+          [
+            18.38230475967624,
+            49.675806923181675
+          ],
+          [
+            18.382301074382426,
+            49.67579571305465
+          ],
+          [
+            18.38232938569793,
+            49.675791851262936
+          ],
+          [
+            18.382328378323802,
+            49.675788908668686
+          ],
+          [
+            18.382347632347223,
+            49.67578626472838
+          ],
+          [
+            18.38234863972244,
+            49.67578920732244
+          ],
+          [
+            18.382376249079055,
+            49.67578539726886
+          ],
+          [
+            18.382379934389167,
+            49.67579660739351
+          ],
+          [
+            18.38242749971947,
+            49.675790101629254
+          ],
+          [
+            18.38246180209584,
+            49.67590684521911
+          ],
+          [
+            18.382291914266617,
+            49.675928029920875
+          ]
+        ]
+      ],
+      "areaM2": 172.16604999953515,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného obytně-obchodního exteriéru Slezská 2000, Frýdek-Místek. SO20199252 / BU.2453021 / AM20435282, map OB.114879336 IoU .93815. Květinářství BOTANIKA je aktuálně ověřeno na https://www.ikebana.cz/kontakt/ a https://www.ikebana.cz/; kamenictví doloženo veřejným nápisem 2025, nikoli název firmy. Veřejný Street View srpen 2025 S9iin1SwHwVNZJppj9oZZw [49.6759958,18.3823845] h180 a 7k_L_ADbgsq88Ai_ZUEvMw [49.6759781,18.3825242] h232 potvrzuje bílou horní fasádu se dvěma nestejnými hnědě rámovanými skupinami, přízemní obklad z nepravidelného pískovce a světlý nápisový pás KVĚTINY a KAMENICTVÍ, dvě nerovnoměrné neprůhledné prosklené skupiny, centrální menší pole, dřevěně zbarvený podokap a dva malé potvrzené střešní komíny. Východ částečně zdrojově viditelný, dvě menší horní okenní plochy; zadní a západ bez vymyšlených otvorů. Nativní ortofoto a DMP určují samostatnou čtyřrovinnou valbovou střechu. Nezahrnovat hřbitov, venkovní prodejní stojany, sousední stavby či interiéry. Vlastní procedurální omítka, hnědé rámy, omítka a pískovec, neprůhledné PBR sklo, vlastní typografie. 689 DMP paprsků P90 všech .157535m/max7.205269m, 22 nízkých, 665 vyšších P90 .135512m/max.629021m a nula miss. 12 otvorových kontrol max4.81e-7m, 549 trojúhelníků, šest renderů, nulový koplanární překryv a projekční střešní mezera 2.076e-6m². Nejbližší SO41287339 3.166723m bez projekčního překryvu. Nezávisle ověřit nízké nativní návraty a neověřenou zadní fasádu před importem. Pouze pracovní zdroj pro Codex; skutečná hra a FPS neověřeny, není potvrzená shoda 1:1.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199252-slezska-2000-studie-v1.glb.gz",
+      "compressedSHA256": "565258138fb7a2093ef7f143556c2f4b8ee9ac044f97af657356cdc9b0170391",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879336",
+        "iou": 0.93815
+      },
+      "addressAliases": [
+        "2000"
+      ],
+      "releaseGate": "BLOCKED_2000_REAR_LOW_DMP_WEBGL_REVIEW"
+    }
+  ]
+}

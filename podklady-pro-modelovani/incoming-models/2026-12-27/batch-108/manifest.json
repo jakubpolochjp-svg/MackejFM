@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 108,
+  "models": [
+    {
+      "modelId": "BP-20192045",
+      "file": "modely/BP-20192045-lysohorskeho-709-studie-v1.glb",
+      "version": 1,
+      "address": "Ó. Lysohorského 709, Frýdek-Místek (Frýdek)",
+      "so": "20192045",
+      "am": "20428049",
+      "bu": "BU.684266",
+      "fingerprintSHA256": "ee708e846a71578b89e20aef89de74d58f80405f22915f2673d50792a0d3c7b4",
+      "bytes": 998188,
+      "pivotWGS84": [
+        18.365497610799725,
+        49.681800321786355
+      ],
+      "kotvaBpv": 302.68096923828125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365498992242713,
+            49.68175376661997
+          ],
+          [
+            18.36557887068462,
+            49.68176185602408
+          ],
+          [
+            18.365573899389585,
+            49.681783960315414
+          ],
+          [
+            18.36556746854685,
+            49.68181618059316
+          ],
+          [
+            18.36555934839465,
+            49.68185281962365
+          ],
+          [
+            18.365534682495444,
+            49.68185002034899
+          ],
+          [
+            18.36541623724913,
+            49.6818390895126
+          ],
+          [
+            18.36543322620885,
+            49.681760077764125
+          ],
+          [
+            18.365435713019263,
+            49.68174848429231
+          ],
+          [
+            18.365498992242713,
+            49.68175376661997
+          ]
+        ]
+      ],
+      "areaM2": 106.55399999988929,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Ó. Lysohorského 709, Frýdek-Místek, samostatný právní objekt SO20192045. Ó. Lysohorského 709: veřejná panoramata 09/2025 2SMRBxnJf8VdcHVGEGFZmw h180 a QtkxStzW93RelpBusjL9qQ h225. Světle šedobéžová omítka a okrový hladký sokl, široké uliční hnědé dvojdílné okenní skupiny s pruhem vodorovných tmavých palubek mezi nimi, souvislá tmavá horní uliční dřevěná fasciová plocha, východní štít se dvěma horními okenními skupinami a vodorovným obložením mezi nimi, dva spodní odlišné otvory, veřejně zřetelné dvoustranné architektonické zapuštění zobrazené jako neprůhledné neutrální plochy bez interiérových nebo provozních detailů. Asymetrická sedlová střecha podle nativní DMP. Zadní a západní neověřené plochy neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 11 paprsků otvorů po Blender reimportu, 429 nativních DMP paprsků bez miss, P90 0.315m/max 8.610m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192045-lysohorskeho-709-studie-v1.glb.gz",
+      "compressedSHA256": "694d10d22afb999a0adcb2dc898f8eb664853c0674289a57afd1a236dc9abe3d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91729919",
+        "iou": 0.89012
+      }
+    },
+    {
+      "modelId": "BP-20192053",
+      "file": "modely/BP-20192053-lysohorskeho-710-studie-v1.glb",
+      "version": 1,
+      "address": "Ó. Lysohorského 710, Frýdek-Místek (Frýdek)",
+      "so": "20192053",
+      "am": "20428057",
+      "bu": "BU.2452728",
+      "fingerprintSHA256": "2337beb5a934da705c8060bef40c60e8072adc8340633b7a3a9f47ec0ce06666",
+      "bytes": 1027092,
+      "pivotWGS84": [
+        18.36584760399972,
+        49.68183713313464
+      ],
+      "kotvaBpv": 303.0388488769531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36575776939956,
+            49.681825285307305
+          ],
+          [
+            18.365761882024564,
+            49.68180656263401
+          ],
+          [
+            18.365793589596933,
+            49.68180974883665
+          ],
+          [
+            18.365798116423512,
+            49.68179104892523
+          ],
+          [
+            18.36593377163395,
+            49.68180436884043
+          ],
+          [
+            18.365910093009106,
+            49.68188562971447
+          ],
+          [
+            18.365780004996136,
+            49.681873337584925
+          ],
+          [
+            18.365785839310835,
+            49.68184568634462
+          ],
+          [
+            18.365753785406636,
+            49.6818430224994
+          ],
+          [
+            18.36575507442426,
+            49.68183740873264
+          ],
+          [
+            18.36575776939956,
+            49.681825285307305
+          ]
+        ]
+      ],
+      "areaM2": 98.95645000053034,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Ó. Lysohorského 710, Frýdek-Místek, samostatný právní objekt SO20192053. Ó. Lysohorského 710: veřejná panoramata 09/2025 cCCUNtNUglhKZTHSi4ZsMw h180 (číslo 710 v záhlaví) a GM3BDt3m6u_3rgtB2e1XSA h225 z Jana Čapka. Starší světle růžově béžová omítka, teplý okrový sokl, dvě uliční bílá dvojokna a jedno nízké soklové okno, východní štít s dvěma dolními a jedním vyšším úzkým oknem, nižší západní právní návrat s dvěma menšími okny. Hnědočervená vlnitá střešní krytina a komín doložený veřejným pohledem. Skryté zadní části neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 11 paprsků otvorů po Blender reimportu, 401 nativních DMP paprsků bez miss, P90 0.236m/max 8.183m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192053-lysohorskeho-710-studie-v1.glb.gz",
+      "compressedSHA256": "bba37cf89b9aa172a4b2b1bd0acf69d70c806e3fa87dacf0b7361939e099ed38",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730710",
+        "iou": 0.89322
+      }
+    }
+  ]
+}

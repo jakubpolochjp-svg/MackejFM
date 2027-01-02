@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 158,
+  "models": [
+    {
+      "modelId": "BP-27615286",
+      "file": "modely/BP-27615286-novodvorska-low-exterior-3422-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3422, Frýdek-Místek (Frýdek)",
+      "so": "27615286",
+      "am": "28154037",
+      "bu": "BU.2450947",
+      "fingerprintSHA256": "6eb291611dea65af1e2e6cb25eb54bd9c395ea3ae4c8a493ebf9486f2b1676e5",
+      "bytes": 489580,
+      "pivotWGS84": [
+        18.36280461695676,
+        49.67936045435651
+      ],
+      "kotvaBpv": 300.7276306152344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362743827519274,
+            49.6792123363815
+          ],
+          [
+            18.362744592764805,
+            49.67921499519289
+          ],
+          [
+            18.362762768074017,
+            49.67921211456147
+          ],
+          [
+            18.362760874829323,
+            49.679204250490585
+          ],
+          [
+            18.362786299678636,
+            49.67920122707191
+          ],
+          [
+            18.36278932084086,
+            49.67920897269502
+          ],
+          [
+            18.36284921724174,
+            49.67920179907843
+          ],
+          [
+            18.36285931072887,
+            49.67924377064446
+          ],
+          [
+            18.362872221700826,
+            49.67928652874759
+          ],
+          [
+            18.36288192645542,
+            49.67931124458015
+          ],
+          [
+            18.362886859567528,
+            49.6793235167026
+          ],
+          [
+            18.362888930638174,
+            49.67932895427713
+          ],
+          [
+            18.36289738586592,
+            49.67935684976429
+          ],
+          [
+            18.36290451420748,
+            49.679381063005565
+          ],
+          [
+            18.36291678323192,
+            49.67937975248029
+          ],
+          [
+            18.362921821749957,
+            49.67939654200627
+          ],
+          [
+            18.362909758659214,
+            49.679398405248364
+          ],
+          [
+            18.36291829580182,
+            49.67942567361024
+          ],
+          [
+            18.362926949940945,
+            49.67945204608136
+          ],
+          [
+            18.362934825122206,
+            49.67949290310777
+          ],
+          [
+            18.362926903967324,
+            49.679494994086
+          ],
+          [
+            18.362928947013938,
+            49.679502776155395
+          ],
+          [
+            18.36288662429351,
+            49.679508479812135
+          ],
+          [
+            18.362884040690886,
+            49.67950057778822
+          ],
+          [
+            18.362846206250342,
+            49.67950598681503
+          ],
+          [
+            18.362848939611396,
+            49.67951380684209
+          ],
+          [
+            18.362823905403168,
+            49.67951703222614
+          ],
+          [
+            18.362821897469228,
+            49.67950898138799
+          ],
+          [
+            18.362757353266282,
+            49.67951553852864
+          ],
+          [
+            18.36269488862252,
+            49.67930917166521
+          ],
+          [
+            18.36268197779817,
+            49.67926641354259
+          ],
+          [
+            18.36267206931808,
+            49.67922409119689
+          ],
+          [
+            18.362721688163706,
+            49.679217886480934
+          ],
+          [
+            18.362720784854883,
+            49.679215220077936
+          ],
+          [
+            18.362743827519274,
+            49.6792123363815
+          ]
+        ]
+      ],
+      "areaM2": 445.60984999749877,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie pouze veřejného vnějšího objemu. Novodvorská 3422, samostatný SO27615286. Září 2025 veřejné panoramatické pohledy -TyL4_oeQ3deVraCtsmVtw [49.6792892,18.3626097] h58 a zWvYCPnrd469xifLNoQCHA [49.67967,18.3630091] h195: světle šedá omítka, modrošedý horní pás a tmavá valbová střecha na západní a severní straně; druhé strany neutrální. Účel, provoz a vnitřní vybavení se nezobrazují, žádná technická zařízení, provozní informace, otvory, vstupy ani bezpečnostní detaily se nemodelují. Nativní okraj střechy smíšený s terénními odrazy, proto je maximální odchylka na okraji 6,60 m; u vzorků nad 3 m P90 0,233 m, maximum 1,141 m. Tvar a barva samotného exteriéru jsou pracovní aproximace. Nativní WFS a DMP .5m: čtyřrovinná valbová střecha, 1778 střešních paprsků bez miss, P90 0.308/max6.602m. 212 trojúhelníků, šest renderů, bez koplanárního překryvu. Žádné aperture kontroly, záměrně se nevytvářely otvory ani funkční detaily. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27615286-novodvorska-low-exterior-3422-studie-v1.glb.gz",
+      "compressedSHA256": "46d6b0993ba5cf35bcbf6117599ed73374ae9ba7cea8d5f0bf21f68f5753a3eb",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708441",
+        "iou": 0.96605,
+        "all": [
+          [
+            0.96605350340696,
+            "OB.91708441"
+          ]
+        ]
+      },
+      "addressAliases": [
+        "3422"
+      ]
+    }
+  ]
+}

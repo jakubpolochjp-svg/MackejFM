@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 110,
+  "models": [
+    {
+      "modelId": "BP-27049370",
+      "file": "modely/BP-27049370-sadova-3518-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 3518, Frýdek-Místek (Frýdek)",
+      "so": "27049370",
+      "am": "27572811",
+      "bu": "BU.4316728",
+      "fingerprintSHA256": "93fa9485fdc66bb28afb65a8153439e80b583a83a84dafd38600f4606c499e7b",
+      "bytes": 1114080,
+      "pivotWGS84": [
+        18.362379648392324,
+        49.68237022270705
+      ],
+      "kotvaBpv": 301.3101501464844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362597805863928,
+            49.68243146187479
+          ],
+          [
+            18.36214837692937,
+            49.682406750621944
+          ],
+          [
+            18.36216111905948,
+            49.68230918840614
+          ],
+          [
+            18.36261060561034,
+            49.68233345166885
+          ],
+          [
+            18.362597805863928,
+            49.68243146187479
+          ]
+        ]
+      ],
+      "areaM2": 355.2832499972962,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 3518, Frýdek-Místek, samostatný právní objekt SO27049370. Sadová 3518, Frýdek-Místek, veřejný exteriér obchodního/výrobního objektu; označení NISSAN na skutečně pozorované fasádě, adresa firmy uvedena např. https://www.autocontact.cz/detail/604796-nissan-fa-davl. Veřejná panoramata září 2025 Zy9xjwhNXVrolWRukiTFCg h348, t6WUsvdT7tprNS9_QyjWvA h50, B2q9MH7K95o_Tl3ZfJXGzQ h290. Dlouhá nízká šedobílá uliční fasáda s pěti viditelnými luxferovými pásy (stylizovaná neprůhledná mřížka), hnědým nízkým soklem, velkou modrou neprůhlednou architektonickou výplní a vlastním typografickým označením NISSAN na modrém podkladu; východní štít s tmavou dřevěnou horní plochou a dvěma viditelnými neprůhlednými výplněmi, jednoduchý červenohnědý viditelný komín, nízká tmavá sedlová střecha fitovaná z DMP. Žádné interiérové, provozní nebo bezpečnostní detaily ani drobné dočasné nápisy, zadní a západní neověřené plochy neutrální. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 11 paprsků otvorů po Blender reimportu, 1430 nativních DMP paprsků bez miss, P90 0.075m/max 0.400m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27049370-sadova-3518-studie-v1.glb.gz",
+      "compressedSHA256": "bffee2e34675d308f82fc1fbe8ac92bb752292f7b15a3bc678720194350a1d02",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730621",
+        "iou": 0.93999
+      }
+    }
+  ]
+}

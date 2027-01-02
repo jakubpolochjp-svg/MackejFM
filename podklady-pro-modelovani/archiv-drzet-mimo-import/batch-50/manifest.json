@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 50,
+  "models": [
+    {
+      "modelId": "BP-20207689",
+      "file": "modely/BP-20207689-slezska-2887-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2887, Frýdek-Místek (Frýdek)",
+      "so": "20207689",
+      "am": "20443790",
+      "bu": "BU.2422767",
+      "fingerprintSHA256": "afa71773cfaa8467b102b06a1847250a1fff8f6fa543e72fd029b5904b22e138",
+      "bytes": 1109692,
+      "pivotWGS84": [
+        18.363126257192093,
+        49.67676622147212
+      ],
+      "kotvaBpv": 301.50689697265625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363285785855844,
+            49.676801893953865
+          ],
+          [
+            18.3631647213779,
+            49.67681644205201
+          ],
+          [
+            18.363113310251496,
+            49.676822548273314
+          ],
+          [
+            18.362995402241754,
+            49.67683528464653
+          ],
+          [
+            18.362985241380745,
+            49.67679809163676
+          ],
+          [
+            18.362969829285085,
+            49.67674148063522
+          ],
+          [
+            18.362966735635943,
+            49.67673003149153
+          ],
+          [
+            18.363098996635564,
+            49.67671492621871
+          ],
+          [
+            18.36312793010819,
+            49.67671164455485
+          ],
+          [
+            18.36325710695304,
+            49.676696730459085
+          ],
+          [
+            18.363285785855844,
+            49.676801893953865
+          ]
+        ]
+      ],
+      "areaM2": 253.82170000111526,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "- Slezská 2887: actual target confirmed by WFS SO20207689 and address point; Google Maps search label '2893 Slezská' is not the correct building identification for panorama MdZZBhHgYXt9tRi_IzH2tw at [18.3632013,49.6769246], 09/2025, heading 198.71° (towards legal 2887), also heading 126.14° shows adjacent row looking east. Visible north frontage: stepped beige/orange/yellow triangular painted fields across facade, dark brown low plinth, eight visible rows of white double-sash apartment windows with recessed reveal, central vertical orange stair strip with seven visible wide four-part window bands over brown glazed entry and tile canopy; low basement windows. Based on wide image actual legal western 2887 frontage spans about 21.3m; center entrance. Exact paint boundary to be checked with additional alternate view, clear west/end and rear remain unverified. Next east building visually golden yellow/cream; separate legal 2888. Do not copy frontage across row. 2889 and 2890 appear lower (registry seven floors total; native DMP to verify). 2887/2888/2891–2893 registry nine floors; visible basement plus eight regular rows must reconcile independently.  Prostorová pracovní studie skutečně pozorovaného severního průčelí, 8 běžných řad oken, 7 pásů schodišťových oken, tři doložené nízké otvory, vstupní přístřešek. Dvě dolní pole zakrytá stromem vynechána. Barevné hranice, velikosti oken a přístřešku aproximovány podle datovaného panoramatu; zadní a boční fasády neutrální, nejedná se o zaměření celého domu. Právní půdorys přesný dle WFS; hlavní střecha a zvýšené střešní jádro z nativního DMP. Rozdíl max 26.177 m na okrajovém zemním vzorku, P90 0.183 m; výškový extrém nepoužit jako střešní rovina. Samostatný model, společná stěna k 2888 bude ověřena při modelování souseda. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207689-slezska-2887-studie-v1.glb.gz",
+      "compressedSHA256": "633bff86f98e6f8a2b929d9a329364e9c9fd4d278b3e32002bb675de04f9ff70",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708455",
+        "iou": 0.9481
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    }
+  ],
+  "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+}

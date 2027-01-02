@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 50,
+  "models": [
+    {
+      "modelId": "BP-20207719",
+      "file": "modely/BP-20207719-slezska-2890-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2890, Frýdek-Místek (Frýdek)",
+      "so": "20207719",
+      "am": "20443820",
+      "bu": "BU.2456648",
+      "fingerprintSHA256": "e0d1df69c9d08c85034a36fe86edadd25699362f8577ea7d4846e2b368ae8c8d",
+      "bytes": 950008,
+      "pivotWGS84": [
+        18.36397704897283,
+        49.67663023246754
+      ],
+      "kotvaBpv": 301.746337890625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363849134325076,
+            49.67670130830661
+          ],
+          [
+            18.363818434807264,
+            49.67659350741902
+          ],
+          [
+            18.363947405192416,
+            49.67657803984701
+          ],
+          [
+            18.363977639523323,
+            49.67657437833731
+          ],
+          [
+            18.364105044394236,
+            49.676559185459205
+          ],
+          [
+            18.36413560645877,
+            49.67666697868199
+          ],
+          [
+            18.364016384100253,
+            49.676681267969954
+          ],
+          [
+            18.36396227995089,
+            49.67668776789073
+          ],
+          [
+            18.363849134325076,
+            49.67670130830661
+          ]
+        ]
+      ],
+      "areaM2": 256.4640999998845,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "- Slezská 2890: SO20207719, OB.91708434 IoU .95616. Panorama rQ28mBfPzwr16jmcnKVyKA [18.3640288,49.6768228], heading184.11°, 09/2025. Six regular courses and central five wide triple windows, pale green angular outer fields with beige diagonal bands, brown glazed entry and flat canopy, two positively visible west garage doors (one dark rolling, one brown); other lower openings behind shrubs excluded. DMR lowered garage sides, no separate map target in short canopy envelope. Physically lower profile much like 2889 but distinct construction of central stair field; unknown rear neutral. Pracovní model skutečného severního průčelí, 6 řad oken, 5 širokých třípolových schodišťových oken, 2 doložená garážová vrata, světlá zelená/béžová fasáda. 43 otvorů, 1028 DMP paprsků P90 0.234 m max 20.396 m okraj. Zakryté spodní části a zadní/boční fasády neutrální; rozměry otvorů a přístřešků aproximované. DMR snížená garážová strana potvrzena; společná hrana k 2889 nulový legalizovaný překryv/mezera, 2891 samostatně. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207719-slezska-2890-studie-v1.glb.gz",
+      "compressedSHA256": "4f67c06ea1d84ecde0ec486658f94fea144cacd3ffb434907fdafd32826120d7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708434",
+        "iou": 0.95616
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    }
+  ],
+  "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+}

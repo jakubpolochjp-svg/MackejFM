@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 143,
+  "models": [
+    {
+      "modelId": "BP-20209843",
+      "file": "modely/BP-20209843-josefa-kavky-panel-3112-studie-v1.glb",
+      "version": 1,
+      "address": "Josefa Kavky 3112, Frýdek-Místek (Frýdek)",
+      "so": "20209843",
+      "am": "20445954",
+      "bu": "BU.2439011",
+      "fingerprintSHA256": "08958c565b2e86ca09b50d7e2e4ef71eac424b2f9106f80cc1cd66fb4f323f22",
+      "bytes": 2391912,
+      "pivotWGS84": [
+        18.357521972265452,
+        49.680247662263326
+      ],
+      "kotvaBpv": 298.34722900390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357465365830148,
+            49.680372294672146
+          ],
+          [
+            18.35746344704079,
+            49.68037101605866
+          ],
+          [
+            18.357396144581205,
+            49.680324181238944
+          ],
+          [
+            18.357347316324663,
+            49.68029027372384
+          ],
+          [
+            18.35737780519161,
+            49.68027191983075
+          ],
+          [
+            18.357355126187286,
+            49.6802560541135
+          ],
+          [
+            18.357432396679492,
+            49.68020959542458
+          ],
+          [
+            18.35740986746177,
+            49.68019364772669
+          ],
+          [
+            18.35744714296583,
+            49.680171245876075
+          ],
+          [
+            18.357470444478917,
+            49.68018660443576
+          ],
+          [
+            18.357548774886823,
+            49.68013948214483
+          ],
+          [
+            18.357571465607997,
+            49.68015525823688
+          ],
+          [
+            18.357599857460162,
+            49.68013805215914
+          ],
+          [
+            18.35771753965213,
+            49.68021969171207
+          ],
+          [
+            18.35761153111761,
+            49.680283879011
+          ],
+          [
+            18.35761740213692,
+            49.68028790161857
+          ],
+          [
+            18.35757905477756,
+            49.68031105663614
+          ],
+          [
+            18.35757319546723,
+            49.68030694443828
+          ],
+          [
+            18.357465365830148,
+            49.680372294672146
+          ]
+        ]
+      ],
+      "areaM2": 366.88470000011125,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie Josefa Kavky 3112, samostatný SO20209843 AM20445954. Veřejná panoramata září 2025 4rj8pE84R7bdYKyBGhrfZw [49.6802078,18.3571693] h55 pitch18 a C8hNQzfhmSPEoEiBEnbKhg h65, doplňkově FzJex7tRpoIMZF-ickjP4A h10. Nový pohled doložil tři balkonové osy (21 prostorových balkonů) nad bílými dělenými přízemními okny, světle krémové vyšší plochy, broskvově béžové nižší a jemně mátové boční pásy, šedomodré kovové spodní balkonové výplně a světlé vyšší, tmavý sokl, nízký hnědý veřejný přístřeškový obrys. Hloubka .92 m je aproximace uvnitř právního půdorysu, nikoli zaměření; dělení a vlastní povrchové materiály generické. Zakryté části přízemí, zadní a nedoložené štíty neutrální, bez osobních detailů, interiérů, funkčních přístupových nebo bezpečnostních prvků. Jeden zvýšený nativní střešní blok a dvě nízké špičky (veřejně doložená jižní a neutrální zadní; výška 3 m předběžně). 1473 nativních .5m DMP paprsků bez miss, P90 .420/max26.937 m (smíšené nízké/vysoké okrajové návraty), zvýšené mimo přístřešky 1412 P90 .319/max2.617 m. 201 kontrol Blender reimportu, šest samostatných a čtyři společné rendery; nulový koplanární překryv. Přesná právní hrana se SO20209851 #3113 12.433093 m, 108 kontrol zdi a 36 střechy. Sousední SO42385601 je samostatný a není součástí tohoto modelu. Studie bez potvrzení fasád 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209843-josefa-kavky-panel-3112-studie-v1.glb.gz",
+      "compressedSHA256": "c0abdaed79327a2ece90abcedce1419a2a20fa8d35a378a19fbf76664960b682",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276266",
+        "iou": 0.94468
+      },
+      "addressAliases": [
+        "3112"
+      ]
+    }
+  ],
+  "adjacentQA": {
+    "sharedLegalEdgeM": 12.433092937724425,
+    "wallChecks": 108,
+    "wallProjectionAreas": {
+      "3112": 317.0468196240583,
+      "3113": 314.89093138174667
+    },
+    "differentWallHeightsAreaM2": 2.1559523958413056,
+    "maxWallPlaneDistanceM": 7.755883360728462e-07,
+    "roofChecks": 36,
+    "minRoofSeamHeightDifferenceM": 0.01232089872820552,
+    "maxRoofSeamHeightDifferenceM": 0.0381438360051618,
+    "roofProjectionOverlapM2": 2.8793307116139327e-06,
+    "gamePlanarPivotSeamEstimateMaxM": 0.005105789950024361,
+    "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+  },
+  "neighborModelId": "BP-20209851",
+  "neighborFingerprintSHA256": "d9c365868151a5d9cb9372d2ec83f319a9717a5c52dc487ccb8d9866c41bad5f"
+}

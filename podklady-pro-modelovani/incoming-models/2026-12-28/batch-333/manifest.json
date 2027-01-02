@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 333,
+  "models": [
+    {
+      "modelId": "BP-118956027",
+      "file": "modely/BP-118956027-nove-dvory-kamenec-3906-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3906, Frýdek-Místek (Frýdek)",
+      "so": "118956027",
+      "am": "84927283",
+      "bu": "BU.189711",
+      "fingerprintSHA256": "dbd88f02026e9fb0be4d4c6664b2811a1ae72935fc1f2ce6efaa0e40f986a13a",
+      "bytes": 931628,
+      "pivotWGS84": [
+        18.37870954897293,
+        49.679575971219066
+      ],
+      "kotvaBpv": 309.947998046875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.378616963932572,
+            49.6794958049533
+          ],
+          [
+            18.378625544224704,
+            49.67947263515197
+          ],
+          [
+            18.37871876875428,
+            49.67948713221619
+          ],
+          [
+            18.3787083837601,
+            49.679515616873324
+          ],
+          [
+            18.378826110492597,
+            49.67953416462268
+          ],
+          [
+            18.378768792962614,
+            49.67968702960748
+          ],
+          [
+            18.378760487504337,
+            49.67968567178119
+          ],
+          [
+            18.37876255671455,
+            49.67968046166699
+          ],
+          [
+            18.378643703745244,
+            49.679660949797224
+          ],
+          [
+            18.37866661884361,
+            49.67960139122542
+          ],
+          [
+            18.378674238405168,
+            49.679581326798136
+          ],
+          [
+            18.378590009482686,
+            49.679568225401994
+          ],
+          [
+            18.378616963932572,
+            49.6794958049533
+          ]
+        ]
+      ],
+      "areaM2": 229.7741500003768,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3906, Frýdek-Místek (Frýdek), SO118956027, BU.189711, ADR 84927283, map OB.1233646122, IoU 0.92338. Panorama veřejné ulice 09/2025 2guiEKHKIuR9ftLonzHJXA [49.6793902,18.3787379], h0/pitch6; č.p. 3906 čitelné. Nízký šedý L-objem, vystupující západní tmavší prosklená skupina a dvě úzká neprůhledná nefunkční vizuální pole na východní ustoupené části, široký horní pás. Zbylé nedoložené fasády neutrální. Pouze veřejný nefunkční architektonický exteriér; žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 918 paprsků: P90 všech 0.113420 m, max 3.708183 m, nízkých 3; vyšší návraty P90 0.109395 m max 0.287430 m; 4 kontrol otvorů či neprůhledných architektonických polí, 161 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-118956027-nove-dvory-kamenec-3906-studie-v1.glb.gz",
+      "compressedSHA256": "943f2fb7afd8e9a2fbdb6f3d731037f41f3f3add560fd234d69898c6fb47dd60",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.1233646122",
+        "iou": 0.9233836035798154
+      },
+      "addressAliases": [
+        "3906"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-366-367",
+  "models": [
+    {
+      "modelId": "BP-20202377",
+      "file": "modely/BP-20202377-narodnich-mucedniku-2354-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 2354, Frýdek-Místek (Frýdek)",
+      "so": "20202377",
+      "am": "20438486",
+      "bu": "BU.2427207",
+      "fingerprintSHA256": "f03a9508f12840c30d71aa96791ddeca4eac6c0b0469629e2e6e52256533bbbf",
+      "bytes": 1424872,
+      "pivotWGS84": [
+        18.360760014934385,
+        49.683291434386405
+      ],
+      "kotvaBpv": 302.3177490234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360700203944045,
+            49.68320263707812
+          ],
+          [
+            18.360850722417144,
+            49.683213982961455
+          ],
+          [
+            18.360819656260887,
+            49.683380467438205
+          ],
+          [
+            18.36066933388059,
+            49.683368681167494
+          ],
+          [
+            18.360700203944045,
+            49.68320263707812
+          ]
+        ]
+      ],
+      "areaM2": 203.61159999968896,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 2354, Frýdek-Místek (Frýdek), SO20202377, BU.2427207, ADR 20438486, map BU.29275635, IoU 0.93131. Veřejné 09/2025 luYkZJ1LtT0-dz1TBPCvKQ (49.6832334,18.3610106), h270; yUd1-xcEvTpNkchiulPCTw (49.6830446,18.3609702), h274. Východní lososově růžová fasáda s tmavším svislým pásem, šedohnědý sokl, čtyři široké trojdílné osy ve třech řadách, dvě posunutá dvojdílná středová okna a osm nízkých otvorů. Rovná vyložená dekorativní stříška přibližná. Zadní a neověřené boční plochy neutrální. Pracovní geometrie z právního WFS půdorysu a společného native DMP/DMR .5 m fitu červené taškové střechy. Viditelné přibližné architektonické střešní výstupky dle ortofota a uličních snímků, bez technických detailů. Materiály a barvy aproximované, bez interiéru. Nativních DMP 815 paprsků: P90 všech 0.281300 m, max 3.164551 m, nízkých 0; vyšší návraty P90 0.281300 m max 3.164551 m; 52 kontrol otvorů či neprůhledných architektonických polí, 1020 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní dvojblok 2354/2353, společná hrana 10.935287 m, 108/108 stěnových a 36/36 střešních kontrol, max geometrický rozdíl společné nativní střechy .000007706 m. Dekorativní stříšky přesahují právní půdorys cca .55 a .70 m, nepřekrývají žádný z kontrolovaných sousedních půdorysů. Samostatná kontrola umístění a kolizí ve hře nutná; žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202377-narodnich-mucedniku-2354-studie-v1.glb.gz",
+      "compressedSHA256": "a498637ebf200250c9e263a2cfe2cc7123d15398bbbe10034cf11310cd367773",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275635",
+        "iou": 0.9313110378106358
+      },
+      "addressAliases": [
+        "2354"
+      ],
+      "releaseGate": "BLOCKED_2353_2354_ATOMIC_SHARED_ROOF_CANOPY_PLACEMENT_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20202369"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-2353-2354"
+    },
+    {
+      "modelId": "BP-20202369",
+      "file": "modely/BP-20202369-narodnich-mucedniku-2353-studie-v1.glb",
+      "version": 1,
+      "address": "Národních mučedníků 2353, Frýdek-Místek (Frýdek)",
+      "so": "20202369",
+      "am": "20438478",
+      "bu": "BU.2427208",
+      "fingerprintSHA256": "5670de8a5485b8530dfc1c6118b174d4ffa62087801777f50068bba6bfbed1fe",
+      "bytes": 1455592,
+      "pivotWGS84": [
+        18.360791020048904,
+        49.68312515928493
+      ],
+      "kotvaBpv": 302.52020263671875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360731073802693,
+            49.68303659296992
+          ],
+          [
+            18.360881926441692,
+            49.68304750605929
+          ],
+          [
+            18.360850722417144,
+            49.683213982961455
+          ],
+          [
+            18.360700203944045,
+            49.68320263707812
+          ],
+          [
+            18.360731073802693,
+            49.68303659296992
+          ]
+        ]
+      ],
+      "areaM2": 203.8591499998989,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Národních mučedníků 2353, Frýdek-Místek (Frýdek), SO20202369, BU.2427208, ADR 20438478, map BU.29275634, IoU 0.93142. Veřejné 09/2025 yUd1-xcEvTpNkchiulPCTw (49.6830446,18.3609702), h274 a přibl. h320. Teplá broskvová východní fasáda, tmavě šedohnědý středový pás, fialovošedý sokl, 4 široké trojdílné osy x 3 řady, dvě posunuté dvojdílné středové sestavy, 8 nízkých otvorů. Tři doložená úzká okna v tmavém pásu jižního štítu. Přibližná oblouková dekorativní stříška. Neověřené strany neutrální. Pracovní geometrie z právního WFS půdorysu a společného native DMP/DMR .5 m fitu červené taškové střechy. Viditelné přibližné architektonické střešní výstupky dle ortofota a uličních snímků, bez technických detailů. Materiály a barvy aproximované, bez interiéru. Nativních DMP 818 paprsků: P90 všech 0.230717 m, max 1.450729 m, nízkých 0; vyšší návraty P90 0.230717 m max 1.450729 m; 55 kontrol otvorů či neprůhledných architektonických polí, 1214 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní dvojblok 2354/2353, společná hrana 10.935287 m, 108/108 stěnových a 36/36 střešních kontrol, max geometrický rozdíl společné nativní střechy .000007706 m. Dekorativní stříšky přesahují právní půdorys cca .55 a .70 m, nepřekrývají žádný z kontrolovaných sousedních půdorysů. Samostatná kontrola umístění a kolizí ve hře nutná; žádný automatický import před společnou revizí. Souvislá střecha je pracovní fit, nikoli skutečná změřená výška. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202369-narodnich-mucedniku-2353-studie-v1.glb.gz",
+      "compressedSHA256": "6cca0a5840b2afd114ea998f931421f257331f7d738f2fb26270f383735eea9e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275634",
+        "iou": 0.9314223875611242
+      },
+      "addressAliases": [
+        "2353"
+      ],
+      "releaseGate": "BLOCKED_2353_2354_ATOMIC_SHARED_ROOF_CANOPY_PLACEMENT_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20202377"
+      ],
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-2353-2354"
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20202377",
+    "BP-20202369"
+  ],
+  "sourceValidationStatus": "JOINT_SOURCE_REVIEW_REQUIRED",
+  "rowGeometryQA": "row-geometry-qa.json"
+}

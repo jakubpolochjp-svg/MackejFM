@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 358,
+  "models": [
+    {
+      "modelId": "BP-51020645",
+      "file": "modely/BP-51020645-nove-dvory-kamenec-3668-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3668, Frýdek-Místek (Frýdek)",
+      "so": "51020645",
+      "am": "40706150",
+      "bu": "BU.2037955",
+      "fingerprintSHA256": "64440c10685b7f34aa54ca5ae9dc421ea72e10b0f4f0a85dca94d369d0b496ef",
+      "bytes": 988048,
+      "pivotWGS84": [
+        18.376962407997322,
+        49.68116208291049
+      ],
+      "kotvaBpv": 308.8438720703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.377028860904154,
+            49.681154023108775
+          ],
+          [
+            18.37707989006503,
+            49.68117541003096
+          ],
+          [
+            18.377028702921464,
+            49.68122674036165
+          ],
+          [
+            18.37697760569865,
+            49.681204808301516
+          ],
+          [
+            18.376967368251027,
+            49.68121507436051
+          ],
+          [
+            18.376845844250898,
+            49.6811637433466
+          ],
+          [
+            18.376917471377226,
+            49.68109214975754
+          ],
+          [
+            18.377039259745203,
+            49.681143585438186
+          ],
+          [
+            18.377028860904154,
+            49.681154023108775
+          ]
+        ]
+      ],
+      "areaM2": 129.29190000077682,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3668, Frýdek-Místek (Frýdek), SO51020645, BU.2037955, ADR 40706150, map OB.295291090, IoU 0.91674. 09/2025 veřejné panoramatické snímky tvwDM6izZQ0tlJIGvd9Lbg [49.681501,18.3770161] h180 a GgI7fWJy__Aol4z1SjhYIg [49.6815038,18.3766933] přibližně h153: druhý samostatný bílý dům za 3667; šikmo orientované dvě rozdílné sedlové hmoty s tmavě hnědou krytinou, menší horní štítové prosklení nad nižší vedlejší hmotou, jedna širší a jedna malá doložená hnědá okenní skupina, tmavé neprůhledné pole. Dvojice střešních polí z pohledu a dvě dvojice z ortofota jako nefunkční vizuální plochy, jejich rozměry pracovní. Ostatní fasády neutrální. Přesná právní stopa, nativní sedlové výškové roviny. Sousední 3667 SO51755700 má samostatnou právní mezeru 5.487222 m a nulový projekční překryv. Bez soukromého okolí a přístupových/provozních detailů. Nativních DMP 516 paprsků: P90 všech 0.344490 m, max 5.176170 m, nízkých 2; vyšší návraty P90 0.276530 m max 2.302658 m; 5 kontrol otvorů či neprůhledných architektonických polí, 286 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-51020645-nove-dvory-kamenec-3668-studie-v1.glb.gz",
+      "compressedSHA256": "23a160d031567880ae733e3cf84ab3c3bb7b0fb8c59377cd477040fae8398167",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291090",
+        "iou": 0.9167377837263402
+      },
+      "addressAliases": [
+        "3668"
+      ],
+      "releaseGate": "BLOCKED_3668_PARTIAL_CURRENT_EXTERIOR_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

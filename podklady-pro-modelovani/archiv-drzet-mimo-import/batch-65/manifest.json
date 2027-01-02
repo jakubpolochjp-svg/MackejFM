@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + specific public street panoramas 09/2025 + orthophoto, genuine adjacent legal objects",
+  "batch": 65,
+  "models": [
+    {
+      "modelId": "BP-20210086",
+      "file": "modely/BP-20210086-m-chasaka-3137-studie-v1.glb",
+      "version": 1,
+      "address": "M. Chasáka 3137, Frýdek-Místek (Frýdek)",
+      "so": "20210086",
+      "am": "20446195",
+      "bu": "BU.2429161",
+      "fingerprintSHA256": "b4410d0f7324de1e1c23c2ed99760c9f0f056d3eca16958ddf30128bfa2f6d44",
+      "bytes": 1450600,
+      "pivotWGS84": [
+        18.361914454514732,
+        49.67826813937235
+      ],
+      "kotvaBpv": 300.3741760253906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36198427219315,
+            49.678241538121426
+          ],
+          [
+            18.361990246286698,
+            49.67825648428989
+          ],
+          [
+            18.36202625940866,
+            49.678348065436445
+          ],
+          [
+            18.361875055782537,
+            49.67837295593577
+          ],
+          [
+            18.361850284354166,
+            49.67830816033095
+          ],
+          [
+            18.361838610023025,
+            49.678279365824324
+          ],
+          [
+            18.361802377335437,
+            49.67818840414662
+          ],
+          [
+            18.361953465772377,
+            49.6781633269703
+          ],
+          [
+            18.36198427219315,
+            49.678241538121426
+          ]
+        ]
+      ],
+      "areaM2": 238.1627999993195,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "M. Chasáka 3137: Google Street View 09/2025 FMJ7rQ958BcKRU4nns2SGw a paDjVt9sLuyfzUEYsQKKaQ; skutečná poloha dle WFS. Žluté a lososové stupňované pole, spodní béžový střed; částečně doložený jižní štít (12 horních otvorů). Samostatný zákonný objekt v souvislé řadě, osm obytných řad, dvě boční řady prostorově zapuštěných lodžií (16 na objekt), pět hlavních okenních os včetně spodní dvojice a šesti viditelných skupin soklu, jednoduchá veřejně pozorovaná stříška. Rozměry a barevné členění aproximované z veřejných fotek; individuální prosklení přibližné. Zadní a ostatní neviditelné plochy ponechány neutrální. Hlavní společná výška střechy Bpv 325.05 m, samostatné střešní nástavby vymezené nativním DMP, 3 skutečné stykové hrany ověřeny na GLB. 76 kontrol raycast otvorů, 954 nativních DMP paprsků, bez miss, P90 0.280 m/max 2.540 m (u některých extrémní nízké návraty na okraji); pět renderů ověřeno, pracovní studie nikoli přesný model 1:1. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210086-m-chasaka-3137-studie-v1.glb.gz",
+      "compressedSHA256": "4f8d427a57722c467eeb43af7f97bca3244dee8bb40844287f1ff373fb8a0aaa",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708358",
+        "iou": 0.94934
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD",
+      "pairedWith": [
+        "BP-20210094",
+        "BP-20210108",
+        "BP-20210116"
+      ],
+      "jointReviewGroup": "CHASAKA-3137-3140-OLD-HOLD"
+    },
+    {
+      "modelId": "BP-20210094",
+      "file": "modely/BP-20210094-m-chasaka-3138-studie-v1.glb",
+      "version": 1,
+      "address": "M. Chasáka 3138, Frýdek-Místek (Frýdek)",
+      "so": "20210094",
+      "am": "20446209",
+      "bu": "BU.2429160",
+      "fingerprintSHA256": "c7388b180e693fdb5ed81de2dff90fa072b5d522aaa534d801b6d1a2499072fe",
+      "bytes": 1303632,
+      "pivotWGS84": [
+        18.36198767256815,
+        49.678452551844146
+      ],
+      "kotvaBpv": 300.3559875488281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362099030193935,
+            49.67853298302026
+          ],
+          [
+            18.36207486927041,
+            49.67853697810094
+          ],
+          [
+            18.361947425892104,
+            49.67855667858756
+          ],
+          [
+            18.3619200100447,
+            49.67848018784999
+          ],
+          [
+            18.361907933145236,
+            49.67845128098649
+          ],
+          [
+            18.361875055782537,
+            49.67837295593577
+          ],
+          [
+            18.36202625940866,
+            49.678348065436445
+          ],
+          [
+            18.362056757175708,
+            49.67842544748505
+          ],
+          [
+            18.36206258155154,
+            49.67844047564532
+          ],
+          [
+            18.362099030193935,
+            49.67853298302026
+          ]
+        ]
+      ],
+      "areaM2": 236.27570000151098,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "M. Chasáka 3138: Google Street View 09/2025 rhuXNappgG7olviOvfGvgg; skutečná poloha dle WFS. Opačný vzor: lososový střed dole a nahoře, žlutá střední podlaží. Samostatný zákonný objekt v souvislé řadě, osm obytných řad, dvě boční řady prostorově zapuštěných lodžií (16 na objekt), pět hlavních okenních os včetně spodní dvojice a šesti viditelných skupin soklu, jednoduchá veřejně pozorovaná stříška. Rozměry a barevné členění aproximované z veřejných fotek; individuální prosklení přibližné. Zadní a ostatní neviditelné plochy ponechány neutrální. Hlavní společná výška střechy Bpv 325.05 m, samostatné střešní nástavby vymezené nativním DMP, 3 skutečné stykové hrany ověřeny na GLB. 64 kontrol raycast otvorů, 946 nativních DMP paprsků, bez miss, P90 0.150 m/max 22.700 m (u některých extrémní nízké návraty na okraji); pět renderů ověřeno, pracovní studie nikoli přesný model 1:1. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210094-m-chasaka-3138-studie-v1.glb.gz",
+      "compressedSHA256": "af222a85f9b5c9df0c5ffad60add3492bde16b8e790cdeceaf5e33de170485f8",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708494",
+        "iou": 0.94921
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD",
+      "pairedWith": [
+        "BP-20210086",
+        "BP-20210108",
+        "BP-20210116"
+      ],
+      "jointReviewGroup": "CHASAKA-3137-3140-OLD-HOLD"
+    },
+    {
+      "modelId": "BP-20210108",
+      "file": "modely/BP-20210108-m-chasaka-3139-studie-v1.glb",
+      "version": 1,
+      "address": "M. Chasáka 3139, Frýdek-Místek (Frýdek)",
+      "so": "20210108",
+      "am": "20446217",
+      "bu": "BU.2429159",
+      "fingerprintSHA256": "8fddf284f452948c0c61fed4274d55cdbd0abed1ab602c341dda9609ad8286e6",
+      "bytes": 1389952,
+      "pivotWGS84": [
+        18.36203587400948,
+        49.67864118930308
+      ],
+      "kotvaBpv": 300.3534851074219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362105299369425,
+            49.67861381500476
+          ],
+          [
+            18.362111273545366,
+            49.67862876116459
+          ],
+          [
+            18.36214804300959,
+            49.67872200800456
+          ],
+          [
+            18.361996185425415,
+            49.67874550927241
+          ],
+          [
+            18.361967444928386,
+            49.67866957734433
+          ],
+          [
+            18.36195575874189,
+            49.67864087244292
+          ],
+          [
+            18.36192326494451,
+            49.678560673636994
+          ],
+          [
+            18.361947425892104,
+            49.67855667858756
+          ],
+          [
+            18.36207486927041,
+            49.67853697810094
+          ],
+          [
+            18.362105299369425,
+            49.67861381500476
+          ]
+        ]
+      ],
+      "areaM2": 238.39064999828,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "M. Chasáka 3139: Google Street View 09/2025 RCT2xko8gadG2T2BNpNoTQ; skutečná poloha dle WFS. Žlutá a lososová s výrazným bílým stupňovaným středem v dolních patrech. Samostatný zákonný objekt v souvislé řadě, osm obytných řad, dvě boční řady prostorově zapuštěných lodžií (16 na objekt), pět hlavních okenních os včetně spodní dvojice a šesti viditelných skupin soklu, jednoduchá veřejně pozorovaná stříška. Rozměry a barevné členění aproximované z veřejných fotek; individuální prosklení přibližné. Zadní a ostatní neviditelné plochy ponechány neutrální. Hlavní společná výška střechy Bpv 325.05 m, samostatné střešní nástavby vymezené nativním DMP, 3 skutečné stykové hrany ověřeny na GLB. 64 kontrol raycast otvorů, 951 nativních DMP paprsků, bez miss, P90 0.170 m/max 24.570 m (u některých extrémní nízké návraty na okraji); pět renderů ověřeno, pracovní studie nikoli přesný model 1:1. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210108-m-chasaka-3139-studie-v1.glb.gz",
+      "compressedSHA256": "22cf8ff565ebf8c4106646939fcc11bb32cbe2d9131a7850ef43a7a358216a24",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708428",
+        "iou": 0.95313
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD",
+      "pairedWith": [
+        "BP-20210086",
+        "BP-20210094",
+        "BP-20210116"
+      ],
+      "jointReviewGroup": "CHASAKA-3137-3140-OLD-HOLD"
+    },
+    {
+      "modelId": "BP-20210116",
+      "file": "modely/BP-20210116-m-chasaka-3140-studie-v1.glb",
+      "version": 1,
+      "address": "M. Chasáka 3140, Frýdek-Místek (Frýdek)",
+      "so": "20210116",
+      "am": "20446225",
+      "bu": "BU.2429158",
+      "fingerprintSHA256": "66cd1a557201ccfc6d8c49efdc8ac6b1000ad86c228d64e0c87323478d09eb9c",
+      "bytes": 1294228,
+      "pivotWGS84": [
+        18.362108889895232,
+        49.67882606738903
+      ],
+      "kotvaBpv": 300.3459777832031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36202784406279,
+            49.67882358676847
+          ],
+          [
+            18.361996185425415,
+            49.67874550927241
+          ],
+          [
+            18.36214804300959,
+            49.67872200800456
+          ],
+          [
+            18.36217763793039,
+            49.67879672360107
+          ],
+          [
+            18.362183612150677,
+            49.67881166975595
+          ],
+          [
+            18.36222061121752,
+            49.67890529010547
+          ],
+          [
+            18.362122490237805,
+            49.67892299394762
+          ],
+          [
+            18.36206908305625,
+            49.67893052402522
+          ],
+          [
+            18.362040405515994,
+            49.67885197885798
+          ],
+          [
+            18.36202784406279,
+            49.67882358676847
+          ]
+        ]
+      ],
+      "areaM2": 237.96305000105838,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "M. Chasáka 3140: Google Street View 09/2025 Ia3TW5I8dy3zpGIdqW4fVg; skutečná poloha dle WFS. Opačný vzor: převaha lososové ve spodní a horní řadě, žlutá mezi nimi, otevřené a zasklené lodžie. Samostatný zákonný objekt v souvislé řadě, osm obytných řad, dvě boční řady prostorově zapuštěných lodžií (16 na objekt), pět hlavních okenních os včetně spodní dvojice a šesti viditelných skupin soklu, jednoduchá veřejně pozorovaná stříška. Rozměry a barevné členění aproximované z veřejných fotek; individuální prosklení přibližné. Zadní a ostatní neviditelné plochy ponechány neutrální. Hlavní společná výška střechy Bpv 325.05 m, samostatné střešní nástavby vymezené nativním DMP, 3 skutečné stykové hrany ověřeny na GLB. 64 kontrol raycast otvorů, 949 nativních DMP paprsků, bez miss, P90 0.160 m/max 24.730 m (u některých extrémní nízké návraty na okraji); pět renderů ověřeno, pracovní studie nikoli přesný model 1:1. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210116-m-chasaka-3140-studie-v1.glb.gz",
+      "compressedSHA256": "069eef5cc770eb54e571cd070834dfecb34f8e86fc987839dc1abbf207d2ce80",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708569",
+        "iou": 0.95359
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD",
+      "pairedWith": [
+        "BP-20210086",
+        "BP-20210094",
+        "BP-20210108"
+      ],
+      "jointReviewGroup": "CHASAKA-3137-3140-OLD-HOLD"
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20210086",
+    "BP-20210094",
+    "BP-20210108",
+    "BP-20210116"
+  ],
+  "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+}

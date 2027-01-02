@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 379,
+  "models": [
+    {
+      "modelId": "BP-20195389",
+      "file": "modely/BP-20195389-kratka-1358-studie-v1.glb",
+      "version": 1,
+      "address": "Krátká 1358, Frýdek-Místek (Frýdek)",
+      "so": "20195389",
+      "am": "20431406",
+      "bu": "BU.2439282",
+      "fingerprintSHA256": "806c0e035f074d97c9286eb0b42c93d503af2d5e00db7a52683d3503e10544be",
+      "bytes": 1290180,
+      "pivotWGS84": [
+        18.354923277464135,
+        49.6813240873865
+      ],
+      "kotvaBpv": 293.32177734375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35502267894367,
+            49.68139301466631
+          ],
+          [
+            18.3549224587595,
+            49.68137459437638
+          ],
+          [
+            18.354921672208302,
+            49.681376355737164
+          ],
+          [
+            18.354882402700177,
+            49.68136932140277
+          ],
+          [
+            18.354883212680168,
+            49.68136738086594
+          ],
+          [
+            18.354802408519276,
+            49.68135255582883
+          ],
+          [
+            18.354782854530292,
+            49.68134895285547
+          ],
+          [
+            18.35482438290712,
+            49.68125468969041
+          ],
+          [
+            18.35486199548702,
+            49.68126163283698
+          ],
+          [
+            18.35506387219282,
+            49.68129918415893
+          ],
+          [
+            18.35502267894367,
+            49.68139301466631
+          ]
+        ]
+      ],
+      "areaM2": 196.28090000070515,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Krátká 1358, Frýdek-Místek (Frýdek), SO20195389, BU.2439282, ADR 20431406, map BU.29274991, IoU 0.92617. Krátká 1358, SO20195389. Veřejný pohled 09/2025 CqYi30IA_SSe4fsKSqj6EQ (49.6814569,18.3548565, směr 155.19°, rovný pohled a pohled vzhůru; č.p. 1358 přímo viditelné). Severní fasáda šedá s lososovými krajními a horním pásem i středovým vystouplým schodišťovým polem; čtyři pravidelné řady šesti okenních skupin po stranách (krajní trojdílná, prostřední dvojdílná, úzká jednodílná), tři středová posunutá dvojdílná okna. Tři drobné veřejně viditelné zasklené soklové plochy, hnědý sokl, šedý mírně šikmý architektonický přístřešek (přesah .83m). Spodní oranžový obdélník pouze neprůhledná barevná hmota bez přístupových detailů. Nativní plochá střecha. Neověřená zadní a boční průčelí neutrální, pouze veřejná architektura; před implementací ověřit aktuální fasády, barvy, umístění a kolize přístřešku; zachovat přesnější legacy. Nativních DMP 789 paprsků: P90 všech 0.085231 m, max 0.336426 m, nízkých 0; vyšší návraty P90 0.085231 m max 0.336426 m; 59 kontrol otvorů či neprůhledných architektonických polí, 1320 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20195389-kratka-1358-studie-v1.glb.gz",
+      "compressedSHA256": "e50bc6fb823da73702f1392d433a3c48615c50da5429a6bddfe894998242b146",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274991",
+        "iou": 0.9261722747950536
+      },
+      "addressAliases": [
+        "1358"
+      ],
+      "releaseGate": "BLOCKED_1358_CANOPY_UNVERIFIED_FACADES_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

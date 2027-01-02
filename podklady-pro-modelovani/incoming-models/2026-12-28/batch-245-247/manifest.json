@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025/April 2019 (explicitly historical in mixed studies) public Street View + official orthophoto",
+  "batch": "batch-245-247",
+  "models": [
+    {
+      "modelId": "BP-20204086",
+      "file": "modely/BP-20204086-bavlnarska-2525-studie-v1.glb",
+      "version": 1,
+      "address": "Bavlnářská 2525, Frýdek-Místek (Frýdek)",
+      "so": "20204086",
+      "am": "20440197",
+      "bu": "BU.1800627",
+      "fingerprintSHA256": "fbe3f368f0737b451eeebde9f4454e126bea7a3e1f80e8b57e032f2b4edf50a1",
+      "bytes": 1201792,
+      "pivotWGS84": [
+        18.358509490042152,
+        49.677508656550515
+      ],
+      "kotvaBpv": 298.5023498535156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358412077468518,
+            49.67758214683709
+          ],
+          [
+            18.358365710716534,
+            49.67748259534982
+          ],
+          [
+            18.35845629307126,
+            49.67746511156065
+          ],
+          [
+            18.358474872877913,
+            49.67746126131145
+          ],
+          [
+            18.35850213181525,
+            49.67745590348969
+          ],
+          [
+            18.358522564912125,
+            49.67745170404286
+          ],
+          [
+            18.35856737868797,
+            49.67744289071493
+          ],
+          [
+            18.358606885265278,
+            49.67743531931497
+          ],
+          [
+            18.358653275870655,
+            49.67753469153034
+          ],
+          [
+            18.35855511878401,
+            49.67755374381621
+          ],
+          [
+            18.35854651916292,
+            49.67755570692921
+          ],
+          [
+            18.358522690659672,
+            49.67756035118778
+          ],
+          [
+            18.35851614092826,
+            49.67756152476138
+          ],
+          [
+            18.358412077468518,
+            49.67758214683709
+          ]
+        ]
+      ],
+      "areaM2": 209.97630000091107,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Bavlnářská 2525, Frýdek-Místek (Frýdek), SO20204086, BU.1800627, ADR 20440197, map BU.29275767, IoU 0.93216. Google Street View (pouze veřejné datované pohledy): 09/2025 WxrdmFBM4FWrTOGL0i3PDw [49.6773069,18.3584827] h352/pitch7, tOeriPDPqPNpZL0M3c1bJA [49.6773331,18.3583438] h50/pitch6 a qygYiFiILdOGaNy6T0htuQ [49.6772516,18.3587574] h0: pět řad s mátově bílým horizontálně profilovaným pláštěm, bílým centrálním páskem, tři obytné okenní skupiny, pět východních prostorových lodžií s bílými neprůhlednými výplněmi, lososově tmavý sokl a několik spodních obdélníků. Doložený současný předek; některé detaily zakryté, přibližné rozměry. Severní 2024 mnu6tnZ5eW_-PI0Jqa3aug [49.6778363,18.358457] h180 a 2025 5rcVeeN4H1qsesF7v6dElQ [49.6778523,18.3583776] h180 zakryté, 2019 o9xlX2zo2rAXUPAxEEYaiA [49.6778286,18.358352] h180 ukazuje starší boční/severní barevný plášť, nikoli jistý nový stav. Zadní a vedlejší fasády neutrální. NEIMPORTOVAT jednotlivě. Trojice 2525/2526/2527: tři samostatné právní GLB. Dvě společné hrany 11,548411 a 11,546536 m; 216/216 stěnových a 72/72 střešních kontrol, max vzdálenost stěny .000001083 m, střešní výškový rozdíl .009399/.010193 m, vzájemný projekční překryv nejvýše .000014746 m², geodetická téměř souvislá střecha. Společný import až po nezávislé současné revizi průčelí, střešních spojů a skutečného osazení. 843 nativních DMP paprsků: P90 všech 0.102348 m, max 0.177654 m, nízkých 0; vyšší návraty P90 0.102348 m max 0.177654 m. 69 kontrol otvorů, 1155 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204086-bavlnarska-2525-studie-v1.glb.gz",
+      "compressedSHA256": "acaca4e9f6f6b2f4f6af6e1ab3180b5e99cb179f761a4c30936db11e2a80ba97",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275767",
+        "iou": 0.9321610314520747
+      },
+      "addressAliases": [
+        "2525"
+      ],
+      "releaseGate": "BLOCKED_2525_TRIPLE_JOIN_REAR_SOURCE",
+      "pairedWith": [
+        "BP-20204094",
+        "BP-20204108"
+      ]
+    },
+    {
+      "modelId": "BP-20204094",
+      "file": "modely/BP-20204094-bavlnarska-2526-studie-v1.glb",
+      "version": 1,
+      "address": "Bavlnářská 2526, Frýdek-Místek (Frýdek)",
+      "so": "20204094",
+      "am": "20440201",
+      "bu": "BU.2437753",
+      "fingerprintSHA256": "e6479e089a1133949b4717041907aa4ddf10551f1fe0e48adec373eba876bc86",
+      "bytes": 1104148,
+      "pivotWGS84": [
+        18.358750736945176,
+        49.677461506698975
+      ],
+      "kotvaBpv": 298.48175048828125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358762023843923,
+            49.67751333443615
+          ],
+          [
+            18.358758317248103,
+            49.67751403282436
+          ],
+          [
+            18.35875447259305,
+            49.67751472361642
+          ],
+          [
+            18.358653275870655,
+            49.67753469153034
+          ],
+          [
+            18.358606885265278,
+            49.67743531931497
+          ],
+          [
+            18.358695948799294,
+            49.67741775178154
+          ],
+          [
+            18.358707356391037,
+            49.67741558222601
+          ],
+          [
+            18.358714355392692,
+            49.67741416266418
+          ],
+          [
+            18.3587416142777,
+            49.677408804786666
+          ],
+          [
+            18.358761551217334,
+            49.677405209630464
+          ],
+          [
+            18.358847932995975,
+            49.67738794559908
+          ],
+          [
+            18.358894611865153,
+            49.67748724332298
+          ],
+          [
+            18.35879427872854,
+            49.67750698816826
+          ],
+          [
+            18.358785864007466,
+            49.67750860054027
+          ],
+          [
+            18.358787501780483,
+            49.67751202926163
+          ],
+          [
+            18.35876366161544,
+            49.67751676315785
+          ],
+          [
+            18.358762023843923,
+            49.67751333443615
+          ]
+        ]
+      ],
+      "areaM2": 210.6452000010082,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Bavlnářská 2526, Frýdek-Místek (Frýdek), SO20204094, BU.2437753, ADR 20440201, map BU.29275768, IoU 0.93269. Google Street View (pouze veřejné datované pohledy): 09/2025 qygYiFiILdOGaNy6T0htuQ [49.6772516,18.3587574] h0, WxrdmFBM4FWrTOGL0i3PDw h352: starší béžově šedá omítka a horní lodžie u obou spojů. 04/2019 EgRwIACgg6gSthZn6ow3BA [49.6772541,18.3587603] h0 dokládá obě pětiřadé boční zapuštěné lodžie, dva obytné okenní sloupce a středová užší pole; datum starší, aktuálně zakryté stromem. Současné dolní detaily bez jistoty nelze vydávat za ověřené. Vlastní zdrojový model nese status MIXED_DATE_SOURCE_ONLY; NEIMPORTOVAT jako současnou kompletní fasádu nebo samostatně. Trojice 2525/2526/2527: tři samostatné právní GLB. Dvě společné hrany 11,548411 a 11,546536 m; 216/216 stěnových a 72/72 střešních kontrol, max vzdálenost stěny .000001083 m, střešní výškový rozdíl .009399/.010193 m, vzájemný projekční překryv nejvýše .000014746 m², geodetická téměř souvislá střecha. Společný import až po nezávislé současné revizi průčelí, střešních spojů a skutečného osazení. 840 nativních DMP paprsků: P90 všech 0.078255 m, max 16.131741 m, nízkých 1; vyšší návraty P90 0.078255 m max 9.751759 m. 65 kontrol otvorů, 1154 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204094-bavlnarska-2526-studie-v1.glb.gz",
+      "compressedSHA256": "7e30a1039815ff4c58fd08f43da0b27d2271fcb5383574d4551d316358ce86e9",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275768",
+        "iou": 0.9326878742525311
+      },
+      "addressAliases": [
+        "2526"
+      ],
+      "releaseGate": "BLOCKED_2526_HISTORICAL_2019_CURRENT_REVIEW",
+      "pairedWith": [
+        "BP-20204086",
+        "BP-20204108"
+      ]
+    },
+    {
+      "modelId": "BP-20204108",
+      "file": "modely/BP-20204108-bavlnarska-2527-studie-v1.glb",
+      "version": 1,
+      "address": "Bavlnářská 2527, Frýdek-Místek (Frýdek)",
+      "so": "20204108",
+      "am": "20440219",
+      "bu": "BU.2410731",
+      "fingerprintSHA256": "f7044d9ca51f2ab4a92dfd902374cf5dd911f59def72c869ab51fb3f59a8b4e8",
+      "bytes": 1103324,
+      "pivotWGS84": [
+        18.35899252385267,
+        49.677413966436276
+      ],
+      "kotvaBpv": 298.5819396972656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358894611865153,
+            49.67748724332298
+          ],
+          [
+            18.358847932995975,
+            49.67738794559908
+          ],
+          [
+            18.358934843537888,
+            49.677370891064875
+          ],
+          [
+            18.358953261801656,
+            49.67736721232129
+          ],
+          [
+            18.358980808457375,
+            49.67736177999123
+          ],
+          [
+            18.35900089512444,
+            49.677358102801406
+          ],
+          [
+            18.359090419374013,
+            49.67734019940078
+          ],
+          [
+            18.359136799156932,
+            49.67743966101502
+          ],
+          [
+            18.35903075656898,
+            49.677460535655946
+          ],
+          [
+            18.359024621040156,
+            49.67746173204527
+          ],
+          [
+            18.359026258828198,
+            49.67746516076336
+          ],
+          [
+            18.359002292355314,
+            49.67746979752366
+          ],
+          [
+            18.359000792627825,
+            49.67746637640108
+          ],
+          [
+            18.358993655568067,
+            49.677467788384185
+          ],
+          [
+            18.358894611865153,
+            49.67748724332298
+          ]
+        ]
+      ],
+      "areaM2": 211.71995000024086,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Bavlnářská 2527, Frýdek-Místek (Frýdek), SO20204108, BU.2410731, ADR 20440219, map BU.29275769, IoU 0.93268. Google Street View (pouze veřejné datované pohledy): 09/2025 qygYiFiILdOGaNy6T0htuQ h0 a KXvTZDvoQnFXBsSGQH0SHQ [49.6772013,18.3590261] h345/pitch6 potvrzují teplou šedobéžovou omítku, část horních západních lodžií a pravidelné bílé skupiny. DOPLŇKOVÝ HISTORICKÝ POHLED 04/2019 EgRwIACgg6gSthZn6ow3BA h0 a OtNYUp1NZMnbc0aUWweaDA [49.6772008,18.3590281] h345 ukazuje krajní východní lodžie a několik dalších otvorů. Pracovní pětiřadé pole se dvěma bočními lodžiovými pásy je mix dubna 2019 a 2025, nikoli potvrzená současná fasáda; nové zasklení a spodní stav ověř. Zadní/boční plochy neutrální; NEIMPORTOVAT před novým veřejným zdrojem ani jednotlivě. Trojice 2525/2526/2527: tři samostatné právní GLB. Dvě společné hrany 11,548411 a 11,546536 m; 216/216 stěnových a 72/72 střešních kontrol, max vzdálenost stěny .000001083 m, střešní výškový rozdíl .009399/.010193 m, vzájemný projekční překryv nejvýše .000014746 m², geodetická téměř souvislá střecha. Společný import až po nezávislé současné revizi průčelí, střešních spojů a skutečného osazení. 849 nativních DMP paprsků: P90 všech 0.118835 m, max 16.261955 m, nízkých 7; vyšší návraty P90 0.118050 m max 0.291954 m. 65 kontrol otvorů, 1146 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204108-bavlnarska-2527-studie-v1.glb.gz",
+      "compressedSHA256": "80a82e879e3fdf76fb3b38e8dd594005fa93edd76b5cafadb9be307a2e097124",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275769",
+        "iou": 0.9326839589110258
+      },
+      "addressAliases": [
+        "2527"
+      ],
+      "releaseGate": "BLOCKED_2527_HISTORICAL_2019_CURRENT_REVIEW",
+      "pairedWith": [
+        "BP-20204086",
+        "BP-20204094"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 317,
+  "models": [
+    {
+      "modelId": "BP-20198850",
+      "file": "modely/BP-20198850-nove-dvory-kamenec-1960-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 1960, Frýdek-Místek (Frýdek)",
+      "so": "20198850",
+      "am": "20434880",
+      "bu": "BU.2435095",
+      "fingerprintSHA256": "bd5b55d6aa181b59399fc1fcafd825510aacde117da06e10a1a9a2c46fde0eaa",
+      "bytes": 962988,
+      "pivotWGS84": [
+        18.378206628072004,
+        49.67901135662761
+      ],
+      "kotvaBpv": 309.9490661621094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.378132321264957,
+            49.67896239708478
+          ],
+          [
+            18.378300481553506,
+            49.67898019284206
+          ],
+          [
+            18.378280278290305,
+            49.67906056292438
+          ],
+          [
+            18.37821884472361,
+            49.6790539449212
+          ],
+          [
+            18.37813304545267,
+            49.67904436622474
+          ],
+          [
+            18.378112751696822,
+            49.67904217029913
+          ],
+          [
+            18.378128262239226,
+            49.67897967918154
+          ],
+          [
+            18.378132321264957,
+            49.67896239708478
+          ]
+        ]
+      ],
+      "areaM2": 110.77200000127411,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 1960, Frýdek-Místek (Frýdek), SO20198850, BU.2435095, ADR 20434880, map OB.114880037, IoU 0.90156. Street View 09/2025 UkzQGfRgXvETyL5tVxHbvA (49.6788903,18.3781686; h0, pitch6). Jižní bílá fasáda s keramickou hnědou sedlovou střechou, výrazný středový sedlový vikýř, dva spodní prosklené otvory a horní okno, hnědý sokl a jedno střešní prosklené pole. Ostatní fasády neutrální. Vedlejší hmota mimo vlastní WFS není součástí; nativní nízké krajní návraty P90 všech >1m. Výslovně neověřeno 1:1, další geometrická revize nezbytná. Nativních DMP 442 paprsků: P90 všech 1.243282 m, max 9.453789 m, nízkých 38; vyšší návraty P90 0.704993 m max 2.220917 m; 5 kontrol otvorů či neprůhledných architektonických polí, 220 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198850-nove-dvory-kamenec-1960-studie-v1.glb.gz",
+      "compressedSHA256": "de736b38177f746664ecdb5771ff455373de6b73a89bdc6e38703d3743e94c36",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880037",
+        "iou": 0.9015579404754307
+      },
+      "addressAliases": [
+        "1960"
+      ],
+      "releaseGate": "BLOCKED_1960_NATIVE_EDGE_HEIGHT_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY"
+    }
+  ]
+}

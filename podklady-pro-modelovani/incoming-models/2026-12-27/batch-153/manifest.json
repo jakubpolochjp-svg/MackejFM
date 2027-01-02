@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 153,
+  "models": [
+    {
+      "modelId": "BP-20209436",
+      "file": "modely/BP-20209436-novodvorska-row-composite-3068-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3068/3069/3070/3071, Frýdek-Místek (Frýdek)",
+      "so": "20209436",
+      "am": "20445547",
+      "bu": "BU.2421708",
+      "fingerprintSHA256": "382a05c94c390b99bc3bc1b6d7929209332b7784adda4a0d835b785048e42909",
+      "bytes": 1840784,
+      "pivotWGS84": [
+        18.36518727224275,
+        49.6790895014705
+      ],
+      "kotvaBpv": 302.72491455078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36479731173056,
+            49.679199173337715
+          ],
+          [
+            18.364803254290848,
+            49.679218629169206
+          ],
+          [
+            18.364752910301277,
+            49.679225065588874
+          ],
+          [
+            18.36474696776004,
+            49.6792056097548
+          ],
+          [
+            18.364628612338112,
+            49.67922066950183
+          ],
+          [
+            18.364598490298487,
+            49.67912120220882
+          ],
+          [
+            18.36471996477718,
+            49.67910568232704
+          ],
+          [
+            18.364714010568203,
+            49.679086316079484
+          ],
+          [
+            18.364764918374306,
+            49.679079820443306
+          ],
+          [
+            18.364770872602463,
+            49.67909918668828
+          ],
+          [
+            18.365005326892284,
+            49.67906930372472
+          ],
+          [
+            18.364999510640168,
+            49.67904994508039
+          ],
+          [
+            18.3650504300652,
+            49.67904335973099
+          ],
+          [
+            18.365056234641763,
+            49.67906280796202
+          ],
+          [
+            18.36517304745492,
+            49.67904784348792
+          ],
+          [
+            18.365168293760448,
+            49.67903206230508
+          ],
+          [
+            18.365289629772793,
+            49.67901653424435
+          ],
+          [
+            18.365287176002187,
+            49.67899591671906
+          ],
+          [
+            18.365334732747428,
+            49.678990590141005
+          ],
+          [
+            18.365340675494,
+            49.67901004594644
+          ],
+          [
+            18.36557570465326,
+            49.6789800130167
+          ],
+          [
+            18.365569761817707,
+            49.678960557223135
+          ],
+          [
+            18.36562094550766,
+            49.67895407639124
+          ],
+          [
+            18.36562675029835,
+            49.678973524594184
+          ],
+          [
+            18.365743976916498,
+            49.678958582314955
+          ],
+          [
+            18.3657707833121,
+            49.67903233133501
+          ],
+          [
+            18.365774089470236,
+            49.67905813890396
+          ],
+          [
+            18.365652489075575,
+            49.679073562701106
+          ],
+          [
+            18.36565843195758,
+            49.679093018489425
+          ],
+          [
+            18.36560808820981,
+            49.67909945527646
+          ],
+          [
+            18.365602145346852,
+            49.67907999948554
+          ],
+          [
+            18.365367277180788,
+            49.679109860878086
+          ],
+          [
+            18.36537308189019,
+            49.67912930909255
+          ],
+          [
+            18.365322887826373,
+            49.67913566375611
+          ],
+          [
+            18.365316933377137,
+            49.679116297540006
+          ],
+          [
+            18.365199994076296,
+            49.67913116497981
+          ],
+          [
+            18.365204977142,
+            49.67914731969449
+          ],
+          [
+            18.36508379054035,
+            49.67916276566693
+          ],
+          [
+            18.365089744903816,
+            49.67918213189472
+          ],
+          [
+            18.365039400989563,
+            49.67918856843743
+          ],
+          [
+            18.36503345833985,
+            49.679169112617885
+          ],
+          [
+            18.36479731173056,
+            49.679199173337715
+          ]
+        ]
+      ],
+      "areaM2": 1021.713449998316,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní veřejný exteriér. SO20209436, Novodvorská 3068/3069/3070/3071 čtyři adresní místa, jediný právní GLB. Září 2025 Ce4FMVFZyj2UiDJUdWHtMQ h180 a 0bUuiTPJlPTDx3l_pPoFZg h165: čtyři moduly s hrubou šedo-béžovou omítkou, broskvové stupňované pásy, 4 běžné okenní osy na modul (2 z každé strany), osm obytných řad, 7 posunutých oken v každém užším schodišťovém pásu; bílé dělené rámy, hnědý sokl s vodorovnými okny, tenká nízká veřejná stříška u každého modulu, bez funkčních vstupů. Bez lodžií na doložené severní straně. Zadní pokusy 49.67886/18.36518 bez Street View, 49.67844/18.36535 ul5zoVbk8K8IuMm3Xl3QVQ h0 zakryto jinými domy, zadní a boční plochy ponechány neutrální. Čtyři samostatné nativní střešní bloky 27.1–27.22 m, 4090 nativních paprsků bez miss, P90 0.211, max 24.990 m (hrany a zem pod tenkými projekcemi), zvýšené prefit P90 .188 m; nízké doložené stříšky 2.7 m podle fotografie, ostatní projekce neutrální. 472 Blender kontrol otvorů, šest renderů, bez koplanárního překryvu. Žádné interiéry, osobní či funkční přístupové nebo bezpečnostní prvky. Všechny čtyři mapové díly nutné skrývat a obnovovat společně; WebGL zatím neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209436-novodvorska-row-composite-3068-studie-v1.glb.gz",
+      "compressedSHA256": "e3a9216602ce6cdf889bb7daaac9a1e963bfb54ad6dad94e97c1e57fc715601a",
+      "mapPreflight": {
+        "status": "composite_verified_hold_game_adapter",
+        "ids": [
+          "OB.91708517",
+          "OB.91708617",
+          "OB.91708567",
+          "OB.91708355"
+        ],
+        "unionIoU": 0.9500457183205702,
+        "sourceCoverage": 0.9739680485721862,
+        "mapCoverage": 0.9747983456849522,
+        "foreignOverlaps": []
+      },
+      "addressAliases": [
+        "3068",
+        "3069",
+        "3070",
+        "3071"
+      ],
+      "adrAliases": [
+        "20445547",
+        "20445555",
+        "20445563",
+        "20445571"
+      ]
+    }
+  ]
+}

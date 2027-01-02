@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 114,
+  "models": [
+    {
+      "modelId": "BP-20191189",
+      "file": "modely/BP-20191189-sadova-618-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 618, Frýdek-Místek (Frýdek)",
+      "so": "20191189",
+      "am": "20427182",
+      "bu": "BU.1824184",
+      "fingerprintSHA256": "e07e9725185590322a76fa133f270fc594e17185c66ef54e340c1e243b95be66",
+      "bytes": 1079156,
+      "pivotWGS84": [
+        18.362936836466826,
+        49.68209961480448
+      ],
+      "kotvaBpv": 301.5936584472656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362947131299862,
+            49.68218764127919
+          ],
+          [
+            18.36289251759425,
+            49.68218202192754
+          ],
+          [
+            18.362811005427496,
+            49.682173660420396
+          ],
+          [
+            18.36285040221951,
+            49.68200402449643
+          ],
+          [
+            18.363061575883663,
+            49.68202474808615
+          ],
+          [
+            18.363052756523913,
+            49.682064596963016
+          ],
+          [
+            18.363039271294095,
+            49.68212846175305
+          ],
+          [
+            18.36302329376756,
+            49.68219543787512
+          ],
+          [
+            18.362947131299862,
+            49.68218764127919
+          ]
+        ]
+      ],
+      "areaM2": 296.3725999988969,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 618, Frýdek-Místek, samostatný právní objekt SO20191189. Sadová 618, veřejná obchodní/kancelářská budova Kanlux. Aktuální obchodní identita potvrzena oficiální https://www.kanlux.com/cz/kontakt, veřejný uliční exteriér 09/2025 gr0j-eIXQMjDOrcgrFAhJQ h140 a 07/2023 e6PuNxnCAK9WLs6fvb7VCg h140/h180 (podrobnější bok, současný vzhled dílčím novějším pohledem potvrzen). Zašedlá krémová fasáda, tři světle zelené horizontální pruhy a dva úzké okenní pásy, horní neprůhledné tmavé zasklení pod plochým přesahem střechy. Západní veřejně pozorované dvě řady po šesti okenních skupinách, částečně tmavé clony jako neprůhledná architektura; na jihu pouze dílčí viditelné okenní skupiny z 09/2025 BhX7L7-Kioc1nmyxIX8PSw. Vlastní zjednodušené typografické označení Kanlux, nikoli fotografie. DMP nativní sklon střechy, skutečný právní půdorys, kontrola nulového přesahu do nejbližšího sousedního právního 48989479. Neověřený východ neutrální, pouze veřejný exteriér bez přístupových, provozních či bezpečnostních detailů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 51 paprsků otvorů po Blender reimportu, 1186 nativních DMP paprsků bez miss, P90 0.085m/max 0.276m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191189-sadova-618-studie-v1.glb.gz",
+      "compressedSHA256": "be79b34fb4e6c929256316eabfeb90cd7c4bcb593ea0fb6d9e68c3ab3ff8e199",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91729959",
+        "iou": 0.94271
+      }
+    },
+    {
+      "modelId": "BP-20191201",
+      "file": "modely/BP-20191201-sadova-620-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 620, Frýdek-Místek (Frýdek)",
+      "so": "20191201",
+      "am": "20427204",
+      "bu": "BU.2431868",
+      "fingerprintSHA256": "37dde7ec9590a57098c42983120d04a4550e6f1e8cfa13db78a460ea9c6c3b79",
+      "bytes": 1039204,
+      "pivotWGS84": [
+        18.362655386056243,
+        49.68215353418502
+      ],
+      "kotvaBpv": 301.17694091796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362722738600976,
+            49.682111600286404
+          ],
+          [
+            18.36271089145726,
+            49.682200188498555
+          ],
+          [
+            18.362695013080707,
+            49.68219931548802
+          ],
+          [
+            18.36264331766852,
+            49.68219584157752
+          ],
+          [
+            18.36264100567699,
+            49.68220609115659
+          ],
+          [
+            18.362607788621293,
+            49.682203813663534
+          ],
+          [
+            18.36260946642911,
+            49.68219416084115
+          ],
+          [
+            18.362590400681764,
+            49.68219320280057
+          ],
+          [
+            18.362601363431747,
+            49.68210393433723
+          ],
+          [
+            18.362722738600976,
+            49.682111600286404
+          ]
+        ]
+      ],
+      "areaM2": 89.53595000006754,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 620, Frýdek-Místek, samostatný právní objekt SO20191201. Sadová 620, veřejné pohledy 09/2025 gr0j-eIXQMjDOrcgrFAhJQ h140, 07/2023 e6PuNxnCAK9WLs6fvb7VCg h180 (stejná barevnost po obnově). Světle zelená omítka, šedý sokl, polovalbová tmavě hnědá střecha s doloženým komínem, horní dvě bílá křídlová okna a dvě malá dole, nižší přední právní výstupek se dvěma dvojitými okny a samostatnou malou valbičkou, 2 západní okenní skupiny a jedno východní. Nižší výstupek zachován podle skutečného veřejného vzhledu, DMP místy zemní návrat při okraji. Žádné nedoložené zadní prvky, sousední garáž mimo právní půdorys a interiér zůstávají mimo model. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 13 paprsků otvorů po Blender reimportu, 364 nativních DMP paprsků bez miss, P90 0.293m/max 6.506m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191201-sadova-620-studie-v1.glb.gz",
+      "compressedSHA256": "3290799dfcac7bb4555cb4b54ac35bfd1041ae588a5f6477f3e2b15b8467178a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730733",
+        "iou": 0.89498
+      }
+    },
+    {
+      "modelId": "BP-20191243",
+      "file": "modely/BP-20191243-sadova-624-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 624, Frýdek-Místek (Frýdek)",
+      "so": "20191243",
+      "am": "20427247",
+      "bu": "BU.2428973",
+      "fingerprintSHA256": "052568eb281ba313e7847b7879a9fe5f3088611b9e02d1b734f16551a24594eb",
+      "bytes": 1039888,
+      "pivotWGS84": [
+        18.36219377951157,
+        49.68213176576567
+      ],
+      "kotvaBpv": 300.99530029296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36226409673664,
+            49.68208078837796
+          ],
+          [
+            18.362245930323002,
+            49.68219113601104
+          ],
+          [
+            18.362134657738668,
+            49.682183844611934
+          ],
+          [
+            18.362138582182475,
+            49.682156990743174
+          ],
+          [
+            18.362140346658368,
+            49.68214454548959
+          ],
+          [
+            18.362120085088634,
+            49.68214316068859
+          ],
+          [
+            18.36211015556269,
+            49.682142524469306
+          ],
+          [
+            18.362114283603653,
+            49.68211198227527
+          ],
+          [
+            18.36214374921603,
+            49.6821142341007
+          ],
+          [
+            18.36214948725969,
+            49.6820734939637
+          ],
+          [
+            18.36226409673664,
+            49.68208078837796
+          ]
+        ]
+      ],
+      "areaM2": 108.30189999945873,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 624, Frýdek-Místek, samostatný právní objekt SO20191243. Sadová 624, veřejné 09/2025 qY3U4NrMEHx5YXFmJfGT_g h180 a t6WUsvdT7tprNS9_QyjWvA h218, modrá severní štítová omítka, šedá spodní západní plocha, tmavý sokl, 1 horní a 2 dolní bílé dvojité okenní skupiny, šedý východní bok s dvěma úzkými okny a skutečný vyšší příčný štít s oknem. Nativní DMP .5m vykazuje výškový schod nízkých západních hmot; pracovní obálka se samostatnými nižšími střechami, přesná skladba neověřeného zadního západního křídla nepotvrzena. Nezapočítána přilehlá uliční šedá garáž mimo tento právní půdorys. Neověřené strany neutrální, žádné interiérové, provozní nebo bezpečnostní detaily. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 9 paprsků otvorů po Blender reimportu, 435 nativních DMP paprsků bez miss, P90 0.836m/max 7.245m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191243-sadova-624-studie-v1.glb.gz",
+      "compressedSHA256": "fcd3a57a83772488ddca113e939a113c8468b4ecfe04d73c1e1438b20bfaa239",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91729979",
+        "iou": 0.90798
+      }
+    }
+  ]
+}

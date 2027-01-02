@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 314,
+  "models": [
+    {
+      "modelId": "BP-94777128",
+      "file": "modely/BP-94777128-nove-dvory-kamenec-3801-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3801, Frýdek-Místek (Frýdek)",
+      "so": "94777128",
+      "am": "78567629",
+      "bu": "BU.432499",
+      "fingerprintSHA256": "54b80a762f82d4cc30b5f040eb2b2c5ab0faa23de1bb1f43e8b6745b78c6f61a",
+      "bytes": 871072,
+      "pivotWGS84": [
+        18.375982249454047,
+        49.67863279891423
+      ],
+      "kotvaBpv": 308.7286071777344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.376002444080395,
+            49.678671132601664
+          ],
+          [
+            18.375911274015447,
+            49.6786728972969
+          ],
+          [
+            18.375907115090477,
+            49.67859597284009
+          ],
+          [
+            18.376053301264605,
+            49.678592444698204
+          ],
+          [
+            18.37605435145463,
+            49.67861533073218
+          ],
+          [
+            18.37605713758873,
+            49.678669712359074
+          ],
+          [
+            18.376002444080395,
+            49.678671132601664
+          ]
+        ]
+      ],
+      "areaM2": 90.58260000032469,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3801, Frýdek-Místek (Frýdek), SO94777128, BU.432499, ADR 78567629, map OB.654058817, IoU 0.90357. Street View 09/2025 GsWB-lXSNqRmqgVaScBW0A (49.6784368,18.3760133; h0, pitch6) a grykd07ZzGZ9D1CSWs8M2g (49.6788405,18.3759654; h180, pitch6). Samostatná běžná světlá obytná architektura s temnou taškovou sedlovou střechou, širokým jižním mělkým vikýřem se dvěma okenními skupinami a omezeně viditelným severním pláštěm. Kvůli vegetaci dolní partie nejsou ověřeny; vedlejší uliční stavby mimo WFS se nepřipojují. Nativních DMP 363 paprsků: P90 všech 0.454274 m, max 5.215187 m, nízkých 4; vyšší návraty P90 0.443385 m max 1.607300 m; 4 kontrol otvorů či neprůhledných architektonických polí, 182 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-94777128-nove-dvory-kamenec-3801-studie-v1.glb.gz",
+      "compressedSHA256": "09f2e253114e99894b7fbeb216fc1dbba218b1b7c5a4c17e612240c653a6627d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.654058817",
+        "iou": 0.9035679906784361
+      },
+      "addressAliases": [
+        "3801"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025/July 2023 public Street View + official orthophoto",
+  "batch": "batch-230-231",
+  "models": [
+    {
+      "modelId": "BP-20199392",
+      "file": "modely/BP-20199392-dr-petra-2015-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. Petra 2015, Frýdek-Místek (Frýdek)",
+      "so": "20199392",
+      "am": "20435428",
+      "bu": "BU.2424206",
+      "fingerprintSHA256": "897c7d1192aae6d0617ab20b1d266e7b1e383bd2347aba0ea4ab8872eedbb753",
+      "bytes": 1281416,
+      "pivotWGS84": [
+        18.36579017385268,
+        49.67558816541079
+      ],
+      "kotvaBpv": 301.3684997558594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36571625136659,
+            49.67554664985663
+          ],
+          [
+            18.36583563707716,
+            49.67556837058399
+          ],
+          [
+            18.36586497750831,
+            49.67557368270338
+          ],
+          [
+            18.36589699719417,
+            49.675579773695155
+          ],
+          [
+            18.365881144960326,
+            49.67561707058669
+          ],
+          [
+            18.36586307597482,
+            49.67561382168443
+          ],
+          [
+            18.36585981477219,
+            49.675621763327165
+          ],
+          [
+            18.365815866138803,
+            49.67561438506255
+          ],
+          [
+            18.36580974803401,
+            49.675623974323976
+          ],
+          [
+            18.365691468897197,
+            49.675601231613825
+          ],
+          [
+            18.36571625136659,
+            49.67554664985663
+          ]
+        ]
+      ],
+      "areaM2": 80.50264999969701,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Dr. Petra 2015, Frýdek-Místek (Frýdek), SO20199392, BU.2424206, ADR 20435428, map OB.91708412, IoU 0.87908. Google Street View (pouze veřejné datované pohledy): WNYYTWSxdwb0oxRx2-2L_Q [49.6755946,18.3656206] h92 a YLaI2S_FuxWI4gMWQ7jlkw [49.6755143,18.3656555] h50 (září 2025), č.p. 2015 také čitelné na uliční fasádě. Šedá hrubá omítka, dvě spodní hnědá dvojitá okna a velký společný vikýř s jedním horním dvojitým oknem na této právní polovině, tmavá diamantová krytina a přibližně osazený doložený komín. Neviditelná zadní strana neutrální, vlastní nativní zadní nízký sklon. Podklad tvoří dvojici s 2016, NEIMPORTOVAT samostatně. Dvojice 2015/2016 má dva samostatné GLB, přesné legální hrany dohromady 11,147674 m (8,949106 + 2,198568 m). Oba segmenty dohromady 216/216 stěnových a 72/72 střešních kontrol; max odchylka společné stěny 0,000000465 m, vzájemný projekční překryv střech nejvýše 0,000002223 m². Přední střecha sdílí stejné geodetické roviny, zadní právní styk vykazuje rozdíl výšek až 2,645521 m. Nejde o potvrzenou skutečnou herní výšku, nezávisle ověř zadní střechy a oba importuj společně, nebo oba ponech ve stávající podobě. 322 nativních DMP paprsků: P90 všech 0.494228 m, max 2.544579 m, nízkých 0; vyšší návraty P90 0.494228 m max 2.544579 m. 6 kontrol otvorů, 226 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199392-dr-petra-2015-studie-v1.glb.gz",
+      "compressedSHA256": "7a1c04b37b594d410594c6ad0b2a5cebe685d7315f6eee5e7d3313e036dfc463",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708412",
+        "iou": 0.8790778378758597
+      },
+      "addressAliases": [
+        "2015"
+      ],
+      "releaseGate": "BLOCKED_PAIR_2015_2016_SAME_SEAM_AND_REAR_ROOF",
+      "pairedWith": [
+        "BP-20199406"
+      ]
+    },
+    {
+      "modelId": "BP-20199406",
+      "file": "modely/BP-20199406-dr-petra-2016-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. Petra 2016, Frýdek-Místek (Frýdek)",
+      "so": "20199406",
+      "am": "20435436",
+      "bu": "BU.2442006",
+      "fingerprintSHA256": "b5c767e925a898fe6a5108d3890b9acc2f23a18c0914980d5dccfa8f85a06171",
+      "bytes": 984512,
+      "pivotWGS84": [
+        18.36579424947655,
+        49.67553340787566
+      ],
+      "kotvaBpv": 301.0687255859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36571625136659,
+            49.67554664985663
+          ],
+          [
+            18.365740825570793,
+            49.6754925980416
+          ],
+          [
+            18.365860335268078,
+            49.6755154985825
+          ],
+          [
+            18.365853007930923,
+            49.67553115716305
+          ],
+          [
+            18.36584603854603,
+            49.675546203792734
+          ],
+          [
+            18.36586189863073,
+            49.67554933129403
+          ],
+          [
+            18.365875182448104,
+            49.6755519562689
+          ],
+          [
+            18.365871114053242,
+            49.67556075586763
+          ],
+          [
+            18.36586497750831,
+            49.67557368270338
+          ],
+          [
+            18.36583563707716,
+            49.67556837058399
+          ],
+          [
+            18.36571625136659,
+            49.67554664985663
+          ]
+        ]
+      ],
+      "areaM2": 61.29699999966523,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Dr. Petra 2016, Frýdek-Místek (Frýdek), SO20199406, BU.2442006, ADR 20435436, map OB.91708583, IoU 0.86433. Google Street View (pouze veřejné datované pohledy): WNYYTWSxdwb0oxRx2-2L_Q [49.6755946,18.3656206] h92 a YLaI2S_FuxWI4gMWQ7jlkw [49.6755143,18.3656555] h50 (září 2025): druhá právní polovina č.p. 2016 s tmavší šedozelenou hrubou omítkou, červenohnědým cihlovým soklem, dvěma spodními hnědými dvojokny a jedním dvojoknem ve společném vikýři. Společná přední střešní rovina se 2015, zadní část má individuální nativní sklon; neviditelné strany neutrální. NEIMPORTOVAT samostatně. Dvojice 2015/2016 má dva samostatné GLB, přesné legální hrany dohromady 11,147674 m (8,949106 + 2,198568 m). Oba segmenty dohromady 216/216 stěnových a 72/72 střešních kontrol; max odchylka společné stěny 0,000000465 m, vzájemný projekční překryv střech nejvýše 0,000002223 m². Přední střecha sdílí stejné geodetické roviny, zadní právní styk vykazuje rozdíl výšek až 2,645521 m. Nejde o potvrzenou skutečnou herní výšku, nezávisle ověř zadní střechy a oba importuj společně, nebo oba ponech ve stávající podobě. 243 nativních DMP paprsků: P90 všech 0.436742 m, max 9.524406 m, nízkých 3; vyšší návraty P90 0.414613 m max 2.064079 m. 6 kontrol otvorů, 207 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199406-dr-petra-2016-studie-v1.glb.gz",
+      "compressedSHA256": "463ef593536104c853cb32c4f3c8bbd8f126abfc350f69fd89adce26eb4ff1f6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708583",
+        "iou": 0.8643267069510968
+      },
+      "addressAliases": [
+        "2016"
+      ],
+      "releaseGate": "BLOCKED_PAIR_2015_2016_SAME_SEAM_AND_REAR_ROOF",
+      "pairedWith": [
+        "BP-20199392"
+      ]
+    }
+  ]
+}

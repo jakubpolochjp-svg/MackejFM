@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 220,
+  "models": [
+    {
+      "modelId": "BP-20202628",
+      "file": "modely/BP-20202628-sadova-posta-2379-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 2379 (Česká pošta), Frýdek-Místek (Frýdek)",
+      "so": "20202628",
+      "am": "20438737",
+      "bu": "BU.2433151",
+      "fingerprintSHA256": "5b20528e19fbe81871ac7f03fe53dd96e96e633b486482981c901569d9fb4742",
+      "bytes": 1313368,
+      "pivotWGS84": [
+        18.35685738429982,
+        49.681646404738416
+      ],
+      "kotvaBpv": 298.466552734375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357372287146557,
+            49.681703699961375
+          ],
+          [
+            18.357318611526736,
+            49.68181326650835
+          ],
+          [
+            18.35720065853245,
+            49.68178899990101
+          ],
+          [
+            18.357146484060582,
+            49.681777897781
+          ],
+          [
+            18.3570362490387,
+            49.68175522873901
+          ],
+          [
+            18.357023150621437,
+            49.68178202891522
+          ],
+          [
+            18.35682638643863,
+            49.68174151414943
+          ],
+          [
+            18.356663219991898,
+            49.68170781084718
+          ],
+          [
+            18.35644872050131,
+            49.68166361238709
+          ],
+          [
+            18.356464089934924,
+            49.681630079550494
+          ],
+          [
+            18.356349331905886,
+            49.68160797299342
+          ],
+          [
+            18.356344040855554,
+            49.681606959930214
+          ],
+          [
+            18.35629655948251,
+            49.681597849949235
+          ],
+          [
+            18.35629140650454,
+            49.68159684448254
+          ],
+          [
+            18.356178546476837,
+            49.68157511290777
+          ],
+          [
+            18.35623620682634,
+            49.68147018746094
+          ],
+          [
+            18.356516079028903,
+            49.68152917305353
+          ],
+          [
+            18.356508195558188,
+            49.68154480062563
+          ],
+          [
+            18.35670515777507,
+            49.681583792930205
+          ],
+          [
+            18.3567236986624,
+            49.68158770074588
+          ],
+          [
+            18.356761735227366,
+            49.68159565914559
+          ],
+          [
+            18.356964040111745,
+            49.68163846409056
+          ],
+          [
+            18.357084707201327,
+            49.68166324125272
+          ],
+          [
+            18.357090158894106,
+            49.68164919425337
+          ],
+          [
+            18.35714593150947,
+            49.6816608355176
+          ],
+          [
+            18.357180617341555,
+            49.681593355284306
+          ],
+          [
+            18.357216286168583,
+            49.681523673319234
+          ],
+          [
+            18.357402823328364,
+            49.68156263213918
+          ],
+          [
+            18.357338436915583,
+            49.681696693997324
+          ],
+          [
+            18.357372287146557,
+            49.681703699961375
+          ]
+        ]
+      ],
+      "areaM2": 1361.8773499991973,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného architektonického exteriéru Sadová 2379, Česká pošta Frýdek-Místek 1. SO20202628 / BU.2433151 / AM20438737, map BU.29275653 IoU .95523; oficiální potvrzení identity https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/73801. Září 2025 p7-JH4n1HSC9CeSElo6saw [49.6818814,18.3567754] h180, a2c1HBYeoD4IoYYZPKTSsQ [49.6817847,18.3563203] h140, bgl52iTZQrSymjwlN52GHg [49.6819632,18.3571943] h218: uliční béžová křídla, střední výrazný hnědý cihelný obklad se 6 osami po 2 řadách oken, žlutá cedule POŠTA s vlastní typografií, dvě neprůhledné sklobetonové plochy, veřejná obecná prosklená architektonická plocha a sokl. Části křídel zakryté vegetací, jejich osy jsou zdrojově omezený pracovní odhad, další boky a zadní strana neutrální. Samostatné výškové střešní zóny podle nativní ortofoto a DMP (bez modelování technického vybavení, přístupových cest, zabezpečení, vnitřních prostor nebo provozu). 5445 DMP paprsků P90 všech .345155m max11.528145m, 184 nízkých návratů, vyšší P90 .286320m max6.082100m. 101 kontrol otvorů, 2371 tris, výstup v šesti renderech, žádný miss/coplanar overlap, střešní projekční mezera 3.1166e-5m². Nejde o zaměřenou 1:1 rekonstrukci, před importem nezávisle zkontrolovat významné nativní okrajové odchylky, výškové přechody i další fasády. Zachovat přesnější stávající vzhled; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202628-sadova-posta-2379-studie-v1.glb.gz",
+      "compressedSHA256": "b28dd4bc38ce5cb241e5955aec05bb3d7253ab096f4e9cf8e2acbd3be4ad48dd",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275653",
+        "iou": 0.95523
+      },
+      "addressAliases": [
+        "2379"
+      ],
+      "releaseGate": "BLOCKED_POSTA_NATIVE_EDGE_AND_FACADE_REVIEW"
+    }
+  ]
+}

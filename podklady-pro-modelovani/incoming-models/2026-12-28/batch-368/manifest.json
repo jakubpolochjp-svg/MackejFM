@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 368,
+  "models": [
+    {
+      "modelId": "BP-20201826",
+      "file": "modely/BP-20201826-tgm-2299-studie-v1.glb",
+      "version": 1,
+      "address": "tř. T. G. Masaryka 2299, Frýdek-Místek (Frýdek)",
+      "so": "20201826",
+      "am": "20437935",
+      "bu": "BU.2427223",
+      "fingerprintSHA256": "9b278eb1bd26858affade6d58eec8f1f645727c5974e97aeeb51b8431c61fb83",
+      "bytes": 1335248,
+      "pivotWGS84": [
+        18.355252067854334,
+        49.68188254700883
+      ],
+      "kotvaBpv": 296.7513732910156,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35512527548784,
+            49.68194421077259
+          ],
+          [
+            18.355110876721376,
+            49.681940530715046
+          ],
+          [
+            18.355183219334798,
+            49.68182224728702
+          ],
+          [
+            18.355212676824234,
+            49.68177775977662
+          ],
+          [
+            18.355392786173702,
+            49.68182439873279
+          ],
+          [
+            18.355293886065,
+            49.68198732942637
+          ],
+          [
+            18.35512527548784,
+            49.68194421077259
+          ]
+        ]
+      ],
+      "areaM2": 276.0207500003681,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj tř. T. G. Masaryka 2299, Frýdek-Místek (Frýdek), SO20201826, BU.2427223, ADR 20437935, map BU.29275583, IoU 0.93807. Veřejný Street View 09/2025 PR0mSFUInKG7LzmNrrWlbA (49.6818266,18.3555221), h270–292; NufKeJn0zcaWzqOtqlJA4Q (49.6819953,18.3554226), h216–248. Východní fasáda čtyři pravidelné osy ve třech horních řadách a tři bezpečně rozpoznané spodní komerční okenní skupiny; hrubá béžová omítka střídá široké světlé horizontální pásy, červenohnědý cihelný sokl se třemi přibližnými uzavřenými neprůhlednými poli, tmavé obdélníkové středové pole. Béžové/šedé střechy dle ortofota a native gable fitu, tři přibližné architektonické střešní výstupky dle ortofota a nativních vysokých návratů. Zadní pohled 6VfDuVroesRxGXjuKipwnA 10/2011 je historický, zadní současná okna tedy NEKOPÍROVAT, neověřené plochy ponechány neutrální. Vedlejší dům 1111 měl 09/2025 lešení, nesměšovat fasády. Sousední právní stavby a skutečný spoj s existujícími hmotami vyžadují zvláštní revizi. Pouze veřejný nefunkční exteriér, žádné soukromé ani provozní detaily.\nSpolečná právní hrana se SO20193149 (1111) 13.994891925 m, nulový plošný překryv; střešní projekce numericky 1.84e-6 m². 1111 ponechán HOLD kvůli rekonstrukci, společný aktuální vzhled a výškové napojení je podmínkou importu 2299. Nativních DMP 1107 paprsků: P90 všech 0.237251 m, max 5.560673 m, nízkých 0; vyšší návraty P90 0.237251 m max 5.560673 m; 46 kontrol otvorů či neprůhledných architektonických polí, 880 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20201826-tgm-2299-studie-v1.glb.gz",
+      "compressedSHA256": "d8fef8ac81e5c094121de586a4940eb403943bef956e7f91a27a960d09318d00",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275583",
+        "iou": 0.9380689294540093
+      },
+      "addressAliases": [
+        "2299"
+      ],
+      "releaseGate": "BLOCKED_2299_1111_SHARED_WALL_CURRENT_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": [
+        "SO20193149"
+      ]
+    }
+  ]
+}

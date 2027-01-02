@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 213,
+  "models": [
+    {
+      "modelId": "BP-20199147",
+      "file": "modely/BP-20199147-slezska-1989-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1989, Frýdek-Místek (Frýdek)",
+      "so": "20199147",
+      "am": "20435177",
+      "bu": "BU.2431439",
+      "fingerprintSHA256": "7195b14106f771a4a7330c2bbba822f32bfe16533bed7e8ec9e76dbb792e58e2",
+      "bytes": 1052372,
+      "pivotWGS84": [
+        18.37500863987499,
+        49.67624583408478
+      ],
+      "kotvaBpv": 308.1976318359375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375063929348855,
+            49.67622084009361
+          ],
+          [
+            18.37506423433335,
+            49.67622383445669
+          ],
+          [
+            18.37506510668945,
+            49.67623101058687
+          ],
+          [
+            18.37512027212638,
+            49.676228082905986
+          ],
+          [
+            18.375127674362695,
+            49.676311050562234
+          ],
+          [
+            18.374933910857777,
+            49.67631801147922
+          ],
+          [
+            18.374927612749772,
+            49.67624151079645
+          ],
+          [
+            18.374924530676182,
+            49.676204346902644
+          ],
+          [
+            18.374908329146912,
+            49.67620490140856
+          ],
+          [
+            18.374897996104174,
+            49.67620523660802
+          ],
+          [
+            18.37489481308293,
+            49.6761667137049
+          ],
+          [
+            18.374921485692017,
+            49.676165831577315
+          ],
+          [
+            18.375030995653248,
+            49.676162006593366
+          ],
+          [
+            18.375035021618892,
+            49.67621113278378
+          ],
+          [
+            18.375072591199363,
+            49.67620985612751
+          ],
+          [
+            18.37507344572206,
+            49.67622036982809
+          ],
+          [
+            18.375063929348855,
+            49.67622084009361
+          ]
+        ]
+      ],
+      "areaM2": 203.6244999986076,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 1989, Frýdek-Místek. SO20199147 / BU.2431439 / AM20435177, map OB.114880502 IoU .92873. Srpen 2025 VYu0pYpYhDQkwk65YBLtPw [49.6763918,18.3750287] h180 a BHpHF2QOd1VL6wmIP9EHAw [49.6764023,18.3747446] h140 potvrzují šedou hrubou omítku, čtyři úzké vodorovné podokapové otvory a střední čtvercový otvor, větší střední dolní okno s okrovým lemem, okrový pás na soklu, tmavě zelený podokap a hnědošedý diamantový střešní vzor, dva komíny a jeden světlík. Západní štít má dvě menší horní a jednu potvrzenou dolní dvojitou skupinu. Členěná nízká zadní stavba nativně fitovaná, další fasády neutrální. 817 DMP paprsků P90 všech .266743m/max5.322281m, 8 nízkých, 809 vyšších P90 .249641m/max2.155807m, nula miss. 11 kontrol zasklení max4.77e-7m, 516 tris, šest renderů vizuálně zkontrolováno, nula koplanárního překryvu, projekční střešní mezera 4.943e-6m². Soused 1988 SO20199139 je přesně oddělený právní objekt ve vzdálenosti 1.468032m, bez střešního překryvu; zachovat oba oddělené. Pouze veřejný architektonický exteriér, vlastní procedurální omítky, střecha, rámy a neprůhledné PBR sklo. Žádné interiéry, soukromé zahrady, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199147-slezska-1989-studie-v1.glb.gz",
+      "compressedSHA256": "febf05da21ca73c126e1dfade024871f8e23b97a006709769bc122cf56a8b028",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880502",
+        "iou": 0.92873
+      },
+      "addressAliases": [
+        "1989"
+      ],
+      "releaseGate": "BLOCKED_1989_REAR_AND_WEBGL_REVIEW"
+    }
+  ]
+}

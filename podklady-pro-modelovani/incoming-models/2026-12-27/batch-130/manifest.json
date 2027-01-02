@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto; independently identified unaddressed legal object",
+  "batch": 130,
+  "models": [
+    {
+      "modelId": "BP-50389807",
+      "file": "modely/BP-50389807-sadova-garage-50389807-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová, samostatná vedlejší stavba u č.p. 614 (SO50389807 bez č.p.), Frýdek-Místek",
+      "so": "50389807",
+      "am": null,
+      "bu": "BU.982047",
+      "fingerprintSHA256": "c776b9905e47e4f47a05db9d79346a83fa7a880b26fcbfb0947f1737afc93e09",
+      "bytes": 1205748,
+      "pivotWGS84": [
+        18.36048140850271,
+        49.68249546899525
+      ],
+      "kotvaBpv": 302.6650390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360574694200878,
+            49.682501667230014
+          ],
+          [
+            18.360457827024778,
+            49.68252655021679
+          ],
+          [
+            18.360471149120897,
+            49.682554442870355
+          ],
+          [
+            18.360441214998737,
+            49.68256109787069
+          ],
+          [
+            18.360438774117515,
+            49.68256168548079
+          ],
+          [
+            18.36043755961097,
+            49.68255927264147
+          ],
+          [
+            18.36041219598588,
+            49.68256500599197
+          ],
+          [
+            18.360396648460675,
+            49.682533923029965
+          ],
+          [
+            18.36041351462076,
+            49.682530429290765
+          ],
+          [
+            18.360403868811638,
+            49.68251058904145
+          ],
+          [
+            18.360440240957256,
+            49.682501490941505
+          ],
+          [
+            18.360420591262773,
+            49.682462422378144
+          ],
+          [
+            18.360542407904727,
+            49.682436909329724
+          ],
+          [
+            18.360574694200878,
+            49.682501667230014
+          ]
+        ]
+      ],
+      "areaM2": 93.19680000140936,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová, samostatná vedlejší stavba u č.p. 614, Frýdek-Místek, bez č.p./č.e., SO50389807, BU.982047, právně nezávislý objekt. Veřejná panoramata září 2025 Jp_PxgC_ZZbFvnkh6701KQ h320 a h31, QsmAqgTaYVYI_N5HBCNhvw h345. Dva různé veřejně viditelné hnědé neprůhledné garážové obdélníkové plochy, lososově růžové průčelí, tmavě šedá svislá lamelová obruba terasy, přibližně rovná horní plocha a samostatný vyšší severozápadní právní návrat podle půdorysu a DMP .5m. Nejde o stejný stavební objekt jako dům 614, jeho právní SO je 20191146. Zohledněn skutečný pokles terénu k ulici (Bpv kotva 302.665 m, uliční hrana přibližně o 1.1 m níže), ne navýšení nad terénem hry. Zadní a vyšší návrat neutrální, pouze veřejný exteriér, bez provozních mechanismů a vnitřku. Ortofoto ČÚZK a veřejné pohledy potvrzují otevřenou nízkou terasu; DMP vysoké okrajové body jsou v poloze stromu a sousedního vysokého domu, nízké body u uliční hrany odpovídají návratům na terén. Nejde o podklad pro další vysoké podlaží. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, dvě robustně odvozené střešní roviny, 4 paprsky neprůhledných fasádních polí po Blender reimportu, všech 374 nativních DMP paprsků bez miss, plné P90 3.173m/max 6.632m; z toho 309 předem vymezených bodů v pozorovaných výškových intervalech P90 0.138m, max 0.569m. Všechny vzorky stále vykázány, vysoké okrajové anomálie zůstávají. Šest samostatných a čtyři společné rendery s 614; 5.855249 m skutečných tří právních hran, 126 společných stěnových a 42 střešních kontrol, bez plošného překryvu. Neověřená přesná měřická shoda 1:1, herní WebGL QA čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-50389807-sadova-garage-50389807-studie-v1.glb.gz",
+      "compressedSHA256": "10ad31a3e20117a38f34a4b9410f88920b46b90c04d69da1580ff675c8cd8752",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.31087055",
+        "iou": 0.88756
+      }
+    }
+  ]
+}

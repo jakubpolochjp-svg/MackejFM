@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 150,
+  "models": [
+    {
+      "modelId": "BP-20209398",
+      "file": "modely/BP-20209398-novodvorska-tower-3064-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3064, Frýdek-Místek (Frýdek)",
+      "so": "20209398",
+      "am": "20445504",
+      "bu": "BU.2421715",
+      "fingerprintSHA256": "6bf4490a619e1652f0db3727ee3954ec5f414a5da146a91b7d4383f91a0ba169",
+      "bytes": 2259100,
+      "pivotWGS84": [
+        18.36330230668185,
+        49.679254366297606
+      ],
+      "kotvaBpv": 300.69000244140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36314030708732,
+            49.67924830230075
+          ],
+          [
+            18.363118051615054,
+            49.67918978122698
+          ],
+          [
+            18.363214223536904,
+            49.67917422518807
+          ],
+          [
+            18.363208719330775,
+            49.679159936575246
+          ],
+          [
+            18.36326468206966,
+            49.67915732878481
+          ],
+          [
+            18.363310715575764,
+            49.679143437434576
+          ],
+          [
+            18.363316081745143,
+            49.67915771845194
+          ],
+          [
+            18.363412391605536,
+            49.67914216984111
+          ],
+          [
+            18.36345897669581,
+            49.67926356677709
+          ],
+          [
+            18.36350698780054,
+            49.679255829626946
+          ],
+          [
+            18.363525766106537,
+            49.67930477528742
+          ],
+          [
+            18.363476477280383,
+            49.67931271289774
+          ],
+          [
+            18.363480928466824,
+            49.67932441709853
+          ],
+          [
+            18.363429510151196,
+            49.67933268877668
+          ],
+          [
+            18.36342504727841,
+            49.67932107416293
+          ],
+          [
+            18.36338030517264,
+            49.679328269151576
+          ],
+          [
+            18.36333030257881,
+            49.67933634792531
+          ],
+          [
+            18.36328895588952,
+            49.679343097932204
+          ],
+          [
+            18.36329318939443,
+            49.679354339013464
+          ],
+          [
+            18.36318707184095,
+            49.67937151389401
+          ],
+          [
+            18.363164816256827,
+            49.67931299283231
+          ],
+          [
+            18.3631466409343,
+            49.679315873526086
+          ],
+          [
+            18.363122131787172,
+            49.67925118299079
+          ],
+          [
+            18.36314030708732,
+            49.67924830230075
+          ]
+        ]
+      ],
+      "areaM2": 483.05754999957867,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Září 2025, TpVvznbnXseGzYR63LFZUQ h166, 0gd9QE4ro8aUmC4cKn4lWg h265, Ia3TW5I8dy3zpGIdqW4fVg h18, zWvYCPnrd469xifLNoQCHA h195. Sever žlutooranžové průčelí, středový vyšší oranžový pás s úzkými okenními osami, boční lodžiová řada a běžná okna, výrazné červené obdélníkové plochy uprostřed výšky a dvě střešní ploutve. Jih dvojitý 15řadý oranžový lodžiový pás s velkými žlutými a krémovými bočními poli. Západ viditelné vyšší prostorové lodžie, nízké části zakryté vegetací bez domýšlených otvorů. Východ zčásti doložené jen barevné plochy pod korunami stromů, bez nedoloženého členění. Nativní WFS a DMP .5m: hlavní objem, příčný vyšší střešní blok a dvě samostatné vnitřní střešní kapsy, nízká právní projekce. 1935 střešních paprsků bez miss, P90 0.475/max44.234m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.377/max5.834m. 63 skutečných prostorových lodžií, 444 geometrických Blender kontrol otvorů, šest samostatných renderů, bez koplanárního překryvu. Hloubky a barvy aproximované, nedoložené plochy neutrální, bez osobních detailů ani interiéru, funkčních přístupových nebo bezpečnostních prvků. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209398-novodvorska-tower-3064-studie-v1.glb.gz",
+      "compressedSHA256": "53e348bace1adad859450b8d93ca790aa54f080a0a4e79dcf7ff68d800ae5c71",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708544",
+        "iou": 0.96413
+      },
+      "addressAliases": [
+        "3064"
+      ]
+    }
+  ]
+}

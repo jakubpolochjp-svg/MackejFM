@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 131,
+  "models": [
+    {
+      "modelId": "BP-20191111",
+      "file": "modely/BP-20191111-sadova-house-611-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 611, Frýdek-Místek (Frýdek)",
+      "so": "20191111",
+      "am": "20427115",
+      "bu": "BU.2457219",
+      "fingerprintSHA256": "816b62e9e8d355a9f51d1b54723d6d6d984aa387883728dd7b8e793ade1c2059",
+      "bytes": 1203496,
+      "pivotWGS84": [
+        18.358964380611656,
+        49.682421136280695
+      ],
+      "kotvaBpv": 300.7218933105469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358898307680093,
+            49.68235017264078
+          ],
+          [
+            18.359080201632814,
+            49.682388512151796
+          ],
+          [
+            18.35904969787823,
+            49.68244954566822
+          ],
+          [
+            18.359023542784787,
+            49.68250071236877
+          ],
+          [
+            18.359015548654085,
+            49.68249909956974
+          ],
+          [
+            18.35897774035176,
+            49.68249151545296
+          ],
+          [
+            18.358985501633114,
+            49.682473625222194
+          ],
+          [
+            18.35896879960508,
+            49.68247054081636
+          ],
+          [
+            18.358962474064125,
+            49.68246892957471
+          ],
+          [
+            18.35890918301658,
+            49.68245850856587
+          ],
+          [
+            18.358890065924804,
+            49.68245474989215
+          ],
+          [
+            18.35888827305201,
+            49.68245889218842
+          ],
+          [
+            18.358883258004763,
+            49.682457894432375
+          ],
+          [
+            18.358878307717163,
+            49.682469171862195
+          ],
+          [
+            18.358850817405234,
+            49.68246350881988
+          ],
+          [
+            18.358855802818894,
+            49.68245196262568
+          ],
+          [
+            18.3588483727002,
+            49.68245029061043
+          ],
+          [
+            18.358898307680093,
+            49.68235017264078
+          ]
+        ]
+      ],
+      "areaM2": 165.50580000025235,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 611, Frýdek-Místek, samostatný právní obytný objekt SO20191111. Veřejná uliční panoramata září 2025 pC32ZZFqQoDQKFGnPXE6Sw h5 a h50. Krémová fasáda ve dvou řadách po čtyřech širokých dělených bílých oknech, šedý sokl a tři menší veřejně viditelné soklové otvory, jednoduchá červenohnědá římsa. Malý veřejně viditelný nápis Fyzioterapie je vlastní typografická aproximace. Červenohnědá sedlová střecha a přerušovaná sestava tmavých panelů podle ČÚZK ortofota; rozměry a počet panelů jsou jen přibližná vizuální geometrie, bez provozních parametrů. Malé severní výstupky odpovídají nízkým nativním DMP návratům, skutečná zadní fasáda není ověřená. Západní bok jednoduchý podle viditelného záběru. Žádné interiéry, funkce vstupů, zabezpečení nebo detaily soukromé zahrady. Pracovní exteriérová studie, půdorys a pivot RÚIAN/WFS; 19 paprsků otvorů/polí po Blender reimportu, 663 nativních DMP paprsků bez miss, P90 0.235m/max 7.835m. Maximální chyby zahrnují hraniční návraty a neověřené detaily. 6 samostatných renderů a 4 společné, nulový svislý koplanární překryv. Přesná právní hrana se sousedem 7.136309 m, 108 kontrol zdi, 36 střechy, odlišná střešní výška; přesná měřická shoda fasád 1:1 nepotvrzena. Herní WebGL QA čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191111-sadova-house-611-studie-v1.glb.gz",
+      "compressedSHA256": "69a0e88b966ca12815d3515a2273de52c44ccb2b374e3d3e5aaddd03cc827c99",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274700",
+        "iou": 0.91465
+      }
+    },
+    {
+      "modelId": "BP-20191120",
+      "file": "modely/BP-20191120-sadova-house-612-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 612, Frýdek-Místek (Frýdek)",
+      "so": "20191120",
+      "am": "20427123",
+      "bu": "BU.2445280",
+      "fingerprintSHA256": "204c920d36c4c90f69d65fed99be2d594e75a865ca15918e3fce7c17e1719271",
+      "bytes": 1579080,
+      "pivotWGS84": [
+        18.35915230840145,
+        49.68243932579156
+      ],
+      "kotvaBpv": 300.6781005859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35925129585676,
+            49.682424362383315
+          ],
+          [
+            18.35921749445223,
+            49.68249360614785
+          ],
+          [
+            18.35914066096301,
+            49.68247710783731
+          ],
+          [
+            18.359144059366997,
+            49.68247025665346
+          ],
+          [
+            18.35904969787823,
+            49.68244954566822
+          ],
+          [
+            18.359080201632814,
+            49.682388512151796
+          ],
+          [
+            18.359138390624047,
+            49.68240082671378
+          ],
+          [
+            18.35913925658221,
+            49.682399520863925
+          ],
+          [
+            18.359193132623126,
+            49.68241078604274
+          ],
+          [
+            18.359192577930493,
+            49.682411838318465
+          ],
+          [
+            18.35925129585676,
+            49.682424362383315
+          ]
+        ]
+      ],
+      "areaM2": 99.12274999967538,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 612, Frýdek-Místek, samostatný právní obytný objekt SO20191120. Veřejná září 2025 panoramata DfDsQnBSiJcZoUnNdCsAsg h345 (včetně zvýšeného pohledu), pC32ZZFqQoDQKFGnPXE6Sw h50. Dvě uliční řady dvojic širších hnědě rámovaných oken, dvojice úzkých středových oken nahoře, levé spodní okno s neprůhlednou roletou a neutrální tmavé obdélníkové pole uprostřed bez funkčního detailu. Oranžově hnědá fasáda, kontrastní svislé růžové pásy, šedý sokl, růžový středový trojúhelníkový štít s jedním oknem, dva pozorované tmavé sedlové vikýře s dělenými okny. Střešní plochy jsou robustní aproximace z nativní DMP .5 m a ortofota, zadní průčelí i neviditelné strany neutrální. Bez domýšleného interiéru nebo funkčního přístupu. Pracovní exteriérová studie, půdorys a pivot RÚIAN/WFS; 16 paprsků otvorů/polí po Blender reimportu, 396 nativních DMP paprsků bez miss, P90 0.630m/max 2.744m. Maximální chyby zahrnují hraniční návraty a neověřené detaily. 6 samostatných renderů a 4 společné, nulový svislý koplanární překryv. Přesná právní hrana se sousedem 7.136309 m, 108 kontrol zdi, 36 střechy, odlišná střešní výška; přesná měřická shoda fasád 1:1 nepotvrzena. Herní WebGL QA čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191120-sadova-house-612-studie-v1.glb.gz",
+      "compressedSHA256": "46d842a8f87d25ac975a89827c535d8fc37521faab072a746ef6211823da0d31",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274701",
+        "iou": 0.8973
+      }
+    }
+  ]
+}

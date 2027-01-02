@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-264",
+  "models": [
+    {
+      "modelId": "BP-20198892",
+      "file": "modely/BP-20198892-nove-dvory-kamenec-1964-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 1964, Frýdek-Místek (Frýdek)",
+      "so": "20198892",
+      "am": "20434928",
+      "bu": "BU.2447601",
+      "fingerprintSHA256": "c9a0afb991f3fa811d29009c886cee8aaf24dd486ed4f5cae9628fe2dde07ff2",
+      "bytes": 1290416,
+      "pivotWGS84": [
+        18.379350079840755,
+        49.67872662409532
+      ],
+      "kotvaBpv": 310.7290344238281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.379413912896762,
+            49.67882082693792
+          ],
+          [
+            18.379257810964713,
+            49.67881614589609
+          ],
+          [
+            18.379267403241712,
+            49.67871047063432
+          ],
+          [
+            18.37926923534299,
+            49.67868999855167
+          ],
+          [
+            18.37927446129503,
+            49.67863172554454
+          ],
+          [
+            18.37942897391503,
+            49.67863686082072
+          ],
+          [
+            18.379423149208943,
+            49.678695461909705
+          ],
+          [
+            18.3794575158477,
+            49.67869743685212
+          ],
+          [
+            18.37945297456434,
+            49.67875899570008
+          ],
+          [
+            18.37941813338577,
+            49.67875852865307
+          ],
+          [
+            18.379413912896762,
+            49.67882082693792
+          ]
+        ]
+      ],
+      "areaM2": 246.62774999971205,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Kamenec 1964, Frýdek-Místek (Frýdek), SO20198892, BU.2447601, ADR 20434928, map OB.114879354, IoU 0.93831. Google Street View pouze veřejná datovaná architektura: 09/2025 zliXpIwk26hhtBfGJzeeyg [49.6789201,18.379292] h180/pitch6: výrazný světlý historizující severní štít s okrovými svislými pásy, dvěma hnědými spodními okny, dvěma užšími horními, kruhovým otvorem s okrovým lemem, dvěma jemnými dekorativními kruhy, nepopsanou malou deskou, tmavě okrovou římsou a kamenným soklem. MDzFedJap1yick8JKf4oRg [49.6789203,18.3795872] h223/pitch7 potvrzuje šedou dlouhou východní střechu se čtyřmi střešními okny a dvěma komíny; skutečně modelované otvory střešní krytiny, boční fasáda zakrytá. Nízké právní východní křídlo aproximováno nativně, DMP výrazně nejisté. Není sousední číslo 3312. Neověřené další fasády neutrální. 993 nativních DMP paprsků: P90 všech 2.448685 m, max 10.049652 m, nízkých 59; vyšší návraty P90 1.846068 m max 3.619728 m. 9 kontrol otvorů či konstrukcí, 1265 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198892-nove-dvory-kamenec-1964-studie-v1.glb.gz",
+      "compressedSHA256": "f087e5a70da92d3f520606672bae39356e270ca268690678327d0fe547b29475",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879354",
+        "iou": 0.9383093478332634
+      },
+      "addressAliases": [
+        "1964"
+      ],
+      "releaseGate": "BLOCKED_1964_DMP_ROOF_EDGE_AND_REAR_SOURCE"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 311,
+  "models": [
+    {
+      "modelId": "BP-83781706",
+      "file": "modely/BP-83781706-nove-dvory-kamenec-3759-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3759, Frýdek-Místek (Frýdek)",
+      "so": "83781706",
+      "am": "75290723",
+      "bu": "BU.543103",
+      "fingerprintSHA256": "a054b65003e86c3f885340f24982c415bef01efd067c2b066ebd1083d6f6b2ff",
+      "bytes": 766696,
+      "pivotWGS84": [
+        18.376060916692317,
+        49.678304306378074
+      ],
+      "kotvaBpv": 308.31158447265625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37596424963404,
+            49.678348536744046
+          ],
+          [
+            18.37596106169377,
+            49.67826309362719
+          ],
+          [
+            18.376157770605875,
+            49.67826026236097
+          ],
+          [
+            18.37616086752028,
+            49.67834533953507
+          ],
+          [
+            18.37596424963404,
+            49.678348536744046
+          ]
+        ]
+      ],
+      "areaM2": 134.6727000005801,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3759, Frýdek-Místek (Frýdek), SO83781706, BU.543103, ADR 75290723, map OB.441834693, IoU 0.90806. Street View 09/2025 GsWB-lXSNqRmqgVaScBW0A (49.6784368, 18.3760133; h180, pitch6) a qiyefrOFg8OMO718rYI76Q; viditelné označení 3759. Nízká bílá až šedobílá uliční fasáda se salmonově červeným horním pásem a centrálním neprůhledným architektonickým akcentem, čtyři okenní skupiny, tmavší sokl. Nativní plochá mělká střecha. Neověřený bok a zadní strana neutrální. Nativních DMP 538 paprsků: P90 všech 0.107719 m, max 3.175034 m, nízkých 3; vyšší návraty P90 0.117667 m max 0.361679 m; 6 kontrol otvorů či neprůhledných architektonických polí, 170 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-83781706-nove-dvory-kamenec-3759-studie-v1.glb.gz",
+      "compressedSHA256": "bbebdb796657d7d1cc3c1b730456f576ef9cc4fa136c82cf5becbf9e6fbe7116",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.441834693",
+        "iou": 0.9080616698713414
+      },
+      "addressAliases": [
+        "3759"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

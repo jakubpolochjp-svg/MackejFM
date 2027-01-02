@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 and 10/2025 public Street View, partial exteriors",
+  "batch": 396,
+  "models": [
+    {
+      "modelId": "BP-20189460",
+      "file": "modely/BP-20189460-zizkova-436-studie-v1.glb",
+      "version": 1,
+      "address": "Žižkova 436, Frýdek-Místek (Frýdek)",
+      "so": "20189460",
+      "am": "20425252",
+      "bu": "BU.2456776",
+      "fingerprintSHA256": "5c5febcaad544fd76f86fcfbc2aa59413297a0bafde097cefb3299764c284eba",
+      "bytes": 1557468,
+      "pivotWGS84": [
+        18.35581394255283,
+        49.68369396024311
+      ],
+      "kotvaBpv": 305.531494140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355734593285,
+            49.68367854884784
+          ],
+          [
+            18.35574837745523,
+            49.683679487983184
+          ],
+          [
+            18.35576042599338,
+            49.683599031828386
+          ],
+          [
+            18.35589722145716,
+            49.683607914343
+          ],
+          [
+            18.355867079466524,
+            49.68379060098741
+          ],
+          [
+            18.355736141267002,
+            49.68378158968186
+          ],
+          [
+            18.355747144941247,
+            49.683710189534324
+          ],
+          [
+            18.355729908861456,
+            49.68370906040882
+          ],
+          [
+            18.355734593285,
+            49.68367854884784
+          ]
+        ]
+      ],
+      "areaM2": 201.99274999881132,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Žižkova 436, Frýdek-Místek (Frýdek), SO20189460, BU.2456776, ADR 20425252, map BU.29274575, IoU 0.92883. Žižkova 436, samostatný bytový dům. Dva veřejné pohledy 09/2025: https://maps.google.com/?layer=c&panoid=lqQjyOP9qHMeIwtXFocBbA&cbll=49.6837379,18.3559408&cbp=12,242.9,0,0,0 a https://maps.google.com/?layer=c&panoid=kOBbBSvcrjQCCZULko2wnw&cbll=49.6836428,18.3559541&cbp=12,270,0,0,0; číslo 436 viditelné, přesné WFS/ADR a DMP/DMR .5 m. Východní fasáda světle šedozelená omítka, mírně zelenější střed, šedozelený sokl, tři řady s dvojitými širokými a úzkými dělenými okny, malými čtvercovými okny a středovými nepravidelně výškově posazenými prosklenými poli. Mírný plechový přístřešek je odhadovaný (0.90 m výsuv), pouze veřejná architektonická forma, bez funkčních detailů. Nativní severní valba a jižní štítová plocha, půdorys přesný, dva západní střešní světlíky a pět viditelných komínových hmot jsou schematicky osazené podle ortofota, přesné výšky a rozměry neověřené, gable/roof hranice a jednotlivé skryté fasády neutrální a neověřené. Procedurální omítka, vlastní textury a PBR zasklení, nikoliv převzaté fotografie. Bez interiérů. Pracovní studie, vyžaduje samostatnou kontrolu aktuální reality, roof detailu a herní kolize. Nativních DMP 810 paprsků: P90 všech 0.795530 m, max 12.622704 m, nízkých 1; vyšší návraty P90 0.746783 m max 3.222191 m; 55 kontrol otvorů či neprůhledných architektonických polí, 1360 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189460-zizkova-436-studie-v1.glb.gz",
+      "compressedSHA256": "cf65756815ec54297bf4d48dd29285ca18e3ceb7b9b09a4df09d4cb3c1f6505a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274575",
+        "iou": 0.9288344318790485
+      },
+      "addressAliases": [
+        "436"
+      ],
+      "releaseGate": "BLOCKED_436_PARTIAL_CURRENT_FACADE_CANOPY_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

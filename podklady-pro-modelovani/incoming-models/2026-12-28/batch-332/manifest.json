@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 332,
+  "models": [
+    {
+      "modelId": "BP-24873438",
+      "file": "modely/BP-24873438-nove-dvory-podhuri-3271-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3271, Frýdek-Místek (Frýdek)",
+      "so": "24873438",
+      "am": "25342941",
+      "bu": "BU.2086963",
+      "fingerprintSHA256": "da3e6018e8e886289edce266910c5d83d4ff40d8e996154e65c16b47b6af04a9",
+      "bytes": 798560,
+      "pivotWGS84": [
+        18.373374649304495,
+        49.675263454810505
+      ],
+      "kotvaBpv": 303.9669189453125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37341193254321,
+            49.67520538346818
+          ],
+          [
+            18.373445266445067,
+            49.67530592640746
+          ],
+          [
+            18.373338058831404,
+            49.67532196719322
+          ],
+          [
+            18.37330370245022,
+            49.67522073646098
+          ],
+          [
+            18.37341193254321,
+            49.67520538346818
+          ]
+        ]
+      ],
+      "areaM2": 91.50509999949784,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Podhůří 3271, Frýdek-Místek (Frýdek), SO24873438, BU.2086963, ADR 25342941, map OB.114880506, IoU 0.92770. 09/2025 veřejné panorama -vdqJnhGR8GgGzl4O-qZ9g (49.6750685,18.3730391 h62/pitch6), vzdálené samostatné bílé obydlí severně od 1986 identifikováno podle konkrétní WFS/ADR a polohy střechy. Červená sedlová krytina, úzké horní okno na jižním štítu a dvě částečně doložené skupiny na západní horní fasádě. Spodní část zakrytá, ostatní strany neutrální, bez soukromých detailů. Přesná velikost a současná barevnost dálkového exteriéru neověřena. Nativních DMP 365 paprsků: P90 všech 0.150935 m, max 1.493446 m, nízkých 0; vyšší návraty P90 0.150935 m max 1.493446 m; 3 kontrol otvorů či neprůhledných architektonických polí, 130 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-24873438-nove-dvory-podhuri-3271-studie-v1.glb.gz",
+      "compressedSHA256": "612baf89f6df8742587b07b4aad7368e9363acd0dc40a084abc10b918be6de71",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880506",
+        "iou": 0.927703995529161
+      },
+      "addressAliases": [
+        "3271"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

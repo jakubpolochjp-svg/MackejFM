@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 106,
+  "models": [
+    {
+      "modelId": "BP-20192029",
+      "file": "modely/BP-20192029-lysohorskeho-707-studie-v1.glb",
+      "version": 1,
+      "address": "Ó. Lysohorského 707, Frýdek-Místek (Frýdek)",
+      "so": "20192029",
+      "am": "20428022",
+      "bu": "BU.2430714",
+      "fingerprintSHA256": "fdd64faaa7eecc7dafd89456c9fd4d77cfafa07631a06643d517ac86ea80104d",
+      "bytes": 1016320,
+      "pivotWGS84": [
+        18.36492341459218,
+        49.68175110765287
+      ],
+      "kotvaBpv": 302.2295227050781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36487014652619,
+            49.68170693352583
+          ],
+          [
+            18.364957515755936,
+            49.68171516438433
+          ],
+          [
+            18.36500504300208,
+            49.68171967145061
+          ],
+          [
+            18.364989529274215,
+            49.68178631225495
+          ],
+          [
+            18.364986649258007,
+            49.681798786430974
+          ],
+          [
+            18.36485351469574,
+            49.68178533325049
+          ],
+          [
+            18.364857089657992,
+            49.68177073170601
+          ],
+          [
+            18.364862035605228,
+            49.68174988928034
+          ],
+          [
+            18.36484416812903,
+            49.68174827560428
+          ],
+          [
+            18.364835516383017,
+            49.68174743914844
+          ],
+          [
+            18.3648419827827,
+            49.681714950141604
+          ],
+          [
+            18.364867811628713,
+            49.68171736232792
+          ],
+          [
+            18.36487014652619,
+            49.68170693352583
+          ]
+        ]
+      ],
+      "areaM2": 93.25544999964752,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Ó. Lysohorského 707, Frýdek-Místek, samostatný právní objekt SO20192029. Ó. Lysohorského 707: veřejná panoramata 09/2025 qF_n3-wk1LKF3es_5vfTvA h180 a NucoIWJN1lAzhZidjX1ppA h140, číslo 707 přímo čitelné. Světlá omítka, teplý cihlový sokl, široké uliční trojokno a užší dvojokno v hnědých rámech, soklový otvor, dva neprůhledné střešní panely, červenohnědý komín na nativním DMP shluku, hnědá dvojitá střecha s nižším západním právním návratem a jeho vlastním štítem, bílá malá boční okna. Zadní členění pouze dle nativní DMP, zadní fasáda neutrální. Sousední garáž mimo právní půdorys nezahrnuta. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 10 paprsků otvorů po Blender reimportu, 373 nativních DMP paprsků bez miss, P90 0.265m/max 5.713m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192029-lysohorskeho-707-studie-v1.glb.gz",
+      "compressedSHA256": "52b76b5d136f89d17269d4cfe424e1daa7f56f7d59a60e17219bcfc93e943884",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730302",
+        "iou": 0.88977
+      }
+    },
+    {
+      "modelId": "BP-20192037",
+      "file": "modely/BP-20192037-lysohorskeho-708-studie-v1.glb",
+      "version": 1,
+      "address": "Ó. Lysohorského 708, Frýdek-Místek (Frýdek)",
+      "so": "20192037",
+      "am": "20428031",
+      "bu": "BU.2444399",
+      "fingerprintSHA256": "06fd14398e0b8e449570ca84d13cbb603696c4086d1703ce13ea04e11a9e0239",
+      "bytes": 1353636,
+      "pivotWGS84": [
+        18.365233310794824,
+        49.6817843785486
+      ],
+      "kotvaBpv": 302.6377868652344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.365314337326893,
+            49.681829248334125
+          ],
+          [
+            18.36524863120193,
+            49.6818233813703
+          ],
+          [
+            18.365145315538015,
+            49.68181373292791
+          ],
+          [
+            18.36514601270954,
+            49.681810522896775
+          ],
+          [
+            18.36514912431972,
+            49.681797339592585
+          ],
+          [
+            18.365163870495035,
+            49.68173444633395
+          ],
+          [
+            18.36526708300924,
+            49.68174381840484
+          ],
+          [
+            18.365262937384205,
+            49.68176172717114
+          ],
+          [
+            18.36532829711545,
+            49.68176811648552
+          ],
+          [
+            18.365314337326893,
+            49.681829248334125
+          ]
+        ]
+      ],
+      "areaM2": 100.24779999979827,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Ó. Lysohorského 708, Frýdek-Místek, samostatný právní objekt SO20192037. Ó. Lysohorského 708: veřejná panoramata 09/2025 svBz10S2s5hT5rdnEicGUg h180 a dFABuHZIibu-bfJeLeZnbQ h220; poloha jednoznačná dle WFS a orientace. Tlumená zelenomodrá starší omítka s šedým zvětralým soklem, dvě uliční spodní okna a dvě menší štítová bílá okna, dva viditelné soklové otvory, zelený okraj střechy. Nižší právní východní část s barevnou neprůhlednou architektonickou čelní výplní a vlastní nízkou šedou střechou, východní viditelný vikýř s oknem a neprůhlednou střešní plochou, dvě cihlové komínové hmoty, tmavá starší střešní krytina s veřejně viditelnou červenou plochou. Zadní strany bez vymyšlených otvorů. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 8 paprsků otvorů po Blender reimportu, 400 nativních DMP paprsků bez miss, P90 0.330m/max 3.655m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192037-lysohorskeho-708-studie-v1.glb.gz",
+      "compressedSHA256": "2eb348ea520d4e74d90ad15f913a1c1c447d40b3253016cec47296e3d9754d7c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730361",
+        "iou": 0.90516
+      }
+    }
+  ]
+}

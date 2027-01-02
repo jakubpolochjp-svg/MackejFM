@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 and 07/2023 public Street View, mixed date/height conflict exterior studies",
+  "batch": 398,
+  "models": [
+    {
+      "modelId": "BP-26489694",
+      "file": "modely/BP-26489694-horymirova-3450-lidl-studie-v1.glb",
+      "version": 1,
+      "address": "Horymírova 3450, Frýdek-Místek (Frýdek)",
+      "so": "26489694",
+      "am": "27004147",
+      "bu": "BU.2324438",
+      "fingerprintSHA256": "f017ed781de9119badb49035708b021f347591e0c93131b96a956a36d345183b",
+      "bytes": 1616616,
+      "pivotWGS84": [
+        18.363047104002142,
+        49.684125705338296
+      ],
+      "kotvaBpv": 304.6607971191406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363592429799247,
+            49.68410860531281
+          ],
+          [
+            18.363567183957084,
+            49.684150709326445
+          ],
+          [
+            18.363443214776726,
+            49.68435882708251
+          ],
+          [
+            18.362740313749992,
+            49.684180235032095
+          ],
+          [
+            18.362733810211708,
+            49.68419169787707
+          ],
+          [
+            18.362711044277514,
+            49.68423077996861
+          ],
+          [
+            18.362636570607098,
+            49.68421215812255
+          ],
+          [
+            18.3626681640762,
+            49.6841619214358
+          ],
+          [
+            18.362475074039992,
+            49.68411340788805
+          ],
+          [
+            18.36260110849073,
+            49.68390441193193
+          ],
+          [
+            18.36306961282996,
+            49.68402383017257
+          ],
+          [
+            18.363098495732086,
+            49.68397624157522
+          ],
+          [
+            18.363502547071853,
+            49.68407912121944
+          ],
+          [
+            18.36349887531434,
+            49.684084874686285
+          ],
+          [
+            18.363592429799247,
+            49.68410860531281
+          ]
+        ]
+      ],
+      "areaM2": 2112.887749996446,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "MIXED_DATE_SOURCE_ONLY – pracovní zdroj Horymírova 3450, Frýdek-Místek (Frýdek), SO26489694, BU.2324438, ADR 27004147, map OB.91730764, IoU 0.99800. Horymírova 3450, SO26489694: prodejna Lidl potvrzena oficiálním vyhledávačem https://www.lidl.cz/s/cs-CZ/vyhledavac-prodejen/frydek-mistek/horymirova-3450/. Aktuálnější veřejný pohled z komunikace 48 ze září 2025 https://maps.google.com/?layer=c&panoid=DMdeJoWvkje2KYTNXWXw1A&cbll=49.6836229,18.3629697&cbp=12,10,0,0,0 potvrzuje dlouhou bílou hmotu, červenou krytinu, světlé šedé členění, předsazenou jižní nízkou část a viditelné označení východního štítu, ale spodní průčelí částečně zakrývá porost. Detailní veřejné snímky červenec 2023 https://maps.google.com/?layer=c&panoid=wH0nEN8EBBdVW-AORdTHtQ&cbll=49.6840721,18.3639038&cbp=12,265,0,0,0 a https://maps.google.com/?layer=c&panoid=9VJWvY6-0cNmvvuGT6wv7g&cbll=49.6839553,18.3631291&cbp=12,5,0,0,0: šedé vodorovně členěné štíty východní a příčné jižní, dva barevné veřejné štítky, tři tmavé široké vizuální výplně východní stěny, prosklené pásy jižního předstupujícího objemu, světlé šedé sloupky a pět neprůhledných rámových ploch na nízkém průčelí. Dřívější proměnlivá reklama není reprodukována, abstraktní tlumené plochy bez cen nebo marketingového obsahu; původní neutrální typografie LIDL, ne kopie fotografie ani přesného loga. Ověření roku 2025 nestačí pro jednotlivé detaily z července 2023, proto MIXED_DATE_SOURCE_ONLY. Přesná právní WFS stopa/ADR, nativní .5m DMP/DMR: hlavní červené sedlo a jižní kolmý štít, nízký světlý plášť, severní drobná sedlová část. Přibližné světlíky dle ortofota; žádný interiér, provozní vybavení, přístupové ani bezpečnostní podrobnosti. Neověřený zadní exteriér neutrální. Před nasazením samostatná kontrola současných materiálů, reklamy, detailních dispozic exteriéru a kolizí, zachovat přesnější legacy. Nativních DMP 8450 paprsků: P90 všech 0.097670 m, max 3.699059 m, nízkých 1; vyšší návraty P90 0.097615 m max 1.116943 m; 18 kontrol otvorů či neprůhledných architektonických polí, 684 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-26489694-horymirova-3450-lidl-studie-v1.glb.gz",
+      "compressedSHA256": "55e8627581afcabe6c040cbe266e67a6598ab6459d3359723281a7ba0dc588fd",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730764",
+        "iou": 0.997995168260458
+      },
+      "addressAliases": [
+        "3450"
+      ],
+      "releaseGate": "BLOCKED_3450_MIXED_DATE_CURRENT_RETAIL_FACADE_REVIEW",
+      "sourceValidationStatus": "MIXED_DATE_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

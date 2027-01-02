@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-257",
+  "models": [
+    {
+      "modelId": "BP-20192738",
+      "file": "modely/BP-20192738-na-vesele-779-studie-v1.glb",
+      "version": 1,
+      "address": "Na Veselé 779, Frýdek-Místek (Frýdek)",
+      "so": "20192738",
+      "am": "20428731",
+      "bu": "BU.2455524",
+      "fingerprintSHA256": "5e9992a515919ac2558f52af18579ba209962f3d07c18f7b43e3fc2087c1c0a2",
+      "bytes": 729080,
+      "pivotWGS84": [
+        18.36162536008364,
+        49.67614871349594
+      ],
+      "kotvaBpv": 299.2779235839844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.361547538443112,
+            49.6761811547481
+          ],
+          [
+            18.361567666539106,
+            49.676179284083005
+          ],
+          [
+            18.36156167187063,
+            49.67615278696998
+          ],
+          [
+            18.36155068399568,
+            49.67610490083852
+          ],
+          [
+            18.361690440871328,
+            49.6760920141323
+          ],
+          [
+            18.361709981080278,
+            49.6761808849697
+          ],
+          [
+            18.36163454401984,
+            49.676187834744155
+          ],
+          [
+            18.361616809673745,
+            49.67618947614133
+          ],
+          [
+            18.361618363267343,
+            49.676205262034806
+          ],
+          [
+            18.36161873528948,
+            49.67620880156141
+          ],
+          [
+            18.36157618827842,
+            49.67621304854403
+          ],
+          [
+            18.361574803066336,
+            49.676209814223746
+          ],
+          [
+            18.361555550095403,
+            49.676211372091046
+          ],
+          [
+            18.361547538443112,
+            49.6761811547481
+          ]
+        ]
+      ],
+      "areaM2": 113.35575000015156,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Na Veselé 779, Frýdek-Místek (Frýdek), SO20192738, BU.2455524, ADR 20428731, map OB.91708470, IoU 0.91512. Google Street View pouze veřejná datovaná architektura: 09/2025 EaBoJLtjsYQyG5tsulnYEA [49.6760108,18.3615865] h0/pitch7: jižní šedobéžový štít se zdrojově viditelným kruhovým otvorem, širokou bílou vícečlennou a jednou užší skupinou. 09/2025 LRGncFDZZhFfH2qOx48SVg h61/pitch7: západní křížový štít s jednou doloženou horní dvojicí a červená krytina. Spodní fasády zakryté vegetací; nevyplňovány. PARTIAL_SOURCE_ONLY, 455 nativních paprsků, střecha křížová, nízké severní křídlo pouze nativní. ADR 20428731 uvnitř WFS. NEIMPORTOVAT jako kompletní současnou fasádu, nezávislá kontrola střechy a dolního pláště. 455 nativních DMP paprsků: P90 všech 0.794104 m, max 10.359764 m, nízkých 11; vyšší návraty P90 0.697274 m max 4.932304 m. 7 kontrol otvorů či konstrukcí, 442 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192738-na-vesele-779-studie-v1.glb.gz",
+      "compressedSHA256": "5018d96aad0bc7abb3eb85ccc9ed08d73267b5ba1134641c0bbe8e26086b4049",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708470",
+        "iou": 0.9151213287211106
+      },
+      "addressAliases": [
+        "779"
+      ],
+      "releaseGate": "BLOCKED_779_PARTIAL_UPPER_GABLE_CURRENT_REVIEW"
+    }
+  ]
+}

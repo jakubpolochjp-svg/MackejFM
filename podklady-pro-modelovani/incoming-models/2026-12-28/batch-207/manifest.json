@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August 2025 public street view + official orthophoto",
+  "batch": 207,
+  "models": [
+    {
+      "modelId": "BP-20198922",
+      "file": "modely/BP-20198922-slezska-1967-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1967, Frýdek-Místek (Frýdek)",
+      "so": "20198922",
+      "am": "20434952",
+      "bu": "BU.2456473",
+      "fingerprintSHA256": "24fd616675dede15bdf45ab94018d341836aea6a75818e456e2c6058bdf3e746",
+      "bytes": 940432,
+      "pivotWGS84": [
+        18.379776908812044,
+        49.676414845832696
+      ],
+      "kotvaBpv": 311.6366271972656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.379909132514808,
+            49.676460756098415
+          ],
+          [
+            18.379652048507758,
+            49.676469214984714
+          ],
+          [
+            18.37964508405341,
+            49.67636894779523
+          ],
+          [
+            18.379901212793232,
+            49.67636034633616
+          ],
+          [
+            18.379909132514808,
+            49.676460756098415
+          ]
+        ]
+      ],
+      "areaM2": 207.19799999867178,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 1967, Frýdek-Místek. SO20198922 / BU.2456473 / AM20434952, map OB.295291059 IoU .94623. Srpen 2025 tXFf93t_kPxUYCmVVv0AHg [49.6762245,18.3798549] h0 a grHSM1hJIwRZfRRb3ybKeA [49.6762337,18.3795734] h42 potvrzují svěží světlezelenou jižní fasádu se šesti bílými poli, červenohnědý sokl, tmavou podokapovou hranu, hnědou sedlovou taškovou střechu s dvěma jednoduchými komíny, odlišný starší šedohnědý západní štít s dvěma horními menšími a dvěma dolními viditelnými otvory. Zadní a společná východní strana neutrální. Právně sousedí s odlišným restauračním objektem SO48983420/BU.986477 map OB.295291007 (LEGACY_DETAIL_REVIEW); přesný právní styk 11.182419m, modely neslučovat a zachovat detail restaurace. 829 DMP paprsků nula miss, P90 všech .930263m/max6.949173m, 24 nízkých, 805 vyšších P90 .814452m/max5.700836m; vysoké návraty u východní hrany pravděpodobně ovlivněny vyšší sousední střechou, nutná nezávislá kontrola. 10 otvorových kontrol max9.83e-7m, 400 tris, šest renderů, nulový koplanární překryv, projektovaná střešní mezera 2.586e-6m², projekční překryv sousedního právního obrysu 1.744e-6m². Nejde o skutečný meshový test styku. Pouze veřejný architektonický exteriér, vlastní procedurální omítky, střecha, rámy a neprůhledné PBR sklo. Žádné interiéry, soukromé zahrady, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198922-slezska-1967-studie-v1.glb.gz",
+      "compressedSHA256": "44da455e1783908b1904e9344f7fcae587474f99c4a3de51c898eaeefa051aee",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291059",
+        "iou": 0.94623
+      },
+      "addressAliases": [
+        "1967"
+      ],
+      "releaseGate": "BLOCKED_1967_NEIGHBOR_ROOF_AND_LEGACY_REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 122,
+  "atomicReviewPair": [
+    "BP-20191359",
+    "BP-20191367"
+  ],
+  "pairQA": {
+    "sharedLegalEdgeM": 14.313804525645512,
+    "wallChecks": 108,
+    "wallProjectionAreas": {
+      "637": 175.60296911020768,
+      "638": 181.717905858537
+    },
+    "differentWallHeightsAreaM2": 13.022923845313185,
+    "maxWallPlaneDistanceM": 1.0035045998268145e-06,
+    "roofChecks": 36,
+    "minRoofSeamHeightDifferenceM": 0.006830953453198063,
+    "maxRoofSeamHeightDifferenceM": 1.633947266214081,
+    "roofProjectionOverlapM2": 8.249074313484167e-06,
+    "gamePlanarPivotSeamEstimateMaxM": 0.0027391641367480713,
+    "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+  },
+  "models": [
+    {
+      "modelId": "BP-20191359",
+      "file": "modely/BP-20191359-kostikovo-historic-637-studie-v1.glb",
+      "version": 1,
+      "address": "Kostikovo náměstí 637, Frýdek-Místek (Frýdek)",
+      "so": "20191359",
+      "am": "20427352",
+      "bu": "BU.2414736",
+      "fingerprintSHA256": "bc49eeb520e400cd2fe5fd30ef1b57a24c86db6a3142504a3586dbf07d089bf7",
+      "bytes": 971892,
+      "pivotWGS84": [
+        18.356784060562067,
+        49.680567569971146
+      ],
+      "kotvaBpv": 297.13714599609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356776175208193,
+            49.68065216761373
+          ],
+          [
+            18.356774965275783,
+            49.68065291312175
+          ],
+          [
+            18.35664501222826,
+            49.68056834145821
+          ],
+          [
+            18.356788614845943,
+            49.68047933451184
+          ],
+          [
+            18.356923551401284,
+            49.680573654718714
+          ],
+          [
+            18.35689969677216,
+            49.68058912523244
+          ],
+          [
+            18.356887089598583,
+            49.68059727423705
+          ],
+          [
+            18.356871140476404,
+            49.68060758537562
+          ],
+          [
+            18.35686490591918,
+            49.68061166367569
+          ],
+          [
+            18.356855335424193,
+            49.68060509138251
+          ],
+          [
+            18.356786418646777,
+            49.68064614435435
+          ],
+          [
+            18.356776175208193,
+            49.68065216761373
+          ]
+        ]
+      ],
+      "areaM2": 194.39819999981012,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Kostikovo náměstí 637, Frýdek-Místek, samostatný právní objekt SO20191359. Kostikovo náměstí 637, Frýdek-Místek, veřejný historický exteriér (ZUŠ, nejde o 2. ZŠ). Panoramata 09/2025 vW8-xvm9jLGxzRmGixX7Pg h15 a aNL-E5QXYwcDQO37G3W5PA h340. Cihlově červená omítka, tři uliční okenní řady s individuálním členěním, prostorný středový arkýř ve druhé řadě, profilované meziřímsy, šedý sokl. Záměrně pouze dekorativní nefunkční architektonický exteriér, žádné zobrazení přístupových či bezpečnostních prvků nebo interiérů. Zadní a vedlejší plochy bez opory neutrální. Nativní DMP .5m a ČÚZK/WFS přesný právní půdorys, střecha s nižším zadním segmentem a plochým okrajem. Sousední SO20191367 na společné právní hranici 14.3138045m bez plošné kolize. Střešní výšky se u dvou odlišných staveb liší; spoj ověřen oběma GLB. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 23 paprsků otvorů po Blender reimportu, 777 nativních DMP paprsků bez miss, P90 0.265m/max 3.330m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191359-kostikovo-historic-637-studie-v1.glb.gz",
+      "compressedSHA256": "0477d6cf1e04a81b9bc6bce4de5930d86d807e5b06f375db923710e930a22edb",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274720",
+        "iou": 0.93526
+      }
+    },
+    {
+      "modelId": "BP-20191367",
+      "file": "modely/BP-20191367-kostikovo-historic-638-studie-v1.glb",
+      "version": 1,
+      "address": "Kostikovo náměstí 638, Frýdek-Místek (Frýdek)",
+      "so": "20191367",
+      "am": "20427361",
+      "bu": "BU.2414734",
+      "fingerprintSHA256": "1effac48a6c065c51131118e2cd1111d7063c843dc7f737b15b57b8d1bf15d24",
+      "bytes": 1198992,
+      "pivotWGS84": [
+        18.356922396516023,
+        49.680503652946136
+      ],
+      "kotvaBpv": 297.2776794433594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35699059356918,
+            49.68053204734954
+          ],
+          [
+            18.356973586789984,
+            49.68054193936354
+          ],
+          [
+            18.357013799293977,
+            49.68056941752586
+          ],
+          [
+            18.357025541304637,
+            49.680577462799754
+          ],
+          [
+            18.356974045719507,
+            49.68060864665498
+          ],
+          [
+            18.356923551401284,
+            49.680573654718714
+          ],
+          [
+            18.356788614845943,
+            49.68047933451184
+          ],
+          [
+            18.356791633810737,
+            49.680477515535486
+          ],
+          [
+            18.356827966760996,
+            49.68045488151791
+          ],
+          [
+            18.356902183976317,
+            49.68041051092306
+          ],
+          [
+            18.356904332047225,
+            49.680412163095774
+          ],
+          [
+            18.357020986814916,
+            49.680489957048195
+          ],
+          [
+            18.357041164535175,
+            49.68050261726359
+          ],
+          [
+            18.35699059356918,
+            49.68053204734954
+          ]
+        ]
+      ],
+      "areaM2": 189.7283500003558,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Kostikovo náměstí 638, Frýdek-Místek, samostatný právní objekt SO20191367. Kostikovo náměstí 638, Frýdek-Místek, veřejný historický exteriér. Panoramata 09/2025 vW8-xvm9jLGxzRmGixX7Pg h75/h15, aNL-E5QXYwcDQO37G3W5PA h340. Šedohnědá omítka a světle zrnité členění mezi dvěma okenními řadami (5 uličních os), individuální bílé mělké obloukové šambrány, široký dekorativní pás u levé dvojice, kruhový medailon a nízká oblouková atika, sokl. Nepotvrzená zadní a společné stěny jsou neutrální; nízký zadní segment podle nativní DMP, žádný domyšlený vnitřek. Společný přesný právní styk s 637, střecha samostatná dle DMP. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 14 paprsků otvorů po Blender reimportu, 761 nativních DMP paprsků bez miss, P90 0.384m/max 8.239m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191367-kostikovo-historic-638-studie-v1.glb.gz",
+      "compressedSHA256": "0cd43389214a0fa4fd8bb941ee9d5e44033251542fb40fcb4837336df569c216",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274721",
+        "iou": 0.93825
+      }
+    }
+  ]
+}

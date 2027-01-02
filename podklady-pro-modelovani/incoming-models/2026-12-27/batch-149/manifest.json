@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 149,
+  "models": [
+    {
+      "modelId": "BP-20209363",
+      "file": "modely/BP-20209363-novodvorska-tower-3061-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3061, Frýdek-Místek (Frýdek)",
+      "so": "20209363",
+      "am": "20445474",
+      "bu": "BU.2412315",
+      "fingerprintSHA256": "c0d8f3e3fe1551137dd28981e2bc63a34c2037824693be3fb245d3f5c2248d4a",
+      "bytes": 2148280,
+      "pivotWGS84": [
+        18.362239371176116,
+        49.67940077165246
+      ],
+      "kotvaBpv": 300.630615234375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362312247150772,
+            49.67947816082548
+          ],
+          [
+            18.362261144373857,
+            49.679484013089926
+          ],
+          [
+            18.362216048587367,
+            49.67948965425456
+          ],
+          [
+            18.362219647699884,
+            49.679501492128956
+          ],
+          [
+            18.36211349199825,
+            49.67951469375702
+          ],
+          [
+            18.36209703869162,
+            49.679455408702694
+          ],
+          [
+            18.362078657324663,
+            49.679457736513065
+          ],
+          [
+            18.36205881094923,
+            49.67939248999683
+          ],
+          [
+            18.362077192292826,
+            49.67939016218954
+          ],
+          [
+            18.362059323324353,
+            49.67933106997185
+          ],
+          [
+            18.362157180728303,
+            49.6793185851171
+          ],
+          [
+            18.362152690064654,
+            49.67930399124361
+          ],
+          [
+            18.362203128080143,
+            49.679296839229394
+          ],
+          [
+            18.362256762633073,
+            49.67929076528969
+          ],
+          [
+            18.36226112696148,
+            49.67930526197832
+          ],
+          [
+            18.362358984262244,
+            49.679292776955116
+          ],
+          [
+            18.36239569176279,
+            49.67941525548481
+          ],
+          [
+            18.362444182917013,
+            49.67940916932994
+          ],
+          [
+            18.36245987366796,
+            49.67945938915736
+          ],
+          [
+            18.36240969058576,
+            49.67946565298433
+          ],
+          [
+            18.362413278043316,
+            49.67947758044172
+          ],
+          [
+            18.362360977159902,
+            49.679484088727065
+          ],
+          [
+            18.3623575394794,
+            49.67947207927098
+          ],
+          [
+            18.362312247150772,
+            49.67947816082548
+          ]
+        ]
+      ],
+      "areaM2": 489.03809999903376,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Září 2025, axiAvJ0ehkq3O5cvIJ6g h180, -TyL4_oeQ3deVraCtsmVtw h290, Ia3TW5I8dy3zpGIdqW4fVg h18, 8xrJoUvBdS1ErOQOkTBqUw h135: sever šedo-růžový, tmavě cihlové středové pole, jedna štíhlá svislá řada 15 oken, boční 13řadá lodžiová osa, dvě úzké střešní ploutve a běžné světlé okenní skupiny. Jih dvě 13řadé hluboké lodžiové osy uprostřed, nad nimi plný červeno-hnědý pás se dvěma drobnými otvory, čtyři 13řadé okenní osy v bočních křídlech, odstupňovaná růžová pole. Východ tři okenní osy a jedna na viditelném návratu, růžové stupně. Západ z dálky viditelné jen vyšší dvojité lodžie a okna, spodní část za komerčním objektem neutrální. Nativní WFS a DMP .5m: hlavní objem, příčný vyšší střešní blok a dvě samostatné vnitřní střešní kapsy, nízká právní projekce. 1956 střešních paprsků bez miss, P90 0.350/max44.180m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.307/max5.890m. 55 skutečných prostorových lodžií, 518 geometrických Blender kontrol otvorů, šest samostatných renderů, bez koplanárního překryvu. Hloubky a barvy aproximované, nedoložené plochy neutrální, bez osobních detailů ani interiéru, funkčních přístupových nebo bezpečnostních prvků. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209363-novodvorska-tower-3061-studie-v1.glb.gz",
+      "compressedSHA256": "30c39da2c216d413cb1f30fce1ecdae1f2b2a53737cbf99c33774ffc7d1f4e4a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708429",
+        "iou": 0.96255
+      },
+      "addressAliases": [
+        "3061"
+      ]
+    },
+    {
+      "modelId": "BP-20209371",
+      "file": "modely/BP-20209371-novodvorska-tower-3062-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3062, Frýdek-Místek (Frýdek)",
+      "so": "20209371",
+      "am": "20445482",
+      "bu": "BU.2435524",
+      "fingerprintSHA256": "540877ffe8131d8e34519b192047acc62317a08332953cfd714edfa2340adb4a",
+      "bytes": 1764348,
+      "pivotWGS84": [
+        18.362990097979253,
+        49.67990461701613
+      ],
+      "kotvaBpv": 301.4911804199219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363163051585218,
+            49.679982508815804
+          ],
+          [
+            18.363112339192213,
+            49.67998856340208
+          ],
+          [
+            18.363108590064204,
+            49.67997680755604
+          ],
+          [
+            18.36306333246233,
+            49.67998262063366
+          ],
+          [
+            18.363012379019324,
+            49.67998839122773
+          ],
+          [
+            18.362970505188592,
+            49.679993848920816
+          ],
+          [
+            18.362974024946528,
+            49.68000523123318
+          ],
+          [
+            18.362867639029282,
+            49.68001806000601
+          ],
+          [
+            18.36284883751339,
+            49.67995864602108
+          ],
+          [
+            18.36283043259716,
+            49.67996115312725
+          ],
+          [
+            18.362809665352707,
+            49.679895495259565
+          ],
+          [
+            18.36282819661295,
+            49.67989308533688
+          ],
+          [
+            18.362809395193,
+            49.679833671342365
+          ],
+          [
+            18.36290757400826,
+            49.679821925346886
+          ],
+          [
+            18.362903359208367,
+            49.6798073466881
+          ],
+          [
+            18.362950987190878,
+            49.67980148354343
+          ],
+          [
+            18.363006683809353,
+            49.67979453005746
+          ],
+          [
+            18.363011048403454,
+            49.679809026714594
+          ],
+          [
+            18.363108630377415,
+            49.679796525883546
+          ],
+          [
+            18.363145936865735,
+            49.67991975881451
+          ],
+          [
+            18.363194543091254,
+            49.67991385911821
+          ],
+          [
+            18.363209186414508,
+            49.679964652819955
+          ],
+          [
+            18.363159740042374,
+            49.679970596566086
+          ],
+          [
+            18.363163051585218,
+            49.679982508815804
+          ]
+        ]
+      ],
+      "areaM2": 488.53664999993737,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Září 2025, -TyL4_oeQ3deVraCtsmVtw h58, TpVvznbnXseGzYR63LFZUQ h310, 0gd9QE4ro8aUmC4cKn4lWg h265. Jižní vysoký středový broskvový pás se dvěma 14řadými prostorovými lodžiemi; krémově šedé boční plochy, čtyři běžné okenní osy. Východ tři viditelné okenní osy a okenní osa návratu. Sever a západ bez dostatečného dokladu: pokus u 49.68018/18.36306 se přichytil na jižní ulici zWvYCPnrd469xifLNoQCHA, RP9VcJ5Bj_sBd_yGG_m8vQ z J. z Poděbrad zakrývá intervenující dům, odvrácené plochy zůstaly neutrální. Nativní WFS a DMP .5m: hlavní objem, příčný vyšší střešní blok a dvě samostatné vnitřní střešní kapsy, nízká právní projekce. 1956 střešních paprsků bez miss, P90 0.335/max44.264m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.294/max5.692m. 28 skutečných prostorových lodžií, 291 geometrických Blender kontrol otvorů, šest samostatných renderů, bez koplanárního překryvu. Hloubky a barvy aproximované, nedoložené plochy neutrální, bez osobních detailů ani interiéru, funkčních přístupových nebo bezpečnostních prvků. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209371-novodvorska-tower-3062-studie-v1.glb.gz",
+      "compressedSHA256": "843e4895c676f4bc60aa0a56c4cfa0bb196717487ce5b6a0b8046d9328ef8596",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91729949",
+        "iou": 0.96594
+      },
+      "addressAliases": [
+        "3062"
+      ]
+    }
+  ]
+}

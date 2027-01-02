@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 313,
+  "models": [
+    {
+      "modelId": "BP-80599869",
+      "file": "modely/BP-80599869-nove-dvory-kamenec-3749-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3749, Frýdek-Místek (Frýdek)",
+      "so": "80599869",
+      "am": "74345940",
+      "bu": "BU.596554",
+      "fingerprintSHA256": "b85a7c739ea87cce9486b3a440d2f52b26b8acd43e22617cc7628a999e3de9f0",
+      "bytes": 973560,
+      "pivotWGS84": [
+        18.376353293150984,
+        49.678000428528044
+      ],
+      "kotvaBpv": 308.90826416015625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.376442165198636,
+            49.67797079627446
+          ],
+          [
+            18.376445979191935,
+            49.678041836756535
+          ],
+          [
+            18.3763527490092,
+            49.67804448123347
+          ],
+          [
+            18.376351738842736,
+            49.67803089117839
+          ],
+          [
+            18.376264344377237,
+            49.67803250231899
+          ],
+          [
+            18.376260244872892,
+            49.6779604536103
+          ],
+          [
+            18.376378938882795,
+            49.6779576724564
+          ],
+          [
+            18.376380419589765,
+            49.67797191994512
+          ],
+          [
+            18.376442165198636,
+            49.67797079627446
+          ]
+        ]
+      ],
+      "areaM2": 108.15120000052495,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3749, Frýdek-Místek (Frýdek), SO80599869, BU.596554, ADR 74345940, map OB.441834696, IoU 0.89952. Street View 09/2025 PulgBFwBG9ZJmlBVqDLs8g (49.6781114, 18.3763497; h180, pitch6). Severní fasáda dvou nízkých posunutých objemů, šedý vyšší pás, bílá omítka, horizontální dřevěný pruh, tmavý strukturovaný obklad a okenní skupiny se zastíněním. Nativní výšky dvou ploch. Střešní technické prvky, soukromé okolí, jiné strany a vnitřek nejsou zpracovány. Nativních DMP 432 paprsků: P90 všech 0.118132 m, max 0.319748 m, nízkých 0; vyšší návraty P90 0.118157 m max 0.319748 m; 4 kontrol otvorů či neprůhledných architektonických polí, 232 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-80599869-nove-dvory-kamenec-3749-studie-v1.glb.gz",
+      "compressedSHA256": "6a54d9ca718455042cbff8d9968686e6588f04b6bbe240aa0391b64894d8c96b",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.441834696",
+        "iou": 0.8995170458459194
+      },
+      "addressAliases": [
+        "3749"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 50,
+  "models": [
+    {
+      "modelId": "BP-20207697",
+      "file": "modely/BP-20207697-slezska-2888-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2888, Frýdek-Místek (Frýdek)",
+      "so": "20207697",
+      "am": "20443803",
+      "bu": "BU.2433038",
+      "fingerprintSHA256": "413a643cdec0ddee9be65bf21db272ccca7fd92ab5be14b3922b14f899e6f802",
+      "bytes": 1083240,
+      "pivotWGS84": [
+        18.363413308963622,
+        49.67673273214715
+      ],
+      "kotvaBpv": 301.4488220214844,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363561384179047,
+            49.676735837684475
+          ],
+          [
+            18.363570555492466,
+            49.67676783297783
+          ],
+          [
+            18.36344568174366,
+            49.67678280354863
+          ],
+          [
+            18.363393557004347,
+            49.67678905111833
+          ],
+          [
+            18.36335344790043,
+            49.676793793734355
+          ],
+          [
+            18.363285785855844,
+            49.676801893953865
+          ],
+          [
+            18.36325710695304,
+            49.676696730459085
+          ],
+          [
+            18.36337822728627,
+            49.67668281698008
+          ],
+          [
+            18.363410130111443,
+            49.67667915711548
+          ],
+          [
+            18.36354098686761,
+            49.676664154615864
+          ],
+          [
+            18.363561384179047,
+            49.676735837684475
+          ]
+        ]
+      ],
+      "areaM2": 246.15780000041323,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "- Slezská 2888: SO20207697, own legal near-neighbor footprint and map preflight OB.91708476 IoU .95408. Actual plate 2888 visible above entrance next to panel, dated 09/2025 panorama Kj79ebGAh-o6EqoFowfm3Q [18.3634817,49.676892], heading 198.69°, same elevated view. Unlike 2887, north facade warm golden-yellow left/right, lighter central vertical stripe with pale gray lower part and narrow two-pane stair windows instead of 4-panel bands. Eight regular courses, eight narrow central stair fields (top through bottom), each side three positive window axes; lower west and east corners obscured by greenery and excluded where not positively visible. White glazed double entrance under brown tile canopy; low dark brown sock and three positively visible east basement windows. Rear/ends neutral. WFS shared boundary 2887–2888 exactly 11.878253m with zero overlap and zero legal gap; game affine projection mismatch max 0.00729m (96 positions), terrain Bpv anchors independently maintained. Native DMP core distinct shorter north-centered block; not copied long 2887 core. Doložené samostatné veřejné severní průčelí, skutečné č.p. 2888; 56 pozitivních kontrol otvorů. Barvy a velikosti polí z fotografie jsou aproximované, fasáda odlišná od souseda 2887. Skryté spodní otvory, zadní a boční fasády neutrální. Native DMP 982 paprsků P90 0.171m max 23.669m na okraji; samostatný kratší střešní výstupek. WFS společná hrana 11.878253 m nulový překryv a nulová mezera; numerický rozdíl osazení v afinní herní mapě max 0.00729m. Nedoložené detaily a interiér nemodelovány. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207697-slezska-2888-studie-v1.glb.gz",
+      "compressedSHA256": "7b385f294e372a0a3c54937baf605a5794a40a3121808d983539537a7919774a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708476",
+        "iou": 0.95408
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    }
+  ],
+  "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+}

@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-343-344",
+  "models": [
+    {
+      "modelId": "BP-79083129",
+      "file": "modely/BP-79083129-nove-dvory-kamenec-3734-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3734, Frýdek-Místek (Frýdek)",
+      "so": "79083129",
+      "am": "73394688",
+      "bu": "BU.623431",
+      "fingerprintSHA256": "30faeecdd7fa0845eb1132f8b4f43575d4efc3cc0f1f7c1b6e63ddaafc42a334",
+      "bytes": 1099800,
+      "pivotWGS84": [
+        18.38000275111441,
+        49.679368371969375
+      ],
+      "kotvaBpv": 310.4495849609375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.379920374870327,
+            49.67935335001761
+          ],
+          [
+            18.37993292154392,
+            49.679318938392626
+          ],
+          [
+            18.380106610293527,
+            49.67934768179776
+          ],
+          [
+            18.380081182684354,
+            49.67941693789314
+          ],
+          [
+            18.379893513884696,
+            49.67938769853784
+          ],
+          [
+            18.37990688121514,
+            49.67935125661654
+          ],
+          [
+            18.379920374870327,
+            49.67935335001761
+          ]
+        ]
+      ],
+      "areaM2": 107.73344999928726,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3734, Frýdek-Místek (Frýdek), SO79083129, BU.623431, ADR 73394688, map OB.292337480, IoU 0.89623. Veřejná panoramata 09/2025 A0ofxYqLelQwGHheLR8IDQ [49.6793583,18.3797611] h90 (levá severní polovina) a T5HqXLjyQEmVP2mXeM5jlg [49.6795251,18.3796277] h90. Krémový dům s červenou společnou sedlovou střechou, samostatný skutečně modelovaný zvýšený prosklený vikýř, dvě západní střešní prosklené plochy, dvě východní z ortofota, doložené dolní a severní skupiny; část zastíněná vegetací. Balkón nepřidán mimo právní stopu. Střešní výškový konflikt P90 všech >1 m; povinná společná nezávislá revize s 3750. Neviděné plochy jsou neutrální. Pouze veřejný nefunkční architektonický exteriér, žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 430 paprsků: P90 všech 1.040366 m, max 6.666824 m, nízkých 8; vyšší návraty P90 0.888257 m max 1.926186 m; 9 kontrol otvorů či neprůhledných architektonických polí, 351 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní pár 3734/3750, společná hrana 12.936557 m, 108/108 stěnových a 36/36 střešních kontrol, max geometrický rozdíl společné střechy 0.000031 m. Neimportovat samostatně. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-79083129-nove-dvory-kamenec-3734-studie-v1.glb.gz",
+      "compressedSHA256": "855e998a215a06e77b79e03badfe6337f0fd0eca5006b11422255e22b58b76f1",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.292337480",
+        "iou": 0.8962250173845663
+      },
+      "addressAliases": [
+        "3734"
+      ],
+      "releaseGate": "BLOCKED_3734_3750_PAIR_NATIVE_HEIGHT_AND_DORMER_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-80872417"
+      ],
+      "jointReviewGroup": "NDK-3734-3750"
+    },
+    {
+      "modelId": "BP-80872417",
+      "file": "modely/BP-80872417-nove-dvory-kamenec-3750-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3750, Frýdek-Místek (Frýdek)",
+      "so": "80872417",
+      "am": "74411314",
+      "bu": "BU.590639",
+      "fingerprintSHA256": "cf2a47142842c7898b31cc6016087b8ec563c6f6381c07ede75bcc1dfde263aa",
+      "bytes": 1097368,
+      "pivotWGS84": [
+        18.38003015032158,
+        49.6792959534489
+      ],
+      "kotvaBpv": 310.5841979980469,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.379932482106422,
+            49.67928173935595
+          ],
+          [
+            18.379945849379755,
+            49.679245297428785
+          ],
+          [
+            18.38005093402621,
+            49.67926161679668
+          ],
+          [
+            18.38012616704491,
+            49.67927332156012
+          ],
+          [
+            18.380133529335033,
+            49.6792744471125
+          ],
+          [
+            18.380106610293527,
+            49.67934768179776
+          ],
+          [
+            18.37993292154392,
+            49.679318938392626
+          ],
+          [
+            18.37994583767643,
+            49.679283825183035
+          ],
+          [
+            18.379932482106422,
+            49.67928173935595
+          ]
+        ]
+      ],
+      "areaM2": 111.206049999146,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3750, Frýdek-Místek (Frýdek), SO80872417, BU.590639, ADR 74411314, map OB.759622889, IoU 0.89774. Veřejná panoramata 09/2025 A0ofxYqLelQwGHheLR8IDQ [49.6793583,18.3797611] h90 (pravá jižní polovina) a 9NBANdmQ4uN3XrUb9hWTVg [49.6790896,18.3798671] h75 (levý žlutý štít). Světlá krémově okrová fasáda, vlastní prosklený zvýšený vikýř, samostatná západní dvojice střešních prosklení, dvě východní z ortofota; dolní a jižní prosklení a tmavší neprůhledné vizuální pole. Balkón nepřidán mimo právní stopu. Společný nativně fitovaný hlavní krov se 3734, oba držet společně. Neviděné plochy jsou neutrální. Pouze veřejný nefunkční architektonický exteriér, žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 444 paprsků: P90 všech 0.680259 m, max 7.501076 m, nízkých 21; vyšší návraty P90 0.457130 m max 1.996056 m; 8 kontrol otvorů či neprůhledných architektonických polí, 329 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní pár 3734/3750, společná hrana 12.936557 m, 108/108 stěnových a 36/36 střešních kontrol, max geometrický rozdíl společné střechy 0.000031 m. Neimportovat samostatně. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-80872417-nove-dvory-kamenec-3750-studie-v1.glb.gz",
+      "compressedSHA256": "30216d1b52ff3b72b15ae7b5e0d0d254db0a5e1b93710f85a533c3e7771486c0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.759622889",
+        "iou": 0.8977365483585891
+      },
+      "addressAliases": [
+        "3750"
+      ],
+      "releaseGate": "BLOCKED_3734_3750_PAIR_NATIVE_HEIGHT_AND_DORMER_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-79083129"
+      ],
+      "jointReviewGroup": "NDK-3734-3750"
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-79083129",
+    "BP-80872417"
+  ],
+  "sourceValidationStatus": "MIXED_PARTIAL_HEIGHT_CONFLICT_SOURCE_ONLY",
+  "rowGeometryQA": "row-geometry-qa.json"
+}

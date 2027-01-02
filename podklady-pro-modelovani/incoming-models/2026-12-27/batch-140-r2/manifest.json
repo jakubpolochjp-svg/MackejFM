@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 140,
+  "models": [
+    {
+      "modelId": "BP-20209932",
+      "file": "modely/BP-20209932-pekarska-panel-3120-studie-v2.glb",
+      "version": 2,
+      "address": "Pekařská 3120/3121/3122, Frýdek-Místek (Frýdek)",
+      "so": "20209932",
+      "am": "20446021",
+      "bu": "BU.2427424",
+      "fingerprintSHA256": "22d92ee5c92a6b5c6c75b3009004932deea77dea14072747ac190e6357d1e5d3",
+      "bytes": 2589332,
+      "pivotWGS84": [
+        18.3583065583118,
+        49.6796264813661
+      ],
+      "kotvaBpv": 298.88031005859375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358540992868594,
+            49.67989342232077
+          ],
+          [
+            18.35853388331814,
+            49.67989781348661
+          ],
+          [
+            18.3584319368387,
+            49.67982877081352
+          ],
+          [
+            18.358419376940848,
+            49.67983656163039
+          ],
+          [
+            18.35838334579279,
+            49.67981220146125
+          ],
+          [
+            18.35839590569019,
+            49.67980441064824
+          ],
+          [
+            18.358224977025955,
+            49.679688621513584
+          ],
+          [
+            18.358212878155616,
+            49.6796960767447
+          ],
+          [
+            18.358176847212256,
+            49.679671716510185
+          ],
+          [
+            18.35818895778946,
+            49.67966417169421
+          ],
+          [
+            18.35811549436928,
+            49.6796144717479
+          ],
+          [
+            18.358148383737696,
+            49.67959264046557
+          ],
+          [
+            18.35807487848654,
+            49.67954113352786
+          ],
+          [
+            18.358068702701303,
+            49.679544763950624
+          ],
+          [
+            18.358033547158193,
+            49.679520090897334
+          ],
+          [
+            18.35804591043437,
+            49.67951274046661
+          ],
+          [
+            18.357968832297008,
+            49.67945878103348
+          ],
+          [
+            18.35816154266899,
+            49.67934296873956
+          ],
+          [
+            18.358285228474518,
+            49.679425479539795
+          ],
+          [
+            18.358250799576236,
+            49.67944632381619
+          ],
+          [
+            18.358239712837335,
+            49.67943858541032
+          ],
+          [
+            18.358202391417517,
+            49.67946134587183
+          ],
+          [
+            18.35821348986298,
+            49.679468994692584
+          ],
+          [
+            18.35823146489748,
+            49.67945807301343
+          ],
+          [
+            18.358266540966184,
+            49.679482290468435
+          ],
+          [
+            18.35824841615888,
+            49.67949329414474
+          ],
+          [
+            18.358280941696336,
+            49.67951574706775
+          ],
+          [
+            18.35824711182122,
+            49.679536263374835
+          ],
+          [
+            18.358315218981712,
+            49.67958332247768
+          ],
+          [
+            18.358339381511332,
+            49.67956868075826
+          ],
+          [
+            18.358343839154593,
+            49.679571813471476
+          ],
+          [
+            18.358361975676313,
+            49.679560720192256
+          ],
+          [
+            18.358397051882193,
+            49.67958493760681
+          ],
+          [
+            18.358378915359516,
+            49.67959603089138
+          ],
+          [
+            18.3584511013105,
+            49.67964593107002
+          ],
+          [
+            18.358426927069544,
+            49.679660662400636
+          ],
+          [
+            18.35851888603714,
+            49.6797241927941
+          ],
+          [
+            18.358542599258893,
+            49.67970979701013
+          ],
+          [
+            18.358547068634557,
+            49.67971284012682
+          ],
+          [
+            18.358565343227294,
+            49.67970175441299
+          ],
+          [
+            18.358600810416085,
+            49.67972617373074
+          ],
+          [
+            18.35858238605033,
+            49.67973734144225
+          ],
+          [
+            18.35865496319752,
+            49.679787443457386
+          ],
+          [
+            18.358630788948552,
+            49.679802174829234
+          ],
+          [
+            18.358659109895694,
+            49.67982168931128
+          ],
+          [
+            18.358557746391188,
+            49.679883335708176
+          ],
+          [
+            18.358540992868594,
+            49.67989342232077
+          ]
+        ]
+      ],
+      "areaM2": 973.5865999979399,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie Pekařská 3120/3121/3122 (tři adresní aliasy jediného SO20209932, AM20446021/39/47). Veřejné panoramatické pohledy září 2025 hScihCbJ2_Vf1WPPBz9C4Q h140, 5_73ialBslrZzvjtLWkymg h140, bSjYu23KCXF8OVZNhht9HA h140/h75. Tři odlišené lososové a krémové moduly, pět prostorových balkonových os (35 balkonů v sedmi zvýšených řadách nad běžnými přízemními okny), tři pásy 14 úzkých párových schodišťových oken, různě široká bílá dělená okna, světle krémové barevné plochy, hnědý sokl s omezenými doloženými vodorovnými okny a tři nízké veřejně viditelné přístřeškové siluety. Po druhém vizuálním porovnání odstraněna nesprávná balkonová osa jižního konce; nahrazena dvěma skutečně viditelnými osami oken. Fotografie dokládá přední architekturu, nikoli přesná měření; hloubka 0.92 m aproximace uvnitř právního půdorysu, parapety generické, bez osobních detailů. Nativní DMP .5 m: tři zvýšené střešní hmoty, dvě zvýšené zadní projekce ~24.05 m, jedna neutrální nízká zadní a tři nízké veřejné projekce 3 m předběžně. Zadní a štíty bez současného pohledu neutrální, části za stromy neověřené. Žádné interiéry, bezpečnostní ani funkční přístupové detaily. 476 kontrol Blender reimportu, 3884 nativních střešních paprsků bez miss (P90 .366, max27.320 m smíšené nízké/vysoké okrajové návraty), zvýšené mimo přístřešky P90 .282/max2.430 m; nulový koplanární překryv, přesný půdorys. Šest samostatných a čtyři společné rendery; společná právní hrana se SO20209941 délky 12.802383 m, 108 kontrol zdi a 36 střechy. Studie bez tvrzení 1:1, WebGL stále čeká. Revize 2: nový veřejný pohled září 2025 AmI8EUB3sTgbedRrmgpwnA h120 zřetelně dokládá prázdný severní štít s krémovým horním a dolním pásem, lososovou střední plochou a hnědým soklem. Obnovena pouze barva tohoto přesného stávajícího štítu, žádný nový přístup ani otvor a žádný nový model. Původních 476 kontrol, 35 balkonů, střechy a právní šev 12.802383m znovu ověřeny; zadní a protější štít zůstávají neutrální.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209932-pekarska-panel-3120-studie-v2.glb.gz",
+      "compressedSHA256": "6ec9c1b97adb679b5041156993c2a8b7d3e4f261c2fc883b7008047440db017a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276271",
+        "iou": 0.9619
+      },
+      "addressAliases": [
+        "3120",
+        "3121",
+        "3122"
+      ],
+      "supersedesFingerprintSHA256": "d3f842d3959a06d3a6745b0c52139b64552f8cdaf3a0a66d885ed2055ce0fd4d"
+    }
+  ],
+  "adjacentQA": {
+    "sharedLegalEdgeM": 12.802382590672947,
+    "wallChecks": 108,
+    "wallProjectionAreas": {
+      "3120": 325.3320694053566,
+      "3123": 326.85165555357844
+    },
+    "differentWallHeightsAreaM2": 4.659248411584185,
+    "maxWallPlaneDistanceM": 2.852658506105385e-06,
+    "roofChecks": 36,
+    "minRoofSeamHeightDifferenceM": 0.22430029678166008,
+    "maxRoofSeamHeightDifferenceM": 0.2583065287418762,
+    "roofProjectionOverlapM2": 5.232928974826802e-06,
+    "gamePlanarPivotSeamEstimateMaxM": 0.003363646569314547,
+    "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+  },
+  "neighborModelId": "BP-20209941",
+  "neighborFingerprintSHA256": "606343a7e52142a2d10f25548de8fc5c3c969d7bfab86cb730e21404445e0cca",
+  "revision": 2,
+  "supersedes": {
+    "manifest": "batch-140/manifest.json",
+    "sourceSHA256": "d3f842d3959a06d3a6745b0c52139b64552f8cdaf3a0a66d885ed2055ce0fd4d"
+  }
+}

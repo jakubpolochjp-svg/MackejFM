@@ -1,0 +1,80 @@
+{
+  "openingChecks": 132,
+  "categoryStats": {
+    "West-window": {
+      "n": 96,
+      "max": 1.9073486328125e-06
+    },
+    "Base-window": {
+      "n": 12,
+      "max": 2.132480599880018e-06
+    },
+    "WestStair-window": {
+      "n": 21,
+      "max": 9.5367431640625e-07
+    },
+    "Entry-door": {
+      "n": 3,
+      "max": 1.9073486328125e-06
+    }
+  },
+  "roofSamples": 3072,
+  "roofMiss": 0,
+  "roofP90": 0.31099700927734375,
+  "roofMax": 24.771018981933594,
+  "triangles": 4865,
+  "legalArea": 768.1850496183846,
+  "roofZones": [
+    {
+      "name": "west_low_s",
+      "area": 8.148899700000001,
+      "heightAboveBpv": 2.2
+    },
+    {
+      "name": "west_low_m",
+      "area": 8.385011300000002,
+      "heightAboveBpv": 2.2
+    },
+    {
+      "name": "west_low_n",
+      "area": 8.55547024,
+      "heightAboveBpv": 2.2
+    },
+    {
+      "name": "east_ground_s",
+      "area": 7.347320974999998,
+      "heightAboveBpv": 0.28
+    },
+    {
+      "name": "east_ground_m",
+      "area": 7.525925585000002,
+      "heightAboveBpv": 0.28
+    },
+    {
+      "name": "east_ground_n",
+      "area": 7.697934460000001,
+      "heightAboveBpv": 0.36
+    },
+    {
+      "name": "core_s",
+      "area": 14.963999999999995,
+      "heightAboveBpv": 26.82
+    },
+    {
+      "name": "core_m",
+      "area": 16.008,
+      "heightAboveBpv": 26.82
+    },
+    {
+      "name": "core_n",
+      "area": 15.897600000000004,
+      "heightAboveBpv": 26.82
+    },
+    {
+      "name": "main",
+      "area": 673.6545679150001,
+      "heightAboveBpv": 24.63
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, incomplete individual exterior studies",
+  "batch": 406,
+  "models": [
+    {
+      "modelId": "BP-20204329",
+      "file": "modely/BP-20204329-cihelni-2549-studie-v1.glb",
+      "version": 1,
+      "address": "Cihelní 2549, Frýdek-Místek (Frýdek)",
+      "so": "20204329",
+      "am": "20440430",
+      "bu": "BU.2439592",
+      "fingerprintSHA256": "83d7ceab67133a68e09bcc239f04bc89e416c9b775e439e16b73a9e8f9adc71e",
+      "bytes": 955872,
+      "pivotWGS84": [
+        18.35874277105685,
+        49.683975005289234
+      ],
+      "kotvaBpv": 304.3326721191406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358666983738793,
+            49.68399799552864
+          ],
+          [
+            18.35870329815069,
+            49.6839276268565
+          ],
+          [
+            18.358811741379764,
+            49.683951278206
+          ],
+          [
+            18.358802851773536,
+            49.68396928682434
+          ],
+          [
+            18.358829802318663,
+            49.683974829900244
+          ],
+          [
+            18.358822305532687,
+            49.6839875011935
+          ],
+          [
+            18.358813770565295,
+            49.68398576840999
+          ],
+          [
+            18.358796574262286,
+            49.6839822056566
+          ],
+          [
+            18.35879017037772,
+            49.68399502730404
+          ],
+          [
+            18.35877688742019,
+            49.68402217840903
+          ],
+          [
+            18.358666983738793,
+            49.68399799552864
+          ]
+        ]
+      ],
+      "areaM2": 71.72100000032404,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Cihelní 2549, Frýdek-Místek (Frýdek), SO20204329, BU.2439592, ADR 20440430, map BU.29275787, IoU 0.87435. Cihelní 2549 SO20204329, září 2025 veřejná panorama ts0qrxC1pLtZa3hmQLNVIw [49.6840964,18.3587925] h180 (číslo 2549 viditelné) a 5Lyb69woxxHhrgn5b_Y80w [49.68404,18.3585204] h140. Doložené severní průčelí má lososovou hladkou omítku, dvě malé svisle uspořádané okenní skupiny a jednu částečně viditelnou dvojitou; západní boční stěna dvě bílé skupiny nad sebou. Dvě nativní téměř ploché střešní výšky, nízký východní výstupek, malý ortofotem indikovaný komín schematicky. Západní a severní známé části mají originální jemnou omítku, zapuštěné sklo PBR a tmavou atiku; zbytek zakrytý či neověřený neutrální. Nízká mapa IoU vyžaduje samostatnou kontrolu identity. Bez interiérů/provozních a bezpečnostních detailů. PARTIAL_SOURCE_ONLY. Nativních DMP 288 paprsků: P90 všech 0.150449 m, max 4.069641 m, nízkých 1; vyšší návraty P90 0.149536 m max 2.213196 m; 8 kontrol otvorů či neprůhledných architektonických polí, 269 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20204329-cihelni-2549-studie-v1.glb.gz",
+      "compressedSHA256": "85c37ccd0c3d6aea64449b921c6f64be82771aa4d3e91ec97181b0c53c34b7fc",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275787",
+        "iou": 0.8743511314746507
+      },
+      "addressAliases": [
+        "2549"
+      ],
+      "releaseGate": "BLOCKED_2549_PARTIAL_CURRENT_FACADE_AND_MAP_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

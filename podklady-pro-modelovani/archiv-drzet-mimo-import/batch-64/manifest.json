@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 64,
+  "models": [
+    {
+      "modelId": "BP-20210205",
+      "file": "modely/BP-20210205-m-chasaka-3149-studie-v1.glb",
+      "version": 1,
+      "address": "M. Chasáka 3149, Frýdek-Místek (Frýdek)",
+      "so": "20210205",
+      "am": "20446314",
+      "bu": "BU.2422994",
+      "fingerprintSHA256": "edc4b18ce774bc5bd7d559ba0faed71b2fcbe7f670c05628e85ad0b0c3f99631",
+      "bytes": 1406156,
+      "pivotWGS84": [
+        18.363196125242684,
+        49.67800578249003
+      ],
+      "kotvaBpv": 301.47125244140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363343817929398,
+            49.67794742490511
+          ],
+          [
+            18.363356506425102,
+            49.67798123775118
+          ],
+          [
+            18.36336636583818,
+            49.6780143536572
+          ],
+          [
+            18.363344128742302,
+            49.67801746219832
+          ],
+          [
+            18.363365097061738,
+            49.67808051434719
+          ],
+          [
+            18.363175354844635,
+            49.678107708952865
+          ],
+          [
+            18.36318601206464,
+            49.678138973865885
+          ],
+          [
+            18.363108803256726,
+            49.678149887780854
+          ],
+          [
+            18.36309870064466,
+            49.67811757056516
+          ],
+          [
+            18.363080584248976,
+            49.67812000330377
+          ],
+          [
+            18.363069426279306,
+            49.678086184341375
+          ],
+          [
+            18.36308784218207,
+            49.67808358760832
+          ],
+          [
+            18.36307831998898,
+            49.67805427996557
+          ],
+          [
+            18.36306767918639,
+            49.67802076013317
+          ],
+          [
+            18.36305747841022,
+            49.67799132494387
+          ],
+          [
+            18.363039902605077,
+            49.67799387762934
+          ],
+          [
+            18.363017572779423,
+            49.6779274119402
+          ],
+          [
+            18.363108708961107,
+            49.677914195971866
+          ],
+          [
+            18.363104854712198,
+            49.67790324641708
+          ],
+          [
+            18.363205739282662,
+            49.677888851957135
+          ],
+          [
+            18.36320975269623,
+            49.677900712580985
+          ],
+          [
+            18.363300577561585,
+            49.67788775004898
+          ],
+          [
+            18.36332171892326,
+            49.67795054103268
+          ],
+          [
+            18.363343817929398,
+            49.67794742490511
+          ]
+        ]
+      ],
+      "areaM2": 488.95214999940305,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "M. Chasáka 3149: 09/2025 veřejná panoramata BnWDIEZDCpu-B00D9iSq0g (jih, heading10 pitch32), lmM0TFCFXQ8xMVMGns1gSw (jihozápad), QtgVh0XFWg0XNSWSu4kv9w a yHAxHrcKDAdSOoVEtO5zAg (východní fasáda), Y4EBOOhK1WSrewbHpxA6_Q (zakrytý západ horní úroveň) a msNk9L6ogOdp8reiIWJSZQ (západ níže zakrytý). RÚIAN 15 podlaží, fotografie 13 obytných řad a dva vyšší centrální stupně. https://regiony.kurzy.cz/katastr/o20210205/ a https://cleanwhale.cz/budovy/frydek-mistek/m-chasaka/3149. Třináct obytných řad, dvě jižní řady prostorově zapuštěných lodžií (26), žlutozelené fasádní členění a tři horní lamely, východní zvýšený střed a okenní osy. Částečně doložené západní horní řady jsou výslovně přibližné; zakrytý spodní západ a sever bez domýšlených otvorů. Rozměry jednotlivých oken odhad z veřejného pohledu, prosklení variabilní vizuální aproximace, nikoli přesný soupis. 173 skutečných kontrol zaměření otvorů v reimportovaném GLB (147 jih/východ + 26 západní částečná aproximace); 1954 nativních DMP paprsků, bez miss, P90 0.379m/max44.176m na nízkých okrajových návratech, 6 renderů ověřeno, nulový svislý koplanární překryv. Pracovní model, ne zaměření 1:1, neveřejné části neutrální. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210205-m-chasaka-3149-studie-v1.glb.gz",
+      "compressedSHA256": "7bf0eeb1e3366dddfbff68e2b313fac7a7a9e07230a2046b72bfebbaa926504f",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708559",
+        "iou": 0.96305
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    }
+  ],
+  "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+}

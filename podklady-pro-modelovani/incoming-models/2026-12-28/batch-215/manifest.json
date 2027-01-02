@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 215,
+  "models": [
+    {
+      "modelId": "BP-20199007",
+      "file": "modely/BP-20199007-slezska-1975-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 1975, Frýdek-Místek (Frýdek)",
+      "so": "20199007",
+      "am": "20435037",
+      "bu": "BU.2448645",
+      "fingerprintSHA256": "f697777dc4c7a64e6aca5f37ee2115baaac6867cd80a7946dffdf947e65c99b6",
+      "bytes": 948764,
+      "pivotWGS84": [
+        18.37134931628625,
+        49.67668307069595
+      ],
+      "kotvaBpv": 306.32672119140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371400569399235,
+            49.67666596742842
+          ],
+          [
+            18.371432408927372,
+            49.67666491864939
+          ],
+          [
+            18.371437696134297,
+            49.67672034038206
+          ],
+          [
+            18.371278173316057,
+            49.67672701005496
+          ],
+          [
+            18.37127066920381,
+            49.67664060741332
+          ],
+          [
+            18.371398315054062,
+            49.6766363379591
+          ],
+          [
+            18.371400569399235,
+            49.67666596742842
+          ]
+        ]
+      ],
+      "areaM2": 102.41690000030738,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slezská 1975, Frýdek-Místek. SO20199007 / BU.2448645 / AM20435037, map OB.91708566 IoU .89719. Srpen 2025 pN9n_xa9AYoOhJRfaMDTwA [49.6765187,18.3713217] h0 a RIAwQbK6SpESNjFq-LXMSw [49.67651,18.371609] h321 potvrzují světlý jižní strmý štít, dvě dolní a jedno vyšší bíle rámované dvojité okno, červenou taškovou křížovou střechu s dvěma viditelnými malými světlíky a jednoduchým komínem; východní pravoúhlý vystupující štít, jedno trojúhelníkové okno, svislé horní okno a jedno dolní zdrojově viditelné pole. Střešní geometrie je foto-nativní aproximace: 411 DMP paprsků P90 všech 2.409355m/max7.843025m, 10 nízkých, 401 vyšších P90 1.994812m/max5.040237m, významné nízké i vysoké okrajové odchylky, před jakýmkoli importem nutné nezávislé ověření nativní stopy a výškového řešení. Nízká přilehlá stavba je samostatná právní SO46621695 / BU.979987 map OB.295291077 IoU .92747, společný právní styk 11.537426m, do tohoto GLB ji neslučovat; projekční překryv 3.24e-7m² není skutečná meshová kontrola. Zadní a západní fasáda neutrální, vlastní omítky, tašková textura a neprůhledné PBR sklo. 11 otvorových kontrol max4.77e-7m, 399 tris, šest renderů, nula miss/coplanar overlap, projekční střešní mezera 2.030e-6m². Jen veřejný architektonický exteriér, žádné interiéry, soukromé zahrady, provozní vybavení, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199007-slezska-1975-studie-v1.glb.gz",
+      "compressedSHA256": "5ac3af4e743320586d89f1fa49ae8112c87bf9697fec7e38bacf3631bd5d4453",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708566",
+        "iou": 0.89719
+      },
+      "addressAliases": [
+        "1975"
+      ],
+      "releaseGate": "BLOCKED_1975_DMP_ROOF_CONFLICT_AND_SEAM_REVIEW"
+    }
+  ]
+}

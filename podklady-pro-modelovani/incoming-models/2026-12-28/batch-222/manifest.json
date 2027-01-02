@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 222,
+  "models": [
+    {
+      "modelId": "BP-27615251",
+      "file": "modely/BP-27615251-vilema-zavady-3419-plast-studie-v1.glb",
+      "version": 1,
+      "address": "Viléma Závady 3419, Frýdek-Místek (Frýdek)",
+      "so": "27615251",
+      "am": "28154002",
+      "bu": "BU.1820816",
+      "fingerprintSHA256": "4d00ddfd9d2b3f6732036fbb5ccfa4722c602668a44492434d173dd0d0cfa95b",
+      "bytes": 584116,
+      "pivotWGS84": [
+        18.35828211417211,
+        49.68101686048334
+      ],
+      "kotvaBpv": 299.2425537109375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.358169500576057,
+            49.68105169177504
+          ],
+          [
+            18.358083716614132,
+            49.68103027874373
+          ],
+          [
+            18.358150655981554,
+            49.680921351520304
+          ],
+          [
+            18.35823671591983,
+            49.68094277969722
+          ],
+          [
+            18.358241312554554,
+            49.68093527260078
+          ],
+          [
+            18.358279264484334,
+            49.680944940288256
+          ],
+          [
+            18.35827466785449,
+            49.68095244738619
+          ],
+          [
+            18.358380197628584,
+            49.68097918762586
+          ],
+          [
+            18.35838465617604,
+            49.680971672927384
+          ],
+          [
+            18.3584238273664,
+            49.68098158811327
+          ],
+          [
+            18.358419230755224,
+            49.68098909521667
+          ],
+          [
+            18.358475906046035,
+            49.68100340228644
+          ],
+          [
+            18.358455820415955,
+            49.68103685629081
+          ],
+          [
+            18.3584674016673,
+            49.68103974929458
+          ],
+          [
+            18.358458149910167,
+            49.68105521144683
+          ],
+          [
+            18.35844656865573,
+            49.6810523184422
+          ],
+          [
+            18.358430606861592,
+            49.681078690490686
+          ],
+          [
+            18.358442188121305,
+            49.68108158349686
+          ],
+          [
+            18.358427092269984,
+            49.681106649699224
+          ],
+          [
+            18.358415522712512,
+            49.68110366710308
+          ],
+          [
+            18.35841070606866,
+            49.68111179372889
+          ],
+          [
+            18.35820801656519,
+            49.68106130028351
+          ],
+          [
+            18.358203569690403,
+            49.68106872538656
+          ],
+          [
+            18.358165053696307,
+            49.681059116876646
+          ],
+          [
+            18.358169500576057,
+            49.68105169177504
+          ]
+        ]
+      ],
+      "areaM2": 340.49154999967107,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Záměrně zjednodušená pracovní hmotová studie veřejně viditelného architektonického pláště Viléma Závady 3419, Frýdek-Místek. SO27615251 / BU.1820816 / AM28154002, map BU.29931569 IoU .93932. Září 2025 0tI4OxEwYCx1qWOy1kUiOg [49.6811248,18.358193] h180, H3NmcOzeqW-uy2gu1bQnjQ [49.6812014,18.3584779] h232 potvrzují oranžovou omítku, šedý horní pás a tmavý nízký střešní plášť. Samostatná legální hmota, nativní čtyřrovinná mělká valbová střecha, ostatní strany neutrální. Tato studie výslovně neobsahuje skutečné provozní vybavení ani žádné přístupové, bezpečnostní, vnitřní nebo jiné technické detaily, proto 0 kontrol otvorů. 1361 DMP paprsků P90 všech .255371m max5.699722m, 18 nízkých, vyšší P90 .240855m max .849052m. 248 tris, šest renderů, nula miss/coplanar overlap, projekční mezera 4.86e-6m². Jen běžná nefunkční architektonická hmota hry, není detailní ani 1:1, před importem ověř zachování případného existujícího vzhledu a skutečné herní osazení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27615251-vilema-zavady-3419-plast-studie-v1.glb.gz",
+      "compressedSHA256": "8eb13667ef4e5e54ad6531147bbcf7bd35d045aebff94ea7bb1ddc4a55780135",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29931569",
+        "iou": 0.93932
+      },
+      "addressAliases": [
+        "3419"
+      ],
+      "releaseGate": "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL"
+    }
+  ]
+}

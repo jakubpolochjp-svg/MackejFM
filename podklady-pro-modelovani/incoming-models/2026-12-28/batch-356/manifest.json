@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 356,
+  "models": [
+    {
+      "modelId": "BP-27309142",
+      "file": "modely/BP-27309142-slavickova-3564-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 3564, Frýdek-Místek (Frýdek)",
+      "so": "27309142",
+      "am": "27838617",
+      "bu": "BU.2232209",
+      "fingerprintSHA256": "9b01850f99f1c677ff23d4642848d7394be0658329f44006667e32e1e7f81d82",
+      "bytes": 787284,
+      "pivotWGS84": [
+        18.37076942077635,
+        49.67836792005295
+      ],
+      "kotvaBpv": 305.6700744628906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37070321312184,
+            49.67841903682653
+          ],
+          [
+            18.370701466774243,
+            49.678388713391854
+          ],
+          [
+            18.370697310495242,
+            49.678320360406616
+          ],
+          [
+            18.37083557992466,
+            49.67831676496213
+          ],
+          [
+            18.37084147114332,
+            49.67841553096432
+          ],
+          [
+            18.37070321312184,
+            49.67841903682653
+          ]
+        ]
+      ],
+      "areaM2": 109.70904999934397,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Slavíčkova 3564, Frýdek-Místek (Frýdek), SO27309142, BU.2232209, ADR 27838617, map OB.91708619, IoU 0.90552. 09/2025 Google Street View u36BJLUqge9tRyQRVE7mxg [49.6783166,18.3710046], h303 a BFItMcyCTP5K7OAp0EUdvw [49.6784085,18.3710093], h248: krémový štít s jednou doloženou hnědou dvojicí a tmavým okapovým lemem; nižší část a ostatní otvory zakryté hustým porostem, nevymýšleny. Ortofoto ukazuje několik obdélníkových tmavých/středně šedých střešních vizuálních polí na sedlovém plášti; jejich pracovní nefunkční povrchová reprezentace není doložením typu konstrukce. DMP/DMR .5 m a nezávislý nativní fit, přesná WFS stopa. Model silně neúplný a neověřený 1:1, NEIMPORTOVAT před doplněním veřejného zdroje, zachovat přesnější legacy. Bez dispozic a soukromého okolí. Nativních DMP 440 paprsků: P90 všech 0.251884 m, max 6.981667 m, nízkých 4; vyšší návraty P90 0.241116 m max 0.573204 m; 2 kontrol otvorů či neprůhledných architektonických polí, 141 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27309142-slavickova-3564-studie-v1.glb.gz",
+      "compressedSHA256": "4f34256288a575b91b900cb9ad05b34a6021ce01567c1400c4ff8ae1a3549d11",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708619",
+        "iou": 0.905517125789314
+      },
+      "addressAliases": [
+        "3564"
+      ],
+      "releaseGate": "BLOCKED_3564_HEAVILY_OBSCURED_CURRENT_EXTERIOR",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + August/September 2025 public Street View + official orthophoto",
+  "batch": "batch-254",
+  "models": [
+    {
+      "modelId": "BP-20202296",
+      "file": "modely/BP-20202296-slavickova-2346-studie-v1.glb",
+      "version": 1,
+      "address": "Slavíčkova 2346, Frýdek-Místek (Frýdek)",
+      "so": "20202296",
+      "am": "20438401",
+      "bu": "BU.2431302",
+      "fingerprintSHA256": "18758d3f4a71136a310d7b51a679a1f67ed791176d5e5c2455cfdcbb6894362b",
+      "bytes": 665032,
+      "pivotWGS84": [
+        18.371367962873325,
+        49.67756545284944
+      ],
+      "kotvaBpv": 305.8868713378906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.371342620037655,
+            49.67761364390101
+          ],
+          [
+            18.371342079590395,
+            49.67760179391075
+          ],
+          [
+            18.371341438265798,
+            49.677588584910026
+          ],
+          [
+            18.371338205138144,
+            49.67751847803644
+          ],
+          [
+            18.371393126905293,
+            49.67751743349577
+          ],
+          [
+            18.371394052898737,
+            49.677526327020615
+          ],
+          [
+            18.371397403849393,
+            49.67761259177694
+          ],
+          [
+            18.371342620037655,
+            49.67761364390101
+          ]
+        ]
+      ],
+      "areaM2": 42.14495000014892,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Slavíčkova 2346, Frýdek-Místek (Frýdek), SO20202296, BU.2431302, ADR 20438401, map OB.91708363, IoU 0.87383. Google Street View (pouze veřejné datované pohledy): 09/2025 HECMsok0BKs-fLL-aKw63g [49.6775775,18.3709957] h90: viditelný nízký šedý obdélníkový veřejný vnější plášť, dvě samostatné dvojité bílé okenní skupiny, úzká tmavá hrana střechy a sokl; další neověřené plochy ponechány neutrální. Nativní celá právní část s pultovou střechou 3,34–3,93 m doložená 169 paprsky. Ortografie ukazuje východní navazující střešní projekci mimo právní půdorys; nový model úmyslně představuje pouze doložený právní objem, NE úplný skutečný stavební celek. PARTIAL_SOURCE_ONLY, map IoU .87383; před integrací ověř správnou mapovou identitu, východní část, a nezávislé současné průčelí. Nezhoršit stávající vzhled. Bez okolí, plotů, vybavení či jiných soukromých detailů. 169 nativních DMP paprsků: P90 všech 0.069742 m, max 0.135185 m, nízkých 0; vyšší návraty P90 0.059851 m max 0.122658 m. 4 kontrol otvorů, 115 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202296-slavickova-2346-studie-v1.glb.gz",
+      "compressedSHA256": "1c19f0cb12659890b174457191e0b964514c0314688c2bbcbadb2830636058db",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708363",
+        "iou": 0.8738346266976738
+      },
+      "addressAliases": [
+        "2346"
+      ],
+      "releaseGate": "BLOCKED_2346_PARTIAL_LEGAL_FACADE_EXTENSION_MAP_REVIEW"
+    }
+  ]
+}

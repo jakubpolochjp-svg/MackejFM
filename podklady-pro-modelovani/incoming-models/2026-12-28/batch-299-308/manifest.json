@@ -1,0 +1,1301 @@
+{
+  "schema": 1,
+  "source": "official WFS/legal ADR and 09/2025 public Street View; full southern native DMP/DMR .5m and orthophoto; source-only",
+  "batch": "batch-299-308",
+  "models": [
+    {
+      "modelId": "BP-100167501",
+      "file": "modely/BP-100167501-nove-dvory-podhuri-3838-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3838, Frýdek-Místek (Frýdek)",
+      "so": "100167501",
+      "am": "80331327",
+      "bu": "BU.348471",
+      "fingerprintSHA256": "d4b4fe9e79d86a9989ccdc213e5ac543fecae9800abf850debddff2adae5ce77",
+      "bytes": 1042072,
+      "pivotWGS84": [
+        18.37566550189957,
+        49.67461806741785
+      ],
+      "kotvaBpv": 305.435546875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375631125246382,
+            49.674685195913575
+          ],
+          [
+            18.37562112169859,
+            49.674657397150696
+          ],
+          [
+            18.375633045089497,
+            49.67465552502351
+          ],
+          [
+            18.375603837425107,
+            49.67457343602969
+          ],
+          [
+            18.375599387882346,
+            49.67455956695157
+          ],
+          [
+            18.375702737235716,
+            49.67454430503499
+          ],
+          [
+            18.375731025369547,
+            49.674625982610515
+          ],
+          [
+            18.37571427975076,
+            49.67462858265364
+          ],
+          [
+            18.375723983889106,
+            49.67465654543737
+          ],
+          [
+            18.37567310342472,
+            49.67466394931416
+          ],
+          [
+            18.3756873175368,
+            49.67470425056246
+          ],
+          [
+            18.375640096462956,
+            49.67471131386272
+          ],
+          [
+            18.375631125246382,
+            49.674685195913575
+          ]
+        ]
+      ],
+      "areaM2": 109.06905000071858,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3838, Frýdek-Místek (Frýdek), SO100167501, BU.348471, ADR 80331327, map OB.838944592, IoU 0.91574. Nové Dvory-Podhůří 3838, source public 09/2025: 63w3Igxtfvw64sFrLPQXOQ [49.6747468,18.375805] h248/pitch6; 32H3vEsDyBpiSI9P49gEpg [49.6748298,18.3755136] h185/pitch6. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill tan/white (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 435 nativních DMP paprsků: P90 všech 0.082033 m, max 3.030754 m, nízkých 2; vyšší návraty P90 0.082039 m max 3.030754 m. 4 kontrol otvorů či neprůhledných architektonických polí, 179 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100167501, 100168205] hrana 13.430807 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100167501-nove-dvory-podhuri-3838-studie-v1.glb.gz",
+      "compressedSHA256": "4e632f672a6bc338d39eff3c0e33052d774fb934f5eaec1b5f23771f2067ee98",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944592",
+        "iou": 0.9157415933418667
+      },
+      "addressAliases": [
+        "3838"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            -0.001671227504089582,
+            -0.0029436333206193277,
+            6.520457697951495
+          ],
+          [
+            0.024829995856504108,
+            -0.04835026787171797,
+            3.8066847517047226
+          ]
+        ],
+        "splitY": 5.060723468765856,
+        "fitSamples": [
+          362,
+          57
+        ],
+        "allError": [
+          0.030482138743007425,
+          0.08202888840223217,
+          0.10720315410680306,
+          3.0307526282850006
+        ],
+        "nearGroundReturns": 2
+      },
+      "pairedWith": [
+        "BP-100168205",
+        "BP-100169767",
+        "BP-100169856",
+        "BP-100170790",
+        "BP-100170838",
+        "BP-100170854",
+        "BP-100170986",
+        "BP-100171125",
+        "BP-100171028"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    },
+    {
+      "modelId": "BP-100168205",
+      "file": "modely/BP-100168205-nove-dvory-podhuri-3839-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3839, Frýdek-Místek (Frýdek)",
+      "so": "100168205",
+      "am": "80331599",
+      "bu": "BU.348473",
+      "fingerprintSHA256": "e471bf08ac1535df2b059081e9e1ad9002982a01e6892c3044fd22d383c62982",
+      "bytes": 1035112,
+      "pivotWGS84": [
+        18.375570940581838,
+        49.67464792510864
+      ],
+      "kotvaBpv": 305.4162902832031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375560437303037,
+            49.674579987133825
+          ],
+          [
+            18.375603837425107,
+            49.67457343602969
+          ],
+          [
+            18.375633045089497,
+            49.67465552502351
+          ],
+          [
+            18.37562112169859,
+            49.674657397150696
+          ],
+          [
+            18.375631125246382,
+            49.674685195913575
+          ],
+          [
+            18.37559838259768,
+            49.67468998589841
+          ],
+          [
+            18.37558094668151,
+            49.67469254804114
+          ],
+          [
+            18.375595022672883,
+            49.674732841724065
+          ],
+          [
+            18.3755472493429,
+            49.6747398746818
+          ],
+          [
+            18.37553839287453,
+            49.674713943482864
+          ],
+          [
+            18.37552841272246,
+            49.674685965531474
+          ],
+          [
+            18.37553995698688,
+            49.674683801913645
+          ],
+          [
+            18.375511025567207,
+            49.674601728049964
+          ],
+          [
+            18.375506679077123,
+            49.67458813531593
+          ],
+          [
+            18.375560437303037,
+            49.674579987133825
+          ]
+        ]
+      ],
+      "areaM2": 105.55514999999039,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3839, Frýdek-Místek (Frýdek), SO100168205, BU.348473, ADR 80331599, map OB.838944593, IoU 0.91383. Nové Dvory-Podhůří 3839, source public 09/2025: 63w3Igxtfvw64sFrLPQXOQ h248 and 32H3vEsDyBpiSI9P49gEpg h185. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill tan/gray (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 422 nativních DMP paprsků: P90 všech 0.051534 m, max 6.210411 m, nízkých 1; vyšší návraty P90 0.051662 m max 3.049057 m. 4 kontrol otvorů či neprůhledných architektonických polí, 178 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100167501, 100168205] hrana 13.430807 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [100168205, 100169767] hrana 13.425587 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100168205-nove-dvory-podhuri-3839-studie-v1.glb.gz",
+      "compressedSHA256": "da954aa2e9d62109f870ffdef2d699c256d92413fb90a40b4f609f6cf1e86ab5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944593",
+        "iou": 0.9138314266638234
+      },
+      "addressAliases": [
+        "3839"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            0.0039269541062330535,
+            -0.0010842828194815505,
+            6.555524436724948
+          ],
+          [
+            0.007024999413737564,
+            -0.024543948277509622,
+            3.620629122013917
+          ]
+        ],
+        "splitY": 4.963335827112856,
+        "fitSamples": [
+          350,
+          57
+        ],
+        "allError": [
+          0.017691843220279058,
+          0.05152347874010741,
+          0.07415202178015366,
+          6.21040749190461
+        ],
+        "nearGroundReturns": 1
+      },
+      "pairedWith": [
+        "BP-100167501",
+        "BP-100169767",
+        "BP-100169856",
+        "BP-100170790",
+        "BP-100170838",
+        "BP-100170854",
+        "BP-100170986",
+        "BP-100171125",
+        "BP-100171028"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    },
+    {
+      "modelId": "BP-100169767",
+      "file": "modely/BP-100169767-nove-dvory-podhuri-3840-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3840, Frýdek-Místek (Frýdek)",
+      "so": "100169767",
+      "am": "80333290",
+      "bu": "BU.348478",
+      "fingerprintSHA256": "c027fa10f62ff232e15279051885cafa0bd1c06286732999280099afaec3e432",
+      "bytes": 1040116,
+      "pivotWGS84": [
+        18.375477988275563,
+        49.67467645103241
+      ],
+      "kotvaBpv": 305.27642822265625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375444762021953,
+            49.674743183062034
+          ],
+          [
+            18.375434760612176,
+            49.674714301622956
+          ],
+          [
+            18.375447224564113,
+            49.674712549410856
+          ],
+          [
+            18.375418649067498,
+            49.67463094620607
+          ],
+          [
+            18.37541342962519,
+            49.674616583710495
+          ],
+          [
+            18.375511025567207,
+            49.674601728049964
+          ],
+          [
+            18.37553995698688,
+            49.674683801913645
+          ],
+          [
+            18.37552841272246,
+            49.674685965531474
+          ],
+          [
+            18.37553839287453,
+            49.674713943482864
+          ],
+          [
+            18.375487374268914,
+            49.67472133970265
+          ],
+          [
+            18.375501450192242,
+            49.67476163339651
+          ],
+          [
+            18.37545426406109,
+            49.67476842785078
+          ],
+          [
+            18.375444762021953,
+            49.674743183062034
+          ]
+        ]
+      ],
+      "areaM2": 105.78745000031336,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3840, Frýdek-Místek (Frýdek), SO100169767, BU.348478, ADR 80333290, map OB.838944594, IoU 0.91959. Nové Dvory-Podhůří 3840, source public 09/2025: 32H3vEsDyBpiSI9P49gEpg h185 and bi2BZIKfiB56zPOIUbRjeg [49.6749096,18.3752531] h195/pitch6. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill white/beige (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 420 nativních DMP paprsků: P90 všech 0.106985 m, max 3.041901 m, nízkých 2; vyšší návraty P90 0.109528 m max 3.041901 m. 4 kontrol otvorů či neprůhledných architektonických polí, 170 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100168205, 100169767] hrana 13.425587 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [100169767, 100169856] hrana 13.520345 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100169767-nove-dvory-podhuri-3840-studie-v1.glb.gz",
+      "compressedSHA256": "222e722ec7c2ec751657c11e943db8a6aa8f8e9998a569338ee5f1b3cd8ca2a9",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944594",
+        "iou": 0.9195940610056056
+      },
+      "addressAliases": [
+        "3840"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            0.009857304516763763,
+            -0.0007677790202640742,
+            6.4872337457203395
+          ],
+          [
+            0.03631078420148947,
+            -0.03991839944714558,
+            3.740098487505415
+          ]
+        ],
+        "splitY": 4.982996211169472,
+        "fitSamples": [
+          348,
+          56
+        ],
+        "allError": [
+          0.04457066936820908,
+          0.10698836465727322,
+          0.12206658671438535,
+          3.0418967055307853
+        ],
+        "nearGroundReturns": 2
+      },
+      "pairedWith": [
+        "BP-100167501",
+        "BP-100168205",
+        "BP-100169856",
+        "BP-100170790",
+        "BP-100170838",
+        "BP-100170854",
+        "BP-100170986",
+        "BP-100171125",
+        "BP-100171028"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    },
+    {
+      "modelId": "BP-100169856",
+      "file": "modely/BP-100169856-nove-dvory-podhuri-3841-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3841, Frýdek-Místek (Frýdek)",
+      "so": "100169856",
+      "am": "80333508",
+      "bu": "BU.348475",
+      "fingerprintSHA256": "55c253a90b978ee8360e6a8eca0d42933ee1f0ff3cd77938ef9aa5b565dbbc66",
+      "bytes": 1038424,
+      "pivotWGS84": [
+        18.375384946259786,
+        49.674705125233835
+      ],
+      "kotvaBpv": 305.2052001953125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37535201980359,
+            49.67477093741324
+          ],
+          [
+            18.375342074770657,
+            49.6747426906754
+          ],
+          [
+            18.37535285873724,
+            49.67474102673522
+          ],
+          [
+            18.37532566391568,
+            49.67465949927389
+          ],
+          [
+            18.375320283093647,
+            49.674645308378366
+          ],
+          [
+            18.375418649067498,
+            49.67463094620607
+          ],
+          [
+            18.375447224564113,
+            49.674712549410856
+          ],
+          [
+            18.375434760612176,
+            49.674714301622956
+          ],
+          [
+            18.375444762021953,
+            49.674743183062034
+          ],
+          [
+            18.37539458336991,
+            49.67475053510974
+          ],
+          [
+            18.375408212084793,
+            49.674789992195365
+          ],
+          [
+            18.375361140617354,
+            49.67479697336933
+          ],
+          [
+            18.37535201980359,
+            49.67477093741324
+          ]
+        ]
+      ],
+      "areaM2": 105.9495500001994,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3841, Frýdek-Místek (Frýdek), SO100169856, BU.348475, ADR 80333508, map OB.838944595, IoU 0.92185. Nové Dvory-Podhůří 3841, source public 09/2025: 32H3vEsDyBpiSI9P49gEpg h185 and bi2BZIKfiB56zPOIUbRjeg h195. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill white/gray (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 423 nativních DMP paprsků: P90 všech 0.084381 m, max 3.313408 m, nízkých 2; vyšší návraty P90 0.084462 m max 2.989273 m. 4 kontrol otvorů či neprůhledných architektonických polí, 170 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100169767, 100169856] hrana 13.520345 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [100169856, 100170790] hrana 13.300363 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100169856-nove-dvory-podhuri-3841-studie-v1.glb.gz",
+      "compressedSHA256": "60512bb203ee4ca75c867fc5fcc00c71b1f86c50473e55b6830a8efe4aa65760",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944595",
+        "iou": 0.9218504891377314
+      },
+      "addressAliases": [
+        "3841"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            0.010189063999845451,
+            -0.002844879155421192,
+            6.53998285670632
+          ],
+          [
+            0.03960876192847506,
+            -0.04217296325244589,
+            3.809750117734527
+          ]
+        ],
+        "splitY": 5.044186855668258,
+        "fitSamples": [
+          353,
+          54
+        ],
+        "allError": [
+          0.03466208939673798,
+          0.08438240227445223,
+          0.10294724750355203,
+          3.3134115296006863
+        ],
+        "nearGroundReturns": 2
+      },
+      "pairedWith": [
+        "BP-100167501",
+        "BP-100168205",
+        "BP-100169767",
+        "BP-100170790",
+        "BP-100170838",
+        "BP-100170854",
+        "BP-100170986",
+        "BP-100171125",
+        "BP-100171028"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    },
+    {
+      "modelId": "BP-100170790",
+      "file": "modely/BP-100170790-nove-dvory-podhuri-3842-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3842, Frýdek-Místek (Frýdek)",
+      "so": "100170790",
+      "am": "80334687",
+      "bu": "BU.348474",
+      "fingerprintSHA256": "4aaab3ed5863325f634739291d27080c03dc5064d2d11d1fd7a32ce4374bf15f",
+      "bytes": 1040996,
+      "pivotWGS84": [
+        18.375291649391812,
+        49.6747338274543
+      ],
+      "kotvaBpv": 305.0930480957031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375258470458338,
+            49.67479954971092
+          ],
+          [
+            18.375248951309988,
+            49.67477123610506
+          ],
+          [
+            18.37526043723063,
+            49.67476952046642
+          ],
+          [
+            18.375232252819682,
+            49.6746881191281
+          ],
+          [
+            18.37522741256051,
+            49.67467404812551
+          ],
+          [
+            18.37532566391568,
+            49.67465949927389
+          ],
+          [
+            18.37535285873724,
+            49.67474102673522
+          ],
+          [
+            18.375342074770657,
+            49.6747426906754
+          ],
+          [
+            18.37535201980359,
+            49.67477093741324
+          ],
+          [
+            18.375301415272396,
+            49.674778356281756
+          ],
+          [
+            18.375315502735617,
+            49.67481856040697
+          ],
+          [
+            18.375267729282168,
+            49.67482559325078
+          ],
+          [
+            18.375258470458338,
+            49.67479954971092
+          ]
+        ]
+      ],
+      "areaM2": 105.43470000031085,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3842, Frýdek-Místek (Frýdek), SO100170790, BU.348474, ADR 80334687, map OB.838944596, IoU 0.91784. Nové Dvory-Podhůří 3842, source public 09/2025: bi2BZIKfiB56zPOIUbRjeg h195 and FNTyAKAgt3fDm5ZdctErHw [49.6749494,18.3751245] h195/pitch6. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill tan/white (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 423 nativních DMP paprsků: P90 všech 0.110413 m, max 3.164490 m, nízkých 1; vyšší návraty P90 0.112427 m max 3.164490 m. 4 kontrol otvorů či neprůhledných architektonických polí, 170 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100169856, 100170790] hrana 13.300363 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [100170790, 100170838] hrana 13.353251 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100170790-nove-dvory-podhuri-3842-studie-v1.glb.gz",
+      "compressedSHA256": "5953a718733eda803ae636e162e973e25ed22649e22e3dca6d197c4bbfe1fdfe",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944596",
+        "iou": 0.9178393497286387
+      },
+      "addressAliases": [
+        "3842"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            0.013637869825878213,
+            0.0029696214276958444,
+            6.478442955075513
+          ],
+          [
+            0.031092373991898743,
+            -0.048630758134048074,
+            3.699704562203818
+          ]
+        ],
+        "splitY": 4.947339440785385,
+        "fitSamples": [
+          348,
+          59
+        ],
+        "allError": [
+          0.046990441190136956,
+          0.11041520430438202,
+          0.12904930145321122,
+          3.164491851553291
+        ],
+        "nearGroundReturns": 1
+      },
+      "pairedWith": [
+        "BP-100167501",
+        "BP-100168205",
+        "BP-100169767",
+        "BP-100169856",
+        "BP-100170838",
+        "BP-100170854",
+        "BP-100170986",
+        "BP-100171125",
+        "BP-100171028"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    },
+    {
+      "modelId": "BP-100170838",
+      "file": "modely/BP-100170838-nove-dvory-podhuri-3843-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3843, Frýdek-Místek (Frýdek)",
+      "so": "100170838",
+      "am": "80334342",
+      "bu": "BU.348477",
+      "fingerprintSHA256": "281cb9681eb21d2d77310e52d2a43c173b7a6a45e97961660844010943a1d73e",
+      "bytes": 1034436,
+      "pivotWGS84": [
+        18.37519867362502,
+        49.6747622422397
+      ],
+      "kotvaBpv": 304.9841613769531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.375165934084094,
+            49.67482785660994
+          ],
+          [
+            18.37515593076888,
+            49.67480005780833
+          ],
+          [
+            18.375167842536786,
+            49.67479827531887
+          ],
+          [
+            18.375139003019548,
+            49.67471656730382
+          ],
+          [
+            18.37513401305501,
+            49.674702578311056
+          ],
+          [
+            18.375232252819682,
+            49.6746881191281
+          ],
+          [
+            18.37526043723063,
+            49.67476952046642
+          ],
+          [
+            18.375248951309988,
+            49.67477123610506
+          ],
+          [
+            18.375258470458338,
+            49.67479954971092
+          ],
+          [
+            18.375208418099433,
+            49.67480699884592
+          ],
+          [
+            18.37522252884585,
+            49.674847023801405
+          ],
+          [
+            18.37517488173011,
+            49.674854153774355
+          ],
+          [
+            18.375165934084094,
+            49.67482785660994
+          ]
+        ]
+      ],
+      "areaM2": 105.2948500006176,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3843, Frýdek-Místek (Frýdek), SO100170838, BU.348477, ADR 80334342, map OB.838944597, IoU 0.92128. Nové Dvory-Podhůří 3843, source public 09/2025: bi2BZIKfiB56zPOIUbRjeg h195 and FNTyAKAgt3fDm5ZdctErHw h195. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill tan/gray (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 422 nativních DMP paprsků: P90 všech 0.102194 m, max 3.082428 m, nízkých 2; vyšší návraty P90 0.109625 m max 3.082428 m. 4 kontrol otvorů či neprůhledných architektonických polí, 170 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100170790, 100170838] hrana 13.353251 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [100170838, 100170854] hrana 13.380444 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100170838-nove-dvory-podhuri-3843-studie-v1.glb.gz",
+      "compressedSHA256": "815daa42f4dcd4086bb082713ac007a262f26b20edb241ff8cabbb2b34205ef1",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944597",
+        "iou": 0.9212832840274656
+      },
+      "addressAliases": [
+        "3843"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            0.008833643963672578,
+            -0.0023292563400748186,
+            6.591801152438578
+          ],
+          [
+            0.028437743340782553,
+            -0.04395117500541842,
+            3.7728571226075798
+          ]
+        ],
+        "splitY": 4.973341374293798,
+        "fitSamples": [
+          350,
+          56
+        ],
+        "allError": [
+          0.03249443379201877,
+          0.10219398710424675,
+          0.13493740937220083,
+          3.082434450957578
+        ],
+        "nearGroundReturns": 2
+      },
+      "pairedWith": [
+        "BP-100167501",
+        "BP-100168205",
+        "BP-100169767",
+        "BP-100169856",
+        "BP-100170790",
+        "BP-100170854",
+        "BP-100170986",
+        "BP-100171125",
+        "BP-100171028"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    },
+    {
+      "modelId": "BP-100170854",
+      "file": "modely/BP-100170854-nove-dvory-podhuri-3844-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3844, Frýdek-Místek (Frýdek)",
+      "so": "100170854",
+      "am": "80334555",
+      "bu": "BU.348469",
+      "fingerprintSHA256": "936bc93a51f7dcbe6a5d9a62a784ca1c4b7bc7e0ef9c18f9619551a93938fb7d",
+      "bytes": 1040108,
+      "pivotWGS84": [
+        18.375105734248937,
+        49.67479052295411
+      ],
+      "kotvaBpv": 304.85723876953125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37507294841429,
+            49.67485640947608
+          ],
+          [
+            18.375063267955987,
+            49.6748282674593
+          ],
+          [
+            18.375074891950476,
+            49.674826559415784
+          ],
+          [
+            18.375046052570294,
+            49.67474485137843
+          ],
+          [
+            18.37504118900732,
+            49.67473095954905
+          ],
+          [
+            18.375139003019548,
+            49.67471656730382
+          ],
+          [
+            18.375167842536786,
+            49.67479827531887
+          ],
+          [
+            18.37515593076888,
+            49.67480005780833
+          ],
+          [
+            18.375165934084094,
+            49.67482785660994
+          ],
+          [
+            18.37511475389895,
+            49.6748354242714
+          ],
+          [
+            18.3751288412267,
+            49.67487562841851
+          ],
+          [
+            18.375081931042747,
+            49.674882437876434
+          ],
+          [
+            18.37507294841429,
+            49.67485640947608
+          ]
+        ]
+      ],
+      "areaM2": 105.00785000012432,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3844, Frýdek-Místek (Frýdek), SO100170854, BU.348469, ADR 80334555, map OB.838944598, IoU 0.92255. Nové Dvory-Podhůří 3844, source public 09/2025: FNTyAKAgt3fDm5ZdctErHw h195 and bi2BZIKfiB56zPOIUbRjeg h195. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill white/beige (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 420 nativních DMP paprsků: P90 všech 0.080160 m, max 2.966110 m, nízkých 0; vyšší návraty P90 0.087202 m max 2.966110 m. 4 kontrol otvorů či neprůhledných architektonických polí, 170 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100170838, 100170854] hrana 13.380444 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [100170854, 100170986] hrana 13.390377 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100170854-nove-dvory-podhuri-3844-studie-v1.glb.gz",
+      "compressedSHA256": "b362f9bb4b81d77e9577b30f62748793c7b84233c027ac3b48b5efb4922dd82a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944598",
+        "iou": 0.9225455812941774
+      },
+      "addressAliases": [
+        "3844"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            0.006649539658098583,
+            -0.0058631497986207795,
+            6.498110055188546
+          ],
+          [
+            0.026794988503772637,
+            -0.041160338217936056,
+            3.78715772427695
+          ]
+        ],
+        "splitY": 4.97833672656772,
+        "fitSamples": [
+          348,
+          58
+        ],
+        "allError": [
+          0.03239500303054044,
+          0.08015977456654622,
+          0.1188415503109123,
+          2.9661031809712015
+        ],
+        "nearGroundReturns": 0
+      },
+      "pairedWith": [
+        "BP-100167501",
+        "BP-100168205",
+        "BP-100169767",
+        "BP-100169856",
+        "BP-100170790",
+        "BP-100170838",
+        "BP-100170986",
+        "BP-100171125",
+        "BP-100171028"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    },
+    {
+      "modelId": "BP-100170986",
+      "file": "modely/BP-100170986-nove-dvory-podhuri-3845-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3845, Frýdek-Místek (Frýdek)",
+      "so": "100170986",
+      "am": "80334369",
+      "bu": "BU.348481",
+      "fingerprintSHA256": "4054049b6982d8b09eb75f87ce6c1093b3faf83873781b0f128142e03313adcc",
+      "bytes": 1038424,
+      "pivotWGS84": [
+        18.37501279963728,
+        49.67481916190311
+      ],
+      "kotvaBpv": 304.796142578125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37495337812182,
+            49.67477315053328
+          ],
+          [
+            18.374948238474474,
+            49.67475924354609
+          ],
+          [
+            18.375046052570294,
+            49.67474485137843
+          ],
+          [
+            18.375074891950476,
+            49.674826559415784
+          ],
+          [
+            18.375063267955987,
+            49.6748282674593
+          ],
+          [
+            18.37507294841429,
+            49.67485640947608
+          ],
+          [
+            18.375022470131253,
+            49.674863925391286
+          ],
+          [
+            18.375036604094767,
+            49.67490377118795
+          ],
+          [
+            18.374989083275448,
+            49.67491099825262
+          ],
+          [
+            18.37497954847401,
+            49.67488493953733
+          ],
+          [
+            18.374969891414807,
+            49.67485661833241
+          ],
+          [
+            18.37498151541925,
+            49.67485491029815
+          ],
+          [
+            18.37495337812182,
+            49.67477315053328
+          ]
+        ]
+      ],
+      "areaM2": 105.62129999999804,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3845, Frýdek-Místek (Frýdek), SO100170986, BU.348481, ADR 80334369, map OB.838944599, IoU 0.92532. Nové Dvory-Podhůří 3845, source public 09/2025: FNTyAKAgt3fDm5ZdctErHw h195 and YAfn1m3YxhnuvtkG8gnTrw [49.6750401,18.3748409] h180/pitch6. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill white/gray (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 420 nativních DMP paprsků: P90 všech 0.055256 m, max 2.897598 m, nízkých 0; vyšší návraty P90 0.056862 m max 2.897598 m. 4 kontrol otvorů či neprůhledných architektonických polí, 170 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100170854, 100170986] hrana 13.390377 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [100170986, 100171125] hrana 13.403897 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100170986-nove-dvory-podhuri-3845-studie-v1.glb.gz",
+      "compressedSHA256": "5b8f2db37399bcbd9d1761815b62d73cca380f77af57a97de373d6b12c556540",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944599",
+        "iou": 0.9253201573556169
+      },
+      "addressAliases": [
+        "3845"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            0.003258143391066841,
+            -0.0022833685342159324,
+            6.542002122409492
+          ],
+          [
+            0.025909890849050522,
+            -0.049447518609418976,
+            3.8809105218387576
+          ]
+        ],
+        "splitY": 4.972509992762267,
+        "fitSamples": [
+          350,
+          55
+        ],
+        "allError": [
+          0.0199909170337631,
+          0.05526061555727138,
+          0.07317257723385603,
+          2.8975935965905046
+        ],
+        "nearGroundReturns": 0
+      },
+      "pairedWith": [
+        "BP-100167501",
+        "BP-100168205",
+        "BP-100169767",
+        "BP-100169856",
+        "BP-100170790",
+        "BP-100170838",
+        "BP-100170854",
+        "BP-100171125",
+        "BP-100171028"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    },
+    {
+      "modelId": "BP-100171125",
+      "file": "modely/BP-100171125-nove-dvory-podhuri-3846-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3846, Frýdek-Místek (Frýdek)",
+      "so": "100171125",
+      "am": "80334385",
+      "bu": "BU.348470",
+      "fingerprintSHA256": "ca7aad3362c4e7bef2a91c779372de7fb5980f18bfe0b1d0c7a4ab7d65fbee05",
+      "bytes": 1040984,
+      "pivotWGS84": [
+        18.374919730084805,
+        49.67484749166492
+      ],
+      "kotvaBpv": 304.66192626953125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374859851891298,
+            49.67480158333253
+          ],
+          [
+            18.374855091401002,
+            49.67478796784361
+          ],
+          [
+            18.37495337812182,
+            49.67477315053328
+          ],
+          [
+            18.37498151541925,
+            49.67485491029815
+          ],
+          [
+            18.374969891414807,
+            49.67485661833241
+          ],
+          [
+            18.37497954847401,
+            49.67488493953733
+          ],
+          [
+            18.374929381283277,
+            49.67489220179553
+          ],
+          [
+            18.374943330422226,
+            49.67493239838728
+          ],
+          [
+            18.37489583291331,
+            49.674939446233495
+          ],
+          [
+            18.374886712318208,
+            49.674913410242155
+          ],
+          [
+            18.374876779198306,
+            49.674885073875565
+          ],
+          [
+            18.37488911683531,
+            49.67488322455543
+          ],
+          [
+            18.374859851891298,
+            49.67480158333253
+          ]
+        ]
+      ],
+      "areaM2": 105.40664999986804,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3846, Frýdek-Místek (Frýdek), SO100171125, BU.348470, ADR 80334385, map OB.838944600, IoU 0.92606. Nové Dvory-Podhůří 3846, source public 09/2025: YAfn1m3YxhnuvtkG8gnTrw h180 and FNTyAKAgt3fDm5ZdctErHw h195. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill tan/white (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 422 nativních DMP paprsků: P90 všech 0.083459 m, max 3.188751 m, nízkých 2; vyšší návraty P90 0.081781 m max 3.188751 m. 4 kontrol otvorů či neprůhledných architektonických polí, 170 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100170986, 100171125] hrana 13.403897 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené.  Sousední pár [100171125, 100171028] hrana 13.468856 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100171125-nove-dvory-podhuri-3846-studie-v1.glb.gz",
+      "compressedSHA256": "f350c1c980f5b7af63b0a65eabf3ea8ab64cbcd6e622c500e4feb32b9db59dff",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944600",
+        "iou": 0.9260557274815758
+      },
+      "addressAliases": [
+        "3846"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            0.0037390724139032146,
+            -0.0010414812096215362,
+            6.609626776638612
+          ],
+          [
+            -0.0011056965713299104,
+            -0.04564439701795661,
+            3.604516780073959
+          ]
+        ],
+        "splitY": 4.966296222667964,
+        "fitSamples": [
+          348,
+          56
+        ],
+        "allError": [
+          0.03283707925180068,
+          0.08346108831590303,
+          0.11403154233695494,
+          3.1887444389432575
+        ],
+        "nearGroundReturns": 2
+      },
+      "pairedWith": [
+        "BP-100167501",
+        "BP-100168205",
+        "BP-100169767",
+        "BP-100169856",
+        "BP-100170790",
+        "BP-100170838",
+        "BP-100170854",
+        "BP-100170986",
+        "BP-100171028"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    },
+    {
+      "modelId": "BP-100171028",
+      "file": "modely/BP-100171028-nove-dvory-podhuri-3847-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Podhůří 3847, Frýdek-Místek (Frýdek)",
+      "so": "100171028",
+      "am": "80334628",
+      "bu": "BU.348476",
+      "fingerprintSHA256": "838c8a2310e5a211501f9e74f767d15eaa10cd598ffa8628b25741ff4db25362",
+      "bytes": 1034124,
+      "pivotWGS84": [
+        18.374823735085318,
+        49.67487737989349
+      ],
+      "kotvaBpv": 304.62506103515625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.374886712318208,
+            49.674913410242155
+          ],
+          [
+            18.374836107569855,
+            49.6749208289097
+          ],
+          [
+            18.374850079993113,
+            49.67496084633164
+          ],
+          [
+            18.374799877677535,
+            49.67496837730522
+          ],
+          [
+            18.374763760933924,
+            49.67486569705821
+          ],
+          [
+            18.37477864192433,
+            49.67486353618867
+          ],
+          [
+            18.374761990923293,
+            49.674816333705834
+          ],
+          [
+            18.374859851891298,
+            49.67480158333253
+          ],
+          [
+            18.37488911683531,
+            49.67488322455543
+          ],
+          [
+            18.374876779198306,
+            49.674885073875565
+          ],
+          [
+            18.374886712318208,
+            49.674913410242155
+          ]
+        ]
+      ],
+      "areaM2": 113.0953500003272,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní studie veřejné úrovně průčelí Nové Dvory-Podhůří 3847, Frýdek-Místek (Frýdek), SO100171028, BU.348476, ADR 80334628, map OB.838944601, IoU 0.92712. Nové Dvory-Podhůří 3847, source public 09/2025: YAfn1m3YxhnuvtkG8gnTrw h180 and FNTyAKAgt3fDm5ZdctErHw h195. Ten attached legal homes, ordered east to west 3838–3847 (new native tile shows 3838/39 too; old tile excluded them). Individual observed general elevation color / horizontal architectural infill tan/gray (verify ordering using named panorama anchors). North facade upper row narrow single window on east (left in panorama), horizontal opaque infill, wider double on west; low projection on west (right), opaque pale facade rectangle only; simple recess lower face approximation, no functional access, interiors, security or private surroundings. Other sides neutral. Keep ten exact legal models coordinated, native roofs independent and test all nine joins before stage. No automatic import. Doložená dvouúrovňová geometrie, nativní 0,5m DMP nezávisle fitované dvě nízké střešní roviny; severní horní úzká a dvojitá okenní skupina, mezi nimi barevné neprůhledné pole a nízká nefunkční architektonická projekce. Spodní neověřená či citlivá část záměrně bez dalších otvorů, jiné fasády neutrální (krajní pouze doložená obecná barevnost). Odhad přesné velikosti oken a tenký přechod nízkého právního pásu u průčelí nezávisle ověřit. 455 nativních DMP paprsků: P90 všech 0.109367 m, max 6.278793 m, nízkých 1; vyšší návraty P90 0.099197 m max 3.179588 m. 4 kontrol otvorů či neprůhledných architektonických polí, 167 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzení 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou aktualizací úplných veřejných fasád, kontrolou současného terénu a společného osazení; nenahrazovat přesnější legacy. Celá desetice je atomická k další společné revizi, zachovat individuální právní modely a mapová ID. Sousední pár [100171125, 100171028] hrana 13.468856 m, 324/324 stěnových a 108/108 střešních kontrol v modelových společných intervalech; výrazné rozdíly výšek zůstávají neověřené. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-100171028-nove-dvory-podhuri-3847-studie-v1.glb.gz",
+      "compressedSHA256": "f13f9599925b18df2551aa224dba2e2f257ba93e98fc459cd7c2ea6e7dc51f3e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.838944601",
+        "iou": 0.9271239840590041
+      },
+      "addressAliases": [
+        "3847"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_ROW_3838_3847_JOINT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "nativeHeightFit": {
+        "params": [
+          [
+            0.017253031323171342,
+            0.00143301785807307,
+            6.619617520100046
+          ],
+          [
+            0.028277471563978144,
+            -0.038033432261171986,
+            3.6447560097922294
+          ]
+        ],
+        "splitY": 4.87507191495204,
+        "fitSamples": [
+          355,
+          63
+        ],
+        "allError": [
+          0.027462477011346742,
+          0.1093622706671153,
+          2.7888513032686584,
+          6.278788686218163
+        ],
+        "nearGroundReturns": 1
+      },
+      "pairedWith": [
+        "BP-100167501",
+        "BP-100168205",
+        "BP-100169767",
+        "BP-100169856",
+        "BP-100170790",
+        "BP-100170838",
+        "BP-100170854",
+        "BP-100170986",
+        "BP-100171125"
+      ],
+      "jointReviewGroup": "NDP-3838-3847"
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-100167501",
+    "BP-100168205",
+    "BP-100169767",
+    "BP-100169856",
+    "BP-100170790",
+    "BP-100170838",
+    "BP-100170854",
+    "BP-100170986",
+    "BP-100171125",
+    "BP-100171028"
+  ],
+  "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+  "rowGeometryQA": "row-geometry-qa.json"
+}

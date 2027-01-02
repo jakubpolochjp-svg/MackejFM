@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 351,
+  "models": [
+    {
+      "modelId": "BP-20193033",
+      "file": "modely/BP-20193033-nadrazni-1100-studie-v1.glb",
+      "version": 1,
+      "address": "Nádražní 1100, Frýdek-Místek (Frýdek)",
+      "so": "20193033",
+      "am": "20429037",
+      "bu": "BU.2427420",
+      "fingerprintSHA256": "cff701556b94f5f8b31cf4769c788fafff0c877b975168d790ed9fc5eb5b1b0f",
+      "bytes": 1583696,
+      "pivotWGS84": [
+        18.356074510105287,
+        49.68037946226317
+      ],
+      "kotvaBpv": 296.65008544921875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356049201778372,
+            49.68029020616922
+          ],
+          [
+            18.356126089909303,
+            49.6803413592153
+          ],
+          [
+            18.356141696378955,
+            49.680340052602645
+          ],
+          [
+            18.35617522913144,
+            49.68045053862528
+          ],
+          [
+            18.35616263667887,
+            49.680452191599805
+          ],
+          [
+            18.35612811247525,
+            49.68047375195382
+          ],
+          [
+            18.356122770400304,
+            49.68046993884493
+          ],
+          [
+            18.35612072034898,
+            49.68047072833955
+          ],
+          [
+            18.355948350520716,
+            49.680357473173906
+          ],
+          [
+            18.355949895149728,
+            49.680356294931684
+          ],
+          [
+            18.355948102755242,
+            49.680355113480886
+          ],
+          [
+            18.355968882498637,
+            49.68034082739708
+          ],
+          [
+            18.35604526070726,
+            49.680292696237416
+          ],
+          [
+            18.356049201778372,
+            49.68029020616922
+          ]
+        ]
+      ],
+      "areaM2": 170.10199999977058,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nádražní 1100, Frýdek-Místek (Frýdek), SO20193033, BU.2427420, ADR 20429037, map BU.29274805, IoU 0.94412. Veřejná panoramata 09/2025 bbXxOUbsDF7yw0FGoQi7lA [49.6804712,18.3558912] h140, 0TI-8GxJaYqVAXIfqNUOIA [49.6804012,18.355797] h140 a n8HF_qExpujR9f47WFYCJw [49.6806318,18.3560646] h195. Právně samostatná západní fasáda č.p. 1100 se čtyřmi historicky členěnými okenními osami, dvěma horními řadami prosklení, pilastrovými pásy, dekorativními parapetními výplněmi, čtyřmi samostatnými prostorovými prosklenými vikýři, hnědým pásovým obchodním parterem a čtyřmi prosklenými poli. Veřejný nápis Quickwash a samoobslužná prádelna nově vysázen vlastním písmem; nezkopírované reklamy, jiné nápisy nevymyšleny. Ortofoto tři viditelné východní střešní prosklené plochy. Sousední nároží Sekáč Vážka eviduje jiný právní objekt 1099 – jeho fasády nejsou přidány do 1100. Celkový střešní fit u krajů a vikýřů aproximovaný. Východ a neviděné plochy neutrální. Přesné společné hrany 2323 9.868733 m a 1099 12.524540 m, společný seam QA a nezávislé porovnání nutné. Pouze veřejný nefunkční architektonický exteriér; žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 682 paprsků: P90 všech 0.978864 m, max 12.835968 m, nízkých 4; vyšší návraty P90 0.957733 m max 3.347443 m; 48 kontrol otvorů či neprůhledných architektonických polí, 1654 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Společná právní hrana 2323 9.868733 m (dva segmenty, 216/216 stěnových a 72/72 střešních kontrol; schod střechy až 3.261302 m) a 1099 12.524540 m (108/108 stěnových a 36/36 střešních kontrol; max rozdíl .525575 m). Zachovat společnou revizi 1099/1100/2323/2324. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193033-nadrazni-1100-studie-v1.glb.gz",
+      "compressedSHA256": "8919ed7f3b12c233a5cc2825a561668023c6711e3569c1fc6c2a2aeba6ee9eda",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274805",
+        "iou": 0.9441169401824557
+      },
+      "addressAliases": [
+        "1100"
+      ],
+      "releaseGate": "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

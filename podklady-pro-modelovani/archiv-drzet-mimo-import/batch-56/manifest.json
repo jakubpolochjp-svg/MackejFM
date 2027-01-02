@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 56,
+  "models": [
+    {
+      "modelId": "BP-20209550",
+      "file": "modely/BP-20209550-jana-capka-3080-studie-v2.glb",
+      "version": 2,
+      "address": "Jana Čapka 3080, Frýdek-Místek (Frýdek)",
+      "so": "20209550",
+      "am": "20445661",
+      "bu": "BU.2429168",
+      "fingerprintSHA256": "85df34913df2cc8109e4eaa0a3df23ad345de4e27792afdbd3af94f915681a4e",
+      "bytes": 1205976,
+      "pivotWGS84": [
+        18.36618812292558,
+        49.67741673915899
+      ],
+      "kotvaBpv": 304.3251037597656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.366177736151823,
+            49.677344079436764
+          ],
+          [
+            18.366168459604946,
+            49.67730648429384
+          ],
+          [
+            18.366273397498638,
+            49.67729510725904
+          ],
+          [
+            18.366296498685678,
+            49.677385525963444
+          ],
+          [
+            18.366321035557366,
+            49.677382904201664
+          ],
+          [
+            18.366345038101528,
+            49.677477071929474
+          ],
+          [
+            18.366240537402746,
+            49.67748829261156
+          ],
+          [
+            18.366237889957407,
+            49.67747768021311
+          ],
+          [
+            18.366185294450567,
+            49.67748327154969
+          ],
+          [
+            18.36619766774045,
+            49.67753123308157
+          ],
+          [
+            18.366093730826403,
+            49.677542394392674
+          ],
+          [
+            18.366044062379196,
+            49.677346568338024
+          ],
+          [
+            18.366101513232262,
+            49.6773410634464
+          ],
+          [
+            18.36614723843945,
+            49.67733590667034
+          ],
+          [
+            18.366149965455442,
+            49.67734697460576
+          ],
+          [
+            18.366177736151823,
+            49.677344079436764
+          ]
+        ]
+      ],
+      "areaM2": 374.64805000032493,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "Jana Čapka 3080: dvě rozdílná veřejná panoramata 09/2025 X_paSUQZ6TNPC5TzrNri6w a nmZkDSdIlIX8v0DI06DHkw, druhé z [18.3659124,49.677511] při pohledu 127.49°. Identita SO20209550; pohled na hnědý vstup souseda 3084 nesmí být přisouzen 3080. Osm podlaží, 16 prosklených zapuštěných lodžií ve dvou růžových osách, čtyři běžné okenní osy; severní vnější okna nově širší třípanelová, ostatní úzká, růžový pás s tmavšími svislými spárami, tlumená béžová a okrová. Na západním průčelí šest doložených soklových světelných skupin, bez vstupu (skutečné umístění jiného vstupu nedoloženo). Starší zdroj podpírá částečný oranžový ustoupený bok; zadní fasáda neověřená neutrální. 58 kontrol skutečných otvorů, 1498 DMP paprsků bez miss, P90 .177m/max24.920m na hraně, nulový koplanární překryv. Pracovní model, ne zaměření 1:1. Hra má starší model sl121Capka, OB.91708573; nový GLB nahradí pouze při celé herní kontrole, zachovat fallback a kolize, nesmí se objevit druhý model. Před nasazením vizuální stejný pohled původního a nového. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209550-jana-capka-3080-studie-v2.glb.gz",
+      "compressedSHA256": "2b0d03af99e25777639a4709aa91ed17306d0230ebc8fe5047f851a6f30a30c3",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708573",
+        "iou": 0.95389
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    }
+  ],
+  "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+}

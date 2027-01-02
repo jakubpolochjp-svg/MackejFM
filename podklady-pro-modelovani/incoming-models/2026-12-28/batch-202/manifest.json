@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August 2025 public street view + official orthophoto and public identity",
+  "batch": 202,
+  "models": [
+    {
+      "modelId": "BP-80099025",
+      "file": "modely/BP-80099025-slezska-3742-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 3742, Frýdek-Místek (Frýdek)",
+      "so": "80099025",
+      "am": "73957968",
+      "bu": "BU.348918",
+      "fingerprintSHA256": "7cd77cda3e8f55057cd16094d161f3dd0e67f332664bf58eda05f76e42776776",
+      "bytes": 948108,
+      "pivotWGS84": [
+        18.38137702532595,
+        49.67647437275375
+      ],
+      "kotvaBpv": 312.14959716796875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.38124682822057,
+            49.676389648615285
+          ],
+          [
+            18.381493049579603,
+            49.6763813125522
+          ],
+          [
+            18.38150731396061,
+            49.67655903638296
+          ],
+          [
+            18.381260941992586,
+            49.67656745449879
+          ],
+          [
+            18.38124682822057,
+            49.676389648615285
+          ]
+        ]
+      ],
+      "areaM2": 352.42165000013784,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru obchodní budovy Slezská 3742, Hydraulická technika Scheyer, Frýdek-Místek. Právní SO80099025 / BU.348918 / AM73957968, mapová OB.687734688 IoU .95164; ČÚZK označuje Trade, aktuální obchodní identitu potvrzuje přímo nápis na stavbě a https://www.firmy.cz/detail/2095953-hydraulicka-technika-scheyer-frydek-mistek-frydek.html. Veřejný Street View srpen 2025 yegYm9WscRxsfoNsywcMTg [49.6761189,18.3814092] h349.78 potvrzuje šedobílý uliční štít, červené oplechování sedlové střechy, hnědý sokl, červený vodorovný pás s textem HYDRAULIKA A PNEUMATIKA a ovál SCHEYER, tři bílé horní skupiny (prostřední širší), dva běžné dolní otvory a dvě veřejná architektonicky členěná prosklená pole. Srpen 2025 kk_sSKq6cfBZ0Nq4JRD9Wg [49.6760315,18.3821084] h330.98 potvrzuje prodloužený východní bok, červený pás, červenou střechu a dvě za stromy částečně doložené dvojice oken v horní i dolní řadě. Západní a zadní plochy bez vymyšlených otvorů. Nápisy vlastní typografie, nikoli převzatá fotografie. Vlastní neprůhledné PBR sklo, bílé rámy, parapety, omítka a plech. Nativní 0,5m DMP 1408 paprsků P90 .434044 m/max 8.317024 m, 41 nízkých návratů, 1354 vysokých P90 .296849 m/max 4.135742 m a nula miss; před importem nezávisle zkontrolovat nízké návraty a skutečnou zadní/východní geometrii. 27 kontrol zasklení max 1.07e-6m, 526 trojúhelníků, šest offline renderů vizuálně zkontrolováno, nulové koplanární překryvy a projektovaná střešní mezera 9.17e-6m². Jen veřejný architektonický exteriér, žádné interiéry, provozní vybavení, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci, skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-80099025-slezska-3742-studie-v1.glb.gz",
+      "compressedSHA256": "50f37713a2725620baca5bd5a1a0bf411927c31efac6390d4cd3b7892258fb70",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.687734688",
+        "iou": 0.95164
+      },
+      "addressAliases": [
+        "3742"
+      ],
+      "releaseGate": "BLOCKED_3742_LOW_DMP_REAR_AND_WEBGL_REVIEW"
+    }
+  ]
+}

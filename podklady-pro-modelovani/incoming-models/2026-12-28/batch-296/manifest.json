@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 296,
+  "models": [
+    {
+      "modelId": "BP-46622632",
+      "file": "modely/BP-46622632-nove-dvory-kamenec-general-hall-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec – samostatný vedlejší objekt bez č.p., Frýdek-Místek (Frýdek)",
+      "so": "46622632",
+      "am": null,
+      "bu": "BU.983567",
+      "fingerprintSHA256": "de1ccbd9dfc626fb2ad25cf8ae1e6edf75929c1f9ab3c204cd159c59c1a718f8",
+      "bytes": 736360,
+      "pivotWGS84": [
+        18.37751756078586,
+        49.6785157553113
+      ],
+      "kotvaBpv": 310.0225524902344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.377454971133403,
+            49.678407587283274
+          ],
+          [
+            18.37762071047552,
+            49.67842046910481
+          ],
+          [
+            18.37758082115933,
+            49.67862418735974
+          ],
+          [
+            18.377413576101354,
+            49.678610049920174
+          ],
+          [
+            18.377454971133403,
+            49.678407587283274
+          ]
+        ]
+      ],
+      "areaM2": 275.8302000016968,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY – pracovní zdroj Nové Dvory-Kamenec – samostatný vedlejší objekt bez č.p., Frýdek-Místek (Frýdek), SO46622632, BU.983567, ADR None, map OB.114880177, IoU 0.94176. SO46622632 unaddressed. 09/2025 ce9cSEwwq-aVhIzosoe6KA [49.6785189,18.3772461] h90/pitch6 confirms west public facade of correct separate ordinary industrial hall as gray-green vertically profiled material with red-brown decorative divisions and four opaque white visual surfaces; no detailed equipment, technical, security, access, operational or interior details. North panorama 4XMwX5DgoKcRTLfUOypv2g shows a different smaller foreground red-gable structure; not copied. Red roof based on native orthophoto, approximate roof slope from DMP. All other sides neutral, simplified nonfunctional architectural mass only. Nativních DMP 1105 paprsků: P90 všech 0.701562 m, max 7.005363 m, nízkých 49; vyšší návraty P90 0.394262 m max 2.247711 m; 4 kontrol otvorů či neprůhledných architektonických polí, 132 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-46622632-nove-dvory-kamenec-general-hall-studie-v1.glb.gz",
+      "compressedSHA256": "901e9cc6b60b66a7d69daff670c33c6614d2ebb471a463fda2a2f185360b5326",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114880177",
+        "iou": 0.9417604775252851
+      },
+      "addressAliases": [],
+      "releaseGate": "BLOCKED_SIMPLIFIED_TECHNICAL_ARCHITECTURAL_SHELL",
+      "sourceValidationStatus": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY"
+    }
+  ]
+}

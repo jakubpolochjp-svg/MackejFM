@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025, 3054 north 07/2023 explicitly older",
+  "batch": 144,
+  "models": [
+    {
+      "modelId": "BP-20209291",
+      "file": "modely/BP-20209291-novodvorska-tower-3053-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3053, Frýdek-Místek (Frýdek)",
+      "so": "20209291",
+      "am": "20445407",
+      "bu": "BU.2412327",
+      "fingerprintSHA256": "26c8537184465e597c212fee70bdbb6619bdda6fc92e5818978b3a9c831fb385",
+      "bytes": 2990740,
+      "pivotWGS84": [
+        18.358875853676018,
+        49.680608326301616
+      ],
+      "kotvaBpv": 299.2260437011719,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.359000640009523,
+            49.68049746288555
+          ],
+          [
+            18.359000782567133,
+            49.68050062886884
+          ],
+          [
+            18.35900776788636,
+            49.680500381537506
+          ],
+          [
+            18.35901008248965,
+            49.68053588004776
+          ],
+          [
+            18.359003097165406,
+            49.68053612737928
+          ],
+          [
+            18.359011619067314,
+            49.68066779438188
+          ],
+          [
+            18.359019858728292,
+            49.68066752582309
+          ],
+          [
+            18.359022173348798,
+            49.6807030243307
+          ],
+          [
+            18.359015049932836,
+            49.6807032640672
+          ],
+          [
+            18.35901533056017,
+            49.680706437645945
+          ],
+          [
+            18.358909090109233,
+            49.68070961608243
+          ],
+          [
+            18.358910242895874,
+            49.680724206949996
+          ],
+          [
+            18.358905351979246,
+            49.680724389036826
+          ],
+          [
+            18.358907173439803,
+            49.68074876181099
+          ],
+          [
+            18.35886334006043,
+            49.680750049825576
+          ],
+          [
+            18.35886164498325,
+            49.680725774235135
+          ],
+          [
+            18.358856765772654,
+            49.68072586673133
+          ],
+          [
+            18.3588557510699,
+            49.680711283459196
+          ],
+          [
+            18.35877030516861,
+            49.68071389138155
+          ],
+          [
+            18.358749754024714,
+            49.68071366305017
+          ],
+          [
+            18.358749473414438,
+            49.68071048947074
+          ],
+          [
+            18.358742626132152,
+            49.68071074438286
+          ],
+          [
+            18.358740288299288,
+            49.680675425046395
+          ],
+          [
+            18.358748666031104,
+            49.680675164102745
+          ],
+          [
+            18.358739971642493,
+            49.68054375824933
+          ],
+          [
+            18.358731732000567,
+            49.68054402678841
+          ],
+          [
+            18.358729417597196,
+            49.68050852827227
+          ],
+          [
+            18.35873625314493,
+            49.680508362949574
+          ],
+          [
+            18.358736110604273,
+            49.68050519696594
+          ],
+          [
+            18.35884178665048,
+            49.68050207789176
+          ],
+          [
+            18.358840760250768,
+            49.680487584206716
+          ],
+          [
+            18.358893949274993,
+            49.680485998829866
+          ],
+          [
+            18.35889455011353,
+            49.68049523561037
+          ],
+          [
+            18.358894963984046,
+            49.680500582102994
+          ],
+          [
+            18.359000640009523,
+            49.68049746288555
+          ]
+        ]
+      ],
+      "areaM2": 472.58199999787394,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Novodvorská 3053, samostatný SO20209291. Veřejné panoramatické pohledy září 2025 BFo2fCvfPgn7Y-Wk98DRlw h5, _dZp65gwsS2EoUE-eh9a5Q h300, YzMBn1grqJgOsrmJwp0ovQ h180 a TU1kBSguoEqYkZThd5Usng h140, potvrzují tři vnější strany. Na jižním průčelí výrazné krémové/okrové a mátové kruhové pásy, dvě úzké okenní osy a zapuštěný zelený pás širších oken, nízký světlý obrys přístřešku a dvě obecná prosklená pole. Vlastní typografické označení CYKLO SPORT podle veřejného názvu a fotografie; adresu provozovny dokládá https://www.firmy.cz/detail/13261307-cyklo-sport-novodvorska-frydek-mistek-frydek.html a https://www.pilulka.cz/frydek-mistek-novodvorska . Žádné skutečné logo ani provozní vnitřní údaje. Východ 4 okenní osy, 2 prostorové lodžiové pásy nad soklem, barevné obdélníkové rámování. Sever tři úzké osy se zeleným středním polem, jednostranný mátový kruhový motiv, nízký tmavý šikmý přístřeškový obrys. Západní pohled po dvou nezávislých pokusech nedoložen (výsledky mapy jsou jiný dům nebo severní pohled); neutrální. Adjacent SO20209282 #3052 zůstává samostatný HOLD, právní hrana 1.483375m, nulový plošný překryv hranic, projekce střechy do sousedního půdorysu <.000001m². Nativní WFS a DMP .5m: jeden podélný zvýšený střešní blok, dvě nižší projekce; 1893 střešních paprsků bez miss, P90 0.350/max40.420m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.226/max3.591m. 24 skutečných prostorových lodžií, 362 geometrických Blender kontrol otvorů, šest renderů, bez koplanárního překryvu. Hloubka 1.10m a střední zářez .38m jsou aproximace uvnitř právního půdorysu, barevné plochy a dělení generické. Nedoložené plochy neutrální, bez osobních detailů ani interiéru, funkčních přístupových nebo bezpečnostních prvků. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209291-novodvorska-tower-3053-studie-v1.glb.gz",
+      "compressedSHA256": "166f39154d0daa8cd2d89666efdd0ed9010ff3f80e8e7c7dcb33cd35ba3c0a5c",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276236",
+        "iou": 0.95309
+      },
+      "addressAliases": [
+        "3053"
+      ]
+    },
+    {
+      "modelId": "BP-20209304",
+      "file": "modely/BP-20209304-novodvorska-tower-3054-studie-v1.glb",
+      "version": 1,
+      "address": "Novodvorská 3054, Frýdek-Místek (Frýdek)",
+      "so": "20209304",
+      "am": "20445415",
+      "bu": "BU.2412324",
+      "fingerprintSHA256": "762f4ee2ac799011eaf063c1ac36ad414b65f6aaff0859a5384fa9f8ced62943",
+      "bytes": 3148120,
+      "pivotWGS84": [
+        18.35945428009444,
+        49.680269291811044
+      ],
+      "kotvaBpv": 299.336669921875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35943936712336,
+            49.680388956767
+          ],
+          [
+            18.359435189988993,
+            49.680388997674925
+          ],
+          [
+            18.35943430148468,
+            49.68037451159011
+          ],
+          [
+            18.359328810641294,
+            49.680377280439224
+          ],
+          [
+            18.359328668063018,
+            49.680374114456214
+          ],
+          [
+            18.3593216827634,
+            49.680374361806685
+          ],
+          [
+            18.359319506011193,
+            49.680338870896136
+          ],
+          [
+            18.35932774561542,
+            49.68033860231577
+          ],
+          [
+            18.359319625426256,
+            49.68020704769533
+          ],
+          [
+            18.359311247777196,
+            49.68020730867969
+          ],
+          [
+            18.359309082745984,
+            49.68017172817792
+          ],
+          [
+            18.359315918244896,
+            49.680171562821464
+          ],
+          [
+            18.35931577566813,
+            49.680168396838205
+          ],
+          [
+            18.35942131288649,
+            49.68016526964714
+          ],
+          [
+            18.359420286324035,
+            49.68015077596554
+          ],
+          [
+            18.35947193282185,
+            49.680149285956034
+          ],
+          [
+            18.359472959399447,
+            49.6801637796371
+          ],
+          [
+            18.35955796669775,
+            49.68016132759584
+          ],
+          [
+            18.35957930158728,
+            49.6801608770523
+          ],
+          [
+            18.359579444180948,
+            49.680164043035234
+          ],
+          [
+            18.359586429449422,
+            49.68016379566947
+          ],
+          [
+            18.35958872104216,
+            49.68019947334948
+          ],
+          [
+            18.359580355100878,
+            49.680199644764464
+          ],
+          [
+            18.359588958022965,
+            49.68033176727773
+          ],
+          [
+            18.35959733569158,
+            49.68033150627349
+          ],
+          [
+            18.359599639005634,
+            49.68036709436219
+          ],
+          [
+            18.359592665413416,
+            49.68036725214012
+          ],
+          [
+            18.359591380516154,
+            49.68037070052652
+          ],
+          [
+            18.35948745525092,
+            49.68037319470982
+          ],
+          [
+            18.35948834377081,
+            49.68038768079426
+          ],
+          [
+            18.359482762553352,
+            49.68038782492911
+          ],
+          [
+            18.35943936712336,
+            49.680388956767
+          ]
+        ]
+      ],
+      "areaM2": 461.2212000008704,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie. Novodvorská 3054, samostatný SO20209304. Veřejný září 2025 BFo2fCvfPgn7Y-Wk98DRlw h95 dokládá západní fasádu se světle šalvějovým dolním polem, VnSc7ft4GyxWovQKqYVUPw h265 dokládá východní fasádu s teple béžovým/kremovým polem a zelenými obdélníkovými akcenty. Na obou stranách dvanáct řad, 4 střední osy bílých různě širokých dělených oken a dva skutečně prostorově zapuštěné lodžiové pásy. Severní motiv kruhových mátových a okrových pásů, malý horní kruhový znak, tři úzké okenní osy a nízká silueta jsou z veřejného staršího pohledu červenec 2023 D9fOb7mDhHnwKvGvhGjWhw h195 (aktuálnější stejně úplný severní pohled nedoložen), nikoli tvrzení o aktuálním 2026 stavu. Jižní strana silně zakryta vegetací a oslněním v září 2025 yUwMhE764197l08uT-l-og h20/h58; zůstává neutrální, nízký právní výstupek pouze předběžná silueta. Přesná právní hrana s odděleným SO20209312 #3055 1.540552m, nulový právní plošný překryv, projekce střechy do jeho půdorysu <.000001m². 3053 a 3054 nejsou dvojdům, nejbližší vzdálenost 26.640317m. Nativní WFS a DMP .5m: jeden podélný zvýšený střešní blok, dvě nižší projekce; 1848 střešních paprsků bez miss, P90 0.205/max39.930m (směs vysokých a nízkých okrajů), zvýšené mimo přístřešky P90 0.182/max3.210m. 48 skutečných prostorových lodžií, 478 geometrických Blender kontrol otvorů, šest renderů, bez koplanárního překryvu. Hloubka 1.10m a střední zářez .38m jsou aproximace uvnitř právního půdorysu, barevné plochy a dělení generické. Nedoložené plochy neutrální, bez osobních detailů ani interiéru, funkčních přístupových nebo bezpečnostních prvků. WebGL dosud neověřen.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209304-novodvorska-tower-3054-studie-v1.glb.gz",
+      "compressedSHA256": "6331df0ae4221eb890b4ec2430875926d7a2a1eb14acf0ef639eac3d1f3cde5a",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276237",
+        "iou": 0.9536
+      },
+      "addressAliases": [
+        "3054"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 345,
+  "models": [
+    {
+      "modelId": "BP-20198868",
+      "file": "modely/BP-20198868-nove-dvory-kamenec-1961-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 1961, Frýdek-Místek (Frýdek)",
+      "so": "20198868",
+      "am": "20434898",
+      "bu": "BU.2436517",
+      "fingerprintSHA256": "b01dd8d5ec4484f4e10d4baabb6203b93e5ad5e2779ca7e2c6652e34752728eb",
+      "bytes": 990716,
+      "pivotWGS84": [
+        18.377920630703272,
+        49.68048099302109
+      ],
+      "kotvaBpv": 308.94677734375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37785614091138,
+            49.68042486457886
+          ],
+          [
+            18.377973076355634,
+            49.68043669260379
+          ],
+          [
+            18.377964961930786,
+            49.68046909145005
+          ],
+          [
+            18.378006081532533,
+            49.68047261015988
+          ],
+          [
+            18.377990475015267,
+            49.680536900606135
+          ],
+          [
+            18.37788555145258,
+            49.680525731495585
+          ],
+          [
+            18.37788654925164,
+            49.680521274697135
+          ],
+          [
+            18.377889575672363,
+            49.68050871818868
+          ],
+          [
+            18.377848928618683,
+            49.6805047742069
+          ],
+          [
+            18.377835467758473,
+            49.68050349445568
+          ],
+          [
+            18.377836846748814,
+            49.6804982464914
+          ],
+          [
+            18.37785614091138,
+            49.68042486457886
+          ]
+        ]
+      ],
+      "areaM2": 106.53555000023385,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 1961, Frýdek-Místek (Frýdek), SO20198868, BU.2436517, ADR 20434898, map OB.114879780, IoU 0.89509. Veřejné panorama 09/2025 qm_mxMXHppP7k6gSn9khFQ [49.6804133,18.3777009], h69/h75. Světle zelené západní průčelí, dvě hnědě rámované dvojice, spodní část zakrytá vegetací, červenohnědá tradiční tašková krytina s polovalbovou severní částí a jedním viditelným střešním oknem. Nativně samostatné nízké východní a severní právní křídlo, jejich průčelí neutrální. Pouze veřejný nefunkční architektonický exteriér; žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 427 paprsků: P90 všech 0.215268 m, max 3.183685 m, nízkých 0; vyšší návraty P90 0.190063 m max 3.183685 m; 4 kontrol otvorů či neprůhledných architektonických polí, 198 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198868-nove-dvory-kamenec-1961-studie-v1.glb.gz",
+      "compressedSHA256": "217b1b0d3969e16810678f76e6c3e0c8c20a32d6efe24c8d49caa9cbdadfa683",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879780",
+        "iou": 0.8950938345808797
+      },
+      "addressAliases": [
+        "1961"
+      ],
+      "releaseGate": "BLOCKED_PARTIAL_CURRENT_EXTERIOR_AND_NATIVE_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

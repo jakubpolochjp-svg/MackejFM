@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "batch": 186,
+  "source": "Promoted prior working study to private dry preflight only; no release",
+  "models": [
+    {
+      "modelId": "BP-20209631",
+      "file": "modely/BP-20209631-jana-capka-3086-studie-v1.glb",
+      "version": 1,
+      "address": "Jana Čapka 3086, Frýdek-Místek (Frýdek), jeden zákonný objekt se třemi fasádními moduly",
+      "so": "20209631",
+      "am": "20445725",
+      "bu": "BU.2413407",
+      "fingerprintSHA256": "40862036f7ca569c7f285753aa78e5ccd03ef6874d775a7acee98dd1861f1db6",
+      "bytes": 1426124,
+      "pivotWGS84": [
+        18.366602999018518,
+        49.678825587158435
+      ],
+      "kotvaBpv": 303.72100830078125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36655340406208,
+            49.67900766643418
+          ],
+          [
+            18.36653250939822,
+            49.67892909930492
+          ],
+          [
+            18.366557047024592,
+            49.67892647749355
+          ],
+          [
+            18.36653885073048,
+            49.678850675365574
+          ],
+          [
+            18.366509099543286,
+            49.67885382276065
+          ],
+          [
+            18.366500494358675,
+            49.67881960316983
+          ],
+          [
+            18.366530245525812,
+            49.67881645577694
+          ],
+          [
+            18.36649135359662,
+            49.67866056347667
+          ],
+          [
+            18.36646183684662,
+            49.67866724277949
+          ],
+          [
+            18.366452794153652,
+            49.67863317960014
+          ],
+          [
+            18.366482833030357,
+            49.67862995780397
+          ],
+          [
+            18.366461374697465,
+            49.678551449890904
+          ],
+          [
+            18.36651048465568,
+            49.678545937524724
+          ],
+          [
+            18.36661753784189,
+            49.67853115723938
+          ],
+          [
+            18.366637878480436,
+            49.6786161003852
+          ],
+          [
+            18.36666764120762,
+            49.67861286336809
+          ],
+          [
+            18.366676103426983,
+            49.678643916974195
+          ],
+          [
+            18.36664527572443,
+            49.67864465921257
+          ],
+          [
+            18.366685247018122,
+            49.67880187399343
+          ],
+          [
+            18.36671474541804,
+            49.678798532201455
+          ],
+          [
+            18.36672384901697,
+            49.678831064751755
+          ],
+          [
+            18.36669275899855,
+            49.678830619580935
+          ],
+          [
+            18.36671023287229,
+            49.67891089356687
+          ],
+          [
+            18.366685695261992,
+            49.678913515410336
+          ],
+          [
+            18.366708946714102,
+            49.67899320455592
+          ],
+          [
+            18.36674026344785,
+            49.67898978220592
+          ],
+          [
+            18.366747134683703,
+            49.67902237254388
+          ],
+          [
+            18.36671657341919,
+            49.67902213690501
+          ],
+          [
+            18.366733771271765,
+            49.679102395707616
+          ],
+          [
+            18.36658116993323,
+            49.67911882390363
+          ],
+          [
+            18.366562652871732,
+            49.67904228231014
+          ],
+          [
+            18.36653211995137,
+            49.679045025832416
+          ],
+          [
+            18.366522927382615,
+            49.6790110446664
+          ],
+          [
+            18.36655340406208,
+            49.67900766643418
+          ]
+        ]
+      ],
+      "areaM2": 768.1770999986638,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "09/2025 veřejná panorama PHsOvdOUR87QlQW4fK54wA, 8b9P0ODayqWxccn7uhuE0A, jx2RXfRw2lLWd0S_oOe9XA. Tři šedé fasádní moduly s růžovými pásy, 96 oken 8x4x3, 21 průběžných schodišťových oken, 12 soklových a 3 veřejné vstupní skupiny; geometrie přibližná dle veřejných pohledů. Tři nízké západní stříšky a tři nízké východní plochy dle DMP, ne vysoké masy. Zadní a ostatní neviditelné stěny neutrální. 132 reimport raycast kontrol, 3072 DMP bez miss, P90 .311m a max24.771m nízké okrajové návraty. 5 renderů ověřeno; 20 paired roof +72 paired wall kontrol společné legal hrany s 3085 bez miss. Mapové vlastnictví 3 ID ověřeno; adaptér bude ověřen soukromým mockem. Před publikací povinná přímá vizuální Q1/2 kontrola proti CITY732 včetně dřívějších ručně zpracovaných fasád a neověřeného zadního pláště; v případě zhoršení povinné zachování stávajících detailů nebo vyřazení kandidáta. Není skutečně otestováno ve hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "mapPreflight": {
+        "status": "composite_verified_hold_game_adapter",
+        "legalSO": "20209631",
+        "ids": [
+          "OB.91708600",
+          "OB.91708381",
+          "OB.91708609"
+        ],
+        "sourceCoverage": 0.9771991755385955,
+        "mapCoverage": 0.9787937567838577,
+        "unionIoU": 0.9569391512063143,
+        "perId": [
+          {
+            "id": "OB.91708600",
+            "sourceFraction": 0.3303823923915664,
+            "mapFraction": 0.9824176156166181,
+            "assignedToExisting": false
+          },
+          {
+            "id": "OB.91708381",
+            "sourceFraction": 0.3274378764511054,
+            "mapFraction": 0.9799988870671429,
+            "assignedToExisting": false
+          },
+          {
+            "id": "OB.91708609",
+            "sourceFraction": 0.3193789066959261,
+            "mapFraction": 0.9738499511753326,
+            "assignedToExisting": false
+          }
+        ],
+        "foreignOverlaps": [
+          {
+            "so": "20209606",
+            "bu": "BU.2421695",
+            "mapId": "OB.91708609",
+            "foreignFraction": 0.005221848700918668
+          }
+        ]
+      },
+      "qa": {
+        "openingChecks": 132,
+        "categoryStats": {
+          "West-window": {
+            "n": 96,
+            "max": 1.9073486328125e-06
+          },
+          "Base-window": {
+            "n": 12,
+            "max": 2.132480599880018e-06
+          },
+          "WestStair-window": {
+            "n": 21,
+            "max": 9.5367431640625e-07
+          },
+          "Entry-door": {
+            "n": 3,
+            "max": 1.9073486328125e-06
+          }
+        },
+        "roofSamples": 3072,
+        "roofMiss": 0,
+        "roofP90": 0.31099700927734375,
+        "roofMax": 24.771018981933594,
+        "triangles": 4865,
+        "legalArea": 768.1850496183846,
+        "roofZones": [
+          {
+            "name": "west_low_s",
+            "area": 8.148899700000001,
+            "heightAboveBpv": 2.2
+          },
+          {
+            "name": "west_low_m",
+            "area": 8.385011300000002,
+            "heightAboveBpv": 2.2
+          },
+          {
+            "name": "west_low_n",
+            "area": 8.55547024,
+            "heightAboveBpv": 2.2
+          },
+          {
+            "name": "east_ground_s",
+            "area": 7.347320974999998,
+            "heightAboveBpv": 0.28
+          },
+          {
+            "name": "east_ground_m",
+            "area": 7.525925585000002,
+            "heightAboveBpv": 0.28
+          },
+          {
+            "name": "east_ground_n",
+            "area": 7.697934460000001,
+            "heightAboveBpv": 0.36
+          },
+          {
+            "name": "core_s",
+            "area": 14.963999999999995,
+            "heightAboveBpv": 26.82
+          },
+          {
+            "name": "core_m",
+            "area": 16.008,
+            "heightAboveBpv": 26.82
+          },
+          {
+            "name": "core_n",
+            "area": 15.897600000000004,
+            "heightAboveBpv": 26.82
+          },
+          {
+            "name": "main",
+            "area": 673.6545679150001,
+            "heightAboveBpv": 24.63
+          }
+        ],
+        "unresolved": []
+      },
+      "stagedFile": "BP-20209631-jana-capka-3086-studie-v1.glb.gz",
+      "compressedSHA256": "d19ca0c536207da17b7ca7056a4e476f75c82e55525ce0cdfad43c90a0372d9e",
+      "addressAliases": [
+        "3086",
+        "3087",
+        "3088"
+      ],
+      "releaseGate": "BLOCKED_ACTUAL_WEBGL_Q1_Q2_LEGACY_NOVOD_194_ADAPTER"
+    }
+  ],
+  "releaseGate": {
+    "legacyMapIDs": [
+      "OB.91708600",
+      "OB.91708381",
+      "OB.91708609"
+    ],
+    "legacyHandler": "NOVOD_194 / novod193 whiteRose; generic windows on unverified sides",
+    "mustCompare": "Q1 and Q2 front, rear, both corner views against exact CITY732; no visual degradation, collision and fallback restore all three map IDs; 3085 legal seam and neighbor exclusion; if necessary retain prior visual or keep hold.",
+    "research": "2025 reference retained, no newer close facade confirmation. DMP and WFS join measured; no guessed rear windows added.",
+    "sourceSHA256": "40862036f7ca569c7f285753aa78e5ccd03ef6874d775a7acee98dd1861f1db6",
+    "pairedWall": [
+      {
+        "a": "3085",
+        "b": "3086",
+        "edgeM": 7.899221480635634,
+        "pairedChecks": 72,
+        "miss": 0,
+        "maxWallOffsetM": 3.5604120913510825e-05
+      }
+    ],
+    "pairedRoof": [
+      {
+        "a": "3085",
+        "b": "3086",
+        "sharedM": 7.899221480635634,
+        "legalOverlapM2": 0.0,
+        "checks": 20,
+        "miss": 0,
+        "maxRoofDifferenceM": 0.064910888671875
+      }
+    ]
+  }
+}

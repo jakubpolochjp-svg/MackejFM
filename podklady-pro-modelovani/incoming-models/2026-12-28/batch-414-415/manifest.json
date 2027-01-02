@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-414-415",
+  "models": [
+    {
+      "modelId": "BP-20190000",
+      "file": "modely/BP-20190000-jiraskova-490-studie-v1.glb",
+      "version": 1,
+      "address": "Jiráskova 490, Frýdek-Místek (Frýdek)",
+      "so": "20190000",
+      "am": "20425899",
+      "bu": "BU.2456644",
+      "fingerprintSHA256": "8d13e806587f64a148965c242fd90a9a8694cdf2ac26a2092cdbf0d2aa443c1d",
+      "bytes": 1467828,
+      "pivotWGS84": [
+        18.355244840398143,
+        49.68397195208447
+      ],
+      "kotvaBpv": 307.9747619628906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35528233715717,
+            49.68407955517498
+          ],
+          [
+            18.355194670105757,
+            49.68403953890006
+          ],
+          [
+            18.355193156237355,
+            49.68403728998296
+          ],
+          [
+            18.35518768924245,
+            49.68403762069034
+          ],
+          [
+            18.355164882106124,
+            49.684026981085495
+          ],
+          [
+            18.35516356737485,
+            49.6840232091706
+          ],
+          [
+            18.355159712937322,
+            49.68402290677492
+          ],
+          [
+            18.355121985033122,
+            49.684005129563694
+          ],
+          [
+            18.355074540689383,
+            49.68398402028283
+          ],
+          [
+            18.355164255429465,
+            49.68390413966893
+          ],
+          [
+            18.355183521862816,
+            49.683913140658525
+          ],
+          [
+            18.355235824979868,
+            49.68386305291903
+          ],
+          [
+            18.35531144466883,
+            49.68389735302477
+          ],
+          [
+            18.355251494824834,
+            49.683954870153805
+          ],
+          [
+            18.355272003984073,
+            49.683963939530074
+          ],
+          [
+            18.35533194210154,
+            49.68390651197894
+          ],
+          [
+            18.355407320910683,
+            49.683940528057434
+          ],
+          [
+            18.355351074712832,
+            49.68398886487261
+          ],
+          [
+            18.355371340406503,
+            49.683998732924174
+          ],
+          [
+            18.35528233715717,
+            49.68407955517498
+          ]
+        ]
+      ],
+      "areaM2": 288.7581000001571,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Jiráskova 490, Frýdek-Místek (Frýdek), SO20190000, BU.2456644, ADR 20425899, map BU.29274620, IoU 0.92428. Jiráskova 490 SO20190000: 09/2025 veřejné panorama -2nPr-3SxJ55BWDfoxyxvg [49.6840906,18.3552134] h140 pitch23, kbywdRw8yqFqVMPkTqSAKA [49.6840385,18.3551009] h140 pitch12 (číslo 490 viditelné na architektonickém portálu), cwFPXJjijDyo5ac9bMmH1w [49.6839862,18.3549896] h110. Historická severní fasáda, modrošedé přízemí, hnědošedé vyšší dvě řady, šest os vysokých bílých dvoji/trojdílných oken s horními příčkami, částečně doložené soklové skupiny; fyzické široké pásové římsy a jemné svisle kanelované pilastry, přibližná plastická fasádní trojúhelníková koruna a neprůhledné vizuální pole bez provozních detailů. Nativní valbová hlavní střecha a dvě oddělená zadní křídla, zadní fasády bez doložených otvorů neutrální. Přesná společná WFS hrana se SO20190018 (491) 10.993179704m, samostatné právní stavby, koordinovaná revize a zachování druhé půlky. PARTIAL_SOURCE_ONLY; žádný samostatný import před kontrolou páru a detailů; žádné interiéry, průchody ani provozní/bezpečnostní detaily. Nativních DMP 1154 paprsků: P90 všech 0.571856 m, max 2.360054 m, nízkých 0; vyšší návraty P90 0.571856 m max 2.360054 m; 97 kontrol otvorů či neprůhledných architektonických polí, 2696 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20190000-jiraskova-490-studie-v1.glb.gz",
+      "compressedSHA256": "3392ae4938c8ddd07a2a9e6f8d53a1a77f09c187e0c5e6654ac4151385666433",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274620",
+        "iou": 0.9242770527687333
+      },
+      "addressAliases": [
+        "490"
+      ],
+      "releaseGate": "BLOCKED_490_491_SHARED_LEGAL_EDGE_HISTORIC_FACADE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20190018"
+      ],
+      "jointReviewGroup": "Jiráskova-490-491",
+      "requiresAdjacentLegalReview": [
+        "SO20190018"
+      ]
+    },
+    {
+      "modelId": "BP-20190018",
+      "file": "modely/BP-20190018-jiraskova-491-studie-v1.glb",
+      "version": 1,
+      "address": "Jiráskova 491, Frýdek-Místek (Frýdek)",
+      "so": "20190018",
+      "am": "20425902",
+      "bu": "BU.2430793",
+      "fingerprintSHA256": "870a334ff1c4b4ce15d1afcc7e3b354cea8e3103eadc08ef42b79015d802d112",
+      "bytes": 1378368,
+      "pivotWGS84": [
+        18.355081659078653,
+        49.68387753967121
+      ],
+      "kotvaBpv": 307.74859619140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355164255429465,
+            49.68390413966893
+          ],
+          [
+            18.355074540689383,
+            49.68398402028283
+          ],
+          [
+            18.354924640375014,
+            49.68391368876122
+          ],
+          [
+            18.355012604603246,
+            49.68383443375883
+          ],
+          [
+            18.355015130103766,
+            49.68383213648792
+          ],
+          [
+            18.35504064256573,
+            49.68384229341444
+          ],
+          [
+            18.355073544326206,
+            49.683811891352164
+          ],
+          [
+            18.35506057761871,
+            49.683805763629216
+          ],
+          [
+            18.355102010642028,
+            49.68376861253326
+          ],
+          [
+            18.355237237771092,
+            49.68383416593688
+          ],
+          [
+            18.355197967162763,
+            49.68387179703563
+          ],
+          [
+            18.355184148538175,
+            49.68386580290138
+          ],
+          [
+            18.355150436799857,
+            49.683898145530755
+          ],
+          [
+            18.355164255429465,
+            49.68390413966893
+          ]
+        ]
+      ],
+      "areaM2": 254.06805000026992,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Jiráskova 491, Frýdek-Místek (Frýdek), SO20190018, BU.2430793, ADR 20425902, map BU.29274621, IoU 0.92999. Jiráskova 491 SO20190018: 09/2025 veřejné panorama cwFPXJjijDyo5ac9bMmH1w [49.6839862,18.3549896] h133 pitch27 (číslo 491 viditelné), jo1trgdf27p2ZXfT4Icudg [49.6839296,18.3548724] h140 pitch25, také h110 první zdroj. Tmavá šedohnědá historická severní fasáda; dvě široké trojdílné vysoké okenní osy se třemi řadami, skutečně prostorově zapuštěné centrální vizuální pole se dvěma úzkými okenními osami na třech posunutých výškách, zaoblené svisle kanelované pilastry a obdélníkové rámové reliéfy, geometrické lomené ozdobné lišty pod horními okny, široká vodorovná římsa a jednoduchý přibližný trojúhelníkový dekor nad neprůhledným dolním polem. Nativní hlavní sedlová střecha s dvouvýškovým zadním kolmým křídlem. Přesná sdílená právní hrana se SO20190000 (490) 10.993179704m, a samostatná další hrana se SO20190026 10.862725257m; u SO20190026 nulový plošný překryv, nesmí se zaměnit ani přepsat. Společná revize 490/491 a dalšího sousedního meshe v aktuální hře nutná. Skryté plochy ponechány neutrální, vlastní originální PBR, bez interiérů/přístupových/provozních detailů. PARTIAL_SOURCE_ONLY. Nativních DMP 1017 paprsků: P90 všech 0.733350 m, max 13.077873 m, nízkých 2; vyšší návraty P90 0.699692 m max 5.598061 m; 50 kontrol otvorů či neprůhledných architektonických polí, 2859 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20190018-jiraskova-491-studie-v1.glb.gz",
+      "compressedSHA256": "a09a0877e206f8046c6724af1e0885b1013ffcedb5a9e03a124f563a33a26a20",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274621",
+        "iou": 0.9299942058494008
+      },
+      "addressAliases": [
+        "491"
+      ],
+      "releaseGate": "BLOCKED_490_491_SHARED_LEGAL_EDGE_HISTORIC_FACADE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20190000"
+      ],
+      "jointReviewGroup": "Jiráskova-490-491",
+      "requiresAdjacentLegalReview": [
+        "SO20190000",
+        "SO20190026"
+      ]
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20190000",
+    "BP-20190018"
+  ],
+  "pairedGroups": [
+    [
+      "BP-20190000",
+      "BP-20190018"
+    ]
+  ],
+  "sourceValidationStatus": "JOINT_SOURCE_REVIEW_REQUIRED",
+  "rowGeometryQA": "row-geometry-qa.json"
+}

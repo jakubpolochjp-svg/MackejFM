@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August 2025 public street view + official orthophoto and public identity",
+  "batch": 205,
+  "models": [
+    {
+      "modelId": "BP-20207051",
+      "file": "modely/BP-20207051-slezska-2823-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2823, Frýdek-Místek (Frýdek)",
+      "so": "20207051",
+      "am": "20443161",
+      "bu": "BU.2431516",
+      "fingerprintSHA256": "1e3e1e20be860ab480470e72211dc7b7b297dcdd4fca324c079a9b491dc8ab94",
+      "bytes": 986788,
+      "pivotWGS84": [
+        18.381009683168767,
+        49.67576874245413
+      ],
+      "kotvaBpv": 309.5680847167969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3811197757912,
+            49.67599532322739
+          ],
+          [
+            18.38095294935987,
+            49.67600259794348
+          ],
+          [
+            18.380899551502786,
+            49.67554238204882
+          ],
+          [
+            18.3810664230456,
+            49.67553474904764
+          ],
+          [
+            18.3811197757912,
+            49.67599532322739
+          ]
+        ]
+      ],
+      "areaM2": 619.8470000002565,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru komerčního objektu HR systém, Slezská 2823, Frýdek-Místek. SO20207051 / BU.2431516 / AM20443161, mapová OB.114879343 IoU .96213. Identitu potvrzuje https://www.hrsystem.cz/pobocky/frydek-mistek-depo/. Srpen 2025 ol69ceVnvgn_oynqTr0fXA [49.6761666,18.3809845] h188/155, yegYm9WscRxsfoNsywcMTg [49.6761189,18.3814092] h273 a AGc1FATexuF6iI0fBkxfng [49.6761858,18.3807041] h139: severní zvýšený bílý objem se šesti okenními skupinami, bílými rámy s horními nadsvětlíky, červený pás HR systém | PŮJČOVNA NÁŘADÍ a výrazný červený západní firemní nápis. Nápisy vlastní typografie, přibližná proporce, nikoli převzatý rastr; veřejná architektonická podoba bez funkčních prvků. Západní, východní a zadní nízký objem není vidět dostatečně, neutrální; září 2025 OceR-qsj2-JSRYg5jf3wIg [49.6754331,18.3803885] h46 zakrytý. Plná právní dlouhá stopa, dva nativní střešní výškové pásy; tmavomodrý obdélníkový střešní vzor dle veřejného ortofota, pouze dekorativní a přibližný. Vlastní PBR omítka, bílé rámy, neprůhledné sklo a plech. Nativní 0,5m DMP 2479 paprsků P90 všech .125443m/max7.101723m, 7 nízkých, 2466 vyšších P90 .124031m/max2.669472m, nula miss. 24 kontrol zasklení max1.91e-6m, 540 trojúhelníků, šest offline renderů vizuálně zkontrolováno, nulové koplanární překryvy a projektovaná střešní mezera 1.30e-6m²; žádná další stavba ve vzdálenosti 5m z WFS. Před importem ověř zadní a boční fasády, přechod výškových zón a ojedinělé nízké návraty. Jen veřejný architektonický exteriér, žádné interiéry, provozní vybavení, přístupy ani zabezpečení. Nejde o potvrzenou 1:1 rekonstrukci; skutečná hra a FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207051-slezska-2823-studie-v1.glb.gz",
+      "compressedSHA256": "ce7476ff1d977a818196d968b5bb0c1d405808ff4b4513fa5f8fd41fd28ae626",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879343",
+        "iou": 0.96213
+      },
+      "addressAliases": [
+        "2823"
+      ],
+      "releaseGate": "BLOCKED_2823_LOW_DMP_REAR_AND_WEBGL_REVIEW"
+    }
+  ]
+}

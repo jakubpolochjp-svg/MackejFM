@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-376-377",
+  "models": [
+    {
+      "modelId": "BP-20193211",
+      "file": "modely/BP-20193211-t-g-masaryka-1118-studie-v1.glb",
+      "version": 1,
+      "address": "tř. T. G. Masaryka 1118, Frýdek-Místek (Frýdek)",
+      "so": "20193211",
+      "am": "20429215",
+      "bu": "BU.2419047",
+      "fingerprintSHA256": "2448c134ffd9aa8edd87f281028dc4279bab026a1db2db687c70f0af17e8bb91",
+      "bytes": 2052512,
+      "pivotWGS84": [
+        18.35505498425875,
+        49.68222446059039
+      ],
+      "kotvaBpv": 297.6504821777344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354937450965334,
+            49.68225437897432
+          ],
+          [
+            18.354944182859345,
+            49.68224437276132
+          ],
+          [
+            18.354960261538633,
+            49.68221818797185
+          ],
+          [
+            18.354950451718945,
+            49.68221557260613
+          ],
+          [
+            18.35496901393677,
+            49.682185283580665
+          ],
+          [
+            18.35497883546517,
+            49.68218780935681
+          ],
+          [
+            18.354994488179234,
+            49.68216169134876
+          ],
+          [
+            18.355033314465206,
+            49.68209660508801
+          ],
+          [
+            18.355203161392435,
+            49.68213771654463
+          ],
+          [
+            18.355205688556826,
+            49.682139660312494
+          ],
+          [
+            18.355155336760028,
+            49.68222270016817
+          ],
+          [
+            18.355158577712803,
+            49.6822245027622
+          ],
+          [
+            18.35513272398333,
+            49.6822680156139
+          ],
+          [
+            18.3551288228292,
+            49.68226807156922
+          ],
+          [
+            18.355080546837492,
+            49.68234906007794
+          ],
+          [
+            18.355074698461998,
+            49.68235018187225
+          ],
+          [
+            18.354903982344,
+            49.682311458711204
+          ],
+          [
+            18.354937450965334,
+            49.68225437897432
+          ]
+        ]
+      ],
+      "areaM2": 344.6363500004644,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj tř. T. G. Masaryka 1118, Frýdek-Místek (Frýdek), SO20193211, BU.2419047, ADR 20429215, map BU.29274823, IoU 0.94104. Tř. T. G. Masaryka 1118, SO20193211. Veřejné panoramatické pohledy 09/2025: 8OVSMoGNHzH2aT7K93ttSA (49.6822524,18.3552672, směr 248°) a VJ2pHgIn45eP2rE0xtXX2w (49.6823398,18.3552168, směr 210°). Ověřené č.p. 1118. Zlatohnědé historické cihelné průčelí, světlé šambrány, obloukové i rovné nadokenní římsy, krajní nárožní rustika, dvě pravidelné dvojice okenních os na obou stranách a dvoupodlažní prostorový středový arkýř s hlavní a dvěma úzkými šikmými fasádami. Vlastní typografické štítky REALITY KUCHAŘOVÁ, KREJČOVSTVÍ a OPRAVY ODĚVŮ, žádné kopírování fotografií. Jižní světlé a severní tmavší výlohy, střední neprůhledné pole. Nativní hlavní sedlo a východní příčné sedlo. Přibližná veřejná dekorace .70m mimo právní hmotu. Přesná společná právní hrana se SO20193246, odlišná výška obou střech je záměrná. Terén klesá, spodní zdrojový sokl -1.85m. Neověřené plochy ponechány neutrální, přesnější legacy zachovat; pracovní zdroj bez interiérů/provozních údajů, bez herního ověření. Nativních DMP 1378 paprsků: P90 všech 0.310477 m, max 16.494392 m, nízkých 2; vyšší návraty P90 0.308556 m max 1.788040 m; 55 kontrol otvorů či neprůhledných architektonických polí, 6577 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní dvojblok 1118/1121, přesná společná hrana 13.051134 m, 108/108 stěnových a 36/36 střešních kontrol. Odlišné střechy mají záměrný rozdíl max 4.172099 m; nejde o stejnou souvislou střechu. Přibližné dekorace .70m a .072m mimo právní tělo, nulový překryv kontrolovaných sousedů. Samostatná kontrola kolizí, terénu, vzhledu a optimalizace zejména 1121 s 14k tris; žádný automatický nebo samostatný import před společnou revizí. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193211-t-g-masaryka-1118-studie-v1.glb.gz",
+      "compressedSHA256": "d395e3d862ebe4d7bb31d9d4a9384a41135a3aeaedc22afabcbb32e405ef61d0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274823",
+        "iou": 0.9410411806134668
+      },
+      "addressAliases": [
+        "1118"
+      ],
+      "releaseGate": "BLOCKED_1118_1121_ATOMIC_SHARED_WALL_NATIVE_ROOF_ORNAMENT_TERRAIN_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20193246"
+      ],
+      "jointReviewGroup": "TGM-1118-1121"
+    },
+    {
+      "modelId": "BP-20193246",
+      "file": "modely/BP-20193246-t-g-masaryka-1121-studie-v1.glb",
+      "version": 1,
+      "address": "tř. T. G. Masaryka 1121, Frýdek-Místek (Frýdek)",
+      "so": "20193246",
+      "am": "20429240",
+      "bu": "BU.2432630",
+      "fingerprintSHA256": "b7969de4b2316b09248a9659745cd8f72f10e6c358d813e7be1f838ceaa603ed",
+      "bytes": 2574800,
+      "pivotWGS84": [
+        18.354944733805368,
+        49.68240547242848
+      ],
+      "kotvaBpv": 298.70379638671875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355074698461998,
+            49.68235018187225
+          ],
+          [
+            18.355044781182798,
+            49.682399245933794
+          ],
+          [
+            18.355046931770673,
+            49.68239981548123
+          ],
+          [
+            18.355027248243346,
+            49.68243229861695
+          ],
+          [
+            18.35502523572665,
+            49.682431736669635
+          ],
+          [
+            18.354997497353743,
+            49.68247902577332
+          ],
+          [
+            18.354991716750582,
+            49.68248069269271
+          ],
+          [
+            18.35499974687997,
+            49.68249160174761
+          ],
+          [
+            18.35496325658983,
+            49.682501594041646
+          ],
+          [
+            18.35495581140456,
+            49.68249152927999
+          ],
+          [
+            18.354950732874986,
+            49.6824931446119
+          ],
+          [
+            18.35481705912373,
+            49.68245934788616
+          ],
+          [
+            18.35481847998414,
+            49.68245698981283
+          ],
+          [
+            18.35485279394245,
+            49.68239770080312
+          ],
+          [
+            18.35484675640262,
+            49.682396014952
+          ],
+          [
+            18.35486493967712,
+            49.68236543437863
+          ],
+          [
+            18.35487058642536,
+            49.68236691825069
+          ],
+          [
+            18.354903982344,
+            49.682311458711204
+          ],
+          [
+            18.355074698461998,
+            49.68235018187225
+          ]
+        ]
+      ],
+      "areaM2": 234.20164999875624,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj tř. T. G. Masaryka 1121, Frýdek-Místek (Frýdek), SO20193246, BU.2432630, ADR 20429240, map BU.29274826, IoU 0.93257. Tř. T. G. Masaryka 1121, SO20193246. Veřejné panoramatické pohledy 09/2025: MZx5U4I1j5B1w5SxR0vVxw (49.6824253,18.3551653, směr 248–298°), daB_1H467FKAY3s_VdpJDQ (49.682515,18.3551147, směr 216°), XICypSo77_fIoWBCrCiaqA (49.6826072,18.3550649, směr 195–229°). Mátově zelené historizující průčelí s pěti horními osami, skutečným právním zkosením rohu a další okenní osou na zkosení; severní tři pole, střední zasklené, krajní neprůhledná. Spodní obchodní pole a vlastní typografické veřejné nápisy MENSVISION a AUTOŠKOLA JISKRA (bez dalších provozních údajů), světlá ornamentální šambrána, římsy, aproximované reliéfní balustrády, spodní horizontální rustika. Dva prostorové foto-doložené střešní vikýře, tvar a výška pouze approximace. Členitá střecha a native DMP výšky v konfliktu, explicitní PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY. Přesah reliéfu cca .072m. Společná právní hrana s SO20193211, odlišná střešní výška obou domů je skutečný záměr nezávislého fitu; žádné automatické zarovnání. Neověřené části neutrální. Povinná společná nezávislá validace, zachovat přesnější legacy. Bez interiérů, provozních údajů a herního ověření. Nativních DMP 937 paprsků: P90 všech 1.492874 m, max 11.145233 m, nízkých 4; vyšší návraty P90 1.482321 m max 4.125771 m; 71 kontrol otvorů či neprůhledných architektonických polí, 14387 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní dvojblok 1118/1121, přesná společná hrana 13.051134 m, 108/108 stěnových a 36/36 střešních kontrol. Odlišné střechy mají záměrný rozdíl max 4.172099 m; nejde o stejnou souvislou střechu. Přibližné dekorace .70m a .072m mimo právní tělo, nulový překryv kontrolovaných sousedů. Samostatná kontrola kolizí, terénu, vzhledu a optimalizace zejména 1121 s 14k tris; žádný automatický nebo samostatný import před společnou revizí. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193246-t-g-masaryka-1121-studie-v1.glb.gz",
+      "compressedSHA256": "ba7b4eaf4e879915f453b01d12e2d654dc7219dd7b085916eb54e02280c357c5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274826",
+        "iou": 0.9325677871839047
+      },
+      "addressAliases": [
+        "1121"
+      ],
+      "releaseGate": "BLOCKED_1118_1121_ATOMIC_SHARED_WALL_NATIVE_ROOF_ORNAMENT_TERRAIN_LEGACY_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20193211"
+      ],
+      "jointReviewGroup": "TGM-1118-1121"
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20193211",
+    "BP-20193246"
+  ],
+  "sourceValidationStatus": "JOINT_SOURCE_REVIEW_REQUIRED",
+  "rowGeometryQA": "row-geometry-qa.json"
+}

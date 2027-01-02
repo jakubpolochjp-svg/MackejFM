@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025/July 2023 public Street View + official orthophoto",
+  "batch": "batch-241",
+  "models": [
+    {
+      "modelId": "BP-20189656",
+      "file": "modely/BP-20189656-bavlnarska-455-architektonicka-hmota-studie-v1.glb",
+      "version": 1,
+      "address": "Bavlnářská 455, Frýdek-Místek (Frýdek)",
+      "so": "20189656",
+      "am": "20425457",
+      "bu": "BU.2414975",
+      "fingerprintSHA256": "3a486324bc7cde9ffd7e6f7000d53f127511af9e44ee4160f0baee3f23ddbea8",
+      "bytes": 677336,
+      "pivotWGS84": [
+        18.360593596872924,
+        49.67667795623408
+      ],
+      "kotvaBpv": 299.79486083984375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36058026463216,
+            49.67660528271588
+          ],
+          [
+            18.360785013639262,
+            49.67656430031215
+          ],
+          [
+            18.36082913591672,
+            49.67655544814995
+          ],
+          [
+            18.360870408222517,
+            49.67664506337207
+          ],
+          [
+            18.36082183057616,
+            49.67665502397936
+          ],
+          [
+            18.360669985531043,
+            49.676685922978194
+          ],
+          [
+            18.36071795657986,
+            49.676790253697966
+          ],
+          [
+            18.3606801543445,
+            49.676797558580596
+          ],
+          [
+            18.360688938051652,
+            49.676816539398736
+          ],
+          [
+            18.36068294070104,
+            49.67681774346878
+          ],
+          [
+            18.36067666723518,
+            49.676818932350855
+          ],
+          [
+            18.36063843909695,
+            49.67682630402732
+          ],
+          [
+            18.360632579801376,
+            49.676827515688686
+          ],
+          [
+            18.36062379611393,
+            49.67680853486639
+          ],
+          [
+            18.360585130398682,
+            49.676816062921525
+          ],
+          [
+            18.360537468454833,
+            49.6767125612296
+          ],
+          [
+            18.360335667014283,
+            49.67675226166348
+          ],
+          [
+            18.360294407291164,
+            49.676662556665846
+          ],
+          [
+            18.36058026463216,
+            49.67660528271588
+          ]
+        ]
+      ],
+      "areaM2": 552.4202999960901,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Bavlnářská 455, Frýdek-Místek (Frýdek), SO20189656, BU.2414975, ADR 20425457, map BU.29274589, IoU 0.94291. Google Street View (pouze veřejné datované pohledy): MŠ Barevný svět Bavlnářská 455, oficiálně https://ms-barevnysvet.cz/ms-barevny-svet/msbavlnarska455/ms-bavlnarska-kontakty/. YwDI_gndk9GdeSJTVZWfkQ [49.6769182,18.3605233] h180 a fpWdQYH_J6a2gOH-tGw_fg [49.6768615,18.3608055] h218 (09/2025). Pouze nefunkční zjednodušená veřejná architektonická hmota ve světle žluté s oranžovými a šedými neprůhlednými barevnými poli; T-objem s nativně odlišnými výškami. ŽÁDNÉ přesné vstupy, přístupy, vybavení, zabezpečení, půdorys interiéru ani individuální okenní detaily. Nejde o detailní školu, výšková hranice pláště aproximace. 2210 nativních DMP paprsků: P90 všech 0.545271 m, max 6.784920 m, nízkých 30; vyšší návraty P90 0.259029 m max 3.387329 m. 0 kontrol otvorů, 235 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20189656-bavlnarska-455-architektonicka-hmota-studie-v1.glb.gz",
+      "compressedSHA256": "7724879d5cae137b6fe9f3330d0dee4584c215f1f8ead602ade0e1bbe6451eee",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274589",
+        "iou": 0.942911206820394
+      },
+      "addressAliases": [
+        "455"
+      ],
+      "releaseGate": "BLOCKED_455_SIMPLIFIED_PUBLIC_ARCHITECTURAL_MASS_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View mass-only",
+  "batch": 389,
+  "models": [
+    {
+      "modelId": "BP-20193238",
+      "file": "modely/BP-20193238-t-g-masaryka-1120-architectural-mass-v1.glb",
+      "version": 1,
+      "address": "tř. T. G. Masaryka 1120, Frýdek-Místek (Frýdek)",
+      "so": "20193238",
+      "am": "20429231",
+      "bu": "BU.2436789",
+      "fingerprintSHA256": "0c9aadd1e36038a0eaed0dbb7a4d20bec85d0e9865b363934c279c0195085f7b",
+      "bytes": 551032,
+      "pivotWGS84": [
+        18.354657942368824,
+        49.68230698724162
+      ],
+      "kotvaBpv": 297.7980041503906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35476738108114,
+            49.68234472429943
+          ],
+          [
+            18.354720788787407,
+            49.68233412868933
+          ],
+          [
+            18.354671261769774,
+            49.68240340814801
+          ],
+          [
+            18.354514935322758,
+            49.68235248301326
+          ],
+          [
+            18.35455971790612,
+            49.682289709897596
+          ],
+          [
+            18.354613528485,
+            49.682214259751504
+          ],
+          [
+            18.35480210733578,
+            49.68226632861177
+          ],
+          [
+            18.354799787942454,
+            49.68228406705773
+          ],
+          [
+            18.35476738108114,
+            49.68234472429943
+          ]
+        ]
+      ],
+      "areaM2": 246.6964999982807,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY – pracovní zdroj tř. T. G. Masaryka 1120, Frýdek-Místek (Frýdek), SO20193238, BU.2436789, ADR 20429231, map BU.29274825, IoU 0.93393. T. G. Masaryka 1120, SO20193238 / BU.29274825 (IoU .933927). Veřejné pohledy 09/2025 pyDiU9nOhEvJaWlnNAGeDQ [49.6824449,18.3547043], heading 200.04 a 211.59. Doložena pouze světle žlutá veřejná architektonická hmota a červenohnědá střecha; severní a východní viditelné plochy, ostatní neutrální. Záměrně zjednodušená nefunkční architektonická hmota bez otvorů, značení, provozních, přístupových nebo bezpečnostních detailů. Nativní právní stopa 246.6965 m²; správnost přesné fasády 1:1 není doložena. Společná právní hrana 9.246712929 m s SO20193220 (1119), průnik stop 0; společná nezávislá revize a zachování přesnější legacy povinné. 987 DMP; P90 .208115 m, max 9.276314 m, 3 nízké návraty; vyšší P90 .207289 m, max 4.190819 m. 0 kontrol otvorů záměrně; 114 tris, šest renderů, žádný střešní miss ani coplanar overlap. Nejde o detailní exteriér. Nativních DMP 987 paprsků: P90 všech 0.208115 m, max 9.276314 m, nízkých 3; vyšší návraty P90 0.207289 m max 4.190819 m; 0 kontrol otvorů či neprůhledných architektonických polí, 114 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193238-t-g-masaryka-1120-architectural-mass-v1.glb.gz",
+      "compressedSHA256": "9ef3eaeea82b0859ebba4dcb45663102da8aebac78f171ab06406d938886491e",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274825",
+        "iou": 0.933927159280331
+      },
+      "addressAliases": [
+        "1120"
+      ],
+      "releaseGate": "BLOCKED_1120_SIMPLIFIED_PUBLIC_ARCHITECTURAL_MASS_ADJACENT_LEGACY_REVIEW",
+      "sourceValidationStatus": "SIMPLIFIED_ARCHITECTURAL_MASS_ONLY",
+      "requiresAdjacentLegalReview": [
+        "SO20193220"
+      ],
+      "sharedLegalEdgeM": 9.246712929407236
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, incomplete individual exterior studies",
+  "batch": 409,
+  "models": [
+    {
+      "modelId": "BP-20203993",
+      "file": "modely/BP-20203993-cihelni-2516-studie-v1.glb",
+      "version": 1,
+      "address": "Cihelní 2516, Frýdek-Místek (Frýdek)",
+      "so": "20203993",
+      "am": "20440103",
+      "bu": "BU.2452105",
+      "fingerprintSHA256": "058b6a011f0c8511a481a3042f575d2470e13f53f362c4e5ecadaa93110724bf",
+      "bytes": 1016388,
+      "pivotWGS84": [
+        18.35873070158564,
+        49.68424214553254
+      ],
+      "kotvaBpv": 308.11322021484375,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35875885678067,
+            49.684289989036785
+          ],
+          [
+            18.358642867782464,
+            49.68426447884385
+          ],
+          [
+            18.358683074781943,
+            49.684187737346605
+          ],
+          [
+            18.35880189301231,
+            49.68421394454702
+          ],
+          [
+            18.358791418732714,
+            49.684235565520225
+          ],
+          [
+            18.358806658617578,
+            49.68423920110703
+          ],
+          [
+            18.358800914789708,
+            49.68425016418486
+          ],
+          [
+            18.358814706065143,
+            49.68425317868427
+          ],
+          [
+            18.358795798701234,
+            49.68428931432542
+          ],
+          [
+            18.358762948162035,
+            49.68428209319166
+          ],
+          [
+            18.35875885678067,
+            49.684289989036785
+          ]
+        ]
+      ],
+      "areaM2": 92.75754999986854,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Cihelní 2516, Frýdek-Místek (Frýdek), SO20203993, BU.2452105, ADR 20440103, map BU.29275758, IoU 0.89467. Cihelní 2516 SO20203993, září 2025 veřejná panorama ts0qrxC1pLtZa3hmQLNVIw [49.6840964,18.3587925] h345 (číslo 2516) a 5Lyb69woxxHhrgn5b_Y80w [49.68404,18.3585204] h35. Jižní meruňková fasáda s vysokým příčným východním štítem, dvě hnědé trojdílné skupiny, horní dvojité okno ve štítu, tmavé neprůhledné vizuální pole pod levým oknem s přibližným červeným dekorativním pásem. Západní štít s dvojitým horním a dolním oknem, dvěma úzkými vedlejšími otvory, tmavým drobným polem ve vršku; tmavá hlavní sedlová a příčná střecha a nižší východní právní projekce dle DMP/ortofota. Pohledy částečně zakryty vegetací, neověřené strany neutrální. Nativní P90 všech návratů přes 1m a 21 nízkých, přesnější kontrola nativních okrajů, výšek shtítu a fasády nutná. PHOTO_HEIGHT_CONFLICT; žádná herní certifikace. Bez interiérů, přístupových a bezpečnostních detailů. Nativních DMP 371 paprsků: P90 všech 1.276138 m, max 8.495186 m, nízkých 21; vyšší návraty P90 0.935505 m max 5.130775 m; 15 kontrol otvorů či neprůhledných architektonických polí, 419 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20203993-cihelni-2516-studie-v1.glb.gz",
+      "compressedSHA256": "0b4b722acbe779d26202fe76ecca036739b574639f5abf827c12b958f9b430cb",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275758",
+        "iou": 0.8946696713259013
+      },
+      "addressAliases": [
+        "2516"
+      ],
+      "releaseGate": "BLOCKED_2516_NATIVE_HEIGHT_CONFLICT_CURRENT_FACADE_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY"
+    }
+  ]
+}

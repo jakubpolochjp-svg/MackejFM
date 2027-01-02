@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial facade and explicit photo-conditioned height conflict",
+  "batch": 402,
+  "models": [
+    {
+      "modelId": "BP-20193084",
+      "file": "modely/BP-20193084-tesinska-1105-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 1105, Frýdek-Místek (Frýdek)",
+      "so": "20193084",
+      "am": "20429088",
+      "bu": "BU.2452738",
+      "fingerprintSHA256": "a88fc62d92cf8c2c3001179ec5c89b64c04c97651a798b67722d52c06cd74002",
+      "bytes": 2068304,
+      "pivotWGS84": [
+        18.354194272218432,
+        49.681139749734264
+      ],
+      "kotvaBpv": 290.5964050292969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354218058599567,
+            49.681253703634795
+          ],
+          [
+            18.354141786820957,
+            49.681244631867486
+          ],
+          [
+            18.354155017216886,
+            49.68120619912623
+          ],
+          [
+            18.35411417731027,
+            49.68120160458633
+          ],
+          [
+            18.354128882149872,
+            49.68114764270251
+          ],
+          [
+            18.354133804118476,
+            49.681129145207585
+          ],
+          [
+            18.35415868753169,
+            49.68103775558947
+          ],
+          [
+            18.354278422081777,
+            49.681051566271165
+          ],
+          [
+            18.354230254677148,
+            49.68121467254546
+          ],
+          [
+            18.354218058599567,
+            49.681253703634795
+          ]
+        ]
+      ],
+      "areaM2": 184.17110000005766,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Těšínská 1105, Frýdek-Místek (Frýdek), SO20193084, BU.2452738, ADR 20429088, map BU.29274810, IoU 0.92044. Pracovní zdroj: Těšínská 1105 SO20193084, právní objekt https://regiony.kurzy.cz/katastr/o20193084/. Veřejná fotografie 09/2025 5fK7bh_G2LbRpqpAOrCZ6Q [49.6811108,18.3540668] heading 70–114; street title 1105, soulad se severovýchodním směrem od kamery a ortofotem. Uliční západní fasáda nízká lososová s hnědým roughcast soklem, 3 dvoudílné hnědě rámované běžné okenní skupiny s krémovými širokými šambránami (1 severně vlevo a 2 jižně vpravo), předstupující středový krémový štít se zapuštěným velkým pětibokým horním prosklením a neprůhledným spodním tmavým vizuálním polem. Zdrojový přesah štítu a spodní členění aproximované, žádný funkční/access detail. Hnědočervená vlnitá krytina s 4 viditelnými střešními zasklívacími poli (2+2), západní dvě řady tmavých PV panelů na jižní části, menší horní 3 skupiny, světlý komín potvrzen. Severní nízký ustoupený objem může být částečně otevřený - neověřené bez doplnění. Předběžná native DMP/DMR .5m vykazuje výšku hlavního okapu 5.8 m relativně k pivotu, zdrojový ulicní vzhled vypadá nižší, ověřit vztah DMR–skutečný terén–okap nezávisle; případná PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY, nic neskrývat a nezaměňovat nízký obraz za pravý nativní terén. Na ortofotu jasný malý západní štít kolem y~0, nativní hlavní sedlo, 2 přibližné bílé střešní prvky na východě pouze podle ortofota. Neověřený zadní exteriér neutrální. Záměrný zdrojově podmíněný výškový posun hlavní střechy −1.10 m a prostorový západní štít s mělkou dekorativní projekcí .42–.49m vycházejí z proporcí veřejného průčelí, nejsou geodetické měření. DMR pivot 290.596 m Bpv, veřejná komunikace u panoramatu 291.19 m Bpv, rozdíl .594 m; tento rozdíl samotný nevysvětluje konflikt okapu. Původní nativní fit v roof-fit-parameters.json včetně všech chyb a samostatný upravený reimport v QA. PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY, před nasazením povinně nezávisle znovu zaměřit či posoudit aktuální okap, terén, štít a přesah; nepřepisovat přesnější legacy. Nativních DMP 735 paprsků: P90 všech 1.303609 m, max 4.788361 m, nízkých 6; vyšší návraty P90 1.295763 m max 2.351891 m; 9 kontrol otvorů či neprůhledných architektonických polí, 652 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193084-tesinska-1105-studie-v1.glb.gz",
+      "compressedSHA256": "5d4413cac1da7f76e3efdf2b7b3cfacfa574c2ac2ae38e5177b6b31aed785041",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274810",
+        "iou": 0.9204390800660814
+      },
+      "addressAliases": [
+        "1105"
+      ],
+      "releaseGate": "BLOCKED_1105_PHOTO_CONDITIONED_EAVE_ROOF_TERRAIN_AND_GABLE_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

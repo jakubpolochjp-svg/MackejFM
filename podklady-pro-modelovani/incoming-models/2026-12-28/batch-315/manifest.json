@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 315,
+  "models": [
+    {
+      "modelId": "BP-20198833",
+      "file": "modely/BP-20198833-nove-dvory-kamenec-1958-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 1958, Frýdek-Místek (Frýdek)",
+      "so": "20198833",
+      "am": "20434863",
+      "bu": "BU.2435813",
+      "fingerprintSHA256": "d473c47e7da7a20a9ecaa16ee825f40918875f69929fe6912f1dd04fba3f0cd4",
+      "bytes": 804620,
+      "pivotWGS84": [
+        18.377072131594403,
+        49.67922491974364
+      ],
+      "kotvaBpv": 308.8802185058594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37701983182554,
+            49.67918063334101
+          ],
+          [
+            18.377022972254387,
+            49.67915012717645
+          ],
+          [
+            18.377136439508767,
+            49.6791565325741
+          ],
+          [
+            18.3771312056988,
+            49.67920524073228
+          ],
+          [
+            18.37712283351498,
+            49.67928337239656
+          ],
+          [
+            18.377121193290677,
+            49.6792991630215
+          ],
+          [
+            18.377024820638088,
+            49.679294958693326
+          ],
+          [
+            18.377008367341578,
+            49.67929423650298
+          ],
+          [
+            18.37701983182554,
+            49.67918063334101
+          ]
+        ]
+      ],
+      "areaM2": 130.89044999992865,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 1958, Frýdek-Místek (Frýdek), SO20198833, BU.2435813, ADR 20434863, map OB.114879888, IoU 0.91678. Street View 09/2025 8kWjd52RVuFXzNRORmn0pA (49.6791372,18.3769248; h53, pitch6) a dálkový jižní pohled SlXw03aZeClpzS2jQB1R2w. Dlouhá bílá omítaná budova se strmou taškovou střechou, hnědými rámy čtyř skupin na západní viditelné fasádě, třemi střešními prosklenými poli a jednodušším štítem. Přesnost dolní části, všech hran a aktuálního tvaru střechy je omezena: nativní nízké návraty P90 všech >1m; studie výhradně k další revizi, nikoli náhrada hry. Technické prvky a okolí vynechány. Nativních DMP 534 paprsků: P90 všech 1.264707 m, max 6.443787 m, nízkých 28; vyšší návraty P90 0.896969 m max 2.463303 m; 8 kontrol otvorů či neprůhledných architektonických polí, 336 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198833-nove-dvory-kamenec-1958-studie-v1.glb.gz",
+      "compressedSHA256": "a212bfb1e9dbb82c51949f4684a96a51f88e0b9dc5c1dcba0c963d06417175c7",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.114879888",
+        "iou": 0.9167783750643987
+      },
+      "addressAliases": [
+        "1958"
+      ],
+      "releaseGate": "BLOCKED_1958_NATIVE_EDGE_HEIGHT_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY"
+    }
+  ]
+}

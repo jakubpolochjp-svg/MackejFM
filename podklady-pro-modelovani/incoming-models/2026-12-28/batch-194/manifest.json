@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + public September 2025 street image + 2015 official historical gallery",
+  "batch": 194,
+  "models": [
+    {
+      "modelId": "BP-20192568",
+      "file": "modely/BP-20192568-slezska-simon-fm-761-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 761, Frýdek-Místek (Frýdek)",
+      "so": "20192568",
+      "am": "20428561",
+      "bu": "BU.2428100",
+      "fingerprintSHA256": "3d6b2c2369a77832a6156899bbe83603f6f310298d3a7c0454ba46099529cd57",
+      "bytes": 1444132,
+      "pivotWGS84": [
+        18.3575740797036,
+        49.678445856273065
+      ],
+      "kotvaBpv": 298.408935546875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357893877063564,
+            49.67846922464244
+          ],
+          [
+            18.35789719739219,
+            49.678471482703536
+          ],
+          [
+            18.35788570955472,
+            49.67847852034961
+          ],
+          [
+            18.357878611856613,
+            49.67848282188927
+          ],
+          [
+            18.35788435632831,
+            49.678486747301136
+          ],
+          [
+            18.357860482022613,
+            49.67850131453794
+          ],
+          [
+            18.35785487561287,
+            49.678497396722065
+          ],
+          [
+            18.35784596896783,
+            49.6785027717449
+          ],
+          [
+            18.35785171343928,
+            49.67850669715837
+          ],
+          [
+            18.357827677636944,
+            49.678521435968314
+          ],
+          [
+            18.35782193316568,
+            49.67851751055368
+          ],
+          [
+            18.35777673055897,
+            49.67854525114479
+          ],
+          [
+            18.357782348675826,
+            49.678549079375806
+          ],
+          [
+            18.35775755227512,
+            49.678564317716216
+          ],
+          [
+            18.357751945866323,
+            49.67856039989548
+          ],
+          [
+            18.357743188968534,
+            49.67856569291921
+          ],
+          [
+            18.357748795377248,
+            49.67856961074034
+          ],
+          [
+            18.35772475951348,
+            49.67858434952891
+          ],
+          [
+            18.357719153105,
+            49.67858043170667
+          ],
+          [
+            18.357713103767377,
+            49.67858415929767
+          ],
+          [
+            18.357693008738764,
+            49.67859640795421
+          ],
+          [
+            18.357686885207503,
+            49.67859219097549
+          ],
+          [
+            18.35766271161424,
+            49.678576062557624
+          ],
+          [
+            18.357629698230568,
+            49.67857650168825
+          ],
+          [
+            18.35757617614038,
+            49.6786093788314
+          ],
+          [
+            18.35757324658669,
+            49.67860732273078
+          ],
+          [
+            18.357587961630735,
+            49.67859793618409
+          ],
+          [
+            18.357503551565834,
+            49.678545828662216
+          ],
+          [
+            18.357430143153,
+            49.67855956482972
+          ],
+          [
+            18.357327627768623,
+            49.678489587274875
+          ],
+          [
+            18.35734321802887,
+            49.678479887991095
+          ],
+          [
+            18.35732605744186,
+            49.67846649148398
+          ],
+          [
+            18.35739167937175,
+            49.67831336832664
+          ],
+          [
+            18.357483900316783,
+            49.67825888967014
+          ],
+          [
+            18.357510301213154,
+            49.67827712583083
+          ],
+          [
+            18.357543469083424,
+            49.67829997531415
+          ],
+          [
+            18.357570249082944,
+            49.67831850301897
+          ],
+          [
+            18.357547446568024,
+            49.67833231707872
+          ],
+          [
+            18.357565335036107,
+            49.678344400116295
+          ],
+          [
+            18.3576226152228,
+            49.67830830094958
+          ],
+          [
+            18.35787529152808,
+            49.67848056382765
+          ],
+          [
+            18.357893877063564,
+            49.67846922464244
+          ]
+        ]
+      ],
+      "areaM2": 883.6352500007788,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Podmíněná pracovní studie samostatného veřejného exteriéru Simon FM, Slezská 761. Aktuální identita https://www.simonfm.cz/prodejna/ a https://www.simonfm.cz/kontakt/. Veřejný Street View září 2025, pano IV3c9RrBd0cpWnPZXLY7UA [49.6786605,18.357832], heading ~180–225: podlouhlá hnědá pálená krytina, obložený pás kryté fasády, světlé štíhlé sloupky, zapuštěná šedá fasáda s oddělenými zasklenými výlohami, zelený akcent, menší hnědé stříšky, šedý a červený koncový objem. Historická oficiální galerie se snímky z roku 2015 https://www.simonfm.cz/fotogalerie-prodejna-v-novem-kabate/ a https://www.simonfm.cz/pic/big/gal_244.jpg potvrzuje obecnou podobu předního pásu, nikoli všechny současné detaily. Vlastní procedurální materiály a typografie ŽELEZÁŘSTVÍ, žádná obrazová kopie, výlohy neprůhledné s nízkou drsností, samostatné konstrukční rámy, stříšky a podpěry uvnitř právního půdorysu. Historické indoor panorama 2017 nebylo použito. Fasádní členění a přesahy interpretovány pouze uvnitř právního půdorysu; současný široký uliční průčelní sklon nesouhlasí s některými nativními DMP návraty v úzkém pásu. Zadní nepravidelná střecha je aproximace z robustních sousedních výšek DMP, zakryté fasády neutrální. 3531 DMP paprsků bez miss, P90 všech 0,813m, max všech 9,591m, 37 nízkých návratů, vysoké 1693 P90 0,794m/max 3,394m. 13 kontrol prosklených polí a 1 textové plochy, šest renderů, 919 trojúhelníků, nulový koplanární překryv. Neověřený geometrický přechod uliční střechy a zadní střechy před integrací nezávisle zkontrolovat proti současným podkladům; zachovat původní detail, pokud je přesnější. Bez vnitřků, provozních detailů, není 1:1 ani ověřeno ve skutečné hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192568-slezska-simon-fm-761-studie-v1.glb.gz",
+      "compressedSHA256": "11a02bb297512769eb425d662429b472e28c62c2374248b4b71d969d83584c12",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274764",
+        "iou": 0.96653
+      },
+      "addressAliases": [
+        "761"
+      ],
+      "releaseGate": "BLOCKED_SIMON761_NATIVE_ROOF_FRONTAGE_AND_REAR_REVIEW"
+    }
+  ]
+}

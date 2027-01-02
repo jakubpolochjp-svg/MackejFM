@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025 public Street View + official orthophoto",
+  "batch": "batch-273",
+  "models": [
+    {
+      "modelId": "BP-95317325",
+      "file": "modely/BP-95317325-nove-dvory-kamenec-3806-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3806, Frýdek-Místek (Frýdek)",
+      "so": "95317325",
+      "am": "78748585",
+      "bu": "BU.422269",
+      "fingerprintSHA256": "e3c5eca0a1e6e69eea13ebfbde6350a4b5407ec1b0f57c135bd9f7ffe192b923",
+      "bytes": 812932,
+      "pivotWGS84": [
+        18.37703803592407,
+        49.67839189263297
+      ],
+      "kotvaBpv": 309.3790283203125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.37692236247512,
+            49.67833641050162
+          ],
+          [
+            18.37712950374658,
+            49.67834209025192
+          ],
+          [
+            18.377128125629653,
+            49.67836547464491
+          ],
+          [
+            18.377117724122275,
+            49.67836526492421
+          ],
+          [
+            18.377112337265082,
+            49.67847171238526
+          ],
+          [
+            18.37702096755111,
+            49.67846967727534
+          ],
+          [
+            18.377025335515306,
+            49.67839773229458
+          ],
+          [
+            18.37691849106942,
+            49.67839493834467
+          ],
+          [
+            18.37692236247512,
+            49.67833641050162
+          ]
+        ]
+      ],
+      "areaM2": 147.0014999988133,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Nové Dvory-Kamenec 3806, Frýdek-Místek (Frýdek), SO95317325, BU.422269, ADR 78748585, map OB.654058814, IoU 0.90664. Google Street View pouze veřejná datovaná architektura: PARTIAL_SOURCE_ONLY. 09/2025 aNnbaw7gyAHjPWuRM7i2qQ [49.6784337,18.3773011] h256/pitch6 a h248/pitch6: viditelný bílý plochý moderní východní plášť, tmavé krajní svislé lemování a jedno potvrzené čtvercové okno. Zbytek zakrytý porostem, oslněním a stříškou. Skutečné přístřešky/soukromé okolí nejsou modelovány. Ortofoto ukazuje dvě oblasti tmavých střešních ploch; pouze nízké nefunkční vizuální aproximace. Nativní základ byl odvozen z 2–4,24m návratů, finální QA uvádí všechny paprsky. Další fasády neutrální, NEIMPORTOVAT jako kompletní dům. 585 nativních DMP paprsků: P90 všech 0.527457 m, max 3.897163 m, nízkých 16; vyšší návraty P90 0.495012 m max 0.774445 m. 1 kontrol otvorů či konstrukcí, 128 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-95317325-nove-dvory-kamenec-3806-studie-v1.glb.gz",
+      "compressedSHA256": "2509ea8ab821537beacaa104c62ca81dbee2d52b9f45b498db461178481da0ba",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.654058814",
+        "iou": 0.9066424836825424
+      },
+      "addressAliases": [
+        "3806"
+      ],
+      "releaseGate": "BLOCKED_3806_PARTIAL_EAST_WINDOW_ROOF_SOURCE"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 120,
+  "atomicReviewPair": [
+    "BP-20191448",
+    "BP-20191456"
+  ],
+  "pairQA": {
+    "sharedLegalEdgeM": 14.174639325231238,
+    "wallChecks": 108,
+    "wallProjectionAreas": {
+      "646": 233.16005967982923,
+      "647": 233.6969118056317
+    },
+    "differentWallHeightsAreaM2": 0.5368579549806687,
+    "maxWallPlaneDistanceM": 1.4254577255452675e-06,
+    "roofChecks": 36,
+    "minRoofSeamHeightDifferenceM": 0.0,
+    "maxRoofSeamHeightDifferenceM": 0.0002586436324882868,
+    "roofProjectionOverlapM2": 1.4225555950008588e-06,
+    "gamePlanarPivotSeamEstimateMaxM": 0.0036618632682141076,
+    "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+  },
+  "models": [
+    {
+      "modelId": "BP-20191448",
+      "file": "modely/BP-20191448-kostikovo-pair-646-studie-v1.glb",
+      "version": 1,
+      "address": "Kostikovo náměstí 646, Frýdek-Místek (Frýdek)",
+      "so": "20191448",
+      "am": "20427441",
+      "bu": "BU.2414729",
+      "fingerprintSHA256": "ba6ae1a19dd4912c73457017e831d9d6194610e0c93cc68601744c4ecf9d74c2",
+      "bytes": 1395440,
+      "pivotWGS84": [
+        18.357069982052884,
+        49.68010056709662
+      ],
+      "kotvaBpv": 297.4817810058594,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.357223549441766,
+            49.68009559818417
+          ],
+          [
+            18.357070999749528,
+            49.68018817367012
+          ],
+          [
+            18.357063883741407,
+            49.68018516531119
+          ],
+          [
+            18.357023116365173,
+            49.68020981117034
+          ],
+          [
+            18.356972421447434,
+            49.68017210120419
+          ],
+          [
+            18.356965981079,
+            49.68017562678351
+          ],
+          [
+            18.356880402076083,
+            49.68011542391241
+          ],
+          [
+            18.357023883408647,
+            49.680028395208275
+          ],
+          [
+            18.357053787939083,
+            49.68004962144462
+          ],
+          [
+            18.357060848357733,
+            49.68004667138115
+          ],
+          [
+            18.357070814974932,
+            49.680045956606
+          ],
+          [
+            18.357155253643434,
+            49.67999465907688
+          ],
+          [
+            18.35725843394951,
+            49.68006701921728
+          ],
+          [
+            18.357218991327894,
+            49.68009110640685
+          ],
+          [
+            18.357223549441766,
+            49.68009559818417
+          ]
+        ]
+      ],
+      "areaM2": 319.3802000008485,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Kostikovo náměstí 646, Frýdek-Místek, samostatný právní objekt SO20191448. Kostikovo náměstí 646, Frýdek-Místek, veřejný exteriér navazující budovy. Panoramata 09/2025 IRSu0oynpPjTMreppFq62A h155/h195 a aNL-E5QXYwcDQO37G3W5PA h150. Světle šedozelená omítka, tři uliční okenní řady s hnědými rámy, vodorovné profilované římsy, severní stěna s malým štítem, sokl v cihlové barvě, neprůhledné oranžovohnědé obchodní plochy a vlastní typografický štítek ELMA podle fotografie. Přesná společná WFS hranice s 647: 14.174639m, společná rekonstruovaná DMP střešní plocha s výškovým rozdílem do 0.000259m v 36 kontrolách. Zadní části neutrální, pouze veřejný exteriér bez přístupových, provozních nebo bezpečnostních detailů. Střešní plocha je aproximace nativního DMP a viditelných ulic, nikoli fotogrammetrický detail. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 58 paprsků otvorů po Blender reimportu, 1283 nativních DMP paprsků bez miss, P90 0.352m/max 17.069m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191448-kostikovo-pair-646-studie-v1.glb.gz",
+      "compressedSHA256": "8d54c2e0e4fcb22aafd781c8eb4db338bafdca50968e7a7b533f38b8918b30c6",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274723",
+        "iou": 0.94026
+      }
+    },
+    {
+      "modelId": "BP-20191456",
+      "file": "modely/BP-20191456-kostikovo-pair-647-studie-v1.glb",
+      "version": 1,
+      "address": "Kostikovo náměstí 647, Frýdek-Místek (Frýdek)",
+      "so": "20191456",
+      "am": "20427450",
+      "bu": "BU.2414727",
+      "fingerprintSHA256": "2842a2c51f8eb5127e97196736032fef65e4a9f87b5a8626fa9b28cc4a0d9029",
+      "bytes": 1484944,
+      "pivotWGS84": [
+        18.35689112289975,
+        49.67998940486049
+      ],
+      "kotvaBpv": 297.44390869140625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.356784375908457,
+            49.67999897235165
+          ],
+          [
+            18.356776831583517,
+            49.679997113427135
+          ],
+          [
+            18.356838267791723,
+            49.67989519281647
+          ],
+          [
+            18.35684593845901,
+            49.679897148923885
+          ],
+          [
+            18.35686597788363,
+            49.67986405353233
+          ],
+          [
+            18.35699991040259,
+            49.679897952753
+          ],
+          [
+            18.356955488192746,
+            49.679966521292904
+          ],
+          [
+            18.356957785479985,
+            49.679973415181315
+          ],
+          [
+            18.356957077999553,
+            49.67998095580323
+          ],
+          [
+            18.357023883408647,
+            49.680028395208275
+          ],
+          [
+            18.356880402076083,
+            49.68011542391241
+          ],
+          [
+            18.35679360165468,
+            49.680056056073596
+          ],
+          [
+            18.356799892243995,
+            49.680052612493576
+          ],
+          [
+            18.35678958034865,
+            49.68004320216643
+          ],
+          [
+            18.35678276939882,
+            49.6800325407858
+          ],
+          [
+            18.356779894556198,
+            49.6800215546297
+          ],
+          [
+            18.35677989813156,
+            49.6800098245578
+          ],
+          [
+            18.356784375908457,
+            49.67999897235165
+          ]
+        ]
+      ],
+      "areaM2": 300.0344499994306,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Kostikovo náměstí 647, Frýdek-Místek, samostatný právní objekt SO20191456. Kostikovo náměstí 647, Frýdek-Místek, veřejný exteriér zaobleného rohového domu navazujícího na SO20191448 (646). Panoramata 09/2025 dPY7X-ncoEdqyI-96JAbog h75, IRSu0oynpPjTMreppFq62A h155/h195. Tříosé zaoblené průčelí, širší rovné uliční části, tři řady hnědých okenních rámů, zelenošedá omítka, podélné římsy, nárožní pilastry, růžovohnědý obchodní parter a vlastní veřejná typografie ZASTAVÁRNA bez provozních údajů. Malý uliční štít a nízká společná střešní plocha podle robustní nativní DMP .5m a veřejné fotografie. 108 společných kontrol stěny, 36 střechy, rozdíl střechy max .000259m. Zadní stěna i přilehlá neviděná strana neutrální. Jeden samostatný právní objekt, importovat společně s 646, žádné interiéry. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 74 paprsků otvorů po Blender reimportu, 1200 nativních DMP paprsků bez miss, P90 0.622m/max 17.258m s nízkými okrajovými návraty. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191456-kostikovo-pair-647-studie-v1.glb.gz",
+      "compressedSHA256": "2e416e03fe9a72644abfc89ded0ab75284283be7c256e83b2a61c002a4d90ae0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274724",
+        "iou": 0.94424
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August 2025 public street view + official orthophoto and public identity",
+  "batch": 203,
+  "models": [
+    {
+      "modelId": "BP-20206488",
+      "file": "modely/BP-20206488-slezska-2766-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2766, Frýdek-Místek (Frýdek)",
+      "so": "20206488",
+      "am": "20442599",
+      "bu": "BU.2432355",
+      "fingerprintSHA256": "63e6217178075aa1edcdbcc8556c40cc2241d540537d015346656c176c53cadd",
+      "bytes": 1074244,
+      "pivotWGS84": [
+        18.380895070768474,
+        49.67643700113218
+      ],
+      "kotvaBpv": 311.5016784667969,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.381016671939964,
+            49.67648070402118
+          ],
+          [
+            18.380781438358916,
+            49.67648900998934
+          ],
+          [
+            18.380773450818367,
+            49.676393378884484
+          ],
+          [
+            18.380805589406332,
+            49.67639216351683
+          ],
+          [
+            18.381008695609985,
+            49.676384983342295
+          ],
+          [
+            18.381016671939964,
+            49.67648070402118
+          ]
+        ]
+      ],
+      "areaM2": 181.2726499996263,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Podmíněná detailní exteriérová studie Slezská 2766, Lesostavby Frýdek-Místek, právní SO20206488 / BU.2432355 / AM20442599, mapová OB.295291041 IoU .91996. ARES potvrzuje veřejnou identitu firmy na této adrese https://ares.gov.cz/ekonomicke-subjekty/ros/45193118 a na západní fasádě je její nápis. Veřejný Street View srpen 2025 AGc1FATexuF6iI0fBkxfng [49.6761858,18.3807041] h~14/61, _aNIoyG_dQJLGMcPtHhS8w [49.6762035,18.3804203] h~29/1, yegYm9WscRxsfoNsywcMTg [49.6761189,18.3814092] h273 potvrzují světlou nazelenalou omítku, dvě pravidelné šestiosé řady hnědých rámů, šest soklových polí, levé vysoké zasklené schodišťové pole, výrazný tmavý strmý mansardový plášť se sedmi čelními a dvěma západními zapuštěnými okny, dvě západní osy běžných oken a zelený firemní nápis LESOSTAVBY FRÝDEK-MÍSTEK a.s. Nativní ortofoto ukazuje mělké horní krytí; současné pouliční snímky dokládají velmi strmý spodní plášť. Horní dvourovinný fit DMP (pouze vysoké hodnoty) je dobře podložen, avšak **výškový rozpor celého modelu vůči nativním hodnotám** kvůli vizuální spodní mansardové části: všech 724 paprsků P90 1.544495 m/max 8.931137 m, 4 nízké návraty, 719 vysokých P90 1.459270 m/max 4.478684 m, nula miss. Přesná klempířská geometrie, vyložení okapu a spodní sklon zůstávají aproximací; před integrací ověř nezávislý výškový zdroj, ponech případný přesnější dosavadní vzhled. Východní a zadní plochy neutrální a bez vymyšlených oken. Vlastní materiály a typografie nápisu, 73 reimport kontrol: 22 běžných, 42 zasklení schodišťového pole a 9 mansardových oken (max chyba 0.003102m na šikmé ploše), 1295 trojúhelníků, šest offline renderů vizuálně zkontrolováno, nulové koplanární překryvy, projektovaná střešní mezera 2.3213e-6m² včetně šikmých zasklení. Jen veřejný architektonický exteriér, bez provozních detailů, soukromých prostor, zabezpečení či interiérů. Pracovní nikoli potvrzená 1:1; skutečná hra ani FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20206488-slezska-2766-studie-v1.glb.gz",
+      "compressedSHA256": "a643901f65121452f8617f8f90986afe25128d0610285f474e38a334bb7aa211",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291041",
+        "iou": 0.91996
+      },
+      "addressAliases": [
+        "2766"
+      ],
+      "releaseGate": "BLOCKED_2766_MANSARD_NATIVE_ROOF_CONFLICT_AND_WEBGL_REVIEW"
+    }
+  ]
+}

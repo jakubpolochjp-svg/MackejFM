@@ -1,0 +1,38 @@
+{
+  "sharedLegalEdgeM": 5.85524901589502,
+  "wallChecks": 126,
+  "roofChecks": 42,
+  "segments": [
+    {
+      "legalLengthM": 3.6346389090466666,
+      "wallChecks": 66,
+      "roofChecks": 22,
+      "maxWallPlaneDistanceM": 1.3224767918169694e-06,
+      "roofMinDifferenceM": 4.248367211062776,
+      "roofMaxDifferenceM": 6.7115920047166036,
+      "roofProjectionOverlapM2": 2.263622770067494e-07,
+      "gamePlanarEstimateM": 0.002066839759594212
+    },
+    {
+      "legalLengthM": 1.9382982225526777,
+      "wallChecks": 36,
+      "roofChecks": 12,
+      "maxWallPlaneDistanceM": 4.885694073153234e-07,
+      "roofMinDifferenceM": 1.729896588606934,
+      "roofMaxDifferenceM": 4.2233782159827475,
+      "roofProjectionOverlapM2": 2.2699063646834093e-07,
+      "gamePlanarEstimateM": 0.0020624686743177735
+    },
+    {
+      "legalLengthM": 0.2823118842956761,
+      "wallChecks": 24,
+      "roofChecks": 8,
+      "maxWallPlaneDistanceM": 4.126564027030463e-07,
+      "roofMinDifferenceM": 1.8648283449833851,
+      "roofMaxDifferenceM": 1.868913559243195,
+      "roofProjectionOverlapM2": 2.276862221949872e-07,
+      "gamePlanarEstimateM": 0.0020624687793164807
+    }
+  ],
+  "limitations": "Three exact WFS segments, two distinct legal GLBs and heights; planar game estimate only, no actual WebGL or terrain proof."
+}

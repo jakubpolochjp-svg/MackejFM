@@ -1,0 +1,33 @@
+{
+  "modelSHA256": {
+    "BP-79083129": "30faeecdd7fa0845eb1132f8b4f43575d4efc3cc0f1f7c1b6e63ddaafc42a334",
+    "BP-80872417": "cf2a47142842c7898b31cc6016087b8ec563c6f6381c07ede75bcc1dfde263aa"
+  },
+  "pairs": [
+    {
+      "pair": [
+        79083129,
+        80872417
+      ],
+      "sharedLegalEdgeM": 12.93655672883152,
+      "segments": [
+        {
+          "sharedSegmentM": 12.93655672883152,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "79083129": 3.98146394310829e-07,
+            "80872417": 1.4918710442494304e-07
+          },
+          "minRoofDifferenceM": 1.9299825228635825e-05,
+          "maxRoofDifferenceM": 3.0317995788564644e-05,
+          "roofProjectionOverlapM2": 7.91471889189109e-07
+        }
+      ],
+      "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+    }
+  ]
+}

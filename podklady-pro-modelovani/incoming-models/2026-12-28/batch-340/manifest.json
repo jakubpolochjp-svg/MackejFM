@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 340,
+  "models": [
+    {
+      "modelId": "BP-98355554",
+      "file": "modely/BP-98355554-nove-dvory-kamenec-3826-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3826, Frýdek-Místek (Frýdek)",
+      "so": "98355554",
+      "am": "79866409",
+      "bu": "BU.376379",
+      "fingerprintSHA256": "cce6e1a62e0454805694316a9b05a65accd829873eb577cff2a9ebeb2ac22a53",
+      "bytes": 954832,
+      "pivotWGS84": [
+        18.38010149256717,
+        49.679131254196186
+      ],
+      "kotvaBpv": 310.1737060546875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.380146645418453,
+            49.679179070934914
+          ],
+          [
+            18.380027929241905,
+            49.679160650693625
+          ],
+          [
+            18.38005633980359,
+            49.67908343743898
+          ],
+          [
+            18.380175055804575,
+            49.67910185765245
+          ],
+          [
+            18.380146645418453,
+            49.679179070934914
+          ]
+        ]
+      ],
+      "areaM2": 77.78070000011597,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3826, Frýdek-Místek (Frýdek), SO98355554, BU.376379, ADR 79866409, map OB.759622888, IoU 0.88891. Veřejná panoramata 09/2025 9NBANdmQ4uN3XrUb9hWTVg [49.6790896,18.3798671] h75 a tWOXFLfomn2TL78w3XIo4g [49.6789103,18.3804493] h0 (objekt vlevo). Béžově šedé horní a bílé dolní průčelí, tři západní horní skupiny, doložené dolní okno a jedno nefunkční tmavé pole; jižní horní výrazný pás tří dvojic, dolní dvojice. Předsazené balkony nepřidány mimo právní stopu, nutná další revize jejich geometrie. Nativní nízké krajní návraty. Neviděné plochy jsou neutrální. Pouze veřejný nefunkční architektonický exteriér, žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 309 paprsků: P90 všech 0.080191 m, max 6.875687 m, nízkých 3; vyšší návraty P90 0.078659 m max 0.202644 m; 13 kontrol otvorů či neprůhledných architektonických polí, 336 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-98355554-nove-dvory-kamenec-3826-studie-v1.glb.gz",
+      "compressedSHA256": "90a769c8d496b76924c26a566d32a985bdae5a10f0457c6b7e05b13731cc605d",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.759622888",
+        "iou": 0.8889120918839957
+      },
+      "addressAliases": [
+        "3826"
+      ],
+      "releaseGate": "BLOCKED_3826_LEGAL_BALCONY_NATIVE_EDGE_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial mansard source conflict",
+  "batch": 393,
+  "models": [
+    {
+      "modelId": "BP-20193076",
+      "file": "modely/BP-20193076-tesinska-1104-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 1104, Frýdek-Místek (Frýdek)",
+      "so": "20193076",
+      "am": "20429070",
+      "bu": "BU.2431441",
+      "fingerprintSHA256": "9f0a965bdb9d6fff0812f665021b392457ac2cd007317a0af916f4e387540494",
+      "bytes": 1141832,
+      "pivotWGS84": [
+        18.354490990103457,
+        49.68092655776642
+      ],
+      "kotvaBpv": 291.2547912597656,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354421901529978,
+            49.6809635476998
+          ],
+          [
+            18.35441686498604,
+            49.68096696997396
+          ],
+          [
+            18.354409851950884,
+            49.680964237820135
+          ],
+          [
+            18.35435886036691,
+            49.68093093175174
+          ],
+          [
+            18.354386266390822,
+            49.68091276976357
+          ],
+          [
+            18.35439706495478,
+            49.68090569445918
+          ],
+          [
+            18.35439157318375,
+            49.68090196325875
+          ],
+          [
+            18.354478150709575,
+            49.68084816842758
+          ],
+          [
+            18.354624517598687,
+            49.680944384003254
+          ],
+          [
+            18.35454682158935,
+            49.680994066007635
+          ],
+          [
+            18.35451768328474,
+            49.680985062753706
+          ],
+          [
+            18.354473538136762,
+            49.680956825775574
+          ],
+          [
+            18.354462140442312,
+            49.680964229034885
+          ],
+          [
+            18.354444070306954,
+            49.68097586683708
+          ],
+          [
+            18.354438309091716,
+            49.680974196165835
+          ],
+          [
+            18.354421901529978,
+            49.6809635476998
+          ]
+        ]
+      ],
+      "areaM2": 159.5682499994723,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Těšínská 1104, Frýdek-Místek (Frýdek), SO20193076, BU.2431441, ADR 20429070, map BU.29274809, IoU 0.92741. Těšínská 1104, SO20193076. Veřejný Street View 09/2025 nWmKSR6VWEvlYrmS49il-w [49.6808376,18.3544191] h39.89 a h342.11, vlastní číslo 1104 jednoznačně viditelné (metadata vozidla 1095 není adresou objektu). Doložená nízká světle zelená uliční fasáda, světlý sokl, dvě odlišně široké neprůhledné světlé vizuální plochy a menší hnědé neprůhledné pole. Výrazná červenohnědá polygonální mansardová plocha, dva skutečně zapuštěné dřevěně rámované dvoudílné prosklené otvory s modelovanými prostorovými ostěními a PBR sklem, detail přibližného sklonu uvnitř přesné právní projekce; neověřený skutečný přesah okapu nemodelován. Nativní samostatný valbový fit P90 .135775 m/max .263192 m, ovšem zdrojově viditelný strmý dolní plášť při osazení v právní stopě má lokální rozdíl až 5.656181 m (P90 všech .153653 m). Nesmí se zaměňovat nízký celkový P90 za potvrzení dolního mansardového sklonu. Povinná nezávislá revize skutečného vztahu okap–půdorys–výšky; neověřené vedlejší fasády neutrální, pouze nefunkční architektonický exteriér. Neimportovat při zhoršení přesnější legacy. Nativních DMP 639 paprsků: P90 všech 0.153653 m, max 5.656181 m, nízkých 0; vyšší návraty P90 0.153653 m max 5.656181 m; 7 kontrol otvorů či neprůhledných architektonických polí, 294 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193076-tesinska-1104-studie-v1.glb.gz",
+      "compressedSHA256": "042fbb1c36367ecee34bb76ece050b23f14e2cd2d21fb5c349cc20817cc8f8a5",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274809",
+        "iou": 0.9274054814730479
+      },
+      "addressAliases": [
+        "1104"
+      ],
+      "releaseGate": "BLOCKED_1104_MANSARD_SOURCE_NATIVE_LOCAL_HEIGHT_CONFLICT_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

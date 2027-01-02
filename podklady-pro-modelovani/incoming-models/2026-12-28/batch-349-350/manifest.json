@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "source": "WFS/ADR and native DMP/DMR .5m; 09/2025 public Street View and ortho",
+  "batch": "batch-349-350",
+  "models": [
+    {
+      "modelId": "BP-20202067",
+      "file": "modely/BP-20202067-nadrazni-2323-studie-v1.glb",
+      "version": 1,
+      "address": "Nádražní 2323, Frýdek-Místek (Frýdek)",
+      "so": "20202067",
+      "am": "20438176",
+      "bu": "BU.2429039",
+      "fingerprintSHA256": "49b89dba3351448cca9028a71220e4213108ae4dd67f2c7175d2b75d800c8a23",
+      "bytes": 1157164,
+      "pivotWGS84": [
+        18.355917360057415,
+        49.680272243843994
+      ],
+      "kotvaBpv": 296.3056945800781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355948102755242,
+            49.680355113480886
+          ],
+          [
+            18.35588300092118,
+            49.68031273001354
+          ],
+          [
+            18.355880569334104,
+            49.680314310599584
+          ],
+          [
+            18.355854315247342,
+            49.680297074757796
+          ],
+          [
+            18.355856746834405,
+            49.68029549417223
+          ],
+          [
+            18.355790290393426,
+            49.680251772821585
+          ],
+          [
+            18.355887460054706,
+            49.68018926611811
+          ],
+          [
+            18.35604526070726,
+            49.680292696237416
+          ],
+          [
+            18.355968882498637,
+            49.68034082739708
+          ],
+          [
+            18.355948102755242,
+            49.680355113480886
+          ]
+        ]
+      ],
+      "areaM2": 160.22345000048284,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Nádražní 2323, Frýdek-Místek (Frýdek), SO20202067, BU.2429039, ADR 20438176, map BU.29275607, IoU 0.93713. Veřejné panoramata Google Street View 09/2025 0TI-8GxJaYqVAXIfqNUOIA [49.6804012,18.355797] h140 a 5OcLf1oXz-LdTVfR0TpRsw [49.6802717,18.3556116] h90/h130. Západní uliční průčelí samostatného právního objektu: dvě bílé severní osy, tmavší střední původní stupňovaná okenní osa, dvě béžové jižní osy, tři obytné řady a párová soklová okna, spodní neprůhledné vizuální pole; přesný právní odstup/členění a společné střešní nativní roviny. Styk s 2324 and 1100, nutná další společná revize 1100, který zatím není v této dávce. Ostatní fasády neutrální. Pouze veřejný nefunkční architektonický exteriér; žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 639 paprsků: P90 všech 0.259201 m, max 2.746025 m, nízkých 0; vyšší návraty P90 0.259201 m max 2.746025 m; 37 kontrol otvorů či neprůhledných architektonických polí, 935 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní pár 2323/2324, společná hrana 9.874735 m, 108/108 stěnových a 36/36 střešních kontrol, max rozdíl společné střechy 0.000078 m. 2323 sousedí s dosud nerevidovaným 1100 hranou 9.868733 m. Neimportovat samostatně.  Doplněna 28.12.2026 koordinovaná styková QA č.p. 1100 s 1099 (12.524540 m, 108/108 stěn, 36/36 střech, max rozdíl .525575 m) a 2323 (9.868733 m, dva segmenty, 216/216 stěn,72/72 střech; max rozdíl 3.261302 m). Samostatné střešní masy, nevyrovnávat jejich skutečný výškový schod; nezávislé ověření nativní výšky a aktuální herní geometrie všech čtyř, žádný automatický import.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202067-nadrazni-2323-studie-v1.glb.gz",
+      "compressedSHA256": "4772523679f7b215a99bc811031b435f3e88c3d94d6fe49528aed1e172267484",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275607",
+        "iou": 0.9371269781366348
+      },
+      "addressAliases": [
+        "2323"
+      ],
+      "releaseGate": "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20193025",
+        "BP-20193033",
+        "BP-20202075"
+      ],
+      "jointReviewGroup": "ND-TES-1099-1100-2323-2324"
+    },
+    {
+      "modelId": "BP-20202075",
+      "file": "modely/BP-20202075-tesinska-2324-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 2324, Frýdek-Místek (Frýdek)",
+      "so": "20202075",
+      "am": "20438184",
+      "bu": "BU.2429041",
+      "fingerprintSHA256": "8868da07babcb1409cb23a47e71c74a01b9d9824265ef5b2820f663173cf67f3",
+      "bytes": 1668820,
+      "pivotWGS84": [
+        18.35576272932738,
+        49.68014147284579
+      ],
+      "kotvaBpv": 295.78533935546875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.355887460054706,
+            49.68018926611811
+          ],
+          [
+            18.355790290393426,
+            49.680251772821585
+          ],
+          [
+            18.355616073629786,
+            49.68013670098248
+          ],
+          [
+            18.355663794957323,
+            49.6801056708783
+          ],
+          [
+            18.35566085368182,
+            49.68010370431936
+          ],
+          [
+            18.355687427893074,
+            49.680086579083564
+          ],
+          [
+            18.35569036916861,
+            49.68008854564185
+          ],
+          [
+            18.355778458288942,
+            49.68003167504639
+          ],
+          [
+            18.355846880004602,
+            49.680076316695484
+          ],
+          [
+            18.35587430629427,
+            49.68009415846578
+          ],
+          [
+            18.35580848046958,
+            49.68013709543558
+          ],
+          [
+            18.355887460054706,
+            49.68018926611811
+          ]
+        ]
+      ],
+      "areaM2": 244.03405000066294,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Těšínská 2324, Frýdek-Místek (Frýdek), SO20202075, BU.2429041, ADR 20438184, map BU.29275608, IoU 0.93937. Veřejná panoramata 09/2025 HOmeeu8u7t5DRPWY45XVkg [49.6800149,18.3556902] h10/h57 (č.p. 2324 čitelné), 5OcLf1oXz-LdTVfR0TpRsw [49.6802717,18.3556116] h90/h130 a 0TI-8GxJaYqVAXIfqNUOIA. Západní tři okenní osy, dvojice prostorových balkonů, slepé jižní pole, jižní nárožní tři okenní osy a čtyři prostorové balkony se skutečně modelovanými deskami a tenkými kovovými pruty. Světlé omítky, bílá vodorovná slepá pole, tmavý sokl, cihlové rámování spodního neprůhledného vizuálního pole, červená nativní křížená valbová krytina. Pouze šest veřejně pozorovaných dekorativních balkonových prvků přesahuje WFS stopu ve výšce 4.58–8.79 m, maximálně .840001 m; jejich přesný rozměr je aproximovaný, potřebují samostatnou herní/kolizní revizi. Žádné přízemní přesahy, žádné překrytí okolních právních stop. Ostatní fasády neutrální. Pouze veřejný nefunkční architektonický exteriér; žádné vnitřní, provozní, bezpečnostní ani neveřejné detaily. Nativních DMP 976 paprsků: P90 všech 0.395550 m, max 1.692215 m, nízkých 0; vyšší návraty P90 0.395550 m max 1.692215 m; 45 kontrol otvorů či neprůhledných architektonických polí, 3275 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy.  Atomický právní pár 2323/2324, společná hrana 9.874735 m, 108/108 stěnových a 36/36 střešních kontrol, max rozdíl společné střechy 0.000078 m. 2323 sousedí s dosud nerevidovaným 1100 hranou 9.868733 m. Neimportovat samostatně.  Doplněna 28.12.2026 koordinovaná styková QA č.p. 1100 s 1099 (12.524540 m, 108/108 stěn, 36/36 střech, max rozdíl .525575 m) a 2323 (9.868733 m, dva segmenty, 216/216 stěn,72/72 střech; max rozdíl 3.261302 m). Samostatné střešní masy, nevyrovnávat jejich skutečný výškový schod; nezávislé ověření nativní výšky a aktuální herní geometrie všech čtyř, žádný automatický import.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20202075-tesinska-2324-studie-v1.glb.gz",
+      "compressedSHA256": "7230a7bfa6528ed1ba76ce6a3772e98d342389b99b2f0cdc6540eac0cb2c1626",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275608",
+        "iou": 0.9393732487179005
+      },
+      "addressAliases": [
+        "2324"
+      ],
+      "releaseGate": "BLOCKED_1100_1099_2323_2324_COORDINATED_NATIVE_ROOF_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "pairedWith": [
+        "BP-20193025",
+        "BP-20193033",
+        "BP-20202067"
+      ],
+      "jointReviewGroup": "ND-TES-1099-1100-2323-2324",
+      "decorativeBalconyGeometry": {
+        "maxProjectionM": 0.840001,
+        "nonGroundExteriorOnly": true,
+        "requiresIndependentCollisionAndPlacementReview": true
+      }
+    }
+  ],
+  "atomicReviewGroup": [
+    "BP-20202067",
+    "BP-20202075"
+  ],
+  "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+  "rowGeometryQA": "row-geometry-qa.json",
+  "coordinatedReviewGroup": [
+    "BP-20193025",
+    "BP-20193033",
+    "BP-20202067",
+    "BP-20202075"
+  ]
+}

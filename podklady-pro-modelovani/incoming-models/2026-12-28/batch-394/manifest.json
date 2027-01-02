@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial exteriors",
+  "batch": 394,
+  "models": [
+    {
+      "modelId": "BP-20193157",
+      "file": "modely/BP-20193157-kratka-1112-studie-v1.glb",
+      "version": 1,
+      "address": "Krátká 1112, Frýdek-Místek (Frýdek)",
+      "so": "20193157",
+      "am": "20429151",
+      "bu": "BU.2457192",
+      "fingerprintSHA256": "2b138c7065bcbc1bee346cc76d9ba25d66907245d0b5a62548a114bbd54f02fd",
+      "bytes": 1258640,
+      "pivotWGS84": [
+        18.354355838827864,
+        49.681584129941804
+      ],
+      "kotvaBpv": 292.8760681152344,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354303225823983,
+            49.68150102916031
+          ],
+          [
+            18.35444890110742,
+            49.681523847314
+          ],
+          [
+            18.35441293392856,
+            49.68162130400776
+          ],
+          [
+            18.35441048381263,
+            49.68162089842224
+          ],
+          [
+            18.354388900754138,
+            49.68167854213971
+          ],
+          [
+            18.354293884215732,
+            49.68166392689978
+          ],
+          [
+            18.354306343931313,
+            49.68163032430325
+          ],
+          [
+            18.35430059185055,
+            49.68162964669606
+          ],
+          [
+            18.35430819402342,
+            49.68160660463655
+          ],
+          [
+            18.354266759649978,
+            49.68160017278177
+          ],
+          [
+            18.354303225823983,
+            49.68150102916031
+          ]
+        ]
+      ],
+      "areaM2": 168.97585000023034,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Krátká 1112, Frýdek-Místek (Frýdek), SO20193157, BU.2457192, ADR 20429151, map BU.29274817, IoU 0.91918. Krátká 1112, SO20193157, mapa BU.29274817 IoU .91918. Veřejný Street View 09/2025 eXcE-wV6L8l6YsoDj4UTtQ [49.6813861,18.3544363] h351.98, skutečné číslo 1112 viditelné (metadata vozidla 1177 nejsou adresou objektu); nezávislý 09/2025 ESxVDT_1hcwJstuFb6aF9w [49.6814092,18.3545762] h přibližně323 potvrzuje pravou viditelnou bílou boční fasádu a jednu menší dvojici. Doložený nízký světlý plášť, černohnědý svisle členěný štít, šedý asymetrický plechový krov, dvě dolní trojdílné okenní skupiny s tmavými rámy, malá horní dělená neprůhledná vizuální plocha (není potvrzené úplné prosklení), tmavý nízký sokl. Nativně fitovaná hlavní asymetrická sedlová střecha a nižší zadní střešní plocha; 677 DMP, žádný nízký návrat, jednotlivý výškový extrém 3,582 m vyžaduje revizi. Další fasády neutrální, přesný pohled na zadní část nedoložen. Pouze architektonický exteriér, žádné soukromé ani provozní detaily. Nativních DMP 677 paprsků: P90 všech 0.099109 m, max 3.581734 m, nízkých 0; vyšší návraty P90 0.098534 m max 3.581734 m; 10 kontrol otvorů či neprůhledných architektonických polí, 305 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193157-kratka-1112-studie-v1.glb.gz",
+      "compressedSHA256": "5bb9ee4e9a9177452cd1efcceb174f9bba2b3e7842409f723bcb340bf204a708",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274817",
+        "iou": 0.9191781509613113
+      },
+      "addressAliases": [
+        "1112"
+      ],
+      "releaseGate": "BLOCKED_1112_PARTIAL_CURRENT_FACADE_NATIVE_REAR_ROOF_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

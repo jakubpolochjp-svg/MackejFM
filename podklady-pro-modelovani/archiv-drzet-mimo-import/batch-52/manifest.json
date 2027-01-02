@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + dated public street imagery 09/2025 + ČÚZK orthophoto",
+  "batch": 50,
+  "models": [
+    {
+      "modelId": "BP-20207701",
+      "file": "modely/BP-20207701-slezska-2889-studie-v1.glb",
+      "version": 1,
+      "address": "Slezská 2889, Frýdek-Místek (Frýdek)",
+      "so": "20207701",
+      "am": "20443811",
+      "bu": "BU.2437708",
+      "fingerprintSHA256": "2b26aab76aaf070da08c0fe40f0ce9b7b5abdbb2571a6cd84cfa80db7cf95c8c",
+      "bytes": 846356,
+      "pivotWGS84": [
+        18.363689892925393,
+        49.676664646633014
+      ],
+      "kotvaBpv": 301.6061096191406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.363661785178877,
+            49.676612235375245
+          ],
+          [
+            18.363694275256226,
+            49.67660833702703
+          ],
+          [
+            18.363818434807264,
+            49.67659350741902
+          ],
+          [
+            18.363849134325076,
+            49.67670130830661
+          ],
+          [
+            18.36373160358045,
+            49.676715419618496
+          ],
+          [
+            18.36368202247034,
+            49.676721355994864
+          ],
+          [
+            18.363561384179047,
+            49.676735837684475
+          ],
+          [
+            18.36354098686761,
+            49.676664154615864
+          ],
+          [
+            18.363530696964823,
+            49.67662794713237
+          ],
+          [
+            18.363661785178877,
+            49.676612235375245
+          ]
+        ]
+      ],
+      "areaM2": 257.64370000065566,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "- Slezská 2889: SO20207701, OB.91708508 IoU .95328. Panorama zUOnIk1yyZBLKb5gKkxnBg [18.3637592,49.6768574], heading189.77°, 09/2025. Six visible rows, coral/salmon, gray central five recessed glazed lodgia bands with white opaque lower parapets; four positively visible recessed garage doors on lowered side spaces with two diagonal profiled east doors and two brown west doors, two small basement windows, brown glazed entrance, flat gray canopy. DMR samples around facade confirm approx −1.2m lower grade at garage sides; map inspection no separate overlapping footprint for short canopy strips. Rear/ends neutral. Approx sizes of openings/canopy, no interior. Pracovní model skutečně doložené severní fasády se šesti řadami oken, pěti skutečnými prostorovými lodžiemi a čtyřmi garážovými vraty. 48 otvorů, 1030 DMP paprsků P90 0.187 m, max 20.766 m na okrajovém zemním vzorku. DMR snížené nájezdy potvrzeny, přesahy přístřešku mimo právní půdorys pouze vizuální a bez konfliktu mapového ID. Skryté části neutrální, přesné rozměry otvorů a lodžií nezaměřeny. Společná WFS hrana se sousedy ověřena. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20207701-slezska-2889-studie-v1.glb.gz",
+      "compressedSHA256": "35e92b09741905137e351d7d3163ea2b61e72acf9cfe9ac75917cff51dda3087",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708508",
+        "iou": 0.95328
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    }
+  ],
+  "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 97,
+  "models": [
+    {
+      "modelId": "BP-20191782",
+      "file": "modely/BP-20191782-jiriho-z-podebrad-683-studie-v1.glb",
+      "version": 1,
+      "address": "Jiřího z Poděbrad 683, Frýdek-Místek (Frýdek)",
+      "so": "20191782",
+      "am": "20427786",
+      "bu": "BU.2452635",
+      "fingerprintSHA256": "28732d8f57ec7c717073339c32d2b7fba9781bdb20706d0f056d13dbf4e06d6c",
+      "bytes": 940692,
+      "pivotWGS84": [
+        18.362701673555808,
+        49.680501372495144
+      ],
+      "kotvaBpv": 300.7579345703125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362862094554725,
+            49.6804949932049
+          ],
+          [
+            18.36282538803106,
+            49.68054287340744
+          ],
+          [
+            18.362790827300945,
+            49.680588164616694
+          ],
+          [
+            18.362541285624822,
+            49.68050776237955
+          ],
+          [
+            18.36261255323558,
+            49.68041459111575
+          ],
+          [
+            18.362862094554725,
+            49.6804949932049
+          ]
+        ]
+      ],
+      "areaM2": 232.58855000089022,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Jiřího z Poděbrad 683, Frýdek-Místek, samostatný právní objekt SO20191782. Jiřího z Poděbrad 683: veřejná panoramata září 2025 UpYRwhNi0HeSILltBluaPQ a RP9VcJ5Bj_sBd_yGG_m8vQ. Číslo 683 ověřené na fasádě, severozápadní pohled: béžová omítka, tři řady čtyř bytových os, dvě široká trojdílná a dvě užší dvojdílná pole, střední menší posunutá schodišťová okna a nízká okna v kamenném soklu, obyčejný hnědý neprůhledný architektonický panel. Valbová střecha fit z nativní DMP .5 m. Druhý pokus o veřejný zadní pohled (tuwGZuqczVCrSCNXelS_Iw) zakrytý vegetací a dalšími domy; boční a zadní plochy bez domyšlených otvorů. Nejde o kompletní přesný pasport. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m, přesah střechy dle typu a veřejného pohledu. 41 paprsků otvorů po Blender reimportu, 931 nativních DMP paprsků bez miss, P90 0.157m/max 0.464m s nízkými okrajovými návraty. Pět samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády nepotvrzena; pouze veřejný exteriér.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191782-jiriho-z-podebrad-683-studie-v1.glb.gz",
+      "compressedSHA256": "2ea8cafc6779f41ad4df30c6a33a02ad75cd2ac5c6c81f842f76c8648f56ffda",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730314",
+        "iou": 0.96903
+      }
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 128,
+  "models": [
+    {
+      "modelId": "BP-20191154",
+      "file": "modely/BP-20191154-sadova-house-615-studie-v1.glb",
+      "version": 1,
+      "address": "Sadová 615, Frýdek-Místek (Frýdek)",
+      "so": "20191154",
+      "am": "20427158",
+      "bu": "BU.2423098",
+      "fingerprintSHA256": "99ac122553933307e7d8acc8fda93ee4b01cd29a1a274c5bbf58d3e1feab3270",
+      "bytes": 1417720,
+      "pivotWGS84": [
+        18.360722404262045,
+        49.682485239429425
+      ],
+      "kotvaBpv": 302.9438781738281,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.360656631219502,
+            49.68246845654098
+          ],
+          [
+            18.36065179893666,
+            49.682457543357174
+          ],
+          [
+            18.360668665052362,
+            49.68245404958121
+          ],
+          [
+            18.3606673172012,
+            49.68244946383482
+          ],
+          [
+            18.360684344793164,
+            49.68244579847306
+          ],
+          [
+            18.360688915281397,
+            49.68244487682105
+          ],
+          [
+            18.360704641694085,
+            49.68244159105582
+          ],
+          [
+            18.360709361958165,
+            49.68244058740808
+          ],
+          [
+            18.360726389543913,
+            49.68243692204022
+          ],
+          [
+            18.360728750726285,
+            49.682441202587306
+          ],
+          [
+            18.360746915639698,
+            49.68243841185802
+          ],
+          [
+            18.360754074146975,
+            49.68244855065028
+          ],
+          [
+            18.360776350881515,
+            49.68244409117752
+          ],
+          [
+            18.360802047690097,
+            49.682496485694124
+          ],
+          [
+            18.3607970512758,
+            49.682497474158296
+          ],
+          [
+            18.360806830582728,
+            49.68251948728413
+          ],
+          [
+            18.360772316696437,
+            49.68252607095655
+          ],
+          [
+            18.36076241103349,
+            49.682503960645505
+          ],
+          [
+            18.360714206710124,
+            49.6825142127453
+          ],
+          [
+            18.360723688797037,
+            49.68253530721012
+          ],
+          [
+            18.360683050472282,
+            49.68254299774452
+          ],
+          [
+            18.360675190172095,
+            49.68252226316787
+          ],
+          [
+            18.360669767828774,
+            49.682523318433915
+          ],
+          [
+            18.3606418268631,
+            49.68247107115342
+          ],
+          [
+            18.360656631219502,
+            49.68246845654098
+          ]
+        ]
+      ],
+      "areaM2": 86.99675000008271,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Sadová 615, Frýdek-Místek, samostatný právní obytný objekt. Veřejná panoramata září 2025 Jp_PxgC_ZZbFvnkh6701KQ h31 a QsmAqgTaYVYI_N5HBCNhvw h345. Světle žlutobéžová omítka, tmavý sokl a růžová spodní linka; nízká přední architektonická přístavba s dvěma bočními úzkými okny, neutrální tmavý středový panel, balkon s hnědou prostorovou lištovou obrubou a zábradlím, dvě viditelné malé šikmé stříšky po stranách; jedna horní dvojitá okenní skupina, malý tmavý střešní vikýř a jednoduchá silueta komínu. Valbová hlavní střecha, přední nízký objem a dvě samostatné nízké zadní části podle nativní DMP .5m a ČÚZK ortofota, veřejné pohledy potvrzují typ, nikoli přesný rozměr. Zadní a východní část zakrytá, nedoložené stěny neutrální. Bez domýšlených vnitřků, terénní, zahradní nebo sousední stavby nejsou součástí tohoto právního modelu. Pracovní exteriérová studie. Půdorys a pivot RÚIAN/WFS, střechy podle nativní DMP .5 m; 8 paprsků otvorů po Blender reimportu, 348 nativních DMP paprsků bez miss, P90 0.465m/max 3.643m u nízkých okrajových návratů. Šest samostatných renderů, nulový svislý koplanární překryv. Přesná měřická shoda fasády 1:1 nepotvrzena; pouze veřejný exteriér. Herní WebGL QA čeká na pozdější dávku.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20191154-sadova-house-615-studie-v1.glb.gz",
+      "compressedSHA256": "bb100217d1d4534c20605c3fe9a17772d8e0ca493e106bcebe3eb66aac735732",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274704",
+        "iou": 0.90345
+      }
+    }
+  ]
+}

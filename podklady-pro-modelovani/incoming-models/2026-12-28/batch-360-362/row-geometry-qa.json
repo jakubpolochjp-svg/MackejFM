@@ -1,0 +1,59 @@
+{
+  "modelSHA256": {
+    "BP-20199929": "586f2889763c2b22f90b75efb5ee756c9b89458a64d6a024be8bbf7eccbec705",
+    "BP-20199937": "c528a2840216f0c7e71f3ee1a7f96909e7832d6a0751d0befd24d0f3d823d400",
+    "BP-20199945": "c1d413fcffac1e90081a935d2438b645cffce7148c2d0f9e875fa610b8c5ecb6"
+  },
+  "pairs": [
+    {
+      "pair": [
+        20199929,
+        20199937
+      ],
+      "sharedLegalEdgeM": 9.835207166113083,
+      "segments": [
+        {
+          "sharedSegmentM": 9.835207166113083,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "20199929": 4.0743826133462835e-07,
+            "20199937": 4.190655157322514e-07
+          },
+          "minRoofDifferenceM": 1.0216390863959646e-05,
+          "maxRoofDifferenceM": 1.2824468019090318e-05,
+          "roofProjectionOverlapM2": 1.1148321476284639e-06
+        }
+      ],
+      "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+    },
+    {
+      "pair": [
+        20199937,
+        20199945
+      ],
+      "sharedLegalEdgeM": 9.965139236322775,
+      "segments": [
+        {
+          "sharedSegmentM": 9.965139236322775,
+          "roofChecks": 36,
+          "roofMiss": [],
+          "wallChecks": 108,
+          "wallUnresolved": 0,
+          "wallUnresolvedRows": [],
+          "wallPlaneDistanceM": {
+            "20199937": 1.1785548475032335e-06,
+            "20199945": 6.443450012643949e-07
+          },
+          "minRoofDifferenceM": 1.1521595144614594e-05,
+          "maxRoofDifferenceM": 1.3355038317897083e-05,
+          "roofProjectionOverlapM2": 8.224996782333856e-07
+        }
+      ],
+      "limitation": "Legal seam only, local native heights and actual GLB cross-section. Game terrain/pivots not tested. If unresolved retain gates and preserve existing legacy."
+    }
+  ]
+}

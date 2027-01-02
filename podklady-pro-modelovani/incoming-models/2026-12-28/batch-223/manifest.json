@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 223,
+  "models": [
+    {
+      "modelId": "BP-80906672",
+      "file": "modely/BP-80906672-na-podvolani-so80906672-studie-v1.glb",
+      "version": 1,
+      "address": "Na Podvolání, samostatný objekt SO80906672, Frýdek-Místek (Frýdek)",
+      "so": "80906672",
+      "am": null,
+      "bu": "BU.594823",
+      "fingerprintSHA256": "9657f4ef54623b0f8c8e3203ad66921a89cee6ff76efbef33b2649117fb6974f",
+      "bytes": 524508,
+      "pivotWGS84": [
+        18.38008115709168,
+        49.67585030186224
+      ],
+      "kotvaBpv": 311.65301513671875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.379977133890097,
+            49.67590334150101
+          ],
+          [
+            18.379974092752647,
+            49.67587330841041
+          ],
+          [
+            18.380158552860514,
+            49.67570819635597
+          ],
+          [
+            18.380241336810546,
+            49.675747294383825
+          ],
+          [
+            18.380075926841293,
+            49.67589531491357
+          ],
+          [
+            18.380047101943667,
+            49.67589671178468
+          ],
+          [
+            18.380049997294865,
+            49.67593106794204
+          ],
+          [
+            18.38005673498148,
+            49.67601065985154
+          ],
+          [
+            18.379987982069366,
+            49.67601329584577
+          ],
+          [
+            18.379977133890097,
+            49.67590334150101
+          ]
+        ]
+      ],
+      "areaM2": 233.26699999959365,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní samostatná architektonická studie objektu bez vlastního č.p. při Na Podvolání, SO80906672 / BU.594823, map OB.627876369 IoU .90721. Září 2025 KFGR_aGxrZgNByjG1TgDoA [49.6758004,18.3799686] h45 a LdhJ1gUqeFnda7yS1xkJyQ [49.6759032,18.3797487] h92 potvrzují uliční bílý svisle profilovaný plechový plášť, tmavě šedý sokl, dvě zalomené nízké střešní hmoty, bez doložených otvorů v pozorované ploše. Dva nativní střešní sklony, vlastní PBR materiál; neověřené vedlejší fasády neutrální. 936 DMP paprsků P90 všech .200710m max .502625m, 0 nízkých, 77 tris, šest renderů, nula miss/coplanar overlap, projekční mezera1.184e-5m². Jen nefunkční veřejný architektonický plášť, žádný provoz, vybavení, přístupy ani zabezpečení/interiér. NEJDE o zaměřenou 1:1 rekonstrukci, skutečná hra/FPS neověřeny.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-80906672-na-podvolani-so80906672-studie-v1.glb.gz",
+      "compressedSHA256": "4cc0079a37c8ce25a5b472a1977fdaeaec79b25d5d4c6f6e4a414200d2cc13c0",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.627876369",
+        "iou": 0.90721
+      },
+      "addressAliases": [],
+      "releaseGate": "BLOCKED_NEUTRAL_OTHER_SIDES_ARCHITECTURAL_SHELL"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, incomplete individual exterior studies",
+  "batch": 413,
+  "models": [
+    {
+      "modelId": "BP-20192983",
+      "file": "modely/BP-20192983-tesinska-1095-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 1095, Frýdek-Místek (Frýdek)",
+      "so": "20192983",
+      "am": "20428987",
+      "bu": "BU.2435725",
+      "fingerprintSHA256": "6151930ce02a3c77ffad2f82ce6f1883efc0871808777e538050713074d4e1fa",
+      "bytes": 1057068,
+      "pivotWGS84": [
+        18.353761036611612,
+        49.680942222216544
+      ],
+      "kotvaBpv": 292.7838439941406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35370477546962,
+            49.68098361884008
+          ],
+          [
+            18.353709304287335,
+            49.68096600203794
+          ],
+          [
+            18.35368913715737,
+            49.68096389907175
+          ],
+          [
+            18.353709252409143,
+            49.68088451866965
+          ],
+          [
+            18.353770972888572,
+            49.6808910751415
+          ],
+          [
+            18.353832279180565,
+            49.68089760877522
+          ],
+          [
+            18.353814185002978,
+            49.680968979485094
+          ],
+          [
+            18.35381216412173,
+            49.68097698919752
+          ],
+          [
+            18.353803591934405,
+            49.68100638438141
+          ],
+          [
+            18.353734982135165,
+            49.680998275581814
+          ],
+          [
+            18.353737551149127,
+            49.68098713789082
+          ],
+          [
+            18.35370477546962,
+            49.68098361884008
+          ]
+        ]
+      ],
+      "areaM2": 101.94834999906183,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Těšínská 1095, Frýdek-Místek (Frýdek), SO20192983, BU.2435725, ADR 20428987, map BU.29274801, IoU 0.90426. Těšínská 1095 SO20192983: 09/2025 veřejné panorama 5fK7bh_G2LbRpqpAOrCZ6Q [49.6811108,18.3540668] h232 a 7lrt-YmK9EOGzO_4lEbQVw [49.6810288,18.3541019] h250. Popisek 1105 je protější jiný objekt; identita 1095 dle právní polohy a úhlu obou pohledů. Bílá až krémová fasáda hlavního domu za samostatnou nízkou obchodní hmotou (bez napojení/duplicit), tmavá sedlová střecha, skutečně viditelný dřevěný hnědý pultový vikýř s jedním dvojoknem, dvě přibližně doložené východní okenní skupiny a jedno úzké severní štítové okno, dva viditelné komíny. Nativní hlavní sedlo; vikýř má fotopodmíněnou vyšší aproximaci, významný rozpor nativních okrajových návratů zejména jihovýchodní plocha. Před modelářskou úpravou nativní P90 všech .890472, skutečný GLB P90 všech 1.325552m/max6.434212m, vyšší P90 .940723. PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY, ověřit skutečné výšky a zakryté fasády. Sousední, před právní stopou ležící obchodní hala nezahrnuta. Žádné interiéry, bezpečnostní ani provozní detaily. Nativních DMP 409 paprsků: P90 všech 1.325552 m, max 6.434212 m, nízkých 0; vyšší návraty P90 0.940723 m max 2.236786 m; 7 kontrol otvorů či neprůhledných architektonických polí, 263 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20192983-tesinska-1095-studie-v1.glb.gz",
+      "compressedSHA256": "12db186f1e3d238b763c080a31dc363d83ec4b29661628645097ff31ac796aed",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274801",
+        "iou": 0.9042610938130127
+      },
+      "addressAliases": [
+        "1095"
+      ],
+      "releaseGate": "BLOCKED_1095_PHOTO_NATIVE_DORMER_HEIGHT_CONFLICT_CURRENT_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY"
+    }
+  ]
+}

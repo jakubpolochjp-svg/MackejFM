@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5m + August/September 2025 public street view + official orthophoto",
+  "batch": 216,
+  "models": [
+    {
+      "modelId": "BP-20210132",
+      "file": "modely/BP-20210132-m-chasaka-3142-studie-v1.glb",
+      "version": 1,
+      "address": "M. Chasáka 3142, Frýdek-Místek (Frýdek)",
+      "so": "20210132",
+      "am": "20446241",
+      "bu": "BU.2423000",
+      "fingerprintSHA256": "fa8c628fc9c4bcf8f67bab1229f7231db985601be65129f2d15f687cb235b79f",
+      "bytes": 2348408,
+      "pivotWGS84": [
+        18.362843747620882,
+        49.678976463299875
+      ],
+      "kotvaBpv": 301.0597229003906,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362960099635806,
+            49.678866998374254
+          ],
+          [
+            18.36300095022216,
+            49.67898970446622
+          ],
+          [
+            18.36304939640524,
+            49.67898289375771
+          ],
+          [
+            18.363065836445863,
+            49.67903270352144
+          ],
+          [
+            18.363015319255677,
+            49.67903940037088
+          ],
+          [
+            18.36301904489207,
+            49.67905133540256
+          ],
+          [
+            18.362967376369568,
+            49.679058329858925
+          ],
+          [
+            18.362963374617024,
+            49.679046379643346
+          ],
+          [
+            18.362917034416302,
+            49.67905303541687
+          ],
+          [
+            18.362864446223703,
+            49.67905961833362
+          ],
+          [
+            18.362821513125365,
+            49.679065739547006
+          ],
+          [
+            18.362825435275038,
+            49.679077234231166
+          ],
+          [
+            18.362722292340486,
+            49.679091865256055
+          ],
+          [
+            18.362702892306967,
+            49.67903277921452
+          ],
+          [
+            18.362684476029436,
+            49.67903537588693
+          ],
+          [
+            18.36266275462845,
+            49.67896957523816
+          ],
+          [
+            18.362681159183573,
+            49.67896706815816
+          ],
+          [
+            18.362661838817544,
+            49.67890843764297
+          ],
+          [
+            18.362759489294206,
+            49.67889539956837
+          ],
+          [
+            18.362754848729242,
+            49.678880887713426
+          ],
+          [
+            18.362802304997693,
+            49.6788742031454
+          ],
+          [
+            18.36285754192641,
+            49.678866502652916
+          ],
+          [
+            18.36286245864733,
+            49.67888102968631
+          ],
+          [
+            18.362960099635806,
+            49.678866998374254
+          ]
+        ]
+      ],
+      "areaM2": 487.87234999775194,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru M. Chasáka 3142, Frýdek-Místek. SO20210132 / BU.2423000 / AM20446241, map OB.91708444 IoU .95627. Září 2025 RCT2xko8gadG2T2BNpNoTQ [49.6786433,18.3622904] h42 pitch25; xG1YOXoXyeeMb7E0HTl_PA [49.6787912,18.3625475] h75; hQr-cZw00d8a5SPYfYls3g [49.6787076,18.3629754] h344 pitch39; Ow1uXAtAb1HTUDQa4dh9DA [49.6793758,18.3626306] h160 pitch30. U štítku panoramatu jde o polohu kamery, nikoli číslo cílového domu; vazba ověřena směrem kamery, střechou a WFS. Tři barevné vodorovné zóny (okrová, tlumená lososová, olivově žlutá), zvýšené okrové centrální jádro, 13 běžných řad oken, dva sloupce lodžií na jižním i západním pásu, různě prosklené/zapuštěné, omezené severní schodišťové štěrbiny a východní viditelné osy. 75 geometrických skupin lodžií včetně zasklených, 598 otvorových kontrol, geometrická hloubka otevřených .95m / zasklených .10m; rozměry jsou odhad z veřejných fotografií, ne měřený pasport. Neověřená spodní severní část a skryté úzké návraty neutrální. DMP 1950 paprsků P90 všech .319730m max43.959713m, 19 nízkých, 1931 vyšších P90 .300262m max40.060295m, výrazné okrajové konflikty; před importem nezávisle zkontrolovat nativní okraje i výškové stupně střech a zachovat případný starší lepší vzhled. Šest náhledů, pouze veřejná architektura, žádné interiéry, soukromé prostory ani zabezpečení. Blender QA není skutečná herní kontrola 1:1, FPS ani LOD.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20210132-m-chasaka-3142-studie-v1.glb.gz",
+      "compressedSHA256": "23ef4724ad703b7567fc2c4afb156e26ab441fb2b96c4275a38f96eda3f9c180",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708444",
+        "iou": 0.95627
+      },
+      "addressAliases": [
+        "3142"
+      ],
+      "releaseGate": "BLOCKED_TOWER_NATIVE_EDGE_AND_LEGACY_FACADE_REVIEW"
+    }
+  ]
+}

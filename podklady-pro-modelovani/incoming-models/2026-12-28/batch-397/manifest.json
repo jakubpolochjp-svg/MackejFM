@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 and 10/2025 public Street View, partial exteriors",
+  "batch": 397,
+  "models": [
+    {
+      "modelId": "BP-20190034",
+      "file": "modely/BP-20190034-tgm-493-studie-v1.glb",
+      "version": 1,
+      "address": "tř. T. G. Masaryka 493, Frýdek-Místek (Frýdek)",
+      "so": "20190034",
+      "am": "20425929",
+      "bu": "BU.2438128",
+      "fingerprintSHA256": "58855323d3773e72eb9acf831cb6f2bec442cf04a05cf37e00d6785b9f1f8ec4",
+      "bytes": 2249112,
+      "pivotWGS84": [
+        18.35478605126835,
+        49.683541959965744
+      ],
+      "kotvaBpv": 304.8844299316406,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354728161231304,
+            49.68346253658389
+          ],
+          [
+            18.354904696310232,
+            49.68350464799492
+          ],
+          [
+            18.354977294026032,
+            49.68352163776677
+          ],
+          [
+            18.354957319650122,
+            49.6835552779218
+          ],
+          [
+            18.354950844310093,
+            49.68355374845179
+          ],
+          [
+            18.354885849923523,
+            49.68353816976656
+          ],
+          [
+            18.35486121452219,
+            49.68358193011899
+          ],
+          [
+            18.3548378219505,
+            49.683575769851394
+          ],
+          [
+            18.354807931350262,
+            49.6836278130386
+          ],
+          [
+            18.354781180587604,
+            49.68362074603794
+          ],
+          [
+            18.354643679632563,
+            49.68358854327909
+          ],
+          [
+            18.3546738866777,
+            49.68353408125514
+          ],
+          [
+            18.354715210590086,
+            49.68345947761798
+          ],
+          [
+            18.354728161231304,
+            49.68346253658389
+          ]
+        ]
+      ],
+      "areaM2": 232.09359999823482,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj tř. T. G. Masaryka 493, Frýdek-Místek (Frýdek), SO20190034, BU.2438128, ADR 20425929, map BU.29274623, IoU 0.92462. T. G. Masaryka 493 – historický řadový obchodní dům, SO20190034. 10/2025 veřejná panorama https://maps.google.com/?layer=c&panoid=cc_Fc36defLuG_hhuLzhaA&cbll=49.6835025,18.3544701&cbp=12,73.76,0,0,0 (běžný i vzhůru natočený pohled); samostatná hnědá fasáda mezi moderními objekty, bílý horizontálně členěný parter se třemi obloukovými výkladci, dvěma běžnými historickými podlažími 2+3+2 oken, vystupující centrální část s krémovým ornamentem (3 kruhové medailony, abstraktně modelované, nikoli kopie detailu), štukové vodorovné římsy a horní okrový pás čtyř dvojitých oken. Veřejný nápis SEDAČKY / ZAJÍČEK pouze nová neutrální typografie, nikoli fotografie nebo originální logo. Stavební detaily přibližné, vystouplá část cca .25 m a římsy cca .11 m; nepředstavují zaměření ani funkční dispozici. Nativní WFS / ADR a DMP/DMR .5 m, ortofoto ukazuje červenou západní střešní plochu, dvě různé šedé východní plochy a nižší východní přístavek. Segmentované výškové roviny a skutečné rozdíly v datech jsou v QA; střešní detaily a zadní exteriér zůstávají neutrální, neověřené. Sdílené zákonné hranice SO26710323 (19.142744 m), SO20190026 (10.549360 m), SO89095081 (4.009601 m), vyžadují zvláštní koordinovaný přezkum před importem; sousední hmoty se nesmí odstranit ani přepsat. Žádné interiéry, provozní nebo bezpečnostní detaily. Pracovní neověřený exteriér. Nativních DMP 928 paprsků: P90 všech 0.373991 m, max 9.312172 m, nízkých 0; vyšší návraty P90 0.323223 m max 9.312172 m; 50 kontrol otvorů či neprůhledných architektonických polí, 2612 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20190034-tgm-493-studie-v1.glb.gz",
+      "compressedSHA256": "8f4d0fd3bcea0e1771dd6fc8df1cc4161d632e6d4cb50b626f3a38c5eae10033",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274623",
+        "iou": 0.9246215198718573
+      },
+      "addressAliases": [
+        "493"
+      ],
+      "releaseGate": "BLOCKED_493_HISTORIC_SHARED_LEGAL_EDGES_NATIVE_ROOF_AND_ORNAMENT_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": [
+        "SO26710323",
+        "SO20190026",
+        "SO89095081"
+      ]
+    }
+  ]
+}

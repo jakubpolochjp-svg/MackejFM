@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panorama 09/2025",
+  "batch": 142,
+  "models": [
+    {
+      "modelId": "BP-20209851",
+      "file": "modely/BP-20209851-josefa-kavky-panel-3113-studie-v1.glb",
+      "version": 1,
+      "address": "Josefa Kavky 3113, Frýdek-Místek (Frýdek)",
+      "so": "20209851",
+      "am": "20445962",
+      "bu": "BU.2013561",
+      "fingerprintSHA256": "d9c365868151a5d9cb9372d2ec83f319a9717a5c52dc487ccb8d9866c41bad5f",
+      "bytes": 2178180,
+      "pivotWGS84": [
+        18.357773359180385,
+        49.68009549005395
+      ],
+      "kotvaBpv": 298.4953918457031,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35771753965213,
+            49.68021969171207
+          ],
+          [
+            18.357599857460162,
+            49.68013805215914
+          ],
+          [
+            18.357627788259776,
+            49.6801211816361
+          ],
+          [
+            18.357605212185568,
+            49.68010559232913
+          ],
+          [
+            18.35768240268202,
+            49.68005867793384
+          ],
+          [
+            18.35765932118871,
+            49.680042699893626
+          ],
+          [
+            18.357698059083578,
+            49.6800197468167
+          ],
+          [
+            18.357720623439313,
+            49.68003542569485
+          ],
+          [
+            18.3577987684694,
+            49.679988653991536
+          ],
+          [
+            18.357820906936734,
+            49.680004399647366
+          ],
+          [
+            18.357847625699783,
+            49.679984033542986
+          ],
+          [
+            18.3579683990704,
+            49.680067557361355
+          ],
+          [
+            18.35786089344565,
+            49.68013256480324
+          ],
+          [
+            18.357867269900343,
+            49.68013697614095
+          ],
+          [
+            18.357828911067614,
+            49.68016022082969
+          ],
+          [
+            18.35782279903798,
+            49.680155914272724
+          ],
+          [
+            18.35771753965213,
+            49.68021969171207
+          ]
+        ]
+      ],
+      "areaM2": 365.1814500000603,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní exteriérová studie Josefa Kavky 3113, samostatný SO20209851 AM20445962, nikoli domnělá zadní fasáda Pekařská 3116. Zdroje září 2025 gvxEVh2AmG1Kl8CIVslzqA h50, FzJex7tRpoIMZF-ickjP4A h50/h10/h120, C8hNQzfhmSPEoEiBEnbKhg h65. Tři vystouplé balkonové osy (21 balkonů), světlá dělená kovová pole, zelené boky a štíhlé mátové pásy oken, krémové vyšší a růžové nižší pole, bílé dělené normální a přízemní okenní skupiny, tmavě šedý sokl a nízká veřejná přístřešková silueta. Přesná právní geometrie; hloubka .92 m je aproximace uvnitř půdorysu, nikoli zaměření. Jeden zvýšený nativní střešní blok, dvě nízké špičky (veřejně doložená jižní a neutrální zadní; 3 m předběžně), 1458 nativních .5m DMP paprsků bez miss, P90 .425/max27.025 m (smíšené nízké/vysoké okrajové návraty), zvýšené mimo přístřešky 1404 P90 .350/max2.435 m. 201 Blender kontrol otvorů, šest samostatných a čtyři společné rendery; nulový koplanární překryv. Přesná právní hrana se SO20209878 #3115 12.738575 m, 108 kontrol zdi a 36 střechy. Sousední SO20209843 #3112 zůstává samostatný, právní hrana 12.433093 m. Dvorní a styčné štíty neutrální, nepřidány soukromé obsahy, interiéry ani funkční přístupové detaily. Nejde o potvrzenou shodu 1:1, WebGL stále čeká.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209851-josefa-kavky-panel-3113-studie-v1.glb.gz",
+      "compressedSHA256": "e6a5f0f71898bb21275a9f4910ec9c11b5b8d8f97bf37a835766bec8a575fe67",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29276267",
+        "iou": 0.94437
+      },
+      "addressAliases": [
+        "3113"
+      ]
+    }
+  ],
+  "adjacentQA": {
+    "sharedLegalEdgeM": 12.738575273588907,
+    "wallChecks": 108,
+    "wallProjectionAreas": {
+      "3113": 324.2854754645416,
+      "3115": 325.81388528417534
+    },
+    "differentWallHeightsAreaM2": 8.930257348901955,
+    "maxWallPlaneDistanceM": 7.593921383897499e-07,
+    "roofChecks": 36,
+    "minRoofSeamHeightDifferenceM": 0.39013576610997447,
+    "maxRoofSeamHeightDifferenceM": 0.43089793210685556,
+    "roofProjectionOverlapM2": 2.954572337378749e-07,
+    "gamePlanarPivotSeamEstimateMaxM": 0.005480890005188819,
+    "limitations": "GLB independent geographic seam and roof verification; game planar mapping estimate only. Actual WebGL and terrain alignment required before promotion."
+  },
+  "neighborModelId": "BP-20209878",
+  "neighborFingerprintSHA256": "cd4886b8c6145925dcb9d4932196f14725049e9df9dab2c7c71e5e3abe1ac42a"
+}

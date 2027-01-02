@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "source": "official WFS/DMP/DMR .5m + September 2025/July 2023 public Street View + official orthophoto",
+  "batch": "batch-229",
+  "models": [
+    {
+      "modelId": "BP-20199384",
+      "file": "modely/BP-20199384-dr-petra-2014-studie-v1.glb",
+      "version": 1,
+      "address": "Dr. Petra 2014, Frýdek-Místek (Frýdek)",
+      "so": "20199384",
+      "am": "20435410",
+      "bu": "BU.2428542",
+      "fingerprintSHA256": "47080c795091247efda12224b2566566d976cb14fc12c511b60848de879b2bf9",
+      "bytes": 1011744,
+      "pivotWGS84": [
+        18.365668137830443,
+        49.67580665891888
+      ],
+      "kotvaBpv": 301.9316101074219,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36575454502433,
+            49.67577740261493
+          ],
+          [
+            18.365716485121954,
+            49.6758538126293
+          ],
+          [
+            18.365713482979153,
+            49.67585337692723
+          ],
+          [
+            18.36570699557187,
+            49.675868991434804
+          ],
+          [
+            18.365681209346935,
+            49.675864145331616
+          ],
+          [
+            18.365680526244052,
+            49.67586618312352
+          ],
+          [
+            18.365639214426793,
+            49.67585777671488
+          ],
+          [
+            18.365641490819314,
+            49.675853119533855
+          ],
+          [
+            18.365647777205655,
+            49.6758401107097
+          ],
+          [
+            18.365621682072074,
+            49.67583443552495
+          ],
+          [
+            18.365580716560505,
+            49.675825506735244
+          ],
+          [
+            18.36561769559616,
+            49.67574885688075
+          ],
+          [
+            18.36575454502433,
+            49.67577740261493
+          ]
+        ]
+      ],
+      "areaM2": 102.54664999955546,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Dr. Petra 2014, Frýdek-Místek (Frýdek), SO20199384, BU.2428542, ADR 20435410, map OB.91708453, IoU 0.90172. Google Street View (pouze veřejné datované pohledy): 3zWf4RblAvABiHZVTP-ZwA [49.6757631,18.365532] h50 a WNYYTWSxdwb0oxRx2-2L_Q [49.6755946,18.3656206] h310, YLaI2S_FuxWI4gMWQ7jlkw [49.6755143,18.3656555] h50 (září 2025): krémová omítka, lososový podélný pás, červená tašková krytina s výrazným bočním křížovým štítem, tmavohnědá okna (dvě spodní dvojice, vyšší dvojice a drobný trojúhelník, jedna doložená jižní dvojice), sokl. Severní nízký objem dle legální stopy/nativu, neviditelné stěny neutrální. Výšku střechy a rozhraní severního přístavku nezávisle zkontrolovat. 408 nativních DMP paprsků: P90 všech 0.694413 m, max 6.941124 m, nízkých 0; vyšší návraty P90 0.690102 m max 3.984573 m. 9 kontrol otvorů, 316 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou 1:1 ani ověření hry/FPS. Pouze veřejná architektura, žádné vnitřky, vybavení, přístupy, soukromé dvory ani zabezpečení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20199384-dr-petra-2014-studie-v1.glb.gz",
+      "compressedSHA256": "581b1e86d9f4711f3b42bfb232e44e2fdebafc75c0ac5e6076786cec1e3614c8",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708453",
+        "iou": 0.9017236474834966
+      },
+      "addressAliases": [
+        "2014"
+      ],
+      "releaseGate": "BLOCKED_2014_CROSS_GABLE_NATIVE_REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "source": "native WFS/DMP/DMR .5 m + public street panorama 09/2025 + ČÚZK orthophoto",
+  "batch": 66,
+  "models": [
+    {
+      "modelId": "BP-20209606",
+      "file": "modely/BP-20209606-jana-capka-3085-studie-v1.glb",
+      "version": 1,
+      "address": "Jana Čapka 3085, Frýdek-Místek (Frýdek)",
+      "so": "20209606",
+      "am": "20445717",
+      "bu": "BU.2421695",
+      "fingerprintSHA256": "d2205878c0f2dd0e1643177a99cf1520d99c3f6679ec295b833e4ba1bfd6d43d",
+      "bytes": 1084872,
+      "pivotWGS84": [
+        18.366603678618986,
+        49.67842100277478
+      ],
+      "kotvaBpv": 303.7859191894531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36661753784189,
+            49.67853115723938
+          ],
+          [
+            18.36651048465568,
+            49.678545937524724
+          ],
+          [
+            18.36645886446963,
+            49.67835226042241
+          ],
+          [
+            18.36656115794562,
+            49.67834091815511
+          ],
+          [
+            18.36656384058337,
+            49.678351261774154
+          ],
+          [
+            18.36659163520366,
+            49.67834818732815
+          ],
+          [
+            18.36658185042639,
+            49.67831128618889
+          ],
+          [
+            18.36668642293827,
+            49.67829952766575
+          ],
+          [
+            18.36671132017874,
+            49.67839004487638
+          ],
+          [
+            18.36673531696787,
+            49.678387303091526
+          ],
+          [
+            18.366760539986316,
+            49.67848171815191
+          ],
+          [
+            18.366685959117888,
+            49.678490613250545
+          ],
+          [
+            18.366657452962144,
+            49.67849274630453
+          ],
+          [
+            18.36665478198862,
+            49.67848231309888
+          ],
+          [
+            18.366602599648367,
+            49.67848792738331
+          ],
+          [
+            18.36661753784189,
+            49.67853115723938
+          ]
+        ]
+      ],
+      "areaM2": 372.7125500004922,
+      "status": "archivni_pracovni_neimportovat",
+      "autoImport": false,
+      "omezeni": "Jana Čapka 3085: veřejná panoramata Google Street View 09/2025 N55LfZvdrEbHMVmu5DMDeA, h5Xlm1kqlu1-3c53v5DtxQ a OX3GXq-wKPhbxQVg3TkJSA, západní fasáda. Jeden skutečný členitý zákonný objekt SO20209606 se složeným půdorysem; osm řad, 16 prostorových lodžií ve dvou širokých bankách s šedou střední lamelou, salmon střední fasádní pás a šedé krajní pásy, 32 okenních skupin a 6 viditelných soklových polí. Rozměry/prosklení přibližné dle fotografií. Zadní a ostatní neviditelné plochy ponechány neutrální, bez nedoloženého vstupu. 54 skutečných kontrol paprskem v Blender reimportu, 1489 nativních DMP paprsků, bez miss P90 .274m/max24.606m okrajový nízký návrat; pět ověřených renderů, nula svislých koplanárních překryvů. Pracovní model, ne zaměření 1:1, navazující 3086 je samostatný vícenásobný mapový objekt. Obnovená dřívější pracovní studie, nikoli nový model a není součástí aktuálního indexu ani plánované dávky. Neimportovat bez nezávislé revize současného stavu, vlastníka mapové geometrie, reálných herních porovnání a zachování přesnější legacy fasády.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20209606-jana-capka-3085-studie-v1.glb.gz",
+      "compressedSHA256": "6eabdb07085b6ef64829f4ccdf958b6a15165b2045067843f7a7ddf0d1ecf102",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91708502",
+        "iou": 0.95644
+      },
+      "releaseGate": "BLOCKED_PRIOR_STUDY_INDEPENDENT_LEGACY_AND_CURRENT_SOURCE_REVIEW",
+      "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+    }
+  ],
+  "sourceValidationStatus": "RECOVERED_PRIOR_STUDY_HOLD"
+}

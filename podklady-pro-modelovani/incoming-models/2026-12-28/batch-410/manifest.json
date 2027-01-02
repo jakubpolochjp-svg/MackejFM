@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View, partial independent exterior studies; shared legal roof review",
+  "batch": 410,
+  "models": [
+    {
+      "modelId": "BP-20200153",
+      "file": "modely/BP-20200153-cihelni-2122-studie-v1.glb",
+      "version": 1,
+      "address": "Cihelní 2122, Frýdek-Místek (Frýdek)",
+      "so": "20200153",
+      "am": "20436190",
+      "bu": "BU.2443765",
+      "fingerprintSHA256": "b811f13a49dc7cfd9eb3ed4013ef63d423a7925081b053db6fad052598064ede",
+      "bytes": 1141220,
+      "pivotWGS84": [
+        18.35978162058029,
+        49.684208627844754
+      ],
+      "kotvaBpv": 307.8191223144531,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.35985837656494,
+            49.68418227805476
+          ],
+          [
+            18.35980686716409,
+            49.68427103070906
+          ],
+          [
+            18.35975512103857,
+            49.68425834914937
+          ],
+          [
+            18.35976103546138,
+            49.684248207511644
+          ],
+          [
+            18.359766776687053,
+            49.68423832704432
+          ],
+          [
+            18.359738747068864,
+            49.6842314615921
+          ],
+          [
+            18.35970343682733,
+            49.68422284218038
+          ],
+          [
+            18.35974341710818,
+            49.684154208857535
+          ],
+          [
+            18.35985837656494,
+            49.68418227805476
+          ]
+        ]
+      ],
+      "areaM2": 81.8932499993905,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Cihelní 2122, Frýdek-Místek (Frýdek), SO20200153, BU.2443765, ADR 20436190, map BU.29275425, IoU 0.88444. Cihelní 2122 SO20200153, 09/2025 veřejná panorama zDkTBoIdNZ3jhUf5wMK1OA [49.6843143,18.3597182] h162 (číslo 2122 na fasádě), xXqmyVhQTlTBlCS5Us73mQ [49.6843529,18.359868] h195. Charakteristická hrubá šedá omítka, hnědé trojdílné skupiny s tmavými postranními pruhy v severní nízké projekci, v hlavním přízemí a vysokém severním sedlovém vikýři; východní štít má horní dvojitou skupinu, částečně doloženou dolní dvojitou a malý trojúhelník, východní stěna přístavku vlastní dvojokno. Zelenavé okapní zakončení, původní červenohnědá krytina, dvojice doložených komínů. Nativní hlavní sedlo a nízká severní projekce; výška vikýře upravena dle jasné fotografie (vrchol zhruba u hlavního hřebene), původní nativní prefit všech P90 .627599, po foto úpravě 1.092753m, vyšší P90 také přes 1m. Nejde o přesné zaměření vikýře; PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY, ověřit skutečné výšky a neověřené vedlejší fasády. Bez interiérů/přístupových/provozních detailů. Nativních DMP 328 paprsků: P90 všech 1.092753 m, max 7.802383 m, nízkých 2; vyšší návraty P90 1.062023 m max 3.512375 m; 16 kontrol otvorů či neprůhledných architektonických polí, 499 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20200153-cihelni-2122-studie-v1.glb.gz",
+      "compressedSHA256": "2fd6ea7ae355ed45a09f1a1fc85c74dbbbcd3b276c6399d1c56d99e8f1d5d586",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29275425",
+        "iou": 0.8844396148898664
+      },
+      "addressAliases": [
+        "2122"
+      ],
+      "releaseGate": "BLOCKED_2122_PHOTO_NATIVE_DORMER_HEIGHT_CONFLICT_CURRENT_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "source": "native official WFS/DMP/DMR .5 m + public panoramas 09/2025 and official orthophoto",
+  "batch": 190,
+  "models": [
+    {
+      "modelId": "BP-20198736",
+      "file": "modely/BP-20198736-dobrovskeho-1948-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 1948, Frýdek-Místek (Frýdek)",
+      "so": "20198736",
+      "am": "20434766",
+      "bu": "BU.2436137",
+      "fingerprintSHA256": "08e9f0e5e1e18723a24f15b8c52bd9d3d9ff8334a00fb135507ca47766405048",
+      "bytes": 1189060,
+      "pivotWGS84": [
+        18.367052882565638,
+        49.680159018387826
+      ],
+      "kotvaBpv": 303.4549255371094,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3671030054966,
+            49.680200683485424
+          ],
+          [
+            18.36702478779132,
+            49.68020865725657
+          ],
+          [
+            18.367016732049283,
+            49.68017555072763
+          ],
+          [
+            18.36700773045393,
+            49.68013797086957
+          ],
+          [
+            18.36700276730637,
+            49.680117396015916
+          ],
+          [
+            18.36708099656195,
+            49.680109332670185
+          ],
+          [
+            18.3671030054966,
+            49.680200683485424
+          ]
+        ]
+      ],
+      "areaM2": 58.76679999976908,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Dobrovského 1948, Frýdek-Místek (Frýdek). Západní právní polovina dvojdomu. Na veřejném panoramatu Google Street View 09/2025 4g4yB3Q-dypcncH8--vWsA [49.6800148,18.3670968] h7 viditelná okrová omítka, teplé lososové/okrové horní mansardové pole, dvě zapuštěné dvojdílné hnědě rámované okenní skupiny s parapety, souvislá tmavá římsa. Horní plocha se mírně svažuje dovnitř. Ortofotosnímek potvrzuje odlišné šedé/tmavé plochy střechy. Druhý veřejný pohled CUe1uQq1kc_l4CS-ZhOevg [49.6799807,18.3673788] ze stejného 09/2025 potvrzuje charakter dvojdomu, ostatní strany zakryté nebo neutralizované. Společný přesný styk s 1949 v právní stopě a nativní střešní profil, nesmí importovat samostatnou polovinu. Půdorys dle WFS ČÚZK, DMP/DMR .5 m: 237 paprsků, bez miss, P90 všech 0.128m / max 7.484m; výškové návraty P90 0.123m; 2 návratů blízko terénu. 4 kontrol povrchů skla, roughness .23, IOR 1.48, původní PBR textury, šest jednotlivých a čtyři skupinové rendery, nulový koplanární překryv. Přesné části modelu mimo veřejný pohled nejsou potvrzeny. Bez vnitřků, soukromých/provozních detailů. Není ověřeno 1:1 ani v reálné hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198736-dobrovskeho-1948-studie-v1.glb.gz",
+      "compressedSHA256": "7c066d63b5b02b6b77337f771657fa9ca0f2178e9fe4ef353e0fe990f4ef1758",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730709",
+        "iou": 0.90588
+      },
+      "addressAliases": [
+        "1948"
+      ],
+      "releaseGate": "BLOCKED_DMP1949_GROUND_RETURNS_AND_PAIRED_WEBGL_REVIEW",
+      "pairedWith": "BP-20198744",
+      "pairGeometryQA": "1948-1949-adjoining-qa.json"
+    },
+    {
+      "modelId": "BP-20198744",
+      "file": "modely/BP-20198744-dobrovskeho-1949-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 1949, Frýdek-Místek (Frýdek)",
+      "so": "20198744",
+      "am": "20434774",
+      "bu": "BU.2431736",
+      "fingerprintSHA256": "ae28a215e2e6ab4db05a74702f6ea71665e1de19a71adb6881a4dcb616a032db",
+      "bytes": 1205372,
+      "pivotWGS84": [
+        18.36713081619687,
+        49.6801508883232
+      ],
+      "kotvaBpv": 303.58123779296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.3671030054966,
+            49.680200683485424
+          ],
+          [
+            18.36708099656195,
+            49.680109332670185
+          ],
+          [
+            18.36715911110633,
+            49.680101082507335
+          ],
+          [
+            18.367164882127813,
+            49.68012612309502
+          ],
+          [
+            18.367172579987407,
+            49.680159841567516
+          ],
+          [
+            18.367180083559866,
+            49.68019291774111
+          ],
+          [
+            18.3671030054966,
+            49.680200683485424
+          ]
+        ]
+      ],
+      "areaM2": 58.45670000035882,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Dobrovského 1949, Frýdek-Místek (Frýdek). Východní právní polovina dvojdomu. Veřejný Street View 09/2025 4g4yB3Q-dypcncH8--vWsA [49.6800148,18.3670968] h7: světle šedá omítka s lokální opravou, šedomodrý sokl, světle šedý diagonální šablonový obklad horního mansardového pole, dvě zapuštěné dvojdílné tmavě rámované okenní skupiny s parapety, tmavá římsa. Vlastní procedurální diagonální kresba, nikoli fotografie. Ortofotosnímek potvrzuje souvislý dům a červenohnědou střechu. Nativní DMP má 87/233 bodů s výškou pod 2 m (souvislý rozporný pás proti veřejnému fotografickému a ortofoto podkladu); 146 doložených vyšších návratů, P90 0,844 m, ale P90 VŠECH bodů 8,411 m. Zachován společný střešní profil 1948 podle viditelného jednotného hřebene a římsy; rozdíl vůči DMP je výslovný důvod podmíněného použití, nejde o zaměřenou ani hotovou geometrii. Před skutečnou herní integrací musí Codex samostatně ověřit výšku a skutečný stav a společný styk, případně ponechat oba původní modely. Skryté strany neutrální. Půdorys dle WFS ČÚZK, DMP/DMR .5 m: 233 paprsků, bez miss, P90 všech 8.411m / max 9.401m; výškové návraty P90 0.844m; 87 návratů blízko terénu. 4 kontrol povrchů skla, roughness .23, IOR 1.48, původní PBR textury, šest jednotlivých a čtyři skupinové rendery, nulový koplanární překryv. Přesné části modelu mimo veřejný pohled nejsou potvrzeny. Bez vnitřků, soukromých/provozních detailů. Není ověřeno 1:1 ani v reálné hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198744-dobrovskeho-1949-studie-v1.glb.gz",
+      "compressedSHA256": "8e29c68514ee3d75fb37f708647a8ee9c42844d047523c4a938113f9ffcefe63",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730108",
+        "iou": 0.9018
+      },
+      "addressAliases": [
+        "1949"
+      ],
+      "releaseGate": "BLOCKED_DMP1949_GROUND_RETURNS_AND_PAIRED_WEBGL_REVIEW",
+      "pairedWith": "BP-20198736",
+      "pairGeometryQA": "1948-1949-adjoining-qa.json"
+    },
+    {
+      "modelId": "BP-20198752",
+      "file": "modely/BP-20198752-dobrovskeho-1950-studie-v1.glb",
+      "version": 1,
+      "address": "Dobrovského 1950, Frýdek-Místek (Frýdek)",
+      "so": "20198752",
+      "am": "20434782",
+      "bu": "BU.2436143",
+      "fingerprintSHA256": "d2eec93ae573c12f70c17426dd4fe1b281e0e89b61ad62787457319fbb18a10d",
+      "bytes": 1093408,
+      "pivotWGS84": [
+        18.367332228271394,
+        49.68013147389177
+      ],
+      "kotvaBpv": 303.6676025390625,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.36724729696173,
+            49.680175496535036
+          ],
+          [
+            18.367263651869905,
+            49.68017377842459
+          ],
+          [
+            18.36725865131494,
+            49.680154555009054
+          ],
+          [
+            18.367242715480014,
+            49.680092321844604
+          ],
+          [
+            18.36736430174403,
+            49.68007915130472
+          ],
+          [
+            18.367412816307187,
+            49.68007288391554
+          ],
+          [
+            18.367434335872275,
+            49.68015626735747
+          ],
+          [
+            18.36738474229015,
+            49.680161212231006
+          ],
+          [
+            18.36735922592919,
+            49.68016387070377
+          ],
+          [
+            18.367337657300542,
+            49.68016611445196
+          ],
+          [
+            18.367340134211833,
+            49.680175905336775
+          ],
+          [
+            18.367341309479336,
+            49.68018075219146
+          ],
+          [
+            18.367329754097014,
+            49.68018192193104
+          ],
+          [
+            18.36728987421695,
+            49.68018595676513
+          ],
+          [
+            18.367294418266347,
+            49.68020335046144
+          ],
+          [
+            18.367255366773577,
+            49.68020743079982
+          ],
+          [
+            18.367251873843962,
+            49.680193704123596
+          ],
+          [
+            18.36724729696173,
+            49.680175496535036
+          ]
+        ]
+      ],
+      "areaM2": 131.73744999936517,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "Pracovní studie veřejného exteriéru Dobrovského 1950, Frýdek-Místek (Frýdek). Samostatný dům. Veřejný Street View 09/2025 4g4yB3Q-dypcncH8--vWsA h60 a CUe1uQq1kc_l4CS-ZhOevg [49.6799807,18.3673788] ze stejného 09/2025: bílý uliční štít, dvě horní úzká okna, jedna doložená dolní dělená skupina; další část zakrývá strom. Červená tašková střecha s přechodem do nižší východní střechy, malý západní prostorový vikýř se zapuštěným dvojdílným prosklením podle veřejného šikmého zdroje, nativních zvýšených návratů a ortofota. Nativní zadní nízké hmoty pouze neutrální – nezaměřený tvar střechy a žádné vymyšlené zadní fasády. Půdorys dle WFS ČÚZK, DMP/DMR .5 m: 524 paprsků, bez miss, P90 všech 0.655m / max 7.958m; výškové návraty P90 0.562m; 4 návratů blízko terénu. 6 kontrol povrchů skla, roughness .23, IOR 1.48, původní PBR textury, šest jednotlivých a čtyři skupinové rendery, nulový koplanární překryv. Přesné části modelu mimo veřejný pohled nejsou potvrzeny. Bez vnitřků, soukromých/provozních detailů. Není ověřeno 1:1 ani v reálné hře.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20198752-dobrovskeho-1950-studie-v1.glb.gz",
+      "compressedSHA256": "1cb8e622555a97592454981697687cd7bc4de9abc7efa1f3b28fd0e1adbf0c42",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730136",
+        "iou": 0.91237
+      },
+      "addressAliases": [
+        "1950"
+      ]
+    }
+  ],
+  "pairedGroups": [
+    {
+      "modelIds": [
+        "BP-20198736",
+        "BP-20198744"
+      ],
+      "qaFile": "1948-1949-adjoining-qa.json",
+      "required": "Keep both independent legal models together; review native DMP contradictory returns on 1949 and actual WebGL seam, do not integrate one-half independently."
+    }
+  ]
+}

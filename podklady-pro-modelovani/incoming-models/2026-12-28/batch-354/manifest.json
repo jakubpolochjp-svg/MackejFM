@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 354,
+  "models": [
+    {
+      "modelId": "BP-20190905",
+      "file": "modely/BP-20190905-narodnich-mucedniku-590-studie-v2.glb",
+      "version": 2,
+      "address": "Národních mučedníků 590, Frýdek-Místek (Frýdek)",
+      "so": "20190905",
+      "am": "20426887",
+      "bu": "BU.1806085",
+      "fingerprintSHA256": "098d448fb9bae9de2986100b2e3ca182a16af802234304e8abc90cb7423a0495",
+      "bytes": 1055724,
+      "pivotWGS84": [
+        18.3622560917952,
+        49.68307922621713
+      ],
+      "kotvaBpv": 303.4472961425781,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.362323299706908,
+            49.68307560483763
+          ],
+          [
+            18.36232031600838,
+            49.683093126283545
+          ],
+          [
+            18.362308055907242,
+            49.683164637894265
+          ],
+          [
+            18.362176706343416,
+            49.683154528352
+          ],
+          [
+            18.362204107650516,
+            49.68299370735145
+          ],
+          [
+            18.36233555976452,
+            49.68300409322286
+          ],
+          [
+            18.362323299706908,
+            49.68307560483763
+          ]
+        ]
+      ],
+      "areaM2": 171.72714999953018,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – revize R2 Národních mučedníků 590, Frýdek-Místek (Frýdek), přesná WFS stopa a mapové párování beze změny. R2 revize B354, původní SHA b1bd71e95b8c123eaafb2a691aa8b856cac4153f9e2e2774ccf53a22e704f2f9 je zachováno v původním archivu. 09/2025 FAkfzGAnSb80uYhQgYIXxw [49.683016,18.3619898] h36/h50 a jQhKB6dBqXlcpmfKnOIfhA [49.6831933,18.36186] h82/h114 potvrzují krémové krajní průčelí, dvě krajní trojice širších bílých dvojic, rozdílné střední malé jedno- a dvoutabulové skupiny ve třech výškových úrovních a čtyři nízká soklová prosklení. Červená sedlová střecha s jižní valbou zůstává stejná, čtyři aproximované nefunkční architektonické komínové hmoty podle veřejného pohledu a ortofota (rozměry výšky a umístění pracovní, nikoli geodetické). B354 R2 má 27 oproti 14 kontrolám otvorů, 775 oproti 407 tris, stejná přesná WFS stopa, map ID, pivot a orientace; neověřené vedlejší fasády neutrální. Společný zdrojový styk všech 588–590 po nové GLB kontrole: 216/216 stěnových, 72/72 střešních, max rozdíly .052112 a .096964 m; stále NEIMPORTOVAT před nezávislou aktuální revizí, skutečným herním QA a zachováním přesnější legacy, žádné soukromé/provozní detaily. Nativních DMP 688 paprsků: P90 všech 0.619174 m, max 3.177055 m; původní R1 P90 .573573 m, R2 zahrnuje čtyři skutečně pozorované přibližné architektonické hmoty na střeše. 27 kontrol otvorů, 775 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. R2 dokončena 28.12.2026; trojice 588–590 má 216/216 stěnových a 72/72 střešních kontrol, max geometrické rozdíly .052112/.096964m. Dříve chybějící viditelné otvory 590 doplněny, jiné neověřené fasády neutrální. NEIMPORTOVAT před společnou revizí aktuálního vzhledu a skutečného herního osazení.",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20190905-narodnich-mucedniku-590-studie-v2.glb.gz",
+      "compressedSHA256": "857b99e47b61d4e0f14db4a1bd2c240fe511f8d32a88d00a74257e34fba8b4ab",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.91730225",
+        "iou": 0.9275675281003749
+      },
+      "addressAliases": [
+        "590"
+      ],
+      "releaseGate": "BLOCKED_588_589_590_SHARED_ROOF_AND_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "jointReviewGroup": "NARODNICH-MUCEDNIKU-588-589-590",
+      "pairedWith": [
+        "BP-20190883",
+        "BP-20190891"
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "fingerprintSHA256": "b1bd71e95b8c123eaafb2a691aa8b856cac4153f9e2e2774ccf53a22e704f2f9",
+          "archive": "MACKEJ-FM-2026-12-28-BATCH353-354-SOURCE.zip",
+          "status": "superseded source only"
+        }
+      ]
+    }
+  ],
+  "coordinatedReviewGroup": [
+    "BP-20190883",
+    "BP-20190891",
+    "BP-20190905"
+  ]
+}

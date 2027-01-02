@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 07/2023 public Street View, current exterior not verified",
+  "batch": 384,
+  "models": [
+    {
+      "modelId": "BP-27340937",
+      "file": "modely/BP-27340937-kamenec-3517-studie-v1.glb",
+      "version": 1,
+      "address": "Nové Dvory-Kamenec 3517, Frýdek-Místek (Frýdek)",
+      "so": "27340937",
+      "am": "27871037",
+      "bu": "BU.2233660",
+      "fingerprintSHA256": "ff1b611fd57dcb2551c93477e74edf88c0802f718ef468b324e1da1501238bb8",
+      "bytes": 839116,
+      "pivotWGS84": [
+        18.379546133303116,
+        49.68158080305034
+      ],
+      "kotvaBpv": 309.9686279296875,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.379432852965664,
+            49.681615671181675
+          ],
+          [
+            18.379453220765296,
+            49.68152655770633
+          ],
+          [
+            18.379659154346168,
+            49.68154588098456
+          ],
+          [
+            18.379639339206065,
+            49.68163502477984
+          ],
+          [
+            18.379432852965664,
+            49.681615671181675
+          ]
+        ]
+      ],
+      "areaM2": 150.6428999998951,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY – pracovní zdroj Nové Dvory-Kamenec 3517, Frýdek-Místek (Frýdek), SO27340937, BU.2233660, ADR 27871037, map OB.295291029, IoU 0.91039. Nové Dvory-Kamenec 3517 SO27340937. Veřejný pohled 07/2023 _cWCLifrlg9NquTw84BENg [49.6816305,18.3797796], h254; výběr termínů pouze 07/2023 a 10/2011. Východní fasáda nízkého domu světlá šedobéžová, dvě doložená tmavohnědá dvoudílná okna, spodní šedý pás. Tmavá tašková valba, dvě přibližné skupiny střešního zasklení a komínová hmota z ortofota. Ostatní fasády neověřené neutrální; datum 2023 není potvrzením současného vzhledu. DMP nízké okrajové návraty a výškový konflikt, explicitní PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY plus povinná revize současného exteriéru a mapové identity. Bez neověřených privátních detailů. Nativních DMP 603 paprsků: P90 všech 1.199890 m, max 5.232964 m, nízkých 40; vyšší návraty P90 0.679709 m max 1.787971 m; 6 kontrol otvorů či neprůhledných architektonických polí, 178 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-27340937-kamenec-3517-studie-v1.glb.gz",
+      "compressedSHA256": "f3ea1ade1d170a1732a877d6c381de7983270828e0f524fd99924cc5cb3c1034",
+      "mapPreflight": {
+        "status": "new",
+        "id": "OB.295291029",
+        "iou": 0.9103908559291698
+      },
+      "addressAliases": [
+        "3517"
+      ],
+      "releaseGate": "BLOCKED_3517_HISTORICAL_2023_NATIVE_HEIGHT_CURRENT_REVIEW",
+      "sourceValidationStatus": "PHOTO_HEIGHT_CONFLICT_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}

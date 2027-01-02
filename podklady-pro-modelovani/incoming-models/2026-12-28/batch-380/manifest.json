@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "source": "official WFS legal geometry/ADR and DMP/DMR .5m; 09/2025 public Street View",
+  "batch": 380,
+  "models": [
+    {
+      "modelId": "BP-20193068",
+      "file": "modely/BP-20193068-tesinska-1103-studie-v1.glb",
+      "version": 1,
+      "address": "Těšínská 1103, Frýdek-Místek (Frýdek)",
+      "so": "20193068",
+      "am": "20429061",
+      "bu": "BU.1953244",
+      "fingerprintSHA256": "52cfdce40a5f9b064b533d0ed07ebe44349363451e6711af00a943332367969d",
+      "bytes": 1202820,
+      "pivotWGS84": [
+        18.354871258542538,
+        49.68090005172932
+      ],
+      "kotvaBpv": 291.6104736328125,
+      "yaw": 0,
+      "footprintWGS84": [
+        [
+          [
+            18.354923021759216,
+            49.680955493136764
+          ],
+          [
+            18.354903738857594,
+            49.68093918224481
+          ],
+          [
+            18.354836444928253,
+            49.680974187676924
+          ],
+          [
+            18.35473307368217,
+            49.68089053569659
+          ],
+          [
+            18.354801954877278,
+            49.68085083535536
+          ],
+          [
+            18.354836220288128,
+            49.6808769943623
+          ],
+          [
+            18.354932255418024,
+            49.6808285022186
+          ],
+          [
+            18.35500567408557,
+            49.680887044585994
+          ],
+          [
+            18.354939187775926,
+            49.680921192198134
+          ],
+          [
+            18.354956834797164,
+            49.68093831536012
+          ],
+          [
+            18.354923021759216,
+            49.680955493136764
+          ]
+        ]
+      ],
+      "areaM2": 162.95239999950448,
+      "status": "pracovni_neovereno_1_1",
+      "autoImport": false,
+      "omezeni": "PARTIAL_SOURCE_ONLY – pracovní zdroj Těšínská 1103, Frýdek-Místek (Frýdek), SO20193068, BU.1953244, ADR 20429061, map BU.29274808, IoU 0.92328. Těšínská 1103, SO20193068. Veřejný pohled 09/2025 gJtc9Bkw9lAE5ZnG3uqfZQ (49.6806535,18.3547273, směr 23.35°) směrem k přilehlé samostatné L stavbě; mapa adresy a ČÚZK odpovídají. Světlá omítka, levé vystouplé štítové křídlo s dvěma úzkými okny a drobným podstřešním otvorem, ustoupené pravé křídlo se dvěma horními a dvěma spodními okny a neprůhledným hnědým polem. Veřejně viditelný prostorový dřevěný balkon se sloupky a štíhlým zábradlím, bez detailů přístupu. Nativní prolínající se střešní roviny, osm přibližně umístěných skupin střešního zasklení ověřených na ortofotu (9 kontrol ploch kvůli rozdělení v rovinách). Část průčelí zakrývá vegetace, neověřené plochy zůstávají neutrální. Bez zahrady, interiérů/provozních údajů/přístupu. Před implementací nezávislá revize nativních okrajů, balkonu a kolizí (přesah 1.04m včetně mělkého přístřešku), současných neověřených stran a zachování přesnější legacy. Nativních DMP 655 paprsků: P90 všech 0.252272 m, max 8.974037 m, nízkých 24; vyšší návraty P90 0.210976 m max 1.056076 m; 19 kontrol otvorů či neprůhledných architektonických polí, 900 tris, šest Blender renderů, nula miss/coplanar overlap. Nejde o potvrzenou shodu 1:1 ani ověření hry/FPS. NEIMPORTOVAT před nezávislou revizí aktuálních neověřených fasád, native okrajů, mapové identity a umístění; zachovat přesnější legacy. ",
+      "axes": "GLB: +X východ, +Y nahoru, −Z sever; metry.",
+      "stagedFile": "BP-20193068-tesinska-1103-studie-v1.glb.gz",
+      "compressedSHA256": "140527a8504111faaef6bb9474eaa2c85799a5eb5d241b41138d913fa97d5031",
+      "mapPreflight": {
+        "status": "new",
+        "id": "BU.29274808",
+        "iou": 0.9232783276605411
+      },
+      "addressAliases": [
+        "1103"
+      ],
+      "releaseGate": "BLOCKED_1103_BALCONY_ROOF_NATIVE_EDGE_LEGACY_REVIEW",
+      "sourceValidationStatus": "PARTIAL_SOURCE_ONLY",
+      "requiresAdjacentLegalReview": []
+    }
+  ]
+}
