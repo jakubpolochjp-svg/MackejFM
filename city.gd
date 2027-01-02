@@ -1,6 +1,7 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
 var BUILD_LABEL=String(ProjectSettings.get_setting("application/config/version")).get_slice("-",1)+" • 01.01.2027"
+var city_sites=preload("res://district_sites107.gd").new()
 var garage=preload("res://square_cars.gd").new()
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
@@ -1479,13 +1480,14 @@ func _ready():
 		by_id[row[0]]=row
 		if pinned(row) or row[1].begins_with("Zámecké nám.") or location(row).distance_to(START)<88:
 			attach_house(row,decode_house(row))
+	city_sites.install(self)
 	prioritize(START)
 	district_blocks()
 	bridges()
 	magistrat_exterior()
-	for site in ["polarka","fryda","autobus","nadrazi","vypravna","mcd","skola","penny","kb","albert","billa"]:
+	for site in ["polarka","fryda","autobus","nadrazi","vypravna","mcd","skola","penny","kb","albert","billa","richtr","kovarna","adria"]:
 		var facade=display_mesh("site_"+site,self,Vector3.ZERO)
-		facade.visibility_range_end=335. if site in ["polarka","fryda"] else 175.
+		facade.visibility_range_end=355. if site in ["polarka","fryda","richtr","kovarna","kb","mcd","nadrazi"] else 175.
 		facade.visibility_range_end_margin=15.
 	for site in ["eurobit","shell","mol","capka","parada"]:
 		var id="site_"+site
@@ -2631,6 +2633,7 @@ func toggle_frame_benchmark():
 		frame_monitor.begin_benchmark(file)
 
 func _process(dt):
+	city_sites.tick(dt,cycle.night)
 	if busy or test or shots:return
 	# Let at least one process/render opportunity show the loading label
 	# before a cold broadphase query, even with multiple physics substeps.
