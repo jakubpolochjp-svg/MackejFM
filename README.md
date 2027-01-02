@@ -1,5 +1,11 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 109 – Detail vozů na dálku
+
+Obě kombi na náměstí sdílejí ve větší vzdálenosti lehčí model z provozu. Karoserie s koly se přepíná najednou kolem 46 metrů s pěti metry rezervy proti přeskakování. Kolizní tvary, odpružení a detail při řízení se nemění. Zjednodušený model má méně detailní kola a světla.
+
+Měření přes Godot 4.7.2 Compatibility, 1280 × 720, softwarový OpenGL, bez stínů a dopravy. Ve vzdálenosti 9 a 35 m zůstává na obě auta 127 204 trojúhelníků a 22 vykreslovacích volání. V 78 a 145 m se počet snížil na 11 112 a 2. V celé scéně v 78 m klesl počet primitiv z 1 169 953 na 1 053 861, v 145 m z 1 270 629 na 1 154 537. Měření počtu primitiv neudává FPS. Skript `tools/benchmark_car_lod.gd` používá cestu k existující složce v proměnné FM_VISUAL_QA. Snímky pro porovnání jsou ve zdrojové větvi v godot/screenshots/109.
+
 ## 108 – Rychlejší simulace aut a chodců
 
 Pozice pro výpočet rozestupů a kolizí se načtou jednou na začátku kroku. Po každém pohybu auta se poloha ihned aktualizuje pro další řidiče. Chodci sdílejí předem připravené rotace kostí. Počet lidí, aut a četnost aktualizací zůstaly stejné.
