@@ -1,5 +1,13 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 112 – Vykreslování mostů po úsecích
+
+Mostovky a nosníky jsou rozdělené do 60 částí. Kamera může vynechat celé vzdálené úseky. Herní kolize, tunel, materiály a všech 75 261 trojúhelníků zůstávají stejné. Pokud se změní zdrojový model, hra načte původní celek do nového sestavení dílů přes `python tools/build_bridge_sections.py` s NumPy.
+
+Osm denních záběrů v testu `tools/benchmark_districts.gd` se shoduje po pixelech s verzí 111. Součet počtů primitiv klesl z 2 457 624 na 2 191 382 (−10,8 %), počet volání vzrostl z 1 159 na 1 163. Na rampě u Frýdy klesl počet primitiv z 227 117 na 181 986 při pěti voláních navíc. Měřeno v Godotu 4.7.2 Compatibility, 960 × 540 v režimu Výkon bez dopravy a stínů. Tyto počty nepředpovídají FPS na Windows. Snímky jsou ve zdrojové větvi v godot/screenshots/112.
+
+V dodatečném testu se stíny `tools/render_bridge_sections.gd` se tři ze čtyř záběrů shodovaly po pixelech. V tunelu se 52 pixelů lišilo nejvýše o 6 z 255 v kanálu. V pohledu zpod estakády klesl počet primitiv z 263 779 na 251 052 a přibylo 33 volání. Místní přínos proto závisí i na ovladači a CPU.
+
 ## 111 – Podloubí na náměstí Svobody a Tržní
 
 Podél západního podloubí, u spojnice Tržní 24 a u šesti vstupů na východě a jihu pokračuje kamenná dlažba. Doplňuje asi 785 m² povrchu bez změny původního polygonu náměstí, výškového modelu a kolizí. Vstupy a pěší trasa vycházejí z podkladů původního HTML modelu a polohy chodníku v roads.fm. Šířka u zadních stěn i vzhled kamenných desek jsou odhady.
