@@ -12,6 +12,7 @@ var library
 var facade
 var overview
 var owner_collision_records={}
+var owner_ids_by_block={}
 
 func initialize(loader,region,material):
 	library=loader
@@ -55,6 +56,7 @@ func initialize(loader,region,material):
 	for rec in JSON.parse_string(FileAccess.get_file_as_string("res://world/suburbs.fm")):
 		var parts=rec[0].split("_")
 		populated[Vector2i(int(parts[1]),int(parts[2]))]=rec[0]
+		owner_ids_by_block[rec[0]]=rec[1]
 
 func height(x,z):
 	var u=clampf((x+1070)*.5,0,3199.999)
@@ -101,14 +103,23 @@ func poll():
 		for row in records:slots[int(row.slot)]=true
 		var arrays=m.mesh.surface_get_arrays(0);var v:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX];var ix:PackedInt32Array=arrays[Mesh.ARRAY_INDEX];var own:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV2]
 		assert(own.size()==v.size() and m.mesh.get_surface_count()==1)
-		var retained=PackedVector3Array();var removed=0
+		var retained=PackedVector3Array();var removed=0;var seen_slots={}
 		for i in range(0,ix.size(),3):
 			var slot=int(own[ix[i]].x)
 			assert(slot==int(own[ix[i+1]].x) and slot==int(own[ix[i+2]].x))
-			if slots.has(slot):removed+=1;continue
+			if slots.has(slot):removed+=1;seen_slots[slot]=true;continue
 			retained.append(v[ix[i]]);retained.append(v[ix[i+1]]);retained.append(v[ix[i+2]])
-		assert(removed>0 and not retained.is_empty())
-		var hull=ConcavePolygonShape3D.new();hull.set_faces(retained);collision.shape=hull
+		assert(removed>0 and seen_slots.size()==slots.size() and slots.size()==records.size())
+		if retained.is_empty():
+			# A complete sole/multi-owner block may use only the verified source
+			# colliders. Never drop a remaining unaccounted cadastral owner.
+			var replaced=[]
+			for row in records:replaced.append(row.mapId)
+			replaced.sort()
+			var expected:Array=owner_ids_by_block[id].duplicate();expected.sort()
+			assert(replaced==expected and removed*3==ix.size(),String(id))
+		else:
+			var hull=ConcavePolygonShape3D.new();hull.set_faces(retained);collision.shape=hull
 		for row in records:
 			var payload=FileAccess.get_file_as_bytes("res://world/"+row.file)
 			assert(library.inline_key(payload)=="inline:"+String(row.sha256))
@@ -123,8 +134,12 @@ func poll():
 		if id=="suburb_27_18":
 			assert(not owner_collision_records.has(id))
 			collision.shape=m.mesh.create_trimesh_shape()
-	collision.shape.backface_collision=true
-	body.add_child(collision)
+	if collision.shape!=null:
+		collision.shape.backface_collision=true
+		body.add_child(collision)
+	else:
+		assert(owner_collision_records.has(id) and not SITE_RANGES.has(id))
+		collision.free()
 	add_child(body)
 	live[cell]=body
 
