@@ -1,5 +1,12 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 139 – Anenská 220–226: sedm částí jednoho bloku
+
+Atomic import celého sedmidílného bloku v Místku, bez náhrady jiných již detailních domů. Společný geodetický posun +0,174 m X a −0,309 m Z, jedna absolutní Bpv výšková základna, šest právních společných hran. Postshift právní IoU 99,880–99,948 %, společné střešní plochy podle nativní 2024 DMP OK 0,5 m (P90 společné terasy 0,181 m). Částečný vzhled podle veřejných leteckých snímků města z roku 2023; současný uliční vzhled, zadní fasády a skutečný rytmus otvorů nejsou doložené, zůstává pracovní herní aproximace. Nikoli aktuální zaměření ani přesné uliční fotografie. Původní zdrojové gates a nedoložené neutrální strany ponechány.
+
+13 828 trojúhelníků ve vysokém i vzdáleném detailu, 78 texturovaných povrchů; původní source GLB zachovány. Fyzika a viditelnost celé skupiny jsou atomické, náhrady původních objemů v třech blocích přesně identifikované. Godot 4.7.2: 99 střešních paprsků max. chyba 0,011 mm, 7 skutečně blokovaných chůzí a 14 volných 13,5m průchodů, 140 ostatních kolizních trojúhelníků zachováno přesně; navíc 48 skutečných párových paprsků přes šest společných hran se správnými kolizními vlastníky, největší výškový rozdíl 0,412 mm. Test návratu a odpojení celé skupiny prošel. Vizuální ověření syntetickými kamerami (nejde o zdrojové pozice snímků). Katalog 1 306 detailních modelů; 487/701 zdrojových DOT ID.
+
+
 ## 138 – Josefa Hory 529
 
 Samostatná pracovní herní adaptace DOT: doložený částečný veřejný exteriér 2025, nezávislý WFS půdorys a nativně měřená střecha. Postshift střešní IoU 99,930 %, 400 trojúhelníků ve vysokém i vzdáleném detailu, 10 texturovaných povrchů; původní zdrojový gate a nedoložené neutrální strany zachovány. Kolokální numerická zjednodušení pouze ve stínové proxy, bezpečný původní plošný/triangulační limit splněn. Josefa Hory 147/512, Jiráskova 367 a 516 zůstávají HOLD (stínová síť, skutečná blokovaná chůze). Katalog 1 299 detailních modelů; 480/701 zdrojových DOT ID.
