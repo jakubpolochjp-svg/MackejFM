@@ -1,5 +1,12 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 107 – Estakáda, Polárka, Slezská a Nádražní
+
+- Čtyři větve estakády u Frýdy mají na volných okrajích svodidla se zábradlím a kolizemi. V místech připojení zůstává průjezd.
+- Pod střechou Polárky po setmění pomalu mění barvu a pulzuje světelný pás. U Frýdy je upravený McDonald’s s terasou. Na J. Božana se vracejí detaily Kovárny z webové verze. Adria Burger’s je na Slezské 3201, pozice výlohy na domě je odhad.
+- Hotel Richtr, Komerční banka a výpravní budova mají vlastní prostorové exteriéry na mapových půdorysech. Jde o aproximace podle fotografií. Kolize zůstávají na hlavních objemech, drobné prvky a přístřešky nemají samostatné kolize.
+- Obrazové předlohy pro modelování jsou [nádraží](https://g.denik.cz/71/95/ostrava-frydek-mistek-vlak-policie-nadrazi202204-02.jpg), [KB](https://d48-a.sdn.cz/d_48/c_img_oV_A/naUHOyYNpBsBluVlCEeAtt/534b.jpeg), [hotel](https://www.hotel-richtr.cz/) a [McDonald’s](https://fm.denik.cz/zpravy_region/lide-frydek-mistek-dockali-mcdonalds-opet-otevrel-restaurace-2025.html). Fotografie nejsou součástí hry.
+
 ## 106 – Dvě auta na náměstí
 
 - Klávesou E nastoupíš do bližšího auta. Olivová elektrická varianta má rychlejší rozjezd a vlastní zvuk. U benzínového auta uslyšíš řazení pěti stupňů, na displeji se zobrazí D1 až D5. Obě auta mají bílé couvačky, o 15 % větší rejd a při brzdění mezerníkem v zatáčce o 10 % vyšší cílový úhel smyku. Samostatný driftovací speciál má vlastní nastavení.

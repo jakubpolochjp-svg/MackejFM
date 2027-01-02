@@ -1,7 +1,7 @@
 """Export fuel stations and Jana Čapka, or shopping fronts and the KB entrance with --stores."""
 import argparse,pathlib,json,threading,functools,http.server
 from playwright.sync_api import sync_playwright
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--legacy-dir',type=pathlib.Path,required=True);parser.add_argument('--chromium',type=pathlib.Path,required=True);parser.add_argument('--native',action='store_true');parser.add_argument('--civic',action='store_true');parser.add_argument('--stores',action='store_true');args=parser.parse_args();kind='native' if args.native else 'civic' if args.civic else 'stores' if args.stores else 'sites';root=args.legacy_dir.resolve();html=(root/'Frydek-Mistek.html').read_text();marker='try {boot();} catch(error){fmLoadingFailure(error);}'
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--legacy-dir',type=pathlib.Path,required=True);parser.add_argument('--chromium',type=pathlib.Path,required=True);parser.add_argument('--bozana',action='store_true');parser.add_argument('--native',action='store_true');parser.add_argument('--civic',action='store_true');parser.add_argument('--stores',action='store_true');args=parser.parse_args();kind='bozana' if args.bozana else 'native' if args.native else 'civic' if args.civic else 'stores' if args.stores else 'sites';root=args.legacy_dir.resolve();html=(root/'Frydek-Mistek.html').read_text();marker='try {boot();} catch(error){fmLoadingFailure(error);}'
 # Recover batches normally deferred to the HTML chunk renderer.
 marker_batch='if(arrEligible(material))ARR.pool.push'
 assert html.count(marker_batch)==1
@@ -58,6 +58,23 @@ hook='''try {
   });}
   window.MAG_DONE=true;console.info('MAG_CAPTURE_DONE',window.MAG_EXPORT.length);
 }catch(e){window.MAG_ERROR=String(e.stack||e);window.MAG_DONE=true;console.error(e)}'''
+if args.bozana:
+ hook=hook[:hook.index('  if(!window.captureShops)')]+"""
+  const kovarna=BOZ.find(b=>b.osm===91708451);
+  BOZ.splice(0,BOZ.length,kovarna);
+  t3OwnerScope=(key,fn)=>fn();
+  t3Flush=()=>{
+    for(const [color,boxes] of T3.box)for(const [x,y,z,ry,w,h,d] of boxes){
+      const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color}));
+      o.position.set(x,y,z);o.rotation.y=ry;scene.add(o);
+    }
+    for(const [x,y,z,ux,uz,w,h] of T3.glass){
+      const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,.025),new THREE.MeshLambertMaterial({color:0x324d55}));
+      o.position.set(x,y,z);o.rotation.y=Math.atan2(-uz,ux);scene.add(o);
+    }
+  };
+  exportSite('kovarna',()=>bozInit());
+  """+hook[hook.index('scene.updateMatrixWorld(true);'):]
 if args.native:
  html=html.replace("// Anenska: remove","const originalBuildings=data.buildings.slice(); // Anenska: remove",1)
  hook=hook[:hook.index('  if(!window.captureShops)')]+"""
@@ -84,5 +101,5 @@ handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(roo
 with http.server.ThreadingHTTPServer(('127.0.0.1',0),handler) as server, sync_playwright() as pw:
  threading.Thread(target=server.serve_forever,daemon=True).start()
  browser=pw.chromium.launch(executable_path=str(args.chromium.resolve()),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-gpu-sandbox'])
- page=browser.new_page(viewport={'width':960,'height':540});page.on('console',lambda msg:print('CONSOLE',msg.type,msg.text[:350],flush=True) if msg.type in ('error','warning') or 'MAG' in msg.text else None);page.on('pageerror',lambda err:print('PAGEERROR',str(err),flush=True));page.goto(f'http://127.0.0.1:{server.server_port}/'+patched.name,wait_until='load',timeout=150000);page.wait_for_function('window.MAG_DONE===true',timeout=180000);error=page.evaluate('window.MAG_ERROR||null');summary=page.evaluate('window.MAG_EXPORT.map(m=>({faces:m.ix.length/3,vertices:m.p.length/3,color:m.color,transparent:m.transparent,mapSize:m.map?.length||0}))');print('ERROR',error,'groups',len(summary),'faces',sum(m['faces'] for m in summary),flush=True);assert error is None and (len(summary)>=15 if args.native else len(summary)==(2 if args.civic else 67 if args.stores else 256))
+ page=browser.new_page(viewport={'width':960,'height':540});page.on('console',lambda msg:print('CONSOLE',msg.type,msg.text[:350],flush=True) if msg.type in ('error','warning') or 'MAG' in msg.text else None);page.on('pageerror',lambda err:print('PAGEERROR',str(err),flush=True));page.goto(f'http://127.0.0.1:{server.server_port}/'+patched.name,wait_until='load',timeout=150000);page.wait_for_function('window.MAG_DONE===true',timeout=180000);error=page.evaluate('window.MAG_ERROR||null');summary=page.evaluate('window.MAG_EXPORT.map(m=>({faces:m.ix.length/3,vertices:m.p.length/3,color:m.color,transparent:m.transparent,mapSize:m.map?.length||0}))');print('ERROR',error,'groups',len(summary),'faces',sum(m['faces'] for m in summary),flush=True);assert error is None and (len(summary)>50 if args.bozana else len(summary)>=15 if args.native else len(summary)==(2 if args.civic else 67 if args.stores else 256))
  (root/f'{kind}-capture-summary.json').write_text(json.dumps(summary,indent=2));(root/f'{kind}-capture.json').write_text(json.dumps(json.loads(page.evaluate('JSON.stringify(window.MAG_EXPORT)')),separators=(',',':')));browser.close()

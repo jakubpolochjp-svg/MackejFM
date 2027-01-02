@@ -87,6 +87,38 @@ for road,sign,ids in [(s,1,['38054341','38068388']),(n,-1,['38068386','38054514'
         for j in range(len(b)-1):
             collision.extend([b[j],b[j+1],b[j]+1.21*up,b[j]+1.21*up,b[j+1],b[j+1]+1.21*up])
 
+# Exposed slip-road edges. Leave the merge tapers, landings and
+# crossings clear, including the 8.25 m through-lane connection above.
+ramp_ids=['38054341','38068388','38068386','38054514']
+samples={}
+for key in ramp_ids:
+    axis=route(key)
+    samples[key]=[]
+    for side in (-1,1):
+        across=side*right(axis)
+        edge=axis+2.52*across
+        good=np.ones(len(axis),bool)
+        for other,width in [(s,8.5),(n,8.5)]+[(route(j),2.95) for j in ramp_ids if j!=key]:
+            diff=edge[:,None,:]-other[None,:,:]
+            good&=~((np.linalg.norm(diff[:,:,[0,2]],axis=2)<width)&(np.abs(diff[:,:,1])<2.8)).any(1)
+        good[:3]=False
+        good[-3:]=False
+        valid=np.flatnonzero(good)
+        for run in np.split(valid,np.where(np.diff(valid)>1)[0]+1):
+            if len(run)<6:continue
+            a=edge[run]
+            normal=across[run]
+            beam(a,normal,-.06,.14,.12,concrete)
+            beam(a-.075*normal,normal,.46,.74,.055,[.43,.49,.5])
+            for h in (.84,1.10):beam(a,normal,h,h+.055,.035,rail)
+            for j in sorted(set(range(0,len(run),2))|{len(run)-1}):
+                beam(np.array([a[j]-.04*normal[j],a[j]+.04*normal[j]]),np.cross(up,normal[j]),.12,1.15,.043,rail)
+            for u,v in zip(a,a[1:]):
+                collision.extend([u,v,v+1.15*up,u,v+1.15*up,u+1.15*up])
+            for i in run[2:-2:6]:
+                samples[key].append([axis[i].tolist(),edge[i].tolist()])
+    assert len(samples[key])>8
+(pack.out/'ramp_checks.fm').write_text(json.dumps(samples,separators=(',',':')))
 pack.write('fryda_bridge.fm',[(verts,None,colors,np.zeros((len(verts),2)),np.arange(len(verts)),b'')])
 (pack.out/'fryda_bridge_collision.fm').write_bytes(np.array(collision,dtype='<f4').tobytes())
 print('triangles',len(verts)//3,len(collision)//3,'length',np.linalg.norm(np.diff(mid,axis=0),axis=1).sum())
