@@ -1,5 +1,11 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 132 – Nádraží a osvětlené výlohy
+
+Pod přístřeškem hlavního vstupu do stanice Frýdek-Místek jsou hodiny podle herního času, stropní světla a tabule napojená na herní vlak. Když souprava stojí ve Frýdku, odpočet ukazuje zbývající sekundy do odjezdu do Dobré. Zobrazuje se také odjezd, pobyt v Dobré a návrat vlaku. Konstrukce a rozmístění prvků jsou herní návrh podle existujícího modelu. Tabule nečerpá data z reálného jízdního řádu.
+
+Původní geometrie má 433 prosklených sestav. Patří sem nádraží (132), hotel Richtr (93), Komerční banka (136), McDonald’s (58) a Kovárna (14). Světlo respektuje rámy, oblouky a horní části oken. Samostatné firemní nápisy včetně Adria Burger’s po setmění svítí. Mapování oken generuje tools/build_landmark_glass.py ze stejných panelů jako tools/build_landmarks107.py. Při změně zdrojového souboru se použije původní materiál. Večerní pohledy jsou ve zdrojích v godot/screenshots/132.
+
 ## 131 – Fasády, večerní město a návraty do centra
 
 Označená okna z původních modelů HTML a okna vzdálených domů odrážejí barvy oblohy a slunce podle pohledu. Jde o výpočet v materiálu bez další kamery, takže ve skle neuvidíš přesné zrcadlení okolních domů. Místnosti se za soumraku postupně rozsvěcují. Špalety vzdálených domů mají jemné stínování. Ve vyšší kvalitě používají blízké barevné fasády sdílenou texturu omítky. Samostatné texturované modely bez označení skla zůstávají beze změny. Blízké lampy mají společnou vrstvu světelné záře bez nových světelných zdrojů.
