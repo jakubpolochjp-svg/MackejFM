@@ -615,6 +615,19 @@ func decode_house(row):
 func build_house(row):
 	prepared=decode_house(row)
 
+var house_cache=preload("res://house_cache.gd").new()
+
+func restore_house(row):
+	var body=house_cache.take(row[0])
+	if not body:return false
+	body.visible=true
+	body.get_child(0).lod_bias=.65 if economy and row[0]!="BU.29274925" else 1.
+	register_house(row,body)
+	return true
+
+func load_house_now(row):
+	if not restore_house(row):attach_house(row,decode_house(row))
+
 var wall_occlusion=preload("res://wall_occlusion.gd").new()
 func attach_house(row,result):
 	var body=StaticBody3D.new()
@@ -651,6 +664,9 @@ func attach_house(row,result):
 		shape(body,hull,Vector3.ZERO)
 	if row[0]=="BU.29274919":
 		body.add_child(preload("res://zamecke_1257_door.gd").create(result[0][0][0],assets.plaster))
+	register_house(row,body)
+
+func register_house(row,body):
 	add_child(body)
 	resident[row[0]]=body
 	if pair_members(row[0]).is_empty():replace_block(row,true)
@@ -688,7 +704,7 @@ func prioritize(point):
 		var row=by_id[key]
 		if location(row).distance_squared_to(focus)>218*218 and not pinned(row):
 			replace_block(row,false)
-			resident[key].queue_free()
+			house_cache.remember(key,resident[key],focus)
 			resident.erase(key)
 			refresh_pair_visibility(key)
 	house_index.select_nearby(focus,resident,pending,queue)
@@ -718,9 +734,16 @@ func stream(point):
 		prepared=[]
 		pending=[]
 		worker=-1
-	if not queue.is_empty():
-		pending=queue.pop_front()
-		worker=WorkerThreadPool.add_task(build_house.bind(pending))
+	if queue.is_empty():return
+	# Keep the worker fed after a cheap cache hit. Limit main-thread work.
+	var started=Time.get_ticks_usec()
+	for i in 3:
+		var next=queue.pop_front()
+		if not restore_house(next):
+			pending=next
+			worker=WorkerThreadPool.add_task(build_house.bind(pending))
+			return
+		if queue.is_empty() or Time.get_ticks_usec()-started>=500:return
 
 func _notification(what):
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and not busy and not test and not shots:
@@ -728,6 +751,7 @@ func _notification(what):
 		if frame_monitor.recording:frame_monitor.stop_benchmark()
 
 func _exit_tree():
+	house_cache.clear()
 	if worker!=-1:WorkerThreadPool.wait_for_task_completion(worker)
 
 var block_material=ShaderMaterial.new()
@@ -760,7 +784,9 @@ func district_blocks():
 			mask.fill(Color(.5,.5,.5))
 		mask.convert(Image.FORMAT_R8)
 		mask.generate_mipmaps()
-		block_material.set_shader_parameter(key,ImageTexture.create_from_image(mask))
+		var finish=ImageTexture.create_from_image(mask)
+		block_material.set_shader_parameter(key,finish)
+		if key=="plaster_grain":assets.plaster.set_shader_parameter(key,finish)
 	var records=JSON.parse_string(FileAccess.get_file_as_string("res://world/blocks.fm"))
 	var base_sources={}
 	if FileAccess.file_exists("res://world/zamecke_retail_collisions.fm"):
@@ -1570,6 +1596,7 @@ func _ready():
 	streetlights.initialize(self)
 	for position in mistek_square.heritage_lamps:streetlights.register_heritage(position)
 	nature()
+	streetlights.setup_halos(cycle.lamps)
 	add_child(car)
 	car.collision_mask=3
 	add_child(player)
@@ -1611,6 +1638,7 @@ func _ready():
 	shape(player,capsule,Vector3.UP*.89)
 	player.add_child(avatar)
 	prepare_avatar()
+	cycle.blocks=block_material
 	cycle.initialize(camera,sun,assets.plaster,car,chassis)
 	garage.initialize(self)
 	car.add_child(motorcycle)
@@ -2282,6 +2310,7 @@ func _unhandled_input(e):
 
 func quality(low):
 	block_material.set_shader_parameter("finishes",not low)
+	assets.plaster.set_shader_parameter("finishes",not low)
 	economy=low
 	for id in resident:
 		if id!="BU.29274925":resident[id].get_child(0).lod_bias=.65 if low else 1.
@@ -2819,7 +2848,7 @@ func prepare_still(point):
 	prioritize(point)
 	terrain.flush_still()
 	while not east.todo.is_empty():east.poll()
-	for row in queue:attach_house(row,decode_house(row))
+	for row in queue:load_house_now(row)
 	flush_mask()
 	queue.clear()
 

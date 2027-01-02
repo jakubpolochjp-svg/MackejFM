@@ -218,6 +218,7 @@ func update_lights(point,night,economy):
 			light.light_color=Color("edf1e8") if high else Color("ffd19a")
 			light.spot_range=28. if high else 16.
 			light.light_energy=night*(17.0 if high else 8.6)*(1.-smoothstep(36,69,point.distance_to(light.position)))
+	sync_halos(point,night)
 
 
 # Reuse the same bounded night-light pool for the four historical plaza lamps.
@@ -225,3 +226,46 @@ func register_heritage(point:Vector3):
 	var key=cell(point)
 	if not cells.has(key):cells[key]=[]
 	cells[key].append(point)
+
+# One draw for the nearby lamp lenses, reusing the existing light selection.
+var halos:MultiMeshInstance3D
+var historic_points:PackedVector3Array
+
+func setup_halos(lanterns):
+	for lamp_node in lanterns:historic_points.append(lamp_node.position+Vector3.UP*.06)
+	var quad=QuadMesh.new()
+	quad.size=Vector2(2.2,2.2)
+	var effect=ShaderMaterial.new()
+	effect.shader=preload("res://lamp_haze.gdshader")
+	quad.material=effect
+	var batch=MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.use_colors=true
+	batch.mesh=quad
+	batch.instance_count=units.size()+historic_points.size()
+	batch.visible_instance_count=0
+	halos=MultiMeshInstance3D.new()
+	halos.multimesh=batch
+	halos.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	halos.extra_cull_margin=1.5
+	add_child(halos)
+
+func sync_halos(point,night):
+	if halos==null:return
+	var batch=halos.multimesh
+	var used=0
+	if night>.01:
+		for pos in historic_points:
+			if point.distance_squared_to(pos)>64.*64.:continue
+			batch.set_instance_transform(used,Transform3D(Basis.IDENTITY,pos))
+			batch.set_instance_color(used,Color(1.,.69,.32,night))
+			used+=1
+		for i in selected.size():
+			var source=units[i]
+			var color=source.light_color
+			color.a=night*(1.-smoothstep(36.,69.,point.distance_to(source.position)))
+			batch.set_instance_transform(used,Transform3D(Basis.IDENTITY,source.position))
+			batch.set_instance_color(used,color)
+			used+=1
+	batch.visible_instance_count=used
+	halos.visible=used>0

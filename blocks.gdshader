@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://city_glass.gdshaderinc"
 uniform float night=0.;
 varying float replacement_slot;
 varying vec2 finish_uv;
@@ -40,7 +41,7 @@ void fragment(){
 		}
 	}
 	float pane=0.;
-	float glow=0.;
+	vec3 glass_light=vec3(0.);
 	if(UV.x>=0.){
 		vec2 repeat_uv=fract(UV);
 		vec2 aa=clamp(fwidth(UV),vec2(.007),vec2(.16));
@@ -50,20 +51,28 @@ void fragment(){
 		vec2 inner=smoothstep(vec2(.23,.26)-aa,vec2(.23,.26)+aa,d);
 		pane=(1.-inner.x)*(1.-inner.y)*step(.15,UV.y)*smoothstep(.0,.025+aa.x,d.x);
 		// A complete window has one seed; no world-grid divisions inside it.
-		float lit=fract(dot(floor(UV),vec2(.39,.73)));
-		glow=pane*night*step(.67,lit);
+		float seed=fract(dot(floor(UV),vec2(.391,.733))+replacement_slot*.217+dot(COLOR.rgb,vec3(.61,.79,.27)));
 		float sill=(1.-smoothstep(.26,.31,d.x))*(1.-smoothstep(.009,.028,abs(repeat_uv.y-.226)))*step(.15,UV.y);
 		float lintel=(1.-smoothstep(.25,.28,d.x))*(1.-smoothstep(.012,.065,abs(repeat_uv.y-.803)));
 		base*=1.-.24*lintel*detail;
 		base=mix(base,vec3(.74,.72,.67),max(frame,sill*detail));
 		pane*=1.-.84*detail*(1.-smoothstep(.007,.018+aa.y,abs(repeat_uv.y-.645)));
 		base=mix(base,mix(vec3(.12,.17,.22),vec3(.31,.38,.43),repeat_uv.y),pane);
+		// Inset glazing and a narrow contact shadow under each sill.
+		float shade=(1.-smoothstep(.0,.08,repeat_uv.x-.27))*pane;
+		shade=max(shade,pane*smoothstep(.68,.80,repeat_uv.y));
+		float below=(1.-smoothstep(.23,.30,d.x))*smoothstep(.14,.22,repeat_uv.y)*(1.-step(.223,repeat_uv.y));
+		base*=1.-detail*(.28*shade+.22*below);
 		base*=mix(.58,1.,smoothstep(.05,.13,UV.y));
+		if(pane>.001){
+			vec3 ray=mat3(INV_VIEW_MATRIX)*reflect(-VIEW,n);
+			glass_light=pane*(city_reflection(ray,dot(n,VIEW),night)*detail+room_light(seed,repeat_uv.y,0.,detail));
+		}
 	}else{
 		// No fake stripes across solid gables, roof planes or blank facades.
 		base*=.97;
 	}
 	ALBEDO=base;
 	ROUGHNESS=mix(.91,.28,pane);
-	EMISSION=vec3(.46,.29,.135)*glow;
+	EMISSION=glass_light;
 }

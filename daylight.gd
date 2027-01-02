@@ -11,6 +11,7 @@ var rear
 var env:Environment
 var sun:DirectionalLight3D
 var windows:ShaderMaterial
+var blocks:ShaderMaterial
 
 func initialize(camera,light,glass,car,body):
 	env=camera.environment
@@ -80,7 +81,14 @@ func set_hour(value):
 	sky.set_shader_parameter("solar",sun.basis.z)
 	sun.light_energy=lerpf(.065,.38,day)*(1.-gold*.26)
 	sun.light_color=Color("849fec").lerp(Color("ffe1bc"),day).lerp(Color("ff9f56"),gold)
-	windows.set_shader_parameter("night",night)
+	for glass in [windows,blocks]:
+		if glass==null:continue
+		glass.set_shader_parameter("night",night)
+		glass.set_shader_parameter("evening",1.-smoothstep(-.13,.21,elevation))
+		glass.set_shader_parameter("glass_horizon",haze)
+		glass.set_shader_parameter("glass_zenith",Color("061028").lerp(Color("195589"),day))
+		glass.set_shader_parameter("glass_sun",sun.basis.z)
+		glass.set_shader_parameter("glass_sun_color",sun.light_color)
 	bulb_material.albedo_color=Color("fff1ba")
 	for lamp in lamps:
 		lamp.visible=night>.015
