@@ -1755,3 +1755,9 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - 137: Jiřího Mahena 298 a Nové Dvory-Hlíny 3666; kolineární redukce stínové proxy, zachovaná přesná fyzika.
 
 - 138: Josefa Hory 529; ostatní čtyři kandidáti ponecháni mimo hru kvůli nevyhovující stínové či fyzikální kontrole.
+
+- 139: Anenská 220–226, sedm částí jednoho bloku se společným Bpv, atomickou viditelností a 48 skutečnými párovými paprsky přes šest spojů.
+
+- 139b: Vizuální QA odhalila nepřijatelně holou dlouhou zadní stranu; na nedoložených vnějších plochách zachován původní herní placeholder s původním shaderem a UV, ne vydáván za aktuální fasádu.
+
+- 140: sedm částí Anenské 220–226 schváleno po 24 shodných skutečných pohledech; Třanovského 2397/2398 a Janáčkova 183 odloženy kvůli vizuální regresi nedoložených stěn.
