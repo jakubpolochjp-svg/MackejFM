@@ -915,9 +915,8 @@ func bridges():
 	connection.name="FrydaBridge"
 	connection.collision_layer=5
 	add_child(connection)
-	var span=display_mesh("fryda_bridge",connection,Vector3.ZERO)
-	span.visibility_range_end=520.
-	span.visibility_range_end_margin=30.
+	var sections=preload("res://bridge_sections.gd").new()
+	sections.install(self,"fryda_bridge",connection)
 	var deck_shape=ConcavePolygonShape3D.new()
 	deck_shape.backface_collision=true
 	deck_shape.set_faces(FileAccess.get_file_as_bytes("res://world/fryda_bridge_collision.fm").to_vector3_array())
@@ -948,9 +947,9 @@ func bridges():
 	# Preserve original physics; isolate the exact lower tunnel draw
 	# surface so local lamps do not compete with distant bridge lights.
 	deck.hide()
-	var deck_outer=display_mesh("rubik81_deck_outer" if north_repair else "rubik54_deck_outer",self,Vector3.ZERO);deck_outer.material_override=mat;deck_outer.name="rubik54_deck_outer"
+	sections.install(self,"rubik81_deck_outer" if north_repair else "rubik54_deck_outer",self,mat)
 	var deck_tunnel=display_mesh("rubik54_deck_tunnel",self,Vector3.ZERO);deck_tunnel.material_override=mat
-	var girder=display_mesh("rubik81_adjusted_girders" if north_repair else "rubik_adjusted_girders",self,Vector3.ZERO);girder.name="rubik_adjusted_girders"
+	sections.install(self,"rubik81_adjusted_girders" if north_repair else "rubik_adjusted_girders",self)
 	# The precise upper plate exported from the existing HTML source, rather
 	# than overlapping interpolated ribbons. Original lower deck remains.
 	var plate=StaticBody3D.new();plate.name="RubikLegacyPlate";plate.collision_layer=5;add_child(plate)
