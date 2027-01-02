@@ -17,10 +17,15 @@ func run():
 	# Keep this regression isolated from the independently tested new cross-seam loop.
 	if game.reast_population.ready:game.life.disable_population("reast")
 	var data=game.south_population
+	# The original network is extended by the Rubik junction before district routes.
+	var base_cars=242+14
+	var base_walks=2152+4
+	assert(game.life.rubik_route_begin==242 and game.life.base_lane_count==base_cars)
+	assert(game.life.rubik_walk_rows.size()==4 and game.life.base_path_count==base_walks)
 	assert(game.south_ready and game.south_buildings_ready and data.ready)
 	assert(data.tree_rows.size()==259 and data.vehicle_routes.size()==3 and data.pedestrian_routes.size()==15)
-	assert(game.life.lanes.size()==242+3+(game.west_population.vehicle_routes.size() if game.west_population.ready else 0)+(game.westnorth_population.vehicle_routes.size() if game.westnorth_population.ready else 0))
-	assert(game.life.paths.size()==2152+15+(game.west_population.pedestrian_routes.size() if game.west_population.ready else 0)+(game.westnorth_population.pedestrian_routes.size() if game.westnorth_population.ready else 0)+(game.riviera_population.pedestrian_routes.size() if game.riviera_population.ready else 0))
+	assert(game.life.lanes.size()==base_cars+3+(game.west_population.vehicle_routes.size() if game.west_population.ready else 0)+(game.westnorth_population.vehicle_routes.size() if game.westnorth_population.ready else 0))
+	assert(game.life.paths.size()==base_walks+15+(game.west_population.pedestrian_routes.size() if game.west_population.ready else 0)+(game.westnorth_population.pedestrian_routes.size() if game.westnorth_population.ready else 0)+(game.riviera_population.pedestrian_routes.size() if game.riviera_population.ready else 0))
 	var positions={}
 	for row in data.tree_rows:
 		var p=Vector2(row[0],row[1])-game.south.SOURCE_ORIGIN
@@ -143,11 +148,11 @@ func run():
 		for ref in game.life.car_zones:assert(game.life.car_zones[ref]=="west")
 		for ref in game.life.person_zones:assert(game.life.person_zones[ref]=="west")
 		game.life.disable_population("west")
-	assert(game.life.lanes.size()==242 and game.life.paths.size()==2152)
+	assert(game.life.lanes.size()==base_cars and game.life.paths.size()==base_walks)
 	for refs in game.life.cars_at.values():
-		for ref in refs:assert(ref.x<242)
+		for ref in refs:assert(ref.x<base_cars)
 	for refs in game.life.people_at.values():
-		for ref in refs:assert(ref.x<2152)
+		for ref in refs:assert(ref.x<base_walks)
 	if OS.get_environment("SOUTH_LIFE_TRACE")!="":
 		var out=FileAccess.open(OS.get_environment("SOUTH_LIFE_TRACE"),FileAccess.WRITE)
 		out.store_string(JSON.stringify({"vehicleLoops":trace,"trunks":trunks,"peakCars":peak_cars,"peakPeople":peak_people,"loopProgress":loop_progress,"checks":checks,"ticks":ticks}));out.close()
