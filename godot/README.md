@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 141 – Mikoláše Alše, Na Výsluní a Bedřicha Václavka
+
+Šest nových herních adaptací starších zdrojových studií: Mikoláše Alše 2880, Na Výsluní 2794/2792/2790/2795 a Bedřicha Václavka 2069. Původní manifesty zaznamenaly veřejné kamery září 2025, ověřená čitelná čísla nebo přesné právní pořadí a azimuty. Pět nezávisle znovu vypočtených prvních mapových paprsků pro každou studii zasáhlo právě příslušnou mapovou budovu; nejde o původní přesný WFS fotopaprskový protokol. Nativní DMP P90 pod 0,5 m, právní WFS a původní zdrojové gates zachovány, nedoložené strany neutrální. 2 040 trojúhelníků ve vysokém i vzdáleném detailu, 67 texturovaných povrchů; původní geometrie beze změny. Fyzika: 23 skutečných střešních paprsků, max. chyba 0,007 mm, šest blokovaných chůzí a dvanáct volných 13,5m průchodů; 459 původních ostatních kolizních trojúhelníků zachováno. Katalog 1 312 detailních modelů; 493/701 zdrojových DOT ID.
+
+
 ## 140 – Anenská 220–226: sedm částí jednoho bloku
 
 Atomic import celého sedmidílného bloku v Místku, bez náhrady jiných již detailních domů. Společný geodetický posun +0,174 m X a −0,309 m Z, jedna absolutní Bpv výšková základna, šest právních společných hran. Postshift právní IoU 99,880–99,948 %, společné střešní plochy podle nativní 2024 DMP OK 0,5 m (P90 společné terasy 0,181 m). Částečný vzhled podle veřejných leteckých snímků města z roku 2023; současný uliční vzhled, zadní fasády a skutečný rytmus otvorů nejsou doložené, zůstává pracovní herní aproximace. Nikoli aktuální zaměření ani přesné uliční fotografie. Původní zdrojové gates a nedoložené neutrální strany ponechány.

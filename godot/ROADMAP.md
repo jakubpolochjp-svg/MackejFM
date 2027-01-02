@@ -1761,3 +1761,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - 139b: Vizuální QA odhalila nepřijatelně holou dlouhou zadní stranu; na nedoložených vnějších plochách zachován původní herní placeholder s původním shaderem a UV, ne vydáván za aktuální fasádu.
 
 - 140: sedm částí Anenské 220–226 schváleno po 24 shodných skutečných pohledech; Třanovského 2397/2398 a Janáčkova 183 odloženy kvůli vizuální regresi nedoložených stěn.
+
+- 141: Šest domů s nezávisle rekonstruovanými mapovými paprsky, přesnými kolizemi a zdrojovými omezeními.
