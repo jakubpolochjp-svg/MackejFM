@@ -1,6 +1,6 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-var BUILD_LABEL=String(ProjectSettings.get_setting("application/config/version")).get_slice("-",1)+" • 01.01.2027"
+var BUILD_LABEL=String(ProjectSettings.get_setting("application/config/version")).get_slice("-",1)+" • 02.01.2027"
 var city_sites=preload("res://district_sites107.gd").new()
 var garage=preload("res://square_cars.gd").new()
 const START = Vector3(2,0,13)
