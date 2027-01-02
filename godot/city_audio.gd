@@ -3,6 +3,11 @@ extends Node3D
 const Synth=preload("res://sound_synth.gd")
 const BUSES=["FM_Ambience","FM_Vehicles","FM_Effects"]
 var banks={}
+var gear=1
+var electric=false
+var engine_pitch=.68
+var shift_time=0.
+const SHIFT_UP=[5.4,10.2,15.2,19.5]
 var emitters={}
 var started=false
 var muted=false
@@ -136,6 +141,9 @@ func impact(point:Vector3,strength:float):
 	effect("bump","car_fx",point,clampf(strength/18.,.18,.44))
 
 func reset_motion():
+	gear=1
+	engine_pitch=.68
+	shift_time=0.
 	reset_crossings()
 	for i in traffic_voices.size():
 		traffic_voices[i]={"id":-1,"gain":0.,"pitch":.68}
@@ -241,7 +249,24 @@ func tick(dt:float,actor:Vector3,car_pos:Vector3,car_speed:float,driving:bool,tr
 	var rate=absf(car_speed)
 	# Gain and pitch respond to the simulation, not keyboard repeat.
 	loop("wind",actor+Vector3.UP*2,.08 if riding or bus_riding else .24,1.)
-	loop("engine",car_pos+Vector3.UP*.65,.47 if driving else 0.,.72+minf(rate/22.,1.)*1.05)
+	var motor=emitters.engine
+	var motor_clip=banks.electric if electric else banks.engine
+	if motor.stream!=motor_clip:motor.stream=motor_clip
+	var previous_gear=gear
+	if not driving or electric or car_speed<0.:
+		gear=1
+	else:
+		while gear<=SHIFT_UP.size() and rate>=SHIFT_UP[gear-1]:gear+=1
+		while gear>1 and rate<SHIFT_UP[gear-2]-1.15:gear-=1
+	if previous_gear!=gear:shift_time=.16
+	shift_time=maxf(0.,shift_time-dt)
+	var ratio=[.29,.155,.099,.071,.053][gear-1]
+	var target=.62+rate*ratio
+	if electric:target=.54+rate*.076
+	engine_pitch=lerpf(engine_pitch,target,1.-exp(-dt*17.))
+	var gain=.52-.22*shift_time/.16
+	if electric:gain=.29*smoothstep(0.,2.,rate)
+	loop("engine",car_pos+Vector3.UP*.65,gain if driving else 0.,engine_pitch)
 	loop("road",car_pos,.34*minf(rate/18.,1.) if driving else 0.,.65+minf(rate/20.,1.)*.65)
 	var moving=train_speed>.4
 	loop("rail",train_pos+Vector3.UP*1.,(.13 if riding else .34) if moving else .035,.55+minf(train_speed/20.,1.)*.8)
