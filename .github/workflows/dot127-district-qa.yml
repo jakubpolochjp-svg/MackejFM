@@ -1,0 +1,72 @@
+name: DOT127 seven V Zahradach Podlesni Jiriho Mahena Na Vysluni real visual verification
+on:
+  push:
+    branches:
+      - godot-development
+    paths:
+      - '.github/workflows/dot127-district-qa.yml'
+permissions:
+  contents: read
+jobs:
+  graphics:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Fetch exact baseline and candidate, free public runner
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git init before
+          git -C before remote add origin https://github.com/jakubpolochjp-svg/MackejFM.git
+          git -C before sparse-checkout set godot
+          git -C before fetch --depth 1 origin 70d16366d01dba52018de292eafa24869b4049c0
+          git -C before checkout --detach FETCH_HEAD
+          test "$(git -C before rev-parse HEAD)" = 70d16366d01dba52018de292eafa24869b4049c0
+          git init after
+          git -C after remote add origin https://github.com/jakubpolochjp-svg/MackejFM.git
+          git -C after sparse-checkout set godot
+          git -C after fetch --depth 1 origin "$GITHUB_SHA"
+          git -C after checkout --detach FETCH_HEAD
+          test "$(git -C after rev-parse HEAD)" = "$GITHUB_SHA"
+          # Capture script from exact triggering commit; no user photos or raw private sources.
+          curl --fail --location --retry 2 "https://raw.githubusercontent.com/jakubpolochjp-svg/MackejFM/${GITHUB_SHA}/godot/tools/render_district127.gd" -o render.gd
+          cp render.gd before/godot/tools/render_district127.gd
+          cp after/godot/tools/district127-import-qa.json before/godot/tools/district127-import-qa.json
+          cp render.gd after/godot/tools/render_district127.gd
+          curl --fail --location --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
+          echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum --check
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          ./Godot_v4.7.2-stable_linux.x86_64 --headless --path before/godot --editor --import --quit
+          ./Godot_v4.7.2-stable_linux.x86_64 --headless --path after/godot --editor --import --quit
+      - name: Real Godot Compatibility software renderer, identical scenes
+        shell: bash
+        run: |
+          set -euxo pipefail
+          if ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          fi
+          export LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p captures/before captures/after
+          for pair in before:before/godot after:after/godot; do
+            label="${pair%%:*}"; project="${pair#*:}"
+            export FM_VISUAL_QA="${PWD}/captures/${label}"
+            timeout 240 xvfb-run -a -s '-screen 0 1280x720x24' ./Godot_v4.7.2-stable_linux.x86_64 --path "$project" --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script tools/render_district127.gd 2>&1 | tee "${label}.log"
+            ! grep -Ei 'SCRIPT ERROR|shader compilation failed|shader error|ERROR:.*shader' "${label}.log"
+            test "$(find "captures/${label}" -name '*.jpg' | wc -l)" -eq 21
+          done
+      - name: Return exact rendered JPEGs in job logs without artifact storage
+        shell: bash
+        run: |
+          python - <<'PY'
+          import base64, hashlib, pathlib
+          for p in sorted(pathlib.Path("captures").glob("*/*.jpg")):
+              b=p.read_bytes()
+              name=p.parent.name+"-"+p.name
+              e=base64.b64encode(b).decode("ascii")
+              print("FM_IMAGE_INFO",name,len(b),hashlib.sha256(b).hexdigest(),len(e),flush=True)
+              for i in range(0,len(e),12000):
+                  print("FM_IMAGE_DATA",name,i,e[i:i+12000],flush=True)
+          PY
