@@ -1763,3 +1763,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - 140: sedm částí Anenské 220–226 schváleno po 24 shodných skutečných pohledech; Třanovského 2397/2398 a Janáčkova 183 odloženy kvůli vizuální regresi nedoložených stěn.
 
 - 141: Šest domů s nezávisle rekonstruovanými mapovými paprsky, přesnými kolizemi a zdrojovými omezeními.
+
+- 142: Dvě částečné studie Bedřicha Václavka, třetí kandidát odložen na geometrickém gate.

@@ -1,5 +1,9 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 142 – Bedřicha Václavka 2713 a 2878
+
+Dvě existující částečné veřejné studie s nezávislými pěti prvními mapovými paprsky z doložených kamer září 2025, původní zdrojové gates, nativní DMP P90 0,150/0,258 m, právní WFS a herní přibližné exteriéry. 1 754 trojúhelníků, 28 textur, 14 skutečných střešních paprsků max. chyba 0,032 mm, dvě blokované chůze a čtyři volné průchody 13,5m; 129 zachovaných ostatních kolizních trojúhelníků společného bloku. Okružní 1872 odložena kvůli nevyhovující geometrii nad terénem. Katalog 1 314 detailních modelů; 495/701 DOT ID.
+
 ## 141 – Mikoláše Alše, Na Výsluní a Bedřicha Václavka
 
 Šest nových herních adaptací starších zdrojových studií: Mikoláše Alše 2880, Na Výsluní 2794/2792/2790/2795 a Bedřicha Václavka 2069. Původní manifesty zaznamenaly veřejné kamery září 2025, ověřená čitelná čísla nebo přesné právní pořadí a azimuty. Pět nezávisle znovu vypočtených prvních mapových paprsků pro každou studii zasáhlo právě příslušnou mapovou budovu; nejde o původní přesný WFS fotopaprskový protokol. Nativní DMP P90 pod 0,5 m, právní WFS a původní zdrojové gates zachovány, nedoložené strany neutrální. 2 040 trojúhelníků ve vysokém i vzdáleném detailu, 67 texturovaných povrchů; původní geometrie beze změny. Fyzika: 23 skutečných střešních paprsků, max. chyba 0,007 mm, šest blokovaných chůzí a dvanáct volných 13,5m průchodů; 459 původních ostatních kolizních trojúhelníků zachováno. Katalog 1 312 detailních modelů; 493/701 zdrojových DOT ID.
