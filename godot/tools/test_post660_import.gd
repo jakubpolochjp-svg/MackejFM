@@ -19,7 +19,12 @@ func run():
   assert(g.resident.has(m.id) and g.model_visible(m.id) and g.replacement_mask.get_pixel(m.slot,0).r>.5,m.id)
   var row=g.by_id[m.id];assert(row[6]==m.modelId and row[7]==m.slot,m.id)
   assert(digest(FileAccess.get_file_as_bytes("res://world/"+m.id+".fm"))==m.packedSHA256,m.id)
-  var body=g.resident[m.id];assert(body.get_child_count()==1,m.id)
+  var body=g.resident[m.id];assert(body.get_child_count()==2,m.id)
+  var shadow=body.get_node("DotClosedShadowProxy")
+  assert(shadow.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+  assert(body.get_child(0).cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+  assert(shadow.mesh.get_surface_count()==1)
+  assert(shadow.mesh.surface_get_array_index_len(0)/3<400)
   var mesh=body.get_child(0).mesh;assert(mesh.get_surface_count()==int(m.surfaces),m.id)
   var n=0;var tex=0;var blends=0;var cover=INF
   for i in mesh.get_surface_count():

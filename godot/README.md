@@ -1,5 +1,9 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 116b – Kandidát čistších stínů u tří DOT modelů
+
+Skutečný Godot render z kandidátu 116 ukázal opakované pásy na osvětlené fasádě domu Pivovarská 2340. V kontrolním běhu vypnutí všech stínů nebo jen jeho vlastního stínového casteru pásy odstranilo, zvýšení biasu ani jednostranné vrhání je neodstranilo. Zdrojová textura je jemná neperiodická, příčina v tomto testu je vlastní vrhání stínu. V této zkoušce tři importy nově používají uzavřený, o 0,24 m dovnitř posunutý stínový model odvozený ze skutečné střechy. Stínový model má o 0,22 m nižší střechu; viditelné povrchy, materiály, pozice a fyzické kolize beze změny. Při změně hashe původního souboru se automaticky vrátí původní vrhání stínu. Dohromady 528 stínových trojúhelníků místo 9 409; není to změna celkového FPS. Ověření grafického přínosu a zachování vrhaného stínu probíhá.
+
 ## 116 – Zkušební import tří dalších DOT exteriérů (vývojový kandidát)
 
 Antonínovo náměstí 61, Pivovarská 2340 a Farní náměstí 57 mají vlastní detailní exteriéry z nezávislých zdrojových studií, s neupravenými materiály a původním výškovým osazením adaptovaným na mapový podklad. Nejsou tvrzením o kompletním současném vzhledu, zejména neznámé zadní a boční fasády jsou neutrální. Zdrojová data a fotografie nejsou publikovány; pouze herní geometrie a vytvořené materiály. Základní mapa, původní kolizní bloky a sousední budovy se nemění. Tři přesně ověřené rozsahy původní geometrie se skrývají pouze při skutečném načtení tří nových modelů.
