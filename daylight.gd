@@ -10,6 +10,8 @@ var head
 var rear
 var env:Environment
 var sun:DirectionalLight3D
+var water_surfaces=[]
+var stone_surfaces=[]
 var windows:ShaderMaterial
 var blocks:ShaderMaterial
 var landmark_windows
@@ -83,7 +85,8 @@ func set_hour(value):
 	sun.light_energy=lerpf(.065,.38,day)*(1.-gold*.26)
 	sun.light_color=Color("849fec").lerp(Color("ffe1bc"),day).lerp(Color("ff9f56"),gold)
 	if landmark_windows:landmark_windows.dusk(night)
-	for glass in [windows,blocks]:
+	for stone in stone_surfaces:stone.set_shader_parameter("night",night)
+	for glass in [windows,blocks]+water_surfaces:
 		if glass==null:continue
 		glass.set_shader_parameter("night",night)
 		glass.set_shader_parameter("evening",1.-smoothstep(-.13,.21,elevation))

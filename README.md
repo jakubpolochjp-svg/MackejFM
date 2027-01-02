@@ -1,5 +1,14 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 133 – Zámecké náměstí a náměstí Svobody
+
+- Ve Frýdku je na podstavci opět postava svatého Floriána s pláštěm a žerdí podle geometrie původní HTML scény. Z výtoků vedou čtyři proudy vody. Obě kašny mají pohyblivou hladinu, odlesk oblohy a kruhy u dopadu vody.
+- V Místku jsme podle panelů původního HTML označili 258 oken a výloh u 28 modelů. Sklo reaguje na oblohu a po setmění se v místnostech postupně rozsvěcí. Zdrojové sítě a původní materiály zůstávají dostupné. Změna souboru domu vypne jeho mapování, dokud se znovu nevygeneruje.
+- Dlažba má kamenné obruby kolem kašen a sloupu, v Místku navíc světlý okraj podle polygonu náměstí. Podloubí má večer teplejší světlo. Jde o výtvarnou úpravu, nikoli geodetické zaměření detailu.
+- Dvě sdílené mapy z nástroje tools/build_center_detail.py ztmavují povrch u pat domů a pod podloubím i bez dynamických stínů. Statické stínování je odhad z projekce stěn. Po změně poloh nebo půdorysů domů je potřeba mapy přegenerovat. Kolize a trasy jsou beze změny.
+
+[Osm pohledů před úpravou a po ní](screenshots/133/README.md)
+
 ## 132 – Nádraží a osvětlené výlohy
 
 Pod přístřeškem hlavního vstupu do stanice Frýdek-Místek jsou hodiny podle herního času, stropní světla a tabule napojená na herní vlak. Když souprava stojí ve Frýdku, odpočet ukazuje zbývající sekundy do odjezdu do Dobré. Zobrazuje se také odjezd, pobyt v Dobré a návrat vlaku. Konstrukce a rozmístění prvků jsou herní návrh podle existujícího modelu. Tabule nečerpá data z reálného jízdního řádu.

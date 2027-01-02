@@ -18,6 +18,7 @@ var surface_alpha={}
 var surface_pbr={}
 var imported_pbr={}
 var legacy_facades={}
+var square_glass=JSON.parse_string(FileAccess.get_file_as_string("res://world/mistek_glass.fm"))
 var legacy_map_index={}
 var castle_gate_patch={}
 # Shared source canvases need a stable base reference; material
@@ -253,6 +254,10 @@ func decode(id: String, walls = null):
 	# Separate workers own separate batches. Materials can vary by surface,
 	# while the raw image only needs to be expanded once before upload.
 	var batch_images={}
+	var square_parts={}
+	if square_glass.has(id):
+		var info=square_glass[id]
+		if FileAccess.get_sha256("res://world/"+filename+".fm")==info.sha:square_parts=info.parts
 	var legacy_parts=[]
 	if legacy_facades.has(id):
 		var record=legacy_facades[id]
@@ -285,6 +290,13 @@ func decode(id: String, walls = null):
 				colors[k]=Color8(tags[k*5],tags[k*5+1],tags[k*5+2])
 				exact_glass[k]=Vector2(float(tags[k*5+3])/255.,float(tags[k*5+4])/255.)
 			a[Mesh.ARRAY_TEX_UV2]=exact_glass
+		if square_parts.has(str(part)):
+			var tags=square_parts[str(part)].data
+			var glazing=PackedVector2Array()
+			glazing.resize(colors.size())
+			for k in range(0,tags.size(),3):
+				glazing[int(tags[k])]=Vector2(tags[k+1]/255.,tags[k+2]/255.)
+			a[Mesh.ARRAY_TEX_UV2]=glazing
 		a[Mesh.ARRAY_COLOR] = colors
 		var uv: PackedByteArray = read(stream)
 		if not uv.is_empty():

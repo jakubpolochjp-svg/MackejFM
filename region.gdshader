@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://center_ground.gdshaderinc"
 #include "res://network.gdshaderinc"
 uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D relief : filter_linear, repeat_disable;
@@ -94,4 +95,5 @@ void fragment(){
 			ROUGHNESS=mix(ROUGHNESS,.94,coverage);
 		}
 	}
+	ALBEDO*=square_surface(location_xz).x;
 }
