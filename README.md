@@ -1,5 +1,11 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 115 – Viditelnost terénu
+
+Okolí centra používá 1 958 územních dílů. Jejich rozsah pro test viditelnosti má místo jednotných 200 m průměrně 9,75 m na výšku. Zahrnuje všechny výškové vzorky, sousední texel i metrovou rezervu. Po změně dat se automaticky obnoví původní rozsah, dokud ve zdrojích znovu nespustíš tools/build_tile_bounds.py. Kontrola obou polí přidala při měření přibližně 94 ms ke startu. Kolizí a samotného povrchu se tato změna netýká.
+
+V testu tools/benchmark_districts.gd v Godotu 4.7.2 Compatibility 960 × 540 poklesl počet vykreslovacích volání na Tržní ze 104 na 94. V ostatních sedmi záběrech se nezměnil. Šest pohledů je shodných, u Tržní a estakády se liší vždy jediný pixel. Snímky jsou ve zdrojích v godot/screenshots/115.
+
 ## 114 – Návraty do centra a detail terénu
 
 Hra podrží posledních šest uvolněných dílů terénu i s materiály v paměti. Při návratu je může okamžitě použít. Cenou je vyšší spotřeba paměti. Nové indexy snižují počet trojúhelníků detailního terénu ve 42 dílech z 1 032 192 na 924 920. Okraje zachovávají všechny metrové body. Výšková data pro pohyb a kolize se nemění. Odchylka povrchu při slučování je nejvýše 3 mm. Po změně height.fm se do přegenerování nástrojem tools/build_terrain_indices.py používá původní síť.

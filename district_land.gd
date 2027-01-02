@@ -85,6 +85,7 @@ func initialize(loader):
 
 	high=loader.mesh("region2")
 	low=loader.mesh("region6")
+	var bounds=preload("res://terrain_bounds.gd").new("region",bytes,16*21)
 	for z in 21:
 		for x in 16:
 			if x>=7 and x<14 and z>=7 and z<13:continue
@@ -92,7 +93,7 @@ func initialize(loader):
 			tile.position=Vector3(WEST+x*128,0,NORTH+z*96)
 			tile.mesh=low
 			tile.material_override=mat
-			tile.custom_aabb=AABB(Vector3(0,-100,0),Vector3(128,200,96))
+			tile.custom_aabb=bounds.box(z*16+x)
 			tiles[Vector2i(x,z)]=tile
 			add_child(tile)
 	return bytes.to_float32_array()
