@@ -32,6 +32,7 @@ func initialize(loader,region,material):
 	mat.set_shader_parameter("spacing",2.)
 	mat.set_shader_parameter("north",1808.)
 	overview=loader.material(FileAccess.get_file_as_bytes("res://world/overview.fm")).albedo_texture
+	var bounds=preload("res://terrain_bounds.gd").new("outer",bytes,50*40)
 	for z in range(-8,32):
 		for x in 50:
 			if z>=0 and z<21 and x<16:continue
@@ -39,7 +40,7 @@ func initialize(loader,region,material):
 			tile.position=Vector3(-1070+x*128,0,-1040+z*96)
 			tile.mesh=region.low
 			tile.material_override=mat
-			tile.custom_aabb=AABB(Vector3(0,-100,0),Vector3(128,200,96))
+			tile.custom_aabb=bounds.box((z+8)*50+x)
 			region.tiles[Vector2i(x,z)]=tile
 			add_child(tile)
 	if FileAccess.file_exists("res://world/daisy_collision_sources.fm"):
