@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 136 – Dvorská 3539 a Kpt. Nálepky 3627
+
+Dva přesně přiřazené pracovní DOT exteriéry s doloženým částečným veřejným průčelím (2025), samostatnou fyzikou a původním stavem zdrojového ověření. Postshift střešní IoU 99,149 a 99,250 %, 609 trojúhelníků ve vysokém i vzdáleném detailu, 21 texturovaných povrchů; původní zdrojové gates a nedoložené neutrální strany zachovány. Dvě další studie (Nové Dvory-Hlíny 1940, Černá cesta 1878) zůstávají mimo hru kvůli novému průniku se sousední mapovou geometrií. Katalog 1 296 detailních modelů; 477/701 zdrojových DOT ID.
+
+
 ## 135 – Pět dalších domů DOT
 
 Pět pracovních herních adaptací se samostatnou přesnou fyzikou a původním stavem zdrojového ověření: Na Vyhlídce 2698 a 2772, Střelniční 1863, Joži Uprky 2266 a 2951. Zdrojové exteriéry částečně doložené veřejnými snímky 2025, nezávislé WFS půdorysy, nativně měřené střechy. Postshift střešní IoU 99,197–99,907 %, 2 311 trojúhelníků ve vysokém i vzdáleném detailu, 57 texturovaných povrchů; původní zdrojové gates a nedoložené neutrální strany zachovány. Střelniční 1862 ponecháno mimo verzi: paprsek stěny prošel, skutečná blokovaná chůze nikoli. Regrese a skutečný render před/po musí projít před vydáním. Katalog 1 294 detailních modelů; 475/701 zdrojových DOT ID.
