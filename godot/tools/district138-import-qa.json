@@ -1,0 +1,1160 @@
+[
+  {
+    "id": "OB.91730411",
+    "modelId": "BP-20205813",
+    "sourceSHA256": "feb8ff61da50058338c1f85e35dd77a569546b8bf80719edf8eefa9644bebcea",
+    "sourceGate": "BLOCKED_2698_PARTIAL_FACADE_RENOVATION_AND_NATIVE_EDGE_REVIEW",
+    "photoRayEvidence": "original five exact source WFS rays",
+    "sourceDate": "2025-09 partial public panorama; legal WFS and measured native roof; current appearance and rear unverified",
+    "slot": 1138,
+    "block": "suburb_25_8",
+    "range": [
+      194,
+      244
+    ],
+    "faces": 799,
+    "farFaces": 799,
+    "lodReduced": {},
+    "surfaces": 14,
+    "textures": 12,
+    "transparentSurfaces": {},
+    "shift": [
+      0.15947085729021637,
+      -0.34101252933271553
+    ],
+    "residual": 0.05459592830226053,
+    "legalIoU": 0.9919636551875468,
+    "roofIoU": 0.9919681056168813,
+    "adjacentOverlapIncrease": {},
+    "lift": 0.15000000000000036,
+    "foundationCover": 0.5838043093681335,
+    "foundationExtendedVertices": 0,
+    "removedDegenerate": 0,
+    "minRoofAboveGround": 4.4779052734375,
+    "minGlassAboveGround": 0.4354372024536133,
+    "packedSHA256": "8d9fbf6a423da1b6fa53c4340bbc316f42c1009d8dd6f55c5adaedc9c49f081d",
+    "pivot": [
+      1379.295134766152,
+      -5.609829095941464,
+      -234.6031082457082
+    ],
+    "wallProbeXZ": [
+      [
+        1372.6349802659774,
+        -238.88030763911243
+      ],
+      [
+        1376.0585195995434,
+        -236.81164178124013
+      ]
+    ],
+    "wallEdge": [
+      1375.202634766152,
+      -237.3288082457082
+    ],
+    "wallOut": [
+      -0.8558848333914952,
+      -0.5171664644680786
+    ],
+    "roofProbes": [
+      {
+        "xz": [
+          1381.7003826627422,
+          -231.50314757583305
+        ],
+        "y": -1.065371520620121,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1377.9489752418708,
+          -237.9431613085942
+        ],
+        "y": -0.995621393227526,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1380.205951537093,
+          -239.2600917404668
+        ],
+        "y": -1.0031446276243186,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1378.9028583775826,
+          -231.03998478112385
+        ],
+        "y": -1.0482900680737783,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1383.701776840539,
+          -231.3376504367368
+        ],
+        "y": -1.51562282647346,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1381.213726417623,
+          -229.1039377039449
+        ],
+        "y": -1.511996664127647,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1382.8932988488973,
+          -231.3376504367368
+        ],
+        "y": -1.4997020720042844,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1382.320992791522,
+          -231.82077476737663
+        ],
+        "y": -1.4786193075100886,
+        "zone": "lowSurface"
+      }
+    ],
+    "verticalTrimChecks": [],
+    "flushPVChecks": [],
+    "collision": {
+      "mapId": "OB.91730411",
+      "slot": 1138,
+      "pivot": [
+        1379.295134766152,
+        -5.609829095941464,
+        -234.6031082457082
+      ],
+      "file": "collision_OB.91730411.fm",
+      "sha256": "0d1bcd246c2f0e872596b27d4ec58ad249b3e23e4ce5b135156135ec1fd8b12d",
+      "triangles": 30,
+      "roadMaskSamplesClear": 92,
+      "oldRoadMaskCells": 0,
+      "newRoadMaskCells": 0,
+      "newAdditionalRoadMaskCells": 0,
+      "sourceOnlyAreaM2": 0.3584503767875422,
+      "oldOnlyAreaM2": 0.3788718064485386
+    },
+    "shadowTriangles": 40,
+    "shadowCoverage": 0.9151713599692874,
+    "streetCamera": [
+      1391.0155558572678,
+      -244.7919949290059
+    ],
+    "limitations": "Reviewed game approximation only; original PARTIAL_SOURCE_ONLY gate retained; neutral unseen sides, public exterior source date and native mixed-level outliers retained; source geometry only; road mask cells already occupied by old proxy. No private photos included.",
+    "frontageWalk": [
+      [
+        1369.5283459147358,
+        -232.5788139266911
+      ],
+      [
+        1376.768676417289,
+        -244.56120159417202
+      ],
+      2.3463846980117067
+    ]
+  },
+  {
+    "id": "OB.91730532",
+    "modelId": "BP-20206542",
+    "sourceSHA256": "94f1e2db5b97e9f04993e9e298bcfcab0cf576056a83435c52f061a982b8ad78",
+    "sourceGate": "BLOCKED_2772_PARTIAL_FACADE_AND_ROOF_DETAIL_REVIEW",
+    "photoRayEvidence": "original five exact source WFS rays",
+    "sourceDate": "2025-09 partial public panorama; legal WFS and measured native roof; current appearance and rear unverified",
+    "slot": 1139,
+    "block": "suburb_26_9",
+    "range": [
+      237,
+      287
+    ],
+    "faces": 230,
+    "farFaces": 230,
+    "lodReduced": {},
+    "surfaces": 10,
+    "textures": 9,
+    "transparentSurfaces": {},
+    "shift": [
+      0.17213275332551348,
+      -0.3519017397080688
+    ],
+    "residual": 0.06383456329304334,
+    "legalIoU": 0.9945562818583898,
+    "roofIoU": 0.9945875922926635,
+    "adjacentOverlapIncrease": {},
+    "lift": 0.15000000000000036,
+    "foundationCover": 0.5857958197593689,
+    "foundationExtendedVertices": 0,
+    "removedDegenerate": 0,
+    "minRoofAboveGround": 7.391972541809082,
+    "minGlassAboveGround": 1.738286018371582,
+    "packedSHA256": "47a77006b9f79ddf65a004473338203aa1b5a3eca16db56231bc1708b8840e41",
+    "pivot": [
+      1426.481806899396,
+      -8.384319511817699,
+      -205.2944722415615
+    ],
+    "wallProbeXZ": [
+      [
+        1430.5331051225937,
+        -212.48217257475181
+      ],
+      [
+        1428.42737415833,
+        -209.08130546383137
+      ]
+    ],
+    "wallEdge": [
+      1428.9538068993959,
+      -209.93152224156148
+    ],
+    "wallOut": [
+      0.5264327410659656,
+      -0.8502167777301116
+    ],
+    "roofProbes": [
+      {
+        "xz": [
+          1430.0785035763347,
+          -200.20067229286917
+        ],
+        "y": -0.7827165075626263,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1425.2346732382546,
+          -200.554071331184
+        ],
+        "y": -0.8275835282237285,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1422.6964369922548,
+          -210.0822620035816
+        ],
+        "y": -0.8362983972304621,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1427.6334634085906,
+          -209.93150510803946
+        ],
+        "y": -0.790236520482761,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1428.2826483875197,
+          -200.3597810508419
+        ],
+        "y": -0.7993065576308629,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1424.6156907459522,
+          -209.83076169506796
+        ],
+        "y": -0.8186974204313122,
+        "zone": "roof"
+      }
+    ],
+    "verticalTrimChecks": [],
+    "flushPVChecks": [],
+    "collision": {
+      "mapId": "OB.91730532",
+      "slot": 1139,
+      "pivot": [
+        1426.481806899396,
+        -8.384319511817699,
+        -205.2944722415615
+      ],
+      "file": "collision_OB.91730532.fm",
+      "sha256": "9abd61f21b243deaa8b761c2c8132b52dabb3c41d464ac34cd7a7c8ab1a1ee27",
+      "triangles": 22,
+      "roadMaskSamplesClear": 119,
+      "oldRoadMaskCells": 0,
+      "newRoadMaskCells": 0,
+      "newAdditionalRoadMaskCells": 0,
+      "sourceOnlyAreaM2": 0.2960375957048671,
+      "oldOnlyAreaM2": 0.3506545493062337
+    },
+    "shadowTriangles": 28,
+    "shadowCoverage": 0.9440156499750737,
+    "streetCamera": [
+      1408.1782727532718,
+      -234.77047933910512
+    ],
+    "limitations": "Reviewed game approximation only; original PARTIAL_SOURCE_ONLY gate retained; neutral unseen sides, public exterior source date and native mixed-level outliers retained; source geometry only; road mask cells already occupied by old proxy. No private photos included.",
+    "frontageWalk": [
+      [
+        1424.2657280338435,
+        -215.65707169557552
+      ],
+      [
+        1436.168762922065,
+        -208.287013320652
+      ],
+      2.3787100020043304
+    ]
+  },
+  {
+    "id": "OB.91729911",
+    "modelId": "BP-20197888",
+    "sourceSHA256": "986f1097b5b5d1ef548176f075d11d25bb68ee5e0a954059e45104d6a6611aa1",
+    "sourceGate": "BLOCKED_1863_PARTIAL_FACADE_AND_WEST_TERRACE_GEOMETRY_REVIEW",
+    "photoRayEvidence": "original five exact source WFS rays",
+    "sourceDate": "2025-09 partial public panorama; legal WFS and measured native roof; current appearance and rear unverified",
+    "slot": 1140,
+    "block": "suburb_22_9",
+    "range": [
+      0,
+      50
+    ],
+    "faces": 247,
+    "farFaces": 247,
+    "lodReduced": {},
+    "surfaces": 16,
+    "textures": 13,
+    "transparentSurfaces": {},
+    "shift": [
+      0.1790677317067093,
+      -0.33584459659891763
+    ],
+    "residual": 0.04206683257239452,
+    "legalIoU": 0.9935943653940869,
+    "roofIoU": 0.9935690044232378,
+    "adjacentOverlapIncrease": {},
+    "lift": 0.15000000000000036,
+    "foundationCover": 0.2999999523162842,
+    "foundationExtendedVertices": 2,
+    "removedDegenerate": 2,
+    "minRoofAboveGround": 4.706523418426514,
+    "minGlassAboveGround": 1.9446601867675781,
+    "packedSHA256": "f454eeee507231a4acb2e3cbd0658383979f1ca4b9318a8d4ff01ba534209f2d",
+    "pivot": [
+      1041.9923602327144,
+      4.982666511847009,
+      -203.87252595510643
+    ],
+    "wallProbeXZ": [
+      [
+        1038.214871278017,
+        -197.31184499354575
+      ],
+      [
+        1040.4893898842802,
+        -200.60221960895998
+      ]
+    ],
+    "wallEdge": [
+      1039.9207602327144,
+      -199.77962595510644
+    ],
+    "wallOut": [
+      -0.5686296515658118,
+      0.8225936538535557
+    ],
+    "roofProbes": [
+      {
+        "xz": [
+          1037.1361074740785,
+          -207.36551722374122
+        ],
+        "y": 10.454210033848275,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1037.4587127094603,
+          -204.2355286651508
+        ],
+        "y": 12.20683398900433,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1037.65361971432,
+          -206.44889416780632
+        ],
+        "y": 11.264645052865006,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1038.727644062505,
+          -206.1041125902192
+        ],
+        "y": 12.187223127822977,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1038.5939816980629,
+          -206.44889416780632
+        ],
+        "y": 11.925232412132361,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1036.49188143147,
+          -202.78519927945297
+        ],
+        "y": 11.076220668088164,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1036.480408696352,
+          -202.79577969994705
+        ],
+        "y": 11.077650413543957,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1037.0547288961282,
+          -203.6409655683891
+        ],
+        "y": 11.832871788403299,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          1038.331686960872,
+          -204.8139248439328
+        ],
+        "y": 13.087327334692715,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1040.7914320853795,
+          -201.43561729278724
+        ],
+        "y": 12.113316802591262,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1040.728759643308,
+          -202.18224444475334
+        ],
+        "y": 12.535375002446926,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1038.3815200903039,
+          -203.22163074698608
+        ],
+        "y": 12.151181913556496,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1038.0444781622248,
+          -202.59824832763832
+        ],
+        "y": 11.631372808692303,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1038.9517523502516,
+          -204.8139248439328
+        ],
+        "y": 13.353940942476216,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1039.786592907981,
+          -201.43561729278724
+        ],
+        "y": 11.681259433428798,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1039.5117467653395,
+          -204.5459027537362
+        ],
+        "y": 13.433542676120886,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1041.969443468256,
+          -198.8850026377694
+        ],
+        "y": 11.085948047648865,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1041.2683267353148,
+          -203.66924705591362
+        ],
+        "y": 13.661628854274705,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1042.9960980472938,
+          -198.6169805773751
+        ],
+        "y": 11.366202676283963,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1043.4309547601952,
+          -201.0657395371453
+        ],
+        "y": 13.025813488110701,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1043.8525188918413,
+          -198.6169805773751
+        ],
+        "y": 11.734443777195091,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1043.5380800165528,
+          -200.39623107996147
+        ],
+        "y": 12.669246336935398,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1046.5970533893667,
+          -202.78607999768417
+        ],
+        "y": 12.627598918308038,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1039.2872601415959,
+          -206.90398862447898
+        ],
+        "y": 13.202676685351511,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1041.6861614042455,
+          -209.02162840452354
+        ],
+        "y": 10.94373365485967,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1044.0477899486343,
+          -203.42939784612815
+        ],
+        "y": 13.301266290047895,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1040.0650452032796,
+          -206.90398862447898
+        ],
+        "y": 12.880007173890487,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1041.0390300280283,
+          -206.6211915263192
+        ],
+        "y": 12.644707472860098,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          1038.696105107327,
+          -203.18533610787551
+        ],
+        "y": 12.264619301639748,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1038.650470154546,
+          -203.17652189221542
+        ],
+        "y": 12.239696716047401,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1039.2987812582276,
+          -203.27299916234176
+        ],
+        "y": 12.576474736525292,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1038.8363498935676,
+          -202.5802950510041
+        ],
+        "y": 11.961062449740558,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1039.282540388227,
+          -203.32692223277252
+        ],
+        "y": 12.601919671421214,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1038.8201089892575,
+          -202.6342181810395
+        ],
+        "y": 11.98650738606117,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1039.4227851747555,
+          -202.72188123550575
+        ],
+        "y": 12.29836281911988,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1039.4684201467012,
+          -202.73069545116584
+        ],
+        "y": 12.323285430032882,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1042.0974064659672,
+          -200.89598062124412
+        ],
+        "y": 12.350329233930443,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1042.051771567517,
+          -200.88716640558403
+        ],
+        "y": 12.325406536843523,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1042.7000826506082,
+          -200.98364367571037
+        ],
+        "y": 12.662184528807636,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1042.237651345188,
+          -200.29093959417503
+        ],
+        "y": 12.046772136942456,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1042.6838417853091,
+          -201.03756668653648
+        ],
+        "y": 12.687629604708107,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1042.2214104925647,
+          -200.34486260500114
+        ],
+        "y": 12.072217212842926,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1042.8240866797719,
+          -200.4325256594674
+        ],
+        "y": 12.384072507720118,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1042.869721563883,
+          -200.44133987512748
+        ],
+        "y": 12.408995204807038,
+        "zone": "roofMetal"
+      },
+      {
+        "xz": [
+          1039.0242964102852,
+          -203.27299916234176
+        ],
+        "y": 12.458452607794037,
+        "zone": "roofSkylight"
+      },
+      {
+        "xz": [
+          1039.0945938693617,
+          -202.6342181810395
+        ],
+        "y": 12.104529509699356,
+        "zone": "roofSkylight"
+      },
+      {
+        "xz": [
+          1042.4255977806574,
+          -200.98364367571037
+        ],
+        "y": 12.54416253361703,
+        "zone": "roofSkylight"
+      },
+      {
+        "xz": [
+          1042.4958953728255,
+          -200.34486260500114
+        ],
+        "y": 12.190239208033532,
+        "zone": "roofSkylight"
+      }
+    ],
+    "verticalTrimChecks": [],
+    "flushPVChecks": [],
+    "collision": {
+      "mapId": "OB.91729911",
+      "slot": 1140,
+      "pivot": [
+        1041.9923602327144,
+        4.982666511847009,
+        -203.87252595510643
+      ],
+      "file": "collision_OB.91729911.fm",
+      "sha256": "5d4dfac5e6f327b32eb268076e0b873634af8e99ef8a7d7c981612b6631a5e21",
+      "triangles": 90,
+      "roadMaskSamplesClear": 95,
+      "oldRoadMaskCells": 0,
+      "newRoadMaskCells": 0,
+      "newAdditionalRoadMaskCells": 0,
+      "sourceOnlyAreaM2": 0.39816015776057656,
+      "oldOnlyAreaM2": 0.18877635582214344
+    },
+    "shadowTriangles": 68,
+    "shadowCoverage": 0.8928681680596819,
+    "streetCamera": [
+      1034.9676877316224,
+      -190.32043419595925
+    ],
+    "limitations": "Reviewed game approximation only; original PARTIAL_SOURCE_ONLY gate retained; neutral unseen sides, public exterior source date and native mixed-level outliers retained; source geometry only; road mask cells already occupied by old proxy. No private photos included.",
+    "frontageWalk": [
+      [
+        1044.3142046459313,
+        -193.82499362489722
+      ],
+      [
+        1032.7978934919818,
+        -201.7858087468186
+      ],
+      2.370140886912093
+    ]
+  },
+  {
+    "id": "BU.29275556",
+    "modelId": "BP-20201494",
+    "sourceSHA256": "dcba0c083cbdce60e2d6c9638be833ecc244d6de15cddae549111b3929602f1a",
+    "sourceGate": "BLOCKED_2266_PARTIAL_PUBLIC_FACADE_NATIVE_EDGE_LOW_MAP",
+    "photoRayEvidence": "original five exact source WFS rays",
+    "sourceDate": "2025-09 partial public panorama; legal WFS and measured native roof; current appearance and rear unverified",
+    "slot": 1141,
+    "block": "block_19_12",
+    "range": [
+      310,
+      388
+    ],
+    "faces": 181,
+    "farFaces": 181,
+    "lodReduced": {},
+    "surfaces": 12,
+    "textures": 10,
+    "transparentSurfaces": {},
+    "shift": [
+      0.17452670052193753,
+      -0.33278138165155724
+    ],
+    "residual": 0.005958607164456893,
+    "legalIoU": 0.9989177270989463,
+    "roofIoU": 0.9987524489580841,
+    "adjacentOverlapIncrease": {},
+    "lift": 0.15000000000000036,
+    "foundationCover": 0.2999999523162842,
+    "foundationExtendedVertices": 3,
+    "removedDegenerate": 3,
+    "minRoofAboveGround": 4.8459625244140625,
+    "minGlassAboveGround": 3.1518659591674805,
+    "packedSHA256": "1565e45abd6d3ef622b9c845b9e8eb1744160411c1ceb5a58a12240b1c771c65",
+    "pivot": [
+      766.6475177746552,
+      -6.3119304816260655,
+      104.19627436832752
+    ],
+    "wallProbeXZ": [
+      [
+        770.2966944547419,
+        111.55626830693257
+      ],
+      [
+        768.4081922146263,
+        108.03014305545918
+      ]
+    ],
+    "wallEdge": [
+      768.8803177746552,
+      108.91167436832752
+    ],
+    "wallOut": [
+      0.4721255600289032,
+      0.8815313128683488
+    ],
+    "roofProbes": [
+      {
+        "xz": [
+          769.1043376082725,
+          104.29918607906666
+        ],
+        "y": 2.472018903520219,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          766.1863056269929,
+          108.91166552738514
+        ],
+        "y": -0.1289767602850338,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          766.7850564657886,
+          103.72823139862385
+        ],
+        "y": 3.3907817599792978,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          765.4365605954796,
+          103.72823139862385
+        ],
+        "y": 2.7265935466696956,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          765.254581995801,
+          101.22606745199528
+        ],
+        "y": 1.1806751964001574,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          764.6291785718619,
+          103.39537533954945
+        ],
+        "y": 1.6362233229524659,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          764.03983241063,
+          100.24205800728168
+        ],
+        "y": 0.8843206702994166,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          763.5516688858448,
+          101.22606745199528
+        ],
+        "y": 1.0060939845739592,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          768.573780931316,
+          99.77524635032978
+        ],
+        "y": 0.5126255644062638,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          770.2264629173153,
+          100.0310084505495
+        ],
+        "y": 1.4158158214048475,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          769.7098367906535,
+          100.66365083889332
+        ],
+        "y": 1.9031735385862394,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          769.5617383870414,
+          99.78185102180805
+        ],
+        "y": 0.894534467665153,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          769.5429515162516,
+          98.09026273922291
+        ],
+        "y": -0.21244066452475963,
+        "zone": "lowSurface"
+      },
+      {
+        "xz": [
+          768.8937326947391,
+          97.62524089054432
+        ],
+        "y": -0.6460059135923828,
+        "zone": "lowSurface"
+      }
+    ],
+    "verticalTrimChecks": [],
+    "flushPVChecks": [],
+    "collision": {
+      "mapId": "BU.29275556",
+      "slot": 1141,
+      "pivot": [
+        766.6475177746552,
+        -6.3119304816260655,
+        104.19627436832752
+      ],
+      "file": "collision_BU.29275556.fm",
+      "sha256": "0fcdd308eba11b264c666073f298144591343c2d216c6f8c45b2de8bc737d399",
+      "triangles": 56,
+      "roadMaskSamplesClear": 101,
+      "oldRoadMaskCells": 0,
+      "newRoadMaskCells": 0,
+      "newAdditionalRoadMaskCells": 0,
+      "sourceOnlyAreaM2": 0.10786412285668584,
+      "oldOnlyAreaM2": 0.0009414409444870556,
+      "removedFaces": 36
+    },
+    "shadowTriangles": 80,
+    "shadowCoverage": 0.8408077285974724,
+    "streetCamera": [
+      776.6156417003981,
+      113.91363621872824
+    ],
+    "limitations": "Reviewed game approximation only; original PARTIAL_SOURCE_ONLY gate retained; neutral unseen sides, public exterior source date and native mixed-level outliers retained; source geometry only; road mask cells already occupied by old proxy. No private photos included.",
+    "frontageWalk": [
+      [
+        776.184138308803,
+        107.72247059900923
+      ],
+      [
+        763.8426999286461,
+        114.33222843941388
+      ],
+      2.4004807377427304
+    ],
+    "retainedGroup": {
+      "removedFaces": 36,
+      "retainedFaces": 351,
+      "retainedSHA256": "e6a0a2bfa4b994cc2796403d385267e82c22b1b5ea80f6a636da3893ee6abd45"
+    }
+  },
+  {
+    "id": "BU.29276151",
+    "modelId": "BP-20208316",
+    "sourceSHA256": "8c508948cde3608f01f634af0644983857e5a1909fc3c8efca3dc2d51e471e65",
+    "sourceGate": "BLOCKED_2951_PARTIAL_PUBLIC_FACADE_BALCONY_LOW_MAP",
+    "photoRayEvidence": "original five exact source WFS rays",
+    "sourceDate": "2025-09 partial public panorama; legal WFS and measured native roof; current appearance and rear unverified",
+    "slot": 1142,
+    "block": "block_20_12",
+    "range": [
+      714,
+      818
+    ],
+    "faces": 854,
+    "farFaces": 854,
+    "lodReduced": {},
+    "surfaces": 15,
+    "textures": 13,
+    "transparentSurfaces": {},
+    "shift": [
+      0.17351316331314592,
+      -0.3325071703638969
+    ],
+    "residual": 0.006271039183412077,
+    "legalIoU": 0.99917363099942,
+    "roofIoU": 0.9990676019677488,
+    "adjacentOverlapIncrease": {},
+    "lift": 0.15000000000000036,
+    "foundationCover": 0.3354249596595764,
+    "foundationExtendedVertices": 0,
+    "removedDegenerate": 0,
+    "minRoofAboveGround": 7.567444324493408,
+    "minGlassAboveGround": 1.260392189025879,
+    "packedSHA256": "727db531ceb217884be5194083398f32f60ad605052e92f32d1d8c7dd4180d5e",
+    "pivot": [
+      835.8367685728128,
+      -4.541602464136695,
+      93.96248654421333
+    ],
+    "wallProbeXZ": [
+      [
+        829.1847087519391,
+        97.66131237178007
+      ],
+      [
+        832.7223885131041,
+        95.79454460169109
+      ]
+    ],
+    "wallEdge": [
+      831.8379685728129,
+      96.26123654421333
+    ],
+    "wallOut": [
+      -0.8844199402912709,
+      0.4666919425222434
+    ],
+    "roofProbes": [
+      {
+        "xz": [
+          835.2436175436247,
+          88.53448847826485
+        ],
+        "y": 3.3674991332991295,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          838.7509117069903,
+          92.41973445709709
+        ],
+        "y": 3.3886439915335664,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          837.3967606098633,
+          98.28025380667214
+        ],
+        "y": 3.4274100533817293,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          832.8361499154145,
+          96.26120082434181
+        ],
+        "y": 3.419252544058584,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          835.670859739359,
+          88.53448847826485
+        ],
+        "y": 3.36705725518247,
+        "zone": "roof"
+      },
+      {
+        "xz": [
+          835.7796556153755,
+          97.5836097985125
+        ],
+        "y": 3.4246403749257226,
+        "zone": "roof"
+      }
+    ],
+    "verticalTrimChecks": [],
+    "flushPVChecks": [],
+    "collision": {
+      "mapId": "BU.29276151",
+      "slot": 1142,
+      "pivot": [
+        835.8367685728128,
+        -4.541602464136695,
+        93.96248654421333
+      ],
+      "file": "collision_BU.29276151.fm",
+      "sha256": "11ae15204063e3641d71bd32ab23615d85b8b5dab51535c57b123ba1cbadf978",
+      "triangles": 22,
+      "roadMaskSamplesClear": 90,
+      "oldRoadMaskCells": 0,
+      "newRoadMaskCells": 0,
+      "newAdditionalRoadMaskCells": 0,
+      "sourceOnlyAreaM2": 0.044770918276471575,
+      "oldOnlyAreaM2": 0.02776859624963844,
+      "removedFaces": 48
+    },
+    "shadowTriangles": 28,
+    "shadowCoverage": 0.9359000285517578,
+    "streetCamera": [
+      821.4197781633643,
+      89.90064882994898
+    ],
+    "limitations": "Reviewed game approximation only; original PARTIAL_SOURCE_ONLY gate retained; neutral unseen sides, public exterior source date and native mixed-level outliers retained; source geometry only; road mask cells already occupied by old proxy. No private photos included.",
+    "frontageWalk": [
+      [
+        832.9822043137696,
+        103.57223678830562
+      ],
+      [
+        826.4485171184582,
+        91.19035762422783
+      ],
+      2.3983045477251776
+    ],
+    "retainedGroup": {
+      "removedFaces": 113,
+      "retainedFaces": 417,
+      "retainedSHA256": "efedd084c079392d001cd8406e0ba6b7e53b0685f84ff69be59bdaf646d695ff"
+    }
+  }
+]

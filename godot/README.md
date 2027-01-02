@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 135 – Pět dalších domů DOT
+
+Pět pracovních herních adaptací se samostatnou přesnou fyzikou a původním stavem zdrojového ověření: Na Vyhlídce 2698 a 2772, Střelniční 1863, Joži Uprky 2266 a 2951. Zdrojové exteriéry částečně doložené veřejnými snímky 2025, nezávislé WFS půdorysy, nativně měřené střechy. Postshift střešní IoU 99,197–99,907 %, 2 311 trojúhelníků ve vysokém i vzdáleném detailu, 57 texturovaných povrchů; původní zdrojové gates a nedoložené neutrální strany zachovány. Střelniční 1862 ponecháno mimo verzi: paprsek stěny prošel, skutečná blokovaná chůze nikoli. Regrese a skutečný render před/po musí projít před vydáním. Katalog 1 294 detailních modelů; 475/701 zdrojových DOT ID.
+
+
 ## 134 – Čtrnáct dalších domů DOT
 
 Navazuje přímo na zdrojovou verzi 133 (9018145ee51b8d4c46606d5e9972d35739abe419). Zachováno osvětlení, výlohy, podloubí, kašny, stínování i cache domů z verzí 131–133. Přidány přesně identifikované pracovní herní aproximace: Josefa Hory 2123/2737 a pět dalších obytných domů, Jiráskova 450/362/361, Dr. Vančury 2489/2809, Třanovského 764 a Okružní 2774. Modely mají původní zdrojové gates, ověřované částečné veřejné exteriéry, neutrální nedoložené strany a vlastní přesné kolizní a stínové sítě. Soukromé fotografie ani raw podklady nejsou zveřejněny. Dvojice 362/361 je atomická skupina se společným výškovým bodem. Přidáno 6 510 trojúhelníků v obou úrovních detailu, 140 texturovaných povrchů. 470 z 701 DOT ID, 1 289 detailních modelů celkem; ověření geometrie a běhu níže v QA.
