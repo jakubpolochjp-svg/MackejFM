@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 138 – Josefa Hory 529
+
+Samostatná pracovní herní adaptace DOT: doložený částečný veřejný exteriér 2025, nezávislý WFS půdorys a nativně měřená střecha. Postshift střešní IoU 99,930 %, 400 trojúhelníků ve vysokém i vzdáleném detailu, 10 texturovaných povrchů; původní zdrojový gate a nedoložené neutrální strany zachovány. Kolokální numerická zjednodušení pouze ve stínové proxy, bezpečný původní plošný/triangulační limit splněn. Josefa Hory 147/512, Jiráskova 367 a 516 zůstávají HOLD (stínová síť, skutečná blokovaná chůze). Katalog 1 299 detailních modelů; 480/701 zdrojových DOT ID.
+
+
 ## 137 – Jiřího Mahena 298 a Nové Dvory-Hlíny 3666
 
 Dva přesně přiřazené pracovní exteriéry DOT, částečná veřejná průčelí 2025, nezávislé WFS půdorysy, nativně měřené střechy. Postshift střešní IoU 99,508 a 99,267 %, 633 trojúhelníků ve vysokém i vzdáleném detailu, 22 texturovaných povrchů; původní zdrojové gates a nedoložené neutrální strany zachovány. U 3666 stínová proxy bez změny fyzických a viditelných sítí: odstranění numericky kolineárních bodů snížilo 176 na 140 stínových trojúhelníků, odchylka geometrie nejvýše 0,00013 mm, původní plošná podmínka zůstala. Podlesní 1197 zůstává HOLD kvůli skutečné fyzické neshodě. Katalog 1 298 detailních modelů; 479/701 zdrojových DOT ID.

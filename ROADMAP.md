@@ -1753,3 +1753,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - 136: Dvorská 3539 a Kpt. Nálepky 3627; 1940 a 1878 HOLD kvůli sousednímu překryvu.
 
 - 137: Jiřího Mahena 298 a Nové Dvory-Hlíny 3666; kolineární redukce stínové proxy, zachovaná přesná fyzika.
+
+- 138: Josefa Hory 529; ostatní čtyři kandidáti ponecháni mimo hru kvůli nevyhovující stínové či fyzikální kontrole.
