@@ -2,6 +2,7 @@ extends RefCounted
 
 var rig=JSON.parse_string(FileAccess.get_file_as_string("res://world/rig.fm"))
 var clips={}
+var tracks=PackedInt32Array(rig.tracks)
 var skins={}
 var models={}
 var library
@@ -13,8 +14,13 @@ func initialize(loader):
 		for key in ["idle","walk"]:
 			var frames=[]
 			for row in rig[body][key]:
-				var poses=PackedVector4Array()
-				for q in row:poses.append(Vector4(q[0],q[1],q[2],q[3]))
+				# Frame zero channel is root translation. Cache the remaining
+				# channels once with the same float32 conversion as the source.
+				var poses:Array[Quaternion]=[]
+				for i in row.size():
+					var q=row[i]
+					var value=Quaternion(q[0],q[1],q[2],q[3])
+					poses.append(value.normalized() if i else value)
 				frames.append(poses)
 			bank[key]=frames
 		clips[body]=bank
@@ -68,17 +74,14 @@ func create(index):
 	skeleton.add_child(view)
 	return skeleton
 
-func pose(skeleton,index,phase,moving):
+func pose(skeleton:Skeleton3D,index:int,phase:float,moving:bool):
 	var body=rig.cast[index%rig.cast.size()][1]
-	var frames=clips[body]["walk" if moving else "idle"]
-	var offset=fposmod(phase,1.)*(frames.size()-1)
-	var a=frames[int(offset)]
-	var b=frames[int(offset)+1]
-	var t=offset-int(offset)
-	var p=a[0].lerp(b[0],t)
-	skeleton.set_bone_pose_position(1,Vector3(p.x,p.y,p.z))
-	for i in rig.tracks.size():
-		var u=a[i+1]
-		var v=b[i+1]
-		var q=Quaternion(u.x,u.y,u.z,u.w).normalized().slerp(Quaternion(v.x,v.y,v.z,v.w).normalized(),t)
-		skeleton.set_bone_pose_rotation(int(rig.tracks[i]),q)
+	var frames:Array=clips[body]["walk" if moving else "idle"]
+	var offset:=fposmod(phase,1.)*(frames.size()-1)
+	var a:Array[Quaternion]=frames[int(offset)]
+	var b:Array[Quaternion]=frames[int(offset)+1]
+	var t:=offset-int(offset)
+	var p:=Vector3(a[0].x,a[0].y,a[0].z).lerp(Vector3(b[0].x,b[0].y,b[0].z),t)
+	skeleton.set_bone_pose_position(1,p)
+	for i in tracks.size():
+		skeleton.set_bone_pose_rotation(tracks[i],a[i+1].slerp(b[i+1],t))
