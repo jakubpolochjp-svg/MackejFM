@@ -14,13 +14,16 @@ func run():
  var aa=Vector3(rows[1].wallProbeXZ[0][0],0,rows[1].wallProbeXZ[0][1])
  var bb=Vector3(rows[1].wallProbeXZ[1][0],0,rows[1].wallProbeXZ[1][1])
  var normal=(aa-bb).normalized()
- cams.append([centre+normal*24.,centre,5.,2.8])
- cams.append([centre+normal*18.+Vector3(8,0,9),centre,18.,2.])
+ # High oblique view from above the adjacent 10m+ blocks, and near-side views
+ # inside the actual 6m-wide pavilion frontage, not inside the adjacent houses.
+ cams.append([centre+Vector3(0,0,.1),centre,44.,1.])
+ cams.append([centre-normal*19.,centre,25.,2.])
  for row in rows:
   var a=Vector3(row.wallProbeXZ[0][0],0,row.wallProbeXZ[0][1])
   var b=Vector3(row.wallProbeXZ[1][0],0,row.wallProbeXZ[1][1])
   var dir=(a-b).normalized()
-  cams.append([a+dir*6.,Vector3(row.pivot[0],0,row.pivot[2]),2.3,2.1])
+  var target=Vector3(row.pivot[0],0,row.pivot[2])
+  cams.append([a-dir*1.5,target,3.8,2.1])
  for i in cams.size():
   var c=cams[i];var ey=c[0];g.prepare_still(ey)
   g.player.position=g.on_floor(ey)+Vector3.DOWN*20
