@@ -50,6 +50,6 @@ func _init():
 		assert(faces==int(row[5]),id)
 		triangles+=faces
 		if textured:textured_models+=1
-	assert(ids.size()==1231 and textured_models>0 and lod_surfaces>0)
+	assert(ids.size()==1238 and textured_models>0 and lod_surfaces>0)
 	print("PASS MODEL_MATERIALS models=",ids.size()," textured_models=",textured_models," surfaces=",surfaces," textured_surfaces=",textured_surfaces," procedural_or_color=",procedural_surfaces," unique_maps=",texture_keys.size()," lod_surfaces=",lod_surfaces," triangles=",triangles)
 	quit()
