@@ -1,5 +1,13 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 113 – Vzdálené stromy
+
+Sdílený strom ponechává původní vrcholy, barvy a normály. V dálce používá kratší seznam trojúhelníků. Všech 15 částí koruny zůstává uzavřených. Detailní listy, umístění a kolize kmenů se nemění. Při výměně zdrojového stromu se hra vrátí k plnému detailu.
+
+V testu s jedním desetimetrovým stromem se v 960 × 540 v Godotu 4.7.2 Compatibility vykreslilo 1 784 trojúhelníků z 9, 35 a 70 metrů a 732 ze 120, 180 a 210 metrů. Automatická vzdálenost se liší podle rozlišení a polohy skupiny. Při testu deseti stromů se blízký obraz shodoval po pixelech. Čítač primitiv u MultiMesh s automatickým detailem počítal jen jeden exemplář, takže součty celé scény od této verze nejsou přímo srovnatelné. Výsledek nevyjadřuje změnu FPS.
+
+Test `tools/test_tree_detail.gd` ověřuje topologii a při běhu s vykreslováním také přepnutí detailu. Pohledy ze hry jsou v godot/screenshots/113.
+
 ## 112 – Vykreslování mostů po úsecích
 
 Mostovky a nosníky jsou rozdělené do 60 částí. Kamera může vynechat celé vzdálené úseky. Herní kolize, tunel, materiály a všech 75 261 trojúhelníků zůstávají stejné. Pokud se změní zdrojový model, hra načte původní celek do nového sestavení dílů přes `python tools/build_bridge_sections.py` s NumPy.

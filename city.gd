@@ -507,7 +507,7 @@ func nature():
 		tree_positions[cell].append(Vector4(p.x,p.y,p.z,h*.021))
 	tree_cell=Vector2i(-999,-999)
 	nearby_trees(START)
-	var trunks=assets.mesh("tree")
+	var trunks=preload("res://tree_detail.gd").create(assets)
 	var leaves=assets.mesh("leaves")
 	for batch in blocks.values():
 		tree_batch(trunks,batch,false)
