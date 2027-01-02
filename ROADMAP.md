@@ -1747,3 +1747,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - Grafické záběry ukazují odlišné terasy a zachovanou okolní zástavbu, ale **fasáda není hotová**: stávající veřejné panorama zakryté, přesné sloped fasádní detaily ani okna nejsou doložené. Jde o geometrický pracovní krok, ne hratelné vizuální dokončení. 135 detailů, 28 k fasádě, z nich 3 měřené hmoty.
 
 - 134: Čtrnáct dalších ověřovaných DOT adaptací z existujících studií, zachovány úpravy 131–133; kontrola a výsledky v tools/district134–137-import-qa.json.
+
+- 135: Pět samostatných DOT adaptací, č. 1862 zůstává HOLD kvůli skutečné fyzické chůzi.
