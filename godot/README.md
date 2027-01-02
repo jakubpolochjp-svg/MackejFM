@@ -1,5 +1,12 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 116 – Zkušební import tří dalších DOT exteriérů (vývojový kandidát)
+
+Antonínovo náměstí 61, Pivovarská 2340 a Farní náměstí 57 mají vlastní detailní exteriéry z nezávislých zdrojových studií, s neupravenými materiály a původním výškovým osazením adaptovaným na mapový podklad. Nejsou tvrzením o kompletním současném vzhledu, zejména neznámé zadní a boční fasády jsou neutrální. Zdrojová data a fotografie nejsou publikovány; pouze herní geometrie a vytvořené materiály. Základní mapa, původní kolizní bloky a sousední budovy se nemění. Tři přesně ověřené rozsahy původní geometrie se skrývají pouze při skutečném načtení tří nových modelů.
+
+Audit verze 115: 390 z 700 evidovaných samostatných zdrojových studií má modelové ID v aktivním katalogu; 310 nebylo nalezeno (34 jejich mapových ID už vlastní jiný model a vyžadují zvláštní porovnání). Tento kandidát doplňuje tři z těchto studií. Po rigidním převodu do souřadnic existující mapy je polygonová odchylka 0,008–0,088 m a pokrytí střešního půdorysu 99,23–99,90 %. 9 409 trojúhelníků, 24 textur a čtyři transparentní povrchy. Nezměněné původní kolizní bloky. Godot 4.7.2, headless: skutečné streamování, materiály, průhlednost, nadzemní sokly, fyzické paprsky, odpojení a návrat. Test tools/test_post660_import.gd. Zbývá reálné vizuální porovnání a čisté release ZIP; bez potvrzeného Windows/GPU FPS. Hratelná větev zůstává na 115, než budou tyto kontroly hotové.
+
+
 ## 115 – Viditelnost terénu
 
 Okolí centra používá 1 958 územních dílů. Jejich rozsah pro test viditelnosti má místo jednotných 200 m průměrně 9,75 m na výšku. Zahrnuje všechny výškové vzorky, sousední texel i metrovou rezervu. Po změně dat se automaticky obnoví původní rozsah, dokud ve zdrojích znovu nespustíš tools/build_tile_bounds.py. Kontrola obou polí přidala při měření přibližně 94 ms ke startu. Kolizí a samotného povrchu se tato změna netýká.
