@@ -1745,3 +1745,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 ## Pracovní blok 47 – Hasičská 3036
 - WFS 367,24 m², IoU 99,56 %. Native DMP OK hlavní střecha 325,17 Bpv, dominantní terasa 319,20 Bpv, severní plocha 319,47 Bpv (málo dat, výslovně nejistá). Stupně nahradily chybnou plnou kvádrovou hmotu. 70 trojúhelníků, 105 dvojitých hran, původní sole-owner fallback 40 trojúhelníků se vůbec nevykresluje ani nekolizuje; jeho soubor uchován. 774 základových vzorků, min 0,45m. Tři výšky a kolize ověřeny v Godot 30/60, oba sousední modely zachovány.
 - Grafické záběry ukazují odlišné terasy a zachovanou okolní zástavbu, ale **fasáda není hotová**: stávající veřejné panorama zakryté, přesné sloped fasádní detaily ani okna nejsou doložené. Jde o geometrický pracovní krok, ne hratelné vizuální dokončení. 135 detailů, 28 k fasádě, z nich 3 měřené hmoty.
+
+- 134: Čtrnáct dalších ověřovaných DOT adaptací z existujících studií, zachovány úpravy 131–133; kontrola a výsledky v tools/district134–137-import-qa.json.

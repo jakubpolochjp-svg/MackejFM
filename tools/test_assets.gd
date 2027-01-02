@@ -19,7 +19,7 @@ func _init():
 		assert(faces==int(row[5]))
 		total+=faces
 	assert(count==31 and ids.size()==152)
-	assert(lib.detail.size()==1275 and lib.saved_faces>0)
+	assert(lib.detail.size()==1289 and lib.saved_faces>0)
 	print("Distant building triangles ",total-lib.saved_faces," saved ",lib.saved_faces)
 	print("PASS ",ids.size()," buildings, ",count," square, ",total," triangles, ",lib.textures.size()," maps")
 	quit()
