@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 134 – Čtrnáct dalších domů DOT
+
+Navazuje přímo na zdrojovou verzi 133 (9018145ee51b8d4c46606d5e9972d35739abe419). Zachováno osvětlení, výlohy, podloubí, kašny, stínování i cache domů z verzí 131–133. Přidány přesně identifikované pracovní herní aproximace: Josefa Hory 2123/2737 a pět dalších obytných domů, Jiráskova 450/362/361, Dr. Vančury 2489/2809, Třanovského 764 a Okružní 2774. Modely mají původní zdrojové gates, ověřované částečné veřejné exteriéry, neutrální nedoložené strany a vlastní přesné kolizní a stínové sítě. Soukromé fotografie ani raw podklady nejsou zveřejněny. Dvojice 362/361 je atomická skupina se společným výškovým bodem. Přidáno 6 510 trojúhelníků v obou úrovních detailu, 140 texturovaných povrchů. 470 z 701 DOT ID, 1 289 detailních modelů celkem; ověření geometrie a běhu níže v QA.
+
+
 ## 133 – Zámecké náměstí a náměstí Svobody
 
 - Ve Frýdku je na podstavci opět postava svatého Floriána s pláštěm a žerdí podle geometrie původní HTML scény. Z výtoků vedou čtyři proudy vody. Obě kašny mají pohyblivou hladinu, odlesk oblohy a kruhy u dopadu vody.
