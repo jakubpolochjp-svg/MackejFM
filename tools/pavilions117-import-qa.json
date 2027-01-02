@@ -1,0 +1,188 @@
+[
+  {
+    "expectedRoofY": -26.11786660079752,
+    "collision": {
+      "mapId": "OB.45392857",
+      "slot": 1061,
+      "pivot": [
+        -307.4959617311049,
+        -30.67107164144329,
+        1104.4537193140095
+      ],
+      "file": "collision_OB.45392857.fm",
+      "sha256": "73c7c0000c2b96b67008fa21ceec430953ac7fde1c9d5bfe7fcc2da31d9e29f4",
+      "triangles": 70,
+      "roadMaskSamplesClear": 50,
+      "sourceOnlyAreaM2": 0.06987057088769051,
+      "oldOnlyAreaM2": 0.42957753825344697
+    },
+    "wallProbeXZ": [
+      [
+        -301.3284164083515,
+        1100.7895333024394
+      ],
+      [
+        -305.62381051829715,
+        1103.3487498701109
+      ]
+    ],
+    "id": "OB.45392857",
+    "modelId": "BP-20333005",
+    "sourceSHA256": "6666d6e4d93510137290ee6af81f494d128727d19bc87867ea3417968f79c569",
+    "sourceDate": "2026-02-09 EXIF winter exterior, undated exact storefront, native 2024 DMP and ortho",
+    "slot": 1061,
+    "block": "suburb_8_22",
+    "range": [
+      208,
+      312
+    ],
+    "faces": 469,
+    "surfaces": 10,
+    "textures": 7,
+    "transparent": 1,
+    "shift": [
+      0.17890296493692404,
+      -0.30498912393795763
+    ],
+    "residual": 0.045069406488935884,
+    "roofIoU": 0.9904956943018308,
+    "adjacentOverlapIncrease": {},
+    "lift": 0.06000000000001293,
+    "foundationCover": 0.25999999046325684,
+    "packedSHA256": "49e3a92821710b879a9bd86fe3996b3d62a1667e16b7323f0e596ea337c22101",
+    "probe": [
+      -307.54612312030076,
+      1104.4499999999998
+    ],
+    "pivot": [
+      -307.4959617311049,
+      -30.67107164144329,
+      1104.4537193140095
+    ],
+    "limitations": "Source-only reviewed exterior adaptation, unverified rear neutral; old erroneous 10.4m collision replaced by roof/closed footprint shell. No actual current whole-building claim; no private reference photo included."
+  },
+  {
+    "expectedRoofY": -26.237772551898797,
+    "collision": {
+      "mapId": "OB.45392856",
+      "slot": 1062,
+      "pivot": [
+        -312.90567746932163,
+        -30.63298570394329,
+        1095.5958388370227
+      ],
+      "file": "collision_OB.45392856.fm",
+      "sha256": "8d16dd16c18544de96eb777c14f82445454bc30b6e788079f6c060f33a046963",
+      "triangles": 70,
+      "roadMaskSamplesClear": 52,
+      "sourceOnlyAreaM2": 0.39072137952691877,
+      "oldOnlyAreaM2": 0.04148616502770369
+    },
+    "wallProbeXZ": [
+      [
+        -306.75060774634005,
+        1091.9154561665434
+      ],
+      [
+        -311.03990331101113,
+        1094.4848809190696
+      ]
+    ],
+    "id": "OB.45392856",
+    "modelId": "BP-20333013",
+    "sourceSHA256": "4327c846469a70df0af6e8d434d1509efbf24f33808e10c01bcb55ddebd82a56",
+    "sourceDate": "Undated direct exact exterior and neighboring views; 2026-02-09 EXIF partial row; 2024 orthophoto and native DMP",
+    "slot": 1062,
+    "block": "suburb_8_22",
+    "range": [
+      104,
+      208
+    ],
+    "faces": 563,
+    "surfaces": 11,
+    "textures": 6,
+    "transparent": 0,
+    "shift": [
+      0.17890296493692404,
+      -0.30498912393795763
+    ],
+    "residual": 0.0577944490266294,
+    "roofIoU": 0.9914494933031628,
+    "adjacentOverlapIncrease": {},
+    "lift": 0.07570894622623925,
+    "foundationCover": 0.25999999046325684,
+    "packedSHA256": "0dfa70fbce07be93d26d2dcd58d484719b277e5e36b9f6927dc712c79a58984f",
+    "probe": [
+      -312.9421052631578,
+      1095.65
+    ],
+    "pivot": [
+      -312.90567746932163,
+      -30.63298570394329,
+      1095.5958388370227
+    ],
+    "limitations": "Source-only reviewed exterior adaptation, unverified rear neutral; old erroneous 10.4m collision replaced by roof/closed footprint shell. No actual current whole-building claim; no private reference photo included."
+  },
+  {
+    "expectedRoofY": -26.235808165984402,
+    "collision": {
+      "mapId": "OB.45392855",
+      "slot": 1063,
+      "pivot": [
+        -318.2304586142312,
+        -30.649983994958916,
+        1086.617762458573
+      ],
+      "file": "collision_OB.45392855.fm",
+      "sha256": "29702780ee3e001f380e41e4b8ec1641a741f40e5c425dac7f9ed09f8fb6ff08",
+      "triangles": 70,
+      "roadMaskSamplesClear": 52,
+      "sourceOnlyAreaM2": 0.41668648156247506,
+      "oldOnlyAreaM2": 0.15529650636634362
+    },
+    "wallProbeXZ": [
+      [
+        -312.10648754487437,
+        1082.8799267124887
+      ],
+      [
+        -316.3504488016913,
+        1085.523559223001
+      ]
+    ],
+    "id": "OB.45392855",
+    "modelId": "BP-20333021",
+    "sourceSHA256": "04dd67a1809e5058a28c3cd7dc25e507791be58c390e2f6a926d669deff6737b",
+    "sourceDate": "Two undated exact exterior references, 2024 orthophoto and native DMP",
+    "slot": 1063,
+    "block": "suburb_8_22",
+    "range": [
+      0,
+      104
+    ],
+    "faces": 483,
+    "surfaces": 12,
+    "textures": 7,
+    "transparent": 1,
+    "shift": [
+      0.17890296493692404,
+      -0.30498912393795763
+    ],
+    "residual": 0.05511214244361732,
+    "roofIoU": 0.9887482013438907,
+    "adjacentOverlapIncrease": {},
+    "lift": 0.08657166916335512,
+    "foundationCover": 0.25999999046325684,
+    "packedSHA256": "35de36f6b16c54c7381cbfa31d2a928dcb6c8037e6bacf7ce899526ce46a6eff",
+    "probe": [
+      -318.2571637426902,
+      1086.6999999999998
+    ],
+    "pivot": [
+      -318.2304586142312,
+      -30.649983994958916,
+      1086.617762458573
+    ],
+    "limitations": "Source-only reviewed exterior adaptation, unverified rear neutral; old erroneous 10.4m collision replaced by roof/closed footprint shell. No actual current whole-building claim; no private reference photo included."
+  }
+]
