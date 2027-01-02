@@ -812,6 +812,17 @@ func district_blocks():
 		m.visibility_range_end_margin=22
 		if base_sources.has(rec[0]):
 			var row=base_sources[rec[0]]
+			# Legacy single-owner records still use their original schema. New
+			# reviewed groups remove all exact owner slots in one pass so a
+			# neighboring old wall cannot be removed by a later replacement.
+			var source_rows:Array=row.get("rows",[row])
+			var slots={};var seen={}
+			for source_row in source_rows:
+				var slot=int(source_row.slot)
+				assert(not slots.has(slot))
+				assert(source_row.mapId in rec[1])
+				slots[slot]=source_row
+				seen[slot]=0
 			b.name=rec[0]
 			var arrays=m.mesh.surface_get_arrays(0)
 			var v:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
@@ -823,23 +834,33 @@ func district_blocks():
 			for i in range(0,ix.size(),3):
 				var slot=int(own[ix[i]].x)
 				assert(slot==int(own[ix[i+1]].x) and slot==int(own[ix[i+2]].x))
-				if slot==int(row.slot):removed+=1;continue
+				if slots.has(slot):
+					removed+=1
+					seen[slot]+=1
+					continue
 				retained.append(v[ix[i]]);retained.append(v[ix[i+1]]);retained.append(v[ix[i+2]])
 			assert(removed==int(row.removedFaces) and retained.size()==int(row.retainedFaces)*3)
+			for slot in slots:assert(seen[slot]==int(slots[slot].removedFaces))
 			if retained.is_empty():
 				assert(row.retainedSHA256=="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+				if row.has("rows"):
+					var covered=[]
+					for source_row in source_rows:covered.append(source_row.mapId)
+					var expected:Array=rec[1].duplicate();covered.sort();expected.sort()
+					assert(covered==expected)
 			else:
 				assert(assets.inline_key(retained.to_byte_array())=="inline:"+String(row.retainedSHA256))
 				var retained_shape=ConcavePolygonShape3D.new()
 				retained_shape.set_faces(retained);retained_shape.backface_collision=true
 				shape(b,retained_shape,Vector3.ZERO)
-			var payload=FileAccess.get_file_as_bytes("res://world/"+row.file)
-			assert(assets.inline_key(payload)=="inline:"+String(row.sha256))
-			var source_faces=payload.to_vector3_array()
-			assert(source_faces.size()==int(row.triangles)*3)
-			var collider=ConcavePolygonShape3D.new()
-			collider.set_faces(source_faces);collider.backface_collision=true
-			var cs=CollisionShape3D.new();cs.name="Source_"+String(row.mapId).replace(".","_");cs.shape=collider;b.add_child(cs)
+			for source_row in source_rows:
+				var payload=FileAccess.get_file_as_bytes("res://world/"+source_row.file)
+				assert(assets.inline_key(payload)=="inline:"+String(source_row.sha256))
+				var source_faces=payload.to_vector3_array()
+				assert(source_faces.size()==int(source_row.triangles)*3)
+				var collider=ConcavePolygonShape3D.new()
+				collider.set_faces(source_faces);collider.backface_collision=true
+				var cs=CollisionShape3D.new();cs.name="Source_"+String(source_row.mapId).replace(".","_");cs.shape=collider;b.add_child(cs)
 		else:
 			var collider=m.mesh.create_trimesh_shape()
 			collider.backface_collision=true
