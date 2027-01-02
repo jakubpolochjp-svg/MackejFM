@@ -2,6 +2,7 @@ extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
 var BUILD_LABEL=String(ProjectSettings.get_setting("application/config/version")).get_slice("-",1)+" • 02.01.2027"
 var city_sites=preload("res://district_sites107.gd").new()
+var station_entrance=preload("res://station_entrance.gd").new()
 var garage=preload("res://square_cars.gd").new()
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
@@ -383,7 +384,7 @@ func on_floor(p):
 func display_mesh(id,parent,position3,walls=null):
 	var m=MeshInstance3D.new()
 	parent.add_child(m)
-	m.mesh=assets.mesh(id,walls)
+	m.mesh=city_sites.windows.mesh(id,assets) if id.begins_with("site_") and walls==null else assets.mesh(id,walls)
 	m.position=position3
 	m.name=id
 	return m
@@ -1555,6 +1556,7 @@ func _ready():
 		if pinned(row) or row[1].begins_with("Zámecké nám.") or location(row).distance_to(START)<88:
 			attach_house(row,decode_house(row))
 	city_sites.install(self)
+	add_child(station_entrance)
 	prioritize(START)
 	district_blocks()
 	bridges()
@@ -1638,6 +1640,7 @@ func _ready():
 	shape(player,capsule,Vector3.UP*.89)
 	player.add_child(avatar)
 	prepare_avatar()
+	cycle.landmark_windows=city_sites.windows
 	cycle.blocks=block_material
 	cycle.initialize(camera,sun,assets.plaster,car,chassis)
 	garage.initialize(self)
@@ -2785,6 +2788,7 @@ func _physics_process(dt):
 			rescue_note="B: zastav u volného vozidla"
 	note_left=maxf(0.,note_left-dt)
 	train.tick(dt)
+	station_entrance.refresh(train,cycle,camera.global_position,dt)
 	if bus_pilot.riding:stream(bus_pilot.body.position)
 	local_life(dt)
 	if bus_pilot.active:

@@ -17,6 +17,13 @@ void vertex() {
 	// No guessing from masonry color; indices mapped to identical packed topology.
 	pane_seed=UV2.x;
 	pane_height=UV2.y;
+	// Site meshes use world-space vertices. Negative UV2.y distinguishes
+	// them from the original HTML tags (0..1), including unglazed masonry.
+	if(UV2.y < -1.5){
+		float datum=floor((UV2.y+.25)*.5);
+		pane_height=UV2.y-2.*datum;
+		local_height=VERTEX.y-datum*.01;
+	}
 	pane=step(.001,pane_seed);
 }
 

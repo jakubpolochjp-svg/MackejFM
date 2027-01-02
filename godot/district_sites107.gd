@@ -10,6 +10,7 @@ const RANGES={
 	"block_16_20":[0,SLOT],
 	"suburb_23_20":[43,535,100,SLOT,192,0,361,SLOT,425,0,447,0]
 }
+var windows=preload("res://landmark_windows.gd").new()
 var strip:MeshInstance3D
 var led=StandardMaterial3D.new()
 var clock=0.

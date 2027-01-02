@@ -12,6 +12,7 @@ var env:Environment
 var sun:DirectionalLight3D
 var windows:ShaderMaterial
 var blocks:ShaderMaterial
+var landmark_windows
 
 func initialize(camera,light,glass,car,body):
 	env=camera.environment
@@ -81,6 +82,7 @@ func set_hour(value):
 	sky.set_shader_parameter("solar",sun.basis.z)
 	sun.light_energy=lerpf(.065,.38,day)*(1.-gold*.26)
 	sun.light_color=Color("849fec").lerp(Color("ffe1bc"),day).lerp(Color("ff9f56"),gold)
+	if landmark_windows:landmark_windows.dusk(night)
 	for glass in [windows,blocks]:
 		if glass==null:continue
 		glass.set_shader_parameter("night",night)
