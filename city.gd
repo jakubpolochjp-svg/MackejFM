@@ -1,6 +1,7 @@
 extends Node3D
 const ORIGIN = Vector3(1110,41,1070)
-const BUILD_LABEL="99 • 01.01.2027"
+var BUILD_LABEL=String(ProjectSettings.get_setting("application/config/version")).get_slice("-",1)+" • 01.01.2027"
+var garage=preload("res://square_cars.gd").new()
 const START = Vector3(2,0,13)
 const PARK = Vector3(5,0,12)
 var assets = preload("res://assets.gd").new()
@@ -23,7 +24,7 @@ var rotation_wheel=0.
 var steering=0.
 var speed = 0.0
 var road_slip=0.
-const HANDBRAKE_SLIP_MAX=.184 # 20% of isolated drift controller max (.92 rad), game tuning only
+const HANDBRAKE_SLIP_MAX=.2024
 var traffic_wait=preload("res://traffic_wait.gd").new()
 var heading = 0.0
 var pitch = 0.15
@@ -1561,6 +1562,7 @@ func _ready():
 	player.add_child(avatar)
 	prepare_avatar()
 	cycle.initialize(camera,sun,assets.plaster,car,chassis)
+	garage.initialize(self)
 	car.add_child(motorcycle)
 	if not motorcycle.initialize(assets,car):push_warning("Original motorcycle source unavailable")
 	add_child(drift)
@@ -1740,6 +1742,7 @@ func reset():
 	player.collision_mask=3
 	player.position=on_floor(START)
 	player.velocity=Vector3.ZERO
+	garage.reset(self)
 	car.position=on_floor(PARK)-Vector3.UP*.096
 	car.rotation.y=1.57
 	car.velocity=Vector3.ZERO
@@ -1793,6 +1796,7 @@ func interact():
 		board(false)
 		return
 	if not driving:
+		garage.enter_nearest(self)
 		if player.position.distance_to(car.position)>4.4:return
 		driving=true
 		player.visible=false
@@ -1817,6 +1821,7 @@ func interact():
 			player.collision_mask=3
 			player.visible=true
 			driving=false
+			garage.reverse.hide()
 			speed=0
 			if walk_task.begin_station(player.position,train.dobra_access):
 				road_task.cancel()
@@ -2264,8 +2269,10 @@ func suspension(dt,accel,distance):
 	var levels=Vector4.ZERO
 	for i in 4:
 		var wheel=wheels[i]
-		var point=car.to_global(wheel.position)
-		levels[i]=road_height(point)-car.position.y
+		var point=car.to_global(Vector3(wheel.position.x,0.,wheel.position.z))
+		# A ray beside a bridge can return the terrain a storey below.
+		# Keep suspension travel relative to the supported vehicle body.
+		levels[i]=clampf(road_height(point)-car.position.y,-.24,.24)
 		wheel.position.y=.317+levels[i]
 		wheel.rotation=Vector3(rotation_wheel,steering if i%2==0 else 0.,0.)
 	var rise=(levels.x+levels.z-levels.y-levels.w)*.5
@@ -2310,20 +2317,20 @@ func drive(dt,throttle,steer,brake):
 		return
 	var v=absf(speed)
 	var high=smoothstep(14.,22.,v)
-	var limit=lerpf(.53,.14,smoothstep(3.,19.,v))*lerpf(1.,.86,high)
-	var steer_rate=lerpf(1.38,.90,high)
+	var limit=1.15*lerpf(.53,.14,smoothstep(3.,19.,v))*lerpf(1.,.86,high)
+	var steer_rate=1.15*lerpf(1.38,.90,high)
 	var center_rate=lerpf(1.9,2.25,high)
 	steering=move_toward(steering,-steer*limit,dt*(center_rate if absf(steer)<.01 else steer_rate))
 	var opposing=throttle*speed<0
 	var forward=-car.basis.z
-	var front=road_height(car.position+forward*1.343)
-	var back=road_height(car.position-forward*1.343)
+	var front=clampf(road_height(car.position+forward*1.343),car.position.y-.45,car.position.y+.45)
+	var back=clampf(road_height(car.position-forward*1.343),car.position.y-.45,car.position.y+.45)
 	var slope=clampf((front-back)/2.686,-.32,.32)
 	var sliding=brake and absf(steer)>.15 and v>4. and speed>0.
 	if brake or opposing:
 		speed=move_toward(speed,0.,dt*(10. if sliding else (12.5 if brake else 8.)))
 	else:
-		var acceleration=throttle*(5.8 if throttle>0 else 3.4)
+		var acceleration=throttle*((8.1 if garage.electric else 5.8) if throttle>0 else 3.4)
 		var resistance=.58+.0095*v*v
 		if throttle!=0 or v>.05:
 			speed+=dt*(acceleration-9.81*slope)
@@ -2333,8 +2340,8 @@ func drive(dt,throttle,steer,brake):
 	var grip=8.4/maxf(v,1.)
 	var turn=clampf(yaw,-grip,grip)
 	car.rotation.y+=turn*dt
-	var slip_target=clampf(turn*.35,-HANDBRAKE_SLIP_MAX,HANDBRAKE_SLIP_MAX) if sliding else 0.
-	road_slip=move_toward(road_slip,slip_target,dt*(.65 if sliding else 1.1))
+	var slip_target=clampf(turn*.385,-HANDBRAKE_SLIP_MAX,HANDBRAKE_SLIP_MAX) if sliding else 0.
+	road_slip=move_toward(road_slip,slip_target,dt*(.715 if sliding else 1.1))
 	car.velocity=Vector3.FORWARD.rotated(Vector3.UP,car.rotation.y-road_slip)*speed+Vector3.DOWN*2
 	if absf(speed)>1:heading=lerp_angle(heading,car.rotation.y-road_slip*.35,minf(dt*4,1))
 
@@ -2419,6 +2426,7 @@ func motion(dt,throttle,steer,brake,run):
 		if dir.length_squared()>.1:
 			avatar.rotation.y=lerp_angle(avatar.rotation.y,atan2(-dir.x,-dir.z),minf(dt*13,1))
 		animate_walk(dt,dir.length_squared()>.1 and grounded and not launched,run)
+	garage.reverse.visible=driving and not moto_active and not drift.active and speed<-.3
 	cycle.tick(dt,driving and not moto_active,brake or throttle*previous<0)
 	motorcycle.lighting(cycle.night,driving and moto_active,brake or throttle*previous<0)
 	block_material.set_shader_parameter("night",cycle.night)
@@ -2474,8 +2482,10 @@ func motion(dt,throttle,steer,brake,run):
 	if driving:
 		hint.text="%s  %d km/h  •  W S plyn/brzda  •  A D řízení  •  Mezerník brzda  •  E vystoupit  •  B vyměnit (stání)"%["Motorka" if moto_active else "Auto",int(abs(speed)*3.6)]
 	else:
-		var dist=player.position.distance_to(car.position)
-		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     F10  pauza"%("E nastoupit • B vyměnit vozidlo" if dist<4.4 else "%s %d m"%["Motorka" if moto_active else "Auto",int(dist)])
+		var other=garage.nearer(self)
+		var dist=player.position.distance_to(garage.parked.position if other else car.position)
+		var label="Elektro" if garage.electric!=other else "Benzín"
+		hint.text="W A S D  pohyb     Shift  běh     Mezerník  skok     %s     R  návrat     F10  pauza"%("E nastoupit • "+("Motorka" if moto_active and not other else label) if dist<4.4 else "%s %d m"%["Motorka" if moto_active and not other else label,int(dist)])
 
 		if train.can_board(player.position):hint.text="E   nastoupit do vlaku    •    směr "+train.names[train.destination]
 
@@ -2562,6 +2572,7 @@ func update_city_sound(dt,run=false,brake=false):
 	if patch!=null:
 		var pixel=patch.surface_at(Vector2(actor.x,actor.z))
 		if pixel!=null:hard=pixel.g>=.5 or pixel.b>=.5
+	city_sound.electric=garage.electric and not moto_active and not drift.active
 	city_sound.tick(dt,actor,car.position,speed,driving,train.point(train.distance),train.speed,actor,-1.,run,hard,brake,not train.riding and not bus_pilot.riding and (driving or player.is_on_floor()),train.riding,bus_pilot.active,bus_pilot.body.position if bus_pilot.active else Vector3.ZERO,bus_pilot.speed,bus_pilot.riding,traffic_sources)
 	var signal_visual=life.rubik_signal_visual
 	if signal_visual!=null and life.rubik_signal_enabled:
@@ -2720,7 +2731,7 @@ func _physics_process(dt):
 	if traffic_wait.observe(dt,driving and not drift.active,throttle,braking,speed,near_vehicle):
 		hint.text="Vozidlo před tebou • S opatrně couvni • F10 méně provozu"
 	drive_dashboard.visible=driving and not drift.active
-	if drive_dashboard.visible:drive_dashboard.update_state(speed,braking)
+	if drive_dashboard.visible:drive_dashboard.update_state(speed,braking,city_sound.gear,city_sound.electric)
 	update_road_task(dt)
 	update_walk_task(dt)
 	update_city_sound(dt,running,braking)

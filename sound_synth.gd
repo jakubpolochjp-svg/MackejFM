@@ -2,7 +2,7 @@ extends RefCounted
 # Small, original procedural effects. No recordings, external assets or music.
 const RATE=22050
 const SPECS={
-	"wind":[2.0,true], "engine":[1.0,true], "road":[1.0,true], "rail":[2.0,true],
+	"electric":[1.0,true], "wind":[2.0,true], "engine":[1.0,true], "road":[1.0,true], "rail":[2.0,true],
 	"step_soft":[.20,false], "step_hard":[.18,false], "run_soft":[.19,false], "run_hard":[.18,false], "horn":[.42,false],
 	"brake":[.36,false], "ui":[.09,false], "pulse":[.19,false], "confirm":[.15,false],
 	"bump":[.27,false], "rail_cabin":[2.0,true], "rail_door":[.62,false], "rail_brake":[.85,false],
@@ -34,9 +34,12 @@ static func make(name:String) -> AudioStreamWAV:
 		var sample=0.
 		match name:
 			"wind":sample=.40*slow_noise+.10*smooth_noise
+			"electric":
+				sample=.16*sin(TAU*166*t)+.06*sin(TAU*332*t)+.04*sin(TAU*498*t)+.055*smooth_noise
 			"engine":
 				sample=.23*sin(TAU*48*t)+.11*sin(TAU*96*t)+.07*sin(TAU*144*t)+.045*sin(TAU*240*t)+.10*smooth_noise
-				sample*=.9+.08*cos(TAU*4*t)
+				sample+=.055*sin(TAU*72*t)+.04*sin(TAU*192*t)+.027*sin(TAU*384*t)
+				sample*=.87+.08*cos(TAU*4*t)+.05*sin(TAU*24*t)
 			"bus_engine":
 				# Lower, slower engine character for the 12m game bus.
 				var pulse=.86+.12*cos(TAU*3.*t)

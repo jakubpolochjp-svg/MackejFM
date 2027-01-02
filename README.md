@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 106 – Dvě auta na náměstí
+
+- Klávesou E nastoupíš do bližšího auta. Olivová elektrická varianta má rychlejší rozjezd a vlastní zvuk. U benzínového auta uslyšíš řazení pěti stupňů, na displeji se zobrazí D1 až D5. Obě auta mají bílé couvačky, o 15 % větší rejd a při brzdění mezerníkem v zatáčce o 10 % vyšší cílový úhel smyku. Samostatný driftovací speciál má vlastní nastavení.
+- Odpružení omezuje výchylku kola při ztrátě kontaktu s mostovkou. HUD čte číslo sestavení z projektu. Starší sestavení zobrazovala pevně číslo 99.
+
 ## 105 – Dalších 15 budov původní hry
 
 Na Anenské, Malém Koloredově, Hlavní třídě, Pod Školou, Těšínské, Novodvorské, Pěšinách a Slezské přibyly samostatně generované exteriéry včetně Českého domu a Neumannovy tkalcovny. Zahrnují také dvě úpravy modelů pod licencí CC BY 4.0, viz CREDITS-105.txt. Dvě věže na Anenské jsou přizpůsobené herním půdorysům. Kolize používají původní objemy bez detailů balkónů a vstupů. Čtyři duplicitní mapové objemy se nyní skrývají s příslušným modelem.

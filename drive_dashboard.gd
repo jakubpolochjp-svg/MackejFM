@@ -4,12 +4,15 @@ const PANEL=Vector2(268,112)
 var shown_speed=0.
 var gear="N"
 var brake=false
-func update_state(velocity:float,braking:bool):
+var transmission=""
+func update_state(velocity:float,braking:bool,step=0,electric=false):
 	if not is_finite(velocity):velocity=0.
 	var next_speed=absf(velocity)*3.6
 	var next_gear="D" if velocity>.3 else ("R" if velocity<-.3 else "N")
-	var changed=roundi(next_speed*2.)!=roundi(shown_speed*2.) or next_gear!=gear or braking!=brake
-	shown_speed=next_speed;gear=next_gear;brake=braking
+	var label=next_gear
+	if next_gear=="D" and step>0:label="EV" if electric else "D%d"%step
+	var changed=label!=transmission or roundi(next_speed*2.)!=roundi(shown_speed*2.) or next_gear!=gear or braking!=brake
+	transmission=label;shown_speed=next_speed;gear=next_gear;brake=braking
 	if changed:queue_redraw()
 func _draw():
 	var font=ThemeDB.fallback_font
@@ -20,7 +23,7 @@ func _draw():
 	draw_string(font,Vector2(14,74),str(roundi(shown_speed)),HORIZONTAL_ALIGNMENT_LEFT,-1,44,bright)
 	draw_string(font,Vector2(91,74),"km/h",HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color("a5bdc0"))
 	var status="BRZDA" if brake else ("VPŘED" if gear=="D" else ("ZPÁTEČKA" if gear=="R" else "STOJÍ"))
-	draw_string(font,Vector2(166,33),gear,HORIZONTAL_ALIGNMENT_LEFT,-1,24,accent)
+	draw_string(font,Vector2(166,33),transmission,HORIZONTAL_ALIGNMENT_LEFT,-1,24,accent)
 	draw_string(font,Vector2(166,60),status,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("f8d78a") if brake else bright)
 	var meter=Rect2(Vector2(15,88),Vector2(PANEL.x-30,9))
 	draw_rect(meter,Color("36505a"))
