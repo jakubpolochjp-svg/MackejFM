@@ -1760,4 +1760,4 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 
 - 139b: Vizuální QA odhalila nepřijatelně holou dlouhou zadní stranu; na nedoložených vnějších plochách zachován původní herní placeholder s původním shaderem a UV, ne vydáván za aktuální fasádu.
 
-- 140: Třanovského 2397/2398 a Janáčkova 183; samostatná přesná fyzika stříšky bez falešné stěny.
+- 140: sedm částí Anenské 220–226 schváleno po 24 shodných skutečných pohledech; Třanovského 2397/2398 a Janáčkova 183 odloženy kvůli vizuální regresi nedoložených stěn.
