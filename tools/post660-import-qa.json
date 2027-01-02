@@ -1,0 +1,144 @@
+[
+  {
+    "wallProbeXZ": [
+      [
+        -354.8460913903883,
+        1025.7271230779236
+      ],
+      [
+        -356.8929825649591,
+        1021.1652992628838
+      ]
+    ],
+    "id": "BU.29287929",
+    "modelId": "BP-20332688",
+    "sourceSHA256": "0530dab87a775b18ca7b7fb8f0e4a7f410c2b2e5e7642e9de18b5adc9b301f53",
+    "sourceDate": "2025-05-31 and 2023-06-17 EXIF + two undated exact photos; 2024 ortho and native DMP",
+    "slot": 1058,
+    "block": "suburb_7_21",
+    "range": [
+      0,
+      92
+    ],
+    "faces": 7015,
+    "surfaces": 18,
+    "textures": 9,
+    "transparent": 2,
+    "shift": [
+      0.17354495903089173,
+      -0.307967772981101
+    ],
+    "residual": 0.008073528463044736,
+    "roofIoU": 0.9988554346549404,
+    "adjacentOverlapIncrease": {
+      "BU.29287928": 0.04411903674271633
+    },
+    "lift": 0.0,
+    "foundationCover": 0.25999999046325684,
+    "packedSHA256": "83675133fe959376b4981c0616317e996c4b53977fd5ee7c9960105b65916062",
+    "probe": [
+      -359.21920454545455,
+      1014.3800000000001
+    ],
+    "pivot": [
+      -358.5073357188836,
+      -32.298996615487425,
+      1015.100974510508
+    ],
+    "limitations": "Source-only reviewed exterior adaptation, unverified rear neutral; old exact fallback collision retained. No actual current whole-building claim; no private reference photo included."
+  },
+  {
+    "wallProbeXZ": [
+      [
+        -335.2174300537133,
+        1016.6051382538944
+      ],
+      [
+        -337.20952321166857,
+        1012.0191198446392
+      ]
+    ],
+    "id": "BU.29888463",
+    "modelId": "BP-27150011",
+    "sourceSHA256": "bb67c7c7f4e4e56c5bf1b4d20e467d4ff2cd9819e1dbe03fb15c4147f9a68b6c",
+    "sourceDate": "Undated public architectural exterior photos; 2024 orthophoto and native DMP",
+    "slot": 1059,
+    "block": "suburb_8_21",
+    "range": [
+      88,
+      124
+    ],
+    "faces": 1175,
+    "surfaces": 12,
+    "textures": 6,
+    "transparent": 0,
+    "shift": [
+      0.17558982795299016,
+      -0.3107419860111804
+    ],
+    "residual": 0.007756018113153884,
+    "roofIoU": 0.9989657571390845,
+    "adjacentOverlapIncrease": {
+      "BU.29287930": 0.03696818037704104
+    },
+    "lift": 0.0,
+    "foundationCover": 0.25999999046325684,
+    "packedSHA256": "4e16e9cf619f2f59a2a2a50d0086d9c18c40b2c8cac424606de299e33118c586",
+    "probe": [
+      -336.75400686930095,
+      1004.7600000000002
+    ],
+    "pivot": [
+      -336.80696780412006,
+      -32.076832900958344,
+      1006.344595722443
+    ],
+    "limitations": "Source-only reviewed exterior adaptation, unverified rear neutral; old exact fallback collision retained. No actual current whole-building claim; no private reference photo included."
+  },
+  {
+    "wallProbeXZ": [
+      [
+        -411.54801264332815,
+        1057.7917318445186
+      ],
+      [
+        -407.0580549801014,
+        1055.591668167615
+      ]
+    ],
+    "id": "OB.47642395",
+    "modelId": "BP-20332645",
+    "sourceSHA256": "8632190f30a4fedae41f89817504c424bac1496d6dd864099eb512aafb7160b1",
+    "sourceDate": "2016-04-30, circa 2017 event banner, two undated exact street views; 2024 ortho and native DMP",
+    "slot": 1060,
+    "block": "suburb_7_22",
+    "range": [
+      330,
+      412
+    ],
+    "faces": 1219,
+    "surfaces": 13,
+    "textures": 9,
+    "transparent": 2,
+    "shift": [
+      -0.2411029973989116,
+      0.14750578096436584
+    ],
+    "residual": 0.08764705280522361,
+    "roofIoU": 0.9923203921964507,
+    "adjacentOverlapIncrease": {},
+    "lift": 0.0,
+    "foundationCover": 0.25999999046325684,
+    "packedSHA256": "4cb9324521b66160c0228298fdadcabacfaa4c9f740999826dd7d522acc17c31",
+    "probe": [
+      -404.97805373760093,
+      1050.75
+    ],
+    "pivot": [
+      -403.58542036231404,
+      -32.43749847078763,
+      1053.5927236004477
+    ],
+    "limitations": "Source-only reviewed exterior adaptation, unverified rear neutral; old exact fallback collision retained. No actual current whole-building claim; no private reference photo included."
+  }
+]

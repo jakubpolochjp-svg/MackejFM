@@ -1,0 +1,14 @@
+{
+  "baseControlledStage": 88,
+  "baseCommit": "dc1307e77dec7ce9e9bde700df4fab1c0c137f87",
+  "date": "2026-12-31T10:38:00+01:00",
+  "scope": "User reports five actual Windows gameplay views of local residual issues after testing the released Rubikova fixes. Keep everything already working unchanged; no broad rebuild.",
+  "observed": [
+    "Railway-side upper walking pavement ends before the player, with a visibly exposed side face and grade change; exact camera position still to be verified.",
+    "At a crosswalk next to a red island, diagonal curb/edge strip overlaps existing crossing and a small gap/triangle appears in road fill.",
+    "On an upper side ramp, an internal crescent-shaped seam/grass and small light material patch within the roadway near a lane mark.",
+    "At a crossing facing a building and signal pole, overlapping neutral grey strip and angular paving/grass intrusion; a slight collision is reported near the blood centre, walkable but unattractive.",
+    "Long narrow green/open seam between road surface and side ramp barrier; user explicitly requests risk of falling through geometry removed."
+  ],
+  "limits": "HUD still says 76 because BUILD_LABEL constant was never advanced; this is also true of exact stage88 build. The user-provided screenshots are not redistributed. Exact positions/triangle ownership to be reproduced with actual graphics and physical raycasts before any localized runtime changes. Castle work held pending the new Rubikova priority."
+}

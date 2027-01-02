@@ -1,0 +1,1722 @@
+{
+  "owner": "BU.29274925",
+  "thresholds": {
+    "windingY": 0.6,
+    "allStoredNormalYMax": -0.55,
+    "minLocalY": 7.0
+  },
+  "noChangesMade": true,
+  "hold": "Top at native sampled points does not yet exclude coincident duplicate surfaces or demonstrate full face coverage; no automatic flip. Unsampled/mixed/shared faces remain held.",
+  "parts": [
+    {
+      "part": 1,
+      "totalFaces": 10286,
+      "candidates": 58,
+      "candidateProjectedAreaM2": 1.0383266602076446e-06,
+      "nativeSampledFaces": 0,
+      "nativeAllTopAndWithin35cm": 0,
+      "faces": [
+        {
+          "face": 80,
+          "projAreaM2": 2.726665115915239e-08,
+          "sourceNormalMinY": -0.9870349168777466,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 104,
+          "projAreaM2": 1.0418943929835223e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 122,
+          "projAreaM2": 4.646312845579814e-08,
+          "sourceNormalMinY": -0.9938874244689941,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 133,
+          "projAreaM2": 5.398760549724102e-09,
+          "sourceNormalMinY": -0.9701483845710754,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 260,
+          "projAreaM2": 1.0797521099448204e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 302,
+          "projAreaM2": 6.476881253547617e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 324,
+          "projAreaM2": 1.0319126886315644e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 382,
+          "projAreaM2": 8.613824320491403e-09,
+          "sourceNormalMinY": -0.8944271802902222,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 506,
+          "projAreaM2": 1.2283635442145169e-08,
+          "sourceNormalMinY": -0.9982757568359375,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 533,
+          "projAreaM2": 5.39512257091701e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 604,
+          "projAreaM2": 5.398760549724102e-09,
+          "sourceNormalMinY": -0.9885503053665161,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 618,
+          "projAreaM2": 1.786247594282031e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 622,
+          "projAreaM2": 1.929674908751622e-08,
+          "sourceNormalMinY": -0.7607017755508423,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 716,
+          "projAreaM2": 1.868693288997747e-08,
+          "sourceNormalMinY": -0.9863939881324768,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 845,
+          "projAreaM2": 1.1030351743102074e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 846,
+          "projAreaM2": 9.400537237524986e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 849,
+          "projAreaM2": 1.542139216326177e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 867,
+          "projAreaM2": 1.1026713764294982e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 870,
+          "projAreaM2": 1.724401954561472e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 872,
+          "projAreaM2": 2.8026988729834557e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 884,
+          "projAreaM2": 2.9322109185159206e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 896,
+          "projAreaM2": 3.3080141292884946e-08,
+          "sourceNormalMinY": -0.5564067363739014,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 900,
+          "projAreaM2": 1.1030351743102074e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1097,
+          "projAreaM2": 8.272763807326555e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1098,
+          "projAreaM2": 1.0841176845133305e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1119,
+          "projAreaM2": 5.082256393507123e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1323,
+          "projAreaM2": 1.6829289961606264e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1350,
+          "projAreaM2": 7.959897629916668e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1385,
+          "projAreaM2": 1.1026713764294982e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1388,
+          "projAreaM2": 1.1030351743102074e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1437,
+          "projAreaM2": 2.3816937755327672e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1459,
+          "projAreaM2": 4.365392669569701e-08,
+          "sourceNormalMinY": -0.9987543821334839,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1552,
+          "projAreaM2": 8.05994204711169e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1561,
+          "projAreaM2": 6.029949872754514e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1599,
+          "projAreaM2": 1.516673364676535e-08,
+          "sourceNormalMinY": -0.6156905889511108,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1605,
+          "projAreaM2": 4.8858055379241705e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1780,
+          "projAreaM2": 3.3080141292884946e-08,
+          "sourceNormalMinY": -0.5564067363739014,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1788,
+          "projAreaM2": 1.1030351743102074e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1789,
+          "projAreaM2": 9.771611075848341e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1809,
+          "projAreaM2": 1.582520781084895e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1841,
+          "projAreaM2": 2.5348526833113283e-08,
+          "sourceNormalMinY": -0.999326229095459,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1899,
+          "projAreaM2": 1.1030351743102074e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1903,
+          "projAreaM2": 1.3783392205368727e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 2045,
+          "projAreaM2": 1.9274011719971895e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 2124,
+          "projAreaM2": 1.1327756510581821e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 2167,
+          "projAreaM2": 8.210918167605996e-09,
+          "sourceNormalMinY": -0.9922824501991272,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 2188,
+          "projAreaM2": 8.123606676235795e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 2330,
+          "projAreaM2": 2.2430640456150286e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 2343,
+          "projAreaM2": 4.992125468561426e-08,
+          "sourceNormalMinY": -0.9701483845710754,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 2905,
+          "projAreaM2": 3.4452568797860295e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 3325,
+          "projAreaM2": 5.686160875484347e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 3330,
+          "projAreaM2": 4.8858055379241705e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5827,
+          "projAreaM2": 1.5144451026571915e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 6625,
+          "projAreaM2": 3.5381162888370454e-08,
+          "sourceNormalMinY": -0.7071068286895752,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 6628,
+          "projAreaM2": 1.6050762496888638e-08,
+          "sourceNormalMinY": -0.9987205266952515,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 6630,
+          "projAreaM2": 2.886440597649198e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 6646,
+          "projAreaM2": 2.0840047909587156e-08,
+          "sourceNormalMinY": -0.9895222187042236,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 6649,
+          "projAreaM2": 7.002158852742468e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 1,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "totalFaces": 5267,
+      "candidates": 45,
+      "candidateProjectedAreaM2": 0.7840006822390215,
+      "nativeSampledFaces": 2,
+      "nativeAllTopAndWithin35cm": 0,
+      "faces": [
+        {
+          "face": 16,
+          "projAreaM2": 1.2315695130382665e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 42,
+          "projAreaM2": 1.7791506934372592e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 155,
+          "projAreaM2": 3.350237420818303e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 207,
+          "projAreaM2": 1.7403976926289033e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 268,
+          "projAreaM2": 3.1581162573957045e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 382,
+          "projAreaM2": 4.742241799249314e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 477,
+          "projAreaM2": 3.251693669881206e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 496,
+          "projAreaM2": 9.206132745021023e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 681,
+          "projAreaM2": 2.864635462174192e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 736,
+          "projAreaM2": 2.5471194931014907e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 775,
+          "projAreaM2": 2.101683094224427e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1423,
+          "projAreaM2": 3.152490535285324e-08,
+          "sourceNormalMinY": -0.9968187808990479,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1507,
+          "projAreaM2": 3.152490535285324e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1510,
+          "projAreaM2": 3.285231287009083e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1816,
+          "projAreaM2": 3.4461365316929005e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1937,
+          "projAreaM2": 2.413207766949199e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1939,
+          "projAreaM2": 1.2639077340281801e-08,
+          "sourceNormalMinY": -0.7071068286895752,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1949,
+          "projAreaM2": 2.0832885638810694e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1957,
+          "projAreaM2": 3.152490535285324e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 2079,
+          "projAreaM2": 3.152484850943438e-08,
+          "sourceNormalMinY": -0.9991997480392456,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 2100,
+          "projAreaM2": 2.9724901651206892e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5100,
+          "projAreaM2": 0.006499956734387524,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5101,
+          "projAreaM2": 0.006499956734387524,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5112,
+          "projAreaM2": 0.006499987835013599,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5113,
+          "projAreaM2": 0.006499987835013599,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5124,
+          "projAreaM2": 0.06100019905557019,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": 0.6218379870834951
+        },
+        {
+          "face": 5125,
+          "projAreaM2": 0.061000294737823424,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5136,
+          "projAreaM2": 0.06100019905557019,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": 0.5881610973891611
+        },
+        {
+          "face": 5137,
+          "projAreaM2": 0.061000294737823424,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5157,
+          "projAreaM2": 0.006499986860944773,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5158,
+          "projAreaM2": 0.006499986860944773,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5169,
+          "projAreaM2": 0.006499902331142948,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5170,
+          "projAreaM2": 0.006499902331142948,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5181,
+          "projAreaM2": 0.06099974606786418,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5182,
+          "projAreaM2": 0.06099974606786418,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5193,
+          "projAreaM2": 0.06099974606786418,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5194,
+          "projAreaM2": 0.06099974606786418,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5214,
+          "projAreaM2": 0.006500025848254154,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5215,
+          "projAreaM2": 0.006500026645881007,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5226,
+          "projAreaM2": 0.006499980571561537,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5227,
+          "projAreaM2": 0.006499980571561537,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5238,
+          "projAreaM2": 0.054500117900943224,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5239,
+          "projAreaM2": 0.054500117900943224,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5250,
+          "projAreaM2": 0.054500117900943224,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 5251,
+          "projAreaM2": 0.054500117900943224,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "totalFaces": 9186,
+      "candidates": 65,
+      "candidateProjectedAreaM2": 21.187363764862653,
+      "nativeSampledFaces": 31,
+      "nativeAllTopAndWithin35cm": 17,
+      "faces": [
+        {
+          "face": 11,
+          "projAreaM2": 1.2312739272601902e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 156,
+          "projAreaM2": 4.365028871688992e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 190,
+          "projAreaM2": 3.219747668481432e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 237,
+          "projAreaM2": 4.264074959792197e-08,
+          "sourceNormalMinY": -0.9997836947441101,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 260,
+          "projAreaM2": 1.3028511602897197e-08,
+          "sourceNormalMinY": -0.9999696016311646,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 281,
+          "projAreaM2": 1.6822923498693854e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 291,
+          "projAreaM2": 1.576245267642662e-08,
+          "sourceNormalMinY": -0.9968187808990479,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 321,
+          "projAreaM2": 4.838966560782865e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 432,
+          "projAreaM2": 3.689638106152415e-08,
+          "sourceNormalMinY": -0.6000000238418579,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 523,
+          "projAreaM2": 4.34392859460786e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 636,
+          "projAreaM2": 1.8399532564217225e-08,
+          "sourceNormalMinY": -0.6000000238418579,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 771,
+          "projAreaM2": 4.26935002906248e-08,
+          "sourceNormalMinY": -0.8965767025947571,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1204,
+          "projAreaM2": 4.79881236969959e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1246,
+          "projAreaM2": 3.319291863590479e-08,
+          "sourceNormalMinY": -0.9992274641990662,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1347,
+          "projAreaM2": 3.6501205613603815e-08,
+          "sourceNormalMinY": -0.9785171151161194,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 1630,
+          "projAreaM2": 9.769223652256187e-09,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 4251,
+          "projAreaM2": 4.9094524001702666e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 4379,
+          "projAreaM2": 2.84690031548962e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 4517,
+          "projAreaM2": 1.576245267642662e-08,
+          "sourceNormalMinY": -0.9968187808990479,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 4518,
+          "projAreaM2": 1.576245267642662e-08,
+          "sourceNormalMinY": -1.0,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 7019,
+          "projAreaM2": 2.6828274712897837e-08,
+          "sourceNormalMinY": -0.9701483845710754,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 8986,
+          "projAreaM2": 0.10940858715639479,
+          "sourceNormalMinY": -0.6006620526313782,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 1,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": 0.7423705969100638
+        },
+        {
+          "face": 8987,
+          "projAreaM2": 0.15115726240310323,
+          "sourceNormalMinY": -0.6007084846496582,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9008,
+          "projAreaM2": 0.07349077143953764,
+          "sourceNormalMinY": -0.6074140667915344,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9009,
+          "projAreaM2": 0.1015335055108153,
+          "sourceNormalMinY": -0.6074771285057068,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9010,
+          "projAreaM2": 0.42712283392575046,
+          "sourceNormalMinY": -0.6048681139945984,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9011,
+          "projAreaM2": 0.5901032668134576,
+          "sourceNormalMinY": -0.6048681139945984,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9012,
+          "projAreaM2": 0.45368134229647694,
+          "sourceNormalMinY": -0.6536007523536682,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9013,
+          "projAreaM2": 0.6267977938441618,
+          "sourceNormalMinY": -0.6536007523536682,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9124,
+          "projAreaM2": 0.6115463126479881,
+          "sourceNormalMinY": -0.7247064113616943,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 4,
+          "topWithin2cm": 4,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": 0.7749075330721382
+        },
+        {
+          "face": 9125,
+          "projAreaM2": 0.7571494218427688,
+          "sourceNormalMinY": -0.7247064113616943,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 2,
+          "topWithin2cm": 2,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": 0.5938886947603521
+        },
+        {
+          "face": 9130,
+          "projAreaM2": 0.4865384355871356,
+          "sourceNormalMinY": -0.6898117661476135,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 1,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.3264435339275451
+        },
+        {
+          "face": 9131,
+          "projAreaM2": 0.60237718967619,
+          "sourceNormalMinY": -0.6898117661476135,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9136,
+          "projAreaM2": 0.7631849344506918,
+          "sourceNormalMinY": -0.7686014175415039,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 2,
+          "topWithin2cm": 2,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.34221491360750633
+        },
+        {
+          "face": 9137,
+          "projAreaM2": 0.9448966849740827,
+          "sourceNormalMinY": -0.7686014175415039,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 2,
+          "medianDmpAbsM": 0.27597118540597876
+        },
+        {
+          "face": 9138,
+          "projAreaM2": 0.6997926928161178,
+          "sourceNormalMinY": -0.8886216282844543,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 2,
+          "topWithin2cm": 2,
+          "dmpWithin35cm": 2,
+          "medianDmpAbsM": 0.2401921006706118
+        },
+        {
+          "face": 9139,
+          "projAreaM2": 1.0885649355768692,
+          "sourceNormalMinY": -0.8886216282844543,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 4,
+          "topWithin2cm": 4,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": 0.5540617488395867
+        },
+        {
+          "face": 9140,
+          "projAreaM2": 0.5897045032834285,
+          "sourceNormalMinY": -0.8664199113845825,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": 0.6133119423026301
+        },
+        {
+          "face": 9141,
+          "projAreaM2": 0.9173174048119108,
+          "sourceNormalMinY": -0.8664199113845825,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": 0.43451651319463735
+        },
+        {
+          "face": 9142,
+          "projAreaM2": 0.47030126077879686,
+          "sourceNormalMinY": -0.8456687927246094,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 2,
+          "topWithin2cm": 2,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.34631754744157206
+        },
+        {
+          "face": 9143,
+          "projAreaM2": 0.7315797389892396,
+          "sourceNormalMinY": -0.8456687927246094,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 4,
+          "topWithin2cm": 4,
+          "dmpWithin35cm": 2,
+          "medianDmpAbsM": 0.3833084553342303
+        },
+        {
+          "face": 9144,
+          "projAreaM2": 0.4341902888008917,
+          "sourceNormalMinY": -0.8363024592399597,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 3,
+          "medianDmpAbsM": 0.22559778285113907
+        },
+        {
+          "face": 9145,
+          "projAreaM2": 0.6754048669572512,
+          "sourceNormalMinY": -0.8363024592399597,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": 0.4058771101584284
+        },
+        {
+          "face": 9146,
+          "projAreaM2": 0.4691591765040357,
+          "sourceNormalMinY": -0.8437777757644653,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 2,
+          "topWithin2cm": 2,
+          "dmpWithin35cm": 2,
+          "medianDmpAbsM": 0.19745945757250638
+        },
+        {
+          "face": 9147,
+          "projAreaM2": 0.7298044435174234,
+          "sourceNormalMinY": -0.8437777757644653,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 2,
+          "medianDmpAbsM": 0.314087076784233
+        },
+        {
+          "face": 9148,
+          "projAreaM2": 0.608224023017101,
+          "sourceNormalMinY": -0.870643138885498,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 2,
+          "medianDmpAbsM": 0.18066882837354115
+        },
+        {
+          "face": 9149,
+          "projAreaM2": 0.9461262442528096,
+          "sourceNormalMinY": -0.870643138885498,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 3,
+          "medianDmpAbsM": 0.3040442146059945
+        },
+        {
+          "face": 9150,
+          "projAreaM2": 0.7422467188844166,
+          "sourceNormalMinY": -0.8937467336654663,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 3,
+          "medianDmpAbsM": 0.18710611538938338
+        },
+        {
+          "face": 9151,
+          "projAreaM2": 1.154602696726215,
+          "sourceNormalMinY": -0.8937467336654663,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 5,
+          "topWithin2cm": 5,
+          "dmpWithin35cm": 3,
+          "medianDmpAbsM": 0.23379583741348142
+        },
+        {
+          "face": 9158,
+          "projAreaM2": 0.20699186694037053,
+          "sourceNormalMinY": -0.9027745127677917,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 2,
+          "topWithin2cm": 2,
+          "dmpWithin35cm": 2,
+          "medianDmpAbsM": 0.16837096335657975
+        },
+        {
+          "face": 9159,
+          "projAreaM2": 0.4859781894701882,
+          "sourceNormalMinY": -0.9027745127677917,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 1,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.3091587285045989
+        },
+        {
+          "face": 9162,
+          "projAreaM2": 0.2064885835898167,
+          "sourceNormalMinY": -0.9014877080917358,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 1,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.09824904262904965
+        },
+        {
+          "face": 9163,
+          "projAreaM2": 0.48479882204628666,
+          "sourceNormalMinY": -0.9014877080917358,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 1,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.12735933086105433
+        },
+        {
+          "face": 9166,
+          "projAreaM2": 0.3266782788632554,
+          "sourceNormalMinY": -0.9351257681846619,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 2,
+          "topWithin2cm": 2,
+          "dmpWithin35cm": 2,
+          "medianDmpAbsM": 0.17972908672243193
+        },
+        {
+          "face": 9167,
+          "projAreaM2": 0.7669879667100759,
+          "sourceNormalMinY": -0.9351257681846619,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 3,
+          "medianDmpAbsM": 0.14965339178417025
+        },
+        {
+          "face": 9168,
+          "projAreaM2": 0.3239017346586479,
+          "sourceNormalMinY": -0.934573233127594,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 1,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.2587828447890388
+        },
+        {
+          "face": 9169,
+          "projAreaM2": 0.7604601739585632,
+          "sourceNormalMinY": -0.934573233127594,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 3,
+          "topWithin2cm": 3,
+          "dmpWithin35cm": 3,
+          "medianDmpAbsM": 0.08908875568289432
+        },
+        {
+          "face": 9170,
+          "projAreaM2": 0.022138332833492314,
+          "sourceNormalMinY": -0.8949609994888306,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9171,
+          "projAreaM2": 0.2036736244081112,
+          "sourceNormalMinY": -0.8949809074401855,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 1,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.07168404091464708
+        },
+        {
+          "face": 9174,
+          "projAreaM2": 0.01487857503707346,
+          "sourceNormalMinY": -0.8538840413093567,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9175,
+          "projAreaM2": 0.13688127982823062,
+          "sourceNormalMinY": -0.8538840413093567,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9176,
+          "projAreaM2": 0.013736259417783003,
+          "sourceNormalMinY": -0.8448836207389832,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9177,
+          "projAreaM2": 0.1263706817990169,
+          "sourceNormalMinY": -0.8448836207389832,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 1,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.029413328754174017
+        },
+        {
+          "face": 9178,
+          "projAreaM2": 0.014842687000054866,
+          "sourceNormalMinY": -0.8520702719688416,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 0,
+          "topWithin2cm": 0,
+          "dmpWithin35cm": 0,
+          "medianDmpAbsM": null
+        },
+        {
+          "face": 9179,
+          "projAreaM2": 0.13654874121493776,
+          "sourceNormalMinY": -0.8520975708961487,
+          "verticesSharedWithExcluded": 0,
+          "nativeSamples": 1,
+          "topWithin2cm": 1,
+          "dmpWithin35cm": 1,
+          "medianDmpAbsM": 0.08084546870935583
+        }
+      ]
+    }
+  ]
+}

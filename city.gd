@@ -538,6 +538,29 @@ var resident={}
 var castle_shadow_spec:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://world/zamecke_castle_shadow.fm")) if FileAccess.file_exists("res://world/zamecke_castle_shadow.fm") else {}
 var castle_shadow_mesh:ArrayMesh=null
 
+# Closed inset structural casters for reviewed DOT imports. When a source
+# or proxy hash changes, fall back to the original visual mesh's shadow.
+var dot_shadow_specs:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://world/dot_closed_shadow_proxies.fm")).models if FileAccess.file_exists("res://world/dot_closed_shadow_proxies.fm") else {}
+var dot_shadow_meshes:Dictionary={}
+func attach_dot_shadow_proxy(id:String,body:Node3D,facade:MeshInstance3D):
+	if not dot_shadow_specs.has(id):return
+	var rec=dot_shadow_specs[id]
+	if not dot_shadow_meshes.has(id):
+		var source="res://world/"+id+".fm"
+		var proxy="res://world/"+String(rec.asset)
+		if not FileAccess.file_exists(source) or not FileAccess.file_exists(proxy):return
+		if FileAccess.get_sha256(source)!=rec.sourceSHA256 or FileAccess.get_sha256(proxy)!=rec.assetSHA256:return
+		var mesh=assets.mesh(String(rec.asset).trim_suffix(".fm"))
+		if mesh.get_surface_count()!=1 or mesh.surface_get_array_index_len(0)!=int(rec.triangleCount)*3:return
+		dot_shadow_meshes[id]=mesh
+	var shadow=MeshInstance3D.new()
+	shadow.name="DotClosedShadowProxy"
+	shadow.mesh=dot_shadow_meshes[id]
+	shadow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	facade.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	body.add_child(shadow)
+
+
 var replacement_mask=Image.create(2048,1,false,Image.FORMAT_R8)
 var replacement_texture=ImageTexture.create_from_image(replacement_mask)
 var mask_dirty=false
@@ -620,6 +643,7 @@ func attach_house(row,result):
 		shadow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		facade.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		body.add_child(shadow)
+	attach_dot_shadow_proxy(row[0],body,facade)
 	if not result[1].is_empty():
 		var hull=ConcavePolygonShape3D.new()
 		hull.backface_collision=true

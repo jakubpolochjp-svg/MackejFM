@@ -1,0 +1,127 @@
+{
+  "sourceStable": "3b067352c86ae94834471b1916abbd595c46c4ee",
+  "sourceDiagnostic": "4db80a8c02a7aa22ed53f5396dee217b185e560a",
+  "ciRun": 52954645679,
+  "ciJob": 163952452134,
+  "renderer": "Actual Godot 4.7.2 X11 Mesa llvmpipe Compatibility 1280x720",
+  "captureSHA256": {
+    "02-east-baseline.jpg": "1e570ed75c98d1df490feeac8dcb82441a8a34861b538e5bd054151f2c394695",
+    "02-east-proxy-015.jpg": "41ae996b8f9053da552c204b5208dd3c5b242866eb377087bbce0d00b3a833fb",
+    "03-west-baseline.jpg": "764634a45ff13a877fa0c977ab542f0d39634b3634c03459cc17e265604a8624",
+    "03-west-proxy-015.jpg": "e6c159552eb4f69183359d6d3e6a72330d5f16b36601dae841bff50df9e901c4",
+    "01-south-baseline.jpg": "a559a0451e719d301aba08e7583cc1af9e8aa4451ba02541ebca9945c7657ea4",
+    "03-west-proxy-025.jpg": "2ffd73a1cd178dd1896c6de4e10d8269c3f01297600dd57def958b2b7ad41a1c",
+    "02-east-proxy-025.jpg": "be73d2385e21cbda1efa81440f365c9d0f02cbb3fe04cecb917f998a88a3b8c6",
+    "01-south-proxy-025.jpg": "0c505e1907dba47ebe074b262405f69bb1b1bd63f036d928287f03f5cfb2021e",
+    "01-south-proxy-015.jpg": "2c9ec48457fe0adc4d8c5a4cee602651ab1dd6c3dc7d47496399842e45383847"
+  },
+  "facadeROIs": {
+    "south": [
+      [
+        400,
+        358,
+        510,
+        388
+      ],
+      [
+        280,
+        380,
+        345,
+        420
+      ],
+      [
+        650,
+        425,
+        685,
+        460
+      ]
+    ],
+    "west": [
+      [
+        670,
+        415,
+        740,
+        520
+      ],
+      [
+        550,
+        400,
+        620,
+        450
+      ],
+      [
+        812,
+        370,
+        850,
+        430
+      ]
+    ]
+  },
+  "facadeNeighborContrast": {
+    "south": {
+      "baseline": [
+        5.1832981827129245,
+        5.300244878985864,
+        2.535294117647059
+      ],
+      "proxy-015": [
+        4.889122640514605,
+        2.696381004478961,
+        1.211344537815126
+      ],
+      "proxy-025": [
+        4.824649372561426,
+        2.3964810363247864,
+        1.1932773109243697
+      ]
+    },
+    "west": {
+      "baseline": [
+        3.341075188901276,
+        4.195533020661681,
+        5.494021921118263
+      ],
+      "proxy-015": [
+        2.3477932393693264,
+        2.149195504288672,
+        3.4242917761651035
+      ],
+      "proxy-025": [
+        1.6727011112880679,
+        2.1635707947775384,
+        2.2836929034297455
+      ]
+    }
+  },
+  "eastGroundROI": [
+    170,
+    535,
+    540,
+    655
+  ],
+  "eastGroundStats": {
+    "baseline": {
+      "neighborContrast": 1.4563696271252464,
+      "meanLuma": 105.81894144144147,
+      "shadowPixels": 12377,
+      "shadowIoU": 1.0,
+      "brightPixels": 31816
+    },
+    "proxy-015": {
+      "neighborContrast": 1.4774574482250236,
+      "meanLuma": 106.70584834834835,
+      "shadowPixels": 11400,
+      "shadowIoU": 0.9210632625030298,
+      "brightPixels": 32797
+    },
+    "proxy-025": {
+      "neighborContrast": 1.4887066397886577,
+      "meanLuma": 107.0608858858859,
+      "shadowPixels": 11008,
+      "shadowIoU": 0.8893916134766099,
+      "brightPixels": 33168
+    }
+  },
+  "decision": "Closed shadow-only proxy preserves continuous ground cast (unlike open normal-inset proxy) and reduces facade stripes. 015 preserves more shadow (IoU .921), 025 removes more facade stripes (IoU .889); optimize bottom and evaluate compromise 020. Original visible mesh, physical collision, materials, other buildings untouched. Existing source roof/facade issues remain; not whole castle completed.",
+  "runtimeChanged": false
+}

@@ -1,0 +1,30 @@
+{
+  "candidate": "66ececc4ce807bc4841bacd90ea84f08f91492a0",
+  "rawProbeSHA256": "3fde1615ffa06c3f0a5904da6f3e0cd3da871d902a074647bed68f40d340aa61",
+  "actualRaysWholeBoundingBox": 16640,
+  "actualRaysInsideExactRoadRegion": 2813,
+  "adjacentPairs": 5422,
+  "maxAdjacentStepM": 0.011451721191399145,
+  "maxPair": [
+    [
+      "NE_approach",
+      532.6875,
+      268.3125,
+      -16.173023223877,
+      0.995191812515259,
+      "RubikLegacyPlate"
+    ],
+    [
+      "NE_approach",
+      532.8125,
+      268.3125,
+      -16.1844749450684,
+      0.995891153812408,
+      "RubikLegacyPlate"
+    ]
+  ],
+  "jumpsOver10cm": 0,
+  "colliders": {
+    "RubikLegacyPlate": 2813
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "scope": "Public castle exterior only; no interior or access-security details; no downloaded photos distributed with game.",
+  "publication": "Český rozhlas Ostrava, Romana Kubicová, published 2025-03-06; photographs in article dated by publication, EXIF capture not independently established.",
+  "article": "https://ostrava.rozhlas.cz/frydecky-zamek-kdysi-slouzil-jako-strazni-hrad-dnes-je-jednou-z-dominant-mesta-9430676",
+  "photos": [
+    {
+      "view": "front",
+      "url": "https://ostrava.rozhlas.cz/sites/default/files/styles/cro_16x9_tablet/public/images/1a8561e48e67c4438ec9aa43be5af37f.jpeg?itok=gqtiMO-9",
+      "sha256": "ca6cdae8f179779d43af67663610fdaf9a4d394cf2920826c8f4edab131dcec1",
+      "observed": "Warm cream front with white window surrounds, red tile roof, wooden arched two-leaf gate partially open, relief crest and square monument."
+    },
+    {
+      "view": "south path",
+      "url": "https://ostrava.rozhlas.cz/sites/default/files/styles/cro_16x9_tablet/public/images/045132d0b65b2ed7677c1d3b575b3fbd.jpeg?itok=IDATlVN5",
+      "sha256": "4e5242fe90c68dceaaa22558bb8bdbff2642b7020c238c3770ab3736d54994ad",
+      "observed": "Existing stone foundation base, public stone path/steps, light metal rail, windows and tower."
+    },
+    {
+      "view": "southwest arches",
+      "url": "https://ostrava.rozhlas.cz/sites/default/files/styles/cro_16x9_tablet/public/images/44a41fa85731c4b34d71aec42402ec4d.jpeg?itok=0IFgmS_k",
+      "sha256": "a8b7547914689e0f237253d19e1016b236a5e1a84f81fd9527e845723a3562c0",
+      "observed": "Two broad shallow arch recesses, narrow upper and lower rectangular windows with dark grids, pale warm plaster and horizontal cornice, stone foundation and stepped exterior path."
+    },
+    {
+      "view": "west",
+      "url": "https://ostrava.rozhlas.cz/sites/default/files/styles/cro_16x9_tablet/public/images/3102a1c8843672ecfbf51357ffe8caf7.jpeg?itok=biieLPOT",
+      "sha256": "ff27b331a5b6addf27bee87464f8048a273c5fe20eb61b7b487d0ae16a0b7f4",
+      "observed": "Gloriet shutters, round tower, stone base, public adjacent steps/rail."
+    },
+    {
+      "view": "gloriet",
+      "url": "https://ostrava.rozhlas.cz/sites/default/files/styles/cro_16x9_tablet/public/images/2b9bb6f620bdc22d88c2fa31161f1769.jpeg?itok=5-lShvny",
+      "sha256": "b3f2b24e392fd0828d7459d2680777eeee1fc25744f1b5d3bb19108706409867",
+      "observed": "Openwork gallery railing and arch grill near gloriet visible from public park; no assumptions about access or interiors."
+    }
+  ],
+  "roofData": {
+    "exactNativeDMPHash": "db4cd9d48f64d3b9c99d029dbcc8e0e70d3a9c85f9dbbe8456c556d061c0557b",
+    "exactOrthoHash": "4b77a22d69ee67c5dd029862eee15d4d958e53be6340a903e355980ec6c8b6dc",
+    "nativeResolutionM": 0.5,
+    "orthoNativeM": 0.125,
+    "sameAsStage89": true,
+    "originalSourceTop": {
+      "part0": 312,
+      "part1": 4516,
+      "part2": 2275,
+      "part3": 4034
+    },
+    "eastWingOuterBright": {
+      "nativeSamples": 363,
+      "fitInliers35cm": 266,
+      "DMPPlane_s_t_intercept": [
+        0.00055136,
+        1.27962687,
+        9.37758054
+      ],
+      "sourcePlane_s_t_intercept": [
+        0.00401188,
+        1.24505383,
+        9.28104844
+      ],
+      "sourceResidualMedianP90M": [
+        0.06180593,
+        0.14692397
+      ],
+      "sourceVsDMPInlierMedianP90M": [
+        0.16056725,
+        0.35341795
+      ]
+    },
+    "eastWingInnerShadowed": {
+      "nativeSamples": 346,
+      "fitInliers35cm": 236,
+      "DMPPlane_s_t_intercept": [
+        0.00764274,
+        -0.15660636,
+        11.1680933
+      ],
+      "sourcePlane_s_t_intercept": [
+        -0.00257978,
+        -1.35104432,
+        22.9459083
+      ],
+      "DMPResidualMedianP90M": [
+        0.19370571,
+        4.11314511
+      ],
+      "sourceResidualMedianP90M": [
+        0.08795029,
+        0.20768922
+      ]
+    },
+    "decision": "The bright outer roof matches original geometry within native data precision; inner heavily shaded region has implausible abrupt height jumps and near-flat fitted plane despite visible pitched roof. Do not deform original red east wing to unreliable shaded DMP. Source roof geometry remains; any actual missing windows, cornice or gate details need verified close exterior render."
+  }
+}

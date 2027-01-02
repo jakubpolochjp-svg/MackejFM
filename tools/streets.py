@@ -34,6 +34,9 @@ def build(inner):
   for (x,z),(u,v) in zip(line,line[1:]):
    paint(x,z,u,v,max(.68,w*.5*scale),2 if kind in walk else 1)
  dest=out/('streets.fm' if inner else 'roads.fm')
+ if inner:
+  from build_lane_paint import paint as bake_lanes
+  data=bake_lanes(data)
  Image.fromarray(data).save(dest,'PNG',compress_level=4)
  print(dest,dest.stat().st_size,flush=True)
 if __name__=='__main__':build(True);build(False)
