@@ -592,6 +592,7 @@ func decode_house(row):
 func build_house(row):
 	prepared=decode_house(row)
 
+var wall_occlusion=preload("res://wall_occlusion.gd").new()
 func attach_house(row,result):
 	var body=StaticBody3D.new()
 	body.position=Vector3(row[2],row[3],row[4])
@@ -601,6 +602,8 @@ func attach_house(row,result):
 		visual_parts=preload("res://zamecke_1257_door.gd").visual_parts(visual_parts)
 	visual_parts=preload("res://zamecke_square_roof_orientation.gd").oriented(row[0],visual_parts)
 	facade.mesh=assets.upload(visual_parts)
+	wall_occlusion.attach(row[0],facade,visual_parts,assets.plaster)
+	if economy and row[0]!="BU.29274925":facade.lod_bias=.65
 	# Window reveals and roofs can be single sheets. Allow either side to
 	# cast so light cannot pass through an entire row onto the pavement.
 	# The castle below still uses only its dedicated closed caster.
@@ -1236,6 +1239,7 @@ func bridge_at(point):
 	return get_world_3d().direct_space_state.intersect_ray(ray)
 
 func _ready():
+	get_viewport().use_occlusion_culling=true
 	var start=Time.get_ticks_msec()
 	add_child(camera)
 	camera.fov=65
@@ -2235,6 +2239,8 @@ func _unhandled_input(e):
 func quality(low):
 	block_material.set_shader_parameter("finishes",not low)
 	economy=low
+	for id in resident:
+		if id!="BU.29274925":resident[id].get_child(0).lod_bias=.65 if low else 1.
 	var actor=bus_pilot.body.position if bus_pilot.riding else (train.point(train.distance) if train.riding else (car.position if driving else player.position))
 	terrain.prioritize(actor,low)
 	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X

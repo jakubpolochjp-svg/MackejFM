@@ -1,5 +1,13 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 110 – Vykreslování města za fasádami
+
+Godot vynechává objekty zakryté velkými neprůhlednými plochami. Bere pouze skutečné trojúhelníky stěn zjednodušeného modelu, které patří i do plného detailu. Průjezdy se nedoplňují plnými obdélníky. V režimu Výkon se domy kromě zámku přepínají na úsporný model dříve. F4 vrátí původní vzdálenost při vyšší kvalitě.
+
+Ve verzi 109 a 110 bylo změřeno osm stejných pohledů včetně Zámeckého náměstí, náměstí Svobody, podloubí, nádraží a rampy u Frýdy. Součet počtů primitiv klesl z 2 693 283 na 2 454 788 a vykreslovacích volání z 1 342 na 1 155. Obě zobrazení z podloubí byla pixelově shodná. Měření je z Godotu 4.7.2 Compatibility v 960 × 540 v režimu Výkon bez provozu a stínů. Nevypovídá o FPS na Windows ani o ceně kontroly viditelnosti na konkrétním procesoru.
+
+Skript `tools/benchmark_districts.gd` zapisuje do existující složky FM_VISUAL_QA. Snímky a počty jsou ve zdrojové větvi v godot/screenshots/110. Po změně modelů obnov výběr ploch příkazem `python tools/build_wall_occlusion.py` s NumPy.
+
 ## 109 – Detail vozů na dálku
 
 Obě kombi na náměstí sdílejí ve větší vzdálenosti lehčí model z provozu. Karoserie s koly se přepíná najednou kolem 46 metrů s pěti metry rezervy proti přeskakování. Kolizní tvary, odpružení a detail při řízení se nemění. Zjednodušený model má méně detailní kola a světla.
