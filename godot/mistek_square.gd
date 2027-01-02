@@ -74,6 +74,7 @@ func make_surface(game,rings:Array,expected:float,covered:bool)->MeshInstance3D:
 	var display=MeshInstance3D.new();display.mesh=mesh
 	var material=ShaderMaterial.new();material.shader=preload("res://mistek_square.gdshader");display.material_override=material
 	preload("res://street_detail.gd").bind_ground(material)
+	preload("res://street_detail.gd").bind_center(material,"mistek")
 	display.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	display.visibility_range_end=210.;display.visibility_range_end_margin=15.
 	material.set_shader_parameter("arcade",covered)

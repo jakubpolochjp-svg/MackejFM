@@ -639,6 +639,9 @@ func attach_house(row,result):
 		visual_parts=preload("res://zamecke_1257_door.gd").visual_parts(visual_parts)
 	visual_parts=preload("res://zamecke_square_roof_orientation.gd").oriented(row[0],visual_parts)
 	facade.mesh=assets.upload(visual_parts)
+	# Keep the original PBR surface available when inspecting the source.
+	if assets.square_glass.has(row[0]) and visual_parts[0][0][Mesh.ARRAY_TEX_UV2]!=null:
+		facade.set_surface_override_material(0,assets.plaster)
 	wall_occlusion.attach(row[0],facade,visual_parts,assets.plaster)
 	if economy and row[0]!="BU.29274925":facade.lod_bias=.65
 	# Window reveals and roofs can be single sheets. Allow either side to
@@ -1642,6 +1645,11 @@ func _ready():
 	prepare_avatar()
 	cycle.landmark_windows=city_sites.windows
 	cycle.blocks=block_material
+	var fountains=preload("res://square_water.gd").new()
+	fountains.install(self)
+	cycle.water_surfaces=fountains.surfaces
+	if mistek_square.valid:
+		cycle.stone_surfaces=[mistek_square.surface.material_override,mistek_square.arcades.material_override]
 	cycle.initialize(camera,sun,assets.plaster,car,chassis)
 	garage.initialize(self)
 	car.add_child(motorcycle)

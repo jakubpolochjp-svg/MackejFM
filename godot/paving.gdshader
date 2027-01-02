@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://center_ground.gdshaderinc"
 uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic;
 
 varying vec2 world_meters;
@@ -55,4 +56,11 @@ void fragment() {
 		ALBEDO = mix(ALBEDO,apron,coverage);
 		ROUGHNESS = mix(ROUGHNESS,.93,coverage);
 	}
+	vec2 center_delta=location_xz-vec2(21.93625,.1775);
+	float ring=granite_ring(center_delta,3.54,aa)*granite_ring(center_delta,4.35,aa);
+	float shade=square_surface(location_xz).x;
+	float apron_mask=1.-smoothstep(4.65-aa,4.65+aa,length(center_delta));
+	vec3 granite=vec3(.425,.411,.385)*(1.+detail.r*.52+detail.b*.19);
+	granite*=mix(1.,(.72+.28*edge.x*edge.y)*(.9+.17*stone),fade);
+	ALBEDO=mix(ALBEDO,granite,apron_mask)*shade*ring;
 }
