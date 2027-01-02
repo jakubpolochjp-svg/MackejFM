@@ -1759,3 +1759,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - 139: Anenská 220–226, sedm částí jednoho bloku se společným Bpv, atomickou viditelností a 48 skutečnými párovými paprsky přes šest spojů.
 
 - 139b: Vizuální QA odhalila nepřijatelně holou dlouhou zadní stranu; na nedoložených vnějších plochách zachován původní herní placeholder s původním shaderem a UV, ne vydáván za aktuální fasádu.
+
+- 140: Třanovského 2397/2398 a Janáčkova 183; samostatná přesná fyzika stříšky bez falešné stěny.

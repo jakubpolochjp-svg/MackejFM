@@ -56,10 +56,16 @@ for m,b,f,src,poly in refs:
    uvcoef=np.linalg.solve(M,uvv[oi]);mapped=np.c_[(xz-oxz[a])@tangent,p3[:,1],np.ones(3)]@uvcoef
    # Preserve original monotonic wall UV mapping, including foundation y<0.
    if not np.isfinite(mapped).all() or np.min(mapped[:,0])<-.05:continue
+   # Preserve the old full upper row on the measured source roof height.
+   # UV.y=0 (existing ground window phase) remains fixed; shift only the
+   # vertical placeholder scale, never positions or verified source openings.
+   old_top=float(np.max(uvv[oi,1]));new_top=float(np.max(mapped[:,1]));scale=old_top/new_top
+   assert .95<scale<1.08 and abs(old_top-round(old_top))<.05
+   mapped[:,1]*=scale
    mapped[:,0]=np.maximum(mapped[:,0],0.);c0=cc[oi];color=np.c_[(xz-oxz[a])@tangent,p3[:,1],np.ones(3)]@np.linalg.solve(M,c0.astype(float));color=np.rint(color).clip(0,255).astype('u1')
-   matches.append((err,oi,mapped,color))
+   matches.append((err,oi,mapped,color,scale))
   if not matches:keep.append(ti);continue
-  err,oi,mapped,color=min(matches,key=lambda a:a[0]);fpos.extend(pos[ti]);fnorm.extend(norm[ti]);fcol.extend(color);fuv.extend(mapped);checked.append({'oldTriangle':oi.tolist(),'sourceTriangle':ti.tolist(),'edgeResidualM':err})
+  err,oi,mapped,color,scale=min(matches,key=lambda a:a[0]);fpos.extend(pos[ti]);fnorm.extend(norm[ti]);fcol.extend(color);fuv.extend(mapped);checked.append({'oldTriangle':oi.tolist(),'sourceTriangle':ti.tolist(),'edgeResidualM':err,'placeholderVerticalScale':scale})
  assert checked and keep,(m['id'],len(checked),len(keep));assert len(checked)+len(keep)==before_count
  parts[si][4]=np.asarray(keep,dtype='<i4');newidx=len(parts);parts.append([np.asarray(fpos,dtype='<f4'),np.asarray(fnorm,dtype='<f4'),np.asarray(fcol,dtype='u1'),np.asarray(fuv,dtype='<f4'),np.arange(len(fpos),dtype='<i4').reshape(-1,3),b'']);before=m['packedSHA256'];newsha=write(path,parts);assert len(parts)==m['surfaces']+1 and sum(len(a[4]) for a in parts)==m['faces']
  lod[m['id']].append([]);props['models'][m['id']][str(newidx)]={'imageKey':None,'roughness':.91,'metallic':0.};shadows['models'][m['id']]['sourceSHA256']=newsha
