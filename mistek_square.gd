@@ -30,34 +30,55 @@ func initialize(game):
 	pedestrian_start=Vector3(center.x,0,center.y)
 	car_start=Vector3(d.carStart[0],0,d.carStart[1]);car_yaw=float(d.carYaw)
 	if not game.BASE_WORLD.has_point(Vector2(car_start.x,car_start.z)):return false
-	var bounds=Rect2(polygon[0],Vector2.ZERO)
-	for p in polygon:bounds=bounds.expand(p)
+	var main=make_surface(game,[polygon],area_m2,false)
+	if main==null:return false
+	surface=main
+	var data=JSON.parse_string(FileAccess.get_file_as_string("res://world/arcade_paving.fm"))
+	var corridors=[]
+	for ring in data.polygons:
+		var points:=PackedVector2Array()
+		for q in ring:points.append(Vector2(q[0],q[1]))
+		corridors.append(points)
+	arcades=make_surface(game,corridors,data.area,true)
+	valid=true
+	_load_furnishings(game)
+	return true
+
+var arcades:MeshInstance3D
+func make_surface(game,rings:Array,expected:float,covered:bool)->MeshInstance3D:
+	var measured:=0.
 	var vertices=PackedVector3Array();var normals=PackedVector3Array();var indices=PackedInt32Array()
-	for x in range(floori(bounds.position.x/2.)*2,ceili(bounds.end.x/2.)*2,2):
-		for z in range(floori(bounds.position.y/2.)*2,ceili(bounds.end.y/2.)*2,2):
-			var tile=PackedVector2Array([Vector2(x,z),Vector2(x+2,z),Vector2(x+2,z+2),Vector2(x,z+2)])
-			for piece in Geometry2D.intersect_polygons(polygon,tile):
-				if piece.size()<3:continue
-				var tris=Geometry2D.triangulate_polygon(piece)
-				if tris.is_empty():continue
-				mesh_area_m2+=area(piece)
-				var first=vertices.size()
-				for p in piece:
-					var world=Vector3(p.x,0,p.y);world.y=game.surface_height(world)+.065
-					vertices.append(world);normals.append(Vector3.UP)
-				for i in tris:indices.append(first+i)
-	if vertices.is_empty() or absf(mesh_area_m2-area_m2)>.12:return false
+	for ring:PackedVector2Array in rings:
+		var bounds=Rect2(ring[0],Vector2.ZERO)
+		for p in ring:bounds=bounds.expand(p)
+		for x in range(floori(bounds.position.x/2.)*2,ceili(bounds.end.x/2.)*2,2):
+			for z in range(floori(bounds.position.y/2.)*2,ceili(bounds.end.y/2.)*2,2):
+				var tile=PackedVector2Array([Vector2(x,z),Vector2(x+2,z),Vector2(x+2,z+2),Vector2(x,z+2)])
+				for piece in Geometry2D.intersect_polygons(ring,tile):
+					if piece.size()<3:continue
+					var tris=Geometry2D.triangulate_polygon(piece)
+					if tris.is_empty():continue
+					measured+=area(piece)
+					var first=vertices.size()
+					for p in piece:
+						var world=Vector3(p.x,0,p.y);world.y=game.surface_height(world)+.065
+						vertices.append(world);normals.append(Vector3.UP)
+					for i in tris:indices.append(first+i)
+	if vertices.is_empty() or absf(measured-expected)>.12:
+		push_error("Paving area mismatch: %f vs %f" % [measured,expected])
+		return null
+	if not covered:mesh_area_m2=measured
 	var arrays=[];arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX]=vertices;arrays[Mesh.ARRAY_NORMAL]=normals;arrays[Mesh.ARRAY_INDEX]=indices
 	var mesh=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-	surface=MeshInstance3D.new();surface.mesh=mesh
-	var material=ShaderMaterial.new();material.shader=preload("res://mistek_square.gdshader");surface.material_override=material
+	var display=MeshInstance3D.new();display.mesh=mesh
+	var material=ShaderMaterial.new();material.shader=preload("res://mistek_square.gdshader");display.material_override=material
 	preload("res://street_detail.gd").bind_ground(material)
-	surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	surface.visibility_range_end=210.;surface.visibility_range_end_margin=15.
-	add_child(surface);valid=true
-	_load_furnishings(game)
-	return true
+	display.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	display.visibility_range_end=210.;display.visibility_range_end_margin=15.
+	material.set_shader_parameter("arcade",covered)
+	add_child(display)
+	return display
 
 # Direct legacy HTML public plaza scene. Each mesh is in its authentic
 # local origin; adjust only its height to the streamed Godot ground.
