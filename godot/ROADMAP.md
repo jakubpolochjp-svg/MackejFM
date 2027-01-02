@@ -1757,3 +1757,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - 138: Josefa Hory 529; ostatní čtyři kandidáti ponecháni mimo hru kvůli nevyhovující stínové či fyzikální kontrole.
 
 - 139: Anenská 220–226, sedm částí jednoho bloku se společným Bpv, atomickou viditelností a 48 skutečnými párovými paprsky přes šest spojů.
+
+- 139b: Vizuální QA odhalila nepřijatelně holou dlouhou zadní stranu; na nedoložených vnějších plochách zachován původní herní placeholder s původním shaderem a UV, ne vydáván za aktuální fasádu.

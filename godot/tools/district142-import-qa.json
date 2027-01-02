@@ -15,7 +15,7 @@
     "faces": 2256,
     "farFaces": 2256,
     "lodReduced": {},
-    "surfaces": 14,
+    "surfaces": 15,
     "textures": 12,
     "transparentSurfaces": {},
     "shift": [
@@ -34,7 +34,7 @@
     "removedDegenerate": 0,
     "minRoofAboveGround": 26.453786849975586,
     "minGlassAboveGround": 3.0451812744140625,
-    "packedSHA256": "9fecbaca18d365c2af787fb3db3c05a861d49bb9d67c6ee07ecc410cc2b5fd18",
+    "packedSHA256": "b8dfbfe4f59b55d0a29752d74560b078513e5600b1323784f4580866b532fac0",
     "pivot": [
       -551.2251157016636,
       -31.594598781078787,
@@ -215,6 +215,96 @@
       "removedFaces": 110,
       "retainedFaces": 22,
       "retainedSHA256": "8c9419243b5e51ab18fe5b028c9f15be7244ab3de87a5afc3a6abe9c4244dec3"
+    },
+    "unverifiedFallback": {
+      "originalPackedSHA256": "9fecbaca18d365c2af787fb3db3c05a861d49bb9d67c6ee07ecc410cc2b5fd18",
+      "oldBlockSHA256": "08c3401790a2c40f73d304a2ec32603887a8d1549686f05fdf5eb1a60087d941",
+      "surface": 14,
+      "triangles": 6,
+      "maxMapEdgeResidualM": 0.008390806226044276,
+      "sourceNeutralMaterialIndex": 12,
+      "verifiedSourceFacadeUnchanged": true,
+      "originalPlaceholderUVOnly": true,
+      "matches": [
+        {
+          "oldTriangle": [
+            118,
+            117,
+            116
+          ],
+          "sourceTriangle": [
+            8,
+            7,
+            6
+          ],
+          "edgeResidualM": 0.008390806226044276
+        },
+        {
+          "oldTriangle": [
+            118,
+            117,
+            116
+          ],
+          "sourceTriangle": [
+            11,
+            10,
+            9
+          ],
+          "edgeResidualM": 0.008390806226044276
+        },
+        {
+          "oldTriangle": [
+            114,
+            113,
+            112
+          ],
+          "sourceTriangle": [
+            14,
+            13,
+            12
+          ],
+          "edgeResidualM": 0.005977361075954598
+        },
+        {
+          "oldTriangle": [
+            114,
+            113,
+            112
+          ],
+          "sourceTriangle": [
+            17,
+            16,
+            15
+          ],
+          "edgeResidualM": 0.005977361075954598
+        },
+        {
+          "oldTriangle": [
+            110,
+            109,
+            108
+          ],
+          "sourceTriangle": [
+            20,
+            19,
+            18
+          ],
+          "edgeResidualM": 0.005681059139621723
+        },
+        {
+          "oldTriangle": [
+            110,
+            109,
+            108
+          ],
+          "sourceTriangle": [
+            23,
+            22,
+            21
+          ],
+          "edgeResidualM": 0.005681059139621723
+        }
+      ]
     }
   },
   {
@@ -233,7 +323,7 @@
     "faces": 1930,
     "farFaces": 1930,
     "lodReduced": {},
-    "surfaces": 13,
+    "surfaces": 14,
     "textures": 11,
     "transparentSurfaces": {},
     "shift": [
@@ -253,7 +343,7 @@
     "removedDegenerate": 0,
     "minRoofAboveGround": 25.651643753051758,
     "minGlassAboveGround": 2.7434844970703125,
-    "packedSHA256": "4b34bbc2e5449940a91040d86d4acc8afeebbc2d8a2eaa919a92fa10af20b7ba",
+    "packedSHA256": "d2af38edd791cb2573a945a47187593585fdf0f3fdd5e88605f9f51cbdf6098e",
     "pivot": [
       -569.4497585264203,
       -31.356592189281912,
@@ -434,6 +524,96 @@
       "removedFaces": 110,
       "retainedFaces": 22,
       "retainedSHA256": "8c9419243b5e51ab18fe5b028c9f15be7244ab3de87a5afc3a6abe9c4244dec3"
+    },
+    "unverifiedFallback": {
+      "originalPackedSHA256": "4b34bbc2e5449940a91040d86d4acc8afeebbc2d8a2eaa919a92fa10af20b7ba",
+      "oldBlockSHA256": "08c3401790a2c40f73d304a2ec32603887a8d1549686f05fdf5eb1a60087d941",
+      "surface": 13,
+      "triangles": 6,
+      "maxMapEdgeResidualM": 0.011025302922089263,
+      "sourceNeutralMaterialIndex": 3,
+      "verifiedSourceFacadeUnchanged": true,
+      "originalPlaceholderUVOnly": true,
+      "matches": [
+        {
+          "oldTriangle": [
+            260,
+            259,
+            258
+          ],
+          "sourceTriangle": [
+            14,
+            13,
+            12
+          ],
+          "edgeResidualM": 0.011025302922089263
+        },
+        {
+          "oldTriangle": [
+            260,
+            259,
+            258
+          ],
+          "sourceTriangle": [
+            17,
+            16,
+            15
+          ],
+          "edgeResidualM": 0.011025302922089263
+        },
+        {
+          "oldTriangle": [
+            256,
+            255,
+            254
+          ],
+          "sourceTriangle": [
+            20,
+            19,
+            18
+          ],
+          "edgeResidualM": 0.00609639879906995
+        },
+        {
+          "oldTriangle": [
+            256,
+            255,
+            254
+          ],
+          "sourceTriangle": [
+            23,
+            22,
+            21
+          ],
+          "edgeResidualM": 0.00609639879906995
+        },
+        {
+          "oldTriangle": [
+            252,
+            251,
+            250
+          ],
+          "sourceTriangle": [
+            26,
+            25,
+            24
+          ],
+          "edgeResidualM": 0.006661307042290349
+        },
+        {
+          "oldTriangle": [
+            252,
+            251,
+            250
+          ],
+          "sourceTriangle": [
+            29,
+            28,
+            27
+          ],
+          "edgeResidualM": 0.006661307042290349
+        }
+      ]
     }
   },
   {
@@ -452,7 +632,7 @@
     "faces": 1930,
     "farFaces": 1930,
     "lodReduced": {},
-    "surfaces": 13,
+    "surfaces": 14,
     "textures": 11,
     "transparentSurfaces": {},
     "shift": [
@@ -472,7 +652,7 @@
     "removedDegenerate": 0,
     "minRoofAboveGround": 25.623762130737305,
     "minGlassAboveGround": 2.6844539642333984,
-    "packedSHA256": "8c456e208f5951d2ca2eca392403519a357c7daffc1ab9e57dae98061ce6f9a6",
+    "packedSHA256": "dfa1176ab8557016784bed420298161f4dd3beeb9d0937d39b384846b505d6b6",
     "pivot": [
       -587.5385476873763,
       -31.123987208813162,
@@ -653,6 +833,96 @@
       "removedFaces": 110,
       "retainedFaces": 22,
       "retainedSHA256": "8c9419243b5e51ab18fe5b028c9f15be7244ab3de87a5afc3a6abe9c4244dec3"
+    },
+    "unverifiedFallback": {
+      "originalPackedSHA256": "8c456e208f5951d2ca2eca392403519a357c7daffc1ab9e57dae98061ce6f9a6",
+      "oldBlockSHA256": "08c3401790a2c40f73d304a2ec32603887a8d1549686f05fdf5eb1a60087d941",
+      "surface": 13,
+      "triangles": 6,
+      "maxMapEdgeResidualM": 0.007569881328554876,
+      "sourceNeutralMaterialIndex": 3,
+      "verifiedSourceFacadeUnchanged": true,
+      "originalPlaceholderUVOnly": true,
+      "matches": [
+        {
+          "oldTriangle": [
+            56,
+            55,
+            54
+          ],
+          "sourceTriangle": [
+            2,
+            1,
+            0
+          ],
+          "edgeResidualM": 0.0021956793059313465
+        },
+        {
+          "oldTriangle": [
+            56,
+            55,
+            54
+          ],
+          "sourceTriangle": [
+            5,
+            4,
+            3
+          ],
+          "edgeResidualM": 0.0021956793059313465
+        },
+        {
+          "oldTriangle": [
+            52,
+            51,
+            50
+          ],
+          "sourceTriangle": [
+            8,
+            7,
+            6
+          ],
+          "edgeResidualM": 0.006940230633134167
+        },
+        {
+          "oldTriangle": [
+            52,
+            51,
+            50
+          ],
+          "sourceTriangle": [
+            11,
+            10,
+            9
+          ],
+          "edgeResidualM": 0.006940230633134167
+        },
+        {
+          "oldTriangle": [
+            80,
+            79,
+            78
+          ],
+          "sourceTriangle": [
+            14,
+            13,
+            12
+          ],
+          "edgeResidualM": 0.007569881328554876
+        },
+        {
+          "oldTriangle": [
+            80,
+            79,
+            78
+          ],
+          "sourceTriangle": [
+            17,
+            16,
+            15
+          ],
+          "edgeResidualM": 0.007569881328554876
+        }
+      ]
     }
   },
   {
@@ -671,7 +941,7 @@
     "faces": 1930,
     "farFaces": 1930,
     "lodReduced": {},
-    "surfaces": 13,
+    "surfaces": 14,
     "textures": 11,
     "transparentSurfaces": {},
     "shift": [
@@ -691,7 +961,7 @@
     "removedDegenerate": 0,
     "minRoofAboveGround": 25.6237735748291,
     "minGlassAboveGround": 2.762907028198242,
-    "packedSHA256": "1e19d6f33a69f21f7e6d38a37d3eefaf6c165ba43eae902f146573846eb11e8b",
+    "packedSHA256": "35da3666052efe3386c7bd5a728575155d5898588e1dca3540d6fcef9ef6b536",
     "pivot": [
       -605.6775676612131,
       -31.034997951000662,
@@ -872,6 +1142,96 @@
       "removedFaces": 110,
       "retainedFaces": 22,
       "retainedSHA256": "8c9419243b5e51ab18fe5b028c9f15be7244ab3de87a5afc3a6abe9c4244dec3"
+    },
+    "unverifiedFallback": {
+      "originalPackedSHA256": "1e19d6f33a69f21f7e6d38a37d3eefaf6c165ba43eae902f146573846eb11e8b",
+      "oldBlockSHA256": "08c3401790a2c40f73d304a2ec32603887a8d1549686f05fdf5eb1a60087d941",
+      "surface": 13,
+      "triangles": 6,
+      "maxMapEdgeResidualM": 0.006297237300956895,
+      "sourceNeutralMaterialIndex": 3,
+      "verifiedSourceFacadeUnchanged": true,
+      "originalPlaceholderUVOnly": true,
+      "matches": [
+        {
+          "oldTriangle": [
+            210,
+            209,
+            208
+          ],
+          "sourceTriangle": [
+            14,
+            13,
+            12
+          ],
+          "edgeResidualM": 0.006270737456697322
+        },
+        {
+          "oldTriangle": [
+            210,
+            209,
+            208
+          ],
+          "sourceTriangle": [
+            17,
+            16,
+            15
+          ],
+          "edgeResidualM": 0.006270737456697322
+        },
+        {
+          "oldTriangle": [
+            206,
+            205,
+            204
+          ],
+          "sourceTriangle": [
+            20,
+            19,
+            18
+          ],
+          "edgeResidualM": 0.006297237300956895
+        },
+        {
+          "oldTriangle": [
+            206,
+            205,
+            204
+          ],
+          "sourceTriangle": [
+            23,
+            22,
+            21
+          ],
+          "edgeResidualM": 0.006297237300956895
+        },
+        {
+          "oldTriangle": [
+            202,
+            201,
+            200
+          ],
+          "sourceTriangle": [
+            26,
+            25,
+            24
+          ],
+          "edgeResidualM": 0.005417999171650224
+        },
+        {
+          "oldTriangle": [
+            202,
+            201,
+            200
+          ],
+          "sourceTriangle": [
+            29,
+            28,
+            27
+          ],
+          "edgeResidualM": 0.005417999171650224
+        }
+      ]
     }
   },
   {
@@ -890,7 +1250,7 @@
     "faces": 1930,
     "farFaces": 1930,
     "lodReduced": {},
-    "surfaces": 13,
+    "surfaces": 14,
     "textures": 11,
     "transparentSurfaces": {},
     "shift": [
@@ -907,7 +1267,7 @@
     "removedDegenerate": 0,
     "minRoofAboveGround": 25.63534927368164,
     "minGlassAboveGround": 2.6631603240966797,
-    "packedSHA256": "c146908616126139f28633785cf83dbee3fc07a25ba83efb7f20fed65bec682c",
+    "packedSHA256": "5225bc3a55d5d4a3492190ce8d683d8ed82fbef0bf9a8ce7d8e601346ebe53d2",
     "pivot": [
       -623.7230107508747,
       -31.101129542797537,
@@ -1088,6 +1448,96 @@
       "removedFaces": 110,
       "retainedFaces": 22,
       "retainedSHA256": "8c9419243b5e51ab18fe5b028c9f15be7244ab3de87a5afc3a6abe9c4244dec3"
+    },
+    "unverifiedFallback": {
+      "originalPackedSHA256": "c146908616126139f28633785cf83dbee3fc07a25ba83efb7f20fed65bec682c",
+      "oldBlockSHA256": "08c3401790a2c40f73d304a2ec32603887a8d1549686f05fdf5eb1a60087d941",
+      "surface": 13,
+      "triangles": 6,
+      "maxMapEdgeResidualM": 0.006437286147836025,
+      "sourceNeutralMaterialIndex": 3,
+      "verifiedSourceFacadeUnchanged": true,
+      "originalPlaceholderUVOnly": true,
+      "matches": [
+        {
+          "oldTriangle": [
+            160,
+            159,
+            158
+          ],
+          "sourceTriangle": [
+            14,
+            13,
+            12
+          ],
+          "edgeResidualM": 0.005691460565141655
+        },
+        {
+          "oldTriangle": [
+            160,
+            159,
+            158
+          ],
+          "sourceTriangle": [
+            17,
+            16,
+            15
+          ],
+          "edgeResidualM": 0.005691460565141655
+        },
+        {
+          "oldTriangle": [
+            156,
+            155,
+            154
+          ],
+          "sourceTriangle": [
+            20,
+            19,
+            18
+          ],
+          "edgeResidualM": 0.006437286147836025
+        },
+        {
+          "oldTriangle": [
+            156,
+            155,
+            154
+          ],
+          "sourceTriangle": [
+            23,
+            22,
+            21
+          ],
+          "edgeResidualM": 0.006437286147836025
+        },
+        {
+          "oldTriangle": [
+            152,
+            151,
+            150
+          ],
+          "sourceTriangle": [
+            26,
+            25,
+            24
+          ],
+          "edgeResidualM": 0.005103976495178648
+        },
+        {
+          "oldTriangle": [
+            152,
+            151,
+            150
+          ],
+          "sourceTriangle": [
+            29,
+            28,
+            27
+          ],
+          "edgeResidualM": 0.005103976495178648
+        }
+      ]
     }
   },
   {
@@ -1106,7 +1556,7 @@
     "faces": 1928,
     "farFaces": 1928,
     "lodReduced": {},
-    "surfaces": 13,
+    "surfaces": 14,
     "textures": 11,
     "transparentSurfaces": {},
     "shift": [
@@ -1125,7 +1575,7 @@
     "removedDegenerate": 0,
     "minRoofAboveGround": 25.594463348388672,
     "minGlassAboveGround": 3.577075958251953,
-    "packedSHA256": "39aa3112623ba6c2bab31a298b2d155f7d58879f92230081712cf8f4c4582b2d",
+    "packedSHA256": "8a21a3a74bce89b3932defeb45349578626e27204a3457a5fa9e873073cf5e1f",
     "pivot": [
       -641.7927843735916,
       -31.002862941235037,
@@ -1314,6 +1764,122 @@
       "removedFaces": 25,
       "retainedFaces": 118,
       "retainedSHA256": "4d245a8643ef7275bd4479538149d81d9852776dbb289216e54aea3be36dc41b"
+    },
+    "unverifiedFallback": {
+      "originalPackedSHA256": "39aa3112623ba6c2bab31a298b2d155f7d58879f92230081712cf8f4c4582b2d",
+      "oldBlockSHA256": "0f89dcf29fa05286b500a29ea4182a9ea2088f486825162444123384d8243144",
+      "surface": 13,
+      "triangles": 8,
+      "maxMapEdgeResidualM": 0.010526223251214396,
+      "sourceNeutralMaterialIndex": 3,
+      "verifiedSourceFacadeUnchanged": true,
+      "originalPlaceholderUVOnly": true,
+      "matches": [
+        {
+          "oldTriangle": [
+            288,
+            287,
+            286
+          ],
+          "sourceTriangle": [
+            14,
+            13,
+            12
+          ],
+          "edgeResidualM": 0.010526223251214396
+        },
+        {
+          "oldTriangle": [
+            288,
+            287,
+            286
+          ],
+          "sourceTriangle": [
+            17,
+            16,
+            15
+          ],
+          "edgeResidualM": 0.010526223251214396
+        },
+        {
+          "oldTriangle": [
+            284,
+            283,
+            282
+          ],
+          "sourceTriangle": [
+            20,
+            19,
+            18
+          ],
+          "edgeResidualM": 0.008365333543974262
+        },
+        {
+          "oldTriangle": [
+            284,
+            283,
+            282
+          ],
+          "sourceTriangle": [
+            23,
+            22,
+            21
+          ],
+          "edgeResidualM": 0.008365333543974262
+        },
+        {
+          "oldTriangle": [
+            280,
+            279,
+            278
+          ],
+          "sourceTriangle": [
+            26,
+            25,
+            24
+          ],
+          "edgeResidualM": 0.002562480683297044
+        },
+        {
+          "oldTriangle": [
+            280,
+            279,
+            278
+          ],
+          "sourceTriangle": [
+            29,
+            28,
+            27
+          ],
+          "edgeResidualM": 0.002562480683297044
+        },
+        {
+          "oldTriangle": [
+            276,
+            275,
+            274
+          ],
+          "sourceTriangle": [
+            32,
+            31,
+            30
+          ],
+          "edgeResidualM": 0.004662977880386502
+        },
+        {
+          "oldTriangle": [
+            276,
+            275,
+            274
+          ],
+          "sourceTriangle": [
+            35,
+            34,
+            33
+          ],
+          "edgeResidualM": 0.004662977880386502
+        }
+      ]
     }
   },
   {
@@ -1332,7 +1898,7 @@
     "faces": 1924,
     "farFaces": 1924,
     "lodReduced": {},
-    "surfaces": 13,
+    "surfaces": 14,
     "textures": 11,
     "transparentSurfaces": {},
     "shift": [
@@ -1351,7 +1917,7 @@
     "removedDegenerate": 0,
     "minRoofAboveGround": 25.59903335571289,
     "minGlassAboveGround": 3.242197036743164,
-    "packedSHA256": "529a397fe33008efe3b72d0f94d14916042ac256621170036051541feccff598",
+    "packedSHA256": "5166c00b6fc3cab5e8ddfe3d4673832d3da0a2c9caddfcd31133fc5361a530e7",
     "pivot": [
       -657.0810895820362,
       -31.052209865063162,
@@ -1532,6 +2098,122 @@
       "removedFaces": 22,
       "retainedFaces": 0,
       "retainedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unverifiedFallback": {
+      "originalPackedSHA256": "529a397fe33008efe3b72d0f94d14916042ac256621170036051541feccff598",
+      "oldBlockSHA256": "d66f3b57d7470c80ad7d134b998e041131e403dc55d453f225d022bc4e40bb8d",
+      "surface": 13,
+      "triangles": 8,
+      "maxMapEdgeResidualM": 0.008607230756469315,
+      "sourceNeutralMaterialIndex": 3,
+      "verifiedSourceFacadeUnchanged": true,
+      "originalPlaceholderUVOnly": true,
+      "matches": [
+        {
+          "oldTriangle": [
+            30,
+            29,
+            28
+          ],
+          "sourceTriangle": [
+            2,
+            1,
+            0
+          ],
+          "edgeResidualM": 0.00760964947546124
+        },
+        {
+          "oldTriangle": [
+            30,
+            29,
+            28
+          ],
+          "sourceTriangle": [
+            5,
+            4,
+            3
+          ],
+          "edgeResidualM": 0.00760964947546124
+        },
+        {
+          "oldTriangle": [
+            10,
+            9,
+            8
+          ],
+          "sourceTriangle": [
+            14,
+            13,
+            12
+          ],
+          "edgeResidualM": 0.0038217334795886096
+        },
+        {
+          "oldTriangle": [
+            10,
+            9,
+            8
+          ],
+          "sourceTriangle": [
+            17,
+            16,
+            15
+          ],
+          "edgeResidualM": 0.0038217334795886096
+        },
+        {
+          "oldTriangle": [
+            6,
+            5,
+            4
+          ],
+          "sourceTriangle": [
+            20,
+            19,
+            18
+          ],
+          "edgeResidualM": 0.008607230756469315
+        },
+        {
+          "oldTriangle": [
+            6,
+            5,
+            4
+          ],
+          "sourceTriangle": [
+            23,
+            22,
+            21
+          ],
+          "edgeResidualM": 0.008607230756469315
+        },
+        {
+          "oldTriangle": [
+            2,
+            1,
+            0
+          ],
+          "sourceTriangle": [
+            26,
+            25,
+            24
+          ],
+          "edgeResidualM": 0.008127595403386222
+        },
+        {
+          "oldTriangle": [
+            2,
+            1,
+            0
+          ],
+          "sourceTriangle": [
+            29,
+            28,
+            27
+          ],
+          "edgeResidualM": 0.008127595403386222
+        }
+      ]
     }
   }
 ]

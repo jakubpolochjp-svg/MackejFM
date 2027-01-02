@@ -23,6 +23,11 @@ func run():
   var body=g.resident[m.id];var mesh=body.get_child(0).mesh
   assert(body.get_child_count()==2 and body.get_node("DotClosedShadowProxy").cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
   assert(body.get_child(0).cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+  var fb=m.unverifiedFallback;var idx=int(fb.surface);var face=body.get_child(0)
+  assert(face.get_surface_override_material(idx)==g.block_material,m.id+" original unverified facade fallback")
+  assert(mesh.surface_get_array_index_len(idx)==int(fb.triangles)*3)
+  var au=mesh.surface_get_arrays(idx)[Mesh.ARRAY_TEX_UV];assert(not au.is_empty())
+  assert(fb.maxMapEdgeResidualM<.05 and fb.originalPlaceholderUVOnly and fb.verifiedSourceFacadeUnchanged)
   assert(mesh.get_surface_count()==int(m.surfaces))
   assert(body.get_node("DotClosedShadowProxy").mesh.surface_get_array_index_len(0)==int(m.shadowTriangles)*3)
   var nt=0;var nf=0

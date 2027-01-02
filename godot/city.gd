@@ -543,6 +543,9 @@ var castle_shadow_mesh:ArrayMesh=null
 # or proxy hash changes, fall back to the original visual mesh's shadow.
 var dot_shadow_specs:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://world/dot_closed_shadow_proxies.fm")).models if FileAccess.file_exists("res://world/dot_closed_shadow_proxies.fm") else {}
 var dot_shadow_meshes:Dictionary={}
+# Original placeholder facade rhythm on explicitly unverified source faces only.
+# Source hash pins the fallback to the exact reviewed packed model.
+var dot_neutral_fallbacks:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://world/dot_neutral_fallbacks.fm")).models if FileAccess.file_exists("res://world/dot_neutral_fallbacks.fm") else {}
 func attach_dot_shadow_proxy(id:String,body:Node3D,facade:MeshInstance3D):
 	if not dot_shadow_specs.has(id):return
 	var rec=dot_shadow_specs[id]
@@ -639,6 +642,12 @@ func attach_house(row,result):
 		visual_parts=preload("res://zamecke_1257_door.gd").visual_parts(visual_parts)
 	visual_parts=preload("res://zamecke_square_roof_orientation.gd").oriented(row[0],visual_parts)
 	facade.mesh=assets.upload(visual_parts)
+	if dot_neutral_fallbacks.has(row[0]):
+		var fallback=dot_neutral_fallbacks[row[0]]
+		if FileAccess.get_sha256("res://world/"+row[0]+".fm")==fallback.sourceSHA256:
+			for index in fallback.surfaces:
+				assert(int(index)<facade.mesh.get_surface_count())
+				facade.set_surface_override_material(int(index),block_material)
 	# Keep the original PBR surface available when inspecting the source.
 	if assets.square_glass.has(row[0]) and visual_parts[0][0][Mesh.ARRAY_TEX_UV2]!=null:
 		facade.set_surface_override_material(0,assets.plaster)
