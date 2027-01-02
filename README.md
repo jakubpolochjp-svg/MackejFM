@@ -1,5 +1,11 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 114 – Návraty do centra a detail terénu
+
+Hra podrží posledních šest uvolněných dílů terénu i s materiály v paměti. Při návratu je může okamžitě použít. Cenou je vyšší spotřeba paměti. Nové indexy snižují počet trojúhelníků detailního terénu ve 42 dílech z 1 032 192 na 924 920. Okraje zachovávají všechny metrové body. Výšková data pro pohyb a kolize se nemění. Odchylka povrchu při slučování je nejvýše 3 mm. Po změně height.fm se do přegenerování nástrojem tools/build_terrain_indices.py používá původní síť.
+
+Test tools/benchmark_terrain_stream.gd v Godotu 4.7.2 bez vykreslování opakuje po zahřátí čtyři okruhy tam a zpět na 256 m. Medián celkového času synchronní přípravy terénu ze tří běhů ve verzi 113 a 114 klesl v režimu Výkon z 276,4 na 0,44 ms (24 načtení na 0) a ve vyšší kvalitě z 532,2 na 106,9 ms (44 na 8). Výsledek platí pro krátké návraty. Nevyjadřuje FPS ani rychlost první návštěvy. V osmi snímcích Compatibility 960 × 540 bylo šest shodných, u dvou se lišily hodnoty barev v průměru o méně než 0,02 z 255. Snímky jsou ve zdrojích v godot/screenshots/114.
+
 ## 113 – Vzdálené stromy
 
 Sdílený strom ponechává původní vrcholy, barvy a normály. V dálce používá kratší seznam trojúhelníků. Všech 15 částí koruny zůstává uzavřených. Detailní listy, umístění a kolize kmenů se nemění. Při výměně zdrojového stromu se hra vrátí k plnému detailu.
