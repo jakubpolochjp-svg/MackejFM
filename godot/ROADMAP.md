@@ -1751,3 +1751,5 @@ První nová dávka: 14 nových modelů z veřejného indexu Daisy, 243 texturov
 - 135: Pět samostatných DOT adaptací, č. 1862 zůstává HOLD kvůli skutečné fyzické chůzi.
 
 - 136: Dvorská 3539 a Kpt. Nálepky 3627; 1940 a 1878 HOLD kvůli sousednímu překryvu.
+
+- 137: Jiřího Mahena 298 a Nové Dvory-Hlíny 3666; kolineární redukce stínové proxy, zachovaná přesná fyzika.

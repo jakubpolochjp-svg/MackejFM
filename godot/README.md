@@ -1,5 +1,10 @@
 # MAČKEJ F-M 2.0 • Frýdek-Místek a Dobrá
 
+## 137 – Jiřího Mahena 298 a Nové Dvory-Hlíny 3666
+
+Dva přesně přiřazené pracovní exteriéry DOT, částečná veřejná průčelí 2025, nezávislé WFS půdorysy, nativně měřené střechy. Postshift střešní IoU 99,508 a 99,267 %, 633 trojúhelníků ve vysokém i vzdáleném detailu, 22 texturovaných povrchů; původní zdrojové gates a nedoložené neutrální strany zachovány. U 3666 stínová proxy bez změny fyzických a viditelných sítí: odstranění numericky kolineárních bodů snížilo 176 na 140 stínových trojúhelníků, odchylka geometrie nejvýše 0,00013 mm, původní plošná podmínka zůstala. Podlesní 1197 zůstává HOLD kvůli skutečné fyzické neshodě. Katalog 1 298 detailních modelů; 479/701 zdrojových DOT ID.
+
+
 ## 136 – Dvorská 3539 a Kpt. Nálepky 3627
 
 Dva přesně přiřazené pracovní DOT exteriéry s doloženým částečným veřejným průčelím (2025), samostatnou fyzikou a původním stavem zdrojového ověření. Postshift střešní IoU 99,149 a 99,250 %, 609 trojúhelníků ve vysokém i vzdáleném detailu, 21 texturovaných povrchů; původní zdrojové gates a nedoložené neutrální strany zachovány. Dvě další studie (Nové Dvory-Hlíny 1940, Černá cesta 1878) zůstávají mimo hru kvůli novému průniku se sousední mapovou geometrií. Katalog 1 296 detailních modelů; 477/701 zdrojových DOT ID.
